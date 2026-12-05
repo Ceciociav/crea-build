@@ -1,0 +1,15 @@
+{
+  "name": "CREA BUILD",
+  "short_name": "CREA BUILD",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#3b5bfd",
+  "icons": [
+    {
+      "src": "Assets/doctor_bike.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benvenuto in CREA BUILD</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --donate-btn: #f59e0b;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
+      --donate-btn: #f59e0b;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-text: #f87171;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .top-utility {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tool-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+    .tool-btn.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo {
+      height: 140px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 16px;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 27px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .tier-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: 0.15s;
+      position: relative;
+    }
+
+    .tier-card.selectable {
+      cursor: pointer;
+    }
+
+    .tier-card.selectable:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .tier-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 6px 16px rgba(59, 91, 253, 0.16);
+    }
+
+    .tier-card.supporter {
+      border-style: dashed;
+      border-color: var(--donate-btn);
+    }
+
+    .tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tier-title {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tier-card.selected .radio-dot {
+      border-color: var(--primary);
+    }
+
+    .tier-card.selected .radio-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .tier-number {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .tier-card.selected .tier-number { color: var(--primary); }
+    .tier-card.supporter .tier-number { color: var(--amber-text); }
+
+    .tier-unit {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .tier-desc {
+      margin: 2px 0 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .privacy-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .privacy-box input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .privacy-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="top-utility">
+      <div class="badge">Prima Configurazione — CREA BUILD</div>
+      <div class="toolbar">
+        <button class="tool-btn" id="btn-theme" type="button">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Modalità Scura</span>
+        </button>
+        <button class="tool-btn danger" id="btn-close" type="button">
+          <span>✕</span>
+          <span>Chiudi ed Esci</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <img class="hero-logo" src="Assets/welcome.webp" alt="Mascotte Benvenuto CREA BUILD" />
+      <div class="hero-text">
+        <h1>Scegli come iniziare con CREA BUILD</h1>
+        <p class="subtitle">
+          La <strong>Build Manuale</strong> e i link agli store sono sempre gratuiti e illimitati. Per avviare l'app, seleziona qui sotto come vuoi usare le ricerche assistite da IA:
+        </p>
+      </div>
+    </section>
+
+    <section class="tiers-grid" aria-label="Scelta modalità">
+      <div class="tier-card selectable" id="opt-guest" role="button" tabindex="0" aria-pressed="false">
+        <div class="tier-head">
+          <span class="tier-title">👤 Continua come Ospite</span>
+          <span class="radio-dot"></span>
+        </div>
+        <div class="tier-number">3 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <p class="tier-desc">
+          Nessuna email richiesta. Viene assegnato solo un codice anonimo al dispositivo per contare le 3 ricerche giornaliere e verificare la connessione.
+        </p>
+      </div>
+
+      <div class="tier-card selectable" id="opt-register" role="button" tabindex="0" aria-pressed="false">
+        <div class="tier-head">
+          <span class="tier-title">✅ Registrati Gratis</span>
+          <span class="radio-dot"></span>
+        </div>
+        <div class="tier-number">10 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <p class="tier-desc">
+          Crei un profilo gratuito in 30 secondi: passi subito a 10 ricerche IA al giorno, salvi le tue preferenze e sblocchi l'accesso al profilo Supporter.
+        </p>
+      </div>
+
+      <div class="tier-card supporter">
+        <div class="tier-head">
+          <span class="tier-title">☕ Supporter (Donazione)</span>
+        </div>
+        <div class="tier-number">30 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <p class="tier-desc">
+          Nessun abbonamento: dopo la registrazione, con una donazione libera dalla pagina Assistenza puoi sbloccare 30 ricerche al giorno.
+        </p>
+      </div>
+    </section>
+
+    <label class="privacy-box">
+      <input type="checkbox" id="chk-privacy" />
+      <span>
+        Ho letto e compreso l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: i dati minimi (o il codice anonimo ospite) servono solo al funzionamento dell'app, al conteggio delle ricerche e alle statistiche interne dello sviluppatore. Nessun dato viene mai venduto a terzi.
+      </span>
+    </label>
+
+    <footer class="actions">
+      <a class="btn btn-secondary" id="btn-back-assistenza" href="assistenza.html" style="display: none;">← Torna ad Assistenza</a>
+      <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma scelta e Avvia CREA BUILD →</button>
+    </footer>
+  </main>
+
+  <script>
+    const KEYS = {
+      theme: "creabuild_theme_mode",
+      welcomeChoice: "creabuild_welcome_choice_v1",
+      guestId: "creabuild_guest_id"
+    };
+
+    let selectedMode = null;
+
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const optGuest = document.getElementById("opt-guest");
+    const optRegister = document.getElementById("opt-register");
+    const chkPrivacy = document.getElementById("chk-privacy");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(KEYS.theme, isDark ? "dark" : "light");
+    }
+
+    function ensureGuestId() {
+      let id = localStorage.getItem(KEYS.guestId);
+      if (!id) {
+        id = "GUEST-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem(KEYS.guestId, id);
+      }
+      return id;
+    }
+
+    function selectOption(mode) {
+      selectedMode = mode;
+      optGuest.classList.toggle("selected", mode === "guest");
+      optRegister.classList.toggle("selected", mode === "register");
+      optGuest.setAttribute("aria-pressed", String(mode === "guest"));
+      optRegister.setAttribute("aria-pressed", String(mode === "register"));
+    }
+
+    optGuest.addEventListener("click", () => selectOption("guest"));
+    optRegister.addEventListener("click", () => selectOption("register"));
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    document.getElementById("btn-close").addEventListener("click", () => {
+      if (!window.confirm("Vuoi davvero chiudere e uscire da CREA BUILD?")) return;
+      window.close();
+      setTimeout(() => {
+        if (!window.closed) {
+          alert("Puoi chiudere questa finestra manualmente dalla X in alto del browser.");
+        }
+      }, 120);
+    });
+
+    document.getElementById("btn-confirm-start").addEventListener("click", () => {
+      if (!selectedMode) {
+        alert("Per avviare CREA BUILD devi prima scegliere una modalità: clicca su 'Continua come Ospite' oppure 'Registrati Gratis'.");
+        return;
+      }
+      if (!chkPrivacy.checked) {
+        alert("Per proseguire devi prima spuntare la casella di presa visione dell'Informativa Privacy & Dati.");
+        return;
+      }
+
+      ensureGuestId();
+      localStorage.setItem(KEYS.welcomeChoice, selectedMode);
+
+      if (selectedMode === "register") {
+        window.location.href = "login.html";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    // Se aperta da Assistenza (?from=assistenza), mostra il tasto per tornare indietro
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("from") === "assistenza") {
+      document.getElementById("btn-back-assistenza").style.display = "inline-flex";
+    }
+
+    applyTheme(localStorage.getItem(KEYS.theme) || "light");
+  </script>
+</body>
+</html>

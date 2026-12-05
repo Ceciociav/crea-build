@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy & Dati — CREA BUILD</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --primary: #3b5bfd;
+      --primary-soft: #eef2ff;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --primary: #4f6bff;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --green-bg: rgba(21, 128, 61, 0.22);
+      --green-text: #4ade80;
+      --shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 8px 0; font-size: 17px; }
+    p, li { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    ul { margin: 0; padding-left: 20px; }
+
+    .box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-back:hover { border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">Trasparenza & Privacy</div>
+    <h1>Informativa Privacy & Gestione Dati</h1>
+    <p>
+      CREA BUILD è un progetto indipendente progettato per raccogliere solo lo stretto necessario al funzionamento dell'app, nel pieno rispetto della tua privacy.
+    </p>
+
+    <div class="box">
+      <h2>1. Quali dati utilizziamo</h2>
+      <ul>
+        <li><strong>Modalità Ospite (senza registrazione):</strong> nessuna email o dato personale. Viene generato solo un codice casuale anonimo del dispositivo per contare le 3 ricerche IA giornaliere e rilevare lo stato di connessione.</li>
+        <li><strong>Account Registrato (facoltativo):</strong> nickname, email, eventuale città/regione (facoltativa) e orari di accesso per gestire il profilo da 10 ricerche/giorno e le statistiche d'uso complessive.</li>
+        <li><strong>Build Manuale e Tema:</strong> salvati in locale sul tuo PC (o sul tuo profilo se accedi).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>2. Chi può vedere e usare questi dati</h2>
+      <ul>
+        <li>I dati sono accessibili <strong>esclusivamente allo sviluppatore di CREA BUILD</strong> per mantenere attivo il servizio, prevenire abusi sulle ricerche IA e migliorare l'app.</li>
+        <li><strong>Nessun dato viene mai venduto, ceduto o condiviso</strong> con agenzie pubblicitarie o terze parti.</li>
+        <li>Le richieste di ricerca inviate all'IA contengono solo il testo della ricerca (es. genere del gioco o budget PC), mai i tuoi dati personali.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>3. Cancellazione e controllo</h2>
+      <p style="margin: 0;">
+        Puoi smettere di usare l'app, disconnetterti o cancellare i dati locali in qualsiasi momento dalla pagina <strong>Assistenza → Ripristino Rapido</strong>. Puoi rileggere questa informativa quando vuoi da <strong>Assistenza</strong>.
+      </p>
+    </div>
+
+    <button class="btn-back" type="button" onclick="history.length > 1 ? history.back() : (window.location.href='assistenza.html')">
+      ← Torna indietro
+    </button>
+  </main>
+
+  <script>
+    if (localStorage.getItem("creabuild_theme_mode") === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREA BUILD — Configuratore PC</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --th-bg: #fafbfe;
+      --row-hover: #fcfdff;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --build-btn: #0d9488;
+      --build-btn-hover: #0f766e;
+      --purple-bg: #f3e8ff;
+      --purple-text: #7e22ce;
+      --blue-bg: #e0f2fe;
+      --blue-text: #0369a1;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --th-bg: #162032;
+      --row-hover: #243247;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --build-btn: #14b8a6;
+      --build-btn-hover: #0d9488;
+      --purple-bg: rgba(126, 34, 206, 0.25);
+      --purple-text: #d8b4fe;
+      --blue-bg: rgba(3, 105, 161, 0.25);
+      --blue-text: #7dd3fc;
+      --green-bg: rgba(21, 128, 61, 0.22);
+      --green-text: #4ade80;
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-text: #f87171;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .brand-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      height: 140px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
+    }
+
+    .datetime-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
+      outline: none;
+    }
+
+    .tool-btn.danger:hover,
+    .tool-btn.danger:focus-visible {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
+    }
+
+    .tool-tooltip {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--text);
+      color: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 7px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 30;
+    }
+
+    .tool-action:hover .tool-tooltip,
+    .tool-btn:focus-visible + .tool-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .mode-switcher { grid-template-columns: 1fr; }
+    }
+
+    .mode-tab {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .mode-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .mode-tab.active { border-color: var(--primary); background: var(--primary-soft); }
+
+    .mode-tab-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .mode-tab-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .macro-section { display: none; flex-direction: column; gap: 18px; }
+    .macro-section.active { display: flex; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 180px 240px 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-build {
+      background: var(--build-btn);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-build:hover { background: var(--build-btn-hover); }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .summary-value { font-size: 24px; font-weight: 800; }
+    .summary-sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
+    .badge-plat { background: var(--blue-bg); color: var(--blue-text); }
+    .badge-ok { background: var(--green-bg); color: var(--green-text); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 920px; }
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--th-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 14px;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--row-hover); }
+
+    .store-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-store {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-store:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    /* WIZARD A FISARMONICA */
+    .wizard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wizard-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .wizard-step.active {
+      border: 2px solid var(--build-btn);
+    }
+    .wizard-step.completed {
+      border-color: var(--green-text);
+    }
+    .wizard-step.locked {
+      opacity: 0.65;
+    }
+
+    .step-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--card);
+    }
+
+    .step-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-hover);
+      color: var(--muted);
+    }
+    .wizard-step.active .step-num { background: var(--build-btn); color: #fff; }
+    .wizard-step.completed .step-num { background: var(--green-text); color: #fff; }
+
+    .step-title { font-size: 16px; font-weight: 800; }
+    .step-chosen-summary {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .step-body {
+      padding: 0 20px 20px 20px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .wizard-step.active .step-body {
+      display: block;
+      padding-top: 18px;
+    }
+
+    .search-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .search-picker-grid { grid-template-columns: 1fr; }
+    }
+
+    .catalog-results {
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      margin-bottom: 14px;
+    }
+
+    .catalog-item {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .catalog-item:last-child { border-bottom: none; }
+    .catalog-item:hover { background: var(--surface-hover); }
+    .catalog-item.selected {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+    }
+
+    .catalog-item-name { font-weight: 700; font-size: 14px; }
+    .catalog-item-spec { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .catalog-item-price { font-weight: 800; font-size: 14px; white-space: nowrap; }
+
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* FINESTRA MODALE RIEPILOGO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-header h2 { margin: 0; font-size: 20px; }
+
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .modal-footer {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+    }
+
+    .status-msg { padding: 24px; text-align: center; color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-left">
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CREA BUILD" />
+        <div class="datetime-label" id="live-datetime" aria-live="polite"></div>
+        <div class="datetime-label" data-quota-badge>⚡ Ricerche IA...</div>
+      </div>
+
+      <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+        <div class="tool-action">
+          <button class="tool-btn" id="btn-theme" type="button" aria-describedby="tip-theme">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Modalità Scura</span>
+          </button>
+          <span class="tool-tooltip" id="tip-theme" role="tooltip">Passa tra tema chiaro e tema scuro</span>
+        </div>
+
+        <div class="tool-action">
+          <a class="tool-btn" href="login.html" aria-describedby="tip-login">
+            <span>👤</span>
+            <span data-profile-label>Accedi</span>
+          </a>
+          <span class="tool-tooltip" id="tip-login" role="tooltip">Gestisci profilo e ricerche IA (3-10-30)</span>
+        </div>
+
+        <div class="tool-action">
+          <a class="tool-btn" id="link-home" href="index.html" aria-describedby="tip-home">
+            <span>🏠</span>
+            <span>Home</span>
+          </a>
+          <span class="tool-tooltip" id="tip-home" role="tooltip">Torna al menu principale CREA BUILD</span>
+        </div>
+
+        <div class="tool-action">
+          <button class="tool-btn" id="btn-support" type="button" aria-describedby="tip-support">
+            <span>🛟</span>
+            <span>Assistenza</span>
+          </button>
+          <span class="tool-tooltip" id="tip-support" role="tooltip">Apre la sezione di aiuto e supporto</span>
+        </div>
+
+        <div class="tool-action">
+          <button class="tool-btn danger" id="btn-close" type="button" aria-describedby="tip-close">
+            <span>✕</span>
+            <span>Chiudi</span>
+          </button>
+          <span class="tool-tooltip" id="tip-close" role="tooltip">Chiede conferma prima di chiudere la finestra</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" id="notice-box"></div>
+
+    <div class="card">
+      <div class="header-top">
+        <div>
+          <div class="pill-badge">Configuratore PC</div>
+          <h1>CREA BUILD</h1>
+          <p class="subtitle">Genera una build completa con Gemini oppure assembla il PC passo dopo passo con filtro automatico di compatibilità.</p>
+        </div>
+        <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo</button>
+      </div>
+    </div>
+
+    <div class="mode-switcher" role="tablist">
+      <button class="mode-tab active" id="tab-guided" type="button" role="tab" aria-selected="true">
+        <div class="mode-tab-title">🤖 1. Build Guidata (Gemini)</div>
+        <div class="mode-tab-desc">Budget, risoluzione e preferenze: Gemini propone tutti i componenti in un clic.</div>
+      </button>
+
+      <button class="mode-tab" id="tab-manual" type="button" role="tab" aria-selected="false">
+        <div class="mode-tab-title">🛠️ 2. Build Manuale (Wizard Passo-Passo)</div>
+        <div class="mode-tab-desc">Parti dalla CPU con ricerca intelligente: ogni step si richiude e filtra lo step successivo.</div>
+      </button>
+    </div>
+
+    <!-- MACRO-SEZIONE 1: BUILD GUIDATA -->
+    <section class="macro-section active" id="section-guided">
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="guided-budget">Budget Massimo (€)</label>
+            <input type="number" id="guided-budget" value="1200" min="300" max="10000" step="50" />
+          </div>
+          <div class="field">
+            <label for="guided-goal">Obiettivo / Risoluzione</label>
+            <select id="guided-goal">
+              <option value="1080p Fluidità e alto framerate">1080p Fluidità</option>
+              <option value="1440p Alto dettaglio e longevità" selected>1440p Alto dettaglio</option>
+              <option value="4K Gaming e massimo dettaglio">4K Gaming</option>
+              <option value="Simulatori PC, gestionali e multitasking">Simulatori & Gestionali</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guided-prefs">Preferenze o giochi di riferimento</label>
+            <input type="text" id="guided-prefs" value="Build equilibrata, silenziosa, piattaforma aggiornata" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-generate-build" type="button">⚡ Genera Build con Gemini</button>
+          <button class="btn-secondary" id="btn-copy-guided" type="button">📋 Copia lista</button>
+          <button class="btn-secondary" id="btn-reset-guided" type="button">↻ Azzera</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="guided-summary" style="display: none;">
+        <div class="summary-card">
+          <div class="summary-label">Totale Stimato</div>
+          <div class="summary-value" id="guided-total">0,00 €</div>
+          <div class="summary-sub" id="guided-title-display">Configurazione generata</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Confronto Budget</div>
+          <div class="summary-value" id="guided-budget-diff">—</div>
+          <div class="summary-sub" id="guided-budget-badge"></div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Compatibilità & Alimentazione</div>
+          <div class="summary-sub" id="guided-compat" style="margin-top:0; font-size:14px; color:var(--text);">—</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Modello Consigliato</th>
+              <th>Specifiche</th>
+              <th>Prezzo Previsto</th>
+              <th>Verifica Store</th>
+              <th>Motivo della scelta</th>
+            </tr>
+          </thead>
+          <tbody id="guided-tbody">
+            <tr><td colspan="6" class="status-msg">Imposta budget e preferenze e clicca su <strong>Genera Build con Gemini</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MACRO-SEZIONE 2: BUILD MANUALE A FISARMONICA -->
+    <section class="macro-section" id="section-manual">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">Totale Build Manuale</div>
+          <div class="summary-value" id="manual-total">0,00 €</div>
+          <div class="summary-sub" id="manual-progress">0 / 8 componenti scelti</div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-label">Piattaforma Attiva</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <span class="badge badge-plat" id="platform-socket-badge">Socket: Da scegliere</span>
+            <span class="badge badge-cat" id="platform-ram-badge">RAM: Da definire</span>
+          </div>
+          <div class="summary-sub" id="manual-budget-status" style="margin-top:8px;">Scegli la CPU nello Step 1 per iniziare</div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-label">Budget (€) & Azioni</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="number" id="manual-budget" value="1200" min="200" step="50" style="width:105px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-weight:700;" />
+            <button class="btn-build" id="btn-save-manual" type="button">💾 Salva</button>
+            <button class="btn-secondary" id="btn-copy-manual" type="button">📋 Copia lista</button>
+            <button class="btn-secondary" id="btn-reset-manual" type="button">↻ Azzera</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-list" id="wizard-list"></div>
+    </section>
+  </div>
+
+  <!-- FINESTRA RIEPILOGO BUILD MANUALE -->
+  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="summary-modal-title">📋 Riepilogo Build Manuale</h2>
+        <button class="btn-secondary" id="btn-close-summary" type="button">✕ Chiudi</button>
+      </div>
+      <div class="modal-body" id="summary-modal-body"></div>
+      <div class="modal-footer">
+        <div>
+          <span style="font-size:13px; color:var(--muted); font-weight:700;">TOTALE RAGGIUNTO: </span>
+          <span id="summary-modal-total" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
+        </div>
+        <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carica il catalogo separato dei componenti -->
+  <script src="catalogo.js"></script>
+  <script>
+    const APP_CONFIG = {
+      themeStorageKey: "creabuild_theme_mode",
+      manualBuildStorageKey: "creabuild_wizard_saved_v2",
+      routes: { home: "index.html", assistenza: "assistenza.html" },
+      guidedDefaults: {
+        budget: 1200,
+        goal: "1440p Alto dettaglio e longevità",
+        prefs: "Build equilibrata, silenziosa, piattaforma aggiornata"
+      },
+      messages: {
+        confirmClose: "Vuoi davvero chiudere CREA BUILD?",
+        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente.",
+        supportSoon: "La pagina di Assistenza sarà collegata qui quando creeremo il modulo dedicato."
+      }
+    };
+
+    const WIZARD_STEPS = [
+      { key: "CPU", title: "Processore (CPU)", placeholder: "Digita es. Ryzen, Intel, 5600, 7800X3D, i5..." },
+      { key: "MOBO", title: "Scheda Madre", placeholder: "Filtra per modello (es. B650, B550, B760, MSI, ASUS)..." },
+      { key: "RAM", title: "Memoria RAM", placeholder: "Filtra per capacità o brand (es. 32GB, Corsair, 6000MHz)..." },
+      { key: "GPU", title: "Scheda Video (GPU)", placeholder: "Digita es. RTX 4070, RX 7800 XT, RTX 5070..." },
+      { key: "SSD", title: "Archiviazione (SSD NVMe)", placeholder: "Digita es. 1TB, 2TB, Samsung, WD..." },
+      { key: "PSU", title: "Alimentatore (PSU)", placeholder: "Digita es. 650W, 750W, 850W, Corsair..." },
+      { key: "CASE", title: "Case PC", placeholder: "Digita es. NZXT, Corsair, Mesh, Lian Li..." },
+      { key: "COOLER", title: "Dissipatore CPU", placeholder: "Digita es. Thermalright, Arctic, Aria, Liquido..." }
+    ];
+
+    const CATALOG = window.HARDWARE_CATALOG || { CPU: [], MOBO: [], RAM: [], GPU: [], SSD: [], PSU: [], CASE: [], COOLER: [] };
+
+    const datetimeEl = document.getElementById("live-datetime");
+    const noticeBox = document.getElementById("notice-box");
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function updateDateTime() {
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+
+    function showNotice(text) {
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+    }
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    document.getElementById("btn-support").addEventListener("click", () => {
+      window.location.href = APP_CONFIG.routes.assistenza;
+    });
+    document.getElementById("btn-close").addEventListener("click", () => {
+      if (!window.confirm(APP_CONFIG.messages.confirmClose)) return;
+      window.close();
+      setTimeout(() => { if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback); }, 120);
+    });
+
+    function formatEuro(num) {
+      return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&" + "quot;");
+    }
+
+    function buildHardwareLinks(query) {
+      const clean = (query || "").trim();
+      if (!clean) return "";
+      const q = encodeURIComponent(clean);
+      return (
+        '<a class="btn-store" href="https://www.amazon.it/s?k=' + q + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>' +
+        '<a class="btn-store" href="https://www.trovaprezzi.it/prezzo_' + q + '.aspx" target="_blank" rel="noopener noreferrer">🏷️ Trovaprezzi</a>'
+      );
+    }
+
+    // TAB SWITCHER
+    const tabGuided = document.getElementById("tab-guided");
+    const tabManual = document.getElementById("tab-manual");
+    const sectionGuided = document.getElementById("section-guided");
+    const sectionManual = document.getElementById("section-manual");
+
+    function switchMode(mode) {
+      const isGuided = mode === "guided";
+      tabGuided.classList.toggle("active", isGuided);
+      tabManual.classList.toggle("active", !isGuided);
+      tabGuided.setAttribute("aria-selected", String(isGuided));
+      tabManual.setAttribute("aria-selected", String(!isGuided));
+      sectionGuided.classList.toggle("active", isGuided);
+      sectionManual.classList.toggle("active", !isGuided);
+    }
+    tabGuided.addEventListener("click", () => switchMode("guided"));
+    tabManual.addEventListener("click", () => switchMode("manual"));
+
+    // --- MACRO-SEZIONE 1: BUILD GUIDATA ---
+    let guidedComponents = [];
+    let guidedTitle = "";
+    const guidedBudgetInput = document.getElementById("guided-budget");
+    const guidedGoalSelect = document.getElementById("guided-goal");
+    const guidedPrefsInput = document.getElementById("guided-prefs");
+    const btnGenerateBuild = document.getElementById("btn-generate-build");
+    const guidedTbody = document.getElementById("guided-tbody");
+    const guidedSummary = document.getElementById("guided-summary");
+
+    function renderGuidedBuild() {
+      if (!guidedComponents.length) {
+        guidedSummary.style.display = "none";
+        return;
+      }
+      const budget = Number(guidedBudgetInput.value) || 0;
+      const total = guidedComponents.reduce((acc, item) => acc + (Number(item.prezzo_numero) || 0), 0);
+      const diff = budget - total;
+
+      guidedSummary.style.display = "grid";
+      document.getElementById("guided-total").textContent = formatEuro(total);
+      document.getElementById("guided-title-display").textContent = guidedTitle;
+      document.getElementById("guided-budget-diff").textContent = diff >= 0 ? ("-" + formatEuro(diff)) : ("+" + formatEuro(Math.abs(diff)));
+      document.getElementById("guided-budget-badge").innerHTML = diff >= 0
+        ? '<span class="badge badge-ok">Dentro il budget di ' + formatEuro(budget) + '</span>'
+        : '<span class="badge badge-warn">Sopra il budget di ' + formatEuro(budget) + '</span>';
+
+      guidedTbody.innerHTML = guidedComponents.map(c => (
+        '<tr>' +
+          '<td><span class="badge badge-cat">' + (c.categoria || "Componente") + '</span></td>' +
+          '<td><strong>' + (c.modello || "N/D") + '</strong></td>' +
+          '<td style="color:var(--muted);">' + (c.specifiche || "—") + '</td>' +
+          '<td><strong>' + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</strong></td>' +
+          '<td><div class="store-actions">' + buildHardwareLinks(c.modello) + '</div></td>' +
+          '<td>' + (c.motivo || "—") + '</td>' +
+        '</tr>'
+      )).join("");
+    }
+
+    btnGenerateBuild.addEventListener("click", async () => {
+      // Controllo soglia giornaliera (3 / 10 / 30)
+      if (window.CreaBuildQuota) {
+        const status = window.CreaBuildQuota.getStatus();
+        if (status.remaining <= 0) {
+          guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Hai esaurito le ' + status.limit + ' ricerche IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altre!</td></tr>';
+          return;
+        }
+      }
+
+      btnGenerateBuild.disabled = true;
+      btnGenerateBuild.textContent = "⏳ Generazione build...";
+      guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Sto preparando i componenti compatibili con Gemini...</td></tr>';
+      try {
+        const res = await fetch(window.CreaBuildQuota.API_BASE + "/build", {
+        method: "POST",
+        headers: window.CreaBuildQuota.getAuthHeaders(),
+        body: JSON.stringify({
+          budget: Number(guidedBudgetInput.value) || 1200,
+          obiettivo: guidedGoalSelect.value,
+          preferenze: guidedPrefsInput.value.trim()
+        })
+      });
+        const data = await res.json();
+        if (window.CreaBuildQuota && data._quota) {
+        window.CreaBuildQuota.applyServerQuota(data._quota);
+      }
+
+        guidedTitle = data.titolo_build || "Build PC Consigliata";
+        guidedComponents = Array.isArray(data.componenti) ? data.componenti : [];
+        document.getElementById("guided-compat").textContent = data.compatibilita || "Verifica socket e wattaggio.";
+        renderGuidedBuild();
+      } catch (err) {
+        guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Errore: ' + err.message + '. Verifica che <code>node server.js</code> sia attivo.</td></tr>';
+      } finally {
+        btnGenerateBuild.disabled = false;
+        btnGenerateBuild.textContent = "⚡ Genera Build con Gemini";
+      }
+    });
+
+    document.getElementById("btn-reset-guided").addEventListener("click", () => {
+      guidedBudgetInput.value = APP_CONFIG.guidedDefaults.budget;
+      guidedGoalSelect.value = APP_CONFIG.guidedDefaults.goal;
+      guidedPrefsInput.value = APP_CONFIG.guidedDefaults.prefs;
+      guidedComponents = [];
+      guidedTitle = "";
+      guidedSummary.style.display = "none";
+      guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Filtri azzerati. Imposta budget e preferenze e clicca su <strong>Genera Build con Gemini</strong>.</td></tr>';
+    });
+
+    document.getElementById("btn-copy-guided").addEventListener("click", () => {
+      if (!guidedComponents.length) return showNotice("Genera prima una build guidata.");
+      const total = guidedComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
+      const lines = [
+        "BUILD PC: " + guidedTitle,
+        ...guidedComponents.map(c => "- " + c.categoria + ": " + c.modello + " (" + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + ")"),
+        "TOTALE: " + formatEuro(total)
+      ];
+      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
+      showNotice("Lista della build guidata copiata negli appunti!");
+    });
+
+    // --- MACRO-SEZIONE 2: WIZARD MANUALE A FISARMONICA ---
+    let activeStepIndex = 0;
+    let selectedBuild = {};
+    let draftInputs = {};
+
+    const wizardListEl = document.getElementById("wizard-list");
+    const manualBudgetInput = document.getElementById("manual-budget");
+
+    function getActiveSocket() {
+      return selectedBuild.CPU ? (selectedBuild.CPU.socket || null) : null;
+    }
+
+    function getActiveRamType() {
+      if (selectedBuild.MOBO && selectedBuild.MOBO.ram) return selectedBuild.MOBO.ram;
+      if (selectedBuild.CPU && selectedBuild.CPU.ram && selectedBuild.CPU.ram !== "DDR4/DDR5") return selectedBuild.CPU.ram;
+      return null;
+    }
+
+    function getFilteredItemsForStep(stepKey, searchQuery) {
+      let items = CATALOG[stepKey] || [];
+      const socket = getActiveSocket();
+      const ramType = getActiveRamType();
+
+      if (stepKey === "MOBO" && socket) {
+        items = items.filter(it => it.socket === socket);
+      }
+      if (stepKey === "RAM" && ramType) {
+        items = items.filter(it => it.ram === ramType);
+      }
+
+      const q = (searchQuery || "").trim().toLowerCase();
+      if (q) {
+        items = items.filter(it => (it.name + " " + (it.spec || "")).toLowerCase().includes(q));
+      }
+      return items;
+    }
+
+    function updateManualSummary() {
+      const keys = Object.keys(selectedBuild);
+      const total = keys.reduce((acc, k) => acc + (Number(selectedBuild[k] && selectedBuild[k].price) || 0), 0);
+      document.getElementById("manual-total").textContent = formatEuro(total);
+      document.getElementById("manual-progress").textContent = keys.length + " / " + WIZARD_STEPS.length + " componenti scelti";
+
+      const socket = getActiveSocket();
+      const ram = getActiveRamType() || (selectedBuild.CPU ? selectedBuild.CPU.ram : "") || "Da definire";
+      document.getElementById("platform-socket-badge").textContent = "Socket: " + (socket || "Da scegliere");
+      document.getElementById("platform-ram-badge").textContent = "RAM: " + ram;
+
+      const budget = Number(manualBudgetInput.value) || 0;
+      const statusEl = document.getElementById("manual-budget-status");
+      if (keys.length === 0) {
+        statusEl.textContent = "Scegli la CPU nello Step 1 per iniziare";
+      } else if (budget > 0) {
+        const diff = budget - total;
+        statusEl.innerHTML = diff >= 0
+          ? '<span class="badge badge-ok">Margine residuo: ' + formatEuro(diff) + '</span>'
+          : '<span class="badge badge-warn">Fuori budget di ' + formatEuro(Math.abs(diff)) + '</span>';
+      }
+    }
+
+    function renderCatalogItemsHtml(key, items, selectedName) {
+      if (!items.length) {
+        return '<div style="padding:14px; font-size:13px; color:var(--muted);">Nessun modello trovato nel catalogo per questa ricerca. Puoi comunque confermare il nome che hai scritto sopra.</div>';
+      }
+
+      return items.map(it => {
+        const isSelected = selectedName === it.name ? "selected" : "";
+        return (
+          '<div class="catalog-item ' + isSelected + '" ' +
+            'data-key="' + key + '" ' +
+            'data-name="' + escapeAttr(it.name) + '" ' +
+            'data-price="' + (it.price || 0) + '" ' +
+            'data-socket="' + escapeAttr(it.socket) + '" ' +
+            'data-ram="' + escapeAttr(it.ram) + '" ' +
+            'data-spec="' + escapeAttr(it.spec) + '">' +
+            '<div>' +
+              '<div class="catalog-item-name">' + it.name + '</div>' +
+              '<div class="catalog-item-spec">' + (it.spec || "") + '</div>' +
+            '</div>' +
+            '<div class="catalog-item-price">~' + formatEuro(it.price) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function renderStepBodyHtml(step, idx, draft, filteredItems) {
+      let filterBadge = "";
+      if (step.key === "MOBO" && getActiveSocket()) {
+        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-plat">Filtro attivo: solo schede madri ' + getActiveSocket() + '</span></div>';
+      } else if (step.key === "RAM" && getActiveRamType()) {
+        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-cat">Filtro attivo: solo memorie ' + getActiveRamType() + '</span></div>';
+      }
+
+      const prevBtn = idx > 0
+        ? '<button class="btn-secondary btn-prev-step" data-idx="' + idx + '" type="button">← Indietro</button>'
+        : "";
+      const confirmLabel = idx < WIZARD_STEPS.length - 1
+        ? "✅ Conferma & Vai allo Step " + (idx + 2)
+        : "✅ Completa Build";
+
+      return (
+        '<div class="step-body">' +
+          filterBadge +
+          '<div class="search-picker-grid">' +
+            '<div class="field">' +
+              '<label>Cerca o scrivi modello ' + step.title + '</label>' +
+              '<input type="text" class="wizard-search-input" data-key="' + step.key + '" value="' + escapeAttr(draft.query) + '" placeholder="' + escapeAttr(step.placeholder) + '" />' +
+            '</div>' +
+            '<div class="field">' +
+              '<label>Prezzo (€)</label>' +
+              '<input type="number" class="wizard-price-input" data-key="' + step.key + '" value="' + (draft.price || 0) + '" min="0" step="1" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="catalog-results" id="results-' + step.key + '">' +
+            renderCatalogItemsHtml(step.key, filteredItems, draft.name) +
+          '</div>' +
+          '<div class="step-footer">' +
+            '<div class="store-actions">' + buildHardwareLinks(draft.name || draft.query) + '</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              prevBtn +
+              '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta step</button>' +
+              '<button class="btn-secondary btn-skip-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">⏭️ Già in possesso</button>' +
+              '<button class="btn-build btn-confirm-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">' + confirmLabel + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderWizard() {
+      wizardListEl.innerHTML = WIZARD_STEPS.map((step, idx) => {
+        const chosen = selectedBuild[step.key];
+        const isActive = idx === activeStepIndex;
+        const isCompleted = Boolean(chosen) && !isActive;
+        const isLocked = idx > 0 && !selectedBuild.CPU && !isActive && !chosen;
+
+        const stateClass = isActive ? "active" : (isCompleted ? "completed" : (isLocked ? "locked" : ""));
+        const draft = draftInputs[step.key] || {
+          query: (chosen && !chosen.skipped) ? chosen.name : "",
+          name: (chosen && !chosen.skipped) ? chosen.name : "",
+          price: (chosen && !chosen.skipped) ? chosen.price : 0,
+          socket: chosen ? (chosen.socket || "") : "",
+          ram: chosen ? (chosen.ram || "") : "",
+          spec: chosen ? (chosen.spec || "") : ""
+        };
+
+        const filteredItems = isActive ? getFilteredItemsForStep(step.key, draft.query) : [];
+        const summaryHtml = chosen
+          ? '<div class="step-chosen-summary">' + (chosen.skipped ? '⏭️ Già in possesso (saltato)' : (chosen.name + ' • ' + formatEuro(chosen.price))) + '</div>'
+          : '<div style="font-size:12px; color:var(--muted);">' + (isLocked ? "Completa prima lo Step 1 (CPU)" : "In attesa di selezione") + '</div>';
+
+        const storeHtml = (chosen && !chosen.skipped) ? '<div class="store-actions">' + buildHardwareLinks(chosen.name) + '</div>' : "";
+        const editBtnHtml = (!isActive && !isLocked)
+          ? '<button class="btn-secondary btn-edit-step" data-idx="' + idx + '" type="button">' + (chosen ? "✏️ Modifica" : "Apri Step") + '</button>'
+          : "";
+        const resetSingleHtml = (!isActive && chosen)
+          ? '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>'
+          : "";
+
+        return (
+          '<div class="wizard-step ' + stateClass + '" data-step-idx="' + idx + '">' +
+            '<div class="step-header">' +
+              '<div class="step-header-left">' +
+                '<span class="step-num">' + (isCompleted ? "✓" : (idx + 1)) + '</span>' +
+                '<div>' +
+                  '<div class="step-title">Step ' + (idx + 1) + ' — ' + step.title + '</div>' +
+                  summaryHtml +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+                storeHtml +
+                editBtnHtml +
+                resetSingleHtml +
+              '</div>' +
+            '</div>' +
+            (isActive ? renderStepBodyHtml(step, idx, draft, filteredItems) : "") +
+          '</div>'
+        );
+      }).join("");
+
+      bindWizardEvents();
+      updateManualSummary();
+    }
+
+    function attachCatalogItemClicks() {
+      document.querySelectorAll(".catalog-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const key = el.dataset.key;
+          draftInputs[key] = {
+            query: el.dataset.name,
+            name: el.dataset.name,
+            price: Number(el.dataset.price) || 0,
+            socket: el.dataset.socket || "",
+            ram: el.dataset.ram || "",
+            spec: el.dataset.spec || ""
+          };
+          const searchInp = document.querySelector('.wizard-search-input[data-key="' + key + '"]');
+          const priceInp = document.querySelector('.wizard-price-input[data-key="' + key + '"]');
+          if (searchInp) searchInp.value = el.dataset.name;
+          if (priceInp) priceInp.value = Number(el.dataset.price) || 0;
+          updateResultsListOnly(key);
+        });
+      });
+    }
+
+    function updateResultsListOnly(key) {
+      const container = document.getElementById("results-" + key);
+      if (!container) return;
+      const draft = draftInputs[key] || { query: "", name: "" };
+      const items = getFilteredItemsForStep(key, draft.query);
+      container.innerHTML = renderCatalogItemsHtml(key, items, draft.name);
+      attachCatalogItemClicks();
+    }
+
+    function bindWizardEvents() {
+      document.querySelectorAll(".btn-edit-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStepIndex = Number(btn.dataset.idx);
+          renderWizard();
+        });
+      });
+
+      document.querySelectorAll(".btn-prev-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStepIndex = Math.max(0, Number(btn.dataset.idx) - 1);
+          renderWizard();
+        });
+      });
+
+      document.querySelectorAll(".wizard-search-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const key = inp.dataset.key;
+          const prev = draftInputs[key] || {};
+          draftInputs[key] = Object.assign({}, prev, { query: inp.value, name: inp.value });
+          updateResultsListOnly(key);
+        });
+      });
+
+      document.querySelectorAll(".wizard-price-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const key = inp.dataset.key;
+          const prev = draftInputs[key] || {};
+          draftInputs[key] = Object.assign({}, prev, { price: Number(inp.value) || 0 });
+        });
+      });
+
+      attachCatalogItemClicks();
+
+      document.querySelectorAll(".btn-reset-single-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const key = btn.dataset.key;
+
+          delete selectedBuild[key];
+          delete draftInputs[key];
+
+          if (key === "CPU") {
+            delete selectedBuild.MOBO;
+            delete selectedBuild.RAM;
+            delete draftInputs.MOBO;
+            delete draftInputs.RAM;
+          }
+
+          activeStepIndex = idx;
+          renderWizard();
+          showNotice("Step " + (idx + 1) + " (" + WIZARD_STEPS[idx].title + ") resettato.");
+        });
+      });
+
+      document.querySelectorAll(".btn-skip-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const key = btn.dataset.key;
+
+          selectedBuild[key] = {
+            name: "Già in possesso",
+            price: 0,
+            skipped: true,
+            socket: "",
+            ram: "",
+            spec: ""
+          };
+
+          if (idx < WIZARD_STEPS.length - 1) {
+            activeStepIndex = idx + 1;
+          } else {
+            activeStepIndex = -1;
+            showNotice("Build manuale completata! Ora puoi salvarla o copiarla negli appunti.");
+          }
+          renderWizard();
+        });
+      });
+
+      document.querySelectorAll(".btn-confirm-step").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const key = btn.dataset.key;
+          const searchInp = document.querySelector('.wizard-search-input[data-key="' + key + '"]');
+          const priceInp = document.querySelector('.wizard-price-input[data-key="' + key + '"]');
+          const draft = draftInputs[key] || {};
+          const finalName = ((searchInp ? searchInp.value : "") || draft.name || "").trim();
+
+          if (!finalName) {
+            showNotice("Seleziona o scrivi un componente per " + WIZARD_STEPS[idx].title + " prima di proseguire.");
+            if (searchInp) searchInp.focus();
+            return;
+          }
+
+          if (key === "CPU" && selectedBuild.CPU && selectedBuild.CPU.socket && draft.socket && selectedBuild.CPU.socket !== draft.socket) {
+            delete selectedBuild.MOBO;
+            delete selectedBuild.RAM;
+            delete draftInputs.MOBO;
+            delete draftInputs.RAM;
+          }
+
+          selectedBuild[key] = {
+            name: finalName,
+            price: Number(priceInp ? priceInp.value : 0) || 0,
+            skipped: false,
+            socket: draft.socket || "",
+            ram: draft.ram || "",
+            spec: draft.spec || ""
+          };
+
+          if (idx < WIZARD_STEPS.length - 1) {
+            activeStepIndex = idx + 1;
+          } else {
+            activeStepIndex = -1;
+            showNotice("Build manuale completata! Ora puoi salvarla o copiarla negli appunti.");
+          }
+          renderWizard();
+        });
+      });
+    }
+
+    // FINESTRA MODALE RIEPILOGO
+    const summaryModal = document.getElementById("summary-modal");
+    const summaryModalBody = document.getElementById("summary-modal-body");
+    const summaryModalTotal = document.getElementById("summary-modal-total");
+
+    function openSummaryModal() {
+      const isGuided = sectionGuided.classList.contains("active");
+      const modalTitleEl = document.getElementById("summary-modal-title");
+
+      if (isGuided) {
+        modalTitleEl.textContent = "📋 Riepilogo Build Guidata";
+        if (!guidedComponents.length) {
+          summaryModalBody.innerHTML = '<div class="status-msg">Nessuna build generata. Clicca su <strong>Genera Build con Gemini</strong> per iniziare.</div>';
+          summaryModalTotal.textContent = formatEuro(0);
+        } else {
+          let total = 0;
+          summaryModalBody.innerHTML = guidedComponents.map(c => {
+            total += Number(c.prezzo_numero) || 0;
+            return (
+              '<div class="summary-row">' +
+                '<div>' +
+                  '<span class="badge badge-cat" style="margin-bottom:4px;">' + (c.categoria || "Componente") + '</span>' +
+                  '<div style="font-weight:700; font-size:15px;">' + (c.modello || "N/D") + '</div>' +
+                  '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + (c.specifiche || "") + '</div>' +
+                '</div>' +
+                '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</div>' +
+              '</div>'
+            );
+          }).join("");
+          summaryModalTotal.textContent = formatEuro(total);
+        }
+      } else {
+        modalTitleEl.textContent = "📋 Riepilogo Build Manuale";
+        const selectedSteps = WIZARD_STEPS.filter(s => selectedBuild[s.key]);
+        if (!selectedSteps.length) {
+          summaryModalBody.innerHTML = '<div class="status-msg">Nessun componente ancora selezionato. Inizia dallo Step 1 (CPU).</div>';
+          summaryModalTotal.textContent = formatEuro(0);
+        } else {
+          let total = 0;
+          summaryModalBody.innerHTML = selectedSteps.map(s => {
+            const it = selectedBuild[s.key];
+            total += Number(it.price) || 0;
+            const specText = it.skipped ? "Componente già in possesso (escluso dal totale)" : (it.spec || "Componente personalizzato");
+            const priceText = it.skipped ? "0,00 €" : formatEuro(it.price);
+
+            return (
+              '<div class="summary-row">' +
+                '<div>' +
+                  '<span class="badge badge-cat" style="margin-bottom:4px;">' + s.title + '</span>' +
+                  '<div style="font-weight:700; font-size:15px;">' + it.name + '</div>' +
+                  '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + specText + '</div>' +
+                '</div>' +
+                '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + priceText + '</div>' +
+              '</div>'
+            );
+          }).join("");
+          summaryModalTotal.textContent = formatEuro(total);
+        }
+      }
+
+      summaryModal.classList.add("open");
+    }
+
+    document.getElementById("btn-open-summary").addEventListener("click", openSummaryModal);
+    document.getElementById("btn-close-summary").addEventListener("click", () => summaryModal.classList.remove("open"));
+    summaryModal.addEventListener("click", e => {
+      if (e.target === summaryModal) summaryModal.classList.remove("open");
+    });
+    document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
+      const isGuided = sectionGuided.classList.contains("active");
+      document.getElementById(isGuided ? "btn-copy-guided" : "btn-copy-manual").click();
+    });
+
+    manualBudgetInput.addEventListener("input", updateManualSummary);
+
+    document.getElementById("btn-save-manual").addEventListener("click", () => {
+      localStorage.setItem(APP_CONFIG.manualBuildStorageKey, JSON.stringify({
+        budget: Number(manualBudgetInput.value) || 1200,
+        selectedBuild: selectedBuild
+      }));
+      showNotice("Build manuale salvata nel browser!");
+    });
+
+    document.getElementById("btn-copy-manual").addEventListener("click", () => {
+      const rows = WIZARD_STEPS.filter(s => selectedBuild[s.key]).map(s => {
+        const it = selectedBuild[s.key];
+        return "- " + s.title + ": " + it.name + (it.skipped ? " (Già in possesso)" : " (" + formatEuro(it.price) + ")");
+      });
+      if (!rows.length) return showNotice("Scegli almeno un componente prima di copiare.");
+      const total = WIZARD_STEPS.reduce((a, s) => a + (Number(selectedBuild[s.key] && selectedBuild[s.key].price) || 0), 0);
+      if (navigator.clipboard) navigator.clipboard.writeText("BUILD PC MANUALE\n" + rows.join("\n") + "\nTOTALE: " + formatEuro(total));
+      showNotice("Build manuale copiata negli appunti!");
+    });
+
+    document.getElementById("btn-reset-manual").addEventListener("click", () => {
+      selectedBuild = {};
+      draftInputs = {};
+      activeStepIndex = 0;
+      renderWizard();
+      showNotice("Build manuale azzerata.");
+    });
+
+    const saved = localStorage.getItem(APP_CONFIG.manualBuildStorageKey);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.budget) manualBudgetInput.value = parsed.budget;
+        if (parsed.selectedBuild) selectedBuild = parsed.selectedBuild;
+        const firstEmpty = WIZARD_STEPS.findIndex(s => !selectedBuild[s.key]);
+        activeStepIndex = firstEmpty === -1 ? -1 : firstEmpty;
+      } catch (e) {}
+    }
+
+    renderWizard();
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+  </script>
+  <script src="quota.js"></script>
+</body>
+</html>
