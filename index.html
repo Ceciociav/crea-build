@@ -75,25 +75,34 @@
     .top-bar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 20px;
-      flex-wrap: wrap;
     }
 
     .brand-left {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      height: 140px;
+      height: 156px;
       width: auto;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
-    }  
+    }
+
+    .top-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-left: auto;
+    }
 
     .datetime-label {
       font-size: 13px;
@@ -107,11 +116,33 @@
       box-shadow: var(--shadow);
     }
 
+    /* Data e ora discrete in alto a destra, visibili al passaggio del mouse */
+    .datetime-ghost {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      opacity: 0.25;
+      transition: opacity 0.2s ease;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .datetime-ghost:hover,
+    .datetime-ghost:focus {
+      opacity: 1;
+    }
+
     .utility-toolbar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
     .tool-action {
@@ -125,15 +156,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 18px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -141,7 +172,7 @@
 
     .tool-btn:hover,
     .tool-btn:focus-visible {
-      transform: translateY(-3px) scale(1.03);
+      transform: translateY(-2px);
       background: var(--surface-hover);
       border-color: var(--primary);
       box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
@@ -178,7 +209,8 @@
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip,
+    .datetime-label:hover + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
@@ -193,31 +225,19 @@
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .pill {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
     h1 {
-      margin: 0 0 10px 0;
-      font-size: 36px;
+      margin: 0 0 12px 0;
+      font-size: 32px;
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     .lead {
       margin: 0;
       color: var(--muted);
       font-size: 16px;
-      line-height: 1.5;
-      max-width: 680px;
+      line-height: 1.55;
+      max-width: 780px;
     }
 
     .nav-grid {
@@ -387,72 +407,6 @@
       background: var(--primary-hover);
       transform: translateY(-1px);
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 720px;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      overflow: hidden;
-    }
-
-    .modal-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .modal-header h2 { margin: 0; font-size: 20px; }
-
-    .modal-body {
-      padding: 18px 22px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-    }
-
-    .modal-footer {
-      padding: 16px 22px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--card);
-    }
   </style>
 </head>
 <body>
@@ -460,50 +414,52 @@
     <header class="top-bar">
       <div class="brand-left">
         <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo Home CREA BUILD" />
-        <div class="datetime-label" id="live-datetime" aria-live="polite"></div>
-        <div class="datetime-label" data-quota-badge>⚡ Ricerche IA...</div>
+        <div class="tool-action">
+          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
+          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+        </div>
       </div>
 
-      <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
-        <div class="tool-action">
-          <button class="tool-btn" id="btn-theme" type="button" aria-describedby="tip-theme">
-            <span id="theme-icon">🌙</span>
-            <span id="theme-label">Modalità Scura</span>
-          </button>
-          <span class="tool-tooltip" id="tip-theme" role="tooltip">Passa tra tema chiaro e tema scuro</span>
-        </div>
+      <div class="top-right-stack">
+        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
 
-        <div class="tool-action">
-          <a class="tool-btn" href="login.html" aria-describedby="tip-login">
-            <span>👤</span>
-            <span data-profile-label>Accedi</span>
-          </a>
-          <span class="tool-tooltip" id="tip-login" role="tooltip">Gestisci profilo e ricerche IA (3-10-30)</span>
-        </div>
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
+              <span id="theme-icon">🌙</span>
+            </button>
+            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
+          </div>
 
-        <div class="tool-action">
-          <button class="tool-btn" id="btn-support" type="button" aria-describedby="tip-support">
-            <span>🛟</span>
-            <span>Assistenza</span>
-          </button>
-          <span class="tool-tooltip" id="tip-support" role="tooltip">Apre la sezione di aiuto e supporto</span>
-        </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Accedi</span>
+          </div>
 
-        <div class="tool-action">
-          <button class="tool-btn danger" id="btn-close" type="button" aria-describedby="tip-close">
-            <span>✕</span>
-            <span>Chiudi</span>
-          </button>
-          <span class="tool-tooltip" id="tip-close" role="tooltip">Chiede conferma prima di chiudere la finestra</span>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-support" type="button" aria-label="Assistenza" aria-describedby="tip-support">
+              <span>🛟</span>
+            </button>
+            <span class="tool-tooltip" id="tip-support" role="tooltip">Assistenza</span>
+          </div>
+
+          <div class="tool-action">
+            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
+              <span>✕</span>
+            </button>
+            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
+          </div>
         </div>
       </div>
     </header>
 
     <section class="hero">
-      <div class="pill">Centro di Controllo</div>
-      <h1>CREA BUILD</h1>
+      <h1>Trova i giochi ai migliori prezzi o assembla la tua build PC</h1>
       <p class="lead">
-        Scegli cosa fare: esplora i giochi PC con filtri e verifica diretta sullo store, oppure passa alla sezione per configurare la tua build.
+        Usa il motore di ricerca con <strong>intelligenza artificiale</strong> per esplorare giochi su tutte le piattaforme con <strong>prezzi, descrizioni, offerte e filtri</strong>, oppure entra nella suite <strong>CREA BUILD</strong> per verificare la compatibilità dei componenti, stimare i prezzi e configurare il tuo PC passo passo.
       </p>
     </section>
 
@@ -512,7 +468,7 @@
         <div>
           <h2>CERCA GIOCHI</h2>
           <p>
-            Cerca titoli con Gemini, filtra per piattaforma, categoria e demo gratuita, ordina per prezzo o punteggio e apri la pagina dello store con un clic.
+            Cerca titoli con l'IA su tutte le piattaforme, confronta prezzi e descrizioni, filtra per categoria o demo gratuita, ordina per costo o valutazione e vai subito allo store ufficiale.
           </p>
         </div>
         <a class="btn btn-primary" id="link-giochi" href="giochi.html">🎮 CERCA GIOCHI</a>
@@ -522,7 +478,7 @@
         <div>
           <h2>CREA BUILD</h2>
           <p>
-            Sezione dedicata alla scelta dei componenti e alla configurazione del PC per giocare ai titoli che ti interessano.
+            Configura il tuo PC in modalità guidata o manuale, controlla componenti e compatibilità, tieni d'occhio i prezzi e ottieni una build pronta all'uso.
           </p>
         </div>
         <button class="btn btn-build" id="btn-build" type="button">🛠️ CREA BUILD</button>
@@ -550,7 +506,6 @@
   </div>
 
   <script>
-    // Configurazione centralizzata per aggiungere o modificare rotte, store e messaggi senza toccare la logica
     const APP_CONFIG = {
       themeStorageKey: "creabuild_theme_mode",
       routes: {
@@ -581,7 +536,7 @@
     const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
-    const themeLabel = document.getElementById("theme-label");
+    
     
     const supportBtn = document.getElementById("btn-support");
     const closeBtn = document.getElementById("btn-close");
@@ -616,6 +571,8 @@
       `).join("");
     }
 
+    const themeTooltip = document.getElementById("tip-theme");
+
     function showNotice(text) {
       noticeBox.textContent = text;
       noticeBox.style.display = "block";
@@ -625,7 +582,9 @@
       const isDark = mode === "dark";
       document.body.classList.toggle("dark-theme", isDark);
       themeIcon.textContent = isDark ? "☀️" : "🌙";
-      themeLabel.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      if (themeTooltip) {
+        themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      }
       localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
     }
 
@@ -633,8 +592,6 @@
       const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
       applyTheme(nextMode);
     });
-
-    
 
     supportBtn.addEventListener("click", () => {
       window.location.href = APP_CONFIG.routes.assistenza;
