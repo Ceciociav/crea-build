@@ -1,5 +1,6 @@
 (function () {
   const API_BASE = "https://crea-build-server.onrender.com";
+  const DONATION_URL = "https://paypal.me/VCiavarella446";
 
   const KEYS = {
     welcome: "creabuild_welcome_choice_v1",
@@ -73,6 +74,38 @@
     return headers;
   }
 
+  function syncSupporterButtons(q) {
+    const isSupporter = q.role === "supporter";
+    const hideOnThisPage = skipWelcomePages.includes(page);
+
+    document.querySelectorAll("[data-quota-badge]").forEach(badge => {
+      let btn = badge.parentElement ? badge.parentElement.querySelector(".cb-supporter-pill") : null;
+
+      if (isSupporter || hideOnThisPage) {
+        if (btn) btn.remove();
+        return;
+      }
+
+      if (!btn) {
+        btn = document.createElement("a");
+        btn.className = "cb-supporter-pill";
+        btn.href = DONATION_URL;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
+        badge.insertAdjacentElement("afterend", btn);
+      }
+
+      if (q.remaining <= 0) {
+        btn.textContent = "⭐ Sblocca 30 Token";
+        btn.classList.add("is-empty");
+      } else {
+        btn.textContent = "☕ Supporter";
+        btn.classList.remove("is-empty");
+      }
+    });
+  }
+
   function updateUI() {
     const user = getUser();
     const q = getCachedQuota();
@@ -85,6 +118,8 @@
     document.querySelectorAll("[data-profile-label]").forEach(el => {
       el.textContent = user ? user.nickname : "Accedi";
     });
+
+    syncSupporterButtons(q);
   }
 
   async function apiCall(path, { method = "GET", body = null } = {}) {
@@ -116,6 +151,7 @@
 
   window.CreaBuildQuota = {
     API_BASE,
+    DONATION_URL,
     getAuthHeaders,
     getUser,
     getStatus: getCachedQuota,
@@ -196,20 +232,47 @@
     syncWithServer();
   }
 })();
-// Adattamento automatico per schermi smartphone (Mobile Responsive)
-  const mobileStyle = document.createElement("style");
-  mobileStyle.textContent = `
-    @media (max-width: 640px) {
-      body { padding: 12px !important; }
-      .brand-logo { height: 80px !important; }
-      .top-bar { gap: 12px !important; }
-      .utility-toolbar { width: 100%; gap: 8px !important; }
-      .tool-btn { min-height: 40px !important; padding: 8px 12px !important; font-size: 13px !important; }
-      .tool-tooltip, #btn-close { display: none !important; }
-      .card, .hero, .nav-card { padding: 16px !important; }
-      h1 { font-size: 24px !important; }
-      .google-search-input { min-width: 0 !important; max-width: 100% !important; }
-      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    }
-  `;
-  document.head.appendChild(mobileStyle);
+
+// Stili globali pulsante Supporter + Mobile Responsive
+const mobileStyle = document.createElement("style");
+mobileStyle.textContent = `
+  .cb-supporter-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-left: 8px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .cb-supporter-pill:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .cb-supporter-pill.is-empty {
+    background: linear-gradient(135deg, #ef4444, #f59e0b);
+    box-shadow: 0 2px 12px rgba(239, 68, 68, 0.45);
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px !important; }
+    .brand-logo { height: 80px !important; }
+    .top-bar { gap: 12px !important; }
+    .utility-toolbar { width: 100%; gap: 8px !important; }
+    .tool-btn { min-height: 40px !important; padding: 8px 12px !important; font-size: 13px !important; }
+    .tool-tooltip, #btn-close { display: none !important; }
+    .card, .hero, .nav-card { padding: 16px !important; }
+    h1 { font-size: 24px !important; }
+    .google-search-input { min-width: 0 !important; max-width: 100% !important; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cb-supporter-pill { margin-left: 0; margin-top: 6px; }
+  }
+`;
+document.head.appendChild(mobileStyle);

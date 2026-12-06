@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CREA BUILD — Configuratore PC</title>
+  <title>CiavIA — Crea Build PC</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -76,11 +79,11 @@
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .top-bar {
@@ -99,7 +102,7 @@
     }
 
     .brand-logo {
-      height: 156px;
+      height: 140px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -143,9 +146,7 @@
     }
 
     .datetime-ghost:hover,
-    .datetime-ghost:focus {
-      opacity: 1;
-    }
+    .datetime-ghost:focus { opacity: 1; }
 
     .utility-toolbar {
       display: flex;
@@ -160,6 +161,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .tool-btn {
@@ -226,13 +228,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-
     .notice {
       background: var(--primary-soft);
       border: 1px solid var(--border);
@@ -259,21 +254,6 @@
       flex-wrap: wrap;
     }
 
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     h1 {
       margin: 0 0 6px 0;
       font-size: 28px;
@@ -284,6 +264,7 @@
       margin: 0;
       color: var(--muted);
       font-size: 15px;
+      line-height: 1.5;
     }
 
     .mode-switcher {
@@ -309,16 +290,8 @@
     .mode-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
     .mode-tab.active { border-color: var(--primary); background: var(--primary-soft); }
 
-    .mode-tab-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .mode-tab-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .mode-tab-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .mode-tab-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
     .macro-section { display: none; flex-direction: column; gap: 18px; }
     .macro-section.active { display: flex; }
@@ -479,11 +452,11 @@
     }
     .btn-store:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-    /* WIZARD A FISARMONICA */
+    /* WIZARD A FISARMONICA PULITO E LEGGIBILE */
     .wizard-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .wizard-step {
@@ -492,88 +465,108 @@
       border-radius: 16px;
       box-shadow: var(--shadow);
       overflow: hidden;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .wizard-step.active {
       border: 2px solid var(--build-btn);
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.14);
     }
     .wizard-step.completed {
-      border-color: var(--green-text);
+      border-left: 5px solid var(--green-text);
     }
     .wizard-step.locked {
-      opacity: 0.65;
+      opacity: 0.6;
     }
 
     .step-header {
-      padding: 16px 20px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
       background: var(--card);
+    }
+
+    .wizard-step:not(.locked) .step-header {
+      cursor: pointer;
+    }
+    .wizard-step:not(.locked) .step-header:hover {
+      background: var(--surface-subtle);
     }
 
     .step-header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
     }
 
     .step-num {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       background: var(--surface-hover);
       color: var(--muted);
+      flex-shrink: 0;
     }
     .wizard-step.active .step-num { background: var(--build-btn); color: #fff; }
     .wizard-step.completed .step-num { background: var(--green-text); color: #fff; }
 
-    .step-title { font-size: 16px; font-weight: 800; }
+    .step-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
     .step-chosen-summary {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--primary);
     }
 
-    .step-body {
-      padding: 0 20px 20px 20px;
-      border-top: 1px solid var(--border);
-      display: none;
+    .step-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .wizard-step.active .step-body {
-      display: block;
-      padding-top: 18px;
+
+    .step-chevron {
+      font-size: 16px;
+      color: var(--muted);
+      margin-left: 6px;
+      user-select: none;
+    }
+
+    .step-body {
+      padding: 20px 22px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
     }
 
     .search-picker-grid {
       display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: 1fr 150px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
     @media (max-width: 720px) {
       .search-picker-grid { grid-template-columns: 1fr; }
     }
 
     .catalog-results {
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--surface-subtle);
-      margin-bottom: 14px;
+      background: var(--card);
+      margin-bottom: 16px;
     }
 
     .catalog-item {
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -590,7 +583,7 @@
     }
 
     .catalog-item-name { font-weight: 700; font-size: 14px; }
-    .catalog-item-spec { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .catalog-item-spec { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .catalog-item-price { font-weight: 800; font-size: 14px; white-space: nowrap; }
 
     .step-footer {
@@ -599,6 +592,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     /* FINESTRA MODALE RIEPILOGO */
@@ -672,9 +667,10 @@
   </style>
 </head>
 <body>
-  <header class="top-bar">
+  <div class="container">
+    <header class="top-bar">
       <div class="brand-left">
-        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CREA BUILD" />
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CiavIA" />
         <div class="tool-action">
           <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
           <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
@@ -847,7 +843,7 @@
     </section>
   </div>
 
-  <!-- FINESTRA RIEPILOGO BUILD MANUALE -->
+  <!-- FINESTRA RIEPILOGO -->
   <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -865,7 +861,6 @@
     </div>
   </div>
 
-  <!-- Carica il catalogo separato dei componenti -->
   <script src="catalogo.js"></script>
   <script>
     const APP_CONFIG = {
@@ -878,11 +873,12 @@
         prefs: "Build equilibrata, silenziosa, piattaforma aggiornata"
       },
       messages: {
-        confirmClose: "Vuoi davvero chiudere CREA BUILD?",
-        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente.",
-        supportSoon: "La pagina di Assistenza sarà collegata qui quando creeremo il modulo dedicato."
+        confirmClose: "Vuoi davvero chiudere CiavIA?",
+        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
       }
     };
+
+    const SAFE_CATALOG = window.HARDWARE_CATALOG || {};
 
     const WIZARD_STEPS = [
       { key: "CPU", title: "Processore (CPU)", placeholder: "Digita es. Ryzen, Intel, 5600, 7800X3D, i5..." },
@@ -901,18 +897,6 @@
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
-    function updateDateTime() {
-      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      });
-    }
-
-    function showNotice(text) {
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-    }
-
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark-theme", isDark);
@@ -921,6 +905,24 @@
         themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
       }
       localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+    }
+
+    // Applica subito il tema salvato (prima di tutto il resto)
+    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    function showNotice(text) {
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
     }
 
     themeBtn.addEventListener("click", () => {
@@ -941,7 +943,7 @@
     }
 
     function escapeAttr(str) {
-      return String(str || "").replace(/"/g, "&" + "quot;");
+      return String(str || "").replaceAll('"', '"');
     }
 
     function buildHardwareLinks(query) {
@@ -1012,7 +1014,6 @@
     }
 
     btnGenerateBuild.addEventListener("click", async () => {
-      // Controllo soglia giornaliera (3 / 10 / 30)
       if (window.CreaBuildQuota) {
         const status = window.CreaBuildQuota.getStatus();
         if (status.remaining <= 0) {
@@ -1026,25 +1027,25 @@
       guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Sto preparando i componenti compatibili con Gemini...</td></tr>';
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/build", {
-        method: "POST",
-        headers: window.CreaBuildQuota.getAuthHeaders(),
-        body: JSON.stringify({
-          budget: Number(guidedBudgetInput.value) || 1200,
-          obiettivo: guidedGoalSelect.value,
-          preferenze: guidedPrefsInput.value.trim()
-        })
-      });
+          method: "POST",
+          headers: window.CreaBuildQuota.getAuthHeaders(),
+          body: JSON.stringify({
+            budget: Number(guidedBudgetInput.value) || 1200,
+            obiettivo: guidedGoalSelect.value,
+            preferenze: guidedPrefsInput.value.trim()
+          })
+        });
         const data = await res.json();
         if (window.CreaBuildQuota && data._quota) {
-        window.CreaBuildQuota.applyServerQuota(data._quota);
-      }
+          window.CreaBuildQuota.applyServerQuota(data._quota);
+        }
 
         guidedTitle = data.titolo_build || "Build PC Consigliata";
         guidedComponents = Array.isArray(data.componenti) ? data.componenti : [];
         document.getElementById("guided-compat").textContent = data.compatibilita || "Verifica socket e wattaggio.";
         renderGuidedBuild();
       } catch (err) {
-        guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Errore: ' + err.message + '. Verifica che <code>node server.js</code> sia attivo.</td></tr>';
+        guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Errore: ' + err.message + '.</td></tr>';
       } finally {
         btnGenerateBuild.disabled = false;
         btnGenerateBuild.textContent = "⚡ Genera Build con Gemini";
@@ -1092,7 +1093,7 @@
     }
 
     function getFilteredItemsForStep(stepKey, searchQuery) {
-      let items = CATALOG[stepKey] || [];
+      let items = SAFE_CATALOG[stepKey] || [];
       const socket = getActiveSocket();
       const ramType = getActiveRamType();
 
@@ -1135,7 +1136,7 @@
 
     function renderCatalogItemsHtml(key, items, selectedName) {
       if (!items.length) {
-        return '<div style="padding:14px; font-size:13px; color:var(--muted);">Nessun modello trovato nel catalogo per questa ricerca. Puoi comunque confermare il nome che hai scritto sopra.</div>';
+        return '<div style="padding:14px; font-size:13px; color:var(--muted);">Nessun modello trovato nel catalogo per questa ricerca. Puoi comunque scrivere e confermare il modello sopra.</div>';
       }
 
       return items.map(it => {
@@ -1161,16 +1162,16 @@
     function renderStepBodyHtml(step, idx, draft, filteredItems) {
       let filterBadge = "";
       if (step.key === "MOBO" && getActiveSocket()) {
-        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-plat">Filtro attivo: solo schede madri ' + getActiveSocket() + '</span></div>';
+        filterBadge = '<div style="margin-bottom:12px;"><span class="badge badge-plat">Filtro attivo: solo schede madri ' + getActiveSocket() + '</span></div>';
       } else if (step.key === "RAM" && getActiveRamType()) {
-        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-cat">Filtro attivo: solo memorie ' + getActiveRamType() + '</span></div>';
+        filterBadge = '<div style="margin-bottom:12px;"><span class="badge badge-cat">Filtro attivo: solo memorie ' + getActiveRamType() + '</span></div>';
       }
 
       const prevBtn = idx > 0
         ? '<button class="btn-secondary btn-prev-step" data-idx="' + idx + '" type="button">← Indietro</button>'
         : "";
       const confirmLabel = idx < WIZARD_STEPS.length - 1
-        ? "✅ Conferma & Vai allo Step " + (idx + 2)
+        ? "✅ Conferma & Step " + (idx + 2)
         : "✅ Completa Build";
 
       return (
@@ -1193,7 +1194,7 @@
             '<div class="store-actions">' + buildHardwareLinks(draft.name || draft.query) + '</div>' +
             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
               prevBtn +
-              '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta step</button>' +
+              '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>' +
               '<button class="btn-secondary btn-skip-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">⏭️ Già in possesso</button>' +
               '<button class="btn-build btn-confirm-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">' + confirmLabel + '</button>' +
             '</div>' +
@@ -1222,19 +1223,14 @@
         const filteredItems = isActive ? getFilteredItemsForStep(step.key, draft.query) : [];
         const summaryHtml = chosen
           ? '<div class="step-chosen-summary">' + (chosen.skipped ? '⏭️ Già in possesso (saltato)' : (chosen.name + ' • ' + formatEuro(chosen.price))) + '</div>'
-          : '<div style="font-size:12px; color:var(--muted);">' + (isLocked ? "Completa prima lo Step 1 (CPU)" : "In attesa di selezione") + '</div>';
+          : '<div style="font-size:12.5px; color:var(--muted);">' + (isLocked ? "Completa prima lo Step 1 (CPU)" : "Clicca per espandere e scegliere") + '</div>';
 
         const storeHtml = (chosen && !chosen.skipped) ? '<div class="store-actions">' + buildHardwareLinks(chosen.name) + '</div>' : "";
-        const editBtnHtml = (!isActive && !isLocked)
-          ? '<button class="btn-secondary btn-edit-step" data-idx="' + idx + '" type="button">' + (chosen ? "✏️ Modifica" : "Apri Step") + '</button>'
-          : "";
-        const resetSingleHtml = (!isActive && chosen)
-          ? '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>'
-          : "";
+        const chevron = isLocked ? "🔒" : (isActive ? "▾" : "▸");
 
         return (
           '<div class="wizard-step ' + stateClass + '" data-step-idx="' + idx + '">' +
-            '<div class="step-header">' +
+            '<div class="step-header" data-toggle-idx="' + idx + '" data-locked="' + isLocked + '">' +
               '<div class="step-header-left">' +
                 '<span class="step-num">' + (isCompleted ? "✓" : (idx + 1)) + '</span>' +
                 '<div>' +
@@ -1242,10 +1238,9 @@
                   summaryHtml +
                 '</div>' +
               '</div>' +
-              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<div class="step-header-right">' +
                 storeHtml +
-                editBtnHtml +
-                resetSingleHtml +
+                '<span class="step-chevron">' + chevron + '</span>' +
               '</div>' +
             '</div>' +
             (isActive ? renderStepBodyHtml(step, idx, draft, filteredItems) : "") +
@@ -1288,9 +1283,13 @@
     }
 
     function bindWizardEvents() {
-      document.querySelectorAll(".btn-edit-step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeStepIndex = Number(btn.dataset.idx);
+      // Espandi / comprimi cliccando l'intestazione dello step
+      document.querySelectorAll(".step-header").forEach(hdr => {
+        hdr.addEventListener("click", (e) => {
+          if (e.target.closest("a") || e.target.closest("button")) return;
+          if (hdr.dataset.locked === "true") return;
+          const idx = Number(hdr.dataset.toggleIdx);
+          activeStepIndex = (activeStepIndex === idx) ? -1 : idx;
           renderWizard();
         });
       });
@@ -1522,9 +1521,6 @@
     }
 
     renderWizard();
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
   </script>
   <script src="quota.js"></script>
 </body>

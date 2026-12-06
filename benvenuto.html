@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuto in CREA BUILD</title>
+  <title>Benvenuto in CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -152,7 +155,6 @@
       margin-bottom: 0;
     }
 
-    /* Tooltip modello Gemini al passaggio del mouse */
     .ai-badge {
       position: relative;
       display: inline-block;
@@ -211,10 +213,7 @@
       position: relative;
     }
 
-    .tier-card.selectable {
-      cursor: pointer;
-    }
-
+    .tier-card.selectable { cursor: pointer; }
     .tier-card.selectable:hover {
       border-color: var(--primary);
       background: var(--surface-hover);
@@ -245,10 +244,7 @@
       gap: 8px;
     }
 
-    .tier-title {
-      font-weight: 800;
-      font-size: 15px;
-    }
+    .tier-title { font-weight: 800; font-size: 15px; }
 
     .radio-dot {
       width: 18px;
@@ -261,10 +257,7 @@
       flex-shrink: 0;
     }
 
-    .tier-card.selected .radio-dot {
-      border-color: var(--primary);
-    }
-
+    .tier-card.selected .radio-dot { border-color: var(--primary); }
     .tier-card.selected .radio-dot::after {
       content: "";
       width: 10px;
@@ -273,20 +266,10 @@
       background: var(--primary);
     }
 
-    .tier-card.supporter.selected .radio-dot {
-      border-color: var(--donate-btn);
-    }
+    .tier-card.supporter.selected .radio-dot { border-color: var(--donate-btn); }
+    .tier-card.supporter.selected .radio-dot::after { background: var(--donate-btn); }
 
-    .tier-card.supporter.selected .radio-dot::after {
-      background: var(--donate-btn);
-    }
-
-    .tier-number {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
+    .tier-number { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
     .tier-card.selected .tier-number { color: var(--primary); }
     .tier-card.supporter .tier-number { color: var(--amber-text); }
 
@@ -302,6 +285,45 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.45;
+    }
+
+    /* Box opzionale aggiunta icona sul dispositivo */
+    .install-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+    }
+
+    .install-box-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .install-box-text strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .install-box-text span {
+      color: var(--muted);
+    }
+
+    .install-help {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+      display: none;
     }
 
     .privacy-box {
@@ -376,7 +398,7 @@
 <body>
   <main class="wrapper">
     <div class="top-utility">
-      <div class="badge">Prima Configurazione — CREA BUILD</div>
+      <div class="badge">Prima Configurazione — CiavIA</div>
       <div class="toolbar">
         <button class="tool-btn" id="btn-theme" type="button" title="Cambia tema" aria-label="Cambia tema">
           <span id="theme-icon">🌙</span>
@@ -385,11 +407,11 @@
     </div>
 
     <section class="hero">
-      <img class="hero-logo" src="Assets/welcome.webp" alt="Mascotte Benvenuto CREA BUILD" />
+      <img class="hero-logo" src="Assets/welcome.webp" alt="Mascotte Benvenuto CiavIA" />
       <div class="hero-text">
-        <h1>Configura il tuo PC e scopri i migliori prezzi in pochi secondi</h1>
+        <h1>Benvenuto in CiavIA: la tua intelligenza artificiale pronta all'uso</h1>
         <p class="subtitle">
-          <strong>CREA BUILD</strong> ti offre <strong>token gratuiti</strong> per effettuare ricerche mirate guidate dall'<span class="ai-badge" tabindex="0" data-model="Modello: Gemini 2.5 Flash">intelligenza artificiale Gemini</span>: trova le offerte più convenienti per i tuoi giochi preferiti oppure genera una configurazione PC completa con <strong>prezzi aggiornati</strong> e link diretti agli store.
+          <strong>CiavIA</strong> ti offre <strong>token gratuiti</strong> per effettuare ricerche mirate guidate dall'<span class="ai-badge" tabindex="0" data-model="Modello: Gemini 2.5 Flash">intelligenza artificiale Gemini</span>: trova giochi ai migliori prezzi, configura il tuo PC e accedi ai nuovi strumenti IA in arrivo.
         </p>
         <p class="subtitle">
           Per entrare e iniziare subito, <strong>scegli una delle 3 modalità</strong> qui sotto:
@@ -403,9 +425,9 @@
           <span class="tier-title">👤 Accesso Ospite</span>
           <span class="radio-dot"></span>
         </div>
-        <div class="tier-number">3 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <div class="tier-number">3 <span class="tier-unit">token IA / giorno</span></div>
         <p class="tier-desc">
-          Nessuna registrazione richiesta. Ideale per provare subito l'app con 3 token gratuiti al giorno powered by Gemini (oltre alla Build Manuale sempre illimitata).
+          Nessuna registrazione richiesta. Ideale per provare subito CiavIA con 3 token gratuiti al giorno (oltre alla Build Manuale sempre illimitata).
         </p>
       </div>
 
@@ -414,9 +436,9 @@
           <span class="tier-title">✅ Profilo Gratuito</span>
           <span class="radio-dot"></span>
         </div>
-        <div class="tier-number">10 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <div class="tier-number">10 <span class="tier-unit">token IA / giorno</span></div>
         <p class="tier-desc">
-          Registrati gratis in 30 secondi e passa subito a 10 token gratuiti al giorno per ricerche su giochi e build PC con Gemini.
+          Registrati gratis in 30 secondi e passa subito a 10 token gratuiti al giorno per tutte le sezioni di CiavIA.
         </p>
       </div>
 
@@ -425,23 +447,33 @@
           <span class="tier-title">☕ Profilo Supporter</span>
           <span class="radio-dot"></span>
         </div>
-        <div class="tier-number">30 <span class="tier-unit">ricerche IA / giorno</span></div>
+        <div class="tier-number">30 <span class="tier-unit">token IA / giorno</span></div>
         <p class="tier-desc">
-          Pensato per chi vuole supportare il progetto: si attiva dopo la registrazione gratuita (sistema di donazione e attivazione in arrivo tramite Assistenza) per sbloccare fino a 30 ricerche IA al giorno.
+          Supporta il progetto con una donazione libera su PayPal e sblocca fino a 30 token IA al giorno sul tuo account.
         </p>
       </div>
+    </section>
+
+    <!-- COLLEGAMENTO DIRETTO SU DISPOSITIVO -->
+    <section class="install-box" id="install-box">
+      <div class="install-box-text">
+        <strong>📲 Vuoi l'icona di CiavIA sul telefono o sul PC?</strong>
+        <span>Aggiungi il collegamento diretto sulla schermata Home o sul desktop per aprirla in un tocco (potrai farlo anche in seguito da Assistenza).</span>
+      </div>
+      <button class="btn btn-secondary" id="btn-install-app" type="button">📲 Aggiungi icona</button>
+      <div class="install-help" id="install-help"></div>
     </section>
 
     <label class="privacy-box">
       <input type="checkbox" id="chk-privacy" />
       <span>
-        Ho letto e compreso l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: i dati minimi (o il codice anonimo ospite) servono solo al funzionamento dell'app, al conteggio delle ricerche e alle statistiche interne dello sviluppatore. Nessun dato viene mai venduto a terzi.
+        Ho letto e compreso l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: i dati minimi (o il codice anonimo ospite) servono solo al funzionamento dell'app, al conteggio dei token e alle statistiche interne dello sviluppatore. Nessun dato viene mai venduto a terzi.
       </span>
     </label>
 
     <footer class="actions">
       <a class="btn btn-secondary" id="btn-back-assistenza" href="assistenza.html" style="display: none;">← Torna ad Assistenza</a>
-      <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma scelta e Avvia CREA BUILD →</button>
+      <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma scelta e Avvia CiavIA →</button>
     </footer>
   </main>
 
@@ -453,6 +485,7 @@
     };
 
     let selectedMode = null;
+    let deferredPrompt = null;
 
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
@@ -460,6 +493,48 @@
     const optRegister = document.getElementById("opt-register");
     const optSupporter = document.getElementById("opt-supporter");
     const chkPrivacy = document.getElementById("chk-privacy");
+    const installBox = document.getElementById("install-box");
+    const installBtn = document.getElementById("btn-install-app");
+    const installHelp = document.getElementById("install-help");
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone && installBox) {
+      installBox.style.display = "none";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      if (installBox) installBox.style.display = "none";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          installBox.style.display = "none";
+        }
+        return;
+      }
+
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      installHelp.style.display = "block";
+      if (isIOS) {
+        installHelp.innerHTML = "<strong>Su iPhone / iPad (Safari):</strong> tocca l'icona <strong>Condividi ⬆️</strong> in basso, scorri e scegli <strong>Aggiungi alla schermata Home</strong>.";
+      } else {
+        installHelp.innerHTML = "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong> o icona nella barra indirizzi) e scegli <strong>Installa CiavIA</strong> oppure <strong>Aggiungi a schermata Home</strong>.";
+      }
+    });
 
     function applyTheme(mode) {
       const isDark = mode === "dark";
@@ -499,7 +574,7 @@
 
     document.getElementById("btn-confirm-start").addEventListener("click", () => {
       if (!selectedMode) {
-        alert("Per avviare CREA BUILD devi prima scegliere una delle 3 modalità qui sopra.");
+        alert("Per avviare CiavIA devi prima scegliere una delle 3 modalità qui sopra.");
         return;
       }
       if (!chkPrivacy.checked) {

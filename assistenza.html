@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASSISTENZA & IMPOSTAZIONI — CREA BUILD</title>
+  <title>ASSISTENZA & IMPOSTAZIONI — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -336,6 +339,33 @@
       line-height: 1.4;
     }
 
+    .install-help {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+      display: none;
+    }
+
+    .uninstall-guide {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .uninstall-guide strong {
+      color: var(--text);
+    }
+
     .switch {
       position: relative;
       display: inline-block;
@@ -559,6 +589,48 @@
       .section-switcher { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
     }
+
+    .install-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .install-wrap.is-installed {
+      cursor: not-allowed;
+    }
+
+    .install-wrap.is-installed button {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.4);
+    }
+
+    .install-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--text);
+      color: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 30;
+    }
+
+    .install-wrap.is-installed:hover .install-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
   </style>
 </head>
 <body>
@@ -612,7 +684,7 @@
 
     <div class="card">
       <h1>Centro Guida, Impostazioni & Assistenza</h1>
-      <p class="subtitle">Scegli una delle 3 sezioni qui sotto per leggere come funziona l'app, gestire le preferenze o inviare una segnalazione.</p>
+      <p class="subtitle">Scegli una delle 3 sezioni qui sotto per leggere come funziona CiavIA, gestire le preferenze o inviare una segnalazione.</p>
     </div>
 
     <!-- 3 TASTI DI SCELTA -->
@@ -624,12 +696,12 @@
 
       <button class="section-tab" id="tab-impostazioni" type="button" role="tab" aria-selected="false">
         <div class="section-tab-title">⚙️ 2. Impostazioni</div>
-        <div class="section-tab-desc">Stato rete, aggiornamenti, privacy e ripristino rapido.</div>
+        <div class="section-tab-desc">Icona app, stato rete, aggiornamenti, privacy e ripristino.</div>
       </button>
 
       <button class="section-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">
         <div class="section-tab-title">🛟 3. Assistenza</div>
-        <div class="section-tab-desc">Invia una segnalazione o supporta lo sviluppo dell'app.</div>
+        <div class="section-tab-desc">Invia una segnalazione o supporta lo sviluppo di CiavIA.</div>
       </button>
     </div>
 
@@ -646,7 +718,7 @@
           <div class="tier-box">
             <div class="tier-title">👤 Ospite</div>
             <div class="tier-count">3 token / giorno</div>
-            <div class="tier-desc">Nessuna registrazione richiesta. Ideale per provare subito l'app.</div>
+            <div class="tier-desc">Nessuna registrazione richiesta. Ideale per provare subito CiavIA.</div>
           </div>
           <div class="tier-box">
             <div class="tier-title">✅ Registrato (Gratis)</div>
@@ -686,7 +758,7 @@
           </details>
 
           <details>
-            <summary>Devo registrarmi per usare CREA BUILD?</summary>
+            <summary>Devo registrarmi per usare CiavIA?</summary>
             <div class="faq-body">
               No, la registrazione è facoltativa. Da ospite hai 3 token IA al giorno e accesso completo alla Build Manuale. Registrandoti gratis sali a 10 token al giorno.
             </div>
@@ -712,6 +784,29 @@
           <p class="subtitle" id="update-status-desc">
             Nuovi componenti hardware e miglioramenti vengono rilasciati periodicamente senza bisogno di registrazione.
           </p>
+        </div>
+      </div>
+
+      <!-- GESTIONE ICONA PWA (INSTALLA / COME RIMUOVERE) -->
+      <div class="card">
+        <h2>📲 App su Dispositivo (Icona & Rimozione)</h2>
+        <div id="pwa-installed-badge" class="status-pill status-ok" style="display: none;">● App installata su questo dispositivo</div>
+        <p class="subtitle" id="pwa-desc">
+          Aggiungi l'icona di <strong>CiavIA</strong> sulla schermata Home del telefono o sul desktop del PC per aprirla in un tocco come una vera app.
+        </p>
+
+        <div class="btn-row" id="pwa-install-row">
+          <div class="install-wrap" id="install-wrap">
+            <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona su dispositivo</button>
+            <span class="install-tooltip" role="tooltip">App già installata sul dispositivo</span>
+          </div>
+        </div>
+        <div class="install-help" id="install-help"></div>
+
+        <div class="uninstall-guide">
+          <strong>Come rimuovere l'icona o disinstallare CiavIA:</strong><br />
+          • <strong>Su PC (Edge / Chrome):</strong> apri CiavIA, clicca i tre puntini <strong>⋯</strong> nella barra in alto della finestra e scegli <strong>Disinstalla CiavIA</strong> (oppure vai su <code>edge://apps</code> / <code>chrome://apps</code>).<br />
+          • <strong>Su Smartphone (Android / iPhone):</strong> tieni premuta l'icona di CiavIA sulla schermata Home e tocca <strong>Rimuovi</strong> o <strong>Disinstalla</strong>.
         </div>
       </div>
 
@@ -781,7 +876,7 @@
       <div class="card donate-card">
         <h2>☕ Supporta lo Sviluppatore</h2>
         <p class="subtitle">
-          CREA BUILD è un progetto indipendente e gratuito. Se l'app ti è stata utile per trovare un gioco o assemblare il tuo PC, puoi offrire un caffè simbolico per supportare i futuri aggiornamenti e il mantenimento del servizio.
+          CiavIA è un progetto indipendente e gratuito. Se l'app ti è stata utile per trovare un gioco o assemblare il tuo PC, puoi offrire un caffè simbolico per supportare i futuri aggiornamenti e il mantenimento del servizio.
         </p>
         <div class="btn-row">
           <button class="btn-donate" id="btn-donate" type="button">☕ Offri un caffè (Donazione libera)</button>
@@ -797,10 +892,10 @@
       manualBuildStorageKey: "creabuild_wizard_saved_v2",
       updateNotifyStorageKey: "creabuild_notify_updates",
       updateCheckUrl: "",
-      donationUrl: "",
+      donationUrl: "https://paypal.me/VCiavarella446",
       routes: { home: "index.html" },
       messages: {
-        confirmClose: "Vuoi davvero chiudere CREA BUILD?",
+        confirmClose: "Vuoi davvero chiudere CiavIA?",
         closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
       }
     };
@@ -816,6 +911,74 @@
     const btnCheckUpdates = document.getElementById("btn-check-updates");
     const updateStatusDesc = document.getElementById("update-status-desc");
 
+    // PWA INSTALLA / RIMOZIONE
+    const PWA_KEY = "ciavia_pwa_installed_v1";
+    let deferredPrompt = null;
+    const pwaInstalledBadge = document.getElementById("pwa-installed-badge");
+    const installWrap = document.getElementById("install-wrap");
+    const btnInstallApp = document.getElementById("btn-install-app");
+    const installHelp = document.getElementById("install-help");
+
+    function setInstalledState(installed) {
+      if (pwaInstalledBadge) pwaInstalledBadge.style.display = installed ? "inline-flex" : "none";
+      if (installWrap) installWrap.classList.toggle("is-installed", installed);
+      if (btnInstallApp) {
+        btnInstallApp.disabled = installed;
+        btnInstallApp.textContent = installed ? "✅ App già installata" : "📲 Aggiungi icona su dispositivo";
+      }
+      if (installed) {
+        localStorage.setItem(PWA_KEY, "1");
+        if (installHelp) installHelp.style.display = "none";
+      } else {
+        localStorage.removeItem(PWA_KEY);
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone || localStorage.getItem(PWA_KEY) === "1") {
+      setInstalledState(true);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Se il browser propone l'installazione, l'app non è (più) installata
+      setInstalledState(false);
+    });
+
+    window.addEventListener("appinstalled", () => {
+      setInstalledState(true);
+      showNotice("CiavIA è stata aggiunta al tuo dispositivo!");
+    });
+
+    if (btnInstallApp) {
+      btnInstallApp.addEventListener("click", async () => {
+        if (btnInstallApp.disabled) return;
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (choice && choice.outcome === "accepted") {
+            setInstalledState(true);
+          }
+          return;
+        }
+
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        installHelp.style.display = "block";
+        if (isIOS) {
+          installHelp.innerHTML = "<strong>Su iPhone / iPad (Safari):</strong> tocca l'icona <strong>Condividi ⬆️</strong> in basso, scorri e scegli <strong>Aggiungi alla schermata Home</strong>.";
+        } else {
+          installHelp.innerHTML = "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong> o icona nella barra indirizzi) e scegli <strong>Installa CiavIA</strong> oppure <strong>Aggiungi a schermata Home</strong>.";
+        }
+      });
+    }
+    
     document.getElementById("link-home").href = APP_CONFIG.routes.home;
     document.getElementById("app-version-badge").textContent = "Versione " + APP_CONFIG.version;
 
@@ -842,7 +1005,7 @@
       }
       localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
     }
-
+    
     // SWITCHER 3 SEZIONI (Guida / Impostazioni / Assistenza)
     const tabs = [
       { btn: document.getElementById("tab-guida"), panel: document.getElementById("panel-guida") },
@@ -914,7 +1077,7 @@
           }
         } else {
           updateStatusDesc.textContent = "L'app è aggiornata all'ultima versione (" + APP_CONFIG.version + ").";
-          showNotice("CREA BUILD è già aggiornato all'ultima versione.");
+          showNotice("CiavIA è già aggiornata all'ultima versione.");
         }
       } catch (err) {
         showNotice("Impossibile verificare gli aggiornamenti in questo momento. Riprova più tardi.");

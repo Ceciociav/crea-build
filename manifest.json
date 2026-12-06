@@ -1,15 +1,20 @@
 {
-  "name": "CREA BUILD",
-  "short_name": "CREA BUILD",
+  "name": "CiavIA",
+  "short_name": "CiavIA",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f8fb",
   "theme_color": "#3b5bfd",
   "icons": [
     {
-      "src": "Assets/doctor_bike.webp",
+      "src": "Assets/app_icon.png",
       "sizes": "512x512",
-      "type": "image/webp"
+      "type": "image/png"
+    },
+    {
+      "src": "Assets/app_icon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon"
     }
   ]
 }
