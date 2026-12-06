@@ -291,9 +291,16 @@ document.head.appendChild(mobileStyle);
         padding: 14px !important;
       }
       .top-bar {
-        flex-direction: column !important;
+        flex-direction: column-reverse !important;
         align-items: center !important;
         gap: 12px !important;
+      }
+      .top-right-stack {
+        margin-left: 0 !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 8px !important;
+        flex-direction: column-reverse !important;
       }
       .brand-left {
         align-items: center !important;
@@ -301,12 +308,6 @@ document.head.appendChild(mobileStyle);
       }
       .brand-logo {
         height: 96px !important;
-      }
-      .top-right-stack {
-        margin-left: 0 !important;
-        align-items: center !important;
-        width: 100% !important;
-        gap: 8px !important;
       }
       .datetime-ghost {
         opacity: 0.75 !important;
