@@ -1013,7 +1013,20 @@
       )).join("");
     }
 
-    try {
+    btnGenerateBuild.addEventListener("click", async () => {
+      if (window.CreaBuildQuota) {
+        const status = window.CreaBuildQuota.getStatus();
+        if (status.remaining <= 0) {
+          guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Hai esaurito le ' + status.limit + ' ricerche IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altre!</td></tr>';
+          return;
+        }
+      }
+
+      btnGenerateBuild.disabled = true;
+      btnGenerateBuild.textContent = "⏳ Generazione build...";
+      guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Sto preparando i componenti compatibili con Gemini...</td></tr>';
+
+      try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/build", {
           method: "POST",
           headers: window.CreaBuildQuota.getAuthHeaders(),
@@ -1051,6 +1064,7 @@
         btnGenerateBuild.disabled = false;
         btnGenerateBuild.textContent = "⚡ Genera Build con Gemini";
       }
+    });
 
     document.getElementById("btn-reset-guided").addEventListener("click", () => {
       guidedBudgetInput.value = APP_CONFIG.guidedDefaults.budget;
