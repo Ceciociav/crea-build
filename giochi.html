@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CERCA GIOCHI — Catalogo & Confronto</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
 
   <style>
     :root {
@@ -805,7 +808,7 @@
         assistenza: "assistenza.html"
       },
       messages: {
-        confirmClose: "Vuoi davvero chiudere CREA BUILD?",
+        confirmClose: "Vuoi davvero chiudere CiavaIA?",
         closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
       }
     };
@@ -1056,13 +1059,19 @@
           body: JSON.stringify({ query })
         });
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (window.CreaBuildQuota && data._quota) {
           window.CreaBuildQuota.applyServerQuota(data._quota);
         }
 
-        if (window.CreaBuildQuota) {
-          window.CreaBuildQuota.consumeSearch();
+        if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
+          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
+          tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:var(--amber-text);font-weight:600;">${msg}</td></tr>`;
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(data.errore || "Errore durante la ricerca. Riprova.");
         }
 
         allGames = Array.isArray(data.giochi) ? data.giochi : [];
@@ -1070,7 +1079,7 @@
         populateDropdowns(allGames);
         renderTable();
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ${err.message}. Verifica che il server sia attivo.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ${err.message}</td></tr>`;
       } finally {
         btnSearch.disabled = false;
         btnSearch.textContent = "🔍 Cerca con Gemini";

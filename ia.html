@@ -263,6 +263,57 @@
     .mode-tab-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
     .mode-tab-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
+    /* BARRA MODELLO AVANZATO (SUPPORTER) */
+    .pro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .pro-bar-info {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .pro-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pro-toggle-btn:hover { border-color: var(--primary); }
+    .pro-toggle-btn.active {
+      background: linear-gradient(135deg, #3b5bfd, #6366f1);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.28);
+    }
+    .pro-toggle-btn.locked {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: transparent;
+    }
+    .model-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: auto;
+    }
+
     .mode-panel { display: none; flex-direction: column; gap: 16px; }
     .mode-panel.active { display: flex; }
 
@@ -316,7 +367,9 @@
 
     .msg-actions {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
+      gap: 10px;
       margin-top: 8px;
     }
 
@@ -518,6 +571,16 @@
       </button>
     </div>
 
+    <!-- BARRA MODELLO AVANZATO (SUPPORTER) -->
+    <div class="pro-bar">
+      <div class="pro-bar-info" id="pro-bar-desc">
+        ⚡ <strong>Gestione automatica attiva:</strong> CiavIA sceglie il modello più veloce e stabile per la tua richiesta.
+      </div>
+      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">
+        🔒 Modello Avanzato (Supporter)
+      </button>
+    </div>
+
     <!-- MODALITÀ 1: CHAT CONTINUA -->
     <section class="card mode-panel active" id="panel-chat">
       <div class="chat-box" id="chat-box">
@@ -592,8 +655,13 @@
     const btnCopyQuick = document.getElementById("btn-copy-quick");
     const quickResult = document.getElementById("quick-result");
 
+    const btnProToggle = document.getElementById("btn-pro-toggle");
+    const proBarDesc = document.getElementById("pro-bar-desc");
+
     let chatHistory = []; // [{ role: "user"|"model", text: "..." }]
     let lastQuickAnswer = "";
+    let useProModel = false;
+    let proRemaining = 10;
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -623,6 +691,49 @@
       }
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
+
+    function syncProToggleUI() {
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
+      const isSupporter = status.role === "supporter";
+
+      if (!isSupporter) {
+        useProModel = false;
+        btnProToggle.className = "pro-toggle-btn locked";
+        btnProToggle.textContent = "🔒 Modello Avanzato (Supporter)";
+        proBarDesc.innerHTML = "⚡ <strong>Gestione automatica attiva.</strong> Passa a <strong>Supporter</strong> per avere 30 token/giorno e 10 risposte con Modello Avanzato.";
+        return;
+      }
+
+      if (proRemaining <= 0) {
+        useProModel = false;
+        btnProToggle.className = "pro-toggle-btn";
+        btnProToggle.textContent = "🧠 Modello Avanzato (0/10 oggi)";
+        proBarDesc.innerHTML = "✅ Hai usato tutti i 10 gettoni Avanzati di oggi. Continui comunque con i modelli veloci automatici.";
+        return;
+      }
+
+      btnProToggle.className = "pro-toggle-btn" + (useProModel ? " active" : "");
+      btnProToggle.textContent = useProModel
+        ? `🧠 Modello Avanzato ATTIVO (${proRemaining}/10)`
+        : `🧠 Usa Modello Avanzato (${proRemaining}/10)`;
+      proBarDesc.innerHTML = useProModel
+        ? "🧠 <strong>Modello Avanzato attivo:</strong> ideale per ragionamenti lunghi, analisi e risposte più ricche."
+        : "⚡ <strong>Gestione automatica attiva:</strong> attiva il Modello Avanzato quando vuoi una risposta più approfondita.";
+    }
+
+    btnProToggle.addEventListener("click", () => {
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
+      if (status.role !== "supporter") {
+        showNotice("⭐ Il Modello Avanzato (10 utilizzi/giorno + 30 token totali) è riservato ai Supporter! Vai nella pagina Assistenza o clicca ☕ Supporter in alto per sbloccarlo.", "warn");
+        return;
+      }
+      if (proRemaining <= 0) {
+        showNotice("Hai già usato i 10 utilizzi del Modello Avanzato di oggi. Torneranno disponibili domani!", "warn");
+        return;
+      }
+      useProModel = !useProModel;
+      syncProToggleUI();
+    });
 
     function switchMode(mode) {
       const isChat = mode === "chat";
@@ -656,7 +767,7 @@
       });
     });
 
-    function appendChatMessage(role, text) {
+    function appendChatMessage(role, text, modelloUsato = "") {
       if (chatEmpty) chatEmpty.style.display = "none";
       const div = document.createElement("div");
       div.className = "msg " + (role === "user" ? "user" : "ai");
@@ -665,6 +776,12 @@
       if (role !== "user") {
         const actions = document.createElement("div");
         actions.className = "msg-actions";
+        if (modelloUsato) {
+          const tag = document.createElement("span");
+          tag.className = "model-tag";
+          tag.textContent = `⚙️ ${modelloUsato}`;
+          actions.appendChild(tag);
+        }
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "btn-copy-mini";
@@ -682,7 +799,7 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    async function callIaEndpoint(prompt, history) {
+    async function callIaEndpoint(prompt, history, mode = "chat") {
       if (!window.CreaBuildQuota) {
         throw new Error("Sistema token non caricato. Ricarica la pagina.");
       }
@@ -694,13 +811,17 @@
       const res = await fetch(window.CreaBuildQuota.API_BASE + "/ia", {
         method: "POST",
         headers: window.CreaBuildQuota.getAuthHeaders(),
-        body: JSON.stringify({ prompt, history })
+        body: JSON.stringify({ prompt, history, mode, usePro: useProModel })
       });
 
       const data = await res.json().catch(() => ({}));
 
       if (window.CreaBuildQuota && data._quota) {
         window.CreaBuildQuota.applyServerQuota(data._quota);
+      }
+      if (data._proQuota && typeof data._proQuota.remaining === "number") {
+        proRemaining = data._proQuota.remaining;
+        syncProToggleUI();
       }
 
       if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
@@ -713,7 +834,10 @@
         throw new Error(data.errore || "Errore durante la richiesta all'IA. Riprova.");
       }
 
-      return data.risposta || "Nessuna risposta ricevuta.";
+      return {
+        text: data.risposta || "Nessuna risposta ricevuta.",
+        modelloUsato: data.modelloUsato || ""
+      };
     }
 
     // INVIO CHAT
@@ -726,12 +850,12 @@
       btnSendChat.textContent = "⏳ CiavIA sta scrivendo...";
       try {
         const recentHistory = chatHistory.slice(-(MAX_EXCHANGES * 2));
-        const reply = await callIaEndpoint(text, recentHistory);
+        const resIa = await callIaEndpoint(text, recentHistory, "chat");
 
         appendChatMessage("user", text);
-        appendChatMessage("model", reply);
+        appendChatMessage("model", resIa.text, resIa.modelloUsato);
 
-        chatHistory.push({ role: "user", text }, { role: "model", text: reply });
+        chatHistory.push({ role: "user", text }, { role: "model", text: resIa.text });
         if (chatHistory.length > MAX_EXCHANGES * 2) {
           chatHistory = chatHistory.slice(-(MAX_EXCHANGES * 2));
         }
@@ -766,9 +890,9 @@
       btnSendQuick.disabled = true;
       btnSendQuick.textContent = "⏳ Elaborazione...";
       try {
-        const reply = await callIaEndpoint(text, []);
-        lastQuickAnswer = reply;
-        quickResult.textContent = reply;
+        const resIa = await callIaEndpoint(text, [], "quick");
+        lastQuickAnswer = resIa.text;
+        quickResult.textContent = resIa.text + (resIa.modelloUsato ? `\n\n— ⚙️ ${resIa.modelloUsato}` : "");
         quickResult.style.display = "block";
         btnCopyQuick.style.display = "inline-flex";
       } catch (err) {
@@ -801,6 +925,8 @@
     setInterval(updateDateTime, 1000);
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     updateChatCounter();
+    syncProToggleUI();
+    setTimeout(syncProToggleUI, 1200);
   </script>
 </body>
 </html>
