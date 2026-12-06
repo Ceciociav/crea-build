@@ -276,3 +276,50 @@ mobileStyle.textContent = `
   }
 `;
 document.head.appendChild(mobileStyle);
+// Adattamento automatico layout su smartphone e finestre PC strette
+(function injectResponsiveLayout() {
+  if (document.getElementById("ciavia-responsive-style")) return;
+  const style = document.createElement("style");
+  style.id = "ciavia-responsive-style";
+  style.textContent = `
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 14px !important;
+      }
+      .top-bar {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+      .brand-left {
+        align-items: center !important;
+        width: 100% !important;
+      }
+      .brand-logo {
+        height: 96px !important;
+      }
+      .top-right-stack {
+        margin-left: 0 !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+      .datetime-ghost {
+        opacity: 0.75 !important;
+        font-size: 11.5px !important;
+        white-space: normal !important;
+        text-align: center !important;
+      }
+      .utility-toolbar {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();

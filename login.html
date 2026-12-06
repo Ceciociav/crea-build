@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACCEDI / PROFILO — CREA BUILD</title>
+  <title>ACCEDI / PROFILO — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -60,7 +63,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -237,21 +240,6 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: var(--shadow);
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
     }
 
     h1 { margin: 0 0 6px 0; font-size: 28px; letter-spacing: -0.02em; }
@@ -442,18 +430,13 @@
     .helper-link a:hover { text-decoration: underline; }
 
     .hidden { display: none !important; }
-  @media (max-width: 768px) {
-      body { padding: 14px; }
-      .top-bar { gap: 12px; }
-      .brand-logo { height: 120px; }
-      .utility-toolbar { gap: 6px; flex-wrap: wrap; }
-    }  
   </style>
 </head>
 <body>
-  <header class="top-bar">
+  <div class="container">
+    <header class="top-bar">
       <div class="brand-left">
-        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CREA BUILD" />
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
         <div class="tool-action">
           <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
           <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
@@ -498,8 +481,8 @@
     <div class="notice" id="notice-box"></div>
 
     <div class="card">
-      <h1>Profilo Utente</h1>
-      <p class="subtitle">
+      <h1 id="page-title">Profilo Utente</h1>
+      <p class="subtitle" id="page-subtitle">
         Accedi o registrati gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).
       </p>
     </div>
@@ -559,7 +542,7 @@
 
     <!-- SEZIONE LOGGATO: PROFILO -->
     <div class="card hidden" id="profile-card">
-      <h2>👤 Il tuo Profilo</h2>
+      <h2>👤 Stato del tuo Profilo</h2>
       <div class="profile-grid">
         <div class="profile-item">
           <div class="profile-label">Nickname</div>
@@ -574,7 +557,7 @@
           <div class="profile-value" id="profile-role-value">-</div>
         </div>
         <div class="profile-item">
-          <div class="profile-label">Ricerche IA Oggi</div>
+          <div class="profile-label">Token Rimasti Oggi</div>
           <div class="profile-value" id="profile-quota-value">-</div>
         </div>
         <div class="profile-item">
@@ -623,12 +606,16 @@
 
   <script src="quota.js"></script>
   <script>
+    const THEME_KEY = "creabuild_theme_mode";
+
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
+    const pageTitle = document.getElementById("page-title");
+    const pageSubtitle = document.getElementById("page-subtitle");
     const authCard = document.getElementById("auth-card");
     const profileCard = document.getElementById("profile-card");
     const tabLogin = document.getElementById("tab-login");
@@ -637,6 +624,7 @@
     const formRegister = document.getElementById("form-register");
 
     function updateDateTime() {
+      if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
         hour: "2-digit", minute: "2-digit", second: "2-digit"
@@ -682,11 +670,15 @@
       const quota = window.CreaBuildQuota.getStatus();
 
       if (!user) {
+        pageTitle.textContent = "Profilo Utente";
+        pageSubtitle.innerHTML = 'Accedi o registrati gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).';
         authCard.classList.remove("hidden");
         profileCard.classList.add("hidden");
         return;
       }
 
+      pageTitle.textContent = "Ciao, " + (user.nickname || "Utente") + " 👋";
+      pageSubtitle.textContent = "Sei connesso al tuo account CiavIA. Qui puoi controllare il tuo piano, i token rimasti e gestire la sicurezza del profilo.";
       authCard.classList.add("hidden");
       profileCard.classList.remove("hidden");
 
@@ -695,7 +687,7 @@
       document.getElementById("profile-role-value").textContent =
         user.ruolo === "supporter" ? "⭐ Supporter (30/giorno)" : "👤 Registrato (10/giorno)";
       document.getElementById("profile-quota-value").textContent =
-        `${quota.remaining} rimaste su ${quota.limit}`;
+        `${quota.remaining} rimasti su ${quota.limit}`;
       document.getElementById("profile-region-value").textContent = user.regione || "Non indicata";
       document.getElementById("profile-lastlogin-value").textContent = user.ultimo_accesso
         ? new Date(user.ultimo_accesso).toLocaleString("it-IT", {
@@ -746,7 +738,7 @@
         );
         e.target.reset();
         renderAuthState();
-        showNotice("Account creato! Ora hai 10 ricerche IA al giorno.", "success");
+        showNotice("Account creato! Ora hai 10 token IA al giorno.", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
@@ -766,12 +758,12 @@
         await window.CreaBuildQuota.activateSupporter(document.getElementById("supporter-code").value);
         e.target.reset();
         renderAuthState();
-        showNotice("Piano Supporter attivato! Ora hai 30 ricerche IA al giorno.", "success");
+        showNotice("Piano Supporter attivato! Ora hai 30 token IA al giorno.", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Attiva 30 Ricerche/Giorno";
+        btn.textContent = "Attiva 30 Token/Giorno";
       }
     });
 
@@ -822,7 +814,7 @@
     });
 
     document.getElementById("btn-close").addEventListener("click", () => {
-      if (!window.confirm("Vuoi davvero chiudere CREA BUILD?")) return;
+      if (!window.confirm("Vuoi davvero chiudere CiavIA?")) return;
       window.close();
       setTimeout(() => {
         if (!window.closed) showNotice("Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente.");
