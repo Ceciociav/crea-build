@@ -17,6 +17,7 @@
       --muted: #5f6c84;
       --surface-subtle: #f8fafc;
       --surface-hover: #f1f5f9;
+      --code-bg: #eef2f7;
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
@@ -38,6 +39,7 @@
       --muted: #94a3b8;
       --surface-subtle: #0f172a;
       --surface-hover: #273549;
+      --code-bg: #0b1220;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
       --primary-soft: rgba(79, 107, 255, 0.16);
@@ -67,7 +69,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
     /* BARRA SUPERIORE UNIFORME */
@@ -144,6 +146,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .tool-btn {
@@ -213,8 +216,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       display: none;
     }
@@ -228,75 +231,123 @@
       color: var(--danger-text);
       border-color: var(--danger-border);
     }
-    
+
     .page-intro {
-      padding: 4px 4px 2px 4px;
+      padding: 2px 4px;
     }
 
-    .card {
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* BARRA COMPATTA MODALITA' (STESSO STILE DI RICAMBI.HTML) */
+    .mode-switcher {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
+      border-radius: 14px;
+      padding: 6px;
       box-shadow: var(--shadow);
-    }
-
-    h1 { margin: 0 0 6px 0; font-size: 28px; letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-
-    /* SELETTORE MODALITÀ */
-    .mode-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
     }
 
     .mode-tab {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      text-align: left;
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
       cursor: pointer;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      color: var(--muted);
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      touch-action: manipulation;
     }
-    .mode-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .mode-tab.active { border-color: var(--primary); background: var(--primary-soft); }
-    .mode-tab-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-    .mode-tab-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
-    /* BARRA MODELLO AVANZATO (SUPPORTER) */
-    .pro-bar {
+    .mode-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .mode-tab.active {
+      flex: 1.45;
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    }
+
+    .mode-tab-title {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mode-tab-sub {
+      font-size: 11.5px;
+      opacity: 0.9;
+      display: none;
+    }
+
+    .mode-tab.active .mode-tab-sub {
+      display: block;
+    }
+
+    /* STRISCIA SOTTILE MODELLO STANDARD / IA PRO */
+    .pro-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 9px 14px;
+      border-radius: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
-    .pro-bar-info {
+
+    .pro-strip-status {
       font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+
     .pro-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .pro-toggle-btn:hover { border-color: var(--primary); }
@@ -311,25 +362,33 @@
       color: var(--amber-text);
       border-color: transparent;
     }
-    .model-tag {
-      font-size: 11.5px;
+    .pro-toggle-btn.exhausted {
+      background: var(--surface-subtle);
       color: var(--muted);
-      font-weight: 600;
-      margin-right: auto;
+      cursor: default;
     }
 
-    .mode-panel { display: none; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-panel { display: none; flex-direction: column; gap: 14px; }
     .mode-panel.active { display: flex; }
 
     /* CHAT */
     .chat-box {
-      min-height: 280px;
-      max-height: 480px;
+      min-height: 290px;
+      max-height: 52vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 16px;
+      padding: 14px;
       border-radius: 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -341,16 +400,16 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.5;
-      max-width: 440px;
+      max-width: 420px;
+      padding: 10px;
     }
 
     .msg {
-      max-width: 85%;
-      padding: 12px 15px;
+      max-width: 86%;
+      padding: 11px 14px;
       border-radius: 14px;
       font-size: 14.5px;
       line-height: 1.55;
-      white-space: pre-wrap;
       word-break: break-word;
     }
 
@@ -359,6 +418,7 @@
       background: var(--primary);
       color: #ffffff;
       border-bottom-right-radius: 4px;
+      white-space: pre-wrap;
     }
 
     .msg.ai {
@@ -369,27 +429,118 @@
       border-bottom-left-radius: 4px;
     }
 
+    .msg.typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: ciaviaBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes ciaviaBounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* CONTENUTO FORMATTATO RISPOSTE IA */
+    .ai-content p {
+      margin: 0 0 8px 0;
+    }
+    .ai-content p:last-child {
+      margin-bottom: 0;
+    }
+    .ai-content ul, .ai-content ol {
+      margin: 4px 0 8px 0;
+      padding-left: 20px;
+    }
+    .ai-content li {
+      margin-bottom: 4px;
+    }
+    .ai-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .ai-content pre {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .ai-content pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      white-space: pre;
+    }
+
     .msg-actions {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
 
-    .btn-copy-mini {
+    .model-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: auto;
+    }
+
+    .btn-mini {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      touch-action: manipulation;
     }
-    .btn-copy-mini:hover { color: var(--text); border-color: var(--primary); }
+    .btn-mini:hover { border-color: var(--primary); background: var(--surface-hover); }
 
-    /* INPUT AREA */
+    .btn-mini.wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.4);
+      color: #15803d;
+    }
+    body.dark-theme .btn-mini.wa { color: #4ade80; }
+    .btn-mini.wa:hover {
+      background: #25d366;
+      border-color: #25d366;
+      color: #ffffff;
+    }
+
+    /* COMPOSITORE SNELLO AUTO-ESPANDIBILE */
     .composer {
       display: flex;
       flex-direction: column;
@@ -398,7 +549,8 @@
 
     textarea {
       width: 100%;
-      min-height: 96px;
+      min-height: 54px;
+      max-height: 180px;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -406,8 +558,9 @@
       color: var(--text);
       font-family: inherit;
       font-size: 14.5px;
-      line-height: 1.5;
-      resize: vertical;
+      line-height: 1.45;
+      resize: none;
+      overflow-y: auto;
       outline: none;
     }
     textarea:focus {
@@ -419,12 +572,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .char-counter {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       font-weight: 600;
     }
@@ -441,40 +594,46 @@
       color: var(--text);
       padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
-    .preset-chip:hover {
+    .preset-chip:hover, .preset-chip.active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .quick-result {
-      padding: 18px;
+    .quick-result-wrap {
+      padding: 16px;
       border-radius: 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       font-size: 14.5px;
       line-height: 1.6;
-      white-space: pre-wrap;
       word-break: break-word;
       display: none;
     }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -484,18 +643,23 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 9px 13px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-    @media (max-width: 768px) {
-      .mode-switcher { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .mode-switcher { gap: 6px; padding: 5px; }
+      .mode-tab { padding: 9px 6px; }
+      .mode-tab-title { font-size: 13px; }
+      .mode-tab-sub { font-size: 10.5px; }
       .msg { max-width: 94%; }
+      .chat-box { min-height: 240px; max-height: 48vh; }
     }
   </style>
 </head>
@@ -557,47 +721,41 @@
 
     <div class="page-intro">
       <h1>🤖 IA Generica</h1>
-      <p class="subtitle">
-        Fai qualsiasi domanda, chiedi spiegazioni, riassunti o idee. Ogni invio consuma <strong>1 token</strong>; se il servizio è momentaneamente saturo il tuo token non viene scalato.
-      </p>
+      <p class="subtitle">Chiedi spiegazioni, riassunti o idee (<strong>1 token</strong> a invio; chat salvata in automatico sul browser).</p>
     </div>
 
-    <!-- SELETTORE MODALITÀ -->
-    <div class="mode-switcher" role="tablist">
+    <!-- BARRA COMPATTA A 2 MODALITA' -->
+    <div class="mode-switcher" role="tablist" aria-label="Modalità IA">
       <button class="mode-tab active" id="tab-chat" type="button" role="tab" aria-selected="true">
-        <div class="mode-tab-title">💬 Chat Continua</div>
-        <div class="mode-tab-desc">Conversazione con memoria fino a 10 scambi. Ideale per approfondire un argomento passo dopo passo.</div>
+        <span class="mode-tab-title">💬 Chat</span>
+        <span class="mode-tab-sub">Memoria 10 scambi • Salvata nel browser</span>
       </button>
 
       <button class="mode-tab" id="tab-quick" type="button" role="tab" aria-selected="false">
-        <div class="mode-tab-title">⚡ Domanda Rapida</div>
-        <div class="mode-tab-desc">Richiesta secca con comandi rapidi (Spiega, Riassumi, Idee, Correggi) pronta da copiare.</div>
+        <span class="mode-tab-title">⚡ Rapida</span>
+        <span class="mode-tab-sub">Risposta secca con comandi rapidi</span>
       </button>
     </div>
 
-    <!-- BARRA MODELLO AVANZATO (SUPPORTER) -->
-    <div class="pro-bar">
-      <div class="pro-bar-info" id="pro-bar-desc">
-        ⚡ <strong>Gestione automatica attiva:</strong> CiavIA sceglie il modello più veloce e stabile per la tua richiesta.
-      </div>
-      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">
-        🔒 Modello Avanzato (Supporter)
-      </button>
+    <!-- STRISCIA SOTTILE MODALITA' STANDARD / IA PRO -->
+    <div class="pro-strip">
+      <div class="pro-strip-status" id="pro-bar-desc">⚡ Modalità: Standard</div>
+      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">⭐ IA Pro</button>
     </div>
 
-    <!-- MODALITÀ 1: CHAT CONTINUA -->
+    <!-- MODALITA' 1: CHAT CONTINUA -->
     <section class="card mode-panel active" id="panel-chat">
       <div class="chat-box" id="chat-box">
         <div class="chat-empty" id="chat-empty">
           👋 Scrivi qui sotto per iniziare una conversazione con <strong>CiavIA</strong>.<br />
-          Ricorda fino agli ultimi <strong>10 scambi</strong> della chat attuale.
+          La chat resta salvata anche se ricarichi la pagina (fino a <strong>10 scambi</strong>).
         </div>
       </div>
 
       <div class="composer">
-        <textarea id="chat-input" maxlength="1200" placeholder="Scrivi il tuo messaggio... (Invio per andare a capo, clicca Invia per rispondere)"></textarea>
+        <textarea id="chat-input" rows="2" maxlength="1200" placeholder="Scrivi il tuo messaggio..."></textarea>
         <div class="composer-footer">
-          <span class="char-counter" id="chat-counter">0 / 1200 caratteri • Memoria: 0/10 scambi</span>
+          <span class="char-counter" id="chat-counter">0 / 1200 • Memoria: 0/10</span>
           <div class="btn-row">
             <button class="btn-secondary" id="btn-clear-chat" type="button">🗑️ Nuova chat</button>
             <button class="btn-primary" id="btn-send-chat" type="button">🚀 Invia (1 token)</button>
@@ -606,33 +764,42 @@
       </div>
     </section>
 
-    <!-- MODALITÀ 2: DOMANDA RAPIDA -->
+    <!-- MODALITA' 2: DOMANDA RAPIDA -->
     <section class="card mode-panel" id="panel-quick">
-      <div class="preset-row">
-        <button class="preset-chip" type="button" data-prefix="Spiegami in modo semplice e chiaro: ">💡 Spiega semplice</button>
+      <div class="preset-row" id="preset-row">
+        <button class="preset-chip" type="button" data-prefix="Spiegami in modo semplice e chiaro: ">💡 Spiega</button>
         <button class="preset-chip" type="button" data-prefix="Riassumi per punti chiave questo testo: ">📝 Riassumi</button>
-        <button class="preset-chip" type="button" data-prefix="Dammi 5 idee pratiche e originali per: ">✨ Dammi idee</button>
-        <button class="preset-chip" type="button" data-prefix="Correggi e migliora la forma di questo testo in italiano: ">✍️ Correggi testo</button>
+        <button class="preset-chip" type="button" data-prefix="Dammi 5 idee pratiche e originali per: ">✨ Idee</button>
+        <button class="preset-chip" type="button" data-prefix="Correggi e migliora la forma di questo testo in italiano: ">✍️ Correggi</button>
       </div>
 
       <div class="composer">
-        <textarea id="quick-input" maxlength="1200" placeholder="Scrivi qui la tua richiesta secca (es. Spiegami come funziona la fibra FTTH in 5 righe)..."></textarea>
+        <textarea id="quick-input" rows="2" maxlength="1200" placeholder="Scrivi la tua domanda secca (es. Spiegami come funziona la fibra FTTH)..."></textarea>
         <div class="composer-footer">
-          <span class="char-counter" id="quick-counter">0 / 1200 caratteri</span>
+          <span class="char-counter" id="quick-counter">0 / 1200</span>
           <div class="btn-row">
-            <button class="btn-secondary" id="btn-copy-quick" type="button" style="display: none;">📋 Copia risposta</button>
-            <button class="btn-primary" id="btn-send-quick" type="button">⚡ Chiedi a CiavIA (1 token)</button>
+            <button class="btn-secondary" id="btn-clear-quick" type="button">↻ Azzera</button>
+            <button class="btn-primary" id="btn-send-quick" type="button">⚡ Chiedi (1 token)</button>
           </div>
         </div>
       </div>
 
-      <div class="quick-result" id="quick-result"></div>
+      <div class="quick-result-wrap" id="quick-result-wrap">
+        <div class="ai-content" id="quick-result"></div>
+        <div class="msg-actions">
+          <span class="model-tag" id="quick-model-tag"></span>
+          <button class="btn-mini" id="btn-copy-quick" type="button">📋 Copia</button>
+          <button class="btn-mini wa" id="btn-wa-quick" type="button">💬 WhatsApp</button>
+        </div>
+      </div>
     </section>
   </div>
 
   <script src="quota.js"></script>
   <script>
     const THEME_KEY = "creabuild_theme_mode";
+    const CHAT_STORAGE_KEY = "ciavia_ia_chat_v1";
+    const QUICK_STORAGE_KEY = "ciavia_ia_quick_v1";
     const MAX_EXCHANGES = 10; // 10 scambi = 20 messaggi
 
     const datetimeEl = document.getElementById("live-datetime");
@@ -656,16 +823,24 @@
     const quickInput = document.getElementById("quick-input");
     const quickCounter = document.getElementById("quick-counter");
     const btnSendQuick = document.getElementById("btn-send-quick");
-    const btnCopyQuick = document.getElementById("btn-copy-quick");
+    const btnClearQuick = document.getElementById("btn-clear-quick");
+    const quickResultWrap = document.getElementById("quick-result-wrap");
     const quickResult = document.getElementById("quick-result");
+    const quickModelTag = document.getElementById("quick-model-tag");
+    const btnCopyQuick = document.getElementById("btn-copy-quick");
+    const btnWaQuick = document.getElementById("btn-wa-quick");
 
     const btnProToggle = document.getElementById("btn-pro-toggle");
     const proBarDesc = document.getElementById("pro-bar-desc");
+    const presetChips = Array.from(document.querySelectorAll(".preset-chip"));
+    const allPrefixes = presetChips.map(c => c.getAttribute("data-prefix") || "").filter(Boolean);
 
-    let chatHistory = []; // [{ role: "user"|"model", text: "..." }]
+    let chatHistory = []; // [{ role: "user"|"model", text: "...", model?: "..." }]
     let lastQuickAnswer = "";
+    let lastQuickModel = "";
     let useProModel = false;
     let proRemaining = 10;
+    let proLimit = 10;
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -696,49 +871,153 @@
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
 
+    function autoResize(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 180) + "px";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+    }
+
+    // Formattazione leggera e sicura per le risposte IA (grassetti, codice, elenchi)
+    function formatAiMarkdown(raw) {
+      let text = escapeHtml(raw || "").replace(/\r\n/g, "\n").trim();
+      if (!text) return "";
+
+      const placeholders = [];
+      function stash(html) {
+        const token = "%%CIAVIA_BLOCK_" + placeholders.length + "%%";
+        placeholders.push(html);
+        return token;
+      }
+
+      // Blocchi di codice ```...```
+      text = text.replace(/```[a-zA-Z0-9_-]*\n?([\s\S]*?)```/g, (_, code) => {
+        return stash("<pre><code>" + code.replace(/^\n+|\n+$/g, "") + "</code></pre>");
+      });
+
+      // Codice inline `...`
+      text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+        return stash("<code>" + code + "</code>");
+      });
+
+      // Titoli ### e grassetti **...**
+      text = text.replace(/^#{1,4}\s+(.+)$/gm, "<strong>$1</strong>");
+      text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      text = text.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+
+      // Suddivisione in righe per elenchi e paragrafi
+      const lines = text.split("\n");
+      const out = [];
+      let inUl = false;
+      let inOl = false;
+
+      function closeLists() {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      }
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeLists();
+          return;
+        }
+        const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+        if (ulMatch) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push("<li>" + ulMatch[1] + "</li>");
+          return;
+        }
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push("<li>" + olMatch[1] + "</li>");
+          return;
+        }
+        closeLists();
+        if (/^%%CIAVIA_BLOCK_\d+%%$/.test(trimmed)) {
+          out.push(trimmed);
+        } else {
+          out.push("<p>" + trimmed + "</p>");
+        }
+      });
+      closeLists();
+
+      let html = out.join("");
+      placeholders.forEach((snippet, i) => {
+        html = html.replace("%%CIAVIA_BLOCK_" + i + "%%", snippet);
+      });
+      return html;
+    }
+
+    function shareAnswerWhatsApp(rawText) {
+      const clean = String(rawText || "").trim();
+      if (!clean) return;
+      // Converte **grassetto** in *grassetto* per WhatsApp
+      const waFormatted = clean.replace(/\*\*([^*\n]+)\*\*/g, "*$1*") + "\n\n_Risposta generata con CiavIA_";
+      if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
+        window.CiavIAShare.openWhatsApp(waFormatted);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(waFormatted), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // --- STRISCIA STANDARD / IA PRO ---
     function syncProToggleUI() {
       const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
       const isSupporter = status.role === "supporter";
 
       if (!isSupporter) {
         useProModel = false;
+        proBarDesc.textContent = "⚡ Modalità: Standard";
         btnProToggle.className = "pro-toggle-btn locked";
-        btnProToggle.textContent = "🔒 Modello Avanzato (Supporter)";
-        proBarDesc.innerHTML = "⚡ <strong>Gestione automatica attiva.</strong> Passa a <strong>Supporter</strong> per avere 30 token/giorno e 10 risposte con Modello Avanzato.";
+        btnProToggle.textContent = "⭐ IA Pro";
         return;
       }
 
       if (proRemaining <= 0) {
         useProModel = false;
-        btnProToggle.className = "pro-toggle-btn";
-        btnProToggle.textContent = "🧠 Modello Avanzato (0/10 oggi)";
-        proBarDesc.innerHTML = "✅ Hai usato tutti i 10 gettoni Avanzati di oggi. Continui comunque con i modelli veloci automatici.";
+        proBarDesc.textContent = "⚡ Modalità: Standard";
+        btnProToggle.className = "pro-toggle-btn exhausted";
+        btnProToggle.textContent = "IA Pro esaurita per oggi";
         return;
       }
 
-      btnProToggle.className = "pro-toggle-btn" + (useProModel ? " active" : "");
-      btnProToggle.textContent = useProModel
-        ? `🧠 Modello Avanzato ATTIVO (${proRemaining}/10)`
-        : `🧠 Usa Modello Avanzato (${proRemaining}/10)`;
-      proBarDesc.innerHTML = useProModel
-        ? "🧠 <strong>Modello Avanzato attivo:</strong> ideale per ragionamenti lunghi, analisi e risposte più ricche."
-        : "⚡ <strong>Gestione automatica attiva:</strong> attiva il Modello Avanzato quando vuoi una risposta più approfondita.";
+      if (useProModel) {
+        proBarDesc.textContent = "🧠 Modalità: IA Pro attiva";
+        btnProToggle.className = "pro-toggle-btn active";
+        btnProToggle.textContent = "🧠 IA Pro ON (" + proRemaining + "/" + proLimit + ")";
+      } else {
+        proBarDesc.textContent = "⚡ Modalità: Standard";
+        btnProToggle.className = "pro-toggle-btn";
+        btnProToggle.textContent = "🧠 IA Pro (" + proRemaining + "/" + proLimit + ")";
+      }
     }
 
     btnProToggle.addEventListener("click", () => {
       const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
       if (status.role !== "supporter") {
-        showNotice("⭐ Il Modello Avanzato (10 utilizzi/giorno + 30 token totali) è riservato ai Supporter! Vai nella pagina Assistenza o clicca ☕ Supporter in alto per sbloccarlo.", "warn");
+        showNotice("⭐ IA Pro è inclusa nel piano Supporter (30 token/giorno + 10 risposte avanzate). Clicca ☕ Supporter in alto per attivarla.", "warn");
         return;
       }
       if (proRemaining <= 0) {
-        showNotice("Hai già usato i 10 utilizzi del Modello Avanzato di oggi. Torneranno disponibili domani!", "warn");
+        showNotice("Hai esaurito le risposte IA Pro di oggi: tornano disponibili domani. Continui comunque in modalità Standard!", "warn");
         return;
       }
       useProModel = !useProModel;
       syncProToggleUI();
     });
 
+    // --- SWITCH MODALITA' ---
     function switchMode(mode) {
       const isChat = mode === "chat";
       tabChat.classList.toggle("active", isChat);
@@ -754,41 +1033,131 @@
 
     function updateChatCounter() {
       const exchanges = Math.min(MAX_EXCHANGES, Math.floor(chatHistory.length / 2));
-      chatCounter.textContent = `${chatInput.value.length} / 1200 caratteri • Memoria: ${exchanges}/${MAX_EXCHANGES} scambi`;
+      chatCounter.textContent = chatInput.value.length + " / 1200 • Memoria: " + exchanges + "/" + MAX_EXCHANGES;
     }
 
-    chatInput.addEventListener("input", updateChatCounter);
-    quickInput.addEventListener("input", () => {
-      quickCounter.textContent = `${quickInput.value.length} / 1200 caratteri`;
+    function updateQuickCounter() {
+      quickCounter.textContent = quickInput.value.length + " / 1200";
+    }
+
+    chatInput.addEventListener("input", () => {
+      autoResize(chatInput);
+      updateChatCounter();
     });
 
-    document.querySelectorAll(".preset-chip").forEach(chip => {
+    quickInput.addEventListener("input", () => {
+      autoResize(quickInput);
+      updateQuickCounter();
+      syncActivePresetChip();
+    });
+
+    // Comandi rapidi intelligenti: sostituiscono il prefisso precedente invece di accumularli
+    function syncActivePresetChip() {
+      const val = quickInput.value;
+      presetChips.forEach(chip => {
+        const pref = chip.getAttribute("data-prefix") || "";
+        chip.classList.toggle("active", Boolean(pref) && val.startsWith(pref));
+      });
+    }
+
+    presetChips.forEach(chip => {
       chip.addEventListener("click", () => {
-        const prefix = chip.getAttribute("data-prefix") || "";
-        quickInput.value = prefix + quickInput.value.trim();
+        const nextPrefix = chip.getAttribute("data-prefix") || "";
+        let current = quickInput.value;
+        for (const p of allPrefixes) {
+          if (current.startsWith(p)) {
+            current = current.slice(p.length);
+            break;
+          }
+        }
+        quickInput.value = nextPrefix + current.trimStart();
+        autoResize(quickInput);
+        updateQuickCounter();
+        syncActivePresetChip();
         quickInput.focus();
-        quickCounter.textContent = `${quickInput.value.length} / 1200 caratteri`;
       });
     });
 
+    // --- SALVATAGGIO LOCALE CHAT & RAPIDA (0 TOKEN) ---
+    function saveChatToBrowser() {
+      try {
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatHistory.slice(-(MAX_EXCHANGES * 2))));
+      } catch (e) {}
+    }
+
+    function loadChatFromBrowser() {
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          chatHistory = parsed.slice(-(MAX_EXCHANGES * 2));
+          chatHistory.forEach(msg => {
+            appendChatMessage(msg.role === "user" ? "user" : "model", msg.text, msg.model || "");
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveQuickToBrowser() {
+      try {
+        localStorage.setItem(QUICK_STORAGE_KEY, JSON.stringify({
+          answer: lastQuickAnswer,
+          model: lastQuickModel
+        }));
+      } catch (e) {}
+    }
+
+    function loadQuickFromBrowser() {
+      try {
+        const raw = localStorage.getItem(QUICK_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.answer) {
+          lastQuickAnswer = parsed.answer;
+          lastQuickModel = parsed.model || "";
+          renderQuickResult();
+        }
+      } catch (e) {}
+    }
+
+    function renderQuickResult() {
+      if (!lastQuickAnswer) {
+        quickResultWrap.style.display = "none";
+        return;
+      }
+      quickResult.innerHTML = formatAiMarkdown(lastQuickAnswer);
+      quickModelTag.textContent = lastQuickModel ? ("⚙️ " + lastQuickModel) : "";
+      quickResultWrap.style.display = "block";
+    }
+
+    // --- RENDER MESSAGGI CHAT ---
     function appendChatMessage(role, text, modelloUsato = "") {
       if (chatEmpty) chatEmpty.style.display = "none";
       const div = document.createElement("div");
       div.className = "msg " + (role === "user" ? "user" : "ai");
-      div.textContent = text;
 
-      if (role !== "user") {
+      if (role === "user") {
+        div.textContent = text;
+      } else {
+        const content = document.createElement("div");
+        content.className = "ai-content";
+        content.innerHTML = formatAiMarkdown(text);
+        div.appendChild(content);
+
         const actions = document.createElement("div");
         actions.className = "msg-actions";
+
         if (modelloUsato) {
           const tag = document.createElement("span");
           tag.className = "model-tag";
-          tag.textContent = `⚙️ ${modelloUsato}`;
+          tag.textContent = "⚙️ " + modelloUsato;
           actions.appendChild(tag);
         }
+
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.className = "btn-copy-mini";
+        copyBtn.className = "btn-mini";
         copyBtn.textContent = "📋 Copia";
         copyBtn.addEventListener("click", () => {
           if (navigator.clipboard) navigator.clipboard.writeText(text);
@@ -796,26 +1165,48 @@
           setTimeout(() => { copyBtn.textContent = "📋 Copia"; }, 1500);
         });
         actions.appendChild(copyBtn);
+
+        const waBtn = document.createElement("button");
+        waBtn.type = "button";
+        waBtn.className = "btn-mini wa";
+        waBtn.textContent = "💬 WhatsApp";
+        waBtn.addEventListener("click", () => shareAnswerWhatsApp(text));
+        actions.appendChild(waBtn);
+
         div.appendChild(actions);
       }
 
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
     }
 
+    function appendTypingBubble() {
+      if (chatEmpty) chatEmpty.style.display = "none";
+      const div = document.createElement("div");
+      div.className = "msg ai typing";
+      div.innerHTML = '<span>CiavIA sta scrivendo</span><span class="typing-dots"><span></span><span></span><span></span></span>';
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    // --- CHIAMATA ENDPOINT /IA ---
     async function callIaEndpoint(prompt, history, mode = "chat") {
       if (!window.CreaBuildQuota) {
         throw new Error("Sistema token non caricato. Ricarica la pagina.");
       }
       const status = window.CreaBuildQuota.getStatus();
       if (status.remaining <= 0) {
-        throw new Error(`Hai esaurito i tuoi ${status.limit} token di oggi. Accedi o passa a Supporter per sbloccarne altri!`);
+        throw new Error("Hai esaurito i tuoi " + status.limit + " token di oggi. Accedi o passa a Supporter per sbloccarne altri!");
       }
+
+      const cleanHistory = history.map(m => ({ role: m.role, text: m.text }));
 
       const res = await fetch(window.CreaBuildQuota.API_BASE + "/ia", {
         method: "POST",
         headers: window.CreaBuildQuota.getAuthHeaders(),
-        body: JSON.stringify({ prompt, history, mode, usePro: useProModel })
+        body: JSON.stringify({ prompt, history: cleanHistory, mode, usePro: useProModel })
       });
 
       const data = await res.json().catch(() => ({}));
@@ -825,11 +1216,12 @@
       }
       if (data._proQuota && typeof data._proQuota.remaining === "number") {
         proRemaining = data._proQuota.remaining;
+        if (typeof data._proQuota.limit === "number") proLimit = data._proQuota.limit;
         syncProToggleUI();
       }
 
       if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-        const err = new Error(data.errore || "⏳ Il servizio IA è momentaneamente saturo per troppe richieste. Il tuo token NON è stato scalato: riprova tra un paio di minuti!");
+        const err = new Error(data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!");
         err.isQuotaFull = true;
         throw err;
       }
@@ -844,29 +1236,45 @@
       };
     }
 
-    // INVIO CHAT
+    // --- INVIO CHAT CON BOLLA ISTANTANEA ---
     btnSendChat.addEventListener("click", async () => {
       const text = chatInput.value.trim();
       if (!text) return;
       hideNotice();
 
-      btnSendChat.disabled = true;
-      btnSendChat.textContent = "⏳ CiavIA sta scrivendo...";
-      try {
-        const recentHistory = chatHistory.slice(-(MAX_EXCHANGES * 2));
-        const resIa = await callIaEndpoint(text, recentHistory, "chat");
+      const recentHistory = chatHistory.slice(-(MAX_EXCHANGES * 2));
+      const userBubble = appendChatMessage("user", text);
+      const typingBubble = appendTypingBubble();
 
-        appendChatMessage("user", text);
+      chatInput.value = "";
+      autoResize(chatInput);
+      updateChatCounter();
+
+      btnSendChat.disabled = true;
+      btnSendChat.textContent = "⏳ Attendi...";
+
+      try {
+        const resIa = await callIaEndpoint(text, recentHistory, "chat");
+        typingBubble.remove();
         appendChatMessage("model", resIa.text, resIa.modelloUsato);
 
-        chatHistory.push({ role: "user", text }, { role: "model", text: resIa.text });
+        chatHistory.push(
+          { role: "user", text },
+          { role: "model", text: resIa.text, model: resIa.modelloUsato }
+        );
         if (chatHistory.length > MAX_EXCHANGES * 2) {
           chatHistory = chatHistory.slice(-(MAX_EXCHANGES * 2));
         }
-
-        chatInput.value = "";
+        saveChatToBrowser();
         updateChatCounter();
       } catch (err) {
+        typingBubble.remove();
+        userBubble.remove();
+        if (!chatHistory.length && chatEmpty) chatEmpty.style.display = "block";
+        // Ripristina il testo scritto dall'utente per non farglielo perdere
+        chatInput.value = text;
+        autoResize(chatInput);
+        updateChatCounter();
         showNotice(err.message, err.isQuotaFull ? "warn" : "error");
       } finally {
         btnSendChat.disabled = false;
@@ -875,7 +1283,11 @@
     });
 
     btnClearChat.addEventListener("click", () => {
+      if (chatHistory.length && !window.confirm("Vuoi cancellare la conversazione attuale e iniziare una nuova chat?")) {
+        return;
+      }
       chatHistory = [];
+      localStorage.removeItem(CHAT_STORAGE_KEY);
       chatBox.innerHTML = "";
       if (chatEmpty) {
         chatEmpty.style.display = "block";
@@ -885,32 +1297,50 @@
       hideNotice();
     });
 
-    // INVIO DOMANDA RAPIDA
+    // --- INVIO DOMANDA RAPIDA ---
     btnSendQuick.addEventListener("click", async () => {
       const text = quickInput.value.trim();
       if (!text) return;
       hideNotice();
 
       btnSendQuick.disabled = true;
-      btnSendQuick.textContent = "⏳ Elaborazione...";
+      btnSendQuick.textContent = "⏳ Elaboro...";
+
       try {
         const resIa = await callIaEndpoint(text, [], "quick");
         lastQuickAnswer = resIa.text;
-        quickResult.textContent = resIa.text + (resIa.modelloUsato ? `\n\n— ⚙️ ${resIa.modelloUsato}` : "");
-        quickResult.style.display = "block";
-        btnCopyQuick.style.display = "inline-flex";
+        lastQuickModel = resIa.modelloUsato || "";
+        saveQuickToBrowser();
+        renderQuickResult();
       } catch (err) {
         showNotice(err.message, err.isQuotaFull ? "warn" : "error");
       } finally {
         btnSendQuick.disabled = false;
-        btnSendQuick.textContent = "⚡ Chiedi a CiavIA (1 token)";
+        btnSendQuick.textContent = "⚡ Chiedi (1 token)";
       }
+    });
+
+    btnClearQuick.addEventListener("click", () => {
+      quickInput.value = "";
+      autoResize(quickInput);
+      updateQuickCounter();
+      syncActivePresetChip();
+      lastQuickAnswer = "";
+      lastQuickModel = "";
+      localStorage.removeItem(QUICK_STORAGE_KEY);
+      renderQuickResult();
+      hideNotice();
     });
 
     btnCopyQuick.addEventListener("click", () => {
       if (!lastQuickAnswer) return;
       if (navigator.clipboard) navigator.clipboard.writeText(lastQuickAnswer);
-      showNotice("Risposta copiata negli appunti!");
+      btnCopyQuick.textContent = "✅ Copiato";
+      setTimeout(() => { btnCopyQuick.textContent = "📋 Copia"; }, 1500);
+    });
+
+    btnWaQuick.addEventListener("click", () => {
+      shareAnswerWhatsApp(lastQuickAnswer);
     });
 
     themeBtn.addEventListener("click", () => {
@@ -925,12 +1355,25 @@
       }, 120);
     });
 
+    // --- INIZIALIZZAZIONE ---
     updateDateTime();
     setInterval(updateDateTime, 1000);
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    loadChatFromBrowser();
+    loadQuickFromBrowser();
     updateChatCounter();
+    updateQuickCounter();
     syncProToggleUI();
-    setTimeout(syncProToggleUI, 1200);
+
+    if (window.CreaBuildQuota && window.CreaBuildQuota.syncWithServer) {
+      window.CreaBuildQuota.syncWithServer().then(data => {
+        if (data && data.proQuota && typeof data.proQuota.remaining === "number") {
+          proRemaining = data.proQuota.remaining;
+          if (typeof data.proQuota.limit === "number") proLimit = data.proQuota.limit;
+        }
+        syncProToggleUI();
+      }).catch(() => {});
+    }
   </script>
 </body>
 </html>
