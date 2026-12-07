@@ -24,6 +24,8 @@
       --primary-soft: #eef2ff;
       --build-btn: #0d9488;
       --build-btn-hover: #0f766e;
+      --amazon-bg: #f59e0b;
+      --amazon-hover: #d97706;
       --purple-bg: #f3e8ff;
       --purple-text: #7e22ce;
       --blue-bg: #e0f2fe;
@@ -53,6 +55,8 @@
       --primary-soft: rgba(79, 107, 255, 0.16);
       --build-btn: #14b8a6;
       --build-btn-hover: #0d9488;
+      --amazon-bg: #f59e0b;
+      --amazon-hover: #d97706;
       --purple-bg: rgba(126, 34, 206, 0.25);
       --purple-text: #d8b4fe;
       --blue-bg: rgba(3, 105, 161, 0.25);
@@ -238,6 +242,10 @@
       display: none;
     }
 
+    .page-intro {
+      padding: 4px 4px 2px 4px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -331,7 +339,7 @@
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
 
     .btn-primary {
       background: var(--primary);
@@ -342,6 +350,9 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
@@ -355,8 +366,31 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-build:hover { background: var(--build-btn-hover); }
+
+    .btn-amazon {
+      background: var(--amazon-bg);
+      color: #182032;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-amazon:hover {
+      background: var(--amazon-hover);
+      transform: translateY(-1px);
+    }
 
     .btn-secondary {
       background: var(--surface-subtle);
@@ -367,8 +401,108 @@
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-secondary:hover { background: var(--surface-hover); }
+
+    /* GRUPPO AMAZON + ICONA INFO CON TOOLTIP ESPANDIBILE */
+    .amazon-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .info-badge-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-badge-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: help;
+      padding: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .info-badge-btn:hover,
+    .info-badge-btn:focus-visible {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: scale(1.06);
+      outline: none;
+    }
+
+    .info-popover {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+      width: 280px;
+      max-width: 82vw;
+      background: var(--text);
+      color: var(--card);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      padding: 10px 13px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 140;
+      pointer-events: none;
+      text-align: left;
+    }
+
+    .info-badge-wrap:hover .info-popover,
+    .info-badge-wrap:focus-within .info-popover,
+    .info-badge-wrap.open .info-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .bottom-action-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-action-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bottom-action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .summary-grid {
       display: grid;
@@ -615,21 +749,23 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       max-height: 85vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      overflow: hidden;
+      position: relative;
     }
 
     .modal-header {
       padding: 18px 22px;
       border-bottom: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      background: var(--card);
     }
     .modal-header h2 { margin: 0; font-size: 20px; }
 
@@ -644,23 +780,39 @@
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .summary-row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .modal-footer {
       padding: 16px 22px;
       border-top: 1px solid var(--border);
+      border-radius: 0 0 18px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       background: var(--card);
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .status-msg { padding: 24px; text-align: center; color: var(--muted); font-size: 15px; }
@@ -722,7 +874,7 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="card">
+    <div class="page-intro">
       <div class="header-top">
         <div>
           <h1>Configura il tuo PC</h1>
@@ -808,6 +960,22 @@
           </tbody>
         </table>
       </div>
+
+      <div class="bottom-action-bar" id="guided-bottom-bar" style="display: none;">
+        <span class="bottom-action-label">✅ Configurazione pronta: apri il riepilogo o cerca i componenti su Amazon</span>
+        <div class="bottom-action-buttons">
+          <button class="btn-primary" id="btn-open-summary-guided" type="button">👁️ Riepilogo</button>
+          <div class="amazon-group">
+            <button class="btn-amazon" id="btn-amazon-guided" type="button">🛒 Cerca lista su Amazon</button>
+            <div class="info-badge-wrap">
+              <button class="info-badge-btn" type="button" aria-label="Informazioni lista Amazon">ℹ️</button>
+              <div class="info-popover" role="tooltip">
+                Questo tasto genera la lista dei componenti su Amazon per aggiungerli al tuo carrello: controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- MACRO-SEZIONE 2: BUILD MANUALE A FISARMONICA -->
@@ -840,6 +1008,22 @@
       </div>
 
       <div class="wizard-list" id="wizard-list"></div>
+
+      <div class="bottom-action-bar" id="manual-bottom-bar">
+        <span class="bottom-action-label" id="manual-bottom-status">Controlla la tua configurazione completa o aprila su Amazon:</span>
+        <div class="bottom-action-buttons">
+          <button class="btn-primary" id="btn-open-summary-manual" type="button">👁️ Riepilogo</button>
+          <div class="amazon-group">
+            <button class="btn-amazon" id="btn-amazon-manual" type="button">🛒 Cerca lista su Amazon</button>
+            <div class="info-badge-wrap">
+              <button class="info-badge-btn" type="button" aria-label="Informazioni lista Amazon">ℹ️</button>
+              <div class="info-popover" role="tooltip">
+                Questo tasto genera la lista dei componenti su Amazon per aggiungerli al tuo carrello: controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -856,7 +1040,18 @@
           <span style="font-size:13px; color:var(--muted); font-weight:700;">TOTALE RAGGIUNTO: </span>
           <span id="summary-modal-total" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
         </div>
-        <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
+        <div class="modal-footer-actions">
+          <div class="amazon-group">
+            <button class="btn-amazon" id="btn-amazon-modal" type="button">🛒 Cerca lista su Amazon</button>
+            <div class="info-badge-wrap">
+              <button class="info-badge-btn" type="button" aria-label="Informazioni lista Amazon">ℹ️</button>
+              <div class="info-popover" role="tooltip">
+                Questo tasto genera la lista dei componenti su Amazon per aggiungerli al tuo carrello: controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
+              </div>
+            </div>
+          </div>
+          <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
+        </div>
       </div>
     </div>
   </div>
@@ -907,7 +1102,6 @@
       localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
     }
 
-    // Applica subito il tema salvato (prima di tutto il resto)
     applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
 
     function updateDateTime() {
@@ -923,6 +1117,7 @@
     function showNotice(text) {
       noticeBox.textContent = text;
       noticeBox.style.display = "block";
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     themeBtn.addEventListener("click", () => {
@@ -938,12 +1133,24 @@
       setTimeout(() => { if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback); }, 120);
     });
 
+    // Gestione click/tap sulle icone info (utile su smartphone/tablet)
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".info-badge-btn");
+      document.querySelectorAll(".info-badge-wrap.open").forEach(wrap => {
+        if (!btn || !wrap.contains(btn)) wrap.classList.remove("open");
+      });
+      if (btn) {
+        e.stopPropagation();
+        btn.closest(".info-badge-wrap").classList.toggle("open");
+      }
+    });
+
     function formatEuro(num) {
       return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
     function escapeAttr(str) {
-      return String(str || "").replaceAll('"', '"');
+      return String(str || "").replaceAll('"', "&" + "quot;");
     }
 
     function buildHardwareLinks(query) {
@@ -954,6 +1161,28 @@
         '<a class="btn-store" href="https://www.amazon.it/s?k=' + q + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>' +
         '<a class="btn-store" href="https://www.trovaprezzi.it/prezzo_' + q + '.aspx" target="_blank" rel="noopener noreferrer">🏷️ Trovaprezzi</a>'
       );
+    }
+
+    function openAmazonBulkList(isGuidedMode) {
+      let names = [];
+      if (isGuidedMode) {
+        names = guidedComponents.map(c => (c.modello || "").trim()).filter(Boolean);
+      } else {
+        names = WIZARD_STEPS
+          .map(s => selectedBuild[s.key])
+          .filter(it => it && !it.skipped && it.name)
+          .map(it => it.name.trim());
+      }
+
+      if (!names.length) {
+        showNotice(isGuidedMode
+          ? "Genera prima una build guidata per aprire la lista su Amazon."
+          : "Seleziona almeno un componente nella build manuale per aprire la lista su Amazon.");
+        return;
+      }
+
+      const query = encodeURIComponent(names.join(" | "));
+      window.open("https://www.amazon.it/s?k=" + query, "_blank", "noopener,noreferrer");
     }
 
     // TAB SWITCHER
@@ -983,10 +1212,12 @@
     const btnGenerateBuild = document.getElementById("btn-generate-build");
     const guidedTbody = document.getElementById("guided-tbody");
     const guidedSummary = document.getElementById("guided-summary");
+    const guidedBottomBar = document.getElementById("guided-bottom-bar");
 
     function renderGuidedBuild() {
       if (!guidedComponents.length) {
         guidedSummary.style.display = "none";
+        guidedBottomBar.style.display = "none";
         return;
       }
       const budget = Number(guidedBudgetInput.value) || 0;
@@ -994,6 +1225,7 @@
       const diff = budget - total;
 
       guidedSummary.style.display = "grid";
+      guidedBottomBar.style.display = "flex";
       document.getElementById("guided-total").textContent = formatEuro(total);
       document.getElementById("guided-title-display").textContent = guidedTitle;
       document.getElementById("guided-budget-diff").textContent = diff >= 0 ? ("-" + formatEuro(diff)) : ("+" + formatEuro(Math.abs(diff)));
@@ -1045,6 +1277,7 @@
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
           const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
           guidedSummary.style.display = "none";
+          guidedBottomBar.style.display = "none";
           guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:var(--amber-text);font-weight:600;">' + msg + '</td></tr>';
           return;
         }
@@ -1059,6 +1292,7 @@
         renderGuidedBuild();
       } catch (err) {
         guidedSummary.style.display = "none";
+        guidedBottomBar.style.display = "none";
         guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg" style="color:#b91c1c;">Errore: ' + err.message + '</td></tr>';
       } finally {
         btnGenerateBuild.disabled = false;
@@ -1073,6 +1307,7 @@
       guidedComponents = [];
       guidedTitle = "";
       guidedSummary.style.display = "none";
+      guidedBottomBar.style.display = "none";
       guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Filtri azzerati. Imposta budget e preferenze e clicca su <strong>Genera Build con Gemini</strong>.</td></tr>';
     });
 
@@ -1087,6 +1322,8 @@
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
       showNotice("Lista della build guidata copiata negli appunti!");
     });
+
+    document.getElementById("btn-amazon-guided").addEventListener("click", () => openAmazonBulkList(true));
 
     // --- MACRO-SEZIONE 2: WIZARD MANUALE A FISARMONICA ---
     let activeStepIndex = 0;
@@ -1130,6 +1367,13 @@
       const total = keys.reduce((acc, k) => acc + (Number(selectedBuild[k] && selectedBuild[k].price) || 0), 0);
       document.getElementById("manual-total").textContent = formatEuro(total);
       document.getElementById("manual-progress").textContent = keys.length + " / " + WIZARD_STEPS.length + " componenti scelti";
+
+      const bottomStatus = document.getElementById("manual-bottom-status");
+      if (bottomStatus) {
+        bottomStatus.textContent = keys.length === WIZARD_STEPS.length
+          ? "🎉 Tutti gli 8 step completati! Apri il riepilogo o cerca i pezzi su Amazon:"
+          : "Hai scelto " + keys.length + " su " + WIZARD_STEPS.length + " componenti — controlla il riepilogo o cerca su Amazon:";
+      }
 
       const socket = getActiveSocket();
       const ram = getActiveRamType() || (selectedBuild.CPU ? selectedBuild.CPU.ram : "") || "Da definire";
@@ -1297,7 +1541,6 @@
     }
 
     function bindWizardEvents() {
-      // Espandi / comprimi cliccando l'intestazione dello step
       document.querySelectorAll(".step-header").forEach(hdr => {
         hdr.addEventListener("click", (e) => {
           if (e.target.closest("a") || e.target.closest("button")) return;
@@ -1373,7 +1616,7 @@
             activeStepIndex = idx + 1;
           } else {
             activeStepIndex = -1;
-            showNotice("Build manuale completata! Ora puoi salvarla o copiarla negli appunti.");
+            showNotice("Build manuale completata! Puoi aprire il Riepilogo o cercare i componenti su Amazon.");
           }
           renderWizard();
         });
@@ -1414,7 +1657,7 @@
             activeStepIndex = idx + 1;
           } else {
             activeStepIndex = -1;
-            showNotice("Build manuale completata! Ora puoi salvarla o copiarla negli appunti.");
+            showNotice("Build manuale completata! Puoi aprire il Riepilogo o cercare i componenti su Amazon.");
           }
           renderWizard();
         });
@@ -1439,14 +1682,20 @@
           let total = 0;
           summaryModalBody.innerHTML = guidedComponents.map(c => {
             total += Number(c.prezzo_numero) || 0;
+            const amazonSingle = c.modello
+              ? '<a class="btn-store" href="https://www.amazon.it/s?k=' + encodeURIComponent(c.modello) + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>'
+              : "";
             return (
               '<div class="summary-row">' +
-                '<div>' +
+                '<div style="flex:1; min-width:200px;">' +
                   '<span class="badge badge-cat" style="margin-bottom:4px;">' + (c.categoria || "Componente") + '</span>' +
                   '<div style="font-weight:700; font-size:15px;">' + (c.modello || "N/D") + '</div>' +
                   '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + (c.specifiche || "") + '</div>' +
                 '</div>' +
-                '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</div>' +
+                '<div class="summary-row-right">' +
+                  amazonSingle +
+                  '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</div>' +
+                '</div>' +
               '</div>'
             );
           }).join("");
@@ -1465,15 +1714,21 @@
             total += Number(it.price) || 0;
             const specText = it.skipped ? "Componente già in possesso (escluso dal totale)" : (it.spec || "Componente personalizzato");
             const priceText = it.skipped ? "0,00 €" : formatEuro(it.price);
+            const amazonSingle = (!it.skipped && it.name)
+              ? '<a class="btn-store" href="https://www.amazon.it/s?k=' + encodeURIComponent(it.name) + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>'
+              : "";
 
             return (
               '<div class="summary-row">' +
-                '<div>' +
+                '<div style="flex:1; min-width:200px;">' +
                   '<span class="badge badge-cat" style="margin-bottom:4px;">' + s.title + '</span>' +
                   '<div style="font-weight:700; font-size:15px;">' + it.name + '</div>' +
                   '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + specText + '</div>' +
                 '</div>' +
-                '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + priceText + '</div>' +
+                '<div class="summary-row-right">' +
+                  amazonSingle +
+                  '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + priceText + '</div>' +
+                '</div>' +
               '</div>'
             );
           }).join("");
@@ -1485,10 +1740,20 @@
     }
 
     document.getElementById("btn-open-summary").addEventListener("click", openSummaryModal);
+    document.getElementById("btn-open-summary-guided").addEventListener("click", openSummaryModal);
+    document.getElementById("btn-open-summary-manual").addEventListener("click", openSummaryModal);
     document.getElementById("btn-close-summary").addEventListener("click", () => summaryModal.classList.remove("open"));
     summaryModal.addEventListener("click", e => {
       if (e.target === summaryModal) summaryModal.classList.remove("open");
     });
+
+    document.getElementById("btn-amazon-modal").addEventListener("click", () => {
+      const isGuided = sectionGuided.classList.contains("active");
+      openAmazonBulkList(isGuided);
+    });
+
+    document.getElementById("btn-amazon-manual").addEventListener("click", () => openAmazonBulkList(false));
+
     document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
       const isGuided = sectionGuided.classList.contains("active");
       document.getElementById(isGuided ? "btn-copy-guided" : "btn-copy-manual").click();

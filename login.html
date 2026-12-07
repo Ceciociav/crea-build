@@ -234,6 +234,22 @@
       border-color: var(--danger-border);
     }
 
+    /* INTESTAZIONE LIBERA (SENZA CONTENITORE) */
+    .page-intro {
+      padding: 4px 4px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .intro-actions {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -242,9 +258,9 @@
       box-shadow: var(--shadow);
     }
 
-    h1 { margin: 0 0 6px 0; font-size: 28px; letter-spacing: -0.02em; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
     h2 { margin: 0 0 14px 0; font-size: 20px; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 780px; }
 
     /* TABS ACCEDI / REGISTRATI */
     .auth-tabs {
@@ -374,6 +390,10 @@
     }
 
     .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       background: var(--primary);
       color: #fff;
       border: none;
@@ -381,6 +401,7 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 14px;
+      text-decoration: none;
       cursor: pointer;
       transition: 0.15s;
     }
@@ -480,11 +501,15 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="card">
+    <!-- INTESTAZIONE SENZA CONTENITORE -->
+    <div class="page-intro">
       <h1 id="page-title">Profilo Utente</h1>
       <p class="subtitle" id="page-subtitle">
-        Accedi o registrati gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).
+        Sei già registrato? Clicca su <strong>Accedi</strong> oppure <strong>Registrati</strong> gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).
       </p>
+      <div class="intro-actions hidden" id="logged-home-action">
+        <a class="btn-primary" href="index.html">🏠 Vai alla Home</a>
+      </div>
     </div>
 
     <!-- SEZIONE OSPITE: ACCEDI / REGISTRATI -->
@@ -616,6 +641,7 @@
 
     const pageTitle = document.getElementById("page-title");
     const pageSubtitle = document.getElementById("page-subtitle");
+    const loggedHomeAction = document.getElementById("logged-home-action");
     const authCard = document.getElementById("auth-card");
     const profileCard = document.getElementById("profile-card");
     const tabLogin = document.getElementById("tab-login");
@@ -671,7 +697,8 @@
 
       if (!user) {
         pageTitle.textContent = "Profilo Utente";
-        pageSubtitle.innerHTML = 'Accedi o registrati gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).';
+        pageSubtitle.innerHTML = 'Sei già registrato? Clicca su <strong>Accedi</strong> oppure <strong>Registrati</strong> gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).';
+        loggedHomeAction.classList.add("hidden");
         authCard.classList.remove("hidden");
         profileCard.classList.add("hidden");
         return;
@@ -679,6 +706,7 @@
 
       pageTitle.textContent = "Ciao, " + (user.nickname || "Utente") + " 👋";
       pageSubtitle.textContent = "Sei connesso al tuo account CiavIA. Qui puoi controllare il tuo piano, i token rimasti e gestire la sicurezza del profilo.";
+      loggedHomeAction.classList.remove("hidden");
       authCard.classList.add("hidden");
       profileCard.classList.remove("hidden");
 

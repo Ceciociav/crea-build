@@ -228,6 +228,10 @@
       visibility: visible;
       transform: translateX(-50%) translateY(0);
     }
+    
+    .page-intro {
+      padding: 4px 4px 2px 4px;
+    }
 
     .card {
       background: var(--card);
@@ -288,10 +292,8 @@
     .gemini-bar {
       display: flex;
       gap: 10px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .gemini-input {
@@ -708,18 +710,15 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="card">
-      <div class="header-top">
-        <div>
-          <div class="pill-badge" id="badge-count">Ricerca IA • 0 titoli</div>
-          <h1 id="page-title">Cosa vuoi cercare oggi?</h1>
-          <p class="subtitle">
-            Scrivi cosa cerchi, avvia la ricerca IA (1 token), filtra o ordina i risultati per prezzo, data, piattaforma o demo e clicca su <strong>Cerca prezzo</strong> per andare allo store.
-          </p>
-        </div>
-        <button class="btn-secondary" id="btn-reset" type="button">↻ Reimposta filtri</button>
-      </div>
+    <div class="page-intro">
+      <div class="pill-badge" id="badge-count">Ricerca IA • 0 titoli</div>
+      <h1 id="page-title">Cosa vuoi cercare oggi?</h1>
+      <p class="subtitle">
+        Scrivi cosa cerchi, avvia la ricerca IA (1 token), filtra o ordina i risultati per prezzo, data, piattaforma o demo e clicca su <strong>Cerca prezzo</strong> per andare allo store.
+      </p>
+    </div>
 
+    <div class="card">
       <div class="gemini-bar">
         <input
           type="text"
@@ -729,6 +728,7 @@
           placeholder="Scrivi qui cosa cercare (es. simulatori di costruzione PC, RPG, indie)..."
         />
         <button class="btn-primary" id="btn-search" type="button">🔍 Cerca con Gemini</button>
+        <button class="btn-secondary" id="btn-reset" type="button">↻ Reimposta filtri</button>
       </div>
     </div>
 
