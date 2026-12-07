@@ -2,143 +2,119 @@
 // inserisci in `asin` il codice di 10 caratteri presente nell'URL Amazon.it dopo `/dp/` (es. "B0CHX2F5QT").
 window.HARDWARE_CATALOG = {
   CPU: [
-    // AMD AM4 (DDR4)
-    { name: "AMD Ryzen 5 3600", socket: "AM4", ram: "DDR4", price: 85, spec: "6C/12T • AM4", asin: "" },
-    { name: "AMD Ryzen 5 5500", socket: "AM4", ram: "DDR4", price: 90, spec: "6C/12T • AM4", asin: "" },
-    { name: "AMD Ryzen 5 5600", socket: "AM4", ram: "DDR4", price: 115, spec: "6C/12T • AM4", asin: "" },
-    { name: "AMD Ryzen 5 5600X", socket: "AM4", ram: "DDR4", price: 130, spec: "6C/12T • AM4", asin: "" },
-    { name: "AMD Ryzen 5 5600G", socket: "AM4", ram: "DDR4", price: 125, spec: "6C/12T • GPU integrata • AM4", asin: "" },
-    { name: "AMD Ryzen 7 5700X", socket: "AM4", ram: "DDR4", price: 165, spec: "8C/16T • AM4", asin: "" },
+    { name: "AMD Ryzen 5 3600", socket: "AM4", ram: "DDR4", price: 86, spec: "6C/12T • AM4", asin: "B08924TQJ3" },
+    { name: "AMD Ryzen 5 5500", socket: "AM4", ram: "DDR4", price: 108, spec: "6C/12T • AM4", asin: "B09VCJ171S" },
+    { name: "AMD Ryzen 5 5600", socket: "AM4", ram: "DDR4", price: 172, spec: "6C/12T • AM4", asin: "B08166SLDF" },
+    { name: "AMD Ryzen 5 5600X", socket: "AM4", ram: "DDR4", price: 172, spec: "6C/12T • AM4", asin: "B08166SLDF" },
+    { name: "AMD Ryzen 5 5600G", socket: "AM4", ram: "DDR4", price: 630, spec: "6C/12T • GPU integrata • AM4", asin: "B07QYP6MH5" },
+    { name: "AMD Ryzen 7 5700X", socket: "AM4", ram: "DDR4", price: 175, spec: "8C/16T • AM4", asin: "B0C3T4MFMM" },
     { name: "AMD Ryzen 7 5700X3D", socket: "AM4", ram: "DDR4", price: 215, spec: "8C/16T • 3D V-Cache • AM4", asin: "" },
-    { name: "AMD Ryzen 7 5800X", socket: "AM4", ram: "DDR4", price: 185, spec: "8C/16T • AM4", asin: "" },
-    { name: "AMD Ryzen 7 5800X3D", socket: "AM4", ram: "DDR4", price: 310, spec: "8C/16T • 3D V-Cache • AM4", asin: "" },
-    { name: "AMD Ryzen 9 5900X", socket: "AM4", ram: "DDR4", price: 260, spec: "12C/24T • AM4", asin: "" },
-    { name: "AMD Ryzen 9 5950X", socket: "AM4", ram: "DDR4", price: 340, spec: "16C/32T • AM4", asin: "" },
-
-    // AMD AM5 (DDR5)
-    { name: "AMD Ryzen 5 7500F", socket: "AM5", ram: "DDR5", price: 165, spec: "6C/12T • AM5", asin: "" },
-    { name: "AMD Ryzen 5 7600", socket: "AM5", ram: "DDR5", price: 195, spec: "6C/12T • AM5", asin: "" },
-    { name: "AMD Ryzen 5 7600X", socket: "AM5", ram: "DDR5", price: 210, spec: "6C/12T • AM5", asin: "" },
-    { name: "AMD Ryzen 7 7700", socket: "AM5", ram: "DDR5", price: 275, spec: "8C/16T • AM5", asin: "" },
-    { name: "AMD Ryzen 7 7700X", socket: "AM5", ram: "DDR5", price: 295, spec: "8C/16T • AM5", asin: "" },
-    { name: "AMD Ryzen 7 7800X3D", socket: "AM5", ram: "DDR5", price: 390, spec: "8C/16T • 3D V-Cache • AM5", asin: "" },
-    { name: "AMD Ryzen 9 7900X", socket: "AM5", ram: "DDR5", price: 380, spec: "12C/24T • AM5", asin: "" },
-    { name: "AMD Ryzen 9 7950X3D", socket: "AM5", ram: "DDR5", price: 590, spec: "16C/32T • 3D V-Cache • AM5", asin: "" },
-    { name: "AMD Ryzen 5 9600X", socket: "AM5", ram: "DDR5", price: 255, spec: "6C/12T • Zen 5 • AM5", asin: "" },
-    { name: "AMD Ryzen 7 9700X", socket: "AM5", ram: "DDR5", price: 340, spec: "8C/16T • Zen 5 • AM5", asin: "" },
-    { name: "AMD Ryzen 7 9800X3D", socket: "AM5", ram: "DDR5", price: 495, spec: "8C/16T • 3D V-Cache Zen 5 • AM5", asin: "" },
-    { name: "AMD Ryzen 9 9900X", socket: "AM5", ram: "DDR5", price: 440, spec: "12C/24T • Zen 5 • AM5", asin: "" },
-    { name: "AMD Ryzen 9 9950X", socket: "AM5", ram: "DDR5", price: 620, spec: "16C/32T • Zen 5 • AM5", asin: "" },
-
-    // Intel LGA 1700 (DDR4 o DDR5 in base alla scheda madre)
-    { name: "Intel Core i3-12100F", socket: "LGA1700", ram: "DDR4/DDR5", price: 85, spec: "4C/8T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-12400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 115, spec: "6C/12T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-12600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 165, spec: "10C/16T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-13400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 155, spec: "10C/16T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-13600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 230, spec: "14C/20T • LGA 1700", asin: "" },
-    { name: "Intel Core i7-13700KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 330, spec: "16C/24T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-14400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 175, spec: "10C/16T • LGA 1700", asin: "" },
-    { name: "Intel Core i5-14600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 255, spec: "14C/20T • LGA 1700", asin: "" },
-    { name: "Intel Core i7-14700KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 375, spec: "20C/28T • LGA 1700", asin: "" },
-    { name: "Intel Core i9-14900KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 495, spec: "24C/32T • LGA 1700", asin: "" },
-
-    // Intel LGA 1851 (DDR5)
-    { name: "Intel Core Ultra 5 245K", socket: "LGA1851", ram: "DDR5", price: 310, spec: "14C/14T • LGA 1851", asin: "" },
-    { name: "Intel Core Ultra 7 265K", socket: "LGA1851", ram: "DDR5", price: 410, spec: "20C/20T • LGA 1851", asin: "" },
-    { name: "Intel Core Ultra 9 285K", socket: "LGA1851", ram: "DDR5", price: 610, spec: "24C/24T • LGA 1851", asin: "" }
+    { name: "AMD Ryzen 7 5800X", socket: "AM4", ram: "DDR4", price: 219, spec: "8C/16T • AM4", asin: "B0815XFSGK" },
+    { name: "AMD Ryzen 7 5800X3D", socket: "AM4", ram: "DDR4", price: 371, spec: "8C/16T • 3D V-Cache • AM4", asin: "B0H41D4KFT" },
+    { name: "AMD Ryzen 9 5900X", socket: "AM4", ram: "DDR4", price: 428, spec: "12C/24T • AM4", asin: "B0GSVS85Z9" },
+    { name: "AMD Ryzen 9 5950X", socket: "AM4", ram: "DDR4", price: 430, spec: "16C/32T • AM4", asin: "B0815Y8J9N" },
+    { name: "AMD Ryzen 5 7500F", socket: "AM5", ram: "DDR5", price: 142, spec: "6C/12T • AM5", asin: "B0D1CK42PV" },
+    { name: "AMD Ryzen 5 7600", socket: "AM5", ram: "DDR5", price: 176, spec: "6C/12T • AM5", asin: "B0BBJDS62N" },
+    { name: "AMD Ryzen 5 7600X", socket: "AM5", ram: "DDR5", price: 176, spec: "6C/12T • AM5", asin: "B0BBJDS62N" },
+    { name: "AMD Ryzen 7 7700", socket: "AM5", ram: "DDR5", price: 261, spec: "8C/16T • AM5", asin: "B0BBHHT8LY" },
+    { name: "AMD Ryzen 7 7700X", socket: "AM5", ram: "DDR5", price: 261, spec: "8C/16T • AM5", asin: "B0BBHHT8LY" },
+    { name: "AMD Ryzen 7 7800X3D", socket: "AM5", ram: "DDR5", price: 357, spec: "8C/16T • 3D V-Cache • AM5", asin: "B0BTZB7F88" },
+    { name: "AMD Ryzen 9 7900X", socket: "AM5", ram: "DDR5", price: 282, spec: "12C/24T • AM5", asin: "B0BBJ59WJ4" },
+    { name: "AMD Ryzen 9 7950X3D", socket: "AM5", ram: "DDR5", price: 1110, spec: "16C/32T • 3D V-Cache • AM5", asin: "B0BTRH9MNS" },
+    { name: "AMD Ryzen 5 9600X", socket: "AM5", ram: "DDR5", price: 200, spec: "6C/12T • Zen 5 • AM5", asin: "B0D6NN6TM7" },
+    { name: "AMD Ryzen 7 9700X", socket: "AM5", ram: "DDR5", price: 282, spec: "8C/16T • Zen 5 • AM5", asin: "B0D6NMDNNX" },
+    { name: "AMD Ryzen 7 9800X3D", socket: "AM5", ram: "DDR5", price: 408, spec: "8C/16T • 3D V-Cache Zen 5 • AM5", asin: "B0DKFMSMYK" },
+    { name: "AMD Ryzen 9 9900X", socket: "AM5", ram: "DDR5", price: 366, spec: "12C/24T • Zen 5 • AM5", asin: "B0D6NN87T8" },
+    { name: "AMD Ryzen 9 9950X", socket: "AM5", ram: "DDR5", price: 606, spec: "16C/32T • Zen 5 • AM5", asin: "B0DVZSG8D5" },
+    { name: "Intel Core i3-12100F", socket: "LGA1700", ram: "DDR4/DDR5", price: 112, spec: "4C/8T • LGA 1700", asin: "B09MDGKQLY" },
+    { name: "Intel Core i5-12400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 145, spec: "6C/12T • LGA 1700", asin: "B09WW1KKH8" },
+    { name: "Intel Core i5-12600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 185, spec: "10C/16T • LGA 1700", asin: "B09FXFJW2F" },
+    { name: "Intel Core i5-13400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 230, spec: "10C/16T • LGA 1700", asin: "B0BN61LYFB" },
+    { name: "Intel Core i5-13600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 256, spec: "14C/20T • LGA 1700", asin: "B0BCF5CZ16" },
+    { name: "Intel Core i7-13700KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 412, spec: "16C/24T • LGA 1700", asin: "B0BCDL7F5W" },
+    { name: "Intel Core i5-14400F", socket: "LGA1700", ram: "DDR4/DDR5", price: 171, spec: "10C/16T • LGA 1700", asin: "B0CQ3142LB" },
+    { name: "Intel Core i5-14600KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 262, spec: "14C/20T • LGA 1700", asin: "B0CHBH63YX" },
+    { name: "Intel Core i7-14700KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 362, spec: "20C/28T • LGA 1700", asin: "B0CGJC178L" },
+    { name: "Intel Core i9-14900KF", socket: "LGA1700", ram: "DDR4/DDR5", price: 464, spec: "24C/32T • LGA 1700", asin: "B0CHBJXG7G" },
+    { name: "Intel Core Ultra 5 245K", socket: "LGA1851", ram: "DDR5", price: 250, spec: "14C/14T • LGA 1851", asin: "B0HNW281B2" },
+    { name: "Intel Core Ultra 7 265K", socket: "LGA1851", ram: "DDR5", price: 318, spec: "20C/20T • LGA 1851", asin: "B0G1WLS53R" },
+    { name: "Intel Core Ultra 9 285K", socket: "LGA1851", ram: "DDR5", price: 523, spec: "24C/24T • LGA 1851", asin: "B0DFKC99VL" }
   ],
-
   MOBO: [
-    // AM4
-    { name: "MSI B550M PRO-VDH WIFI", socket: "AM4", ram: "DDR4", price: 105, spec: "Micro-ATX • AM4 • DDR4 • Wi-Fi", asin: "" },
-    { name: "ASUS TUF GAMING B550-PLUS WIFI II", socket: "AM4", ram: "DDR4", price: 145, spec: "ATX • AM4 • DDR4 • Wi-Fi 6", asin: "" },
-    { name: "Gigabyte B550 AORUS ELITE V2", socket: "AM4", ram: "DDR4", price: 125, spec: "ATX • AM4 • DDR4", asin: "" },
+    { name: "MSI B550M PRO-VDH WIFI", socket: "AM4", ram: "DDR4", price: 116, spec: "Micro-ATX • AM4 • DDR4 • Wi-Fi", asin: "B089D1YG11" },
+    { name: "ASUS TUF GAMING B550-PLUS WIFI II", socket: "AM4", ram: "DDR4", price: 157, spec: "ATX • AM4 • DDR4 • Wi-Fi 6", asin: "B09LVQYGXH" },
+    { name: "Gigabyte B550 AORUS ELITE V2", socket: "AM4", ram: "DDR4", price: 194, spec: "ATX • AM4 • DDR4", asin: "B0HFNPCPLV" },
     { name: "ASRock B550M Pro4", socket: "AM4", ram: "DDR4", price: 95, spec: "Micro-ATX • AM4 • DDR4", asin: "" },
-
-    // AM5
-    { name: "MSI PRO B650M-P", socket: "AM5", ram: "DDR5", price: 120, spec: "Micro-ATX • AM5 • DDR5", asin: "" },
-    { name: "Gigabyte B650 EAGLE AX", socket: "AM5", ram: "DDR5", price: 155, spec: "ATX • AM5 • DDR5 • Wi-Fi 6E", asin: "" },
-    { name: "MSI B650 GAMING PLUS WIFI", socket: "AM5", ram: "DDR5", price: 170, spec: "ATX • AM5 • DDR5 • Wi-Fi 6E", asin: "" },
-    { name: "ASUS TUF GAMING B650-PLUS WIFI", socket: "AM5", ram: "DDR5", price: 195, spec: "ATX • AM5 • DDR5 • Wi-Fi 6", asin: "" },
-    { name: "MSI MAG B650 TOMAHAWK WIFI", socket: "AM5", ram: "DDR5", price: 210, spec: "ATX • AM5 • DDR5 • Audio/VRM Top", asin: "" },
-    { name: "Gigabyte X670 GAMING X AX V2", socket: "AM5", ram: "DDR5", price: 245, spec: "ATX • AM5 • DDR5 • PCIe 5.0", asin: "" },
-
-    // LGA 1700
-    { name: "MSI PRO B760M-P DDR4", socket: "LGA1700", ram: "DDR4", price: 105, spec: "Micro-ATX • LGA 1700 • DDR4", asin: "" },
-    { name: "ASUS PRIME B760-PLUS D4", socket: "LGA1700", ram: "DDR4", price: 130, spec: "ATX • LGA 1700 • DDR4", asin: "" },
-    { name: "MSI B760 GAMING PLUS WIFI (DDR5)", socket: "LGA1700", ram: "DDR5", price: 165, spec: "ATX • LGA 1700 • DDR5 • Wi-Fi", asin: "" },
-    { name: "Gigabyte B760 AORUS ELITE AX (DDR5)", socket: "LGA1700", ram: "DDR5", price: 185, spec: "ATX • LGA 1700 • DDR5 • Wi-Fi", asin: "" },
-    { name: "MSI MAG Z790 TOMAHAWK WIFI (DDR5)", socket: "LGA1700", ram: "DDR5", price: 240, spec: "ATX • LGA 1700 • DDR5 • Overclock", asin: "" },
-
-    // LGA 1851
-    { name: "MSI PRO Z890-P WIFI", socket: "LGA1851", ram: "DDR5", price: 235, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "" },
-    { name: "ASUS TUF GAMING Z890-PLUS WIFI", socket: "LGA1851", ram: "DDR5", price: 285, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "" },
-    { name: "Gigabyte Z890 AORUS ELITE WIFI7", socket: "LGA1851", ram: "DDR5", price: 295, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "" }
+    { name: "MSI PRO B650M-P", socket: "AM5", ram: "DDR5", price: 167, spec: "Micro-ATX • AM5 • DDR5", asin: "B0C4FNK1R5" },
+    { name: "Gigabyte B650 EAGLE AX", socket: "AM5", ram: "DDR5", price: 146, spec: "ATX • AM5 • DDR5 • Wi-Fi 6E", asin: "B0CSKH1NJF" },
+    { name: "MSI B650 GAMING PLUS WIFI", socket: "AM5", ram: "DDR5", price: 201, spec: "ATX • AM5 • DDR5 • Wi-Fi 6E", asin: "B0DPKV94MX" },
+    { name: "ASUS TUF GAMING B650-PLUS WIFI", socket: "AM5", ram: "DDR5", price: 160, spec: "ATX • AM5 • DDR5 • Wi-Fi 6", asin: "B0BHJKR3BV" },
+    { name: "MSI MAG B650 TOMAHAWK WIFI", socket: "AM5", ram: "DDR5", price: 204, spec: "ATX • AM5 • DDR5 • Audio/VRM Top", asin: "B0BHCCNSRH" },
+    { name: "Gigabyte X670 GAMING X AX V2", socket: "AM5", ram: "DDR5", price: 156, spec: "ATX • AM5 • DDR5 • PCIe 5.0", asin: "B0CSKH56WN" },
+    { name: "MSI PRO B760M-P DDR4", socket: "LGA1700", ram: "DDR4", price: 117, spec: "Micro-ATX • LGA 1700 • DDR4", asin: "B0BMM7M56F" },
+    { name: "ASUS PRIME B760-PLUS D4", socket: "LGA1700", ram: "DDR4", price: 132, spec: "ATX • LGA 1700 • DDR4", asin: "B0BNQDVLGN" },
+    { name: "MSI B760 GAMING PLUS WIFI (DDR5)", socket: "LGA1700", ram: "DDR5", price: 127, spec: "ATX • LGA 1700 • DDR5 • Wi-Fi", asin: "B0BZD3BMZL" },
+    { name: "Gigabyte B760 AORUS ELITE AX (DDR5)", socket: "LGA1700", ram: "DDR5", price: 202, spec: "ATX • LGA 1700 • DDR5 • Wi-Fi", asin: "B0CN8W5VZ4" },
+    { name: "MSI MAG Z790 TOMAHAWK WIFI (DDR5)", socket: "LGA1700", ram: "DDR5", price: 254, spec: "ATX • LGA 1700 • DDR5 • Overclock", asin: "B09Y1FJBHX" },
+    { name: "MSI PRO Z890-P WIFI", socket: "LGA1851", ram: "DDR5", price: 256, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "B0C1NLN31J" },
+    { name: "ASUS TUF GAMING Z890-PLUS WIFI", socket: "LGA1851", ram: "DDR5", price: 297, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "B0DGWNVCHL" },
+    { name: "Gigabyte Z890 AORUS ELITE WIFI7", socket: "LGA1851", ram: "DDR5", price: 336, spec: "ATX • LGA 1851 • DDR5 • Wi-Fi 7", asin: "B0DK7M5X2R" }
   ],
-
   RAM: [
-    // DDR4
-    { name: "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz CL16", ram: "DDR4", price: 42, spec: "16GB • DDR4 3200MHz", asin: "" },
-    { name: "Kingston FURY Beast 16GB (2x8GB) DDR4 3200MHz CL16", ram: "DDR4", price: 44, spec: "16GB • DDR4 3200MHz", asin: "" },
-    { name: "Corsair Vengeance LPX 32GB (2x16GB) DDR4 3200MHz CL16", ram: "DDR4", price: 68, spec: "32GB • DDR4 3200MHz", asin: "" },
-    { name: "G.Skill Ripjaws V 32GB (2x16GB) DDR4 3600MHz CL18", ram: "DDR4", price: 74, spec: "32GB • DDR4 3600MHz", asin: "" },
-
-    // DDR5
-    { name: "Crucial Pro 32GB (2x16GB) DDR5 5600MHz", ram: "DDR5", price: 95, spec: "32GB • DDR5 5600MHz", asin: "" },
-    { name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 118, spec: "32GB • DDR5 6000MHz CL30 • EXPO/XMP", asin: "" },
-    { name: "G.Skill Flare X5 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 115, spec: "32GB • DDR5 6000MHz CL30 • AMD EXPO", asin: "" },
-    { name: "Kingston FURY Beast 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 120, spec: "32GB • DDR5 6000MHz CL30", asin: "" },
-    { name: "Corsair Vengeance 64GB (2x32GB) DDR5 6000MHz CL30", ram: "DDR5", price: 225, spec: "64GB • DDR5 6000MHz CL30", asin: "" }
+    { name: "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz CL16", ram: "DDR4", price: 260, spec: "16GB • DDR4 3200MHz", asin: "B07RW6Z692" },
+    { name: "Kingston FURY Beast 16GB (2x8GB) DDR4 3200MHz CL16", ram: "DDR4", price: 115, spec: "16GB • DDR4 3200MHz", asin: "B097K5J1SB" },
+    { name: "Corsair Vengeance LPX 32GB (2x16GB) DDR4 3200MHz CL16", ram: "DDR4", price: 260, spec: "32GB • DDR4 3200MHz", asin: "B07RW6Z692" },
+    { name: "G.Skill Ripjaws V 32GB (2x16GB) DDR4 3600MHz CL18", ram: "DDR4", price: 307, spec: "32GB • DDR4 3600MHz", asin: "B07Z45XB3G" },
+    { name: "Crucial Pro 32GB (2x16GB) DDR5 5600MHz", ram: "DDR5", price: 656, spec: "32GB • DDR5 5600MHz", asin: "B0CTHXMYL8" },
+    { name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 550, spec: "32GB • DDR5 6000MHz CL30 • EXPO/XMP", asin: "B0GGJ79NR3" },
+    { name: "G.Skill Flare X5 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 748, spec: "32GB • DDR5 6000MHz CL30 • AMD EXPO", asin: "B0C1TKSDKR" },
+    { name: "Kingston FURY Beast 32GB (2x16GB) DDR5 6000MHz CL30", ram: "DDR5", price: 771, spec: "32GB • DDR5 6000MHz CL30", asin: "B0CYHC58P6" },
+    { name: "Corsair Vengeance 64GB (2x32GB) DDR5 6000MHz CL30", ram: "DDR5", price: 1584, spec: "64GB • DDR5 6000MHz CL30", asin: "B0C5M7J967" }
   ],
-
   GPU: [
-    { name: "AMD Radeon RX 6600 8GB", price: 210, spec: "8GB GDDR6 • 1080p Base", asin: "" },
-    { name: "AMD Radeon RX 7600 8GB", price: 275, spec: "8GB GDDR6 • 1080p Alto", asin: "" },
-    { name: "NVIDIA GeForce RTX 4060 8GB", price: 310, spec: "8GB GDDR6 • DLSS 3 • 1080p", asin: "" },
-    { name: "NVIDIA GeForce RTX 4060 Ti 16GB", price: 445, spec: "16GB GDDR6 • 1080p/1440p", asin: "" },
-    { name: "AMD Radeon RX 7700 XT 12GB", price: 425, spec: "12GB GDDR6 • 1440p Ottima", asin: "" },
-    { name: "AMD Radeon RX 7800 XT 16GB", price: 510, spec: "16GB GDDR6 • 1440p Top", asin: "" },
-    { name: "NVIDIA GeForce RTX 4070 SUPER 12GB", price: 630, spec: "12GB GDDR6X • 1440p Ray Tracing", asin: "" },
-    { name: "NVIDIA GeForce RTX 4070 Ti SUPER 16GB", price: 840, spec: "16GB GDDR6X • 1440p/4K", asin: "" },
-    { name: "AMD Radeon RX 7900 XT 20GB", price: 730, spec: "20GB GDDR6 • 1440p/4K", asin: "" },
-    { name: "NVIDIA GeForce RTX 5070 12GB", price: 650, spec: "12GB GDDR7 • Nuova Gen 1440p", asin: "" },
-    { name: "NVIDIA GeForce RTX 5070 Ti 16GB", price: 890, spec: "16GB GDDR7 • 1440p/4K", asin: "" },
-    { name: "AMD Radeon RX 9070 XT 16GB", price: 690, spec: "16GB GDDR6 • RDNA 4 • 1440p/4K", asin: "" }
+    { name: "AMD Radeon RX 6600 8GB", price: 535, spec: "8GB GDDR6 • 1080p Base", asin: "B09GW3XN7K" },
+    { name: "AMD Radeon RX 7600 8GB", price: 419, spec: "8GB GDDR6 • 1080p Alto", asin: "B0C48LM7NN" },
+    { name: "NVIDIA GeForce RTX 4060 8GB", price: 660, spec: "8GB GDDR6 • DLSS 3 • 1080p", asin: "B0C8ZQTRD7" },
+    { name: "NVIDIA GeForce RTX 4060 Ti 16GB", price: 984, spec: "16GB GDDR6 • 1080p/1440p", asin: "B0FFTV8J6G" },
+    { name: "AMD Radeon RX 7700 XT 12GB", price: 753, spec: "12GB GDDR6 • 1440p Ottima", asin: "B0B34M1YLW" },
+    { name: "AMD Radeon RX 7800 XT 16GB", price: 925, spec: "16GB GDDR6 • 1440p Top", asin: "B0F7HTR8DQ" },
+    { name: "NVIDIA GeForce RTX 4070 SUPER 12GB", price: 1645, spec: "12GB GDDR6X • 1440p Ray Tracing", asin: "B0DC6HYBYR" },
+    { name: "NVIDIA GeForce RTX 4070 Ti SUPER 16GB", price: 1645, spec: "16GB GDDR6X • 1440p/4K", asin: "B0DC6HYBYR" },
+    { name: "AMD Radeon RX 7900 XT 20GB", price: 999, spec: "20GB GDDR6 • 1440p/4K", asin: "B0BNLSDRKB" },
+    { name: "NVIDIA GeForce RTX 5070 12GB", price: 999, spec: "12GB GDDR7 • Nuova Gen 1440p", asin: "B0DTGM4QSD" },
+    { name: "NVIDIA GeForce RTX 5070 Ti 16GB", price: 1590, spec: "16GB GDDR7 • 1440p/4K", asin: "B0DV9GC9SR" },
+    { name: "AMD Radeon RX 9070 XT 16GB", price: 1050, spec: "16GB GDDR6 • RDNA 4 • 1440p/4K", asin: "B0DSG52H7D" }
   ],
-
   SSD: [
-    { name: "Kingston NV3 1TB NVMe PCIe 4.0", price: 62, spec: "1TB • M.2 NVMe PCIe 4.0", asin: "" },
-    { name: "WD_BLACK SN770 1TB NVMe PCIe 4.0", price: 75, spec: "1TB • M.2 NVMe • 5150 MB/s", asin: "" },
-    { name: "Samsung 990 EVO Plus 1TB NVMe", price: 85, spec: "1TB • M.2 NVMe • Affidabile", asin: "" },
-    { name: "WD_BLACK SN850X 2TB NVMe PCIe 4.0", price: 148, spec: "2TB • M.2 NVMe • 7300 MB/s", asin: "" },
-    { name: "Samsung 990 PRO 2TB NVMe PCIe 4.0", price: 165, spec: "2TB • M.2 NVMe • Top Prestazioni", asin: "" },
+    { name: "Kingston NV3 1TB NVMe PCIe 4.0", price: 146, spec: "1TB • M.2 NVMe PCIe 4.0", asin: "B0DBR3DZWG" },
+    { name: "WD_BLACK SN770 1TB NVMe PCIe 4.0", price: 330, spec: "1TB • M.2 NVMe • 5150 MB/s", asin: "B09QV692XY" },
+    { name: "Samsung 990 EVO Plus 1TB NVMe", price: 215, spec: "1TB • M.2 NVMe • Affidabile", asin: "B0CP43PS7B" },
+    { name: "WD_BLACK SN850X 2TB NVMe PCIe 4.0", price: 535, spec: "2TB • M.2 NVMe • 7300 MB/s", asin: "B0B7CMZ3QH" },
+    { name: "Samsung 990 PRO 2TB NVMe PCIe 4.0", price: 548, spec: "2TB • M.2 NVMe • Top Prestazioni", asin: "B0BM459NHM" },
     { name: "Crucial P3 Plus 2TB NVMe PCIe 4.0", price: 118, spec: "2TB • M.2 NVMe • Buon prezzo", asin: "" }
   ],
-
   PSU: [
-    { name: "MSI MAG A650BN 650W 80+ Bronze", price: 62, spec: "650W • 80+ Bronze", asin: "" },
+    { name: "MSI MAG A650BN 650W 80+ Bronze", price: 97, spec: "650W • 80+ Bronze", asin: "B096Y4LMH9" },
     { name: "Corsair RM650 650W 80+ Gold Modulare", price: 88, spec: "650W • 80+ Gold • Full Modulare", asin: "" },
-    { name: "be quiet! Pure Power 12 M 750W ATX 3.0", price: 112, spec: "750W • 80+ Gold • Silenzioso", asin: "" },
+    { name: "be quiet! Pure Power 12 M 750W ATX 3.0", price: 99, spec: "750W • 80+ Gold • Silenzioso", asin: "B0DLH798TM" },
     { name: "Corsair RM750e 750W ATX 3.0 80+ Gold", price: 108, spec: "750W • 80+ Gold • PCIe 5.0", asin: "" },
-    { name: "MSI MAG A850GL PCIE5 850W 80+ Gold", price: 118, spec: "850W • 80+ Gold • Full Modulare", asin: "" },
-    { name: "Seasonic Focus GX-850 ATX 3.0 850W", price: 145, spec: "850W • 80+ Gold • Top Qualità", asin: "" }
+    { name: "MSI MAG A850GL PCIE5 850W 80+ Gold", price: 146, spec: "850W • 80+ Gold • Full Modulare", asin: "B0FB43WPJC" },
+    { name: "Seasonic Focus GX-850 ATX 3.0 850W", price: 137, spec: "850W • 80+ Gold • Top Qualità", asin: "B0DPFBV6QV" }
   ],
-
   CASE: [
-    { name: "NZXT H5 Flow (Mesh)", price: 89, spec: "Mid-Tower ATX • Ottimo Airflow", asin: "" },
-    { name: "Corsair 4000D Airflow", price: 95, spec: "Mid-Tower ATX • Pulito e spazioso", asin: "" },
-    { name: "Lian Li Lancool 216", price: 105, spec: "Mid-Tower ATX • 2 Ventole 160mm", asin: "" },
-    { name: "Fractal Design Pop Air", price: 88, spec: "Mid-Tower ATX • Silenzioso", asin: "" },
-    { name: "Montech AIR 903 MAX", price: 78, spec: "Mid-Tower ATX • 4 Ventole incluse", asin: "" },
-    { name: "Phanteks XT Pro Ultra", price: 79, spec: "Mid-Tower ATX • 4 Ventole 140mm", asin: "" }
+    { name: "NZXT H5 Flow (Mesh)", price: 98, spec: "Mid-Tower ATX • Ottimo Airflow", asin: "B0D2MK6NML" },
+    { name: "Corsair 4000D Airflow", price: 153, spec: "Mid-Tower ATX • Pulito e spazioso", asin: "B0BKBV7QMM" },
+    { name: "Lian Li Lancool 216", price: 122, spec: "Mid-Tower ATX • 2 Ventole 160mm", asin: "B0BN3TTBKM" },
+    { name: "Fractal Design Pop Air", price: 94, spec: "Mid-Tower ATX • Silenzioso", asin: "B08SR7LPCD" },
+    { name: "Montech AIR 903 MAX", price: 187, spec: "Mid-Tower ATX • 4 Ventole incluse", asin: "B0CB26ZFKV" },
+    { name: "Phanteks XT Pro Ultra", price: 87, spec: "Mid-Tower ATX • 4 Ventole 140mm", asin: "B0CT5RG9LJ" }
   ],
-
   COOLER: [
-    { name: "Thermalright Assassin X 120 Refined SE", price: 22, spec: "Aria 120mm • Ottimo per 65W", asin: "" },
-    { name: "Thermalright Peerless Assassin 120 SE", price: 38, spec: "Doppia Torre Aria • Best Buy", asin: "" },
-    { name: "Thermalright Phantom Spirit 120 SE", price: 42, spec: "Doppia Torre Aria • Silenzioso", asin: "" },
-    { name: "be quiet! Pure Rock 2", price: 39, spec: "Aria 120mm • Molto silenzioso", asin: "" },
-    { name: "ARCTIC Liquid Freezer III 240", price: 78, spec: "Liquido AIO 240mm • Top", asin: "" },
-    { name: "ARCTIC Liquid Freezer III 360", price: 95, spec: "Liquido AIO 360mm • CPU potenti", asin: "" }
+    { name: "Thermalright Assassin X 120 Refined SE", price: 21, spec: "Aria 120mm • Ottimo per 65W", asin: "B0G3NWRVBC" },
+    { name: "Thermalright Peerless Assassin 120 SE", price: 37, spec: "Doppia Torre Aria • Best Buy", asin: "B09NSTR7JZ" },
+    { name: "Thermalright Phantom Spirit 120 SE", price: 33, spec: "Doppia Torre Aria • Silenzioso", asin: "B0G3KB4ZLW" },
+    { name: "be quiet! Pure Rock 2", price: 25, spec: "Aria 120mm • Molto silenzioso", asin: "B08YRN1621" },
+    { name: "ARCTIC Liquid Freezer III 240", price: 68, spec: "Liquido AIO 240mm • Top", asin: "B0DLWFBHSL" },
+    { name: "ARCTIC Liquid Freezer III 360", price: 85, spec: "Liquido AIO 360mm • CPU potenti", asin: "B0DLWGG85P" }
   ]
 };
