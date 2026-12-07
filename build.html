@@ -90,75 +90,96 @@
       gap: 16px;
     }
 
-    /* BARRA SUPERIORE UNIFORME */
+    /* TESTATA COMPATTA UNIFORME */
     .top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-left {
+    .brand-inline {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 140px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .top-right-stack {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
     }
 
-    .datetime-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .datetime-ghost {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
-      cursor: default;
+      opacity: 0.55;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
-
-    .datetime-ghost:hover,
-    .datetime-ghost:focus { opacity: 1; }
+    .datetime-ghost:hover { opacity: 1; }
 
     .utility-toolbar {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .tool-action {
@@ -166,68 +187,56 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
     }
 
     .tool-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .tool-btn:hover,
     .tool-btn:focus-visible {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
       outline: none;
-    }
-
-    .tool-btn.danger:hover,
-    .tool-btn.danger:focus-visible {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
     }
 
     .tool-tooltip {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       background: var(--text);
       color: var(--card);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       z-index: 30;
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip,
-    .datetime-label:hover + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
@@ -243,9 +252,7 @@
       display: none;
     }
 
-    .page-intro {
-      padding: 2px 4px;
-    }
+    
 
     .card {
       background: var(--card);
@@ -255,26 +262,7 @@
       box-shadow: var(--shadow);
     }
 
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    h1 {
-      margin: 0 0 4px 0;
-      font-size: 26px;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
+    
 
     /* LE MIE BUILD (RICHIUDIBILE IN STILE GARAGE) */
     .builds-bar-card {
@@ -1166,23 +1154,41 @@
     }
 
     .status-msg { padding: 22px; text-align: center; color: var(--muted); font-size: 14.5px; }
+  
+  @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
-      <div class="brand-left">
+      <div class="brand-inline">
         <img class="brand-logo" src="Assets/logo.webp" alt="Logo CiavIA" />
-        <div class="tool-action">
-          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
-          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+        <div class="brand-text">
+          <h1>🛠️ Configura il tuo PC</h1>
+          <p class="brand-tagline">Build guidata IA, assemblaggio manuale con filtro compatibilità o upgrade mirato.</p>
         </div>
       </div>
 
-      <div class="top-right-stack">
-        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
@@ -1195,7 +1201,7 @@
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Accedi</span>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
 
           <div class="tool-action">
@@ -1204,35 +1210,13 @@
             </a>
             <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
-
-          <div class="tool-action">
-            <button class="tool-btn" id="btn-support" type="button" aria-label="Assistenza" aria-describedby="tip-support">
-              <span>🛟</span>
-            </button>
-            <span class="tool-tooltip" id="tip-support" role="tooltip">Assistenza</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
-              <span>✕</span>
-            </button>
-            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
-          </div>
         </div>
       </div>
     </header>
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="page-intro">
-      <div class="header-top">
-        <div>
-          <h1>Configura il tuo PC</h1>
-          <p class="subtitle">Genera una build completa con l'IA, assemblala a mano con filtro compatibilità o cerca un upgrade mirato.</p>
-        </div>
-        <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo & Checklist</button>
-      </div>
-    </div>
+    
 
     <!-- LE MIE BUILD (RICHIUDIBILE IN STILE GARAGE) -->
     <section class="builds-bar-card" aria-label="Le Mie Build salvate">
@@ -1243,6 +1227,7 @@
         </div>
         <div class="builds-compact-actions">
           <button class="btn-build" id="btn-quick-save-build" type="button">💾 Salva attuale</button>
+          <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo</button>
           <button class="btn-secondary" id="btn-toggle-builds-panel" type="button">💻 Gestisci ▾</button>
         </div>
       </div>
@@ -1606,21 +1591,7 @@
       });
     }
 
-    const btnSupport = document.getElementById("btn-support");
-    if (btnSupport) {
-      btnSupport.addEventListener("click", () => {
-        window.location.href = APP_CONFIG.routes.assistenza;
-      });
-    }
-
-    const btnCloseApp = document.getElementById("btn-close");
-    if (btnCloseApp) {
-      btnCloseApp.addEventListener("click", () => {
-        if (!window.confirm(APP_CONFIG.messages.confirmClose)) return;
-        window.close();
-        setTimeout(() => { if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback); }, 120);
-      });
-    }
+    
 
     document.addEventListener("click", (e) => {
       const btn = e.target.closest(".info-badge-btn");
