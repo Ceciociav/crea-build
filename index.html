@@ -550,6 +550,114 @@
       background: var(--primary-hover);
       transform: translateY(-1px);
     }
+
+    /* TASTO INTELLIGENTE AGGIUNGI ICONA AD HOME */
+    #install-action-wrap {
+      display: none;
+    }
+
+    .tool-btn.install-btn {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tool-btn.install-btn:hover,
+    .tool-btn.install-btn:focus-visible {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .install-mobile-label {
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      #btn-install-app {
+        width: auto !important;
+        padding: 0 12px !important;
+        gap: 6px;
+      }
+      .install-mobile-label {
+        display: inline;
+      }
+    }
+
+    /* MINI MODALE GUIDA INSTALLAZIONE (iOS / FALLBACK) */
+    .install-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(40px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
+      z-index: 99999;
+      cursor: pointer;
+    }
+    .install-modal-backdrop.open {
+      display: flex;
+    }
+    .install-modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .install-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .install-modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .install-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .install-steps strong {
+      color: var(--text);
+    }
+    .install-modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-modal-sec {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-modal-sec:hover {
+      background: var(--surface-hover);
+    }
+
   </style>
 </head>
 <body>
@@ -565,6 +673,14 @@
 
       <div class="top-right-stack">
         <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
+
+        <div class="tool-action" id="install-action-wrap">
+            <button class="tool-btn install-btn" id="btn-install-app" type="button" aria-label="Aggiungi icona ad Home" aria-describedby="tip-install">
+              <span>📲</span>
+              <span class="install-mobile-label">Aggiungi ad Home</span>
+            </button>
+            <span class="tool-tooltip" id="tip-install" role="tooltip">Aggiungi icona ad Home</span>
+          </div>
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="tool-action">
@@ -730,6 +846,20 @@
     </div>
   </div>
 
+  <div class="install-modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="install-modal-title">📲 Aggiungi CiavIA alla Home</h3>
+        <button class="btn-modal-sec" id="btn-close-install-modal" type="button" onclick="closeInstallModal()">✕ Chiudi</button>
+      </div>
+      <ol class="install-steps" id="install-modal-steps"></ol>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-hide-install-forever" type="button">✓ L'ho già aggiunta</button>
+        <button class="btn-modal-sec" type="button" onclick="closeInstallModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const APP_CONFIG = {
       themeStorageKey: "creabuild_theme_mode",
@@ -775,6 +905,136 @@
     if (scritturaLink) scritturaLink.href = APP_CONFIG.routes.scrittura;
     const ricambiLink = document.getElementById("link-ricambi");
     if (ricambiLink) ricambiLink.href = APP_CONFIG.routes.ricambi;
+
+    // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
+    const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
+    const installWrap = document.getElementById("install-action-wrap");
+    const installBtn = document.getElementById("btn-install-app");
+    const installModal = document.getElementById("install-modal");
+    const installStepsEl = document.getElementById("install-modal-steps");
+    let deferredInstallPrompt = null;
+
+    function isAppInstalledMode() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true ||
+        document.referrer.includes("android-app://")
+      );
+    }
+
+    function isIOSDevice() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    function isMobileDevice() {
+      return /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+    }
+
+    function showInstallButton() {
+      if (installWrap && !isAppInstalledMode()) {
+        installWrap.style.display = "inline-flex";
+      }
+    }
+
+    function hideInstallButton() {
+      if (installWrap) installWrap.style.display = "none";
+    }
+
+    function closeInstallModal(e) {
+      if (e && e.type === "touchend") e.preventDefault();
+      if (installModal) installModal.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    function openInstallGuide() {
+      if (!installModal || !installStepsEl) return;
+      if (isIOSDevice()) {
+        installStepsEl.innerHTML =
+          '<li>Tocca il tasto <strong>Condividi</strong> (l\'icona con la freccia verso l\'alto) nella barra in basso di Safari.</li>' +
+          '<li>Scorri e seleziona <strong>Aggiungi alla schermata Home</strong>.</li>' +
+          '<li>Tocca <strong>Aggiungi</strong> in alto a destra: troverai l\'icona di CiavIA tra le tue app!</li>';
+      } else {
+        installStepsEl.innerHTML =
+          '<li>Apri il <strong>menu del browser</strong> (i tre puntini <strong>⋮</strong> in alto a destra).</li>' +
+          '<li>Seleziona <strong>Aggiungi a schermata Home</strong> oppure <strong>Installa app</strong>.</li>' +
+          '<li>Conferma per avere l\'icona di CiavIA sempre a portata di mano.</li>';
+      }
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      installModal.classList.add("open");
+    }
+
+    // Stato iniziale
+    if (isAppInstalledMode()) {
+      localStorage.setItem(INSTALL_FLAG_KEY, "1");
+      hideInstallButton();
+    } else if (isMobileDevice() && localStorage.getItem(INSTALL_FLAG_KEY) !== "1") {
+      showInstallButton();
+    }
+
+    // Evento nativo Chrome / Edge / Android (scatta solo se l'app NON è installata)
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      localStorage.removeItem(INSTALL_FLAG_KEY);
+      showInstallButton();
+    });
+
+    // Quando l'utente completa l'installazione, nascondi subito il tasto
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      localStorage.setItem(INSTALL_FLAG_KEY, "1");
+      hideInstallButton();
+      showNotice("✅ Icona di CiavIA aggiunta alla schermata Home!");
+    });
+
+    // Controllo cambio display-mode in tempo reale
+    const standaloneMQ = window.matchMedia("(display-mode: standalone)");
+    if (standaloneMQ.addEventListener) {
+      standaloneMQ.addEventListener("change", (ev) => {
+        if (ev.matches) {
+          localStorage.setItem(INSTALL_FLAG_KEY, "1");
+          hideInstallButton();
+        }
+      });
+    }
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (choice && choice.outcome === "accepted") {
+            localStorage.setItem(INSTALL_FLAG_KEY, "1");
+            hideInstallButton();
+          }
+          return;
+        }
+        openInstallGuide();
+      });
+    }
+
+    if (installModal) {
+      installModal.addEventListener("click", (e) => {
+        if (e.target === installModal) closeInstallModal();
+      });
+      installModal.addEventListener("touchend", (e) => {
+        if (e.target === installModal) closeInstallModal(e);
+      }, { passive: false });
+    }
+
+    const btnHideInstallForever = document.getElementById("btn-hide-install-forever");
+    if (btnHideInstallForever) {
+      btnHideInstallForever.addEventListener("click", () => {
+        localStorage.setItem(INSTALL_FLAG_KEY, "1");
+        hideInstallButton();
+        closeInstallModal();
+      });
+    }
 
     function updateDateTime() {
       if (!datetimeEl) return;
