@@ -390,3 +390,138 @@ document.head.appendChild(mobileStyle);
   `;
   document.head.appendChild(style);
 })();
+// Condivisione rapida su WhatsApp per Riepilogo Build, Ricambi e moduli futuri
+(function injectWhatsAppShare() {
+  function openWhatsApp(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return;
+    const url = "https://wa.me/?text=" + encodeURIComponent(clean);
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (!win) {
+      window.location.href = url;
+    }
+  }
+
+  window.CiavIAShare = { openWhatsApp };
+
+  if (!document.getElementById("ciavia-whatsapp-style")) {
+    const waStyle = document.createElement("style");
+    waStyle.id = "ciavia-whatsapp-style";
+    waStyle.textContent = `
+      .btn-whatsapp {
+        background: #25d366;
+        color: #ffffff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        touch-action: manipulation;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn-whatsapp:hover {
+        background: #1ebe5d;
+        transform: translateY(-1px);
+      }
+    `;
+    document.head.appendChild(waStyle);
+  }
+
+  function buildSummaryWhatsAppText() {
+    const titleEl = document.getElementById("summary-modal-title");
+    const bodyEl = document.getElementById("summary-modal-body");
+    const totalEl = document.getElementById("summary-modal-total");
+    if (!bodyEl) return "";
+
+    const rows = Array.from(bodyEl.querySelectorAll(".summary-row"));
+    if (!rows.length) return "";
+
+    const items = [];
+    rows.forEach((row) => {
+      const cat = (row.querySelector(".badge-cat")?.textContent || "").trim();
+      const code = (row.querySelector(".badge-oem")?.textContent || "").trim();
+      const title = (row.querySelector(".summary-item-title")?.textContent || "").trim();
+      const rowTextLower = (row.textContent || "").toLowerCase();
+
+      // Esclude le voci già possedute / saltate
+      if (
+        rowTextLower.includes("escluso dal totale") ||
+        title.toLowerCase() === "già in possesso" ||
+        title.toLowerCase() === "già in garage"
+      ) {
+        return;
+      }
+
+      const rightBox = row.querySelector(".summary-row-right");
+      const priceEl = rightBox ? rightBox.querySelector("div:last-child") : null;
+      const price = (priceEl?.textContent || "").trim();
+
+      let line = "• ";
+      if (cat) line += `*${cat}:* `;
+      line += title || "Articolo";
+      if (code) line += ` [Cod: ${code}]`;
+      if (price) line += ` — ${price}`;
+      items.push(line);
+    });
+
+    if (!items.length) return "";
+
+    const lines = [];
+    const headerTitle = (titleEl?.textContent || "Riepilogo CiavIA").replace(/& Checklist.*$/i, "").trim();
+    lines.push(`*${headerTitle}*`);
+
+    // Se siamo in ricambi.html aggiunge automaticamente il veicolo attivo
+    const sectionGuided = document.getElementById("section-guided");
+    const isGuidedActive = sectionGuided ? sectionGuided.classList.contains("active") : true;
+    const vehicleInput = document.getElementById(isGuidedActive ? "guided-vehicle" : "manual-vehicle-name");
+    const vehicleName = (vehicleInput?.value || "").trim();
+    if (vehicleName) {
+      lines.push(`*Veicolo:* ${vehicleName}`);
+    }
+
+    lines.push("");
+    lines.push(...items);
+
+    const totalText = (totalEl?.textContent || "").trim();
+    if (totalText) {
+      lines.push("");
+      lines.push(`*Totale stimato:* ${totalText}`);
+    }
+    lines.push("_Creato con CiavIA_");
+
+    return lines.join("\n");
+  }
+
+  function mountWhatsAppButton() {
+    const modal = document.getElementById("summary-modal");
+    const copyBtn = document.getElementById("btn-copy-from-modal");
+    if (!modal || !copyBtn || document.getElementById("btn-whatsapp-from-modal")) return;
+
+    const waBtn = document.createElement("button");
+    waBtn.id = "btn-whatsapp-from-modal";
+    waBtn.type = "button";
+    waBtn.className = "btn-whatsapp";
+    waBtn.textContent = "💬 WhatsApp";
+
+    waBtn.addEventListener("click", () => {
+      const msg = buildSummaryWhatsAppText();
+      if (!msg) {
+        window.alert("Aggiungi almeno un componente o ricambio prima di condividere su WhatsApp.");
+        return;
+      }
+      openWhatsApp(msg);
+    });
+
+    copyBtn.insertAdjacentElement("afterend", waBtn);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountWhatsAppButton);
+  } else {
+    mountWhatsAppButton();
+  }
+})();
