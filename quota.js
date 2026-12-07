@@ -1,13 +1,15 @@
 (function () {
   const API_BASE = "https://crea-build-server.onrender.com";
   const DONATION_URL = "https://paypal.me/VCiavarella446";
+  const SESSION_TIMEOUT_MS = 60 * 60 * 1000; // 1 ora (in millisecondi)
 
   const KEYS = {
     welcome: "creabuild_welcome_choice_v1",
     guestId: "creabuild_guest_id_v1",
     token: "creabuild_auth_token_v1",
     user: "creabuild_user_v1",
-    quota: "creabuild_quota_cache_v1"
+    quota: "creabuild_quota_cache_v1",
+    lastActive: "ciavia_last_active_v1"
   };
 
   const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -30,6 +32,64 @@
     return localStorage.getItem(KEYS.token) || "";
   }
 
+  function touchActivity() {
+    if (getToken()) {
+      localStorage.setItem(KEYS.lastActive, String(Date.now()));
+    } else {
+      localStorage.removeItem(KEYS.lastActive);
+    }
+  }
+
+  function checkSessionExpiry() {
+    const token = getToken();
+    if (!token) {
+      localStorage.removeItem(KEYS.lastActive);
+      return false;
+    }
+
+    const last = Number(localStorage.getItem(KEYS.lastActive) || 0);
+    if (last > 0 && (Date.now() - last) > SESSION_TIMEOUT_MS) {
+      localStorage.removeItem(KEYS.token);
+      localStorage.removeItem(KEYS.user);
+      localStorage.removeItem(KEYS.lastActive);
+      localStorage.setItem(KEYS.quota, JSON.stringify({ limit: 3, used: 0, remaining: 3, role: "ospite" }));
+      try { sessionStorage.setItem("ciavia_session_expired", "1"); } catch {}
+
+      if (page !== "login.html") {
+        window.location.replace("login.html?expired=1");
+        return true;
+      }
+      return false;
+    }
+
+    touchActivity();
+    return false;
+  }
+
+  // Controllo immediato all'apertura della pagina
+  if (checkSessionExpiry()) return;
+
+  // Aggiorna l'orario di attività mentre l'utente usa l'app o quando la chiude/mette in background
+  let lastTouch = Date.now();
+  function throttledTouch() {
+    const now = Date.now();
+    if (now - lastTouch > 15000) {
+      lastTouch = now;
+      touchActivity();
+    }
+  }
+  ["click", "keydown", "touchstart"].forEach(evt => {
+    window.addEventListener(evt, throttledTouch, { passive: true });
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      touchActivity();
+    } else {
+      checkSessionExpiry();
+    }
+  });
+  window.addEventListener("pagehide", touchActivity);
+
   function getUser() {
     try {
       return JSON.parse(localStorage.getItem(KEYS.user) || "null");
@@ -51,8 +111,13 @@
 
   function saveState({ token, user, quota }) {
     if (token !== undefined) {
-      if (token) localStorage.setItem(KEYS.token, token);
-      else localStorage.removeItem(KEYS.token);
+      if (token) {
+        localStorage.setItem(KEYS.token, token);
+        touchActivity();
+      } else {
+        localStorage.removeItem(KEYS.token);
+        localStorage.removeItem(KEYS.lastActive);
+      }
     }
     if (user !== undefined) {
       if (user) localStorage.setItem(KEYS.user, JSON.stringify(user));
@@ -276,6 +341,7 @@ mobileStyle.textContent = `
   }
 `;
 document.head.appendChild(mobileStyle);
+
 // Adattamento automatico layout su smartphone e finestre PC strette
 (function injectResponsiveLayout() {
   if (document.getElementById("ciavia-responsive-style")) return;

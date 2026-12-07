@@ -228,6 +228,13 @@
       color: var(--green-text);
       border-color: transparent;
     }
+
+    .notice.warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: transparent;
+    }
+
     .notice.error {
       background: var(--danger-soft);
       color: var(--danger-text);
@@ -727,6 +734,15 @@
       document.getElementById("supporter-box").classList.toggle("hidden", user.ruolo === "supporter");
     }
 
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("expired") === "1" || sessionStorage.getItem("ciavia_session_expired") === "1") {
+      try { sessionStorage.removeItem("ciavia_session_expired"); } catch {}
+      if (urlParams.get("expired") === "1" && window.history.replaceState) {
+        window.history.replaceState({}, document.title, "login.html");
+      }
+      showNotice("⏳ La tua sessione è scaduta dopo 1 ora di inattività. Accedi di nuovo per continuare.", "warn");
+    }
+    
     // LOGIN
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
