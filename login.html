@@ -7,6 +7,8 @@
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
@@ -63,83 +65,103 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
+    /* TESTATA COMPATTA UNIFORME */
     .top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-left {
+    .brand-inline {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 156px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .top-right-stack {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
     }
 
-    .datetime-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .datetime-ghost {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
-      cursor: default;
+      opacity: 0.55;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
-
-    .datetime-ghost:hover,
-    .datetime-ghost:focus {
-      opacity: 1;
-    }
+    .datetime-ghost:hover { opacity: 1; }
 
     .utility-toolbar {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .tool-action {
@@ -153,61 +175,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .tool-btn:hover,
     .tool-btn:focus-visible {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
       outline: none;
-    }
-
-    .tool-btn.danger:hover,
-    .tool-btn.danger:focus-visible {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
     }
 
     .tool-tooltip {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       background: var(--text);
       color: var(--card);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       z-index: 30;
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip,
-    .datetime-label:hover + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
@@ -218,8 +229,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       display: none;
     }
@@ -228,157 +239,164 @@
       color: var(--green-text);
       border-color: transparent;
     }
-
     .notice.warn {
       background: var(--amber-bg);
       color: var(--amber-text);
       border-color: transparent;
     }
-
     .notice.error {
       background: var(--danger-soft);
       color: var(--danger-text);
       border-color: var(--danger-border);
     }
 
-    /* INTESTAZIONE LIBERA (SENZA CONTENITORE) */
-    .page-intro {
-      padding: 4px 4px 2px 4px;
+    /* BARRA COMPATTA ACCEDI / REGISTRATI */
+    .mode-switcher {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow);
     }
 
-    .intro-actions {
-      margin-top: 6px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .mode-tab {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+    .mode-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
 
-    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
-    h2 { margin: 0 0 14px 0; font-size: 20px; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 780px; }
-
-    /* TABS ACCEDI / REGISTRATI */
-    .auth-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      font-weight: 800;
     }
 
-    .tab-btn {
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
     }
 
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
     }
 
     .field input,
     .inline-row input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
-      transition: border-color 0.15s ease;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .field input:focus,
     .inline-row input:focus {
-      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
+    /* PROFILO LOGGATO */
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .profile-item {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
     }
 
     .profile-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .profile-value {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       word-break: break-word;
     }
 
     .supporter-redeem {
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: 12px;
+      padding: 14px 16px;
       border-radius: 12px;
-      border: 1px dashed var(--amber-text);
+      border: 1px solid var(--border);
+      border-left: 4px solid #f59e0b;
       background: var(--surface-subtle);
     }
 
     .inline-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
       margin-top: 10px;
@@ -386,45 +404,90 @@
 
     .inline-row input {
       flex: 1;
-      min-width: 180px;
+      min-width: 170px;
     }
+
+    details.security-accordion {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      padding: 12px 14px;
+    }
+
+    details.security-accordion summary {
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.security-accordion summary::-webkit-details-marker { display: none; }
+    details.security-accordion summary::after {
+      content: "▾";
+      color: var(--muted);
+      font-size: 14px;
+    }
+    details.security-accordion[open] summary::after { content: "▴"; }
 
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 18px;
+      align-items: center;
+      margin-top: 14px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-decoration: none;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 
+    .btn-supporter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .btn-supporter:hover { filter: brightness(1.06); }
+
     .btn-secondary {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 18px;
+      padding: 9px 14px;
       border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-secondary:hover {
@@ -436,19 +499,20 @@
       background: var(--danger-soft);
       border: 1px solid var(--danger-border);
       color: var(--danger-text);
-      padding: 11px 18px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-danger:hover { opacity: 0.9; }
 
     .helper-link {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-top: 6px;
+      margin: 4px 0 0;
     }
     .helper-link a {
       color: var(--primary);
@@ -458,23 +522,44 @@
     .helper-link a:hover { text-decoration: underline; }
 
     .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .card { padding: 14px 15px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .profile-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
-      <div class="brand-left">
+      <div class="brand-inline">
         <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
-        <div class="tool-action">
-          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
-          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+        <div class="brand-text">
+          <h1 id="page-title">👤 Profilo Utente</h1>
+          <p class="brand-tagline" id="page-subtitle">Accedi o registrati gratis per passare da 3 a 10 token al giorno (30 + 10 IA Pro come Supporter).</p>
         </div>
       </div>
 
-      <div class="top-right-stack">
-        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
 
         <div class="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
@@ -488,88 +573,65 @@
             </a>
             <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
-
-          <div class="tool-action">
-            <a class="tool-btn" href="assistenza.html" aria-label="Assistenza" aria-describedby="tip-support">
-              <span>🛟</span>
-            </a>
-            <span class="tool-tooltip" id="tip-support" role="tooltip">Assistenza</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
-              <span>✕</span>
-            </button>
-            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
-          </div>
         </div>
       </div>
     </header>
 
     <div class="notice" id="notice-box"></div>
 
-    <!-- INTESTAZIONE SENZA CONTENITORE -->
-    <div class="page-intro">
-      <h1 id="page-title">Profilo Utente</h1>
-      <p class="subtitle" id="page-subtitle">
-        Sei già registrato? Clicca su <strong>Accedi</strong> oppure <strong>Registrati</strong> gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).
-      </p>
-      <div class="intro-actions hidden" id="logged-home-action">
-        <a class="btn-primary" href="index.html">🏠 Vai alla Home</a>
-      </div>
-    </div>
-
     <!-- SEZIONE OSPITE: ACCEDI / REGISTRATI -->
-    <div class="card" id="auth-card">
-      <div class="auth-tabs">
-        <button class="tab-btn active" id="tab-login" type="button">🔑 Accedi</button>
-        <button class="tab-btn" id="tab-register" type="button">✨ Registrati Gratis</button>
+    <div id="auth-section" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="mode-switcher" role="tablist" aria-label="Accesso o Registrazione">
+        <button class="mode-tab active" id="tab-login" type="button" role="tab" aria-selected="true">🔑 Accedi</button>
+        <button class="mode-tab" id="tab-register" type="button" role="tab" aria-selected="false">✨ Registrati Gratis</button>
       </div>
 
-      <!-- FORM LOGIN -->
-      <form id="form-login" class="form-stack">
-        <div class="form-grid">
-          <div class="field">
-            <label for="login-email">Email *</label>
-            <input type="email" id="login-email" placeholder="nome@esempio.it" required />
+      <div class="card" id="auth-card">
+        <!-- FORM LOGIN -->
+        <form id="form-login" class="form-stack">
+          <div class="form-grid">
+            <div class="field">
+              <label for="login-email">Email *</label>
+              <input type="email" id="login-email" placeholder="nome@esempio.it" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password *</label>
+              <input type="password" id="login-password" placeholder="La tua password" required />
+            </div>
           </div>
-          <div class="field">
-            <label for="login-password">Password *</label>
-            <input type="password" id="login-password" placeholder="La tua password" required />
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-login" type="submit">🔑 Accedi al Profilo</button>
           </div>
-        </div>
-        <div class="btn-row" style="margin-top: 4px;">
-          <button class="btn-primary" id="btn-login" type="submit">Accedi al Profilo</button>
-        </div>
-        <p class="helper-link">
-          Password dimenticata? <a href="assistenza.html">Scrivici dalla pagina Assistenza</a> per richiedere il ripristino.
-        </p>
-      </form>
+          <p class="helper-link">
+            Password dimenticata? <a href="assistenza.html">Scrivici dalla pagina Assistenza</a> per richiedere il ripristino.
+          </p>
+        </form>
 
-      <!-- FORM REGISTRAZIONE -->
-      <form id="form-register" class="form-stack hidden">
-        <div class="form-grid">
-          <div class="field">
-            <label for="reg-email">Email *</label>
-            <input type="email" id="reg-email" placeholder="nome@esempio.it" required />
+        <!-- FORM REGISTRAZIONE -->
+        <form id="form-register" class="form-stack hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reg-email">Email *</label>
+              <input type="email" id="reg-email" placeholder="nome@esempio.it" required />
+            </div>
+            <div class="field">
+              <label for="reg-nickname">Nickname *</label>
+              <input type="text" id="reg-nickname" placeholder="Es. Marco92" required minlength="2" />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password (min. 6 caratteri) *</label>
+              <input type="password" id="reg-password" placeholder="Crea una password sicura" required minlength="6" />
+            </div>
+            <div class="field">
+              <label for="reg-region">Città o Regione (opzionale)</label>
+              <input type="text" id="reg-region" placeholder="Es. Calabria / Reggio Calabria" maxlength="80" />
+            </div>
           </div>
-          <div class="field">
-            <label for="reg-nickname">Nickname *</label>
-            <input type="text" id="reg-nickname" placeholder="Es. Marco92" required minlength="2" />
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-register" type="submit">✨ Crea Account Gratuito</button>
           </div>
-          <div class="field">
-            <label for="reg-password">Password (min. 6 caratteri) *</label>
-            <input type="password" id="reg-password" placeholder="Crea una password sicura" required minlength="6" />
-          </div>
-          <div class="field">
-            <label for="reg-region">Città o Regione (opzionale)</label>
-            <input type="text" id="reg-region" placeholder="Es. Calabria / Reggio Calabria" maxlength="80" />
-          </div>
-        </div>
-        <div class="btn-row" style="margin-top: 4px;">
-          <button class="btn-primary" id="btn-register" type="submit">Crea Account Gratuito</button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
 
     <!-- SEZIONE LOGGATO: PROFILO -->
@@ -589,7 +651,7 @@
           <div class="profile-value" id="profile-role-value">-</div>
         </div>
         <div class="profile-item">
-          <div class="profile-label">Token Rimasti Oggi</div>
+          <div class="profile-label">Token Oggi</div>
           <div class="profile-value" id="profile-quota-value">-</div>
         </div>
         <div class="profile-item">
@@ -604,34 +666,34 @@
 
       <!-- RISCATTA CODICE SUPPORTER -->
       <div class="supporter-redeem" id="supporter-box">
-        <strong>⭐ Diventa Supporter (30 Token/Giorno)</strong>
-        <p class="subtitle" style="font-size: 13px; margin-top: 6px;">
-          Supporta il progetto con una donazione libera su PayPal e richiedi il tuo Codice Supporter dalla sezione Assistenza.
+        <strong>⭐ Diventa Supporter (30 Token/Giorno + 10 IA Pro)</strong>
+        <p class="card-desc" style="margin-top: 4px;">
+          Supporta il progetto con una donazione libera su PayPal e attiva il tuo codice Supporter qui sotto.
         </p>
         <div class="btn-row" style="margin-top: 10px;">
-          <a class="btn-secondary" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer" style="background: #f59e0b; color: #fff; border-color: #f59e0b;">
-            ☕ Supporta su PayPal.Me
-          </a>
+          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
+          <a class="btn-secondary" href="assistenza.html">Richiedi codice</a>
         </div>
-        <form id="form-supporter" class="inline-row" style="margin-top: 14px;">
+        <form id="form-supporter" class="inline-row">
           <input type="text" id="supporter-code" placeholder="Inserisci codice (es. CIAVIA-XXXX)" required />
-          <button class="btn-primary" id="btn-supporter" type="submit">Attiva 30 Token/Giorno</button>
+          <button class="btn-primary" id="btn-supporter" type="submit">Attiva Supporter</button>
         </form>
       </div>
 
-      <!-- CAMBIO PASSWORD -->
-      <div class="supporter-redeem" style="border-style: solid; border-color: var(--border);">
-        <strong>🔒 Sicurezza: Cambia Password</strong>
-        <form id="form-change-password" class="inline-row">
+      <!-- CAMBIO PASSWORD RICHIUDIBILE -->
+      <details class="security-accordion">
+        <summary>🔒 Sicurezza: Cambia Password</summary>
+        <form id="form-change-password" class="inline-row" style="margin-top: 12px;">
           <input type="password" id="old-password" placeholder="Password attuale" required />
           <input type="password" id="new-password" placeholder="Nuova password (min. 6)" required minlength="6" />
           <button class="btn-secondary" id="btn-change-password" type="submit">Aggiorna</button>
         </form>
-      </div>
+      </details>
 
       <div class="btn-row">
-        <button class="btn-secondary" id="btn-logout" type="button">🚪 Esci dal profilo</button>
-        <button class="btn-danger" id="btn-delete-account" type="button">🗑️ Elimina account</button>
+        <a class="btn-primary" href="index.html">🏠 Vai alla Home</a>
+        <button class="btn-secondary" id="btn-logout" type="button">🚪 Esci</button>
+        <button class="btn-danger" id="btn-delete-account" type="button" style="margin-left:auto;">🗑️ Elimina account</button>
       </div>
     </div>
   </div>
@@ -648,8 +710,7 @@
 
     const pageTitle = document.getElementById("page-title");
     const pageSubtitle = document.getElementById("page-subtitle");
-    const loggedHomeAction = document.getElementById("logged-home-action");
-    const authCard = document.getElementById("auth-card");
+    const authSection = document.getElementById("auth-section");
     const profileCard = document.getElementById("profile-card");
     const tabLogin = document.getElementById("tab-login");
     const tabRegister = document.getElementById("tab-register");
@@ -660,7 +721,7 @@
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
@@ -690,6 +751,8 @@
       const isReg = mode === "register";
       tabLogin.classList.toggle("active", !isReg);
       tabRegister.classList.toggle("active", isReg);
+      tabLogin.setAttribute("aria-selected", String(!isReg));
+      tabRegister.setAttribute("aria-selected", String(isReg));
       formLogin.classList.toggle("hidden", isReg);
       formRegister.classList.toggle("hidden", !isReg);
     }
@@ -703,26 +766,24 @@
       const quota = window.CreaBuildQuota.getStatus();
 
       if (!user) {
-        pageTitle.textContent = "Profilo Utente";
-        pageSubtitle.innerHTML = 'Sei già registrato? Clicca su <strong>Accedi</strong> oppure <strong>Registrati</strong> gratuitamente per passare da <strong>3</strong> a <strong>10 token al giorno</strong> (oppure <strong>30</strong> come Supporter).';
-        loggedHomeAction.classList.add("hidden");
-        authCard.classList.remove("hidden");
+        pageTitle.textContent = "👤 Profilo Utente";
+        pageSubtitle.textContent = "Accedi o registrati gratis per passare da 3 a 10 token al giorno (30 + 10 IA Pro come Supporter).";
+        authSection.classList.remove("hidden");
         profileCard.classList.add("hidden");
         return;
       }
 
       pageTitle.textContent = "Ciao, " + (user.nickname || "Utente") + " 👋";
-      pageSubtitle.textContent = "Sei connesso al tuo account CiavIA. Qui puoi controllare il tuo piano, i token rimasti e gestire la sicurezza del profilo.";
-      loggedHomeAction.classList.remove("hidden");
-      authCard.classList.add("hidden");
+      pageSubtitle.textContent = "Controlla il tuo piano, i token rimasti e la sicurezza dell'account.";
+      authSection.classList.add("hidden");
       profileCard.classList.remove("hidden");
 
       document.getElementById("profile-nickname-value").textContent = user.nickname || "-";
       document.getElementById("profile-email-value").textContent = user.email || "-";
       document.getElementById("profile-role-value").textContent =
-        user.ruolo === "supporter" ? "⭐ Supporter (30/giorno)" : "👤 Registrato (10/giorno)";
+        user.ruolo === "supporter" ? "⭐ Supporter (30 + 10 Pro)" : "👤 Registrato (10/giorno)";
       document.getElementById("profile-quota-value").textContent =
-        `${quota.remaining} rimasti su ${quota.limit}`;
+        quota.remaining + " rimasti su " + quota.limit;
       document.getElementById("profile-region-value").textContent = user.regione || "Non indicata";
       document.getElementById("profile-lastlogin-value").textContent = user.ultimo_accesso
         ? new Date(user.ultimo_accesso).toLocaleString("it-IT", {
@@ -742,7 +803,7 @@
       }
       showNotice("⏳ La tua sessione è scaduta dopo 1 ora di inattività. Accedi di nuovo per continuare.", "warn");
     }
-    
+
     // LOGIN
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -757,12 +818,12 @@
         );
         e.target.reset();
         renderAuthState();
-        showNotice("Accesso effettuato con successo!", "success");
+        showNotice("✅ Accesso effettuato con successo!", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Accedi al Profilo";
+        btn.textContent = "🔑 Accedi al Profilo";
       }
     });
 
@@ -782,12 +843,12 @@
         );
         e.target.reset();
         renderAuthState();
-        showNotice("Account creato! Ora hai 10 token IA al giorno.", "success");
+        showNotice("✅ Account creato! Ora hai 10 token IA al giorno.", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Crea Account Gratuito";
+        btn.textContent = "✨ Crea Account Gratuito";
       }
     });
 
@@ -802,12 +863,12 @@
         await window.CreaBuildQuota.activateSupporter(document.getElementById("supporter-code").value);
         e.target.reset();
         renderAuthState();
-        showNotice("Piano Supporter attivato! Ora hai 30 token IA al giorno.", "success");
+        showNotice("⭐ Piano Supporter attivato! Ora hai 30 token IA al giorno + 10 IA Pro.", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Attiva 30 Token/Giorno";
+        btn.textContent = "Attiva Supporter";
       }
     });
 
@@ -825,7 +886,7 @@
           document.getElementById("new-password").value
         );
         e.target.reset();
-        showNotice("Password aggiornata con successo!", "success");
+        showNotice("✅ Password aggiornata con successo!", "success");
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
@@ -857,16 +918,8 @@
       applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
     });
 
-    document.getElementById("btn-close").addEventListener("click", () => {
-      if (!window.confirm("Vuoi davvero chiudere CiavIA?")) return;
-      window.close();
-      setTimeout(() => {
-        if (!window.closed) showNotice("Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente.");
-      }, 120);
-    });
-
     updateDateTime();
-    setInterval(updateDateTime, 1000);
+    setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
     renderAuthState();
