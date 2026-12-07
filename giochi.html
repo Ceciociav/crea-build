@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CERCA GIOCHI — Catalogo & Confronto</title>
+  <title>CERCA GIOCHI — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
 
   <style>
@@ -79,11 +81,11 @@
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
     /* TESTATA COMPATTA UNIFORME */
@@ -138,6 +140,19 @@
       color: var(--muted);
       font-size: 13px;
       line-height: 1.35;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .top-controls {
@@ -245,48 +260,35 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+    /* BARRA RICERCA CON PRE-FILTRI */
+    .search-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
-
-    
-
-    .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-secondary:hover { background: var(--surface-hover); }
 
     .gemini-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -296,8 +298,8 @@
       min-width: 220px;
       padding: 11px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
+      border-radius: 11px;
+      font-size: 14.5px;
       background: var(--surface-subtle);
       color: var(--text);
       outline: none;
@@ -307,44 +309,135 @@
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
+    .pre-filters-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .chip-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
+      white-space: nowrap;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    /* FILTRI LOCALI RICHIUDIBILI */
+    .filters-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filters-compact-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filters-compact-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .filters-expanded-body {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .filters-expanded-body.open {
+      display: flex;
+    }
+
     .filters-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .field input, .field select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       background: var(--surface-subtle);
       color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
     }
 
     .filters-footer {
@@ -352,9 +445,8 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 16px;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
 
@@ -362,38 +454,10 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
     }
     .checkbox-label strong { color: var(--green-text); }
-
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .legend-pill {
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
-      display: none;
-    }
 
     .table-wrap {
       background: var(--card);
@@ -401,19 +465,18 @@
       border-radius: 16px;
       overflow-x: auto;
       box-shadow: var(--shadow);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1120px;
+      min-width: 1060px;
     }
 
     th {
       text-align: left;
-      padding: 15px 18px;
-      font-size: 12px;
+      padding: 13px 16px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -426,7 +489,7 @@
     th:hover { color: var(--text); }
 
     td {
-      padding: 18px;
+      padding: 15px 16px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
       font-size: 14px;
@@ -436,8 +499,8 @@
 
     .game-title {
       font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 8px;
+      font-size: 15.5px;
+      margin-bottom: 6px;
       line-height: 1.3;
     }
 
@@ -445,9 +508,9 @@
       display: inline-block;
       background: var(--purple-bg);
       color: var(--purple-text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
     }
 
@@ -455,9 +518,9 @@
       display: inline-block;
       background: var(--blue-bg);
       color: var(--blue-text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 8px;
     }
 
@@ -469,17 +532,17 @@
 
     .price-main {
       font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 6px;
+      font-size: 15.5px;
+      margin-bottom: 4px;
     }
 
     .badge-demo {
       display: inline-block;
       background: var(--green-bg);
       color: var(--green-text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 7px;
     }
 
@@ -508,19 +571,19 @@
 
     .score-box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 11px;
+      padding: 9px 11px;
       background: var(--surface-subtle);
-      min-width: 210px;
+      min-width: 195px;
     }
 
     .score-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stars { color: var(--star-on); letter-spacing: 1px; }
@@ -530,52 +593,48 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 5px;
+      padding-top: 5px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
     }
-    .score-total span:last-child { color: var(--primary); font-size: 13px; }
+    .score-total span:last-child { color: var(--primary); font-size: 12.5px; }
 
     .desc-text {
       color: var(--text);
       opacity: 0.9;
-      line-height: 1.5;
+      line-height: 1.45;
       max-width: 260px;
+      font-size: 13.5px;
     }
 
     .status-msg {
       padding: 24px;
       text-align: center;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
-    /* Adattamento mobile: tabella trasformata in schede verticali leggibili */
-    /* Adattamento mobile: tabella trasformata in schede verticali leggibili */
+    @media (max-width: 960px) {
+      .filters-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 768px) {
-      body {
-        padding: 14px;
-      }
-
-      .top-bar {
-        gap: 12px;
-      }
-
-      .brand-logo {
-        height: 120px;
-      }
-
-      .utility-toolbar {
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-
-      .filters-grid {
-        grid-template-columns: 1fr;
-      }
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .card { padding: 14px 15px; }
+      .filters-grid { grid-template-columns: 1fr; }
 
       .table-wrap {
         background: transparent;
@@ -590,64 +649,46 @@
         min-width: 0;
       }
 
-      thead {
-        display: none;
-      }
+      thead { display: none; }
 
       tbody {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
       }
 
       tr {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 14px 16px;
+        padding: 14px 15px;
         box-shadow: var(--shadow);
       }
 
       td {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        padding: 10px 0;
+        gap: 5px;
+        padding: 9px 0;
         border-bottom: 1px solid var(--border);
       }
 
-      td:first-child {
-        padding-top: 0;
-      }
-
-      td:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
+      td:first-child { padding-top: 0; }
+      td:last-child { border-bottom: none; padding-bottom: 0; }
 
       td::before {
         content: attr(data-label);
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--muted);
       }
 
-      td.status-msg::before {
-        display: none;
-      }
-
-      .desc-text, .score-box {
-        max-width: 100%;
-        width: 100%;
-      }
-
-      .release-date {
-        white-space: normal;
-      }
+      td.status-msg::before { display: none; }
+      .desc-text, .score-box { max-width: 100%; width: 100%; }
+      .release-date { white-space: normal; }
     }
-  
   </style>
 </head>
 <body>
@@ -658,9 +699,9 @@
         <div class="brand-text">
           <div class="title-row">
             <h1 id="page-title">🎮 Cerca Giochi</h1>
-            <span class="pill-badge" id="badge-count">Ricerca IA • 0 titoli</span>
+            <span class="pill-badge" id="badge-count">0 titoli</span>
           </div>
-          <p class="brand-tagline">Cerca giochi con l'IA (1 token), filtra per piattaforma, prezzo o demo e apri lo store.</p>
+          <p class="brand-tagline">Cerca 10–12 titoli aggiornati con l'IA (1 token), filtra per piattaforma o demo e apri lo store.</p>
         </div>
       </div>
 
@@ -699,67 +740,104 @@
 
     <div class="notice" id="notice-box"></div>
 
-    
-
-    <div class="card">
+    <!-- RICERCA IA CON PRE-FILTRI -->
+    <section class="card search-stack">
       <div class="gemini-bar">
         <input
           type="text"
           id="gemini-query"
           class="gemini-input"
           value=""
-          placeholder="Scrivi qui cosa cercare (es. simulatori di costruzione PC, RPG, indie)..."
+          placeholder="Es. calcio, simulatori di guida, RPG fantasy, gestionali..."
         />
-        <button class="btn-primary" id="btn-search" type="button">🔍 Cerca con Gemini</button>
-        <button class="btn-secondary" id="btn-reset" type="button">↻ Reimposta filtri</button>
+        <button class="btn-primary" id="btn-search" type="button">🔍 Cerca (1 token)</button>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="filters-grid">
+      <div class="pre-filters-row">
         <div class="field">
-          <label for="filter-text">Cerca titolo o parola chiave</label>
-          <input type="text" id="filter-text" placeholder="Es. Steam, demo, gestionale..." />
-        </div>
-        <div class="field">
-          <label for="filter-platform">Piattaforma</label>
-          <select id="filter-platform">
-            <option value="">Tutte le piattaforme</option>
+          <label for="search-platform">🎮 Piattaforma da cercare</label>
+          <select id="search-platform">
+            <option value="Tutte" selected>Tutte le piattaforme</option>
+            <option value="PC / Steam">PC / Steam</option>
+            <option value="PlayStation 5">PlayStation 5</option>
+            <option value="Xbox Series X|S">Xbox Series X|S</option>
+            <option value="Nintendo Switch">Nintendo Switch</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="filter-category">Categoria</label>
-          <select id="filter-category">
-            <option value="">Tutte le categorie</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="sort-select">Ordina elenco per</label>
-          <select id="sort-select">
-            <option value="default">Ordine predefinito</option>
-            <option value="price-asc">Prezzo previsto: dal più basso</option>
-            <option value="price-desc">Prezzo previsto: dal più alto</option>
-            <option value="release-desc">Data di uscita: più recenti</option>
-            <option value="release-asc">Data di uscita: più vecchi</option>
-            <option value="score-desc">Punteggio totale: dal più alto</option>
-            <option value="title-asc">Titolo: A → Z</option>
+          <label for="search-focus">🎯 Periodo / Stile</label>
+          <select id="search-focus">
+            <option value="recenti" selected>🔥 Più recenti (2025–2027)</option>
+            <option value="migliori">🏆 Migliori di sempre</option>
+            <option value="free">🆓 Free-to-Play / con Demo</option>
+            <option value="multiplayer">👥 Multiplayer / Co-op</option>
           </select>
         </div>
       </div>
 
-      <div class="filters-footer">
-        <label class="checkbox-label">
-          <input type="checkbox" id="filter-demo" />
-          <span>Mostra solo giochi con <strong>Demo gratuita</strong></span>
-        </label>
+      <div class="quick-chips" aria-label="Ricerche rapide">
+        <button class="chip-btn" type="button" data-q="giochi di calcio recenti" data-focus="recenti">⚽ Calcio</button>
+        <button class="chip-btn" type="button" data-q="simulatori di guida e corse" data-focus="recenti">🏎️ Corse & Sim</button>
+        <button class="chip-btn" type="button" data-q="migliori giochi indie e gestionali" data-focus="recenti">🏗️ Gestionali & Indie</button>
+        <button class="chip-btn" type="button" data-q="action RPG open world" data-focus="recenti">⚔️ Action RPG</button>
+        <button class="chip-btn" type="button" data-q="migliori giochi gratuiti" data-focus="free">🆓 Free-to-Play</button>
+      </div>
+    </section>
 
-        <div class="legend">
-          <span>Legenda punteggi:</span>
-          <span class="legend-pill">★ 1 = Essenziale / Nicchia</span>
-          <span class="legend-pill">★★★★★ 5 = Top grafica / Community enorme</span>
+    <!-- FILTRI LOCALI RICHIUDIBILI (0 TOKEN) -->
+    <section class="filters-card" id="filters-card">
+      <div class="filters-compact-bar">
+        <div class="filters-compact-left">
+          <span>🎛️ Filtra & Ordina risultati</span>
+          <span class="pill-badge" id="filters-summary-badge">Ordine predefinito</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn-secondary" id="btn-reset" type="button" style="display:none;">↻ Azzera</button>
+          <button class="btn-secondary" id="btn-toggle-filters" type="button">Apri ▾</button>
         </div>
       </div>
-    </div>
+
+      <div class="filters-expanded-body" id="filters-expanded-body">
+        <div class="filters-grid">
+          <div class="field">
+            <label for="filter-text">Parola chiave</label>
+            <input type="text" id="filter-text" placeholder="Es. Steam, demo, manager..." />
+          </div>
+          <div class="field">
+            <label for="filter-platform">Piattaforma</label>
+            <select id="filter-platform">
+              <option value="">Tutte</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Genere</label>
+            <select id="filter-category">
+              <option value="">Tutti</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort-select">Ordina per</label>
+            <select id="sort-select">
+              <option value="default">Ordine predefinito</option>
+              <option value="release-desc">Data di uscita: più recenti</option>
+              <option value="price-asc">Prezzo: dal più basso</option>
+              <option value="price-desc">Prezzo: dal più alto</option>
+              <option value="score-desc">Punteggio: dal più alto</option>
+              <option value="title-asc">Titolo: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-demo" />
+            <span>Solo giochi con <strong>Demo gratuita</strong></span>
+          </label>
+          <span style="font-size:12px; color:var(--muted);">★ 1 = Nicchia • ★★★★★ 5 = Top grafica / community</span>
+        </div>
+      </div>
+    </section>
 
     <div class="table-wrap">
       <table>
@@ -767,16 +845,16 @@
           <tr>
             <th data-sort="title">Titolo & Genere ↕</th>
             <th data-sort="platform">Piattaforma ↕</th>
-            <th data-sort="release">Data di uscita ↕</th>
+            <th data-sort="release">Uscita ↕</th>
             <th data-sort="price">Prezzo Previsto ↕</th>
             <th>Store</th>
-            <th data-sort="score">Punteggio (Grafica & Community) ↕</th>
-            <th>Grafica e Gestionalità</th>
+            <th data-sort="score">Punteggio ↕</th>
+            <th>Gameplay & Stile</th>
           </tr>
         </thead>
         <tbody id="table-body">
           <tr>
-            <td colspan="7" class="status-msg">Scrivi un argomento qui sopra e clicca su <strong>Cerca con Gemini</strong> per iniziare.</td>
+            <td colspan="7" class="status-msg">Scrivi un genere o un titolo qui sopra e clicca su <strong>Cerca (1 token)</strong> per generare 10–12 proposte aggiornate.</td>
           </tr>
         </tbody>
       </table>
@@ -784,35 +862,30 @@
   </div>
 
   <script>
-    const APP_CONFIG = {
-      themeStorageKey: "creabuild_theme_mode",
-      routes: {
-        home: "index.html",
-        assistenza: "assistenza.html"
-      },
-      messages: {
-        confirmClose: "Vuoi davvero chiudere CiavaIA?",
-        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
-      }
-    };
+    const THEME_KEY = "creabuild_theme_mode";
+    const CACHE_KEY = "ciavia_giochi_cache_v1";
 
     let allGames = [];
     let currentSort = "default";
+    let filtersOpen = false;
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
-    const homeLink = document.getElementById("link-home");
-    
 
     const tbody = document.getElementById("table-body");
     const badgeCount = document.getElementById("badge-count");
     const pageTitle = document.getElementById("page-title");
     const geminiQueryInput = document.getElementById("gemini-query");
+    const searchPlatform = document.getElementById("search-platform");
+    const searchFocus = document.getElementById("search-focus");
     const btnSearch = document.getElementById("btn-search");
     const btnReset = document.getElementById("btn-reset");
+    const btnToggleFilters = document.getElementById("btn-toggle-filters");
+    const filtersExpandedBody = document.getElementById("filters-expanded-body");
+    const filtersSummaryBadge = document.getElementById("filters-summary-badge");
 
     const filterText = document.getElementById("filter-text");
     const filterPlatform = document.getElementById("filter-platform");
@@ -820,25 +893,20 @@
     const filterDemo = document.getElementById("filter-demo");
     const sortSelect = document.getElementById("sort-select");
 
-    homeLink.href = APP_CONFIG.routes.home;
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+    }
 
     function updateDateTime() {
       if (!datetimeEl) return;
-      const now = new Date();
-      datetimeEl.textContent = now.toLocaleString("it-IT", {
-        weekday: "short",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
       });
-    }
-
-    function showNotice(text) {
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
     }
 
     function applyTheme(mode) {
@@ -848,55 +916,63 @@
       if (themeTooltip) {
         themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
       }
-      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
 
     themeBtn.addEventListener("click", () => {
-      const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
-      applyTheme(nextMode);
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
     });
 
-    
+    function setFiltersOpen(open) {
+      filtersOpen = Boolean(open);
+      filtersExpandedBody.classList.toggle("open", filtersOpen);
+      btnToggleFilters.textContent = filtersOpen ? "Chiudi ▴" : "Apri ▾";
+    }
+
+    btnToggleFilters.addEventListener("click", () => setFiltersOpen(!filtersOpen));
+
+    document.querySelectorAll(".chip-btn").forEach(chip => {
+      chip.addEventListener("click", () => {
+        geminiQueryInput.value = chip.getAttribute("data-q") || "";
+        const f = chip.getAttribute("data-focus");
+        if (f) searchFocus.value = f;
+        geminiQueryInput.focus();
+      });
+    });
 
     function buildStoreUrl(titolo, piattaforma) {
       const q = encodeURIComponent(titolo || "");
       const plat = (piattaforma || "").toLowerCase();
 
-      if (plat.includes("steam")) {
-        return `https://store.steampowered.com/search/?term=${q}`;
+      if (plat.includes("steam")) return "https://store.steampowered.com/search/?term=" + q;
+      if (plat.includes("gog")) return "https://www.gog.com/en/games?query=" + q;
+      if (plat.includes("epic")) return "https://store.epicgames.com/en-US/browse?q=" + q;
+      if (plat.includes("playstation") || plat.includes("ps5") || plat.includes("ps4")) {
+        return "https://store.playstation.com/it-it/search/" + q;
       }
-      if (plat.includes("gog")) {
-        return `https://www.gog.com/en/games?query=${q}`;
+      if (plat.includes("xbox")) return "https://www.xbox.com/it-IT/Search/Results?q=" + q;
+      if (plat.includes("switch") || plat.includes("nintendo")) {
+        return "https://www.nintendo.com/it-it/Cerca/Cerca-299117.html?q=" + q;
       }
-      if (plat.includes("epic")) {
-        return `https://store.epicgames.com/en-US/browse?q=${q}`;
-      }
-      if (plat.includes("battle")) {
-        return `https://shop.battle.net/search?q=${q}`;
-      }
-      if (plat.includes("rockstar")) {
-        return `https://store.rockstargames.com/search?q=${q}`;
-      }
-      if (plat.includes("ea")) {
-        return `https://www.google.com/search?q=${encodeURIComponent(`${titolo} EA app prezzo`)}`;
-      }
-      return `https://www.google.com/search?q=${encodeURIComponent(`${titolo} ${piattaforma} prezzo`)}`;
+      if (plat.includes("battle")) return "https://shop.battle.net/search?q=" + q;
+      if (plat.includes("rockstar")) return "https://store.rockstargames.com/search?q=" + q;
+      return "https://www.google.com/search?q=" + encodeURIComponent((titolo || "") + " " + (piattaforma || "") + " prezzo");
     }
 
     function renderStars(score) {
       const n = Math.max(0, Math.min(5, Number(score) || 0));
-      return `<span class="stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+      return '<span class="stars">' + "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + "</span></span>";
     }
 
     function populateDropdowns(games) {
       const platforms = [...new Set(games.map(g => g.piattaforma).filter(Boolean))];
       const categories = [...new Set(games.map(g => g.genere).filter(Boolean))];
 
-      filterPlatform.innerHTML = `<option value="">Tutte le piattaforme</option>` +
-        platforms.map(p => `<option value="${p}">${p}</option>`).join("");
+      filterPlatform.innerHTML = '<option value="">Tutte</option>' +
+        platforms.map(p => '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + "</option>").join("");
 
-      filterCategory.innerHTML = `<option value="">Tutte le categorie</option>` +
-        categories.map(c => `<option value="${c}">${c}</option>`).join("");
+      filterCategory.innerHTML = '<option value="">Tutti</option>' +
+        categories.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + "</option>").join("");
     }
 
     function getPriceNumber(g) {
@@ -911,7 +987,23 @@
       return Number.isNaN(parsed) ? 0 : new Date(parsed).getFullYear();
     }
 
+    function updateFilterBadge() {
+      const activeCount =
+        (filterText.value.trim() ? 1 : 0) +
+        (filterPlatform.value ? 1 : 0) +
+        (filterCategory.value ? 1 : 0) +
+        (filterDemo.checked ? 1 : 0) +
+        (currentSort !== "default" ? 1 : 0);
+
+      btnReset.style.display = activeCount > 0 ? "inline-flex" : "none";
+      const sortLabel = sortSelect.options[sortSelect.selectedIndex]?.text || "Ordine predefinito";
+      filtersSummaryBadge.textContent = activeCount > 0
+        ? (activeCount + " filtri attivi")
+        : sortLabel;
+    }
+
     function renderTable() {
+      updateFilterBadge();
       const q = filterText.value.trim().toLowerCase();
       const plat = filterPlatform.value;
       const cat = filterCategory.value;
@@ -919,7 +1011,7 @@
 
       let filtered = allGames.filter(g => {
         const releaseLabel = g.data_uscita || g.anno_uscita || "";
-        const hay = `${g.titolo} ${g.genere} ${releaseLabel} ${g.descrizione} ${g.nota_prezzo || ""}`.toLowerCase();
+        const hay = ((g.titolo || "") + " " + (g.genere || "") + " " + releaseLabel + " " + (g.descrizione || "") + " " + (g.nota_prezzo || "")).toLowerCase();
         if (q && !hay.includes(q)) return false;
         if (plat && g.piattaforma !== plat) return false;
         if (cat && g.genere !== cat) return false;
@@ -936,15 +1028,20 @@
       } else if (currentSort === "release-asc") {
         filtered.sort((a, b) => getReleaseYearOrTime(a) - getReleaseYearOrTime(b));
       } else if (currentSort === "score-desc") {
-        filtered.sort((a, b) => ((b.voto_grafica + b.voto_community) - (a.voto_grafica + a.voto_community)));
+        filtered.sort((a, b) => ((Number(b.voto_grafica) + Number(b.voto_community)) - (Number(a.voto_grafica) + Number(a.voto_community))));
       } else if (currentSort === "title-asc") {
-        filtered.sort((a, b) => a.titolo.localeCompare(b.titolo));
+        filtered.sort((a, b) => String(a.titolo || "").localeCompare(String(b.titolo || "")));
       }
 
-      badgeCount.textContent = `Catalogo & Confronto • ${filtered.length} titoli`;
+      badgeCount.textContent = filtered.length === 1 ? "1 titolo" : (filtered.length + " titoli");
+
+      if (!allGames.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="status-msg">Scrivi un genere o un titolo qui sopra e clicca su <strong>Cerca (1 token)</strong> per generare 10–12 proposte aggiornate.</td></tr>';
+        return;
+      }
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="status-msg">Nessun titolo corrisponde ai filtri selezionati.</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="7" class="status-msg">Nessun titolo corrisponde ai filtri selezionati.</td></tr>';
         return;
       }
 
@@ -953,51 +1050,68 @@
         const storeUrl = buildStoreUrl(g.titolo, g.piattaforma);
         const releaseText = g.data_uscita || g.anno_uscita || "N/D";
 
-        return `
-          <tr>
-            <td data-label="Titolo & Genere">
-              <div class="game-title">${g.titolo}</div>
-              <span class="badge-genre">${g.genere}</span>
-            </td>
-            <td data-label="Piattaforma">
-              <span class="badge-platform">${g.piattaforma}</span>
-            </td>
-            <td data-label="Data di uscita">
-              <span class="release-date">${releaseText}</span>
-            </td>
-            <td data-label="Prezzo Previsto">
-              <div class="price-main">${g.prezzo_previsto_testo || "N/D"}</div>
-              <div class="price-note" style="margin-bottom:4px;">Prezzo previsto</div>
-              ${g.demo_gratuita ? `<span class="badge-demo">Demo gratuita</span>` : ""}
-              ${g.nota_prezzo ? `<div class="price-note" style="margin-top:4px;">${g.nota_prezzo}</div>` : ""}
-            </td>
-            <td data-label="Store">
-              <a class="btn-price" href="${storeUrl}" target="_blank" rel="noopener noreferrer">
-                🛒 Cerca prezzo
-              </a>
-            </td>
-            <td data-label="Punteggio (Grafica & Community)">
-              <div class="score-box">
-                <div class="score-row">
-                  <span>Grafica:</span>
-                  <span>${renderStars(g.voto_grafica)} (${g.voto_grafica}/5)</span>
-                </div>
-                <div class="score-row">
-                  <span>Community:</span>
-                  <span>${renderStars(g.voto_community)} (${g.voto_community}/5)</span>
-                </div>
-                <div class="score-total">
-                  <span>TOTALE</span>
-                  <span>${tot} / 10 ★</span>
-                </div>
-              </div>
-            </td>
-            <td data-label="Grafica e Gestionalità">
-              <div class="desc-text">${g.descrizione}</div>
-            </td>
-          </tr>
-        `;
+        return (
+          '<tr>' +
+            '<td data-label="Titolo & Genere">' +
+              '<div class="game-title">' + escapeHtml(g.titolo) + '</div>' +
+              '<span class="badge-genre">' + escapeHtml(g.genere) + '</span>' +
+            '</td>' +
+            '<td data-label="Piattaforma">' +
+              '<span class="badge-platform">' + escapeHtml(g.piattaforma) + '</span>' +
+            '</td>' +
+            '<td data-label="Uscita">' +
+              '<span class="release-date">' + escapeHtml(releaseText) + '</span>' +
+            '</td>' +
+            '<td data-label="Prezzo Previsto">' +
+              '<div class="price-main">' + escapeHtml(g.prezzo_previsto_testo || "N/D") + '</div>' +
+              (g.demo_gratuita ? '<span class="badge-demo">Demo gratuita</span>' : '') +
+              (g.nota_prezzo ? '<div class="price-note" style="margin-top:4px;">' + escapeHtml(g.nota_prezzo) + '</div>' : '') +
+            '</td>' +
+            '<td data-label="Store">' +
+              '<a class="btn-price" href="' + storeUrl + '" target="_blank" rel="noopener noreferrer">🛒 Apri store</a>' +
+            '</td>' +
+            '<td data-label="Punteggio">' +
+              '<div class="score-box">' +
+                '<div class="score-row"><span>Grafica:</span><span>' + renderStars(g.voto_grafica) + ' (' + (Number(g.voto_grafica) || 0) + '/5)</span></div>' +
+                '<div class="score-row"><span>Community:</span><span>' + renderStars(g.voto_community) + ' (' + (Number(g.voto_community) || 0) + '/5)</span></div>' +
+                '<div class="score-total"><span>TOTALE</span><span>' + tot + ' / 10 ★</span></div>' +
+              '</div>' +
+            '</td>' +
+            '<td data-label="Gameplay & Stile">' +
+              '<div class="desc-text">' + escapeHtml(g.descrizione) + '</div>' +
+            '</td>' +
+          '</tr>'
+        );
       }).join("");
+    }
+
+    function saveCache(title) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          title,
+          query: geminiQueryInput.value.trim(),
+          platform: searchPlatform.value,
+          focus: searchFocus.value,
+          games: allGames
+        }));
+      } catch {}
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.games) && parsed.games.length) {
+          allGames = parsed.games;
+          if (parsed.query) geminiQueryInput.value = parsed.query;
+          if (parsed.platform) searchPlatform.value = parsed.platform;
+          if (parsed.focus) searchFocus.value = parsed.focus;
+          if (parsed.title) pageTitle.textContent = "🎮 " + parsed.title;
+          populateDropdowns(allGames);
+          renderTable();
+        }
+      } catch {}
     }
 
     async function searchWithGemini() {
@@ -1010,21 +1124,24 @@
       if (window.CreaBuildQuota) {
         const status = window.CreaBuildQuota.getStatus();
         if (status.remaining <= 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Hai esaurito le ${status.limit} ricerche IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altre!</td></tr>`;
+          tbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Hai esaurito i ' + status.limit + ' token IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altri!</td></tr>';
           return;
         }
       }
 
-      pageTitle.textContent = query;
       btnSearch.disabled = true;
-      btnSearch.textContent = "⏳ Ricerca in corso...";
-      tbody.innerHTML = `<tr><td colspan="7" class="status-msg">Sto generando il catalogo per "<strong>${query}</strong>"...</td></tr>`;
+      btnSearch.textContent = "⏳ Ricerca...";
+      tbody.innerHTML = '<tr><td colspan="7" class="status-msg">Sto cercando 10–12 titoli aggiornati per "<strong>' + escapeHtml(query) + '</strong>"...</td></tr>';
 
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/cerca", {
           method: "POST",
           headers: window.CreaBuildQuota.getAuthHeaders(),
-          body: JSON.stringify({ query })
+          body: JSON.stringify({
+            query,
+            piattaforma: searchPlatform.value,
+            focus: searchFocus.value
+          })
         });
 
         const data = await res.json().catch(() => ({}));
@@ -1034,7 +1151,7 @@
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
           const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
-          tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:var(--amber-text);font-weight:600;">${msg}</td></tr>`;
+          tbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:var(--amber-text);font-weight:600;">' + escapeHtml(msg) + '</td></tr>';
           return;
         }
 
@@ -1043,14 +1160,16 @@
         }
 
         allGames = Array.isArray(data.giochi) ? data.giochi : [];
-        pageTitle.textContent = data.titolo_ricerca || query;
+        const titoloPulito = data.titolo_ricerca || query;
+        pageTitle.textContent = "🎮 " + titoloPulito;
         populateDropdowns(allGames);
         renderTable();
+        saveCache(titoloPulito);
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ${err.message}</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ' + escapeHtml(err.message) + '</td></tr>';
       } finally {
         btnSearch.disabled = false;
-        btnSearch.textContent = "🔍 Cerca con Gemini";
+        btnSearch.textContent = "🔍 Cerca (1 token)";
       }
     }
 
@@ -1090,8 +1209,9 @@
     });
 
     updateDateTime();
-    setInterval(updateDateTime, 1000);
-    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    loadCache();
   </script>
   <script src="quota.js"></script>
 </body>
