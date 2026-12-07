@@ -395,13 +395,68 @@
     }
 
     .chat-empty {
-      margin: auto;
-      text-align: center;
-      color: var(--muted);
+      align-self: flex-start;
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--text);
       font-size: 14px;
-      line-height: 1.5;
-      max-width: 420px;
-      padding: 10px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .welcome-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .welcome-list {
+      margin: 8px 0 12px 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .welcome-list li {
+      margin-bottom: 4px;
+    }
+
+    .welcome-list strong {
+      color: var(--text);
+    }
+
+    .welcome-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .welcome-starters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .starter-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .starter-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .msg {
@@ -747,8 +802,21 @@
     <section class="card mode-panel active" id="panel-chat">
       <div class="chat-box" id="chat-box">
         <div class="chat-empty" id="chat-empty">
-          👋 Scrivi qui sotto per iniziare una conversazione con <strong>CiavIA</strong>.<br />
-          La chat resta salvata anche se ricarichi la pagina (fino a <strong>10 scambi</strong>).
+          <div class="welcome-title">👋 Ciao! Sono CiavIA, il tuo assistente AI personale</div>
+          <div>Puoi scrivermi in italiano come faresti con un collega o un tecnico. Ecco cosa posso fare per te qui in chat:</div>
+          <ul class="welcome-list">
+            <li><strong>Spiegazioni semplici:</strong> tecnologia, informatica, motori, casa, burocrazia o studio.</li>
+            <li><strong>Testi e idee:</strong> email, annunci, messaggi, riassunti, correzioni e consigli pratici.</li>
+            <li><strong>Analisi e soluzioni:</strong> confrontare prodotti, risolvere problemi passo dopo passo o pianificare attività.</li>
+          </ul>
+          <div class="welcome-note">
+            💡 Ricordo gli ultimi <strong>10 scambi</strong> e salvo la chat nel browser. Per PC, Ricambi Auto/Moto, Giochi o Testi guidati trovi anche i moduli dedicati nella <strong>Home</strong>.
+          </div>
+          <div class="welcome-starters">
+            <button type="button" class="starter-chip" data-starter="Spiegami in modo semplice come funziona ">💡 Spiegami...</button>
+            <button type="button" class="starter-chip" data-starter="Aiutami a risolvere questo problema: ">🛠️ Risolvi problema</button>
+            <button type="button" class="starter-chip" data-starter="Dammi 5 idee pratiche per ">✨ Dammi idee</button>
+          </div>
         </div>
       </div>
 
@@ -1045,6 +1113,16 @@
       updateChatCounter();
     });
 
+    document.querySelectorAll(".starter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const starter = btn.getAttribute("data-starter") || "";
+        chatInput.value = starter;
+        autoResize(chatInput);
+        updateChatCounter();
+        chatInput.focus();
+      });
+    });
+    
     quickInput.addEventListener("input", () => {
       autoResize(quickInput);
       updateQuickCounter();
