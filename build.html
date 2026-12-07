@@ -747,15 +747,22 @@
     /* FINESTRA MODALE RIEPILOGO CON CHECKLIST */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 9999;
+      padding: max(48px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) 14px;
+      z-index: 99999;
       cursor: pointer;
       overscroll-behavior: contain;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
     .modal-backdrop.open { display: flex; }
 
@@ -766,14 +773,16 @@
       border-radius: 18px;
       width: 100%;
       max-width: 780px;
-      max-height: 86vh;
-      max-height: 88dvh;
+      max-height: 78vh;
+      max-height: 78dvh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
       position: relative;
       cursor: default;
       overflow: hidden;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
 
     .modal-header {
@@ -796,11 +805,15 @@
     #btn-close-summary {
       flex-shrink: 0;
       white-space: nowrap;
-      min-height: 40px;
-      padding: 8px 14px;
+      min-width: 96px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
       touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       position: relative;
-      z-index: 2;
+      z-index: 10;
     }
 
     .modal-subbar {
@@ -1104,7 +1117,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <h2 id="summary-modal-title">📋 Riepilogo Build & Checklist Amazon</h2>
-        <button class="btn-secondary" id="btn-close-summary" type="button">✕ Chiudi</button>
+        <button class="btn-secondary" id="btn-close-summary" type="button" onclick="closeSummaryModal()">✕ Chiudi</button>
       </div>
       <div class="modal-subbar">
         <span id="summary-checklist-counter">Spunta ogni componente man mano che lo aggiungi al carrello su Amazon (0 / 0)</span>
@@ -1119,6 +1132,7 @@
         <div class="modal-footer-actions">
           <button class="btn-amazon" id="btn-open-next-amazon" type="button">🛒 Apri prossimo su Amazon</button>
           <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
+          <button class="btn-secondary" id="btn-close-summary-footer" type="button" onclick="closeSummaryModal()">Chiudi</button>
         </div>
       </div>
     </div>
@@ -1918,6 +1932,7 @@
         });
       });
 
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       summaryModal.classList.add("open");
     }
@@ -1925,6 +1940,7 @@
     function closeSummaryModal(e) {
       if (e && e.type === "touchend") e.preventDefault();
       summaryModal.classList.remove("open");
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     }
 
@@ -1934,9 +1950,12 @@
     document.getElementById("btn-amazon-guided").addEventListener("click", openSummaryModal);
     document.getElementById("btn-amazon-manual").addEventListener("click", openSummaryModal);
 
-    const btnCloseSummary = document.getElementById("btn-close-summary");
-    btnCloseSummary.addEventListener("click", closeSummaryModal);
-    btnCloseSummary.addEventListener("touchend", closeSummaryModal, { passive: false });
+    ["btn-close-summary", "btn-close-summary-footer"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", closeSummaryModal);
+      btn.addEventListener("touchend", closeSummaryModal, { passive: false });
+    });
 
     summaryModal.addEventListener("click", e => {
       if (e.target === summaryModal) closeSummaryModal();
