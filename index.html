@@ -28,16 +28,20 @@
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --build-btn: #0d9488;
-      --build-btn-hover: #0f766e;
-      --success-soft: #dcfce7;
-      --success-text: #15803d;
+      --teal-soft: #ccfbf1;
+      --teal-text: #0f766e;
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
+      --rose-soft: #ffe4e6;
+      --rose-text: #be123c;
+      --slate-soft: #e2e8f0;
+      --slate-text: #334155;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
-      --danger-border: #fecaca;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     body.dark-theme {
@@ -50,23 +54,28 @@
       --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.16);
-      --build-btn: #14b8a6;
-      --build-btn-hover: #0d9488;
-      --success-soft: rgba(21, 128, 61, 0.22);
-      --success-text: #4ade80;
-      --amber-soft: rgba(245, 158, 11, 0.18);
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --teal-soft: rgba(20, 184, 166, 0.18);
+      --teal-text: #5eead4;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --purple-text: #d8b4fe;
+      --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(185, 28, 28, 0.22);
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --rose-text: #fda4af;
+      --slate-soft: rgba(148, 163, 184, 0.18);
+      --slate-text: #cbd5e1;
+      --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
-      --danger-border: rgba(248, 113, 113, 0.35);
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 32px 24px;
+      padding: 22px 20px 32px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -75,74 +84,86 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 18px;
     }
 
+    /* TESTATA COMPATTA */
     .top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-left {
+    .brand-inline {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 140px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .top-right-stack {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
     }
 
-    .datetime-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .datetime-ghost {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
-      cursor: default;
+      opacity: 0.55;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
 
-    .datetime-ghost:hover,
-    .datetime-ghost:focus {
+    .datetime-ghost:hover {
       opacity: 1;
     }
 
@@ -151,7 +172,19 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .tool-action {
@@ -159,396 +192,59 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
     }
 
     .tool-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 18px;
+      font-size: 17px;
       text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .tool-btn:hover,
     .tool-btn:focus-visible {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
       outline: none;
-    }
-
-    .tool-btn.danger:hover,
-    .tool-btn.danger:focus-visible {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
     }
 
     .tool-tooltip {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       background: var(--text);
       color: var(--card);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       z-index: 30;
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip,
-    .datetime-label:hover + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
-    }
-
-    .hero {
-      padding: 4px 4px 2px 4px;
-    }
-
-    h1 {
-      margin: 0 0 10px 0;
-      font-size: 30px;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.55;
-      max-width: 820px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: -8px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .nav-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.2s ease;
-    }
-
-    .nav-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .nav-card.coming-soon {
-      opacity: 0.82;
-      border-style: dashed;
-    }
-
-    .nav-card.coming-soon:hover {
-      border-color: var(--muted);
-      transform: translateY(-1px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .card-icon {
-      font-size: 26px;
-      line-height: 1;
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .status-active {
-      background: var(--success-soft);
-      color: var(--success-text);
-    }
-
-    .status-soon {
-      background: var(--surface-hover);
-      color: var(--muted);
-    }
-
-    .nav-card h2 {
-      margin: 0 0 6px 0;
-      font-size: 18px;
-    }
-
-    .nav-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      border: none;
-      transition: 0.15s;
-      width: 100%;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-build {
-      background: var(--build-btn);
-      color: #fff;
-    }
-    .btn-build:hover {
-      background: var(--build-btn-hover);
-    }
-
-    .btn-soon {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .btn-soon:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .supporter-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid #f59e0b;
-      border-radius: 14px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .supporter-banner-text strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .supporter-banner-text span {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .supporter-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-supporter {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13.5px;
-      text-decoration: none;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-supporter:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .btn-redeem {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    .btn-redeem:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-
-    .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
-      display: none;
-    }
-
-    .bottom-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 4px;
-    }
-
-    .quick-dock {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .store-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .store-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .store-link:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-
-    .google-search-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
-
-    .google-search-input {
-      min-width: 240px;
-      flex: 1;
-      max-width: 360px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .google-search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14);
-    }
-
-    .btn-google {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-google:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
     }
 
     /* TASTO INTELLIGENTE AGGIUNGI ICONA AD HOME */
@@ -557,9 +253,14 @@
     }
 
     .tool-btn.install-btn {
+      width: auto;
+      padding: 0 11px;
+      gap: 6px;
       border-color: var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .tool-btn.install-btn:hover,
@@ -568,25 +269,273 @@
       color: #ffffff;
     }
 
-    .install-mobile-label {
-      display: none;
-      font-size: 13px;
+    .install-label {
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    @media (max-width: 640px) {
-      #btn-install-app {
-        width: auto !important;
-        padding: 0 12px !important;
-        gap: 6px;
-      }
-      .install-mobile-label {
-        display: inline;
-      }
+    /* GRIGLIA APP LAUNCHER (3x2 DESKTOP / 2x3 MOBILE) */
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    /* MINI MODALE GUIDA INSTALLAZIONE (iOS / FALLBACK) */
+    .app-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-tile:hover,
+    .app-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .app-tile:active {
+      transform: scale(0.985);
+    }
+
+    .tile-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .tile-icon.tone-ia { background: var(--primary-soft); }
+    .tile-icon.tone-ricambi { background: var(--teal-soft); }
+    .tile-icon.tone-build { background: var(--amber-soft); }
+    .tile-icon.tone-giochi { background: var(--purple-soft); }
+    .tile-icon.tone-scrittura { background: var(--rose-soft); }
+    .tile-icon.tone-guida { background: var(--slate-soft); }
+
+    .tile-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-meta.is-empty {
+      display: none;
+    }
+
+    .tile-meta.alert-warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .tile-meta.alert-danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .tile-arrow {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--muted);
+      opacity: 0.45;
+      transition: transform 0.16s ease, opacity 0.16s ease, color 0.16s ease;
+    }
+
+    .app-tile:hover .tile-arrow {
+      transform: translateX(2px);
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .tile-body h2 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .tile-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    /* BARRA RICERCA GOOGLE LEGGERA */
+    .google-search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 6px 6px 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .google-search-form:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14);
+    }
+
+    .google-search-icon {
+      font-size: 15px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .google-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      padding: 6px 4px;
+      outline: none;
+    }
+
+    .google-search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .btn-google {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-google:hover {
+      background: var(--primary-hover);
+    }
+
+    /* STRISCIA SUPPORTER COMPATTA */
+    .supporter-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #f59e0b;
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .supporter-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .supporter-banner-text strong {
+      font-size: 14px;
+    }
+
+    .supporter-banner-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .supporter-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-supporter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-supporter:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-redeem {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 12.5px;
+      text-decoration: none;
+    }
+
+    .btn-redeem:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    /* MINI MODALE GUIDA INSTALLAZIONE (iOS-SAFE) */
     .install-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -594,13 +543,15 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: max(40px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
+      padding: max(48px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
       z-index: 99999;
       cursor: pointer;
     }
+
     .install-modal-backdrop.open {
       display: flex;
     }
+
     .install-modal-box {
       background: var(--card);
       color: var(--text);
@@ -608,6 +559,8 @@
       border-radius: 18px;
       width: 100%;
       max-width: 440px;
+      max-height: 78dvh;
+      overflow-y: auto;
       padding: 20px 22px;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
       cursor: default;
@@ -615,16 +568,19 @@
       flex-direction: column;
       gap: 14px;
     }
+
     .install-modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
+
     .install-modal-header h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
     }
+
     .install-steps {
       margin: 0;
       padding-left: 18px;
@@ -632,17 +588,20 @@
       font-size: 14px;
       line-height: 1.6;
     }
+
     .install-steps strong {
       color: var(--text);
     }
+
     .install-modal-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }
+
     .btn-modal-sec {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -654,35 +613,157 @@
       cursor: pointer;
       touch-action: manipulation;
     }
+
     .btn-modal-sec:hover {
       background: var(--surface-hover);
     }
 
+    /* RESPONSIVE MOBILE / iPHONE */
+    @media (max-width: 680px) {
+      body {
+        padding: 14px 14px 28px;
+      }
+
+      .container {
+        gap: 14px;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .brand-inline {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        height: 48px;
+      }
+
+      .brand-text h1 {
+        font-size: 20px;
+      }
+
+      .brand-tagline {
+        font-size: 12px;
+      }
+
+      .top-controls {
+        align-items: stretch;
+        margin-left: 0;
+      }
+
+      .datetime-ghost {
+        display: none;
+      }
+
+      .utility-toolbar {
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .quota-pill {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .tool-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+
+      .tool-tooltip {
+        display: none;
+      }
+
+      .launcher-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .app-tile {
+        padding: 14px;
+        border-radius: 16px;
+        gap: 12px;
+      }
+
+      .tile-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        font-size: 21px;
+      }
+
+      .tile-arrow {
+        display: none;
+      }
+
+      .tile-body h2 {
+        font-size: 14.5px;
+      }
+
+      .tile-body p {
+        font-size: 11.5px;
+      }
+
+      .google-search-form {
+        padding: 5px 5px 5px 12px;
+      }
+
+      .google-search-input {
+        font-size: 14px;
+      }
+
+      .btn-google {
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      .supporter-banner {
+        padding: 12px 14px;
+      }
+
+      .supporter-banner-actions {
+        width: 100%;
+      }
+
+      .btn-supporter,
+      .btn-redeem {
+        flex: 1;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
-      <div class="brand-left">
-        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo Home CREA BUILD" />
-        <div class="tool-action">
-          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
-          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
+        <div class="brand-text">
+          <h1>CiavIA</h1>
+          <p class="brand-tagline">IA, Ricambi Auto & Moto, Build PC, Giochi e Testi pronti all'uso.</p>
         </div>
       </div>
 
-      <div class="top-right-stack">
-        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
-
-        <div class="tool-action" id="install-action-wrap">
-            <button class="tool-btn install-btn" id="btn-install-app" type="button" aria-label="Aggiungi icona ad Home" aria-describedby="tip-install">
-              <span>📲</span>
-              <span class="install-mobile-label">Aggiungi ad Home</span>
-            </button>
-            <span class="tool-tooltip" id="tip-install" role="tooltip">Aggiungi icona ad Home</span>
-          </div>
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
+          <div class="tool-action" id="install-action-wrap">
+            <button class="tool-btn install-btn" id="btn-install-app" type="button" aria-label="Aggiungi icona ad Home">
+              <span>📲</span>
+              <span class="install-label">Installa</span>
+            </button>
+          </div>
+
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
@@ -691,159 +772,109 @@
           </div>
 
           <div class="tool-action">
-            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+            <a class="tool-btn" href="login.html" aria-label="Profilo e accesso" aria-describedby="tip-login">
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Accedi</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn" id="btn-support" type="button" aria-label="Assistenza" aria-describedby="tip-support">
-              <span>🛟</span>
-            </button>
-            <span class="tool-tooltip" id="tip-support" role="tooltip">Assistenza</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
-              <span>✕</span>
-            </button>
-            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
         </div>
       </div>
     </header>
 
-    <section class="hero">
-      <h1>CiavIA — La tua intelligenza artificiale pronta all'uso</h1>
-      <p class="lead">
-        Un unico hub rapido e ordinato per fare domande all'IA, cercare giochi, configurare PC e scrivere testi pronti all'uso — con nuovi moduli creativi in arrivo.
-      </p>
-    </section>
-
-    <div class="section-header">
-      <h2 class="section-title">Moduli della Suite</h2>
-    </div>
-
-    <section class="nav-grid">
-      <!-- ATTIVI -->
-      <div class="nav-card">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🤖</span>
-            <span class="status-badge status-active">Attivo</span>
-          </div>
-          <h2>IA GENERICA</h2>
-          <p>
-            Assistente rapido in modalità Chat (fino a 10 scambi) o Domanda Rapida per qualsiasi dubbio, riassunto o idea.
-          </p>
+    <main class="launcher-grid" aria-label="Moduli CiavIA">
+      <a class="app-tile" href="ia.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-ia" aria-hidden="true">🤖</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
         </div>
-        <a class="btn btn-primary" href="ia.html">Apri IA Generica</a>
-      </div>
-      
-      <div class="nav-card">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🎮</span>
-            <span class="status-badge status-active">Attivo</span>
-          </div>
-          <h2>CERCA GIOCHI</h2>
-          <p>
-            Esplora titoli su tutte le piattaforme con l'IA: confronta prezzi, descrizioni, demo gratuite, valutazioni e vai subito allo store ufficiale.
-          </p>
+        <div class="tile-body">
+          <h2>IA Generica</h2>
+          <p>Chat persistente o domande rapide.</p>
         </div>
-        <a class="btn btn-primary" id="link-giochi" href="giochi.html">Apri Cerca Giochi</a>
-      </div>
+      </a>
 
-      <div class="nav-card">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🛠️</span>
-            <span class="status-badge status-active">Attivo</span>
-          </div>
-          <h2>CREA BUILD PC</h2>
-          <p>
-            Configura il tuo PC in modalità guidata IA o manuale, verifica compatibilità e prezzi stimati e ottieni una build pronta all'uso.
-          </p>
+      <a class="app-tile" href="ricambi.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-ricambi" aria-hidden="true">🏍️</span>
+          <span class="tile-meta is-empty" id="badge-ricambi"></span>
         </div>
-        <button class="btn btn-build" id="btn-build" type="button">Apri Crea Build</button>
-      </div>
+        <div class="tile-body">
+          <h2>Ricambi Auto & Moto</h2>
+          <p>Garage, scadenze, tagliandi e ricambi.</p>
+        </div>
+      </a>
 
-      <div class="nav-card">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">✍️</span>
-            <span class="status-badge status-active">Attivo</span>
-          </div>
-          <h2>SCRITTURA TESTI</h2>
-          <p>
-            Modelli pronti per scrivere email formali, annunci, post, riassunti o CV: compili pochi campi e copi il risultato in un clic.
-          </p>
+      <a class="app-tile" href="build.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-build" aria-hidden="true">🛠️</span>
+          <span class="tile-meta is-empty" id="badge-build"></span>
         </div>
-        <a class="btn btn-primary" id="link-scrittura" href="scrittura.html">Apri Scrittura Testi</a>
-      </div>
+        <div class="tile-body">
+          <h2>Crea Build PC</h2>
+          <p>Guidata, manuale, upgrade e compatibilità.</p>
+        </div>
+      </a>
 
-      <div class="nav-card">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🏍️</span>
-            <span class="status-badge status-active">Attivo</span>
-          </div>
-          <h2>RICAMBI AUTO & MOTO</h2>
-          <p>
-            Trova i codici OEM esatti ed evita errori di compatibilità su Autodoc, oppure compila la lista tagliando con checklist passo dopo passo.
-          </p>
+      <a class="app-tile" href="giochi.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-giochi" aria-hidden="true">🎮</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
         </div>
-        <a class="btn btn-build" id="link-ricambi" href="ricambi.html">Apri Ricambi</a>
-      </div>
+        <div class="tile-body">
+          <h2>Cerca Giochi</h2>
+          <p>Titoli, prezzi, demo e store ufficiali.</p>
+        </div>
+      </a>
 
-      <!-- IN ARRIVO -->
-      <div class="nav-card coming-soon">
-        <div>
-          <div class="card-top">
-            <span class="card-icon">🎨</span>
-            <span class="status-badge status-soon">In arrivo</span>
-          </div>
-          <h2>GENERA IMMAGINI</h2>
-          <p>
-            Trasforma una breve descrizione in illustrazioni, loghi, sfondi o grafiche pronte da scaricare direttamente dal browser.
-          </p>
+      <a class="app-tile" href="scrittura.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-scrittura" aria-hidden="true">✍️</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
         </div>
-        <button class="btn btn-soon" type="button" data-soon="Genera Immagini">In sviluppo</button>
-      </div>
-    </section>
+        <div class="tile-body">
+          <h2>Scrittura Testi</h2>
+          <p>Email, annunci, post, riassunti e CV.</p>
+        </div>
+      </a>
+
+      <a class="app-tile" href="assistenza.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-guida" aria-hidden="true">🛟</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
+        </div>
+        <div class="tile-body">
+          <h2>Assistenza & Guida</h2>
+          <p>FAQ, token, consigli e segnalazioni.</p>
+        </div>
+      </a>
+    </main>
 
     <div class="notice" id="notice-box"></div>
+
+    <form class="google-search-form" id="google-search-form" aria-label="Ricerca rapida su Google">
+      <span class="google-search-icon" aria-hidden="true">🔎</span>
+      <input
+        type="search"
+        id="google-search-input"
+        class="google-search-input"
+        placeholder="Cerca su Google..."
+        aria-label="Cerca su Google"
+      />
+      <button type="submit" class="btn-google">Google</button>
+    </form>
 
     <!-- BANNER SUPPORTER (nascosto automaticamente se già Supporter) -->
     <section class="supporter-banner" id="supporter-banner">
       <div class="supporter-banner-text">
-        <strong>⭐ Supporta il progetto e sblocca 30 Token al giorno</strong>
-        <span>Con una piccola donazione libera aiuti a far crescere la suite e attivi il piano Supporter.</span>
+        <strong>⭐ Supporta CiavIA: 30 Token al giorno + 10 IA Pro</strong>
+        <span>Con una donazione libera aiuti il progetto e attivi il piano Supporter.</span>
       </div>
       <div class="supporter-banner-actions">
-        <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
-        <a class="btn-redeem" href="login.html">Ho già un codice</a>
+        <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona</a>
+        <a class="btn-redeem" href="login.html">Ho un codice</a>
       </div>
     </section>
-
-    <div class="bottom-bar">
-      <div class="quick-dock" aria-label="Store piattaforme e ricerca Google">
-        <div class="store-links" id="store-links"></div>
-
-        <form class="google-search-form" id="google-search-form">
-          <input
-            type="search"
-            id="google-search-input"
-            class="google-search-input"
-            placeholder="Cerca su Google (giochi, componenti, prezzi)..."
-            aria-label="Cerca su Google"
-          />
-          <button type="submit" class="btn-google">🔎 Google</button>
-        </form>
-      </div>
-    </div>
   </div>
 
   <div class="install-modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
@@ -855,63 +886,117 @@
       <ol class="install-steps" id="install-modal-steps"></ol>
       <div class="install-modal-actions">
         <button class="btn-modal-sec" id="btn-hide-install-forever" type="button">✓ L'ho già aggiunta</button>
-        <button class="btn-modal-sec" type="button" onclick="closeInstallModal()">Chiudi</button>
+        <button class="btn-modal-sec" id="btn-close-install-footer" type="button" onclick="closeInstallModal()">Chiudi</button>
       </div>
     </div>
   </div>
 
   <script>
-    const APP_CONFIG = {
-      themeStorageKey: "creabuild_theme_mode",
-      routes: {
-        giochi: "giochi.html",
-        build: "build.html",
-        scrittura: "scrittura.html",
-        ricambi: "ricambi.html",
-        login: "login.html",
-        assistenza: "assistenza.html"
-      },
-      stores: [
-        { name: "Steam", icon: "🎮", url: "https://store.steampowered.com/" },
-        { name: "Epic Games", icon: "⚡", url: "https://store.epicgames.com/" },
-        { name: "GOG", icon: "🕹️", url: "https://www.gog.com/" },
-        { name: "Microsoft Store", icon: "🪟", url: "https://apps.microsoft.com/" },
-        { name: "Battle.net", icon: "⚔️", url: "https://shop.battle.net/" },
-        { name: "Rockstar Games", icon: "⭐", url: "https://store.rockstargames.com/" },
-        { name: "EA app", icon: "🔴", url: "https://www.ea.com/ea-app" }
-      ],
-      messages: {
-        confirmClose: "Vuoi davvero chiudere CiavIA?",
-        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
-      }
-    };
+    const THEME_STORAGE_KEY = "creabuild_theme_mode";
+    const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
-    const supportBtn = document.getElementById("btn-support");
-    const closeBtn = document.getElementById("btn-close");
-    const buildBtn = document.getElementById("btn-build");
-    const giochiLink = document.getElementById("link-giochi");
-    const scritturaLink = document.getElementById("link-scrittura");
-    const storeLinksContainer = document.getElementById("store-links");
     const googleForm = document.getElementById("google-search-form");
     const googleInput = document.getElementById("google-search-input");
     const supporterBanner = document.getElementById("supporter-banner");
 
-    giochiLink.href = APP_CONFIG.routes.giochi;
-    if (scritturaLink) scritturaLink.href = APP_CONFIG.routes.scrittura;
-    const ricambiLink = document.getElementById("link-ricambi");
-    if (ricambiLink) ricambiLink.href = APP_CONFIG.routes.ricambi;
+    // --- MICRO-BADGE A 0 TOKEN DA LOCALSTORAGE ---
+    function safeJsonParse(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function parseLocalDate(str) {
+      if (!str || typeof str !== "string") return null;
+      const m = str.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return null;
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function updateLocalBadges() {
+      // 1. Garage & Scadenze (ciavia_garage_v1)
+      const ricambiBadge = document.getElementById("badge-ricambi");
+      if (ricambiBadge) {
+        const garageData = safeJsonParse("ciavia_garage_v1");
+        const vehicles = Array.isArray(garageData)
+          ? garageData
+          : (garageData && (garageData.vehicles || garageData.veicoli || garageData.items)) || [];
+
+        if (Array.isArray(vehicles) && vehicles.length > 0) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          let expiredCount = 0;
+          let soonCount = 0;
+
+          vehicles.forEach((v) => {
+            if (!v || typeof v !== "object") return;
+            const lists = [
+              v.scadenze,
+              v.voci,
+              v.entries,
+              v.records,
+              v.libretto && v.libretto.voci,
+              v.libretto && v.libretto.scadenze,
+              v.libretto && v.libretto.entries
+            ];
+            lists.forEach((list) => {
+              if (!Array.isArray(list)) return;
+              list.forEach((item) => {
+                if (!item || typeof item !== "object" || item.completata || item.done) return;
+                const dateStr = item.scadenza || item.dataScadenza || item.nextDate || item.dueDate || item.prossimaScadenza;
+                const dt = parseLocalDate(dateStr);
+                if (!dt) return;
+                const diffDays = Math.round((dt.getTime() - today.getTime()) / 86400000);
+                if (diffDays < 0) expiredCount++;
+                else if (diffDays <= 30) soonCount++;
+              });
+            });
+          });
+
+          ricambiBadge.classList.remove("is-empty", "alert-warn", "alert-danger");
+          if (expiredCount > 0) {
+            ricambiBadge.textContent = expiredCount === 1 ? "⚠️ 1 scaduta" : `⚠️ ${expiredCount} scadute`;
+            ricambiBadge.classList.add("alert-danger");
+          } else if (soonCount > 0) {
+            ricambiBadge.textContent = soonCount === 1 ? "⏰ 1 scadenza" : `⏰ ${soonCount} scadenze`;
+            ricambiBadge.classList.add("alert-warn");
+          } else {
+            ricambiBadge.textContent = vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`;
+          }
+        }
+      }
+
+      // 2. Build salvate (ciavia_saved_builds_v1)
+      const buildBadge = document.getElementById("badge-build");
+      if (buildBadge) {
+        const buildsData = safeJsonParse("ciavia_saved_builds_v1");
+        const builds = Array.isArray(buildsData)
+          ? buildsData
+          : (buildsData && (buildsData.builds || buildsData.items)) || [];
+
+        if (Array.isArray(builds) && builds.length > 0) {
+          buildBadge.classList.remove("is-empty");
+          buildBadge.textContent = builds.length === 1 ? "1 salvata" : `${builds.length} salvate`;
+        }
+      }
+    }
 
     // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
-    const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
     const installWrap = document.getElementById("install-action-wrap");
     const installBtn = document.getElementById("btn-install-app");
     const installModal = document.getElementById("install-modal");
     const installStepsEl = document.getElementById("install-modal-steps");
+    const btnCloseHeader = document.getElementById("btn-close-install-modal");
+    const btnCloseFooter = document.getElementById("btn-close-install-footer");
     let deferredInstallPrompt = null;
 
     function isAppInstalledMode() {
@@ -967,7 +1052,6 @@
       installModal.classList.add("open");
     }
 
-    // Stato iniziale
     if (isAppInstalledMode()) {
       localStorage.setItem(INSTALL_FLAG_KEY, "1");
       hideInstallButton();
@@ -975,7 +1059,6 @@
       showInstallButton();
     }
 
-    // Evento nativo Chrome / Edge / Android (scatta solo se l'app NON è installata)
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -983,7 +1066,6 @@
       showInstallButton();
     });
 
-    // Quando l'utente completa l'installazione, nascondi subito il tasto
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       localStorage.setItem(INSTALL_FLAG_KEY, "1");
@@ -991,7 +1073,6 @@
       showNotice("✅ Icona di CiavIA aggiunta alla schermata Home!");
     });
 
-    // Controllo cambio display-mode in tempo reale
     const standaloneMQ = window.matchMedia("(display-mode: standalone)");
     if (standaloneMQ.addEventListener) {
       standaloneMQ.addEventListener("change", (ev) => {
@@ -1027,6 +1108,11 @@
       }, { passive: false });
     }
 
+    [btnCloseHeader, btnCloseFooter].forEach((btn) => {
+      if (!btn) return;
+      btn.addEventListener("touchend", (e) => closeInstallModal(e), { passive: false });
+    });
+
     const btnHideInstallForever = document.getElementById("btn-hide-install-forever");
     if (btnHideInstallForever) {
       btnHideInstallForever.addEventListener("click", () => {
@@ -1045,18 +1131,8 @@
         month: "2-digit",
         year: "numeric",
         hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
+        minute: "2-digit"
       });
-    }
-
-    function renderStoreLinks() {
-      storeLinksContainer.innerHTML = APP_CONFIG.stores.map(store => `
-        <a class="store-link" href="${store.url}" target="_blank" rel="noopener noreferrer" title="Apri ${store.name}">
-          <span>${store.icon}</span>
-          <span>${store.name}</span>
-        </a>
-      `).join("");
     }
 
     function showNotice(text) {
@@ -1072,7 +1148,7 @@
       if (themeTooltip) {
         themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
       }
-      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
     }
 
     function syncSupporterBanner() {
@@ -1090,30 +1166,6 @@
       applyTheme(nextMode);
     });
 
-    supportBtn.addEventListener("click", () => {
-      window.location.href = APP_CONFIG.routes.assistenza;
-    });
-
-    closeBtn.addEventListener("click", () => {
-      const ok = window.confirm(APP_CONFIG.messages.confirmClose);
-      if (!ok) return;
-      window.close();
-      setTimeout(() => {
-        if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback);
-      }, 120);
-    });
-
-    buildBtn.addEventListener("click", () => {
-      window.location.href = APP_CONFIG.routes.build;
-    });
-
-    document.querySelectorAll("[data-soon]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const name = btn.getAttribute("data-soon");
-        showNotice(`⏳ La sezione "${name}" è in preparazione e sarà attivata nei prossimi aggiornamenti.`);
-      });
-    });
-
     googleForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const query = googleInput.value.trim();
@@ -1122,9 +1174,9 @@
     });
 
     updateDateTime();
-    setInterval(updateDateTime, 1000);
-    renderStoreLinks();
-    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+    setInterval(updateDateTime, 30000);
+    updateLocalBadges();
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     window.addEventListener("load", syncSupporterBanner);
   </script>
   <script src="quota.js"></script>
