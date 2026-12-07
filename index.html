@@ -668,6 +668,20 @@
         <a class="btn btn-primary" id="link-scrittura" href="scrittura.html">Apri Scrittura Testi</a>
       </div>
 
+      <div class="nav-card">
+        <div>
+          <div class="card-top">
+            <span class="card-icon">🏍️</span>
+            <span class="status-badge status-active">Attivo</span>
+          </div>
+          <h2>RICAMBI AUTO & MOTO</h2>
+          <p>
+            Trova i codici OEM esatti ed evita errori di compatibilità su Autodoc, oppure compila la lista tagliando con checklist passo dopo passo.
+          </p>
+        </div>
+        <a class="btn btn-build" id="link-ricambi" href="ricambi.html">Apri Ricambi</a>
+      </div>
+
       <!-- IN ARRIVO -->
       <div class="nav-card coming-soon">
         <div>
@@ -723,6 +737,7 @@
         giochi: "giochi.html",
         build: "build.html",
         scrittura: "scrittura.html",
+        ricambi: "ricambi.html",
         login: "login.html",
         assistenza: "assistenza.html"
       },
@@ -758,6 +773,8 @@
 
     giochiLink.href = APP_CONFIG.routes.giochi;
     if (scritturaLink) scritturaLink.href = APP_CONFIG.routes.scrittura;
+    const ricambiLink = document.getElementById("link-ricambi");
+    if (ricambiLink) ricambiLink.href = APP_CONFIG.routes.ricambi;
 
     function updateDateTime() {
       if (!datetimeEl) return;
