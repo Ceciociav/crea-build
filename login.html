@@ -898,6 +898,7 @@
     // LOGOUT
     document.getElementById("btn-logout").addEventListener("click", () => {
       window.CreaBuildQuota.logout();
+      try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
       renderAuthState();
       showNotice("Sei uscito dal tuo profilo.");
     });

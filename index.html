@@ -11,9 +11,13 @@
   <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <script>
-    if (!localStorage.getItem("creabuild_welcome_choice_v1")) {
-      window.location.replace("benvenuto.html");
-    }
+    (function () {
+      const isLoggedIn = Boolean(localStorage.getItem("creabuild_user_v1"));
+      const hasGuestSession = sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+      if (!isLoggedIn && !hasGuestSession) {
+        window.location.replace("benvenuto.html");
+      }
+    })();
   </script>
 
   <style>
