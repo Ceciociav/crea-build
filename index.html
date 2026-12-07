@@ -278,9 +278,18 @@
     /* GRIGLIA APP LAUNCHER (3x2 DESKTOP / 2x3 MOBILE) */
     .launcher-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
+
+    .app-tile.coming-soon {
+      opacity: 0.78;
+      border-style: dashed;
+      cursor: pointer;
+    }
+
+    .tile-icon.tone-eventi { background: rgba(236, 72, 153, 0.14); }
+    .tile-icon.tone-viaggi { background: rgba(14, 165, 233, 0.16); }
 
     .app-tile {
       position: relative;
@@ -794,6 +803,17 @@
         </div>
       </a>
 
+      <a class="app-tile" href="eventi.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-eventi" aria-hidden="true">🎭</span>
+          <span class="tile-meta is-empty" id="badge-eventi"></span>
+        </div>
+        <div class="tile-body">
+          <h2>Eventi & Locali</h2>
+          <p>Concerti, underground, teatro, cinema e sagre.</p>
+        </div>
+      </a>
+
       <a class="app-tile" href="ricambi.html">
         <div class="tile-head">
           <span class="tile-icon tone-ricambi" aria-hidden="true">🏍️</span>
@@ -802,6 +822,17 @@
         <div class="tile-body">
           <h2>Ricambi Auto & Moto</h2>
           <p>Garage, scadenze, tagliandi e ricambi.</p>
+        </div>
+      </a>
+
+      <a class="app-tile" href="scrittura.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-scrittura" aria-hidden="true">✍️</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
+        </div>
+        <div class="tile-body">
+          <h2>Scrittura Testi</h2>
+          <p>Email, annunci, post, riassunti e CV.</p>
         </div>
       </a>
 
@@ -823,20 +854,20 @@
         </div>
         <div class="tile-body">
           <h2>Cerca Giochi</h2>
-          <p>Titoli, prezzi, demo e store ufficiali.</p>
+          <p>Titoli aggiornati, prezzi, demo e store.</p>
         </div>
       </a>
 
-      <a class="app-tile" href="scrittura.html">
+      <button class="app-tile coming-soon" type="button" data-soon="Viaggi e Trasporti" style="text-align:left; font-family:inherit;">
         <div class="tile-head">
-          <span class="tile-icon tone-scrittura" aria-hidden="true">✍️</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
+          <span class="tile-icon tone-viaggi" aria-hidden="true">✈️</span>
+          <span class="tile-meta">In arrivo</span>
         </div>
         <div class="tile-body">
-          <h2>Scrittura Testi</h2>
-          <p>Email, annunci, post, riassunti e CV.</p>
+          <h2>Viaggi e Trasporti</h2>
+          <p>Itinerari, voli, treni e spostamenti.</p>
         </div>
-      </a>
+      </button>
 
       <a class="app-tile" href="assistenza.html">
         <div class="tile-head">
@@ -845,7 +876,7 @@
         </div>
         <div class="tile-body">
           <h2>Assistenza & Guida</h2>
-          <p>FAQ, token, consigli e segnalazioni.</p>
+          <p>FAQ, token, dati locali e supporto.</p>
         </div>
       </a>
     </main>
@@ -989,7 +1020,21 @@
         }
       }
     }
-
+    // 3. Eventi & Locali salvati (ciavia_saved_events_v1)
+      const eventiBadge = document.getElementById("badge-eventi");
+      if (eventiBadge) {
+        const evData = safeJsonParse("ciavia_saved_events_v1");
+        if (Array.isArray(evData) && evData.length > 0) {
+          eventiBadge.classList.remove("is-empty");
+          eventiBadge.textContent = evData.length === 1 ? "1 salvato" : `${evData.length} salvati`;
+        }
+      }
+      document.querySelectorAll("[data-soon]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const name = el.getAttribute("data-soon");
+        showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
+      });
+    });
     // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
     const installWrap = document.getElementById("install-action-wrap");
     const installBtn = document.getElementById("btn-install-app");

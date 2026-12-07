@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVENTI & LOCALI — CiavIA</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --teal-soft: #ccfbf1;
+      --teal-text: #0f766e;
+      --purple-bg: #f3e8ff;
+      --purple-text: #7e22ce;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-text: #5eead4;
+      --purple-bg: rgba(126, 34, 206, 0.25);
+      --purple-text: #d8b4fe;
+      --green-bg: rgba(21, 128, 61, 0.22);
+      --green-text: #4ade80;
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-text: #f87171;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* TESTATA COMPATTA UNIFORME */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .datetime-ghost {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.55;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .datetime-ghost:hover { opacity: 1; }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .tool-tooltip {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--text);
+      color: var(--card);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      z-index: 30;
+    }
+
+    .tool-action:hover .tool-tooltip,
+    .tool-btn:focus-visible + .tool-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
+    .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* I MIEI EVENTI & LOCALI (RICHIUDIBILE IN ALTO) */
+    .saved-bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .saved-compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .saved-compact-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .saved-label { font-size: 14px; font-weight: 800; }
+
+    .count-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .saved-expanded-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .saved-expanded-panel.open { display: flex; }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .saved-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .saved-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .saved-row-title { font-size: 13.5px; font-weight: 700; }
+    .saved-row-meta { font-size: 12px; color: var(--muted); }
+
+    /* BARRA COMPATTA 6 CATEGORIE */
+    .cat-switcher {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cat-switcher::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      flex: 1 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .cat-tab:hover { background: var(--surface-hover); color: var(--text); }
+    .cat-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    }
+
+    /* FORM RICHIUDIBILE */
+    .collapsible-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .collapsible-strip.visible { display: flex; }
+    .collapsible-strip-text { font-size: 13.5px; font-weight: 700; }
+
+    .search-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-body.collapsed { display: none; }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
+
+    /* RADAR RAPIDO A 0 TOKEN */
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .radar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .radar-links {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .radar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .radar-pill:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* CONSIGLIO LOCALE */
+    .advice-card {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* GRIGLIA SCHEDE EVENTI & LOCALI */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
+    .badge-local { background: var(--teal-soft); color: var(--teal-text); }
+    .badge-price { background: var(--green-bg); color: var(--green-text); }
+
+    .event-title {
+      margin: 6px 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .event-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .event-meta-list strong { color: var(--text); }
+
+    .event-desc {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .act-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .act-btn.wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #15803d;
+    }
+    body.dark-theme .act-btn.wa { color: #4ade80; }
+    .act-btn.wa:hover { background: #25d366; border-color: #25d366; color: #ffffff; }
+
+    .act-btn.call {
+      background: var(--primary-soft);
+      border-color: rgba(59, 91, 253, 0.35);
+      color: var(--primary);
+    }
+
+    .act-btn.saved {
+      background: var(--amber-bg);
+      border-color: transparent;
+      color: var(--amber-text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .search-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .card { padding: 14px 15px; }
+      .cat-tab { padding: 8px 10px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo Eventi e Locali" />
+        <div class="brand-text">
+          <h1 id="page-title">🎭 Eventi & Locali</h1>
+          <p class="brand-tagline">Concerti, underground, teatro, cinema e sagre con Maps, contatti, social e WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+
+        <div class="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
+              <span id="theme-icon">🌙</span>
+            </button>
+            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
+              <span>🏠</span>
+            </a>
+            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" id="notice-box"></div>
+
+    <!-- I MIEI EVENTI & LOCALI SALVATI (0 TOKEN) -->
+    <section class="saved-bar-card" aria-label="I Miei Eventi e Locali">
+      <div class="saved-compact-row">
+        <div class="saved-compact-left">
+          <span class="saved-label">⭐ I Miei Eventi & Locali</span>
+          <span class="count-tag" id="saved-count-tag">0 salvati</span>
+        </div>
+        <button class="btn-secondary" id="btn-toggle-saved" type="button">Apri ▾</button>
+      </div>
+
+      <div class="saved-expanded-panel" id="saved-expanded-panel">
+        <div class="saved-list" id="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- BARRA 6 CATEGORIE -->
+    <div class="cat-switcher" role="tablist" aria-label="Categorie eventi">
+      <button class="cat-tab active" type="button" data-cat="tutti" role="tab" aria-selected="true">✨ Tutti</button>
+      <button class="cat-tab" type="button" data-cat="concerti" role="tab" aria-selected="false">🎵 Concerti</button>
+      <button class="cat-tab" type="button" data-cat="underground" role="tab" aria-selected="false">🎸 Underground</button>
+      <button class="cat-tab" type="button" data-cat="teatro" role="tab" aria-selected="false">🎭 Teatro</button>
+      <button class="cat-tab" type="button" data-cat="cinema" role="tab" aria-selected="false">🎬 Cinema</button>
+      <button class="cat-tab" type="button" data-cat="sagre" role="tab" aria-selected="false">🍷 Sagre</button>
+    </div>
+
+    <!-- RICERCA IA + RADAR A 0 TOKEN -->
+    <section class="card">
+      <div class="collapsible-strip" id="search-strip">
+        <span class="collapsible-strip-text" id="search-strip-text">📍 Città • Periodo</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="btn-expand-search" type="button">✏️ Modifica ▾</button>
+          <button class="btn-secondary" id="btn-reset-search" type="button">↻ Nuova</button>
+        </div>
+      </div>
+
+      <div class="search-body" id="search-body">
+        <div class="search-grid">
+          <div class="field">
+            <label for="city-input">📍 Città (salvata sul dispositivo)</label>
+            <input type="text" id="city-input" placeholder="Es. Reggio Calabria, Milano, Bologna..." />
+          </div>
+
+          <div class="field">
+            <label for="period-select">📅 Quando / Cosa cercare</label>
+            <select id="period-select">
+              <option value="weekend" selected>Questo Weekend</option>
+              <option value="oggi">Oggi e Domani</option>
+              <option value="mese">Questo Mese</option>
+              <option value="locali">🎸 Locali & Punti di riferimento</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="btn-search-events" type="button">✨ Cerca con IA (1 token)</button>
+        </div>
+
+        <div class="radar-wrap">
+          <span class="radar-label">⚡ Link rapidi diretti (0 token)</span>
+          <div class="radar-links" id="radar-links"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="advice-card" id="advice-card"></div>
+
+    <main class="results-grid" id="results-grid">
+      <div class="empty-state">
+        Inserisci la tua città, scegli una categoria e usa i <strong>link rapidi a 0 token</strong> oppure clicca su <strong>Cerca con IA (1 token)</strong> per avere schede complete di orari, Maps, telefono, social e WhatsApp.
+      </div>
+    </main>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_KEY = "creabuild_theme_mode";
+    const CITY_KEY = "ciavia_events_city_v1";
+    const SAVED_KEY = "ciavia_saved_events_v1";
+    const CACHE_KEY = "ciavia_events_cache_v1";
+
+    const datetimeEl = document.getElementById("live-datetime");
+    const noticeBox = document.getElementById("notice-box");
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeTooltip = document.getElementById("tip-theme");
+
+    const savedCountTag = document.getElementById("saved-count-tag");
+    const btnToggleSaved = document.getElementById("btn-toggle-saved");
+    const savedExpandedPanel = document.getElementById("saved-expanded-panel");
+    const savedListEl = document.getElementById("saved-list");
+
+    const cityInput = document.getElementById("city-input");
+    const periodSelect = document.getElementById("period-select");
+    const btnSearchEvents = document.getElementById("btn-search-events");
+    const radarLinksEl = document.getElementById("radar-links");
+    const searchStrip = document.getElementById("search-strip");
+    const searchStripText = document.getElementById("search-strip-text");
+    const searchBody = document.getElementById("search-body");
+    const adviceCard = document.getElementById("advice-card");
+    const resultsGrid = document.getElementById("results-grid");
+
+    let activeCategory = "tutti";
+    let savedOpen = false;
+    let currentItems = [];
+    let currentAdvice = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+    }
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function showNotice(text, type = "") {
+      noticeBox.className = "notice" + (type ? " " + type : "");
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideNotice() {
+      noticeBox.style.display = "none";
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    // --- RADAR LINK RAPIDI A 0 TOKEN ---
+    function renderRadarLinks() {
+      const city = cityInput.value.trim() || "Italia";
+      const encCity = encodeURIComponent(city);
+      let links = [];
+
+      if (activeCategory === "underground") {
+        links = [
+          { label: "🎸 Locali Live su Google", url: "https://www.google.com/search?q=" + encodeURIComponent("locali musica dal vivo club underground " + city) },
+          { label: "🎟️ DICE", url: "https://dice.fm/search?query=" + encCity },
+          { label: "🎧 Resident Advisor", url: "https://ra.co/search?q=" + encCity },
+          { label: "📍 Pub & Circoli su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("live music pub circolo " + city) },
+          { label: "🎫 Eventbrite", url: "https://www.eventbrite.it/d/italy--" + encCity + "/music--events/" }
+        ];
+      } else if (activeCategory === "cinema") {
+        links = [
+          { label: "🎬 Orari Cinema Google", url: "https://www.google.com/search?q=" + encodeURIComponent("cinema programmazione oggi " + city) },
+          { label: "🍿 MYmovies", url: "https://www.google.com/search?q=" + encodeURIComponent("site:mymovies.it cinema " + city) },
+          { label: "📍 Multisala su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("cinema " + city) }
+        ];
+      } else if (activeCategory === "teatro") {
+        links = [
+          { label: "🎭 Spettacoli Google", url: "https://www.google.com/search?q=" + encodeURIComponent("teatro spettacoli " + city) },
+          { label: "🎟️ Vivaticket", url: "https://www.vivaticket.com/it/search?q=" + encCity },
+          { label: "🎫 TicketOne", url: "https://www.ticketone.it/search/?searchterm=" + encCity },
+          { label: "📍 Teatri su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("teatro " + city) }
+        ];
+      } else if (activeCategory === "sagre") {
+        links = [
+          { label: "🍷 Sagre e Feste Google", url: "https://www.google.com/search?q=" + encodeURIComponent("sagre feste mercatini questo weekend " + city) },
+          { label: "🎪 Eventi locali", url: "https://www.google.com/search?q=" + encodeURIComponent("eventi weekend " + city) },
+          { label: "🎫 Eventbrite", url: "https://www.eventbrite.it/d/italy--" + encCity + "/events/" }
+        ];
+      } else if (activeCategory === "concerti") {
+        links = [
+          { label: "🎵 Concerti Google", url: "https://www.google.com/search?q=" + encodeURIComponent("concerti live " + city) },
+          { label: "🎫 TicketOne", url: "https://www.ticketone.it/search/?searchterm=" + encCity },
+          { label: "🎟️ Ticketmaster", url: "https://www.ticketmaster.it/search?keyword=" + encCity },
+          { label: "🎟️ Vivaticket", url: "https://www.vivaticket.com/it/search?q=" + encCity }
+        ];
+      } else {
+        links = [
+          { label: "✨ Eventi Google", url: "https://www.google.com/search?q=" + encodeURIComponent("eventi questo weekend " + city) },
+          { label: "🎫 TicketOne", url: "https://www.ticketone.it/search/?searchterm=" + encCity },
+          { label: "🎟️ Vivaticket", url: "https://www.vivaticket.com/it/search?q=" + encCity },
+          { label: "🎸 Locali Live", url: "https://www.google.com/maps/search/" + encodeURIComponent("locali musica dal vivo " + city) },
+          { label: "🎬 Cinema", url: "https://www.google.com/search?q=" + encodeURIComponent("cinema oggi " + city) }
+        ];
+      }
+
+      radarLinksEl.innerHTML = links.map(l =>
+        '<a class="radar-pill" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>"
+      ).join("");
+    }
+
+    cityInput.addEventListener("input", () => {
+      localStorage.setItem(CITY_KEY, cityInput.value.trim());
+      renderRadarLinks();
+    });
+
+    document.querySelectorAll(".cat-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeCategory = tab.getAttribute("data-cat") || "tutti";
+        document.querySelectorAll(".cat-tab").forEach(t => {
+          const isOn = t === tab;
+          t.classList.toggle("active", isOn);
+          t.setAttribute("aria-selected", String(isOn));
+        });
+        renderRadarLinks();
+        setSearchCollapsed(false);
+      });
+    });
+
+    function setSearchCollapsed(collapsed) {
+      if (!currentItems.length) collapsed = false;
+      searchBody.classList.toggle("collapsed", collapsed);
+      searchStrip.classList.toggle("visible", collapsed);
+      if (collapsed) {
+        const perText = periodSelect.options[periodSelect.selectedIndex]?.text || "";
+        searchStripText.textContent = "📍 " + (cityInput.value.trim() || "Città") + " • " + perText;
+      }
+    }
+
+    document.getElementById("btn-expand-search").addEventListener("click", () => setSearchCollapsed(false));
+    document.getElementById("btn-reset-search").addEventListener("click", () => {
+      currentItems = [];
+      currentAdvice = "";
+      localStorage.removeItem(CACHE_KEY);
+      adviceCard.style.display = "none";
+      setSearchCollapsed(false);
+      renderResults();
+      cityInput.focus();
+    });
+
+    // --- COSTRUZIONE LINK AZIONI SCHEDA ---
+    function buildItemLinks(it) {
+      const city = cityInput.value.trim();
+      const placeQuery = [it.luogo || it.titolo, it.indirizzo, city].filter(Boolean).join(" ");
+      const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(placeQuery);
+
+      const cleanPhone = String(it.telefono || "").replace(/[^\d+]/g, "");
+      const hasPhone = cleanPhone.length >= 6;
+
+      const igHandle = String(it.instagram || "").replace(/^@+/, "").trim();
+      const igUrl = igHandle && !igHandle.includes(" ")
+        ? "https://www.instagram.com/" + encodeURIComponent(igHandle) + "/"
+        : "https://www.google.com/search?q=" + encodeURIComponent("site:instagram.com " + (it.luogo || it.titolo) + " " + city);
+
+      const fbName = String(it.facebook || "").trim();
+      const fbUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:facebook.com " + (fbName || it.luogo || it.titolo) + " " + city);
+
+      return { mapsUrl, cleanPhone, hasPhone, igUrl, fbUrl };
+    }
+
+    function buildShareText(it) {
+      const links = buildItemLinks(it);
+      const lines = ["*" + (it.titolo || "Evento") + "*"];
+      if (it.categoria) lines.push("🏷️ " + it.categoria + (it.prezzo ? " • " + it.prezzo : ""));
+      if (it.data_orario) lines.push("🕒 " + it.data_orario);
+      if (it.luogo || it.indirizzo) {
+        lines.push("📍 " + [it.luogo, it.indirizzo].filter(Boolean).join(" — "));
+      }
+      if (links.hasPhone) lines.push("📞 " + it.telefono);
+      if (it.descrizione) lines.push(it.descrizione);
+      lines.push("🗺️ Maps: " + links.mapsUrl);
+      lines.push("_Trovato con CiavIA_");
+      return lines.join("\n");
+    }
+
+    // --- SALVATI (0 TOKEN) ---
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(SAVED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveList(arr) {
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr.slice(0, 30))); } catch {}
+      renderSaved();
+    }
+
+    function getItemKey(it) {
+      return ((it.titolo || "") + "|" + (it.luogo || "")).toLowerCase().trim();
+    }
+
+    function isSaved(it) {
+      const k = getItemKey(it);
+      return loadSaved().some(x => getItemKey(x) === k);
+    }
+
+    function toggleSaveItem(it) {
+      const list = loadSaved();
+      const k = getItemKey(it);
+      const idx = list.findIndex(x => getItemKey(x) === k);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.unshift(Object.assign({}, it, { citta: cityInput.value.trim() }));
+      }
+      saveList(list);
+      renderResults();
+    }
+
+    function renderSaved() {
+      const list = loadSaved();
+      savedCountTag.textContent = list.length === 1 ? "1 salvato" : (list.length + " salvati");
+      savedListEl.innerHTML = "";
+
+      if (!list.length) {
+        savedListEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nessun evento o locale salvato. Usa ⭐ Salva sulle schede per tenerli sempre a portata di mano (anche offline).</div>';
+        return;
+      }
+
+      list.forEach((it, idx) => {
+        const links = buildItemLinks(it);
+        const row = document.createElement("div");
+        row.className = "saved-row";
+
+        const main = document.createElement("div");
+        main.className = "saved-row-main";
+        main.innerHTML =
+          '<div class="saved-row-title">' + escapeHtml(it.titolo) + "</div>" +
+          '<div class="saved-row-meta">' + escapeHtml([it.data_orario, it.luogo || it.indirizzo, it.telefono].filter(Boolean).join(" • ") || it.categoria || "") + "</div>";
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+        actions.style.flexWrap = "wrap";
+
+        actions.innerHTML =
+          '<a class="act-btn" href="' + links.mapsUrl + '" target="_blank" rel="noopener noreferrer">📍 Maps</a>' +
+          (links.hasPhone ? '<a class="act-btn call" href="tel:' + encodeURIComponent(links.cleanPhone) + '">📞</a>' : "") +
+          '<button type="button" class="act-btn wa btn-saved-wa">💬</button>' +
+          '<button type="button" class="act-btn btn-saved-del" title="Rimuovi">🗑️</button>';
+
+        actions.querySelector(".btn-saved-wa").addEventListener("click", () => {
+          const txt = buildShareText(it);
+          if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) window.CiavIAShare.openWhatsApp(txt);
+          else window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+        });
+
+        actions.querySelector(".btn-saved-del").addEventListener("click", () => {
+          const next = loadSaved();
+          next.splice(idx, 1);
+          saveList(next);
+          renderResults();
+        });
+
+        row.appendChild(main);
+        row.appendChild(actions);
+        savedListEl.appendChild(row);
+      });
+    }
+
+    btnToggleSaved.addEventListener("click", () => {
+      savedOpen = !savedOpen;
+      savedExpandedPanel.classList.toggle("open", savedOpen);
+      btnToggleSaved.textContent = savedOpen ? "Chiudi ▴" : "Apri ▾";
+    });
+
+    // --- RENDER RISULTATI ---
+    function renderResults() {
+      if (currentAdvice) {
+        adviceCard.textContent = "💡 " + currentAdvice;
+        adviceCard.style.display = "block";
+      } else {
+        adviceCard.style.display = "none";
+      }
+
+      if (!currentItems.length) {
+        resultsGrid.innerHTML =
+          '<div class="empty-state">Inserisci la tua città, scegli una categoria e usa i <strong>link rapidi a 0 token</strong> oppure clicca su <strong>Cerca con IA (1 token)</strong> per avere schede complete di orari, Maps, telefono, social e WhatsApp.</div>';
+        return;
+      }
+
+      resultsGrid.innerHTML = "";
+      currentItems.forEach(it => {
+        const links = buildItemLinks(it);
+        const alreadySaved = isSaved(it);
+        const isLocale = String(it.tipo || "").toLowerCase() === "locale";
+
+        const card = document.createElement("article");
+        card.className = "event-card";
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="event-top">' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<span class="badge ' + (isLocale ? "badge-local" : "badge-cat") + '">' + escapeHtml(it.categoria || (isLocale ? "Locale" : "Evento")) + "</span>" +
+                (it.prezzo ? '<span class="badge badge-price">' + escapeHtml(it.prezzo) + "</span>" : "") +
+              "</div>" +
+            "</div>" +
+            '<h2 class="event-title">' + escapeHtml(it.titolo || "Senza titolo") + "</h2>" +
+            '<div class="event-meta-list">' +
+              (it.data_orario ? "<div>🕒 <strong>" + escapeHtml(it.data_orario) + "</strong></div>" : "") +
+              (it.luogo || it.indirizzo ? "<div>📍 " + escapeHtml([it.luogo, it.indirizzo].filter(Boolean).join(" — ")) + "</div>" : "") +
+              (links.hasPhone ? "<div>📞 <strong>" + escapeHtml(it.telefono) + "</strong></div>" : "") +
+            "</div>" +
+            (it.descrizione ? '<p class="event-desc">' + escapeHtml(it.descrizione) + "</p>" : "") +
+          "</div>" +
+          '<div class="event-actions">' +
+            '<a class="act-btn" href="' + links.mapsUrl + '" target="_blank" rel="noopener noreferrer">📍 Maps</a>' +
+            (links.hasPhone ? '<a class="act-btn call" href="tel:' + encodeURIComponent(links.cleanPhone) + '">📞 Chiama</a>' : "") +
+            '<a class="act-btn" href="' + links.igUrl + '" target="_blank" rel="noopener noreferrer">📸 IG</a>' +
+            '<a class="act-btn" href="' + links.fbUrl + '" target="_blank" rel="noopener noreferrer">📘 FB</a>' +
+            '<button type="button" class="act-btn wa btn-wa">💬 WhatsApp</button>' +
+            '<button type="button" class="act-btn btn-copy">📋 Copia</button>' +
+            '<button type="button" class="act-btn ' + (alreadySaved ? "saved" : "") + ' btn-save">' + (alreadySaved ? "★ Salvato" : "☆ Salva") + "</button>" +
+          "</div>";
+
+        card.querySelector(".btn-wa").addEventListener("click", () => {
+          const txt = buildShareText(it);
+          if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) window.CiavIAShare.openWhatsApp(txt);
+          else window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+        });
+
+        const copyBtn = card.querySelector(".btn-copy");
+        copyBtn.addEventListener("click", () => {
+          const plain = buildShareText(it).replace(/\*/g, "").replace(/_/g, "");
+          if (navigator.clipboard) navigator.clipboard.writeText(plain);
+          copyBtn.textContent = "✅ Copiato";
+          setTimeout(() => { copyBtn.textContent = "📋 Copia"; }, 1400);
+        });
+
+        card.querySelector(".btn-save").addEventListener("click", () => toggleSaveItem(it));
+
+        resultsGrid.appendChild(card);
+      });
+    }
+
+    // --- CHIAMATA ENDPOINT /EVENTI ---
+    async function searchEvents() {
+      const citta = cityInput.value.trim();
+      if (!citta) {
+        showNotice("Inserisci prima il nome di una città.", "warn");
+        cityInput.focus();
+        return;
+      }
+      localStorage.setItem(CITY_KEY, citta);
+
+      if (window.CreaBuildQuota) {
+        const status = window.CreaBuildQuota.getStatus();
+        if (status.remaining <= 0) {
+          showNotice("Hai esaurito i " + status.limit + " token IA di oggi. Usa i link rapidi a 0 token oppure accedi/passa a Supporter!", "warn");
+          return;
+        }
+      }
+
+      hideNotice();
+      btnSearchEvents.disabled = true;
+      btnSearchEvents.textContent = "⏳ Ricerca in corso...";
+      resultsGrid.innerHTML = '<div class="empty-state">Sto cercando eventi, locali live e contatti verificati per <strong>' + escapeHtml(citta) + "</strong>...</div>";
+
+      try {
+        const res = await fetch(window.CreaBuildQuota.API_BASE + "/eventi", {
+          method: "POST",
+          headers: window.CreaBuildQuota.getAuthHeaders(),
+          body: JSON.stringify({
+            citta,
+            categoria: activeCategory,
+            periodo: periodSelect.value
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (window.CreaBuildQuota && data._quota) {
+          window.CreaBuildQuota.applyServerQuota(data._quota);
+        }
+
+        if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
+          showNotice(data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!", "warn");
+          renderResults();
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error(data.errore || "Errore durante la ricerca eventi. Riprova.");
+        }
+
+        currentItems = Array.isArray(data.elementi) ? data.elementi : [];
+        currentAdvice = String(data.nota_locale || "").trim();
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            citta,
+            categoria: activeCategory,
+            periodo: periodSelect.value,
+            advice: currentAdvice,
+            items: currentItems
+          }));
+        } catch {}
+
+        renderResults();
+        if (currentItems.length) setSearchCollapsed(true);
+      } catch (err) {
+        showNotice(err.message, "error");
+        renderResults();
+      } finally {
+        btnSearchEvents.disabled = false;
+        btnSearchEvents.textContent = "✨ Cerca con IA (1 token)";
+      }
+    }
+
+    btnSearchEvents.addEventListener("click", searchEvents);
+    cityInput.addEventListener("keydown", e => { if (e.key === "Enter") searchEvents(); });
+
+    // --- INIZIALIZZAZIONE ---
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+    const savedCity = localStorage.getItem(CITY_KEY);
+    if (savedCity) cityInput.value = savedCity;
+
+    try {
+      const rawCache = localStorage.getItem(CACHE_KEY);
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
+          if (parsed.citta) cityInput.value = parsed.citta;
+          if (parsed.periodo) periodSelect.value = parsed.periodo;
+          if (parsed.categoria) {
+            activeCategory = parsed.categoria;
+            document.querySelectorAll(".cat-tab").forEach(t => {
+              const isOn = t.getAttribute("data-cat") === activeCategory;
+              t.classList.toggle("active", isOn);
+              t.setAttribute("aria-selected", String(isOn));
+            });
+          }
+          currentItems = parsed.items;
+          currentAdvice = parsed.advice || "";
+          setSearchCollapsed(true);
+        }
+      }
+    } catch {}
+
+    renderRadarLinks();
+    renderSaved();
+    renderResults();
+  </script>
+</body>
+</html>
