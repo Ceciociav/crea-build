@@ -1,15 +1,21 @@
 {
+  "id": "./",
   "name": "CiavIA",
   "short_name": "CiavIA",
+  "description": "Suite intelligente per cercare giochi, creare build PC e scrivere testi.",
+  "lang": "it",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f6f8fb",
   "theme_color": "#3b5bfd",
   "icons": [
     {
       "src": "Assets/app_icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "Assets/app_icon.ico",
