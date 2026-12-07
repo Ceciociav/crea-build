@@ -607,7 +607,7 @@
     <section class="hero">
       <h1>CiavIA — La tua intelligenza artificiale pronta all'uso</h1>
       <p class="lead">
-        Un unico hub rapido e ordinato per cercare giochi, configurare PC e — presto — organizzare viaggi, scrivere testi, generare immagini e fare domande all'IA con risultati chiari e subito utilizzabili.
+        Un unico hub rapido e ordinato per fare domande all'IA, cercare giochi, configurare PC e scrivere testi pronti all'uso — con nuovi moduli creativi in arrivo.
       </p>
     </section>
 
@@ -659,23 +659,21 @@
         <button class="btn btn-build" id="btn-build" type="button">Apri Crea Build</button>
       </div>
 
-      <!-- IN ARRIVO -->
-      
-
-      <div class="nav-card coming-soon">
+      <div class="nav-card">
         <div>
           <div class="card-top">
             <span class="card-icon">✍️</span>
-            <span class="status-badge status-soon">In arrivo</span>
+            <span class="status-badge status-active">Attivo</span>
           </div>
           <h2>SCRITTURA TESTI</h2>
           <p>
             Modelli pronti per scrivere email formali, annunci, post, riassunti o CV: compili pochi campi e copi il risultato in un clic.
           </p>
         </div>
-        <button class="btn btn-soon" type="button" data-soon="Scrittura Testi">In sviluppo</button>
+        <a class="btn btn-primary" id="link-scrittura" href="scrittura.html">Apri Scrittura Testi</a>
       </div>
 
+      <!-- IN ARRIVO -->
       <div class="nav-card coming-soon">
         <div>
           <div class="card-top">
@@ -689,8 +687,6 @@
         </div>
         <button class="btn btn-soon" type="button" data-soon="Genera Immagini">In sviluppo</button>
       </div>
-
-      
     </section>
 
     <div class="notice" id="notice-box"></div>
@@ -731,6 +727,7 @@
       routes: {
         giochi: "giochi.html",
         build: "build.html",
+        scrittura: "scrittura.html",
         login: "login.html",
         assistenza: "assistenza.html"
       },
@@ -744,7 +741,7 @@
         { name: "EA app", icon: "🔴", url: "https://www.ea.com/ea-app" }
       ],
       messages: {
-        confirmClose: "Vuoi davvero chiudere CREA BUILD?",
+        confirmClose: "Vuoi davvero chiudere CiavIA?",
         closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
       }
     };
@@ -758,12 +755,14 @@
     const closeBtn = document.getElementById("btn-close");
     const buildBtn = document.getElementById("btn-build");
     const giochiLink = document.getElementById("link-giochi");
+    const scritturaLink = document.getElementById("link-scrittura");
     const storeLinksContainer = document.getElementById("store-links");
     const googleForm = document.getElementById("google-search-form");
     const googleInput = document.getElementById("google-search-input");
     const supporterBanner = document.getElementById("supporter-banner");
 
     giochiLink.href = APP_CONFIG.routes.giochi;
+    if (scritturaLink) scritturaLink.href = APP_CONFIG.routes.scrittura;
 
     function updateDateTime() {
       if (!datetimeEl) return;
