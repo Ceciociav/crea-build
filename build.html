@@ -451,7 +451,7 @@
       position: absolute;
       bottom: calc(100% + 10px);
       right: 0;
-      width: 280px;
+      width: 295px;
       max-width: 82vw;
       background: var(--text);
       color: var(--card);
@@ -583,8 +583,22 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      cursor: pointer;
     }
     .btn-store:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-store.amazon-direct {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    body.dark-theme .btn-store.amazon-direct {
+      color: #fbbf24;
+    }
+    .btn-store.amazon-direct:hover {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #f59e0b;
+    }
 
     /* WIZARD A FISARMONICA PULITO E LEGGIBILE */
     .wizard-list {
@@ -730,7 +744,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* FINESTRA MODALE RIEPILOGO */
+    /* FINESTRA MODALE RIEPILOGO CON CHECKLIST */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -749,8 +763,8 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 760px;
-      max-height: 85vh;
+      max-width: 780px;
+      max-height: 86vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
@@ -768,6 +782,19 @@
       background: var(--card);
     }
     .modal-header h2 { margin: 0; font-size: 20px; }
+
+    .modal-subbar {
+      padding: 10px 22px;
+      background: var(--primary-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .modal-body {
       padding: 18px 22px;
@@ -787,6 +814,30 @@
       border-radius: 12px;
       background: var(--surface-subtle);
       flex-wrap: wrap;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .summary-row.checked {
+      opacity: 0.62;
+      background: var(--green-bg);
+    }
+    .summary-row.checked .summary-item-title {
+      text-decoration: line-through;
+    }
+
+    .summary-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .summary-check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--build-btn);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .summary-row-right {
@@ -880,7 +931,7 @@
           <h1>Configura il tuo PC</h1>
           <p class="subtitle">Scegli la <strong>Build Guidata</strong> con l'IA (1 token) per una lista completa in un clic, oppure la <strong>Build Manuale</strong> passo dopo passo con filtro compatibilità automatico.</p>
         </div>
-        <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo</button>
+        <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo & Checklist</button>
       </div>
     </div>
 
@@ -962,15 +1013,14 @@
       </div>
 
       <div class="bottom-action-bar" id="guided-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Configurazione pronta: apri il riepilogo o cerca i componenti su Amazon</span>
+        <span class="bottom-action-label">✅ Configurazione pronta: apri il riepilogo con checklist per acquistare su Amazon</span>
         <div class="bottom-action-buttons">
-          <button class="btn-primary" id="btn-open-summary-guided" type="button">👁️ Riepilogo</button>
           <div class="amazon-group">
-            <button class="btn-amazon" id="btn-amazon-guided" type="button">🛒 Cerca lista su Amazon</button>
+            <button class="btn-amazon" id="btn-amazon-guided" type="button">🛒 Riepilogo & Checklist Amazon</button>
             <div class="info-badge-wrap">
-              <button class="info-badge-btn" type="button" aria-label="Informazioni lista Amazon">ℹ️</button>
+              <button class="info-badge-btn" type="button" aria-label="Informazioni acquisto Amazon">ℹ️</button>
               <div class="info-popover" role="tooltip">
-                Questo tasto genera la lista dei componenti su Amazon per aggiungerli al tuo carrello: controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
+                Dal Riepilogo ogni componente riconosciuto nel catalogo apre direttamente la sua scheda prodotto su Amazon.it (/dp/ASIN) e puoi spuntarlo man mano che lo aggiungi al carrello.
               </div>
             </div>
           </div>
@@ -1012,13 +1062,12 @@
       <div class="bottom-action-bar" id="manual-bottom-bar">
         <span class="bottom-action-label" id="manual-bottom-status">Controlla la tua configurazione completa o aprila su Amazon:</span>
         <div class="bottom-action-buttons">
-          <button class="btn-primary" id="btn-open-summary-manual" type="button">👁️ Riepilogo</button>
           <div class="amazon-group">
-            <button class="btn-amazon" id="btn-amazon-manual" type="button">🛒 Carrello Amazon</button>
+            <button class="btn-amazon" id="btn-amazon-manual" type="button">🛒 Riepilogo & Checklist Amazon</button>
             <div class="info-badge-wrap">
-              <button class="info-badge-btn" type="button" aria-label="Informazioni carrello Amazon">ℹ️</button>
+              <button class="info-badge-btn" type="button" aria-label="Informazioni acquisto Amazon">ℹ️</button>
               <div class="info-popover" role="tooltip">
-                Questo tasto crea il carrello su Amazon con i componenti del catalogo dotati di codice ASIN (oppure li cerca insieme): controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
+                Dal Riepilogo puoi aprire ogni componente direttamente sulla sua scheda prodotto Amazon.it (/dp/ASIN) e spuntarlo man mano che lo inserisci nel carrello.
               </div>
             </div>
           </div>
@@ -1027,12 +1076,16 @@
     </section>
   </div>
 
-  <!-- FINESTRA RIEPILOGO -->
+  <!-- FINESTRA RIEPILOGO CON CHECKLIST -->
   <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="summary-modal-title">📋 Riepilogo Build Manuale</h2>
+        <h2 id="summary-modal-title">📋 Riepilogo Build & Checklist Amazon</h2>
         <button class="btn-secondary" id="btn-close-summary" type="button">✕ Chiudi</button>
+      </div>
+      <div class="modal-subbar">
+        <span id="summary-checklist-counter">Spunta ogni componente man mano che lo aggiungi al carrello su Amazon (0 / 0)</span>
+        <button class="btn-store" id="btn-clear-checks" type="button">↺ Azzera spunte</button>
       </div>
       <div class="modal-body" id="summary-modal-body"></div>
       <div class="modal-footer">
@@ -1041,15 +1094,7 @@
           <span id="summary-modal-total" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
         </div>
         <div class="modal-footer-actions">
-          <div class="amazon-group">
-            <button class="btn-amazon" id="btn-amazon-modal" type="button">🛒 Cerca lista su Amazon</button>
-            <div class="info-badge-wrap">
-              <button class="info-badge-btn" type="button" aria-label="Informazioni lista Amazon">ℹ️</button>
-              <div class="info-popover" role="tooltip">
-                Questo tasto genera la lista dei componenti su Amazon per aggiungerli al tuo carrello: controlla sempre modelli, venditori e prezzi prima di completare l'acquisto.
-              </div>
-            </div>
-          </div>
+          <button class="btn-amazon" id="btn-open-next-amazon" type="button">🛒 Apri prossimo su Amazon</button>
           <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
         </div>
       </div>
@@ -1133,7 +1178,7 @@
       setTimeout(() => { if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback); }, 120);
     });
 
-    // Gestione click/tap sulle icone info (utile su smartphone/tablet)
+    // Gestione click/tap sulle icone info
     document.addEventListener("click", (e) => {
       const btn = e.target.closest(".info-badge-btn");
       document.querySelectorAll(".info-badge-wrap.open").forEach(wrap => {
@@ -1153,55 +1198,92 @@
       return String(str || "").replaceAll('"', "&" + "quot;");
     }
 
-    function buildHardwareLinks(query) {
+    // Normalizzazione per matching robusto tra Gemini e catalogo.js
+    const MATCH_STOP_WORDS = new Set([
+      "amd", "intel", "nvidia", "geforce", "radeon", "ddr4", "ddr5", "atx",
+      "micro", "pcie", "nvme", "mid", "tower", "aria", "liquido", "aio",
+      "modulare", "full", "gold", "bronze", "mesh", "wifi", "gaming", "series",
+      "2x8gb", "2x16gb", "2x32gb", "edition", "black", "white"
+    ]);
+
+    function normalizeHardwareText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/(\d+)\s*(gb|tb|mhz|w)\b/g, "$1$2")
+        .replace(/mhz\b/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findCatalogAsin(modelloName) {
+      const targetNorm = normalizeHardwareText(modelloName);
+      if (!targetNorm) return "";
+      const targetWords = new Set(targetNorm.split(" ").filter(w => w.length >= 2));
+
+      let bestAsin = "";
+      let bestScore = 0;
+
+      for (const lista of Object.values(SAFE_CATALOG)) {
+        if (!Array.isArray(lista)) continue;
+        for (const it of lista) {
+          const asin = String(it.asin || "").trim().toUpperCase();
+          if (!/^[A-Z0-9]{10}$/.test(asin)) continue;
+
+          const catNorm = normalizeHardwareText(it.name);
+          if (targetNorm === catNorm) return asin;
+
+          if (targetNorm.includes(catNorm) || catNorm.includes(targetNorm)) {
+            const score = catNorm.length;
+            if (score > bestScore) {
+              bestScore = score;
+              bestAsin = asin;
+            }
+            continue;
+          }
+
+          const catTokens = catNorm
+            .split(" ")
+            .filter(w => w.length >= 2 && !MATCH_STOP_WORDS.has(w));
+
+          if (catTokens.length >= 2 && catTokens.every(tok => targetWords.has(tok))) {
+            const score = catTokens.join(" ").length;
+            if (score > bestScore) {
+              bestScore = score;
+              bestAsin = asin;
+            }
+          }
+        }
+      }
+      return bestAsin;
+    }
+
+    function resolveComponentAsin(name, explicitAsin) {
+      const cleanExplicit = String(explicitAsin || "").trim().toUpperCase();
+      if (/^[A-Z0-9]{10}$/.test(cleanExplicit)) return cleanExplicit;
+      return findCatalogAsin(name);
+    }
+
+    function buildAmazonProductUrl(name, explicitAsin) {
+      const asin = resolveComponentAsin(name, explicitAsin);
+      if (asin) {
+        return { url: "https://www.amazon.it/dp/" + encodeURIComponent(asin), isDirect: true, asin };
+      }
+      return { url: "https://www.amazon.it/s?k=" + encodeURIComponent((name || "").trim()), isDirect: false, asin: "" };
+    }
+
+    function buildHardwareLinks(query, explicitAsin = "") {
       const clean = (query || "").trim();
       if (!clean) return "";
       const q = encodeURIComponent(clean);
+      const amz = buildAmazonProductUrl(clean, explicitAsin);
+      const amzClass = amz.isDirect ? "btn-store amazon-direct" : "btn-store";
+      const amzLabel = amz.isDirect ? "🛒 Apri su Amazon" : "🛒 Cerca Amazon";
+
       return (
-        '<a class="btn-store" href="https://www.amazon.it/s?k=' + q + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>' +
+        '<a class="' + amzClass + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + amzLabel + '</a>' +
         '<a class="btn-store" href="https://www.trovaprezzi.it/prezzo_' + q + '.aspx" target="_blank" rel="noopener noreferrer">🏷️ Trovaprezzi</a>'
       );
-    }
-
-    function openAmazonBulkList(isGuidedMode) {
-      if (isGuidedMode) {
-        const names = guidedComponents.map(c => (c.modello || "").trim()).filter(Boolean);
-        if (!names.length) {
-          showNotice("Genera prima una build guidata per aprire la lista su Amazon.");
-          return;
-        }
-        const query = encodeURIComponent(names.join(" | "));
-        window.open("https://www.amazon.it/s?k=" + query, "_blank", "noopener,noreferrer");
-        return;
-      }
-
-      const activeItems = WIZARD_STEPS
-        .map(s => selectedBuild[s.key])
-        .filter(it => it && !it.skipped && it.name);
-
-      if (!activeItems.length) {
-        showNotice("Seleziona almeno un componente nella build manuale per aprire il carrello Amazon.");
-        return;
-      }
-
-      const withAsin = activeItems.filter(it => it.asin && /^[A-Z0-9]{10}$/i.test(it.asin.trim()));
-      const withoutAsin = activeItems.filter(it => !it.asin || !/^[A-Z0-9]{10}$/i.test(it.asin.trim()));
-
-      if (withAsin.length > 0) {
-        const params = withAsin
-          .map((it, idx) => `ASIN.${idx + 1}=${encodeURIComponent(it.asin.trim().toUpperCase())}&Quantity.${idx + 1}=1`)
-          .join("&");
-        window.open("https://www.amazon.it/gp/aws/cart/add.html?" + params, "_blank", "noopener,noreferrer");
-
-        if (withoutAsin.length > 0) {
-          const missingNames = withoutAsin.map(it => it.name).join(", ");
-          showNotice("Carrello Amazon creato per " + withAsin.length + " componenti. Cerca a parte: " + missingNames);
-        }
-        return;
-      }
-
-      const fallbackQuery = encodeURIComponent(activeItems.map(it => it.name.trim()).join(" | "));
-      window.open("https://www.amazon.it/s?k=" + fallbackQuery, "_blank", "noopener,noreferrer");
     }
 
     // TAB SWITCHER
@@ -1258,7 +1340,7 @@
           '<td><strong>' + (c.modello || "N/D") + '</strong></td>' +
           '<td style="color:var(--muted);">' + (c.specifiche || "—") + '</td>' +
           '<td><strong>' + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</strong></td>' +
-          '<td><div class="store-actions">' + buildHardwareLinks(c.modello) + '</div></td>' +
+          '<td><div class="store-actions">' + buildHardwareLinks(c.modello, c.asin || "") + '</div></td>' +
           '<td>' + (c.motivo || "—") + '</td>' +
         '</tr>'
       )).join("");
@@ -1307,6 +1389,7 @@
 
         guidedTitle = data.titolo_build || "Build PC Consigliata";
         guidedComponents = Array.isArray(data.componenti) ? data.componenti : [];
+        checkedItemsMap = {};
         document.getElementById("guided-compat").textContent = data.compatibilita || "Verifica socket e wattaggio.";
         renderGuidedBuild();
       } catch (err) {
@@ -1325,6 +1408,7 @@
       guidedPrefsInput.value = APP_CONFIG.guidedDefaults.prefs;
       guidedComponents = [];
       guidedTitle = "";
+      checkedItemsMap = {};
       guidedSummary.style.display = "none";
       guidedBottomBar.style.display = "none";
       guidedTbody.innerHTML = '<tr><td colspan="6" class="status-msg">Filtri azzerati. Imposta budget e preferenze e clicca su <strong>Genera Build con Gemini</strong>.</td></tr>';
@@ -1341,8 +1425,6 @@
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
       showNotice("Lista della build guidata copiata negli appunti!");
     });
-
-    document.getElementById("btn-amazon-guided").addEventListener("click", () => openAmazonBulkList(true));
 
     // --- MACRO-SEZIONE 2: WIZARD MANUALE A FISARMONICA ---
     let activeStepIndex = 0;
@@ -1390,8 +1472,8 @@
       const bottomStatus = document.getElementById("manual-bottom-status");
       if (bottomStatus) {
         bottomStatus.textContent = keys.length === WIZARD_STEPS.length
-          ? "🎉 Tutti gli 8 step completati! Apri il riepilogo o cerca i pezzi su Amazon:"
-          : "Hai scelto " + keys.length + " su " + WIZARD_STEPS.length + " componenti — controlla il riepilogo o cerca su Amazon:";
+          ? "🎉 Tutti gli 8 step completati! Apri la checklist per acquistare su Amazon:"
+          : "Hai scelto " + keys.length + " su " + WIZARD_STEPS.length + " componenti — apri la checklist per acquistare su Amazon:";
       }
 
       const socket = getActiveSocket();
@@ -1469,7 +1551,7 @@
             renderCatalogItemsHtml(step.key, filteredItems, draft.name) +
           '</div>' +
           '<div class="step-footer">' +
-            '<div class="store-actions">' + buildHardwareLinks(draft.name || draft.query) + '</div>' +
+            '<div class="store-actions" id="step-store-' + step.key + '">' + buildHardwareLinks(draft.name || draft.query, draft.asin || "") + '</div>' +
             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
               prevBtn +
               '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>' +
@@ -1504,7 +1586,7 @@
           ? '<div class="step-chosen-summary">' + (chosen.skipped ? '⏭️ Già in possesso (saltato)' : (chosen.name + ' • ' + formatEuro(chosen.price))) + '</div>'
           : '<div style="font-size:12.5px; color:var(--muted);">' + (isLocked ? "Completa prima lo Step 1 (CPU)" : "Clicca per espandere e scegliere") + '</div>';
 
-        const storeHtml = (chosen && !chosen.skipped) ? '<div class="store-actions">' + buildHardwareLinks(chosen.name) + '</div>' : "";
+        const storeHtml = (chosen && !chosen.skipped) ? '<div class="store-actions">' + buildHardwareLinks(chosen.name, chosen.asin || "") + '</div>' : "";
         const chevron = isLocked ? "🔒" : (isActive ? "▾" : "▸");
 
         return (
@@ -1531,6 +1613,13 @@
       updateManualSummary();
     }
 
+    function updateStepFooterLinks(key) {
+      const box = document.getElementById("step-store-" + key);
+      if (!box) return;
+      const d = draftInputs[key] || {};
+      box.innerHTML = buildHardwareLinks(d.name || d.query, d.asin || "");
+    }
+
     function attachCatalogItemClicks() {
       document.querySelectorAll(".catalog-item").forEach(el => {
         el.addEventListener("click", () => {
@@ -1549,6 +1638,7 @@
           if (searchInp) searchInp.value = el.dataset.name;
           if (priceInp) priceInp.value = Number(el.dataset.price) || 0;
           updateResultsListOnly(key);
+          updateStepFooterLinks(key);
         });
       });
     }
@@ -1586,6 +1676,7 @@
           const prev = draftInputs[key] || {};
           draftInputs[key] = Object.assign({}, prev, { query: inp.value, name: inp.value, asin: "" });
           updateResultsListOnly(key);
+          updateStepFooterLinks(key);
         });
       });
 
@@ -1638,7 +1729,7 @@
             activeStepIndex = idx + 1;
           } else {
             activeStepIndex = -1;
-            showNotice("Build manuale completata! Puoi aprire il Riepilogo o cercare i componenti su Amazon.");
+            showNotice("Build manuale completata! Apri il Riepilogo & Checklist per acquistare i componenti su Amazon.");
           }
           renderWizard();
         });
@@ -1673,48 +1764,68 @@
             socket: draft.socket || "",
             ram: draft.ram || "",
             spec: draft.spec || "",
-            asin: draft.asin || ""
+            asin: draft.asin || findCatalogAsin(finalName)
           };
 
           if (idx < WIZARD_STEPS.length - 1) {
             activeStepIndex = idx + 1;
           } else {
             activeStepIndex = -1;
-            showNotice("Build manuale completata! Puoi aprire il Riepilogo o cercare i componenti su Amazon.");
+            showNotice("Build manuale completata! Apri il Riepilogo & Checklist per acquistare i componenti su Amazon.");
           }
           renderWizard();
         });
       });
     }
 
-    // FINESTRA MODALE RIEPILOGO
+    // FINESTRA MODALE RIEPILOGO CON CHECKLIST INTERATTIVA
     const summaryModal = document.getElementById("summary-modal");
     const summaryModalBody = document.getElementById("summary-modal-body");
     const summaryModalTotal = document.getElementById("summary-modal-total");
+    const checklistCounter = document.getElementById("summary-checklist-counter");
+    let checkedItemsMap = {};
+    let currentSummaryQueue = [];
+
+    function updateChecklistCounter(totalActive) {
+      const checkedCount = currentSummaryQueue.filter(it => checkedItemsMap[it.rowId]).length;
+      checklistCounter.textContent = "Spunta ogni componente man mano che lo aggiungi al carrello su Amazon (" + checkedCount + " / " + totalActive + ")";
+    }
 
     function openSummaryModal() {
       const isGuided = sectionGuided.classList.contains("active");
       const modalTitleEl = document.getElementById("summary-modal-title");
-      document.getElementById("btn-amazon-modal").textContent = isGuided ? "🛒 Cerca lista su Amazon" : "🛒 Carrello Amazon";
+      currentSummaryQueue = [];
 
       if (isGuided) {
-        modalTitleEl.textContent = "📋 Riepilogo Build Guidata";
+        modalTitleEl.textContent = "📋 Riepilogo Build Guidata & Checklist";
         if (!guidedComponents.length) {
           summaryModalBody.innerHTML = '<div class="status-msg">Nessuna build generata. Clicca su <strong>Genera Build con Gemini</strong> per iniziare.</div>';
           summaryModalTotal.textContent = formatEuro(0);
+          updateChecklistCounter(0);
         } else {
           let total = 0;
-          summaryModalBody.innerHTML = guidedComponents.map(c => {
+          summaryModalBody.innerHTML = guidedComponents.map((c, idx) => {
             total += Number(c.prezzo_numero) || 0;
-            const amazonSingle = c.modello
-              ? '<a class="btn-store" href="https://www.amazon.it/s?k=' + encodeURIComponent(c.modello) + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>'
+            const rowId = "bg_" + idx;
+            const isChecked = Boolean(checkedItemsMap[rowId]);
+            const amz = c.modello ? buildAmazonProductUrl(c.modello, c.asin || "") : { url: "", isDirect: false };
+            if (amz.url) currentSummaryQueue.push({ rowId, url: amz.url, name: c.modello });
+
+            const amazonSingle = amz.url
+              ? '<a class="' + (amz.isDirect ? "btn-store amazon-direct" : "btn-store") + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + (amz.isDirect ? "🛒 Apri prodotto" : "🛒 Cerca Amazon") + '</a>'
               : "";
+
             return (
-              '<div class="summary-row">' +
-                '<div style="flex:1; min-width:200px;">' +
-                  '<span class="badge badge-cat" style="margin-bottom:4px;">' + (c.categoria || "Componente") + '</span>' +
-                  '<div style="font-weight:700; font-size:15px;">' + (c.modello || "N/D") + '</div>' +
-                  '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + (c.specifiche || "") + '</div>' +
+              '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
+                '<div style="flex:1; min-width:210px;">' +
+                  '<label class="summary-check-label">' +
+                    '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
+                    '<div>' +
+                      '<span class="badge badge-cat" style="margin-bottom:4px;">' + (c.categoria || "Componente") + '</span>' +
+                      '<div class="summary-item-title" style="font-weight:700; font-size:15px;">' + (c.modello || "N/D") + '</div>' +
+                      '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + (c.specifiche || "") + '</div>' +
+                    '</div>' +
+                  '</label>' +
                 '</div>' +
                 '<div class="summary-row-right">' +
                   amazonSingle +
@@ -1724,33 +1835,43 @@
             );
           }).join("");
           summaryModalTotal.textContent = formatEuro(total);
+          updateChecklistCounter(currentSummaryQueue.length);
         }
       } else {
-        modalTitleEl.textContent = "📋 Riepilogo Build Manuale";
+        modalTitleEl.textContent = "📋 Riepilogo Build Manuale & Checklist";
         const selectedSteps = WIZARD_STEPS.filter(s => selectedBuild[s.key]);
         if (!selectedSteps.length) {
           summaryModalBody.innerHTML = '<div class="status-msg">Nessun componente ancora selezionato. Inizia dallo Step 1 (CPU).</div>';
           summaryModalTotal.textContent = formatEuro(0);
+          updateChecklistCounter(0);
         } else {
           let total = 0;
           summaryModalBody.innerHTML = selectedSteps.map(s => {
             const it = selectedBuild[s.key];
             total += Number(it.price) || 0;
+            const rowId = "bm_" + s.key;
+            const isChecked = Boolean(checkedItemsMap[rowId]);
             const specText = it.skipped ? "Componente già in possesso (escluso dal totale)" : (it.spec || "Componente personalizzato");
             const priceText = it.skipped ? "0,00 €" : formatEuro(it.price);
-            const hasAsin = it.asin && /^[A-Z0-9]{10}$/i.test(it.asin.trim());
-            const amazonSingle = (!it.skipped && it.name)
-              ? (hasAsin
-                  ? '<a class="btn-store" href="https://www.amazon.it/gp/aws/cart/add.html?ASIN.1=' + encodeURIComponent(it.asin.trim().toUpperCase()) + '&Quantity.1=1" target="_blank" rel="noopener noreferrer">🛒 + Carrello</a>'
-                  : '<a class="btn-store" href="https://www.amazon.it/s?k=' + encodeURIComponent(it.name) + '" target="_blank" rel="noopener noreferrer">🛒 Amazon</a>')
+
+            const amz = (!it.skipped && it.name) ? buildAmazonProductUrl(it.name, it.asin || "") : { url: "", isDirect: false };
+            if (amz.url) currentSummaryQueue.push({ rowId, url: amz.url, name: it.name });
+
+            const amazonSingle = amz.url
+              ? '<a class="' + (amz.isDirect ? "btn-store amazon-direct" : "btn-store") + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + (amz.isDirect ? "🛒 Apri prodotto" : "🛒 Cerca Amazon") + '</a>'
               : "";
 
             return (
-              '<div class="summary-row">' +
-                '<div style="flex:1; min-width:200px;">' +
-                  '<span class="badge badge-cat" style="margin-bottom:4px;">' + s.title + '</span>' +
-                  '<div style="font-weight:700; font-size:15px;">' + it.name + '</div>' +
-                  '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + specText + '</div>' +
+              '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
+                '<div style="flex:1; min-width:210px;">' +
+                  '<label class="summary-check-label">' +
+                    '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
+                    '<div>' +
+                      '<span class="badge badge-cat" style="margin-bottom:4px;">' + s.title + '</span>' +
+                      '<div class="summary-item-title" style="font-weight:700; font-size:15px;">' + it.name + '</div>' +
+                      '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + specText + '</div>' +
+                    '</div>' +
+                  '</label>' +
                 '</div>' +
                 '<div class="summary-row-right">' +
                   amazonSingle +
@@ -1760,8 +1881,19 @@
             );
           }).join("");
           summaryModalTotal.textContent = formatEuro(total);
+          updateChecklistCounter(currentSummaryQueue.length);
         }
       }
+
+      summaryModalBody.querySelectorAll(".summary-item-check").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const rid = chk.dataset.rowId;
+          checkedItemsMap[rid] = chk.checked;
+          const rowEl = summaryModalBody.querySelector('.summary-row[data-row-id="' + rid + '"]');
+          if (rowEl) rowEl.classList.toggle("checked", chk.checked);
+          updateChecklistCounter(currentSummaryQueue.length);
+        });
+      });
 
       summaryModal.classList.add("open");
     }
@@ -1769,17 +1901,31 @@
     document.getElementById("btn-open-summary").addEventListener("click", openSummaryModal);
     document.getElementById("btn-open-summary-guided").addEventListener("click", openSummaryModal);
     document.getElementById("btn-open-summary-manual").addEventListener("click", openSummaryModal);
+    document.getElementById("btn-amazon-guided").addEventListener("click", openSummaryModal);
+    document.getElementById("btn-amazon-manual").addEventListener("click", openSummaryModal);
+
     document.getElementById("btn-close-summary").addEventListener("click", () => summaryModal.classList.remove("open"));
     summaryModal.addEventListener("click", e => {
       if (e.target === summaryModal) summaryModal.classList.remove("open");
     });
 
-    document.getElementById("btn-amazon-modal").addEventListener("click", () => {
-      const isGuided = sectionGuided.classList.contains("active");
-      openAmazonBulkList(isGuided);
+    document.getElementById("btn-clear-checks").addEventListener("click", () => {
+      checkedItemsMap = {};
+      openSummaryModal();
     });
 
-    document.getElementById("btn-amazon-manual").addEventListener("click", () => openAmazonBulkList(false));
+    document.getElementById("btn-open-next-amazon").addEventListener("click", () => {
+      if (!currentSummaryQueue.length) {
+        return showNotice("Nessun componente disponibile da aprire su Amazon.");
+      }
+      const nextItem = currentSummaryQueue.find(it => !checkedItemsMap[it.rowId]);
+      if (!nextItem) {
+        return showNotice("Hai già aperto e spuntato tutti i componenti della lista!");
+      }
+      checkedItemsMap[nextItem.rowId] = true;
+      window.open(nextItem.url, "_blank", "noopener,noreferrer");
+      openSummaryModal();
+    });
 
     document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
       const isGuided = sectionGuided.classList.contains("active");
@@ -1810,6 +1956,7 @@
     document.getElementById("btn-reset-manual").addEventListener("click", () => {
       selectedBuild = {};
       draftInputs = {};
+      checkedItemsMap = {};
       activeStepIndex = 0;
       renderWizard();
       showNotice("Build manuale azzerata.");
