@@ -977,7 +977,7 @@
       <div class="header-top">
         <div>
           <h1>Ricambi Auto & Moto</h1>
-          <p class="subtitle">Evita gli errori di compatibilità su Autodoc: genera i <strong>codici OEM esatti</strong> per il tuo veicolo con l'IA (1 token) oppure compila la <strong>lista tagliando manuale</strong> passo dopo passo.</p>
+          <p class="subtitle">Trova subito i ricambi compatibili con il tuo veicolo e apri direttamente il prodotto giusto su Autodoc senza perderti tra centinaia di risultati: usa la <strong>ricerca intelligente</strong> (<strong>1 token</strong> per ricerca) oppure compila la <strong>lista tagliando manuale</strong> (<strong>0 token</strong>).</p>
         </div>
         <button class="btn-primary" id="btn-open-summary" type="button">👁️ Riepilogo & Checklist</button>
       </div>
@@ -990,19 +990,19 @@
         <button class="vehicle-pill" id="pill-auto" type="button">🚗 Auto</button>
       </div>
       <div class="vehicle-domain-hint" id="vehicle-domain-hint">
-        Store attivo: <code>moto.auto-doc.it</code> — ricerca mirata per codice OEM/ricambio
+        Store attivo: <code>moto.auto-doc.it</code> — apertura diretta sul ricambio compatibile
       </div>
     </div>
 
     <div class="mode-switcher" role="tablist">
       <button class="mode-tab active" id="tab-guided" type="button" role="tab" aria-selected="true">
-        <div class="mode-tab-title">🤖 1. Ricerca Guidata con Codici OEM (Gemini)</div>
-        <div class="mode-tab-desc">Inserisci modello, anno e intervento: Gemini trova i codici OEM esatti e i ricambi compatibili.</div>
+        <div class="mode-tab-title">🤖 1. Ricerca Guidata con l'IA (1 Token)</div>
+        <div class="mode-tab-desc">Inserisci modello, anno e intervento: l'IA trova i codici esatti dei ricambi compatibili per portarti subito al pezzo giusto su Autodoc (consuma 1 token).</div>
       </button>
 
       <button class="mode-tab" id="tab-manual" type="button" role="tab" aria-selected="false">
-        <div class="mode-tab-title">🛠️ 2. Lista Tagliando Manuale (Wizard a Step)</div>
-        <div class="mode-tab-desc">Compila i ricambi passo dopo passo (0 token) con codici, quantità e link diretti ad Autodoc.</div>
+        <div class="mode-tab-title">🛠️ 2. Lista Tagliando Manuale (0 Token)</div>
+        <div class="mode-tab-desc">Compila i ricambi passo dopo passo senza consumare token, con quantità, prezzi e link diretti ad Autodoc.</div>
       </button>
     </div>
 
@@ -1038,8 +1038,8 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn-primary" id="btn-generate-parts" type="button">⚡ Trova Ricambi & Codici OEM</button>
-          <button class="btn-secondary" id="btn-copy-guided" type="button">📋 Copia lista OEM</button>
+          <button class="btn-primary" id="btn-generate-parts" type="button">⚡ Trova Ricambi Compatibili (1 Token)</button>
+          <button class="btn-secondary" id="btn-copy-guided" type="button">📋 Copia lista ricambi</button>
           <button class="btn-secondary" id="btn-reset-guided" type="button">↻ Azzera</button>
         </div>
       </div>
@@ -1067,7 +1067,7 @@
             <tr>
               <th>Ricambio</th>
               <th>Modello Consigliato</th>
-              <th>Codice OEM / Equivalente</th>
+              <th>Codice Ricambio</th>
               <th>Q.tà</th>
               <th>Prezzo Previsto</th>
               <th>Apri su Autodoc</th>
@@ -1075,20 +1075,20 @@
             </tr>
           </thead>
           <tbody id="guided-tbody">
-            <tr><td colspan="7" class="status-msg">Inserisci il veicolo, scegli l'intervento e clicca su <strong>Trova Ricambi & Codici OEM</strong>.</td></tr>
+            <tr><td colspan="7" class="status-msg">Inserisci il tuo veicolo, scegli l'intervento e clicca su <strong>Trova Ricambi Compatibili (1 Token)</strong>.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="bottom-action-bar" id="guided-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Distinta ricambi pronta: apri la checklist per aggiungerli uno a uno su Autodoc</span>
+        <span class="bottom-action-label">✅ Lista pronta: apri la checklist per trovare ogni pezzo su Autodoc senza errori</span>
         <div class="bottom-action-buttons">
           <div class="action-with-info">
             <button class="btn-autodoc" id="btn-open-summary-guided" type="button">👁️ Riepilogo & Checklist Autodoc</button>
             <div class="info-badge-wrap">
               <button class="info-badge-btn" type="button" aria-label="Informazioni ricerca Autodoc">ℹ️</button>
               <div class="info-popover" role="tooltip">
-                Autodoc non consente di precompilare il carrello dall'esterno: dal Riepilogo puoi aprire ogni pezzo già filtrato per codice OEM e spuntarlo man mano che lo aggiungi al carrello. Controlla sempre anno e versione (es. ABS) prima dell'acquisto.
+                Autodoc non consente di riempire il carrello in automatico dall'esterno: dal Riepilogo puoi aprire ogni ricambio già filtrato sul codice esatto — senza perderti tra centinaia di risultati — e spuntarlo man mano che lo aggiungi al carrello. Controlla sempre anno e allestimento (es. ABS) prima dell'acquisto.
               </div>
             </div>
           </div>
@@ -1125,14 +1125,14 @@
       <div class="wizard-list" id="wizard-list"></div>
 
       <div class="bottom-action-bar" id="manual-bottom-bar">
-        <span class="bottom-action-label" id="manual-bottom-status">Apri il Riepilogo con checklist per cercare ogni codice su Autodoc:</span>
+        <span class="bottom-action-label" id="manual-bottom-status">Apri il Riepilogo con checklist per trovare subito ogni ricambio su Autodoc:</span>
         <div class="bottom-action-buttons">
           <div class="action-with-info">
             <button class="btn-autodoc" id="btn-open-summary-manual" type="button">👁️ Riepilogo & Checklist Autodoc</button>
             <div class="info-badge-wrap">
               <button class="info-badge-btn" type="button" aria-label="Informazioni ricerca Autodoc">ℹ️</button>
               <div class="info-popover" role="tooltip">
-                Dal Riepilogo puoi aprire ogni ricambio su Autodoc già filtrato per codice OEM/ricambio e spuntarlo man mano che lo inserisci nel carrello.
+                Dal Riepilogo puoi aprire ogni ricambio su Autodoc già filtrato sul prodotto giusto e spuntarlo man mano che lo aggiungi al carrello.
               </div>
             </div>
           </div>
@@ -1159,7 +1159,7 @@
           <span id="summary-modal-total" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
         </div>
         <div class="modal-footer-actions">
-          <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista con codici OEM</button>
+          <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista ricambi</button>
         </div>
       </div>
     </div>
@@ -1194,7 +1194,7 @@
           key: "FILTRO_OLIO",
           title: "Filtro Olio",
           placeholder: "Es. Hiflofiltro HF204 / K&N KN-204",
-          codePlaceholder: "Codice OEM o HF...",
+          codePlaceholder: "Codice articolo o ...",
           defaultQty: 1,
           presets: [
             { name: "Hiflofiltro HF204", code: "HF204", qty: 1, price: 10 },
@@ -1206,7 +1206,7 @@
           key: "FILTRO_ARIA",
           title: "Filtro Aria",
           placeholder: "Es. Hiflofiltro HFA4707 / BMC",
-          codePlaceholder: "Codice OEM o HFA...",
+          codePlaceholder: "Codice articolo o ...",
           defaultQty: 1,
           presets: [
             { name: "Filtro Aria Hiflofiltro", code: "HFA", qty: 1, price: 24 },
@@ -1277,7 +1277,7 @@
           key: "FILTRO_OLIO",
           title: "Filtro Olio",
           placeholder: "Es. Mann-Filter HU 7008 z / Bosch",
-          codePlaceholder: "Codice OEM o Mann...",
+          codePlaceholder: "Codice articolo o ...",
           defaultQty: 1,
           presets: [
             { name: "Filtro Olio Mann-Filter", code: "Mann-Filter", qty: 1, price: 12 },
@@ -1288,7 +1288,7 @@
           key: "FILTRO_ARIA",
           title: "Filtro Aria Motore",
           placeholder: "Es. Mann-Filter C 27 009 / Bosch",
-          codePlaceholder: "Codice OEM o filtro aria",
+          codePlaceholder: "Codice articolo o filtro aria",
           defaultQty: 1,
           presets: [
             { name: "Filtro Aria Mann-Filter", code: "Mann C", qty: 1, price: 16 },
@@ -1310,7 +1310,7 @@
           key: "FRENI",
           title: "Pastiglie & Dischi Freno",
           placeholder: "Es. Brembo P 85 075 (Serie 4 pastiglie)",
-          codePlaceholder: "Codice OEM o Brembo...",
+          codePlaceholder: "Codice articolo o Brembo...",
           defaultQty: 1,
           presets: [
             { name: "Set Pastiglie Freno Anteriori Brembo", code: "Brembo pastiglie", qty: 1, price: 42 },
@@ -1321,7 +1321,7 @@
           key: "TRASMISSIONE",
           title: "Candele / Candelette / Kit Distribuzione",
           placeholder: "Es. NGK Laser Iridium / Kit INA",
-          codePlaceholder: "Codice OEM o NGK...",
+          codePlaceholder: "Codice articolo o NGK...",
           defaultQty: 1,
           presets: [
             { name: "Set 4 Candele NGK", code: "NGK", qty: 4, price: 11 },
@@ -1450,7 +1450,7 @@
       pillAuto.classList.toggle("active", !isMoto);
 
       if (isMoto) {
-        domainHint.innerHTML = 'Store attivo: <code>moto.auto-doc.it</code> — ricerca mirata per codice OEM/ricambio';
+        domainHint.innerHTML = 'Store attivo: <code>moto.auto-doc.it</code> — apertura diretta sul ricambio compatibile';
         guidedVehicleLabel.textContent = "Marca, Modello e Anno Moto";
         guidedVehicleInput.placeholder = "Es. Yamaha MT-07 2021 (con ABS)";
         if (!guidedPrefsInput.dataset.edited) {
@@ -1458,7 +1458,7 @@
         }
         manualVehicleInput.placeholder = "Es. Yamaha MT-07 2021";
       } else {
-        domainHint.innerHTML = 'Store attivo: <code>auto-doc.it</code> — ricerca mirata per codice OEM/ricambio';
+        domainHint.innerHTML = 'Store attivo: <code>auto-doc.it</code> — apertura diretta sul ricambio compatibile';
         guidedVehicleLabel.textContent = "Marca, Modello, Cilindrata e Anno Auto";
         guidedVehicleInput.placeholder = "Es. Fiat Panda 1.2 Benzina 69CV 2016";
         if (!guidedPrefsInput.dataset.edited) {
@@ -1527,7 +1527,7 @@
       guidedTbody.innerHTML = guidedParts.map(p => {
         const bestCode = (p.codice_oem || p.codice_aftermarket || "").trim();
         const codeHtml = [
-          p.codice_oem ? '<div><span class="badge badge-oem">OEM: ' + escapeHtml(p.codice_oem) + '</span></div>' : "",
+          p.codice_oem ? '<div><span class="badge badge-oem">Cod: ' + escapeHtml(p.codice_oem) + '</span></div>' : "",
           p.codice_aftermarket ? '<div style="margin-top:4px; font-size:12px; color:var(--muted);">Alt: <strong>' + escapeHtml(p.codice_aftermarket) + '</strong></div>' : ""
         ].filter(Boolean).join("") || "—";
 
@@ -1562,8 +1562,8 @@
       }
 
       btnGenerateParts.disabled = true;
-      btnGenerateParts.textContent = "⏳ Ricerca codici OEM...";
-      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Sto cercando i codici OEM e i ricambi compatibili con Gemini...</td></tr>';
+      btnGenerateParts.textContent = "⏳ Ricerca codici ...";
+      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Sto cercando  i ricambi compatibili con Gemini...</td></tr>';
 
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/ricambi", {
@@ -1606,7 +1606,7 @@
         guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ' + escapeHtml(err.message) + '</td></tr>';
       } finally {
         btnGenerateParts.disabled = false;
-        btnGenerateParts.textContent = "⚡ Trova Ricambi & Codici OEM";
+        btnGenerateParts.textContent = "⚡ Trova Ricambi Compatibili (1 Token)";
       }
     });
 
@@ -1618,7 +1618,7 @@
       checkedItemsMap = {};
       guidedSummary.style.display = "none";
       guidedBottomBar.style.display = "none";
-      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Campi azzerati. Inserisci il veicolo e clicca su <strong>Trova Ricambi & Codici OEM</strong>.</td></tr>';
+      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Campi azzerati. Inserisci il veicolo e clicca su <strong>Trova Ricambi Compatibili (1 Token)</strong>.</td></tr>';
     });
 
     document.getElementById("btn-copy-guided").addEventListener("click", () => {
@@ -1627,13 +1627,13 @@
       const lines = [
         "LISTA RICAMBI (" + vehicleType.toUpperCase() + "): " + guidedTitle,
         ...guidedParts.map(p => {
-          const codes = [p.codice_oem ? "OEM: " + p.codice_oem : "", p.codice_aftermarket ? "Cod: " + p.codice_aftermarket : ""].filter(Boolean).join(" / ");
+          const codes = [p.codice_oem ? "Cod: " + p.codice_oem : "", p.codice_aftermarket ? "Cod: " + p.codice_aftermarket : ""].filter(Boolean).join(" / ");
           return "- " + p.categoria + ": " + p.modello + (codes ? " [" + codes + "]" : "") + " (Q.tà: " + (p.quantita || 1) + ") — " + (p.prezzo_testo || formatEuro(p.prezzo_numero));
         }),
         "TOTALE STIMATO: " + formatEuro(total)
       ];
       if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
-      showNotice("Lista ricambi con codici OEM copiata negli appunti!");
+      showNotice("Lista ricambi copiata negli appunti!");
     });
 
     // --- MACRO-SEZIONE 2: WIZARD MANUALE A STEP ---
@@ -1709,7 +1709,7 @@
               '<input type="text" class="manual-name-input" data-key="' + step.key + '" value="' + escapeAttr(draft.name) + '" placeholder="' + escapeAttr(step.placeholder) + '" />' +
             '</div>' +
             '<div class="field">' +
-              '<label>Codice OEM / Ricambio</label>' +
+              '<label>Codice Ricambio</label>' +
               '<input type="text" class="manual-code-input" data-key="' + step.key + '" value="' + escapeAttr(draft.code) + '" placeholder="' + escapeAttr(step.codePlaceholder) + '" />' +
             '</div>' +
             '<div class="field">' +
@@ -1937,7 +1937,7 @@
       if (isGuided) {
         modalTitleEl.textContent = "📋 Riepilogo Ricambi Guidati (" + (vehicleType === "moto" ? "Moto" : "Auto") + ")";
         if (!guidedParts.length) {
-          summaryModalBody.innerHTML = '<div class="status-msg">Nessuna lista generata. Inserisci il veicolo e clicca su <strong>Trova Ricambi & Codici OEM</strong>.</div>';
+          summaryModalBody.innerHTML = '<div class="status-msg">Nessuna lista generata. Inserisci il veicolo e clicca su <strong>Trova Ricambi</strong>.</div>';
           summaryModalTotal.textContent = formatEuro(0);
           updateChecklistCounter(0);
         } else {
