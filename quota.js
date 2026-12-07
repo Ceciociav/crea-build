@@ -525,3 +525,8 @@ document.head.appendChild(mobileStyle);
     mountWhatsAppButton();
   }
 })();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
