@@ -761,8 +761,7 @@
       z-index: 99999;
       cursor: pointer;
       overscroll-behavior: contain;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
+      
     }
     .modal-backdrop.open { display: flex; }
 
@@ -781,8 +780,7 @@
       position: relative;
       cursor: default;
       overflow: hidden;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
+      
     }
 
     .modal-header {
@@ -1944,11 +1942,10 @@
       document.body.style.overflow = "";
     }
 
-    document.getElementById("btn-open-summary").addEventListener("click", openSummaryModal);
-    document.getElementById("btn-open-summary-guided").addEventListener("click", openSummaryModal);
-    document.getElementById("btn-open-summary-manual").addEventListener("click", openSummaryModal);
-    document.getElementById("btn-amazon-guided").addEventListener("click", openSummaryModal);
-    document.getElementById("btn-amazon-manual").addEventListener("click", openSummaryModal);
+    ["btn-open-summary", "btn-amazon-guided", "btn-amazon-manual"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", openSummaryModal);
+    });
 
     ["btn-close-summary", "btn-close-summary-footer"].forEach(id => {
       const btn = document.getElementById(id);
