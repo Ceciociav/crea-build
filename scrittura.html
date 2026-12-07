@@ -69,76 +69,99 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
-    /* BARRA SUPERIORE UNIFORME */
+    /* TESTATA COMPATTA UNIFORME */
     .top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-left {
+    .brand-inline {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 140px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .top-right-stack {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
     }
 
-    .datetime-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .datetime-ghost {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
-      cursor: default;
+      opacity: 0.55;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
-    .datetime-ghost:hover, .datetime-ghost:focus { opacity: 1; }
+    .datetime-ghost:hover { opacity: 1; }
 
     .utility-toolbar {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .tool-action {
@@ -152,59 +175,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .tool-btn:hover, .tool-btn:focus-visible {
-      transform: translateY(-2px);
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
       outline: none;
-    }
-
-    .tool-btn.danger:hover, .tool-btn.danger:focus-visible {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
     }
 
     .tool-tooltip {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       background: var(--text);
       color: var(--card);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       z-index: 30;
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip,
-    .datetime-label:hover + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
@@ -215,8 +229,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       display: none;
     }
@@ -230,78 +244,206 @@
       color: var(--danger-text);
       border-color: var(--danger-border);
     }
-    
-    .page-intro {
-      padding: 4px 4px 2px 4px;
-    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
 
-    h1 { margin: 0 0 6px 0; font-size: 28px; letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-
-    /* SELETTORE 5 TEMPLATE */
-    .template-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    /* STORICO RICHIUDIBILE IN ALTO (STILE GARAGE / LE MIE BUILD) */
+    .history-bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .template-tab {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .template-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .template-tab.active { border-color: var(--primary); background: var(--primary-soft); }
-    .template-tab-title { font-size: 15px; font-weight: 800; }
-    .template-tab-desc { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-
-    /* BARRA MODELLO AVANZATO (SUPPORTER) */
-    .pro-bar {
+    .history-compact-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding: 12px 16px;
+    }
+
+    .history-compact-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .history-active-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .history-count-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .history-compact-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-expanded-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .history-expanded-panel.open {
+      display: flex;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .history-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-item-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* BARRA COMPATTA 5 TEMPLATE */
+    .template-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .template-switcher {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
+      padding: 5px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .template-switcher::-webkit-scrollbar { display: none; }
+
+    .template-tab {
+      flex: 1 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .template-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .template-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    }
+
+    .template-micro-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    /* STRISCIA SOTTILE STANDARD / IA PRO (COME IA.HTML) */
+    .pro-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
-    .pro-bar-info {
+
+    .pro-strip-status {
       font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+
     .pro-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .pro-toggle-btn:hover { border-color: var(--primary); }
@@ -316,30 +458,56 @@
       color: var(--amber-text);
       border-color: transparent;
     }
+    .pro-toggle-btn.exhausted {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      cursor: default;
+    }
 
-    /* FORM & CONTROLLI */
+    /* EDITOR RICHIUDIBILE */
+    .collapsible-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .collapsible-strip.visible {
+      display: flex;
+    }
+    .collapsible-strip-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .editor-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+    .editor-stack.collapsed {
+      display: none;
     }
 
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 10px;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field-label {
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -347,21 +515,23 @@
     }
 
     .field-hint {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
       color: var(--muted);
     }
 
     select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.45;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -372,17 +542,18 @@
     }
 
     textarea {
-      min-height: 105px;
+      min-height: 84px;
+      max-height: 240px;
       resize: vertical;
     }
 
     textarea.source-box {
-      min-height: 92px;
+      min-height: 88px;
     }
 
     .preset-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -390,44 +561,84 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
-    .preset-chip:hover {
+    .preset-chip:hover,
+    .preset-chip.active {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .origine-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .btn-link-toggle {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-link-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .origine-wrap {
+      display: none;
+    }
+    .origine-wrap.open {
+      display: flex;
     }
 
     .composer-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      padding-top: 4px;
     }
 
     .char-counter {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -437,20 +648,40 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-wa {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #15803d;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    body.dark-theme .btn-wa { color: #4ade80; }
+    .btn-wa:hover {
+      background: #25d366;
+      border-color: #25d366;
+      color: #ffffff;
+    }
 
     /* RISULTATO GENERATO */
     .result-card {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       border-color: var(--primary);
     }
     .result-card.visible { display: flex; }
@@ -459,7 +690,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -469,14 +700,14 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--green-bg);
       color: var(--green-text);
     }
 
     .model-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 600;
     }
@@ -485,8 +716,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: var(--primary-soft);
       border: 1px solid var(--border);
@@ -494,101 +725,62 @@
     }
 
     .subject-text {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       word-break: break-word;
     }
 
     .generated-body {
-      padding: 16px 18px;
+      padding: 14px 16px;
       border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
       color: var(--text);
     }
 
-    /* STORICO RECENTE */
-    .history-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .history-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .history-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 220px;
-      flex: 1;
-    }
-
-    .history-item-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .history-item-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 768px) {
-      .controls-grid { grid-template-columns: 1fr; }
-      .template-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .template-grid { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .card { padding: 14px 15px; }
+      .template-tab { padding: 8px 10px; font-size: 12.5px; }
+      .controls-grid { gap: 8px; }
+      select { font-size: 13px; padding: 9px 10px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
-      <div class="brand-left">
+      <div class="brand-inline">
         <img class="brand-logo" src="Assets/scrittura_logo.png" alt="Logo Scrittura Testi" />
-        <div class="tool-action">
-          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
-          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+        <div class="brand-text">
+          <h1>✍️ Scrittura Testi</h1>
+          <p class="brand-tagline">Email, annunci, post, riassunti e CV pronti da copiare (<strong>1 token</strong> a generazione).</p>
         </div>
       </div>
 
-      <div class="top-right-stack">
-        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
 
-        <div class="utility-toolbar" aria-label="Azioni rapide">
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
@@ -601,7 +793,7 @@
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Accedi</span>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
 
           <div class="tool-action">
@@ -610,127 +802,120 @@
             </a>
             <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
-
-          <div class="tool-action">
-            <a class="tool-btn" href="assistenza.html" aria-label="Assistenza" aria-describedby="tip-support">
-              <span>🛟</span>
-            </a>
-            <span class="tool-tooltip" id="tip-support" role="tooltip">Assistenza</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
-              <span>✕</span>
-            </button>
-            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
-          </div>
         </div>
       </div>
     </header>
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="page-intro">
-      <h1>✍️ Scrittura Testi</h1>
-      <p class="subtitle">
-        Scegli un modello guidato, imposta tono e lunghezza e ottieni un testo pronto da copiare. Ogni generazione consuma <strong>1 token</strong>; in caso di sovraccarico temporaneo il token non viene scalato.
-      </p>
-    </div>
-
-    <!-- 5 TEMPLATE GUIDATI -->
-    <div class="template-grid" role="tablist" aria-label="Modelli di scrittura">
-      <button class="template-tab active" type="button" data-template="email" role="tab" aria-selected="true">
-        <span class="template-tab-title">📧 Email</span>
-        <span class="template-tab-desc">Lavoro, richieste info, reclami o risposte formali con oggetto pronto.</span>
-      </button>
-
-      <button class="template-tab" type="button" data-template="annuncio" role="tab" aria-selected="false">
-        <span class="template-tab-title">🏷️ Annuncio Vendita</span>
-        <span class="template-tab-desc">Testi persuasivi e chiari per Subito, Vinted, eBay o Marketplace.</span>
-      </button>
-
-      <button class="template-tab" type="button" data-template="social" role="tab" aria-selected="false">
-        <span class="template-tab-title">📱 Post Social</span>
-        <span class="template-tab-desc">Post coinvolgenti per LinkedIn, Instagram o Facebook con hashtag.</span>
-      </button>
-
-      <button class="template-tab" type="button" data-template="riassumi" role="tab" aria-selected="false">
-        <span class="template-tab-title">📝 Riassumi / Riscrivi</span>
-        <span class="template-tab-desc">Sintetizza articoli o migliora la forma di un testo già scritto.</span>
-      </button>
-
-      <button class="template-tab" type="button" data-template="presentazione" role="tab" aria-selected="false">
-        <span class="template-tab-title">💼 Presentazione / CV</span>
-        <span class="template-tab-desc">Bio professionale, profilo LinkedIn o lettera di presentazione.</span>
-      </button>
-    </div>
-
-    <!-- BARRA MODELLO AVANZATO (SUPPORTER) -->
-    <div class="pro-bar">
-      <div class="pro-bar-info" id="pro-bar-desc">
-        ⚡ <strong>Gestione automatica attiva:</strong> CiavIA seleziona il modello più veloce e stabile per la redazione.
-      </div>
-      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">
-        🔒 Modello Avanzato (Supporter)
-      </button>
-    </div>
-
-    <!-- EDITOR PRINCIPALE -->
-    <section class="card editor-stack">
-      <div class="controls-grid">
-        <div class="field-group">
-          <label class="field-label" for="select-tono">🎭 Tono di voce</label>
-          <select id="select-tono">
-            <option value="professionale" selected>Professionale ed equilibrato</option>
-            <option value="amichevole">Amichevole e naturale</option>
-            <option value="persuasivo">Persuasivo e commerciale</option>
-            <option value="formale">Formale e istituzionale</option>
-            <option value="diretto">Diretto e sintetico</option>
-          </select>
+    <!-- STORICO TESTI RICHIUDIBILE IN ALTO -->
+    <section class="history-bar-card" id="history-bar-card" aria-label="Storico testi salvati">
+      <div class="history-compact-row">
+        <div class="history-compact-left">
+          <span class="history-active-label">🕒 Ultimi testi</span>
+          <span class="history-count-tag" id="history-count-tag">0 salvati</span>
         </div>
-
-        <div class="field-group">
-          <label class="field-label" for="select-lunghezza">📏 Lunghezza desiderata</label>
-          <select id="select-lunghezza">
-            <option value="breve">Breve (~60-110 parole)</option>
-            <option value="medio" selected>Media (~130-220 parole)</option>
-            <option value="dettagliato">Dettagliata (~250-400 parole)</option>
-          </select>
+        <div class="history-compact-actions">
+          <button class="btn-secondary" id="btn-toggle-history" type="button">Apri ▾</button>
         </div>
       </div>
 
-      <div class="preset-row" id="quick-presets"></div>
-
-      <div class="field-group">
-        <label class="field-label" for="istruzioni-input">
-          <span id="label-istruzioni">✍️ Cosa vuoi scrivere? (Destinatario, obiettivo, punti chiave)</span>
-          <span class="field-hint" id="hint-istruzioni">Max 1500 caratteri</span>
-        </label>
-        <textarea
-          id="istruzioni-input"
-          maxlength="1500"
-          placeholder="Es. Scrivi un'email al servizio clienti per chiedere informazioni sulla garanzia di un monitor acquistato 3 mesi fa..."
-        ></textarea>
+      <div class="history-expanded-panel" id="history-expanded-panel">
+        <div class="history-list" id="history-list"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn-secondary" id="btn-clear-history" type="button" style="display:none;">🗑️ Svuota storico</button>
+        </div>
       </div>
+    </section>
 
-      <div class="field-group">
-        <label class="field-label" for="origine-input">
-          <span id="label-origine">📄 Testo di partenza o bozza da elaborare (opzionale)</span>
-          <span class="field-hint" id="hint-origine">Utile per rispondere a un'email o riscrivere appunti</span>
-        </label>
-        <textarea
-          id="origine-input"
-          class="source-box"
-          maxlength="4000"
-          placeholder="Incolla qui un messaggio ricevuto a cui rispondere oppure una bozza da migliorare..."
-        ></textarea>
+    <!-- BARRA COMPATTA 5 TEMPLATE -->
+    <div class="template-bar-wrap">
+      <div class="template-switcher" role="tablist" aria-label="Modelli di scrittura">
+        <button class="template-tab active" type="button" data-template="email" role="tab" aria-selected="true">📧 Email</button>
+        <button class="template-tab" type="button" data-template="annuncio" role="tab" aria-selected="false">🏷️ Annuncio</button>
+        <button class="template-tab" type="button" data-template="social" role="tab" aria-selected="false">📱 Social</button>
+        <button class="template-tab" type="button" data-template="riassumi" role="tab" aria-selected="false">📝 Riassumi</button>
+        <button class="template-tab" type="button" data-template="presentazione" role="tab" aria-selected="false">💼 CV / Bio</button>
       </div>
+      <div class="template-micro-desc" id="template-micro-desc"></div>
+    </div>
 
-      <div class="composer-footer">
-        <span class="char-counter" id="char-counter">0 / 1500 istruzioni • 0 / 4000 testo base</span>
+    <!-- STRISCIA SOTTILE STANDARD / IA PRO -->
+    <div class="pro-strip">
+      <div class="pro-strip-status" id="pro-bar-desc">⚡ Modalità: Standard</div>
+      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">⭐ IA Pro</button>
+    </div>
+
+    <!-- EDITOR PRINCIPALE (RICHIUDIBILE DOPO GENERAZIONE) -->
+    <section class="card">
+      <div class="collapsible-strip" id="editor-form-strip">
+        <span class="collapsible-strip-text" id="editor-strip-text">📧 Email • Professionale • Media</span>
         <div class="btn-row">
-          <button class="btn-secondary" id="btn-reset" type="button">🧹 Pulisci campi</button>
-          <button class="btn-primary" id="btn-generate" type="button">✍️ Genera Testo (1 token)</button>
+          <button class="btn-secondary" id="btn-expand-editor" type="button">✏️ Modifica ▾</button>
+          <button class="btn-secondary" id="btn-new-text" type="button">↻ Nuovo</button>
+        </div>
+      </div>
+
+      <div class="editor-stack" id="editor-form-body">
+        <div class="controls-grid">
+          <div class="field-group">
+            <label class="field-label" for="select-tono">🎭 Tono</label>
+            <select id="select-tono">
+              <option value="professionale" selected>Professionale</option>
+              <option value="amichevole">Amichevole</option>
+              <option value="persuasivo">Persuasivo</option>
+              <option value="formale">Formale</option>
+              <option value="diretto">Diretto e sintetico</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-lunghezza">📏 Lunghezza</label>
+            <select id="select-lunghezza">
+              <option value="breve">Breve (~80 parole)</option>
+              <option value="medio" selected>Media (~160 parole)</option>
+              <option value="dettagliato">Dettagliata (~300 parole)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="preset-row" id="quick-presets"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="istruzioni-input">
+            <span id="label-istruzioni">✍️ Cosa vuoi scrivere?</span>
+            <span class="field-hint">Max 1500</span>
+          </label>
+          <textarea
+            id="istruzioni-input"
+            maxlength="1500"
+            placeholder="Es. Scrivi un'email al servizio clienti per chiedere informazioni sulla garanzia..."
+          ></textarea>
+        </div>
+
+        <div class="origine-toggle-row" id="origine-toggle-row">
+          <button class="btn-link-toggle" id="btn-toggle-origine" type="button">➕ Aggiungi bozza o testo a cui rispondere (opzionale)</button>
+        </div>
+
+        <div class="field-group origine-wrap" id="origine-wrap">
+          <label class="field-label" for="origine-input">
+            <span id="label-origine">📄 Testo di partenza o bozza</span>
+            <span class="field-hint">Max 4000</span>
+          </label>
+          <textarea
+            id="origine-input"
+            class="source-box"
+            maxlength="4000"
+            placeholder="Incolla qui un messaggio ricevuto a cui rispondere oppure una bozza da migliorare..."
+          ></textarea>
+        </div>
+
+        <div class="composer-footer">
+          <span class="char-counter" id="char-counter">0 / 1500</span>
+          <div class="btn-row">
+            <button class="btn-secondary" id="btn-reset" type="button">🧹 Pulisci</button>
+            <button class="btn-primary" id="btn-generate" type="button">✍️ Genera (1 token)</button>
+          </div>
         </div>
       </div>
     </section>
@@ -744,24 +929,16 @@
 
       <div class="subject-box">
         <div class="subject-text" id="result-subject">Oggetto / Titolo</div>
-        <button class="btn-secondary" id="btn-copy-subject" type="button">📋 Copia oggetto/titolo</button>
+        <button class="btn-secondary" id="btn-copy-subject" type="button">📋 Copia oggetto</button>
       </div>
 
       <div class="generated-body" id="result-body"></div>
 
       <div class="btn-row" style="justify-content: flex-end;">
-        <button class="btn-secondary" id="btn-copy-all" type="button">📑 Copia titolo + testo</button>
+        <button class="btn-wa" id="btn-wa-result" type="button">💬 WhatsApp</button>
+        <button class="btn-secondary" id="btn-copy-all" type="button">📑 Copia tutto</button>
         <button class="btn-primary" id="btn-copy-body" type="button">📋 Copia testo</button>
       </div>
-    </section>
-
-    <!-- STORICO RECENTE -->
-    <section class="card" id="history-card" style="display: none;">
-      <div class="history-header">
-        <h2 class="history-title">🕒 Ultimi testi generati (salvati sul dispositivo)</h2>
-        <button class="btn-secondary" id="btn-clear-history" type="button">🗑️ Svuota storico</button>
-      </div>
-      <div class="history-list" id="history-list"></div>
     </section>
   </div>
 
@@ -774,24 +951,28 @@
     const TEMPLATE_CONFIG = {
       email: {
         label: "📧 Email",
-        istruzioniLabel: "✍️ Cosa vuoi scrivere nell'email? (Destinatario, motivo, richiesta)",
-        istruzioniPlaceholder: "Es. Scrivi un'email formale a un fornitore per richiedere un preventivo aggiornato e i tempi di consegna...",
-        origineLabel: "📄 Email ricevuta o appunti di base (opzionale)",
-        originePlaceholder: "Se stai rispondendo a un'email, incollala qui per creare una risposta coerente...",
+        desc: "Email di lavoro, richieste info, reclami o risposte formali con oggetto pronto.",
+        istruzioniLabel: "✍️ Cosa vuoi scrivere nell'email?",
+        istruzioniPlaceholder: "Es. Email a un fornitore per chiedere un preventivo aggiornato e i tempi di consegna...",
+        origineLabel: "📄 Email ricevuta o appunti di base",
+        originePlaceholder: "Incolla qui l'email ricevuta per generare una risposta coerente...",
         defaultTono: "professionale",
+        autoOpenOrigine: false,
         presets: [
-          { label: "📩 Richiesta informazioni", text: "Scrivi un'email chiara per chiedere informazioni dettagliate, disponibilità e costi riguardo a: " },
+          { label: "📩 Richiesta info", text: "Scrivi un'email chiara per chiedere informazioni dettagliate, disponibilità e costi riguardo a: " },
           { label: "🤝 Sollecito cortese", text: "Scrivi un sollecito educato ma fermo per avere aggiornamenti su una richiesta inviata giorni fa riguardo a: " },
           { label: "🛠️ Assistenza / Reso", text: "Scrivi un'email al supporto clienti spiegando un problema tecnico e chiedendo assistenza o sostituzione per: " }
         ]
       },
       annuncio: {
-        label: "🏷️ Annuncio Vendita",
-        istruzioniLabel: "✍️ Cosa stai vendendo? (Modello, condizioni, accessori, prezzo, consegna)",
-        istruzioniPlaceholder: "Es. Scheda video RTX 4070 usata 1 anno, scatola originale inclusa, mai overclockata, scambio a mano o spedizione...",
-        origineLabel: "📄 Note tecniche o specifiche extra (opzionale)",
-        originePlaceholder: "Incolla qui eventuali specifiche tecniche o difetti estetici da segnalare con trasparenza...",
+        label: "🏷️ Annuncio",
+        desc: "Testi chiari e persuasivi per Subito, Vinted, eBay o Marketplace.",
+        istruzioniLabel: "✍️ Cosa stai vendendo? (Modello, stato, prezzo, consegna)",
+        istruzioniPlaceholder: "Es. Scheda video RTX 4070 usata 1 anno, scatola originale inclusa, scambio a mano o spedizione...",
+        origineLabel: "📄 Specifiche tecniche o note extra",
+        originePlaceholder: "Incolla qui specifiche tecniche o dettagli estetici da segnalare...",
         defaultTono: "persuasivo",
+        autoOpenOrigine: false,
         presets: [
           { label: "💻 Hardware / Tech", text: "Crea un annuncio di vendita trasparente e completo per un componente/dispositivo tech usato in ottime condizioni: " },
           { label: "🚲 Sport / Bici", text: "Crea un annuncio dettagliato per attrezzatura sportiva o bicicletta, evidenziando manutenzione e misure: " },
@@ -799,45 +980,54 @@
         ]
       },
       social: {
-        label: "📱 Post Social",
-        istruzioniLabel: "✍️ Di cosa parla il post e qual è l'obiettivo? (Piattaforma, messaggio chiave)",
-        istruzioniPlaceholder: "Es. Post LinkedIn per raccontare il lancio della mia nuova web app sviluppata senza framework esterni...",
-        origineLabel: "📄 Traccia, link o spunti da includere (opzionale)",
-        originePlaceholder: "Incolla qui dati, citazioni o punti che vuoi assolutamente inserire nel post...",
+        label: "📱 Social",
+        desc: "Post coinvolgenti per LinkedIn, Instagram o Facebook con hashtag mirati.",
+        istruzioniLabel: "✍️ Argomento e piattaforma del post",
+        istruzioniPlaceholder: "Es. Post LinkedIn per presentare un nuovo progetto o traguardo professionale...",
+        origineLabel: "📄 Traccia, dati o spunti da includere",
+        originePlaceholder: "Incolla qui dati, citazioni o punti che vuoi inserire nel post...",
         defaultTono: "amichevole",
+        autoOpenOrigine: false,
         presets: [
           { label: "💼 Post LinkedIn", text: "Scrivi un post LinkedIn professionale e coinvolgente con un gancio iniziale forte su: " },
-          { label: "📸 Caption Instagram", text: "Scrivi una descrizione per Instagram scorrevole, con call-to-action finale e hashtag mirati su: " },
+          { label: "📸 Instagram", text: "Scrivi una descrizione per Instagram scorrevole, con call-to-action finale e hashtag mirati su: " },
           { label: "🚀 Annuncio novità", text: "Scrivi un post per presentare una novità o un traguardo importante in modo autentico: " }
         ]
       },
       riassumi: {
-        label: "📝 Riassumi / Riscrivi",
-        istruzioniLabel: "✍️ Come vuoi trasformare il testo? (Es. Riassumi in punti, rendi più fluido)",
-        istruzioniPlaceholder: "Es. Riassumi i punti principali in modo semplice oppure riscrivi il testo rendendolo più scorrevole e professionale...",
-        origineLabel: "📄 Testo da riassumere o riscrivere (consigliato)",
+        label: "📝 Riassumi",
+        desc: "Sintetizza articoli lunghi o migliora la forma di un testo già scritto.",
+        istruzioniLabel: "✍️ Come trasformare il testo? (Opzionale se usi i comandi sopra)",
+        istruzioniPlaceholder: "Es. Riassumi in 5 punti chiave oppure rendi il testo più scorrevole e professionale...",
+        origineLabel: "📄 Testo da riassumere o riscrivere",
         originePlaceholder: "Incolla qui l'articolo, il documento o la bozza da elaborare...",
         defaultTono: "diretto",
+        autoOpenOrigine: true,
         presets: [
           { label: "📌 Punti chiave", text: "Riassumi il testo evidenziando solo i concetti chiave e le conclusioni pratiche." },
-          { label: "✨ Migliora scorrevolezza", text: "Riscrivi il testo migliorando grammatica, chiarezza e ritmo senza alterarne il significato." },
-          { label: "✂️ Sintesi ultra-rapida", text: "Condensa il contenuto in pochissime frasi chiare e immediate." }
+          { label: "✨ Migliora forma", text: "Riscrivi il testo migliorando grammatica, chiarezza e ritmo senza alterarne il significato." },
+          { label: "✂️ Sintesi rapida", text: "Condensa il contenuto in pochissime frasi chiare e immediate." }
         ]
       },
       presentazione: {
-        label: "💼 Presentazione / CV",
-        istruzioniLabel: "✍️ Ruolo, competenze principali, esperienza e obiettivo della presentazione",
-        istruzioniPlaceholder: "Es. Sviluppatore web full-stack con esperienza in JavaScript, Node.js e database relazionali, orientato a soluzioni snelle...",
-        origineLabel: "📄 Esperienze passate o CV attuale da rielaborare (opzionale)",
-        originePlaceholder: "Incolla qui il tuo attuale riepilogo CV o un elenco di esperienze da trasformare in profilo efficace...",
+        label: "💼 CV / Bio",
+        desc: "Profilo CV, bio LinkedIn o lettera di presentazione mirata.",
+        istruzioniLabel: "✍️ Ruolo, competenze principali e obiettivo",
+        istruzioniPlaceholder: "Es. Profilo professionale orientato al problem solving con esperienza in...",
+        origineLabel: "📄 Esperienze passate o CV attuale da rielaborare",
+        originePlaceholder: "Incolla qui il tuo riepilogo CV o elenco di esperienze da migliorare...",
         defaultTono: "professionale",
+        autoOpenOrigine: false,
         presets: [
           { label: "📄 Sommario CV", text: "Scrivi un profilo introduttivo breve e d'impatto da inserire in cima al Curriculum Vitae per: " },
           { label: "🔗 Bio LinkedIn", text: "Scrivi una sezione 'Informazioni' per LinkedIn autentica e orientata ai risultati per: " },
-          { label: "✉️ Lettera candidatura", text: "Scrivi una breve lettera di presentazione mirata per candidarmi a questa posizione: " }
+          { label: "✉️ Candidatura", text: "Scrivi una breve lettera di presentazione mirata per candidarmi a questa posizione: " }
         ]
       }
     };
+
+    const ALL_PRESET_PREFIXES = Object.values(TEMPLATE_CONFIG)
+      .flatMap(cfg => cfg.presets.map(p => p.text));
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
@@ -845,8 +1035,21 @@
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
+    const historyCountTag = document.getElementById("history-count-tag");
+    const btnToggleHistory = document.getElementById("btn-toggle-history");
+    const historyExpandedPanel = document.getElementById("history-expanded-panel");
+    const historyList = document.getElementById("history-list");
+    const btnClearHistory = document.getElementById("btn-clear-history");
+
+    const templateMicroDesc = document.getElementById("template-micro-desc");
     const btnProToggle = document.getElementById("btn-pro-toggle");
     const proBarDesc = document.getElementById("pro-bar-desc");
+
+    const editorFormStrip = document.getElementById("editor-form-strip");
+    const editorStripText = document.getElementById("editor-strip-text");
+    const editorFormBody = document.getElementById("editor-form-body");
+    const btnExpandEditor = document.getElementById("btn-expand-editor");
+    const btnNewText = document.getElementById("btn-new-text");
 
     const selectTono = document.getElementById("select-tono");
     const selectLunghezza = document.getElementById("select-lunghezza");
@@ -855,6 +1058,9 @@
     const labelOrigine = document.getElementById("label-origine");
     const istruzioniInput = document.getElementById("istruzioni-input");
     const origineInput = document.getElementById("origine-input");
+    const origineToggleRow = document.getElementById("origine-toggle-row");
+    const btnToggleOrigine = document.getElementById("btn-toggle-origine");
+    const origineWrap = document.getElementById("origine-wrap");
     const charCounter = document.getElementById("char-counter");
     const btnReset = document.getElementById("btn-reset");
     const btnGenerate = document.getElementById("btn-generate");
@@ -867,21 +1073,21 @@
     const btnCopySubject = document.getElementById("btn-copy-subject");
     const btnCopyBody = document.getElementById("btn-copy-body");
     const btnCopyAll = document.getElementById("btn-copy-all");
-
-    const historyCard = document.getElementById("history-card");
-    const historyList = document.getElementById("history-list");
-    const btnClearHistory = document.getElementById("btn-clear-history");
+    const btnWaResult = document.getElementById("btn-wa-result");
 
     let activeTemplate = "email";
+    let historyOpen = false;
+    let origineOpen = false;
     let useProModel = false;
     let proRemaining = 10;
+    let proLimit = 10;
     let currentOutput = { titolo_oggetto: "", testo: "" };
 
     function updateDateTime() {
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
@@ -906,51 +1112,114 @@
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
 
+    // --- STRISCIA STANDARD / IA PRO ---
     function syncProToggleUI() {
       const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
       const isSupporter = status.role === "supporter";
 
       if (!isSupporter) {
         useProModel = false;
+        proBarDesc.textContent = "⚡ Modalità: Standard";
         btnProToggle.className = "pro-toggle-btn locked";
-        btnProToggle.textContent = "🔒 Modello Avanzato (Supporter)";
-        proBarDesc.innerHTML = "⚡ <strong>Gestione automatica attiva.</strong> Passa a <strong>Supporter</strong> per avere 30 token/giorno e 10 generazioni con Modello Avanzato.";
+        btnProToggle.textContent = "⭐ IA Pro";
         return;
       }
 
       if (proRemaining <= 0) {
         useProModel = false;
-        btnProToggle.className = "pro-toggle-btn";
-        btnProToggle.textContent = "🧠 Modello Avanzato (0/10 oggi)";
-        proBarDesc.innerHTML = "✅ Hai usato tutti i 10 gettoni Avanzati di oggi. Continui comunque con i modelli veloci automatici.";
+        proBarDesc.textContent = "⚡ Modalità: Standard";
+        btnProToggle.className = "pro-toggle-btn exhausted";
+        btnProToggle.textContent = "IA Pro esaurita per oggi";
         return;
       }
 
-      btnProToggle.className = "pro-toggle-btn" + (useProModel ? " active" : "");
-      btnProToggle.textContent = useProModel
-        ? `🧠 Modello Avanzato ATTIVO (${proRemaining}/10)`
-        : `🧠 Usa Modello Avanzato (${proRemaining}/10)`;
-      proBarDesc.innerHTML = useProModel
-        ? "🧠 <strong>Modello Avanzato attivo:</strong> ideale per testi complessi, lettere formali e copy più raffinati."
-        : "⚡ <strong>Gestione automatica attiva:</strong> attiva il Modello Avanzato quando vuoi una resa editoriale superiore.";
+      if (useProModel) {
+        proBarDesc.textContent = "🧠 Modalità: IA Pro attiva";
+        btnProToggle.className = "pro-toggle-btn active";
+        btnProToggle.textContent = "🧠 IA Pro ON (" + proRemaining + "/" + proLimit + ")";
+      } else {
+        proBarDesc.textContent = "⚡ Modalità: Standard";
+        btnProToggle.className = "pro-toggle-btn";
+        btnProToggle.textContent = "🧠 IA Pro (" + proRemaining + "/" + proLimit + ")";
+      }
     }
 
     btnProToggle.addEventListener("click", () => {
       const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
       if (status.role !== "supporter") {
-        showNotice("⭐ Il Modello Avanzato (10 utilizzi/giorno + 30 token totali) è riservato ai Supporter! Vai nella pagina Account o Assistenza per sbloccarlo.", "warn");
+        showNotice("⭐ IA Pro è inclusa nel piano Supporter (30 token/giorno + 10 generazioni avanzate). Clicca ☕ Supporter in alto per attivarla.", "warn");
         return;
       }
       if (proRemaining <= 0) {
-        showNotice("Hai già usato i 10 utilizzi del Modello Avanzato di oggi. Torneranno disponibili domani!", "warn");
+        showNotice("Hai già usato le generazioni IA Pro di oggi: tornano disponibili domani. Continui comunque in modalità Standard!", "warn");
         return;
       }
       useProModel = !useProModel;
       syncProToggleUI();
     });
 
+    // --- CONTROLLO CAMPO BOZZA / TESTO DI PARTENZA ---
+    function setOrigineOpen(open, forceAlwaysOpen = false) {
+      origineOpen = Boolean(open || forceAlwaysOpen);
+      origineWrap.classList.toggle("open", origineOpen);
+      if (forceAlwaysOpen) {
+        origineToggleRow.style.display = "none";
+      } else {
+        origineToggleRow.style.display = "flex";
+        btnToggleOrigine.textContent = origineOpen
+          ? "➖ Nascondi testo di partenza"
+          : "➕ Aggiungi bozza o testo a cui rispondere (opzionale)";
+      }
+      updateCounters();
+    }
+
+    btnToggleOrigine.addEventListener("click", () => {
+      setOrigineOpen(!origineOpen, false);
+      if (origineOpen) origineInput.focus();
+    });
+
+    // --- COLLAPSE EDITOR DOPO GENERAZIONE ---
+    function setEditorCollapsed(collapsed) {
+      editorFormBody.classList.toggle("collapsed", collapsed);
+      editorFormStrip.classList.toggle("visible", collapsed);
+      if (collapsed) {
+        const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
+        const tonoText = selectTono.options[selectTono.selectedIndex]?.text || selectTono.value;
+        const lungText = (selectLunghezza.options[selectLunghezza.selectedIndex]?.text || selectLunghezza.value).split(" (")[0];
+        editorStripText.textContent = cfg.label + " • " + tonoText + " • " + lungText;
+      }
+    }
+
+    btnExpandEditor.addEventListener("click", () => {
+      setEditorCollapsed(false);
+    });
+
+    btnNewText.addEventListener("click", () => {
+      istruzioniInput.value = "";
+      origineInput.value = "";
+      resultCard.classList.remove("visible");
+      setEditorCollapsed(false);
+      const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
+      setOrigineOpen(cfg.autoOpenOrigine, cfg.autoOpenOrigine);
+      syncActivePresetChips();
+      updateCounters();
+      hideNotice();
+      (cfg.autoOpenOrigine ? origineInput : istruzioniInput).focus();
+    });
+
     function updateCounters() {
-      charCounter.textContent = `${istruzioniInput.value.length} / 1500 istruzioni • ${origineInput.value.length} / 4000 testo base`;
+      const basePart = origineOpen || origineInput.value.length > 0
+        ? " • " + origineInput.value.length + " / 4000 base"
+        : "";
+      charCounter.textContent = istruzioniInput.value.length + " / 1500" + basePart;
+    }
+
+    function syncActivePresetChips() {
+      const val = istruzioniInput.value;
+      quickPresets.querySelectorAll(".preset-chip").forEach(btn => {
+        const pref = btn.getAttribute("data-prefix") || "";
+        btn.classList.toggle("active", Boolean(pref) && val.startsWith(pref));
+      });
     }
 
     function selectTemplate(tplKey) {
@@ -963,26 +1232,41 @@
         tab.setAttribute("aria-selected", String(isSelected));
       });
 
+      templateMicroDesc.textContent = cfg.desc;
       labelIstruzioni.textContent = cfg.istruzioniLabel;
       istruzioniInput.placeholder = cfg.istruzioniPlaceholder;
       labelOrigine.textContent = cfg.origineLabel;
       origineInput.placeholder = cfg.originePlaceholder;
       selectTono.value = cfg.defaultTono;
 
-      quickPresets.innerHTML = cfg.presets.map((p, idx) =>
-        `<button class="preset-chip" type="button" data-preset-idx="${idx}">${p.label}</button>`
-      ).join("");
+      const shouldOpenOrigine = cfg.autoOpenOrigine || origineInput.value.trim().length > 0;
+      setOrigineOpen(shouldOpenOrigine, cfg.autoOpenOrigine);
 
-      quickPresets.querySelectorAll(".preset-chip").forEach(btn => {
+      quickPresets.innerHTML = "";
+      cfg.presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-chip";
+        btn.textContent = p.label;
+        btn.setAttribute("data-prefix", p.text);
         btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-preset-idx"));
-          const preset = cfg.presets[idx];
-          if (!preset) return;
-          istruzioniInput.value = preset.text;
+          let current = istruzioniInput.value;
+          for (const oldPref of ALL_PRESET_PREFIXES) {
+            if (current.startsWith(oldPref)) {
+              current = current.slice(oldPref.length);
+              break;
+            }
+          }
+          istruzioniInput.value = p.text + current.trimStart();
           istruzioniInput.focus();
           updateCounters();
+          syncActivePresetChips();
         });
+        quickPresets.appendChild(btn);
       });
+
+      syncActivePresetChips();
+      setEditorCollapsed(false);
     }
 
     document.querySelectorAll(".template-tab").forEach(tab => {
@@ -991,29 +1275,78 @@
       });
     });
 
-    istruzioniInput.addEventListener("input", updateCounters);
+    istruzioniInput.addEventListener("input", () => {
+      updateCounters();
+      syncActivePresetChips();
+    });
     origineInput.addEventListener("input", updateCounters);
 
     btnReset.addEventListener("click", () => {
       istruzioniInput.value = "";
       origineInput.value = "";
+      const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
+      setOrigineOpen(cfg.autoOpenOrigine, cfg.autoOpenOrigine);
+      syncActivePresetChips();
       updateCounters();
       hideNotice();
     });
 
-    function renderResult(item) {
+    // --- RISULTATO & CONDIVISIONE ---
+    function renderResult(item, collapseEditor = true) {
       currentOutput = {
         titolo_oggetto: item.titolo_oggetto || "Testo generato",
         testo: item.testo || ""
       };
       const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.email;
-      resultTemplateBadge.textContent = `✅ ${cfg.label} pronto`;
-      resultModelTag.textContent = item.modelloUsato ? `⚙️ ${item.modelloUsato}` : "";
+      resultTemplateBadge.textContent = "✅ " + cfg.label + " pronto";
+      resultModelTag.textContent = item.modelloUsato ? ("⚙️ " + item.modelloUsato) : "";
       resultSubject.textContent = currentOutput.titolo_oggetto;
       resultBody.textContent = currentOutput.testo;
       resultCard.classList.add("visible");
+      if (collapseEditor) setEditorCollapsed(true);
       resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+
+    function copyWithFeedback(text, btn, defaultLabel) {
+      if (!text) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      btn.textContent = "✅ Copiato!";
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
+    }
+
+    btnCopySubject.addEventListener("click", () => {
+      copyWithFeedback(currentOutput.titolo_oggetto, btnCopySubject, "📋 Copia oggetto");
+    });
+
+    btnCopyBody.addEventListener("click", () => {
+      copyWithFeedback(currentOutput.testo, btnCopyBody, "📋 Copia testo");
+    });
+
+    btnCopyAll.addEventListener("click", () => {
+      const combined = currentOutput.titolo_oggetto + "\n\n" + currentOutput.testo;
+      copyWithFeedback(combined, btnCopyAll, "📑 Copia tutto");
+    });
+
+    btnWaResult.addEventListener("click", () => {
+      if (!currentOutput.testo) return;
+      const waText = "*" + currentOutput.titolo_oggetto + "*\n\n" + currentOutput.testo;
+      if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
+        window.CiavIAShare.openWhatsApp(waText);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(waText), "_blank", "noopener,noreferrer");
+      }
+    });
+
+    // --- STORICO RICHIUDIBILE (0 TOKEN) ---
+    function setHistoryOpen(open) {
+      historyOpen = Boolean(open);
+      historyExpandedPanel.classList.toggle("open", historyOpen);
+      btnToggleHistory.textContent = historyOpen ? "Chiudi ▴" : "Apri ▾";
+    }
+
+    btnToggleHistory.addEventListener("click", () => {
+      setHistoryOpen(!historyOpen);
+    });
 
     function loadHistory() {
       try {
@@ -1037,14 +1370,20 @@
 
     function renderHistory() {
       const list = loadHistory();
-      if (!list.length) {
-        historyCard.style.display = "none";
-        return;
-      }
-      historyCard.style.display = "block";
+      historyCountTag.textContent = list.length === 1 ? "1 salvato" : (list.length + " salvati");
+      btnClearHistory.style.display = list.length ? "inline-flex" : "none";
       historyList.innerHTML = "";
 
-      list.forEach((item, idx) => {
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.style.fontSize = "13px";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "Nessun testo generato di recente. I tuoi ultimi 8 testi verranno salvati automaticamente qui.";
+        historyList.appendChild(empty);
+        return;
+      }
+
+      list.forEach(item => {
         const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.email;
         const row = document.createElement("div");
         row.className = "history-item";
@@ -1054,11 +1393,11 @@
 
         const titleEl = document.createElement("div");
         titleEl.className = "history-item-title";
-        titleEl.textContent = `${cfg.label} — ${item.titolo_oggetto}`;
+        titleEl.textContent = cfg.label + " — " + item.titolo_oggetto;
 
         const subEl = document.createElement("div");
         subEl.className = "history-item-sub";
-        subEl.textContent = `${item.dataOra || ""} • Tono: ${item.tono || "professionale"}`;
+        subEl.textContent = (item.dataOra || "") + " • Tono: " + (item.tono || "professionale");
 
         meta.appendChild(titleEl);
         meta.appendChild(subEl);
@@ -1070,7 +1409,10 @@
         openBtn.type = "button";
         openBtn.className = "btn-secondary";
         openBtn.textContent = "👁️ Apri";
-        openBtn.addEventListener("click", () => renderResult(item));
+        openBtn.addEventListener("click", () => {
+          setHistoryOpen(false);
+          renderResult(item, true);
+        });
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
@@ -1092,30 +1434,13 @@
     }
 
     btnClearHistory.addEventListener("click", () => {
+      if (!window.confirm("Vuoi svuotare lo storico degli ultimi testi generati?")) return;
       localStorage.removeItem(HISTORY_KEY);
       renderHistory();
+      setHistoryOpen(false);
     });
 
-    function copyWithFeedback(text, btn, defaultLabel) {
-      if (!text) return;
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      btn.textContent = "✅ Copiato!";
-      setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
-    }
-
-    btnCopySubject.addEventListener("click", () => {
-      copyWithFeedback(currentOutput.titolo_oggetto, btnCopySubject, "📋 Copia oggetto/titolo");
-    });
-
-    btnCopyBody.addEventListener("click", () => {
-      copyWithFeedback(currentOutput.testo, btnCopyBody, "📋 Copia testo");
-    });
-
-    btnCopyAll.addEventListener("click", () => {
-      const combined = `${currentOutput.titolo_oggetto}\n\n${currentOutput.testo}`;
-      copyWithFeedback(combined, btnCopyAll, "📑 Copia titolo + testo");
-    });
-
+    // --- CHIAMATA ENDPOINT /SCRITTURA ---
     btnGenerate.addEventListener("click", async () => {
       const istruzioni = istruzioniInput.value.trim();
       const testoOrigine = origineInput.value.trim();
@@ -1133,7 +1458,7 @@
 
       const status = window.CreaBuildQuota.getStatus();
       if (status.remaining <= 0) {
-        showNotice(`Hai esaurito i tuoi ${status.limit} token di oggi. Accedi o passa a Supporter per sbloccarne altri!`, "warn");
+        showNotice("Hai esaurito i tuoi " + status.limit + " token di oggi. Accedi o passa a Supporter per sbloccarne altri!", "warn");
         return;
       }
 
@@ -1162,6 +1487,7 @@
         }
         if (data._proQuota && typeof data._proQuota.remaining === "number") {
           proRemaining = data._proQuota.remaining;
+          if (typeof data._proQuota.limit === "number") proLimit = data._proQuota.limit;
           syncProToggleUI();
         }
 
@@ -1187,13 +1513,13 @@
           dataOra: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         };
 
-        renderResult(record);
+        renderResult(record, true);
         saveHistoryItem(record);
       } catch (err) {
         showNotice("Errore di connessione al server. Controlla la rete e riprova.", "error");
       } finally {
         btnGenerate.disabled = false;
-        btnGenerate.textContent = "✍️ Genera Testo (1 token)";
+        btnGenerate.textContent = "✍️ Genera (1 token)";
       }
     });
 
@@ -1201,22 +1527,24 @@
       applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
     });
 
-    document.getElementById("btn-close").addEventListener("click", () => {
-      if (!window.confirm("Vuoi davvero chiudere CiavIA?")) return;
-      window.close();
-      setTimeout(() => {
-        if (!window.closed) showNotice("Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente.");
-      }, 120);
-    });
-
+    // --- INIZIALIZZAZIONE ---
     updateDateTime();
-    setInterval(updateDateTime, 1000);
+    setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     selectTemplate("email");
     updateCounters();
     renderHistory();
     syncProToggleUI();
-    setTimeout(syncProToggleUI, 1200);
+
+    if (window.CreaBuildQuota && window.CreaBuildQuota.syncWithServer) {
+      window.CreaBuildQuota.syncWithServer().then(data => {
+        if (data && data.proQuota && typeof data.proQuota.remaining === "number") {
+          proRemaining = data.proQuota.remaining;
+          if (typeof data.proQuota.limit === "number") proLimit = data.proQuota.limit;
+        }
+        syncProToggleUI();
+      }).catch(() => {});
+    }
   </script>
 </body>
 </html>

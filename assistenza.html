@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASSISTENZA & IMPOSTAZIONI — CiavIA</title>
+  <title>GUIDA & ASSISTENZA — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
@@ -24,8 +26,6 @@
       --green-text: #15803d;
       --amber-bg: #fef3c7;
       --amber-text: #b45309;
-      --donate-btn: #f59e0b;
-      --donate-btn-hover: #d97706;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --danger-border: #fecaca;
@@ -47,8 +47,6 @@
       --green-text: #4ade80;
       --amber-bg: rgba(180, 83, 9, 0.22);
       --amber-text: #fbbf24;
-      --donate-btn: #f59e0b;
-      --donate-btn-hover: #d97706;
       --danger-soft: rgba(185, 28, 28, 0.22);
       --danger-text: #f87171;
       --danger-border: rgba(248, 113, 113, 0.35);
@@ -67,84 +65,103 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
-    /* BARRA SUPERIORE UNIFORME */
+    /* TESTATA COMPATTA UNIFORME */
     .top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-left {
+    .brand-inline {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 156px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .top-right-stack {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
     }
 
-    .datetime-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     .datetime-ghost {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      opacity: 0.25;
-      transition: opacity 0.2s ease;
-      cursor: default;
+      opacity: 0.55;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
-
-    .datetime-ghost:hover,
-    .datetime-ghost:focus {
-      opacity: 1;
-    }
+    .datetime-ghost:hover { opacity: 1; }
 
     .utility-toolbar {
       display: flex;
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .tool-action {
@@ -158,61 +175,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .tool-btn:hover,
     .tool-btn:focus-visible {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
-      box-shadow: 0 8px 18px rgba(59, 91, 253, 0.16);
       outline: none;
-    }
-
-    .tool-btn.danger:hover,
-    .tool-btn.danger:focus-visible {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.16);
     }
 
     .tool-tooltip {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       background: var(--text);
       color: var(--card);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
       z-index: 30;
     }
 
     .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip,
-    .datetime-label:hover + .tool-tooltip {
+    .tool-btn:focus-visible + .tool-tooltip {
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0);
@@ -223,326 +229,172 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
       display: none;
     }
-    
-    .page-intro {
-      padding: 4px 4px 2px 4px;
+    .notice.ok {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: transparent;
+    }
+    .notice.warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: transparent;
+    }
+    .notice.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    /* BARRA COMPATTA 3 SEZIONI */
+    .mode-switcher {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      touch-action: manipulation;
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .mode-tab.active {
+      flex: 1.45;
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    }
+
+    .mode-tab-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .mode-tab-sub {
+      font-size: 11px;
+      opacity: 0.9;
+      display: none;
+    }
+
+    .mode-tab.active .mode-tab-sub {
+      display: block;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active {
+      display: flex;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
-    }
-
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: 28px;
-      letter-spacing: -0.02em;
     }
 
     h2 {
-      margin: 0 0 14px 0;
-      font-size: 19px;
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      font-weight: 800;
     }
 
-    .subtitle {
+    .card-desc {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 13.5px;
       line-height: 1.5;
     }
 
-    /* SELETTORE 3 SEZIONI */
-    .section-switcher {
+    /* LIVELLI TOKEN COMPATTI */
+    .tier-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .section-tab {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .section-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .section-tab.active { border-color: var(--primary); background: var(--primary-soft); }
-
-    .section-tab-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .section-tab-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .tab-panel.active {
-      display: flex;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .status-ok { background: var(--green-bg); color: var(--green-text); }
-    .status-warn { background: var(--amber-bg); color: var(--amber-text); }
-
-    /* IMPOSTAZIONI & SWITCH */
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      margin-bottom: 12px;
-    }
-
-    .setting-title {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 3px;
-    }
-
-    .setting-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .install-help {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--text);
-      line-height: 1.45;
-      display: none;
-    }
-
-    .uninstall-guide {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .uninstall-guide strong {
-      color: var(--text);
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 50px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: var(--border);
-      border-radius: 999px;
-      transition: 0.2s;
-    }
-    .slider::before {
-      content: "";
-      position: absolute;
-      height: 22px;
-      width: 22px;
-      left: 3px;
-      bottom: 3px;
-      background: #ffffff;
-      border-radius: 50%;
-      transition: 0.2s;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-    .switch input:checked + .slider { background: var(--primary); }
-    .switch input:checked + .slider::before { transform: translateX(22px); }
-
-    /* MODULO CONTATTO ASSISTENZA */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface-subtle);
-      color: var(--text);
-      outline: none;
-    }
-    .field textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
-    }
-
-    /* DONAZIONE */
-    .donate-card {
-      border-color: var(--amber-bg);
-      background: linear-gradient(135deg, var(--card) 0%, var(--surface-subtle) 100%);
-    }
-
-    .btn-row {
-      display: flex;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
-    .btn-donate {
-      background: var(--donate-btn);
-      color: #ffffff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .btn-donate:hover {
-      background: var(--donate-btn-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-subtle);
+    .tier-box {
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s;
-    }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .btn-danger {
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.15s;
+    .tier-title {
+      font-weight: 800;
+      font-size: 13.5px;
     }
-    .btn-danger:hover { opacity: 0.9; }
 
-    /* FAQ */
+    .tier-count {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .tier-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* FAQ A FISARMONICA */
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     details {
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface-subtle);
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     summary {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -556,102 +408,319 @@
       font-size: 18px;
       font-weight: 800;
       color: var(--primary);
+      flex-shrink: 0;
     }
     details[open] summary::after { content: "−"; }
 
     .faq-body {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.55;
     }
+    .faq-body strong { color: var(--text); }
 
-    .token-tier-grid {
+    /* STRISCIA STATO IMPOSTAZIONI */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-ok { background: var(--green-bg); color: var(--green-text); }
+    .status-warn { background: var(--amber-bg); color: var(--amber-text); }
+    .status-neutral { background: var(--surface-hover); color: var(--muted); }
+
+    /* PULIZIA SELETTIVA DATI LOCALI */
+    .storage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .storage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .storage-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .storage-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .storage-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .storage-divider {
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .install-help {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      display: none;
+    }
+
+    /* MODULO CONTATTO ASSISTENZA */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-top: 12px;
     }
 
-    .tier-box {
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
       background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
     }
-    .tier-title { font-weight: 800; font-size: 15px; margin-bottom: 4px; }
-    .tier-count { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
-    .tier-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
-
-    @media (max-width: 768px) {
-      body { padding: 14px; }
-      .top-bar { gap: 12px; }
-      .brand-logo { height: 120px; }
-      .utility-toolbar { gap: 6px; flex-wrap: wrap; }
-      .section-switcher { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
     }
-
-    .install-wrap {
-      position: relative;
-      display: inline-flex;
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    .install-wrap.is-installed {
-      cursor: not-allowed;
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
     }
 
-    .install-wrap.is-installed button {
-      opacity: 0.55;
-      pointer-events: none;
-      filter: grayscale(0.4);
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
     }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 
-    .install-tooltip {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      background: var(--text);
-      color: var(--card);
-      font-size: 12px;
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
       font-weight: 600;
-      padding: 7px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-mini {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 6px 10px;
       border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
       white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
-      z-index: 30;
+      touch-action: manipulation;
+    }
+    .btn-danger-mini:hover { opacity: 0.9; }
+
+    .btn-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .btn-mini:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    /* STRISCIA SUPPORTER COMPATTA */
+    .supporter-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #f59e0b;
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .install-wrap.is-installed:hover .install-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
+    .supporter-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .supporter-banner-text strong { font-size: 14px; }
+    .supporter-banner-text span { font-size: 12.5px; color: var(--muted); }
+
+    .supporter-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
+    .btn-supporter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .btn-supporter:hover { filter: brightness(1.06); }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .mode-switcher { gap: 6px; padding: 5px; }
+      .mode-tab { padding: 9px 6px; }
+      .mode-tab-title { font-size: 12.5px; }
+      .mode-tab-sub { font-size: 10px; }
+      .card { padding: 14px 15px; }
+      .tier-strip { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .supporter-banner-actions { width: 100%; }
+      .supporter-banner-actions a { flex: 1; justify-content: center; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
-      <div class="brand-left">
-        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Assistenza" />
-        <div class="tool-action">
-          <div class="datetime-label" data-quota-badge title="Token rimasti" aria-describedby="tip-quota">⚡ Token rimasti...</div>
-          <span class="tool-tooltip" id="tip-quota" role="tooltip">Token rimasti</span>
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Guida e Assistenza" />
+        <div class="brand-text">
+          <h1>🛟 Guida & Assistenza</h1>
+          <p class="brand-tagline">FAQ aggiornate, gestione dati sul dispositivo e supporto diretto.</p>
         </div>
       </div>
 
-      <div class="top-right-stack">
-        <div class="datetime-ghost" id="live-datetime" tabindex="0" aria-live="polite"></div>
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
 
         <div class="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
@@ -664,21 +733,14 @@
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Accedi</span>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
 
           <div class="tool-action">
-            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home" aria-describedby="tip-home">
+            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
               <span>🏠</span>
             </a>
             <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
-          </div>
-
-          <div class="tool-action">
-            <button class="tool-btn danger" id="btn-close" type="button" aria-label="Chiudi" aria-describedby="tip-close">
-              <span>✕</span>
-            </button>
-            <span class="tool-tooltip" id="tip-close" role="tooltip">Chiudi</span>
           </div>
         </div>
       </div>
@@ -686,53 +748,48 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <div class="page-intro">
-      <h1>Centro Guida, Impostazioni & Assistenza</h1>
-      <p class="subtitle">Scegli una delle 3 sezioni qui sotto per leggere come funziona CiavIA, gestire le preferenze o inviare una segnalazione.</p>
-    </div>
-
-    <!-- 3 TASTI DI SCELTA -->
-    <div class="section-switcher" role="tablist">
-      <button class="section-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">
-        <div class="section-tab-title">📖 1. Guida & FAQ</div>
-        <div class="section-tab-desc">Come funzionano i token, i moduli attivi e le novità in arrivo.</div>
+    <!-- BARRA COMPATTA 3 SEZIONI -->
+    <div class="mode-switcher" role="tablist" aria-label="Sezioni Guida e Assistenza">
+      <button class="mode-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">
+        <span class="mode-tab-title">📖 Guida</span>
+        <span class="mode-tab-sub">Token, moduli e FAQ</span>
       </button>
 
-      <button class="section-tab" id="tab-impostazioni" type="button" role="tab" aria-selected="false">
-        <div class="section-tab-title">⚙️ 2. Impostazioni</div>
-        <div class="section-tab-desc">Icona app, stato rete, aggiornamenti, privacy e ripristino.</div>
+      <button class="mode-tab" id="tab-impostazioni" type="button" role="tab" aria-selected="false">
+        <span class="mode-tab-title">⚙️ Impostazioni</span>
+        <span class="mode-tab-sub">App, rete e dati locali</span>
       </button>
 
-      <button class="section-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">
-        <div class="section-tab-title">🛟 3. Assistenza</div>
-        <div class="section-tab-desc">Invia una segnalazione o supporta lo sviluppo di CiavIA.</div>
+      <button class="mode-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">
+        <span class="mode-tab-title">✉️ Assistenza</span>
+        <span class="mode-tab-sub">Segnalazioni e Supporter</span>
       </button>
     </div>
 
-    <!-- SEZIONE 1: GUIDA & FAQ -->
+    <!-- TAB 1: GUIDA & FAQ -->
     <section class="tab-panel active" id="panel-guida">
       <div class="card">
-        <h2>⚡ Come funzionano i Token giornalieri</h2>
-        <p class="subtitle">
-          Su <strong>CiavIA</strong> i token funzionano come un <strong>unico portafoglio condiviso</strong>: ogni azione che usa l'intelligenza artificiale (ricerca in <strong>Cerca Giochi</strong>, configurazione in <strong>Build Guidata</strong> e, man mano che verranno attivate, le nuove sezioni <strong>Viaggi</strong>, <strong>Testi</strong>, <strong>Immagini</strong> e <strong>IA Generica</strong>) consuma <strong>1 token</strong>.
-          Gli strumenti manuali come la <strong>Build Manuale PC</strong> invece sono sempre gratuiti (<strong>0 token</strong>). I token si ricaricano automaticamente ogni giorno.
+        <h2>⚡ Token giornalieri vs Funzioni a 0 Token</h2>
+        <p class="card-desc">
+          Ogni richiesta che usa l'intelligenza artificiale consuma <strong>1 token</strong> dal tuo portafoglio condiviso (in caso di sovraccarico temporaneo il token <strong>non</strong> viene scalato).
+          Tutti gli strumenti pratici salvati sul dispositivo — <strong>Garage, Libretto & Scadenze, Liste Manuali, Le Mie Build, passaggi da Guidata a Manuale e cronologie</strong> — sono sempre a <strong>0 token</strong>.
         </p>
 
-        <div class="token-tier-grid">
+        <div class="tier-strip">
           <div class="tier-box">
             <div class="tier-title">👤 Ospite</div>
             <div class="tier-count">3 token / giorno</div>
-            <div class="tier-desc">Nessuna registrazione richiesta. Ideale per provare subito CiavIA.</div>
+            <div class="tier-desc">Subito pronta, nessuna registrazione richiesta.</div>
           </div>
           <div class="tier-box">
-            <div class="tier-title">✅ Registrato (Gratis)</div>
+            <div class="tier-title">✅ Registrato</div>
             <div class="tier-count">10 token / giorno</div>
-            <div class="tier-desc">Crea un account gratuito dalla pagina Accedi per salire a 10 token al giorno.</div>
+            <div class="tier-desc">Account gratuito dalla pagina Profilo (👤).</div>
           </div>
           <div class="tier-box">
             <div class="tier-title">⭐ Supporter</div>
-            <div class="tier-count">30 token / giorno</div>
-            <div class="tier-desc">Per chi supporta il progetto con una donazione libera e attiva il codice nel profilo.</div>
+            <div class="tier-count">30 + 10 IA Pro</div>
+            <div class="tier-desc">30 token giornalieri + 10 risposte con modello avanzato.</div>
           </div>
         </div>
       </div>
@@ -740,130 +797,148 @@
       <div class="card">
         <h2>❓ Domande Frequenti</h2>
         <div class="faq-list">
-          <details open>
-            <summary>Cos'è CiavIA e quali sezioni sono in arrivo?</summary>
+          <details>
+            <summary>Quali moduli sono attivi su CiavIA?</summary>
             <div class="faq-body">
-              <strong>CiavIA</strong> è una suite multi-tematica basata su intelligenza artificiale pensata per darti risposte rapide, ordinate e subito utilizzabili. Oggi sono già attivi <strong>Cerca Giochi</strong> e <strong>Crea Build PC</strong>; nei prossimi aggiornamenti verranno attivati anche <strong>Pianifica Viaggi</strong>, <strong>Scrittura Testi</strong>, <strong>Genera Immagini</strong> e <strong>IA Generica</strong>, tutti accessibili dallo stesso hub e con lo stesso profilo.
+              Dalla Home puoi aprire 5 moduli operativi: <strong>IA Generica</strong> (chat con memoria fino a 10 scambi o domanda rapida), <strong>Ricambi Auto & Moto</strong> (Garage, Libretto & Scadenze e ricerca pezzi), <strong>Crea Build PC</strong> (Guidata, Manuale e Upgrade), <strong>Cerca Giochi</strong> (catalogo ordinabile con store ufficiali) e <strong>Scrittura Testi</strong> (email, annunci, post, riassunti e CV).
             </div>
           </details>
 
           <details>
-            <summary>Come posso usare i token tra le varie categorie?</summary>
+            <summary>Come funzionano i token condivisi e IA Pro?</summary>
             <div class="faq-body">
-              I tuoi token giornalieri sono <strong>liberi e condivisi</strong> tra tutte le categorie IA: puoi usarli tutti in una sola sezione o dividerli come preferisci (ad esempio una ricerca giochi, una build guidata e una richiesta nelle nuove sezioni). Il contatore in alto a sinistra si aggiorna in tempo reale e si azzera ogni giorno automaticamente. I token non utilizzati non si accumulano al giorno successivo.
+              I token giornalieri si ricaricano automaticamente ogni giorno e puoi usarli liberamente in qualsiasi modulo IA. Chi attiva il piano <strong>Supporter</strong> dispone inoltre di <strong>10 utilizzi IA Pro al giorno</strong> attivabili con un clic dentro <em>IA Generica</em> e <em>Scrittura Testi</em> per risposte più approfondite.
             </div>
           </details>
 
           <details>
-            <summary>Come funziona la sezione CERCA GIOCHI?</summary>
+            <summary>Ricambi Auto & Moto: come uso Garage, Libretto & Scadenze?</summary>
             <div class="faq-body">
-              Scrivi un genere, un titolo o una parola chiave e avvia la ricerca IA (1 token). Ottieni subito un elenco ordinabile con <strong>piattaforma, data di uscita, prezzo previsto, demo gratuita e punteggi</strong> (grafica e community). Su smartphone la tabella si trasforma automaticamente in schede verticali facili da leggere. Cliccando su <strong>Cerca prezzo</strong> apri la ricerca diretta sullo store ufficiale.
+              Nel pannello <strong>Il Mio Garage</strong> (0 token) salvi una sola volta auto e moto: selezionando un veicolo, il modulo imposta automaticamente i link su <strong>auto-doc.it</strong> o <strong>moto.auto-doc.it</strong> (più Amazon per tappezzeria e accessori). Con <strong>📒 Libretto & Scadenze</strong> puoi tenere traccia di km, ultimo tagliando, bollo, assicurazione e revisione con avvisi automatici entro 30 giorni dalla scadenza.
             </div>
           </details>
 
           <details>
-            <summary>Che differenza c'è tra Build Guidata e Build Manuale?</summary>
+            <summary>Crea Build PC: posso modificare una build IA senza spendere altri token?</summary>
             <div class="faq-body">
-              La <strong>Build Guidata</strong> usa l'IA (1 token) per proporre una configurazione PC completa in base a budget, risoluzione e preferenze. La <strong>Build Manuale</strong> (0 token) ti guida passo dopo passo partendo dalla CPU: in base al processore scelto filtra automaticamente schede madri e memorie RAM compatibili. Se possiedi già alcuni pezzi, premi <strong>⏭️ Già in possesso</strong> per escluderli dal totale.
+              Sì! Dopo aver generato una configurazione in <strong>🤖 Guidata</strong> (1 token), premi <strong>🛠️ Personalizza in Manuale (0 Token)</strong>: i componenti vengono trasferiti nel wizard manuale con filtro compatibilità Socket/RAM e link diretti Amazon. Puoi salvare più configurazioni in <strong>💻 Le Mie Build</strong> e usarle anche nella scheda <strong>🔧 Upgrade</strong>.
             </div>
           </details>
 
           <details>
-            <summary>Posso installare CiavIA come app sul telefono o sul PC?</summary>
+            <summary>Come funzionano Checklist e condivisione su WhatsApp?</summary>
             <div class="faq-body">
-              Sì! CiavIA supporta l'installazione diretta come <strong>Web App (PWA)</strong>. Vai nella scheda <strong>⚙️ 2. Impostazioni</strong> qui sopra e clicca su <strong>📲 Aggiungi icona su dispositivo</strong> per avere l'icona sulla schermata Home del telefono o sul desktop del PC, senza passare dagli store. Nella stessa sezione trovi anche le istruzioni rapide se un giorno vorrai rimuoverla.
+              In <em>Crea Build PC</em> e <em>Ricambi Auto & Moto</em> il tasto <strong>Riepilogo & Checklist</strong> ti permette di spuntare i pezzi man mano che li aggiungi al carrello e di inviare tutta la lista (escludendo le voci saltate) direttamente su <strong>WhatsApp</strong>. Anche le risposte di <em>IA Generica</em>, il <em>Libretto Veicolo</em> e i testi di <em>Scrittura</em> hanno il tasto diretto WhatsApp.
             </div>
           </details>
 
           <details>
-            <summary>Devo registrarmi? Come si diventa Supporter?</summary>
+            <summary>Posso installare CiavIA come app su iPhone, Android o PC?</summary>
             <div class="faq-body">
-              La registrazione è facoltativa: da ospite hai 3 token IA al giorno e accesso illimitato alla Build Manuale. Registrandoti gratis dalla pagina <strong>Accedi (👤)</strong> passi a <strong>10 token al giorno</strong>. Se vuoi sostenere lo sviluppo con una donazione libera su PayPal e sbloccare <strong>30 token al giorno</strong>, puoi farlo dalla sezione <strong>Assistenza</strong> o dal tuo <strong>Profilo</strong> e richiedere il codice Supporter.
+              Sì, CiavIA è una <strong>Web App (PWA)</strong>. Puoi aggiungerla alla schermata Home direttamente dal tasto <strong>📲 Installa</strong> nella Home oppure dalla scheda <strong>⚙️ Impostazioni</strong> qui sopra, senza passare dagli store.
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- SEZIONE 2: IMPOSTAZIONI -->
+    <!-- TAB 2: IMPOSTAZIONI -->
     <section class="tab-panel" id="panel-impostazioni">
-      <div class="info-grid">
-        <div class="card">
-          <h2>🌐 Stato Connessione</h2>
-          <div id="net-status-badge" class="status-pill status-ok">● Connessione attiva</div>
-          <p class="subtitle" id="net-status-desc">
-            Tutte le funzioni (ricerca giochi, build guidata e verifica prezzi sugli store) sono disponibili.
-          </p>
+      <div class="status-strip">
+        <div class="status-left">
+          <span id="net-status-badge" class="status-pill status-ok">● Online</span>
+          <span class="status-pill status-neutral">CiavIA Web App</span>
         </div>
-
-        <div class="card">
-          <h2>📦 Versione & Aggiornamenti</h2>
-          <div class="status-pill status-ok" id="app-version-badge">Versione 1.0.0</div>
-          <p class="subtitle" id="update-status-desc">
-            Nuovi componenti hardware e miglioramenti vengono rilasciati periodicamente senza bisogno di registrazione.
-          </p>
+        <div class="btn-row" style="margin-top:0;">
+          <a class="btn-secondary" href="benvenuto.html?from=assistenza">📋 Livelli (3-10-30)</a>
+          <a class="btn-secondary" href="privacy.html">🔒 Privacy</a>
         </div>
       </div>
 
-      <!-- GESTIONE ICONA PWA (INSTALLA / COME RIMUOVERE) -->
       <div class="card">
-        <h2>📲 App su Dispositivo (Icona & Rimozione)</h2>
-        <div id="pwa-installed-badge" class="status-pill status-ok" style="display: none;">● App installata su questo dispositivo</div>
-        <p class="subtitle" id="pwa-desc">
-          Aggiungi l'icona di <strong>CiavIA</strong> sulla schermata Home del telefono o sul desktop del PC per aprirla in un tocco come una vera app.
-        </p>
+        <h2>📲 App su Dispositivo (PWA)</h2>
+        <p class="card-desc">Aggiungi l'icona di CiavIA alla schermata Home del telefono o sul desktop del PC per aprirla a schermo intero come un'app.</p>
 
-        <div class="btn-row" id="pwa-install-row">
-          <div class="install-wrap" id="install-wrap">
-            <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona su dispositivo</button>
-            <span class="install-tooltip" role="tooltip">App già installata sul dispositivo</span>
-          </div>
+        <div class="btn-row">
+          <span id="pwa-installed-badge" class="status-pill status-ok" style="display:none;">✅ App già installata</span>
+          <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona su dispositivo</button>
         </div>
         <div class="install-help" id="install-help"></div>
 
-        <div class="uninstall-guide">
-          <strong>Come rimuovere l'icona o disinstallare CiavIA:</strong><br />
-          • <strong>Su PC (Edge / Chrome):</strong> apri CiavIA, clicca i tre puntini <strong>⋯</strong> nella barra in alto della finestra e scegli <strong>Disinstalla CiavIA</strong> (oppure vai su <code>edge://apps</code> / <code>chrome://apps</code>).<br />
-          • <strong>Su Smartphone (Android / iPhone):</strong> tieni premuta l'icona di CiavIA sulla schermata Home e tocca <strong>Rimuovi</strong> o <strong>Disinstalla</strong>.
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>⚙️ Preferenze App</h2>
-
-        <div class="setting-row">
-          <div>
-            <div class="setting-title">Notifiche di aggiornamento</div>
-            <div class="setting-desc">Avvisa automaticamente all'apertura quando è disponibile una nuova versione o un aggiornamento del catalogo hardware.</div>
+        <details style="margin-top:12px;">
+          <summary>Come rimuovere l'icona o disinstallare CiavIA</summary>
+          <div class="faq-body">
+            • <strong>iPhone / Android:</strong> tieni premuta l'icona di CiavIA sulla schermata Home e tocca <strong>Rimuovi</strong> o <strong>Disinstalla</strong>.<br />
+            • <strong>PC (Chrome / Edge):</strong> apri CiavIA, clicca i tre puntini <strong>⋯</strong> in alto nella finestra e scegli <strong>Disinstalla CiavIA</strong>.
           </div>
-          <label class="switch" aria-label="Attiva o disattiva notifiche di aggiornamento">
-            <input type="checkbox" id="toggle-update-notify" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-primary" id="btn-check-updates" type="button">🔄 Controlla aggiornamenti ora</button>
-          <a class="btn-secondary" href="benvenuto.html?from=assistenza">📋 Offerta & Livelli (3-10-30)</a>
-          <a class="btn-secondary" href="privacy.html">🔒 Informativa Privacy</a>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <h2>🛠️ Ripristino Rapido</h2>
-        <p class="subtitle">Se vuoi ripartire da zero con il tema grafico o rimuovere la build manuale salvata nel browser, usa i pulsanti qui sotto.</p>
-        <div class="btn-row">
-          <button class="btn-secondary" id="btn-reset-theme" type="button">☀️ Ripristina tema chiaro</button>
-          <button class="btn-danger" id="btn-clear-build" type="button">🗑️ Cancella build salvata</button>
+        <h2>💾 Dati salvati sul dispositivo (0 token)</h2>
+        <p class="card-desc">Tutti questi dati restano solo nel tuo browser. Puoi pulire singolarmente cronologie e cache senza toccare il tuo Garage o le tue Build.</p>
+
+        <div class="storage-grid">
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">💬 Chat IA Generica</span>
+              <span class="storage-meta" id="stat-ia">Vuota</span>
+            </div>
+            <button class="btn-mini" type="button" data-clear="ia">Pulisci</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">✍️ Storico Scrittura</span>
+              <span class="storage-meta" id="stat-scrittura">Vuoto</span>
+            </div>
+            <button class="btn-mini" type="button" data-clear="scrittura">Pulisci</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">⚡ Cache Build & Bozza</span>
+              <span class="storage-meta" id="stat-cache-build">Vuota</span>
+            </div>
+            <button class="btn-mini" type="button" data-clear="cache_build">Pulisci</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">🎨 Tema Grafico</span>
+              <span class="storage-meta" id="stat-theme">Chiaro</span>
+            </div>
+            <button class="btn-mini" type="button" data-clear="theme">Ripristina</button>
+          </div>
+        </div>
+
+        <div class="storage-divider">Archivi personali (richiedono conferma)</div>
+
+        <div class="storage-grid" style="margin-top:0;">
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">🏍️ Garage & Libretto</span>
+              <span class="storage-meta" id="stat-garage">Nessun veicolo</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="garage">🗑️ Svuota</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">💻 Le Mie Build</span>
+              <span class="storage-meta" id="stat-builds">Nessuna build</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="builds">🗑️ Svuota</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SEZIONE 3: ASSISTENZA & SUPPORTO -->
+    <!-- TAB 3: ASSISTENZA -->
     <section class="tab-panel" id="panel-assistenza">
       <div class="card">
-        <h2>✉️ Contatta l'Assistenza</h2>
-        <p class="subtitle">Hai trovato un errore, un componente mancante o vuoi chiedere informazioni? Invia una segnalazione diretta.</p>
+        <h2>✉️ Invia una segnalazione</h2>
+        <p class="card-desc">Hai trovato un bug, un componente mancante o vuoi informazioni sul piano Supporter? Scrivici direttamente.</p>
 
         <form id="support-form">
           <div class="form-grid">
@@ -872,7 +947,7 @@
               <input type="email" id="support-email" required placeholder="es. nome@email.it" />
             </div>
             <div class="field">
-              <label for="support-nick">Nickname (facoltativo)</label>
+              <label for="support-nick">Nickname (opzionale)</label>
               <input type="text" id="support-nick" placeholder="Il tuo nome o nickname" />
             </div>
             <div class="field full">
@@ -891,32 +966,22 @@
         </form>
       </div>
 
-      <div class="card donate-card">
-        <h2>☕ Supporta lo Sviluppatore</h2>
-        <p class="subtitle">
-          CiavIA è un progetto indipendente e gratuito. Se l'app ti è stata utile per trovare un gioco o assemblare il tuo PC, puoi offrire un caffè simbolico per supportare i futuri aggiornamenti e il mantenimento del servizio.
-        </p>
-        <div class="btn-row">
-          <button class="btn-donate" id="btn-donate" type="button">☕ Offri un caffè (Donazione libera)</button>
+      <section class="supporter-banner" id="supporter-banner">
+        <div class="supporter-banner-text">
+          <strong>⭐ Supporta CiavIA: 30 Token al giorno + 10 IA Pro</strong>
+          <span>Con una donazione libera aiuti lo sviluppo indipendente del progetto e attivi il piano Supporter.</span>
         </div>
-      </div>
+        <div class="supporter-banner-actions">
+          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
+          <a class="btn-secondary" href="login.html">Ho un codice</a>
+        </div>
+      </section>
     </section>
   </div>
 
   <script>
-    const APP_CONFIG = {
-      version: "1.0.0",
-      themeStorageKey: "creabuild_theme_mode",
-      manualBuildStorageKey: "creabuild_wizard_saved_v2",
-      updateNotifyStorageKey: "creabuild_notify_updates",
-      updateCheckUrl: "",
-      donationUrl: "https://paypal.me/VCiavarella446",
-      routes: { home: "index.html" },
-      messages: {
-        confirmClose: "Vuoi davvero chiudere CiavIA?",
-        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
-      }
-    };
+    const THEME_KEY = "creabuild_theme_mode";
+    const PWA_KEY = "ciavia_pwa_installed_v1";
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
@@ -924,91 +989,18 @@
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
     const netBadge = document.getElementById("net-status-badge");
-    const netDesc = document.getElementById("net-status-desc");
-    const toggleUpdateNotify = document.getElementById("toggle-update-notify");
-    const btnCheckUpdates = document.getElementById("btn-check-updates");
-    const updateStatusDesc = document.getElementById("update-status-desc");
-
-    // PWA INSTALLA / RIMOZIONE
-    const PWA_KEY = "ciavia_pwa_installed_v1";
-    let deferredPrompt = null;
-    const pwaInstalledBadge = document.getElementById("pwa-installed-badge");
-    const installWrap = document.getElementById("install-wrap");
-    const btnInstallApp = document.getElementById("btn-install-app");
-    const installHelp = document.getElementById("install-help");
-
-    function setInstalledState(installed) {
-      if (pwaInstalledBadge) pwaInstalledBadge.style.display = installed ? "inline-flex" : "none";
-      if (installWrap) installWrap.classList.toggle("is-installed", installed);
-      if (btnInstallApp) {
-        btnInstallApp.disabled = installed;
-        btnInstallApp.textContent = installed ? "✅ App già installata" : "📲 Aggiungi icona su dispositivo";
-      }
-      if (installed) {
-        localStorage.setItem(PWA_KEY, "1");
-        if (installHelp) installHelp.style.display = "none";
-      } else {
-        localStorage.removeItem(PWA_KEY);
-      }
-    }
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
-
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isStandalone || localStorage.getItem(PWA_KEY) === "1") {
-      setInstalledState(true);
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      // Se il browser propone l'installazione, l'app non è (più) installata
-      setInstalledState(false);
-    });
-
-    window.addEventListener("appinstalled", () => {
-      setInstalledState(true);
-      showNotice("CiavIA è stata aggiunta al tuo dispositivo!");
-    });
-
-    if (btnInstallApp) {
-      btnInstallApp.addEventListener("click", async () => {
-        if (btnInstallApp.disabled) return;
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const choice = await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          if (choice && choice.outcome === "accepted") {
-            setInstalledState(true);
-          }
-          return;
-        }
-
-        const ua = navigator.userAgent || "";
-        const isIOS = /iPhone|iPad|iPod/i.test(ua);
-        installHelp.style.display = "block";
-        if (isIOS) {
-          installHelp.innerHTML = "<strong>Su iPhone / iPad (Safari):</strong> tocca l'icona <strong>Condividi ⬆️</strong> in basso, scorri e scegli <strong>Aggiungi alla schermata Home</strong>.";
-        } else {
-          installHelp.innerHTML = "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong> o icona nella barra indirizzi) e scegli <strong>Installa CiavIA</strong> oppure <strong>Aggiungi a schermata Home</strong>.";
-        }
-      });
-    }
-    
-    document.getElementById("link-home").href = APP_CONFIG.routes.home;
-    document.getElementById("app-version-badge").textContent = "Versione " + APP_CONFIG.version;
+    const supporterBanner = document.getElementById("supporter-banner");
 
     function updateDateTime() {
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
-    function showNotice(text) {
+    function showNotice(text, type = "") {
+      noticeBox.className = "notice" + (type ? " " + type : "");
       noticeBox.textContent = text;
       noticeBox.style.display = "block";
       noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1021,10 +1013,11 @@
       if (themeTooltip) {
         themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
       }
-      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      refreshStorageStats();
     }
-    
-    // SWITCHER 3 SEZIONI (Guida / Impostazioni / Assistenza)
+
+    // --- SWITCHER 3 SEZIONI ---
     const tabs = [
       { btn: document.getElementById("tab-guida"), panel: document.getElementById("panel-guida") },
       { btn: document.getElementById("tab-impostazioni"), panel: document.getElementById("panel-impostazioni") },
@@ -1038,85 +1031,189 @@
         t.btn.setAttribute("aria-selected", String(isActive));
         t.panel.classList.toggle("active", isActive);
       });
+      if (index === 1) refreshStorageStats();
     }
 
-    tabs.forEach((t, i) => {
-      t.btn.addEventListener("click", () => activateTab(i));
-    });
+    tabs.forEach((t, i) => t.btn.addEventListener("click", () => activateTab(i)));
 
+    // --- STATO RETE ---
     function updateNetworkStatus() {
       if (navigator.onLine) {
         netBadge.className = "status-pill status-ok";
-        netBadge.textContent = "● Connessione Internet attiva";
-        netDesc.textContent = "Tutte le funzioni (ricerca giochi, build guidata e verifica prezzi sugli store) sono disponibili.";
+        netBadge.textContent = "● Online";
       } else {
         netBadge.className = "status-pill status-warn";
-        netBadge.textContent = "● Connessione assente (Offline)";
-        netDesc.textContent = "Sei offline: puoi comunque usare la Build Manuale e consultare i componenti salvati in locale.";
+        netBadge.textContent = "● Offline";
       }
     }
 
-    // Preferenza notifiche aggiornamenti
-    const savedNotify = localStorage.getItem(APP_CONFIG.updateNotifyStorageKey);
-    toggleUpdateNotify.checked = savedNotify === null ? true : savedNotify === "true";
+    // --- GESTIONE PWA ---
+    let deferredPrompt = null;
+    const pwaInstalledBadge = document.getElementById("pwa-installed-badge");
+    const btnInstallApp = document.getElementById("btn-install-app");
+    const installHelp = document.getElementById("install-help");
 
-    toggleUpdateNotify.addEventListener("change", () => {
-      localStorage.setItem(APP_CONFIG.updateNotifyStorageKey, String(toggleUpdateNotify.checked));
-      showNotice(
-        toggleUpdateNotify.checked
-          ? "Notifiche di aggiornamento attivate."
-          : "Notifiche di aggiornamento disattivate."
-      );
+    function setInstalledState(installed) {
+      if (pwaInstalledBadge) pwaInstalledBadge.style.display = installed ? "inline-flex" : "none";
+      if (btnInstallApp) btnInstallApp.style.display = installed ? "none" : "inline-flex";
+      if (installed) {
+        localStorage.setItem(PWA_KEY, "1");
+        if (installHelp) installHelp.style.display = "none";
+      } else {
+        localStorage.removeItem(PWA_KEY);
+      }
+    }
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone || localStorage.getItem(PWA_KEY) === "1") {
+      setInstalledState(true);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setInstalledState(false);
     });
 
-    // Controllo aggiornamenti manuale
-    btnCheckUpdates.addEventListener("click", async () => {
-      if (!navigator.onLine) {
-        showNotice("Connessione assente: collegati a Internet per controllare eventuali aggiornamenti.");
-        return;
-      }
+    window.addEventListener("appinstalled", () => {
+      setInstalledState(true);
+      showNotice("✅ CiavIA è stata aggiunta alla schermata Home!", "ok");
+    });
 
-      if (!APP_CONFIG.updateCheckUrl) {
-        updateStatusDesc.textContent = "Hai già l'ultima versione disponibile (" + APP_CONFIG.version + ").";
-        showNotice("Nessun aggiornamento in sospeso: sei sulla versione " + APP_CONFIG.version + ".");
-        return;
-      }
-
-      btnCheckUpdates.disabled = true;
-      btnCheckUpdates.textContent = "⏳ Controllo in corso...";
-      try {
-        const res = await fetch(APP_CONFIG.updateCheckUrl, { cache: "no-store" });
-        const data = await res.json();
-        if (data.version && data.version !== APP_CONFIG.version) {
-          updateStatusDesc.textContent = "Nuova versione disponibile: " + data.version + "!";
-          showNotice("È disponibile la versione " + data.version + ". " + (data.notes || ""));
-          if (data.downloadUrl && window.confirm("È disponibile la versione " + data.version + ". Vuoi aprire la pagina di download?")) {
-            window.open(data.downloadUrl, "_blank", "noopener,noreferrer");
-          }
-        } else {
-          updateStatusDesc.textContent = "L'app è aggiornata all'ultima versione (" + APP_CONFIG.version + ").";
-          showNotice("CiavIA è già aggiornata all'ultima versione.");
+    if (btnInstallApp) {
+      btnInstallApp.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (choice && choice.outcome === "accepted") setInstalledState(true);
+          return;
         }
-      } catch (err) {
-        showNotice("Impossibile verificare gli aggiornamenti in questo momento. Riprova più tardi.");
-      } finally {
-        btnCheckUpdates.disabled = false;
-        btnCheckUpdates.textContent = "🔄 Controlla aggiornamenti ora";
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        installHelp.style.display = "block";
+        installHelp.innerHTML = isIOS
+          ? "<strong>Su iPhone / iPad (Safari):</strong> tocca <strong>Condividi ⬆️</strong> in basso, poi <strong>Aggiungi alla schermata Home</strong>."
+          : "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong>) e seleziona <strong>Installa CiavIA</strong> o <strong>Aggiungi a schermata Home</strong>.";
+      });
+    }
+
+    // --- STATISTICHE & PULIZIA SELETTIVA DATI LOCALI ---
+    function safeParse(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
       }
+    }
+
+    function refreshStorageStats() {
+      const chat = safeParse("ciavia_ia_chat_v1");
+      const quick = safeParse("ciavia_ia_quick_v1");
+      const chatMsgs = Array.isArray(chat) ? chat.length : 0;
+      const statIa = document.getElementById("stat-ia");
+      if (statIa) {
+        statIa.textContent = chatMsgs > 0
+          ? (Math.ceil(chatMsgs / 2) + " scambi salvati")
+          : (quick && quick.answer ? "1 risposta rapida" : "Vuota");
+      }
+
+      const scr = safeParse("ciavia_scrittura_history_v1");
+      const scrCount = Array.isArray(scr) ? scr.length : 0;
+      const statScr = document.getElementById("stat-scrittura");
+      if (statScr) {
+        statScr.textContent = scrCount > 0 ? (scrCount === 1 ? "1 testo salvato" : scrCount + " testi salvati") : "Vuoto";
+      }
+
+      const hasCache = Boolean(
+        localStorage.getItem("ciavia_build_guided_cache_v1") ||
+        localStorage.getItem("ciavia_build_upgrade_cache_v1") ||
+        localStorage.getItem("creabuild_wizard_saved_v2")
+      );
+      const statCache = document.getElementById("stat-cache-build");
+      if (statCache) statCache.textContent = hasCache ? "Dati presenti" : "Vuota";
+
+      const statTheme = document.getElementById("stat-theme");
+      if (statTheme) statTheme.textContent = document.body.classList.contains("dark-theme") ? "Scuro" : "Chiaro";
+
+      const garage = safeParse("ciavia_garage_v1");
+      const vehs = garage && Array.isArray(garage.vehicles) ? garage.vehicles.length : 0;
+      const statGarage = document.getElementById("stat-garage");
+      if (statGarage) statGarage.textContent = vehs > 0 ? (vehs === 1 ? "1 veicolo salvato" : vehs + " veicoli salvati") : "Nessun veicolo";
+
+      const builds = safeParse("ciavia_saved_builds_v1");
+      const bCount = builds && Array.isArray(builds.builds) ? builds.builds.length : 0;
+      const statBuilds = document.getElementById("stat-builds");
+      if (statBuilds) statBuilds.textContent = bCount > 0 ? (bCount === 1 ? "1 build salvata" : bCount + " build salvate") : "Nessuna build";
+    }
+
+    document.querySelectorAll("[data-clear]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-clear");
+        if (target === "ia") {
+          localStorage.removeItem("ciavia_ia_chat_v1");
+          localStorage.removeItem("ciavia_ia_quick_v1");
+          showNotice("✅ Cronologia IA Generica pulita.", "ok");
+        } else if (target === "scrittura") {
+          localStorage.removeItem("ciavia_scrittura_history_v1");
+          showNotice("✅ Storico Scrittura Testi svuotato.", "ok");
+        } else if (target === "cache_build") {
+          localStorage.removeItem("ciavia_build_guided_cache_v1");
+          localStorage.removeItem("ciavia_build_upgrade_cache_v1");
+          localStorage.removeItem("creabuild_wizard_saved_v2");
+          showNotice("✅ Cache e bozza Build PC pulite.", "ok");
+        } else if (target === "theme") {
+          applyTheme("light");
+          showNotice("✅ Tema chiaro ripristinato.", "ok");
+          return;
+        } else if (target === "garage") {
+          if (!window.confirm("Vuoi davvero eliminare tutti i veicoli, il Libretto & Scadenze e la lista manuale Ricambi?")) return;
+          localStorage.removeItem("ciavia_garage_v1");
+          localStorage.removeItem("ciavia_ricambi_manual_v1");
+          showNotice("🗑️ Garage e Libretto svuotati.", "warn");
+        } else if (target === "builds") {
+          if (!window.confirm("Vuoi davvero eliminare tutte le configurazioni salvate in Le Mie Build?")) return;
+          localStorage.removeItem("ciavia_saved_builds_v1");
+          showNotice("🗑️ Le Mie Build svuotate.", "warn");
+        }
+        refreshStorageStats();
+      });
     });
 
-    // Invio segnalazione al server (/support)
+    // --- PRECOMPILAZIONE FORM SE LOGGATO & INVIO /SUPPORT ---
+    function prefillUserSupport() {
+      const user = safeParse("creabuild_user_v1");
+      if (!user) return;
+      const emailEl = document.getElementById("support-email");
+      const nickEl = document.getElementById("support-nick");
+      if (emailEl && !emailEl.value && user.email) emailEl.value = user.email;
+      if (nickEl && !nickEl.value && (user.nickname || user.username)) {
+        nickEl.value = user.nickname || user.username;
+      }
+    }
+
+    function syncSupporterBanner() {
+      if (!supporterBanner) return;
+      try {
+        const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
+        if (status && status.role === "supporter") {
+          supporterBanner.style.display = "none";
+        }
+      } catch {}
+    }
+
     const supportForm = document.getElementById("support-form");
     const btnSendSupport = document.getElementById("btn-send-support");
 
     supportForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!navigator.onLine) {
-        showNotice("Connessione assente: collegati a Internet per inviare una segnalazione.");
+        showNotice("Connessione assente: collegati a Internet per inviare una segnalazione.", "warn");
         return;
       }
       if (!window.CreaBuildQuota || !window.CreaBuildQuota.API_BASE) {
-        showNotice("Servizio temporaneamente non raggiungibile. Riprova tra poco.");
+        showNotice("Servizio temporaneamente non raggiungibile. Riprova tra poco.", "error");
         return;
       }
 
@@ -1135,49 +1232,24 @@
           headers: window.CreaBuildQuota.getAuthHeaders(),
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          showNotice(data.errore || "Errore durante l'invio della segnalazione.");
+          showNotice(data.errore || "Errore durante l'invio della segnalazione.", "error");
         } else {
-          showNotice(data.messaggio || "Segnalazione inviata con successo!");
+          showNotice(data.messaggio || "✅ Segnalazione inviata con successo!", "ok");
           supportForm.reset();
+          prefillUserSupport();
         }
-      } catch (err) {
-        showNotice("Impossibile inviare la segnalazione in questo momento. Verifica la connessione e riprova.");
+      } catch {
+        showNotice("Impossibile inviare la segnalazione in questo momento. Verifica la connessione e riprova.", "error");
       } finally {
         btnSendSupport.disabled = false;
         btnSendSupport.textContent = "📨 Invia segnalazione";
       }
     });
 
-    // Pulsante donazione
-    document.getElementById("btn-donate").addEventListener("click", () => {
-      if (!APP_CONFIG.donationUrl) {
-        showNotice("Link donazione non ancora configurato. Inserisci il tuo link PayPal.me o Ko-fi in APP_CONFIG.donationUrl.");
-        return;
-      }
-      window.open(APP_CONFIG.donationUrl, "_blank", "noopener,noreferrer");
-    });
-
     themeBtn.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-    });
-
-    document.getElementById("btn-close").addEventListener("click", () => {
-      if (!window.confirm(APP_CONFIG.messages.confirmClose)) return;
-      window.close();
-      setTimeout(() => { if (!window.closed) showNotice(APP_CONFIG.messages.closedFallback); }, 120);
-    });
-
-    document.getElementById("btn-reset-theme").addEventListener("click", () => {
-      applyTheme("light");
-      showNotice("Tema chiaro ripristinato.");
-    });
-
-    document.getElementById("btn-clear-build").addEventListener("click", () => {
-      if (!window.confirm("Vuoi cancellare la build manuale salvata nel browser?")) return;
-      localStorage.removeItem(APP_CONFIG.manualBuildStorageKey);
-      showNotice("Build salvata rimossa con successo.");
     });
 
     window.addEventListener("online", updateNetworkStatus);
@@ -1185,8 +1257,11 @@
 
     updateNetworkStatus();
     updateDateTime();
-    setInterval(updateDateTime, 1000);
-    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    prefillUserSupport();
+    refreshStorageStats();
+    window.addEventListener("load", syncSupporterBanner);
   </script>
   <script src="quota.js"></script>
 </body>
