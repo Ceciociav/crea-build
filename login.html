@@ -631,6 +631,14 @@
     <div class="card hidden" id="profile-card">
       <h2>👤 Stato del tuo Profilo</h2>
       <div class="profile-grid">
+
+        <div class="profile-item">
+          <div class="profile-label">ID Utente</div>
+          <div class="profile-value" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <span id="profile-id-value">-</span>
+            <button type="button" class="btn-secondary" id="btn-copy-uid" style="padding:4px 8px; font-size:11.5px;">📋 Copia</button>
+          </div>
+        </div>
         <div class="profile-item">
           <div class="profile-label">Nickname</div>
           <div class="profile-value" id="profile-nickname-value">-</div>
@@ -657,19 +665,22 @@
         </div>
       </div>
 
-      <!-- RISCATTA CODICE SUPPORTER -->
+      <!-- SUPPORTER: DONAZIONE + ATTIVAZIONE DA REMOTO O CODICE -->
       <div class="supporter-redeem" id="supporter-box">
-        <strong>⭐ Diventa Supporter (30 Token/Giorno + 10 IA Pro)</strong>
+        <strong>☕ Supporta CiavIA (Facoltativo — 30 Token/Giorno + 10 IA Pro)</strong>
         <p class="card-desc" style="margin-top: 4px;">
-          Supporta il progetto con una donazione libera su PayPal e attiva il tuo codice Supporter qui sotto.
+          CiavIA è gratis e senza pubblicità. Se vuoi contribuire ai costi dei server con una donazione libera su PayPal:
+          <strong>1)</strong> copia la nota qui sotto, <strong>2)</strong> incollala nel messaggio su PayPal.
+          Attiveremo il piano Supporter sul tuo profilo direttamente da remoto appena verificata la donazione.
         </p>
         <div class="btn-row" style="margin-top: 10px;">
-          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
-          <a class="btn-secondary" href="assistenza.html">Richiedi codice</a>
+          <button class="btn-secondary" id="btn-copy-paypal-note" type="button">📋 Copia nota per PayPal</button>
+          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Apri PayPal.Me</a>
+          <a class="btn-secondary" href="assistenza.html">Hai già donato senza nota?</a>
         </div>
-        <form id="form-supporter" class="inline-row">
-          <input type="text" id="supporter-code" placeholder="Inserisci codice (es. CIAVIA-XXXX)" required />
-          <button class="btn-primary" id="btn-supporter" type="submit">Attiva Supporter</button>
+        <form id="form-supporter" class="inline-row" style="margin-top: 12px;">
+          <input type="text" id="supporter-code" placeholder="Hai un codice promozionale? Inseriscilo qui" required />
+          <button class="btn-primary" id="btn-supporter" type="submit">Attiva codice</button>
         </form>
       </div>
 
@@ -771,6 +782,7 @@
       authSection.classList.add("hidden");
       profileCard.classList.remove("hidden");
 
+      document.getElementById("profile-id-value").textContent = user.id ? `#${user.id}` : "-";
       document.getElementById("profile-nickname-value").textContent = user.nickname || "-";
       document.getElementById("profile-email-value").textContent = user.email || "-";
       document.getElementById("profile-role-value").textContent =
@@ -843,6 +855,30 @@
         btn.disabled = false;
         btn.textContent = "✨ Crea Account Gratuito";
       }
+    });
+
+    // COPIA ID UTENTE E NOTA PAYPAL
+    async function copyToClipboard(text, btn, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "✅ Copiato!";
+        setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+      } catch {
+        window.prompt("Copia questo testo:", text);
+      }
+    }
+
+    document.getElementById("btn-copy-uid")?.addEventListener("click", (e) => {
+      const user = window.CreaBuildQuota?.getUser();
+      if (!user || !user.id) return;
+      copyToClipboard(String(user.id), e.currentTarget, "📋 Copia");
+    });
+
+    document.getElementById("btn-copy-paypal-note")?.addEventListener("click", (e) => {
+      const user = window.CreaBuildQuota?.getUser();
+      if (!user) return;
+      const note = `CiavIA Supporter | ID: ${user.id || "-"} | ${user.nickname || "-"} | ${user.email || "-"}`;
+      copyToClipboard(note, e.currentTarget, "📋 Copia nota per PayPal");
     });
 
     // CODICE SUPPORTER
