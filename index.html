@@ -631,6 +631,79 @@
       background: var(--surface-hover);
     }
 
+    /* MODALE PERSONALIZZA HOME */
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .custom-row.is-hidden {
+      opacity: 0.55;
+    }
+
+    .custom-row-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .custom-row-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .custom-move-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-move {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .btn-move:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .btn-move:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
     /* RESPONSIVE MOBILE / iPHONE */
     @media (max-width: 680px) {
       body {
@@ -758,7 +831,7 @@
         <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
         <div class="brand-text">
           <h1>CiavIA</h1>
-          <p class="brand-tagline">IA, Ricambi Auto & Moto, Build PC, Giochi e Testi pronti all'uso.</p>
+          <p class="brand-tagline">Il tuo assistente IA tutto-in-uno: IA intelligente,  Auto & Moto, PC, Giochi, Testi, Eventi e Viaggi, sincronizzati in Cloud.</p>
         </div>
       </div>
 
@@ -775,6 +848,12 @@
               <span>📲</span>
               <span class="install-label">Installa</span>
             </button>
+          </div>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-customize-home" type="button" aria-label="Personalizza Home" aria-describedby="tip-customize">
+              <span>🎛️</span>
+            </button>
+            <span class="tool-tooltip" id="tip-customize" role="tooltip">Personalizza Home</span>
           </div>
 
           <div class="tool-action">
@@ -925,7 +1004,22 @@
       </div>
     </div>
   </div>
-
+  <div class="install-modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="customize-modal-title">🎛️ Personalizza Home</h3>
+        <button class="btn-modal-sec" id="btn-close-customize" type="button">✕ Chiudi</button>
+      </div>
+      <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.4;">
+        Scegli quali moduli mostrare nella Home e usa le frecce per cambiare ordine.
+      </p>
+      <div class="custom-list" id="customize-list"></div>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-reset-customize" type="button">🔄 Ripristina tutto</button>
+        <button class="btn-modal-sec" id="btn-done-customize" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Fatto</button>
+      </div>
+    </div>
+  </div>
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
@@ -1180,6 +1274,157 @@
         closeInstallModal();
       });
     }
+
+    // --- PERSONALIZZA HOME (MOSTRA/NASCONDI + ORDINE + RIPRISTINO) ---
+    const HOME_LAYOUT_KEY = "ciavia_home_layout_v1";
+    const launcherGrid = document.querySelector(".launcher-grid");
+    const customizeModal = document.getElementById("customize-modal");
+    const customizeListEl = document.getElementById("customize-list");
+    const btnCustomizeHome = document.getElementById("btn-customize-home");
+
+    const defaultTiles = Array.from(launcherGrid.querySelectorAll(".app-tile")).map((el) => ({
+      id: el.getAttribute("href"),
+      title: (el.querySelector("h2")?.textContent || "").trim(),
+      icon: (el.querySelector(".tile-icon")?.textContent || "").trim(),
+      el
+    }));
+
+    function loadHomeLayout() {
+      const saved = safeJsonParse(HOME_LAYOUT_KEY);
+      const validIds = defaultTiles.map((t) => t.id);
+      const order = Array.isArray(saved?.order)
+        ? saved.order.filter((id) => validIds.includes(id))
+        : [];
+      validIds.forEach((id) => { if (!order.includes(id)) order.push(id); });
+
+      const hidden = Array.isArray(saved?.hidden)
+        ? saved.hidden.filter((id) => validIds.includes(id))
+        : [];
+
+      // Sicurezza: almeno 1 modulo deve restare sempre visibile
+      if (hidden.length >= validIds.length) hidden.pop();
+      return { order, hidden };
+    }
+
+    function saveHomeLayout(layout) {
+      try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
+    }
+
+    function applyHomeLayout() {
+      const layout = loadHomeLayout();
+      const map = new Map(defaultTiles.map((t) => [t.id, t]));
+      layout.order.forEach((id) => {
+        const item = map.get(id);
+        if (!item) return;
+        item.el.style.display = layout.hidden.includes(id) ? "none" : "";
+        launcherGrid.appendChild(item.el);
+      });
+    }
+
+    function renderCustomizeList() {
+      const layout = loadHomeLayout();
+      const map = new Map(defaultTiles.map((t) => [t.id, t]));
+      customizeListEl.innerHTML = "";
+
+      layout.order.forEach((id, idx) => {
+        const item = map.get(id);
+        if (!item) return;
+        const isHidden = layout.hidden.includes(id);
+
+        const row = document.createElement("div");
+        row.className = "custom-row" + (isHidden ? " is-hidden" : "");
+
+        const label = document.createElement("label");
+        label.className = "custom-row-label";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !isHidden;
+        cb.addEventListener("change", () => {
+          const cur = loadHomeLayout();
+          if (cb.checked) {
+            cur.hidden = cur.hidden.filter((x) => x !== id);
+          } else {
+            const visibleCount = cur.order.length - cur.hidden.length;
+            if (visibleCount <= 1) {
+              cb.checked = true;
+              return;
+            }
+            if (!cur.hidden.includes(id)) cur.hidden.push(id);
+          }
+          saveHomeLayout(cur);
+          applyHomeLayout();
+          renderCustomizeList();
+        });
+
+        const text = document.createElement("span");
+        text.textContent = `${item.icon} ${item.title}`;
+        label.append(cb, text);
+
+        const moveBox = document.createElement("div");
+        moveBox.className = "custom-move-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn-move";
+        upBtn.textContent = "⬆️";
+        upBtn.title = "Sposta su";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => {
+          const cur = loadHomeLayout();
+          [cur.order[idx - 1], cur.order[idx]] = [cur.order[idx], cur.order[idx - 1]];
+          saveHomeLayout(cur);
+          applyHomeLayout();
+          renderCustomizeList();
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn-move";
+        downBtn.textContent = "⬇️";
+        downBtn.title = "Sposta giù";
+        downBtn.disabled = idx === layout.order.length - 1;
+        downBtn.addEventListener("click", () => {
+          const cur = loadHomeLayout();
+          [cur.order[idx + 1], cur.order[idx]] = [cur.order[idx], cur.order[idx + 1]];
+          saveHomeLayout(cur);
+          applyHomeLayout();
+          renderCustomizeList();
+        });
+
+        moveBox.append(upBtn, downBtn);
+        row.append(label, moveBox);
+        customizeListEl.appendChild(row);
+      });
+    }
+
+    function openCustomizeModal() {
+      renderCustomizeList();
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      customizeModal.classList.add("open");
+    }
+
+    function closeCustomizeModal() {
+      customizeModal.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    if (btnCustomizeHome) btnCustomizeHome.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-close-customize")?.addEventListener("click", closeCustomizeModal);
+    document.getElementById("btn-done-customize")?.addEventListener("click", closeCustomizeModal);
+    customizeModal?.addEventListener("click", (e) => {
+      if (e.target === customizeModal) closeCustomizeModal();
+    });
+    document.getElementById("btn-reset-customize")?.addEventListener("click", () => {
+      localStorage.removeItem(HOME_LAYOUT_KEY);
+      applyHomeLayout();
+      renderCustomizeList();
+    });
+
+    applyHomeLayout();
+    window.addEventListener("ciavia:cloud-synced", applyHomeLayout);
 
     function updateDateTime() {
       if (!datetimeEl) return;
