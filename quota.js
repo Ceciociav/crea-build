@@ -768,7 +768,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     return originalFetch(input, init).finally(stopLoader);
   };
 })();
-// Sincronizzazione Cloud automatica (0 token, solo utenti loggati)
+// Sincronizzazione Cloud automatica + Indicatore visivo (0 token, solo utenti loggati)
 (function injectCloudSync() {
   if (window.__ciaviaCloudSyncInstalled) return;
   window.__ciaviaCloudSyncInstalled = true;
@@ -789,8 +789,99 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
 
+  if (!document.getElementById("ciavia-cloud-badge-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-cloud-badge-style";
+    st.textContent = `
+      .cb-cloud-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 6px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        background: rgba(16, 185, 129, 0.14);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.28);
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+      }
+      body.dark-theme .cb-cloud-pill {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.35);
+      }
+      .cb-cloud-pill.is-syncing {
+        background: rgba(59, 130, 246, 0.14);
+        color: #2563eb;
+        border-color: rgba(59, 130, 246, 0.3);
+        animation: ciaviaCloudPulse 1.1s ease-in-out infinite;
+      }
+      body.dark-theme .cb-cloud-pill.is-syncing {
+        background: rgba(59, 130, 246, 0.24);
+        color: #93c5fd;
+        border-color: rgba(59, 130, 246, 0.4);
+      }
+      .cb-cloud-pill.is-offline {
+        background: rgba(245, 158, 11, 0.14);
+        color: #b45309;
+        border-color: rgba(245, 158, 11, 0.3);
+      }
+      body.dark-theme .cb-cloud-pill.is-offline {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+        border-color: rgba(245, 158, 11, 0.35);
+      }
+      @keyframes ciaviaCloudPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.55; }
+      }
+      @media (max-width: 640px) {
+        .cb-cloud-pill { margin-left: 0; margin-top: 4px; }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
   function getAuthToken() {
     try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+  }
+
+  function setCloudBadge(state) {
+    const hasToken = !!getAuthToken();
+    document.querySelectorAll("[data-quota-badge]").forEach((badge) => {
+      const parent = badge.parentElement;
+      if (!parent) return;
+      let pill = parent.querySelector(".cb-cloud-pill");
+
+      if (!hasToken || state === "hidden") {
+        if (pill) pill.remove();
+        return;
+      }
+
+      if (!pill) {
+        pill = document.createElement("span");
+        pill.className = "cb-cloud-pill";
+        const anchor = parent.querySelector(".cb-supporter-pill") || badge;
+        anchor.insertAdjacentElement("afterend", pill);
+      }
+
+      pill.classList.remove("is-syncing", "is-offline");
+      if (state === "syncing") {
+        pill.classList.add("is-syncing");
+        pill.textContent = "☁️ Salvataggio...";
+        pill.title = "Sincronizzazione dei tuoi dati sul cloud in corso";
+      } else if (state === "offline") {
+        pill.classList.add("is-offline");
+        pill.textContent = "☁️ Locale";
+        pill.title = "Server non raggiungibile: dati salvati in locale";
+      } else {
+        pill.textContent = "☁️ Cloud";
+        pill.title = "Garage, Build, Eventi e Viaggi salvati sul tuo account";
+      }
+    });
   }
 
   function readLocalBundle() {
@@ -807,8 +898,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   async function pushToCloud() {
     const token = getAuthToken();
     if (!token || !cloudReady) return;
+    setCloudBadge("syncing");
     try {
-      await fetch(API_BASE + "/cloud/data", {
+      const res = await fetch(API_BASE + "/cloud/data", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -816,11 +908,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         },
         body: JSON.stringify({ data: readLocalBundle() })
       });
-    } catch {}
+      setCloudBadge(res.ok ? "synced" : "offline");
+    } catch {
+      setCloudBadge("offline");
+    }
   }
 
   function schedulePush() {
     if (!cloudReady || isApplyingRemote || !getAuthToken()) return;
+    setCloudBadge("syncing");
     clearTimeout(pushTimer);
     pushTimer = setTimeout(pushToCloud, 1500);
   }
@@ -829,14 +925,19 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const token = getAuthToken();
     if (!token) {
       cloudReady = false;
+      setCloudBadge("hidden");
       return;
     }
+    setCloudBadge("syncing");
     try {
       const res = await fetch(API_BASE + "/cloud/data", {
         method: "GET",
         headers: { "Authorization": "Bearer " + token }
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        setCloudBadge("offline");
+        return;
+      }
       const json = await res.json().catch(() => ({}));
       const remote = (json && json.data && typeof json.data === "object") ? json.data : {};
       const remoteKeys = Object.keys(remote).filter(k => CLOUD_KEYS.includes(k));
@@ -854,23 +955,24 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           isApplyingRemote = false;
         }
         cloudReady = true;
+        setCloudBadge("synced");
         if (typeof window.updateLocalBadges === "function") {
           try { window.updateLocalBadges(); } catch {}
         }
         window.dispatchEvent(new CustomEvent("ciavia:cloud-synced"));
       } else {
-        // Cloud ancora vuoto: abilita il sync e, se ci sono dati locali, fa il primo backup
         cloudReady = true;
         if (Object.keys(readLocalBundle()).length > 0) {
           pushToCloud();
+        } else {
+          setCloudBadge("synced");
         }
       }
     } catch {
-      // Se offline, non abilita push per evitare sovrascritture al ritorno online
+      setCloudBadge("offline");
     }
   }
 
-  // Intercetta salvataggi e rimozioni solo sulle 4 chiavi protette
   Storage.prototype.setItem = function (key, value) {
     origSetItem.call(this, key, value);
     if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
