@@ -972,12 +972,121 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       setCloudBadge("offline");
     }
   }
+  function showGuestSaveModal() {
+    let backdrop = document.getElementById("ciavia-guest-save-modal");
+    if (!backdrop) {
+      if (!document.getElementById("ciavia-guest-modal-style")) {
+        const st = document.createElement("style");
+        st.id = "ciavia-guest-modal-style";
+        st.textContent = `
+          .ciavia-guest-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+          }
+          .ciavia-guest-box {
+            width: min(94vw, 390px);
+            background: #ffffff;
+            color: #182032;
+            border: 1px solid #e5e9f2;
+            border-radius: 18px;
+            padding: 22px 20px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+            text-align: center;
+          }
+          body.dark-theme .ciavia-guest-box {
+            background: #1e293b;
+            color: #f1f5f9;
+            border-color: #334155;
+          }
+          .ciavia-guest-box h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+          }
+          .ciavia-guest-box p {
+            margin: 0 0 14px;
+            font-size: 14px;
+            line-height: 1.45;
+            opacity: 0.9;
+          }
+          .ciavia-guest-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+          }
+          .ciavia-guest-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b5bfd, #2563eb);
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none !important;
+          }
+          .ciavia-guest-btn-close {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            color: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+          }
+          body.dark-theme .ciavia-guest-btn-close {
+            border-color: #475569;
+          }
+        `;
+        document.head.appendChild(st);
+      }
 
-  Storage.prototype.setItem = function (key, value) {
-    origSetItem.call(this, key, value);
-    if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
-      schedulePush();
+      backdrop = document.createElement("div");
+      backdrop.id = "ciavia-guest-save-modal";
+      backdrop.className = "ciavia-guest-backdrop";
+      backdrop.innerHTML = `
+        <div class="ciavia-guest-box" role="dialog" aria-modal="true">
+          <h3>🔒 Registrati per salvare</h3>
+          <p>Per poter salvare i tuoi dati (Viaggi, Eventi, Build e Garage) e ritrovarli sempre nel Cloud, devi prima creare un account gratuito.</p>
+          <p style="font-size:13px; opacity:0.8;">⚡ Con l'account gratis passi subito da <strong>3 a 10 ricerche IA</strong> al giorno.</p>
+          <div class="ciavia-guest-actions">
+            <a class="ciavia-guest-btn-primary" href="login.html">🚀 Registrati o Accedi gratis</a>
+            <button type="button" class="ciavia-guest-btn-close" id="ciavia-guest-close-btn">Continua come ospite</button>
+          </div>
+        </div>
+      `;
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop || e.target.id === "ciavia-guest-close-btn") {
+          backdrop.remove();
+        }
+      });
+      document.body.appendChild(backdrop);
     }
+  }
+  Storage.prototype.setItem = function (key, value) {
+    if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
+      if (!getAuthToken()) {
+        const v = String(value || "").trim();
+        if (v && v !== "[]" && v !== "{}") {
+          showGuestSaveModal();
+        }
+        return; // Blocca il salvataggio locale per gli ospiti
+      }
+      origSetItem.call(this, key, value);
+      schedulePush();
+      return;
+    }
+    origSetItem.call(this, key, value);
   };
 
   Storage.prototype.removeItem = function (key) {
