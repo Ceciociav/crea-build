@@ -768,3 +768,130 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     return originalFetch(input, init).finally(stopLoader);
   };
 })();
+// Sincronizzazione Cloud automatica (0 token, solo utenti loggati)
+(function injectCloudSync() {
+  if (window.__ciaviaCloudSyncInstalled) return;
+  window.__ciaviaCloudSyncInstalled = true;
+
+  const CLOUD_KEYS = [
+    "ciavia_garage_v1",
+    "ciavia_saved_builds_v1",
+    "ciavia_saved_events_v1",
+    "ciavia_viaggi_saved_v1"
+  ];
+  const TOKEN_KEY = "creabuild_auth_token_v1";
+  const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+
+  let cloudReady = false;
+  let isApplyingRemote = false;
+  let pushTimer = null;
+
+  const origSetItem = Storage.prototype.setItem;
+  const origRemoveItem = Storage.prototype.removeItem;
+
+  function getAuthToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+  }
+
+  function readLocalBundle() {
+    const out = {};
+    for (const k of CLOUD_KEYS) {
+      const raw = localStorage.getItem(k);
+      if (raw !== null) {
+        try { out[k] = JSON.parse(raw); } catch { out[k] = raw; }
+      }
+    }
+    return out;
+  }
+
+  async function pushToCloud() {
+    const token = getAuthToken();
+    if (!token || !cloudReady) return;
+    try {
+      await fetch(API_BASE + "/cloud/data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ data: readLocalBundle() })
+      });
+    } catch {}
+  }
+
+  function schedulePush() {
+    if (!cloudReady || isApplyingRemote || !getAuthToken()) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushToCloud, 1500);
+  }
+
+  async function pullFromCloud() {
+    const token = getAuthToken();
+    if (!token) {
+      cloudReady = false;
+      return;
+    }
+    try {
+      const res = await fetch(API_BASE + "/cloud/data", {
+        method: "GET",
+        headers: { "Authorization": "Bearer " + token }
+      });
+      if (!res.ok) return;
+      const json = await res.json().catch(() => ({}));
+      const remote = (json && json.data && typeof json.data === "object") ? json.data : {};
+      const remoteKeys = Object.keys(remote).filter(k => CLOUD_KEYS.includes(k));
+
+      if (remoteKeys.length > 0) {
+        isApplyingRemote = true;
+        try {
+          for (const k of CLOUD_KEYS) {
+            if (Object.prototype.hasOwnProperty.call(remote, k) && remote[k] !== null && remote[k] !== undefined) {
+              const val = typeof remote[k] === "string" ? remote[k] : JSON.stringify(remote[k]);
+              origSetItem.call(localStorage, k, val);
+            }
+          }
+        } finally {
+          isApplyingRemote = false;
+        }
+        cloudReady = true;
+        if (typeof window.updateLocalBadges === "function") {
+          try { window.updateLocalBadges(); } catch {}
+        }
+        window.dispatchEvent(new CustomEvent("ciavia:cloud-synced"));
+      } else {
+        // Cloud ancora vuoto: abilita il sync e, se ci sono dati locali, fa il primo backup
+        cloudReady = true;
+        if (Object.keys(readLocalBundle()).length > 0) {
+          pushToCloud();
+        }
+      }
+    } catch {
+      // Se offline, non abilita push per evitare sovrascritture al ritorno online
+    }
+  }
+
+  // Intercetta salvataggi e rimozioni solo sulle 4 chiavi protette
+  Storage.prototype.setItem = function (key, value) {
+    origSetItem.call(this, key, value);
+    if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
+      schedulePush();
+    }
+  };
+
+  Storage.prototype.removeItem = function (key) {
+    origRemoveItem.call(this, key);
+    if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
+      schedulePush();
+    }
+  };
+
+  if (window.CreaBuildQuota) {
+    window.CreaBuildQuota.syncCloudNow = pullFromCloud;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", pullFromCloud);
+  } else {
+    pullFromCloud();
+  }
+})();
