@@ -246,6 +246,19 @@
         method: "POST",
         body: { email, nickname, password, regione }
       });
+      if (data.pendingVerification) {
+        return data;
+      }
+      localStorage.setItem(KEYS.welcome, "account");
+      saveState({ token: data.token, user: data.user, quota: data.quota });
+      return data;
+    },
+
+    async verifyRegistration(email, code) {
+      const data = await apiCall("/auth/verify-register", {
+        method: "POST",
+        body: { email, code }
+      });
       localStorage.setItem(KEYS.welcome, "account");
       saveState({ token: data.token, user: data.user, quota: data.quota });
       return data;

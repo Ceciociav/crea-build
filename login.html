@@ -624,6 +624,32 @@
             <button class="btn-primary" id="btn-register" type="submit">✨ Crea Account Gratuito</button>
           </div>
         </form>
+        <!-- FORM VERIFICA CODICE OTP EMAIL -->
+        <form id="form-verify-otp" class="form-stack hidden">
+          <p class="card-desc">
+            Abbiamo inviato un codice a 6 cifre a <strong id="otp-target-email">-</strong>.<br />
+            Inseriscilo qui sotto per attivare subito l'account (controlla anche in <em>Spam</em> o <em>Promozioni</em> se non lo vedi entro 30 secondi).
+          </p>
+          <div class="field" style="max-width: 240px;">
+            <label for="otp-code">Codice a 6 cifre *</label>
+            <input
+              type="text"
+              id="otp-code"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="123456"
+              style="font-size:20px; font-weight:800; letter-spacing:4px; text-align:center;"
+              required
+            />
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-verify-otp" type="submit">✅ Conferma e Crea Account</button>
+            <button class="btn-secondary" id="btn-resend-otp" type="button">🔄 Reinvia codice</button>
+            <button class="btn-secondary" id="btn-cancel-otp" type="button">✏️ Cambia email</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -720,6 +746,8 @@
     const tabRegister = document.getElementById("tab-register");
     const formLogin = document.getElementById("form-login");
     const formRegister = document.getElementById("form-register");
+    const formVerifyOtp = document.getElementById("form-verify-otp");
+    let pendingRegData = null;
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -759,6 +787,7 @@
       tabRegister.setAttribute("aria-selected", String(isReg));
       formLogin.classList.toggle("hidden", isReg);
       formRegister.classList.toggle("hidden", !isReg);
+      formVerifyOtp.classList.add("hidden");
     }
 
     tabLogin.addEventListener("click", () => switchTab("login"));
@@ -835,29 +864,102 @@
       }
     });
 
-    // REGISTRAZIONE
+    // REGISTRAZIONE (STEP 1: INVIO CODICE + STEP 2: CONFERMA OTP)
     formRegister.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btn-register");
       btn.disabled = true;
-      btn.textContent = "⏳ Creazione account...";
+      btn.textContent = "⏳ Invio codice...";
       hideNotice();
+
+      const payload = {
+        email: document.getElementById("reg-email").value.trim(),
+        nickname: document.getElementById("reg-nickname").value.trim(),
+        password: document.getElementById("reg-password").value,
+        regione: document.getElementById("reg-region").value.trim()
+      };
+
       try {
-        await window.CreaBuildQuota.register(
-          document.getElementById("reg-email").value,
-          document.getElementById("reg-nickname").value,
-          document.getElementById("reg-password").value,
-          document.getElementById("reg-region").value
+        const res = await window.CreaBuildQuota.register(
+          payload.email,
+          payload.nickname,
+          payload.password,
+          payload.regione
         );
-        e.target.reset();
-        renderAuthState();
-        showNotice("✅ Account creato! Ora hai 10 token IA al giorno.", "success");
+        if (res && res.pendingVerification) {
+          pendingRegData = payload;
+          document.getElementById("otp-target-email").textContent = payload.email;
+          document.getElementById("otp-code").value = "";
+          formRegister.classList.add("hidden");
+          formVerifyOtp.classList.remove("hidden");
+          document.getElementById("otp-code").focus();
+          showNotice("📩 Controlla la tua email: ti abbiamo inviato il codice di verifica a 6 cifre.", "success");
+        } else {
+          e.target.reset();
+          renderAuthState();
+          showNotice("✅ Account creato! Ora hai 10 token IA al giorno.", "success");
+        }
       } catch (err) {
         showNotice(err.message, "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "✨ Crea Account Gratuito";
       }
+    });
+
+    formVerifyOtp.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingRegData) return;
+      const btn = document.getElementById("btn-verify-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifica...";
+      hideNotice();
+
+      try {
+        await window.CreaBuildQuota.verifyRegistration(
+          pendingRegData.email,
+          document.getElementById("otp-code").value.trim()
+        );
+        pendingRegData = null;
+        formRegister.reset();
+        formVerifyOtp.reset();
+        formVerifyOtp.classList.add("hidden");
+        renderAuthState();
+        showNotice("✅ Email verificata e account creato! Ora hai 10 token IA al giorno.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Conferma e Crea Account";
+      }
+    });
+
+    document.getElementById("btn-resend-otp").addEventListener("click", async () => {
+      if (!pendingRegData) return;
+      const btn = document.getElementById("btn-resend-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.register(
+          pendingRegData.email,
+          pendingRegData.nickname,
+          pendingRegData.password,
+          pendingRegData.regione
+        );
+        showNotice("🔄 Nuovo codice inviato! Controlla la posta.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Reinvia codice";
+      }
+    });
+
+    document.getElementById("btn-cancel-otp").addEventListener("click", () => {
+      hideNotice();
+      formVerifyOtp.classList.add("hidden");
+      formRegister.classList.remove("hidden");
     });
 
     // COPIA ID UTENTE E NOTA PAYPAL
