@@ -1263,7 +1263,17 @@
         nickEl.value = user.nickname || user.username;
       }
     }
-
+    // Apertura diretta su tab Assistenza (es. da login.html)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("tab") === "assistenza") {
+      activateTab(2);
+      const subjEl = document.getElementById("support-subject");
+      const obj = urlParams.get("oggetto");
+      if (subjEl && !subjEl.value) {
+        if (obj === "supporter") subjEl.value = "Attivazione piano Supporter";
+        else if (obj === "password") subjEl.value = "Ripristino password";
+      }
+    }
     function syncSupporterBanner() {
       if (!supporterBanner) return;
       try {
