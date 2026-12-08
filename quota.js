@@ -1077,10 +1077,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
       if (!getAuthToken()) {
         const v = String(value || "").trim();
-        if (v && v !== "[]" && v !== "{}") {
-          showGuestSaveModal();
+        const prev = localStorage.getItem(key) || "";
+        // Permette sempre di eliminare/svuotare vecchi dati rimasti in locale
+        if (!v || v === "[]" || v === "{}" || v.length < prev.length) {
+          origSetItem.call(this, key, value);
+          return;
         }
-        return; // Blocca il salvataggio locale per gli ospiti
+        showGuestSaveModal();
+        return; // Blocca solo i nuovi salvataggi per gli ospiti
       }
       origSetItem.call(this, key, value);
       schedulePush();
