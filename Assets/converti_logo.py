@@ -1,8 +1,8 @@
 import os
 from PIL import Image
 
-INPUT_FILE = "eventi_logo.png"
-OUTPUT_FILE = "eventi_logo.webp"
+INPUT_FILE = "viaggi_logo.png"
+OUTPUT_FILE = "viaggi_logo.webp"
 MAX_SIZE = 512      # Lato massimo in px
 QUALITY = 85        # Qualità WebP
 PADDING = 8         # Piccolo margine trasparente dopo il ritaglio
