@@ -424,7 +424,7 @@
 <body>
   <main class="wrapper">
     <div class="top-utility">
-      <div class="badge">Benvenuto — CiavIA</div>
+      <div class="badge">Benvenuto — CiavIA (Gratis & Senza Pubblicità)</div>
       <div style="display:flex; gap:8px; align-items:center;">
         <a class="btn btn-secondary" id="btn-back-assistenza" href="assistenza.html" style="display:none; padding:7px 12px; font-size:12.5px;">← Assistenza</a>
         <button class="tool-btn" id="btn-theme" type="button" title="Cambia tema" aria-label="Cambia tema">
@@ -436,12 +436,15 @@
     <section class="hero">
       <img class="hero-logo" src="Assets/welcome.webp" alt="Mascotte Benvenuto CiavIA" />
       <div class="hero-text">
-        <h1>CiavIA: l'IA pratica per le tue ricerche quotidiane</h1>
+        <h1>CiavIA: l'IA pratica e gratuita per ogni giorno</h1>
         <p class="subtitle">
-          Una suite leggera per sfruttare l'intelligenza artificiale in modo mirato: <strong>chat IA</strong>, <strong>eventi e locali</strong>, <strong>ricambi auto e moto</strong>, <strong>scrittura testi</strong>, <strong>build PC</strong> e <strong>catalogo giochi</strong>.
+          Una suite leggera, <strong>senza pubblicità</strong> e che <strong>non raccoglie dati sensibili</strong>:
+          chat IA, eventi e locali, viaggi, ricambi auto e moto, scrittura testi, build PC e catalogo giochi.
         </p>
         <p class="subtitle">
-          Ogni ricerca IA utilizza <strong>1 token giornaliero</strong> (che si ricarica ogni giorno), mentre gli strumenti salvati sul dispositivo come <strong>Garage, Scadenze, Le Mie Build e preferiti</strong> sono sempre a <strong>0 token</strong>.
+          Sia l'accesso <strong>Ospite</strong> che l'<strong>account Registrato</strong> sono <strong>100% gratuiti</strong>:
+          ogni giorno hai ricerche IA che si ricaricano in automatico, mentre gli strumenti personali come
+          <strong>Garage, Scadenze, Le Mie Build e preferiti</strong> sono sempre illimitati.
         </p>
       </div>
     </section>
@@ -450,50 +453,50 @@
     <section class="entry-choice" aria-label="Modalità di accesso">
       <a class="entry-btn primary-entry" href="login.html">
         <span class="entry-title">🔑 Sei già registrato? Effettua il Login</span>
-        <span class="entry-sub">Accedi al tuo profilo per entrare subito nella Home con i tuoi 10 o 30 token.</span>
+        <span class="entry-sub">Accedi al tuo profilo gratuito (o Supporter) per entrare subito nella Home con i tuoi dati in Cloud.</span>
       </a>
 
       <button class="entry-btn" id="btn-show-modes" type="button" aria-expanded="false">
-        <span class="entry-title">✨ Altrimenti Registrati o entra come Ospite</span>
-        <span class="entry-sub">Mostra le 3 modalità disponibili (Ospite, Gratuito o Supporter).</span>
+        <span class="entry-title">✨ Entra gratis come Ospite o Registrati</span>
+        <span class="entry-sub">Scegli come iniziare: accesso Ospite gratuito, Account gratuito o supporto facoltativo.</span>
       </button>
     </section>
 
     <!-- STEP 2: 3 MODALITÀ (COMPAIONO SOLO AL CLICK) -->
-    <section class="modes-section" id="modes-section" aria-label="Scelta piano">
+    <section class="modes-section" id="modes-section" aria-label="Scelta modalità">
       <div class="section-label">Scegli come iniziare</div>
 
       <div class="tiers-grid">
         <div class="tier-card" id="opt-guest" role="button" tabindex="0" aria-pressed="false">
           <div class="tier-head">
-            <span class="tier-title">👤 Ospite</span>
+            <span class="tier-title">👋 Ospite — Gratis</span>
             <span class="radio-dot"></span>
           </div>
-          <div class="tier-number">3 <span class="tier-unit">token / giorno</span></div>
+          <div class="tier-number">3 <span class="tier-unit">ricerche IA / giorno</span></div>
           <p class="tier-desc">
-            Nessuna registrazione. Provi subito CiavIA; ad ogni nuova apertura ripartirai da questa schermata.
+            <strong>Gratis, nessuna registrazione.</strong> Ideale per provare subito CiavIA; le ricerche si ricaricano ogni giorno.
           </p>
         </div>
 
         <div class="tier-card" id="opt-register" role="button" tabindex="0" aria-pressed="false">
           <div class="tier-head">
-            <span class="tier-title">✅ Gratuito</span>
+            <span class="tier-title">🚀 Registrato — Gratis</span>
             <span class="radio-dot"></span>
           </div>
-          <div class="tier-number">10 <span class="tier-unit">token / giorno</span></div>
+          <div class="tier-number">10 <span class="tier-unit">ricerche IA / giorno</span></div>
           <p class="tier-desc">
-            Account gratuito in 30 secondi: restando connesso entrerai direttamente nella Home.
+            <strong>100% gratuito, senza costi nascosti.</strong> Sblocca il <strong>Cloud Sync</strong> per salvare e ritrovare Garage, Build, Eventi e Viaggi su tutti i dispositivi.
           </p>
         </div>
 
         <div class="tier-card supporter" id="opt-supporter" role="button" tabindex="0" aria-pressed="false">
           <div class="tier-head">
-            <span class="tier-title">⭐ Supporter</span>
+            <span class="tier-title">☕ Supporter (Facoltativo)</span>
             <span class="radio-dot"></span>
           </div>
           <div class="tier-number">30 <span class="tier-unit">+ 10 IA Pro</span></div>
           <p class="tier-desc">
-            Supporta il progetto con una donazione libera su PayPal e sblocca 30 token + 10 IA Pro al giorno.
+            CiavIA non ha pubblicità: se ti è utile e vuoi contribuire ai costi dei server, puoi fare una <strong>donazione libera e facoltativa</strong> su PayPal.
           </p>
         </div>
       </div>
@@ -501,12 +504,12 @@
       <label class="privacy-box">
         <input type="checkbox" id="chk-privacy" />
         <span>
-          Ho letto l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: i dati minimi (o il codice anonimo ospite) servono solo al funzionamento dell'app e al conteggio dei token. Nessun dato viene venduto a terzi.
+          Ho letto l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: non raccogliamo dati sensibili e i dati minimi servono solo al funzionamento dell'app. Nessun dato viene venduto a terzi.
         </span>
       </label>
 
       <footer class="actions">
-        <span style="font-size:12px; color:var(--muted);">Puoi cambiare livello o accedere in qualsiasi momento.</span>
+        <span style="font-size:12px; color:var(--muted);">Puoi cambiare modalità o accedere in qualsiasi momento.</span>
         <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma e Avvia CiavIA →</button>
       </footer>
     </section>
@@ -624,7 +627,7 @@
 
     document.getElementById("btn-confirm-start").addEventListener("click", () => {
       if (!selectedMode) {
-        alert("Scegli prima una delle 3 modalità qui sopra (Ospite, Gratuito o Supporter).");
+        alert("Scegli prima una delle 3 modalità qui sopra (Ospite, Registrato o Supporter).");
         return;
       }
       if (!chkPrivacy.checked) {
