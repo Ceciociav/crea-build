@@ -862,16 +862,16 @@
         </div>
       </a>
 
-      <button class="app-tile coming-soon" type="button" data-soon="Viaggi e Trasporti" style="text-align:left; font-family:inherit;">
+      <a class="app-tile" href="viaggi.html">
         <div class="tile-head">
           <span class="tile-icon tone-viaggi" aria-hidden="true">✈️</span>
-          <span class="tile-meta">In arrivo</span>
+          <span class="tile-meta is-empty" id="badge-viaggi"></span>
         </div>
         <div class="tile-body">
           <h2>Viaggi e Trasporti</h2>
-          <p>Itinerari, voli, treni e spostamenti.</p>
+          <p>Tratte, trasporti città, traghetti e costi.</p>
         </div>
-      </button>
+      </a>
 
       <a class="app-tile" href="assistenza.html">
         <div class="tile-head">
@@ -1039,6 +1039,16 @@
         showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
       });
     });
+    // 4. Viaggi & Trasporti salvati (ciavia_viaggi_saved_v1)
+      const viaggiBadge = document.getElementById("badge-viaggi");
+      if (viaggiBadge) {
+        const viData = safeJsonParse("ciavia_viaggi_saved_v1");
+        if (Array.isArray(viData) && viData.length > 0) {
+          viaggiBadge.classList.remove("is-empty");
+          viaggiBadge.textContent = viData.length === 1 ? "1 salvato" : `${viData.length} salvati`;
+        }
+      }
+      
     // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
     const installWrap = document.getElementById("install-action-wrap");
     const installBtn = document.getElementById("btn-install-app");
