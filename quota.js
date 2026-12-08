@@ -530,3 +530,241 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+// Pillola flottante globale di caricamento IA con mini-mascotte e frasi dinamiche
+(function injectGlobalAiLoader() {
+  if (window.__ciaviaAiLoaderInstalled) return;
+  window.__ciaviaAiLoaderInstalled = true;
+
+  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia"];
+
+  const MESSAGES_BY_PATH = {
+    "/viaggi": [
+      "Cerco le tratte e le alternative migliori...",
+      "Controllo collegamenti e compagnie...",
+      "Preparo la scheda di viaggio..."
+    ],
+    "/eventi": [
+      "Esploro eventi e locali in zona...",
+      "Verifico indirizzi e contatti reali...",
+      "Organizzo i risultati per te..."
+    ],
+    "/ricambi": [
+      "Controllo compatibilità e codici ricambio...",
+      "Confronto le migliori alternative...",
+      "Preparo la lista ricambi..."
+    ],
+    "/build": [
+      "Abbino CPU, GPU e componenti compatibili...",
+      "Verifico equilibrio e budget della build...",
+      "Quasi pronto, impagino la configurazione..."
+    ],
+    "/cerca": [
+      "Cerco i titoli più aggiornati...",
+      "Controllo piattaforme, voti e demo...",
+      "Preparo il catalogo giochi..."
+    ],
+    "/prezzo": [
+      "Verifico il prezzo aggiornato sullo store...",
+      "Controllo eventuale demo gratuita..."
+    ],
+    "/scrittura": [
+      "Imposto tono e struttura del testo...",
+      "Rifinisco i dettagli per renderlo pronto all'uso..."
+    ],
+    "/ia": [
+      "CiavIA sta elaborando la risposta...",
+      "Metto in ordine i punti principali..."
+    ]
+  };
+
+  if (!document.getElementById("ciavia-ai-loader-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-ai-loader-style";
+    st.textContent = `
+      .ciavia-loader-pill {
+        position: fixed;
+        left: 50%;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        transform: translateX(-50%) translateY(20px);
+        z-index: 99998;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        width: min(92vw, 390px);
+        padding: 10px 14px 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #182032;
+        border: 1px solid #e5e9f2;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        overflow: hidden;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      body.dark-theme .ciavia-loader-pill {
+        background: rgba(30, 41, 59, 0.96);
+        color: #f1f5f9;
+        border-color: #334155;
+        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+      }
+      .ciavia-loader-pill.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .ciavia-loader-mascot {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        flex-shrink: 0;
+        animation: ciaviaBounce 1.2s ease-in-out infinite;
+      }
+      .ciavia-loader-body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ciavia-loader-msg {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ciavia-loader-sub {
+        font-size: 11px;
+        opacity: 0.72;
+        font-weight: 600;
+      }
+      .ciavia-loader-timer {
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(59, 91, 253, 0.12);
+        color: #3b5bfd;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      body.dark-theme .ciavia-loader-timer {
+        background: rgba(79, 107, 255, 0.24);
+        color: #93c5fd;
+      }
+      .ciavia-loader-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 40%;
+        background: linear-gradient(90deg, #3b5bfd, #38bdf8);
+        animation: ciaviaSlide 1.3s ease-in-out infinite;
+      }
+      @keyframes ciaviaBounce {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-4px) scale(1.05); }
+      }
+      @keyframes ciaviaSlide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(350%); }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  let pillEl = null;
+  let activeRequests = 0;
+  let showDelayTimer = null;
+  let tickTimer = null;
+  let startTime = 0;
+  let currentMessages = ["CiavIA sta elaborando..."];
+
+  function ensurePill() {
+    if (pillEl) return pillEl;
+    pillEl = document.createElement("div");
+    pillEl.className = "ciavia-loader-pill";
+    pillEl.setAttribute("role", "status");
+    pillEl.setAttribute("aria-live", "polite");
+    pillEl.innerHTML = `
+      <img class="ciavia-loader-mascot" src="Assets/logo.webp" alt="" />
+      <div class="ciavia-loader-body">
+        <div class="ciavia-loader-msg">CiavIA sta elaborando...</div>
+        <div class="ciavia-loader-sub">Ricerca IA in corso</div>
+      </div>
+      <div class="ciavia-loader-timer">0s</div>
+      <div class="ciavia-loader-bar"></div>
+    `;
+    document.body.appendChild(pillEl);
+    return pillEl;
+  }
+
+  function startLoader(matchedPath) {
+    activeRequests++;
+    currentMessages = MESSAGES_BY_PATH[matchedPath] || ["CiavIA sta elaborando..."];
+
+    if (activeRequests > 1) return;
+
+    startTime = Date.now();
+    clearTimeout(showDelayTimer);
+    clearInterval(tickTimer);
+
+    // Ritardo di 350ms per non lampeggiare sulle risposte lampo
+    showDelayTimer = setTimeout(() => {
+      if (activeRequests <= 0) return;
+      const el = ensurePill();
+      const pageLogo = document.querySelector(".brand-logo");
+      const img = el.querySelector(".ciavia-loader-mascot");
+      if (img) img.src = (pageLogo && pageLogo.getAttribute("src")) || "Assets/logo.webp";
+
+      const msgEl = el.querySelector(".ciavia-loader-msg");
+      const subEl = el.querySelector(".ciavia-loader-sub");
+      const timerEl = el.querySelector(".ciavia-loader-timer");
+
+      const updateTick = () => {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        if (timerEl) timerEl.textContent = `${sec}s`;
+        const idx = Math.floor(sec / 3.5) % currentMessages.length;
+        if (msgEl) msgEl.textContent = currentMessages[idx];
+        if (subEl) {
+          subEl.textContent = sec >= 12
+            ? "Il server si sta svegliando, quasi pronto..."
+            : "Ricerca IA in corso";
+        }
+      };
+
+      updateTick();
+      el.classList.add("show");
+      tickTimer = setInterval(updateTick, 500);
+    }, 350);
+  }
+
+  function stopLoader() {
+    activeRequests = Math.max(0, activeRequests - 1);
+    if (activeRequests > 0) return;
+    clearTimeout(showDelayTimer);
+    clearInterval(tickTimer);
+    if (pillEl) pillEl.classList.remove("show");
+  }
+
+  function matchAiPath(input) {
+    const urlStr = typeof input === "string" ? input : (input && input.url) || "";
+    if (!urlStr.includes("crea-build-server.onrender.com")) return null;
+    for (const p of AI_PATHS) {
+      if (urlStr.endsWith(p) || urlStr.includes(p + "?")) return p;
+    }
+    return null;
+  }
+
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    const matched = matchAiPath(input);
+    if (!matched) return originalFetch(input, init);
+
+    startLoader(matched);
+    return originalFetch(input, init).finally(stopLoader);
+  };
+})();
