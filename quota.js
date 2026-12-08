@@ -14,7 +14,13 @@
 
   const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
   const skipWelcomePages = ["benvenuto.html", "login.html", "assistenza.html", "privacy.html"];
-  if (!localStorage.getItem(KEYS.welcome) && !skipWelcomePages.includes(page)) {
+  const hasWelcomeAccess =
+    Boolean(localStorage.getItem(KEYS.welcome)) ||
+    Boolean(localStorage.getItem(KEYS.user)) ||
+    localStorage.getItem("ciavia_guest_session_v1") === "1" ||
+    sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+
+  if (!hasWelcomeAccess && !skipWelcomePages.includes(page)) {
     window.location.replace("benvenuto.html");
     return;
   }
