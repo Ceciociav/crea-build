@@ -13,8 +13,10 @@
   <script>
     (function () {
       const isLoggedIn = Boolean(localStorage.getItem("creabuild_user_v1"));
-      const hasGuestSession = sessionStorage.getItem("ciavia_guest_session_v1") === "1";
-      if (!isLoggedIn && !hasGuestSession) {
+      const isGuest =
+        localStorage.getItem("ciavia_guest_session_v1") === "1" ||
+        sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+      if (!isLoggedIn && !isGuest) {
         window.location.replace("benvenuto.html");
       }
     })();

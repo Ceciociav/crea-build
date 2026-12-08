@@ -528,7 +528,9 @@
       guestId: "creabuild_guest_id",
       guestSession: "ciavia_guest_session_v1"
     };
-
+    if (localStorage.getItem("creabuild_user_v1") && new URLSearchParams(window.location.search).get("from") !== "assistenza") {
+      window.location.replace("index.html");
+    }
     let selectedMode = null;
     let deferredPrompt = null;
 
@@ -635,7 +637,7 @@
       if (selectedMode === "register" || selectedMode === "supporter") {
         window.location.href = "login.html";
       } else {
-        // Sessione ospite valida solo finché l'app resta aperta: alla prossima apertura riparte da benvenuto.html
+        localStorage.setItem(KEYS.guestSession, "1");
         sessionStorage.setItem(KEYS.guestSession, "1");
         window.location.href = "index.html";
       }
