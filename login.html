@@ -774,6 +774,9 @@
         pageSubtitle.textContent = "Accedi o registrati gratis per passare da 3 a 10 token al giorno (30 + 10 IA Pro come Supporter).";
         authSection.classList.remove("hidden");
         profileCard.classList.add("hidden");
+        if (window.location.hash === "#supporter-box") {
+          showNotice("☕ Per diventare Supporter accedi o crea prima un account gratuito: troverai subito il tuo ID e la nota pronta per PayPal.");
+        }
         return;
       }
 

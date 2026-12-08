@@ -165,9 +165,7 @@
       if (!btn) {
         btn = document.createElement("a");
         btn.className = "cb-supporter-pill";
-        btn.href = DONATION_URL;
-        btn.target = "_blank";
-        btn.rel = "noopener noreferrer";
+        btn.href = "login.html#supporter-box";
         btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
         badge.insertAdjacentElement("afterend", btn);
       }
