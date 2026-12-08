@@ -12,10 +12,26 @@
   <meta name="theme-color" content="#3b5bfd" />
   <script>
     (function () {
-      const isLoggedIn = Boolean(localStorage.getItem("creabuild_user_v1"));
-      const isGuest =
-        localStorage.getItem("ciavia_guest_session_v1") === "1" ||
-        sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("guest") === "1") {
+        try {
+          localStorage.setItem("ciavia_guest_session_v1", "1");
+          sessionStorage.setItem("ciavia_guest_session_v1", "1");
+        } catch {}
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
+
+      let isLoggedIn = false;
+      let isGuest = params.get("guest") === "1";
+      try {
+        isLoggedIn = Boolean(localStorage.getItem("creabuild_user_v1"));
+        isGuest = isGuest ||
+          localStorage.getItem("ciavia_guest_session_v1") === "1" ||
+          sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+      } catch {}
+
       if (!isLoggedIn && !isGuest) {
         window.location.replace("benvenuto.html");
       }

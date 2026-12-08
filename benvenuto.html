@@ -637,9 +637,11 @@
       if (selectedMode === "register" || selectedMode === "supporter") {
         window.location.href = "login.html";
       } else {
-        localStorage.setItem(KEYS.guestSession, "1");
-        sessionStorage.setItem(KEYS.guestSession, "1");
-        window.location.href = "index.html";
+        try {
+          localStorage.setItem(KEYS.guestSession, "1");
+          sessionStorage.setItem(KEYS.guestSession, "1");
+        } catch {}
+        window.location.replace("index.html?guest=1");
       }
     });
 
