@@ -1135,8 +1135,8 @@
           buildBadge.textContent = builds.length === 1 ? "1 salvata" : `${builds.length} salvate`;
         }
       }
-    }
-    // 3. Eventi & Locali salvati (ciavia_saved_events_v1)
+
+      // 3. Eventi & Locali salvati (ciavia_saved_events_v1)
       const eventiBadge = document.getElementById("badge-eventi");
       if (eventiBadge) {
         const evData = safeJsonParse("ciavia_saved_events_v1");
@@ -1145,13 +1145,8 @@
           eventiBadge.textContent = evData.length === 1 ? "1 salvato" : `${evData.length} salvati`;
         }
       }
-      document.querySelectorAll("[data-soon]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const name = el.getAttribute("data-soon");
-        showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
-      });
-    });
-    // 4. Viaggi & Trasporti salvati (ciavia_viaggi_saved_v1)
+
+      // 4. Viaggi & Trasporti salvati (ciavia_viaggi_saved_v1)
       const viaggiBadge = document.getElementById("badge-viaggi");
       if (viaggiBadge) {
         const viData = safeJsonParse("ciavia_viaggi_saved_v1");
@@ -1160,6 +1155,14 @@
           viaggiBadge.textContent = viData.length === 1 ? "1 salvato" : `${viData.length} salvati`;
         }
       }
+    }
+
+    document.querySelectorAll("[data-soon]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const name = el.getAttribute("data-soon");
+        showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
+      });
+    });
       
     // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
     const installWrap = document.getElementById("install-action-wrap");

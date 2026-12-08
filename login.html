@@ -558,20 +558,13 @@
         </div>
 
         <div class="utility-toolbar" aria-label="Azioni rapide">
-          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+          <a class="btn-secondary" href="benvenuto.html" style="padding:8px 12px; font-size:12.5px;">← Benvenuto</a>
 
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
             </button>
             <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
-          </div>
-
-          <div class="tool-action">
-            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
-              <span>🏠</span>
-            </a>
-            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
         </div>
       </div>
@@ -898,9 +891,6 @@
     // LOGOUT
     document.getElementById("btn-logout").addEventListener("click", () => {
       window.CreaBuildQuota.logout();
-      try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
-      renderAuthState();
-      showNotice("Sei uscito dal tuo profilo.");
     });
 
     // ELIMINA ACCOUNT
@@ -908,8 +898,10 @@
       if (!window.confirm("Vuoi davvero eliminare definitivamente il tuo account e i relativi dati?")) return;
       try {
         await window.CreaBuildQuota.deleteAccount();
-        renderAuthState();
-        showNotice("Account eliminato definitivamente.", "success");
+        localStorage.removeItem("creabuild_welcome_choice_v1");
+        localStorage.removeItem("ciavia_guest_session_v1");
+        try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
+        window.location.replace("benvenuto.html");
       } catch (err) {
         showNotice(err.message, "error");
       }

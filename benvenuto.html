@@ -448,7 +448,9 @@
         </p>
       </div>
     </section>
-
+    <div id="expired-notice" style="display:none; padding:11px 14px; border-radius:12px; background:var(--amber-bg); color:var(--amber-text); font-size:13px; font-weight:700;">
+      ⏳ Sessione scaduta per inattività: accedi di nuovo oppure entra gratis come ospite.
+    </div>
     <!-- STEP 1: SEI GIÀ REGISTRATO O NUOVO UTENTE -->
     <section class="entry-choice" aria-label="Modalità di accesso">
       <a class="entry-btn primary-entry" href="login.html">
@@ -649,6 +651,15 @@
     });
 
     const params = new URLSearchParams(window.location.search);
+
+    if (params.get("expired") === "1" || sessionStorage.getItem("ciavia_session_expired") === "1") {
+      try { sessionStorage.removeItem("ciavia_session_expired"); } catch {}
+      const expEl = document.getElementById("expired-notice");
+      if (expEl) expEl.style.display = "block";
+      if (params.get("expired") === "1" && window.history.replaceState) {
+        window.history.replaceState({}, document.title, "benvenuto.html");
+      }
+    }
     if (params.get("from") === "assistenza") {
       document.getElementById("btn-back-assistenza").style.display = "inline-flex";
       openModes();

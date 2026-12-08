@@ -58,11 +58,16 @@
       localStorage.removeItem(KEYS.token);
       localStorage.removeItem(KEYS.user);
       localStorage.removeItem(KEYS.lastActive);
+      localStorage.removeItem(KEYS.welcome);
+      localStorage.removeItem("ciavia_guest_session_v1");
       localStorage.setItem(KEYS.quota, JSON.stringify({ limit: 3, used: 0, remaining: 3, role: "ospite" }));
-      try { sessionStorage.setItem("ciavia_session_expired", "1"); } catch {}
+      try {
+        sessionStorage.removeItem("ciavia_guest_session_v1");
+        sessionStorage.setItem("ciavia_session_expired", "1");
+      } catch {}
 
-      if (page !== "login.html") {
-        window.location.replace("login.html?expired=1");
+      if (page !== "benvenuto.html") {
+        window.location.replace("benvenuto.html?expired=1");
         return true;
       }
       return false;
@@ -288,8 +293,11 @@
     },
 
     logout() {
+      localStorage.removeItem(KEYS.welcome);
+      localStorage.removeItem("ciavia_guest_session_v1");
+      try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
       saveState({ token: "", user: null, quota: { limit: 3, used: 0, remaining: 3, role: "ospite" } });
-      syncWithServer();
+      window.location.replace("benvenuto.html");
     }
   };
 
