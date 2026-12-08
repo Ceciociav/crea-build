@@ -800,7 +800,14 @@
           <details>
             <summary>Quali moduli sono attivi su CiavIA?</summary>
             <div class="faq-body">
-              Dalla Home puoi aprire 5 moduli operativi: <strong>IA Generica</strong> (chat con memoria fino a 10 scambi o domanda rapida), <strong>Ricambi Auto & Moto</strong> (Garage, Libretto & Scadenze e ricerca pezzi), <strong>Crea Build PC</strong> (Guidata, Manuale e Upgrade), <strong>Cerca Giochi</strong> (catalogo ordinabile con store ufficiali) e <strong>Scrittura Testi</strong> (email, annunci, post, riassunti e CV).
+              Dalla Home puoi aprire <strong>7 moduli operativi</strong>: <strong>IA Generica</strong> (chat con memoria fino a 10 scambi o domanda rapida), <strong>Ricambi Auto & Moto</strong> (Garage, Libretto & Scadenze e ricerca pezzi), <strong>Crea Build PC</strong> (Guidata, Manuale e Upgrade), <strong>Cerca Giochi</strong> (catalogo ordinabile con store ufficiali), <strong>Scrittura Testi</strong> (email, annunci, post, riassunti e CV), <strong>Eventi & Locali</strong> (concerti, locali, teatro, cinema e sagre con Maps e contatti) e <strong>Viaggi & Trasporti</strong> (tratte a lunga percorrenza, trasporti urbani e strumenti rapidi a 0 token).
+            </div>
+          </details>
+
+          <details>
+            <summary>Come funziona il salvataggio nel ☁️ Cloud?</summary>
+            <div class="faq-body">
+              Con un <strong>account gratuito</strong> (o Supporter) tutti i tuoi archivi personali — <strong>Garage, Le Mie Build, Eventi & Locali e Viaggi</strong> — vengono salvati automaticamente sul <strong>Cloud a 0 token</strong> e sincronizzati su tutti i tuoi dispositivi. Chi entra come <strong>Ospite</strong> può usare le ricerche IA, ma per salvare i dati deve prima creare un account gratuito dalla pagina Profilo (👤).
             </div>
           </details>
 
@@ -826,9 +833,16 @@
           </details>
 
           <details>
+            <summary>Viaggi & Eventi: cosa posso fare a 0 token?</summary>
+            <div class="faq-body">
+              In <strong>Viaggi & Trasporti</strong> la scheda <strong>Rapidi</strong> è sempre a <strong>0 token</strong> (Traghetti Stretto, calcolatore costi auto, scioperi MIT e tutte le tue schede salvate offline). Sia le schede di <em>Viaggi</em> che quelle di <em>Eventi & Locali</em> possono essere copiate o condivise subito su <strong>WhatsApp</strong>.
+            </div>
+          </details>
+
+          <details>
             <summary>Come funzionano Checklist e condivisione su WhatsApp?</summary>
             <div class="faq-body">
-              In <em>Crea Build PC</em> e <em>Ricambi Auto & Moto</em> il tasto <strong>Riepilogo & Checklist</strong> ti permette di spuntare i pezzi man mano che li aggiungi al carrello e di inviare tutta la lista (escludendo le voci saltate) direttamente su <strong>WhatsApp</strong>. Anche le risposte di <em>IA Generica</em>, il <em>Libretto Veicolo</em> e i testi di <em>Scrittura</em> hanno il tasto diretto WhatsApp.
+              In <em>Crea Build PC</em> e <em>Ricambi Auto & Moto</em> il tasto <strong>Riepilogo & Checklist</strong> ti permette di spuntare i pezzi man mano che li aggiungi al carrello e di inviare tutta la lista (escludendo le voci saltate) direttamente su <strong>WhatsApp</strong>. Anche le risposte di <em>IA Generica</em>, il <em>Libretto Veicolo</em>, i testi di <em>Scrittura</em>, gli <em>Eventi</em> e i <em>Viaggi</em> hanno il tasto diretto WhatsApp.
             </div>
           </details>
 
@@ -875,8 +889,11 @@
       </div>
 
       <div class="card">
-        <h2>💾 Dati salvati sul dispositivo (0 token)</h2>
-        <p class="card-desc">Tutti questi dati restano solo nel tuo browser. Puoi pulire singolarmente cronologie e cache senza toccare il tuo Garage o le tue Build.</p>
+        <h2>💾 Dati locali & Archivi Cloud (0 token)</h2>
+        <p class="card-desc">
+          <strong>Cache e cronologie</strong> restano solo su questo dispositivo e puoi pulirle in qualsiasi momento.
+          Gli <strong>archivi personali</strong> (Garage, Build, Eventi e Viaggi) sono invece sincronizzati sul <strong>☁️ Cloud</strong> del tuo account: svuotarli li rimuove anche dal Cloud.
+        </p>
 
         <div class="storage-grid">
           <div class="storage-item">
@@ -912,7 +929,11 @@
           </div>
         </div>
 
-        <div class="storage-divider">Archivi personali (richiedono conferma)</div>
+        <div class="btn-row">
+          <button class="btn-secondary" type="button" data-clear="all_cache">🧹 Pulisci tutta la cache locale</button>
+        </div>
+
+        <div class="storage-divider">☁️ Archivi personali — Dispositivo + Cloud (richiedono conferma)</div>
 
         <div class="storage-grid" style="margin-top:0;">
           <div class="storage-item">
@@ -929,6 +950,22 @@
               <span class="storage-meta" id="stat-builds">Nessuna build</span>
             </div>
             <button class="btn-danger-mini" type="button" data-clear="builds">🗑️ Svuota</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">🎭 Eventi & Locali</span>
+              <span class="storage-meta" id="stat-events">Nessun evento</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="events">🗑️ Svuota</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">✈️ Viaggi & Trasporti</span>
+              <span class="storage-meta" id="stat-viaggi">Nessun viaggio</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="viaggi">🗑️ Svuota</button>
           </div>
         </div>
       </div>
@@ -1146,40 +1183,74 @@
       const bCount = builds && Array.isArray(builds.builds) ? builds.builds.length : 0;
       const statBuilds = document.getElementById("stat-builds");
       if (statBuilds) statBuilds.textContent = bCount > 0 ? (bCount === 1 ? "1 build salvata" : bCount + " build salvate") : "Nessuna build";
+
+      const events = safeParse("ciavia_saved_events_v1");
+      const eCount = Array.isArray(events) ? events.length : 0;
+      const statEvents = document.getElementById("stat-events");
+      if (statEvents) statEvents.textContent = eCount > 0 ? (eCount === 1 ? "1 evento salvato" : eCount + " eventi salvati") : "Nessun evento";
+
+      const viaggi = safeParse("ciavia_viaggi_saved_v1");
+      const vCount = Array.isArray(viaggi) ? viaggi.length : 0;
+      const statViaggi = document.getElementById("stat-viaggi");
+      if (statViaggi) statViaggi.textContent = vCount > 0 ? (vCount === 1 ? "1 viaggio salvato" : vCount + " viaggi salvati") : "Nessun viaggio";
     }
 
     document.querySelectorAll("[data-clear]").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-clear");
+        const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+        const cloudWarn = isLogged
+          ? "\n\n⚠️ Attenzione: sei connesso al tuo account, quindi i dati verranno eliminati anche dal Cloud su tutti i tuoi dispositivi."
+          : "";
+
         if (target === "ia") {
           localStorage.removeItem("ciavia_ia_chat_v1");
           localStorage.removeItem("ciavia_ia_quick_v1");
-          showNotice("✅ Cronologia IA Generica pulita.", "ok");
+          showNotice("✅ Cronologia IA Generica pulita (solo su questo dispositivo).", "ok");
         } else if (target === "scrittura") {
           localStorage.removeItem("ciavia_scrittura_history_v1");
-          showNotice("✅ Storico Scrittura Testi svuotato.", "ok");
+          showNotice("✅ Storico Scrittura Testi svuotato (solo su questo dispositivo).", "ok");
         } else if (target === "cache_build") {
           localStorage.removeItem("ciavia_build_guided_cache_v1");
           localStorage.removeItem("ciavia_build_upgrade_cache_v1");
           localStorage.removeItem("creabuild_wizard_saved_v2");
-          showNotice("✅ Cache e bozza Build PC pulite.", "ok");
+          showNotice("✅ Cache e bozza Build PC pulite (solo su questo dispositivo).", "ok");
         } else if (target === "theme") {
           applyTheme("light");
           showNotice("✅ Tema chiaro ripristinato.", "ok");
           return;
+        } else if (target === "all_cache") {
+          if (!window.confirm("Vuoi pulire tutta la cache locale (Chat IA, Storico Scrittura e Bozze Build)?\n\nI tuoi archivi personali (Garage, Build, Eventi, Viaggi) e il Cloud NON verranno toccati.")) return;
+          localStorage.removeItem("ciavia_ia_chat_v1");
+          localStorage.removeItem("ciavia_ia_quick_v1");
+          localStorage.removeItem("ciavia_scrittura_history_v1");
+          localStorage.removeItem("ciavia_build_guided_cache_v1");
+          localStorage.removeItem("ciavia_build_upgrade_cache_v1");
+          localStorage.removeItem("creabuild_wizard_saved_v2");
+          showNotice("🧹 Tutta la cache locale è stata pulita. Gli archivi Cloud sono intatti.", "ok");
         } else if (target === "garage") {
-          if (!window.confirm("Vuoi davvero eliminare tutti i veicoli, il Libretto & Scadenze e la lista manuale Ricambi?")) return;
+          if (!window.confirm("Vuoi davvero eliminare tutti i veicoli, il Libretto & Scadenze e la lista manuale Ricambi?" + cloudWarn)) return;
           localStorage.removeItem("ciavia_garage_v1");
           localStorage.removeItem("ciavia_ricambi_manual_v1");
-          showNotice("🗑️ Garage e Libretto svuotati.", "warn");
+          showNotice("🗑️ Garage e Libretto svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
         } else if (target === "builds") {
-          if (!window.confirm("Vuoi davvero eliminare tutte le configurazioni salvate in Le Mie Build?")) return;
+          if (!window.confirm("Vuoi davvero eliminare tutte le configurazioni salvate in Le Mie Build?" + cloudWarn)) return;
           localStorage.removeItem("ciavia_saved_builds_v1");
-          showNotice("🗑️ Le Mie Build svuotate.", "warn");
+          showNotice("🗑️ Le Mie Build svuotate" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
+        } else if (target === "events") {
+          if (!window.confirm("Vuoi davvero eliminare tutti gli Eventi e Locali salvati?" + cloudWarn)) return;
+          localStorage.removeItem("ciavia_saved_events_v1");
+          showNotice("🗑️ Eventi & Locali svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
+        } else if (target === "viaggi") {
+          if (!window.confirm("Vuoi davvero eliminare tutti i Viaggi e le guide Trasporti salvate?" + cloudWarn)) return;
+          localStorage.removeItem("ciavia_viaggi_saved_v1");
+          showNotice("🗑️ Viaggi & Trasporti svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
         }
         refreshStorageStats();
       });
     });
+
+    window.addEventListener("ciavia:cloud-synced", refreshStorageStats);
 
     // --- PRECOMPILAZIONE FORM SE LOGGATO & INVIO /SUPPORT ---
     function prefillUserSupport() {
