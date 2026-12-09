@@ -190,9 +190,25 @@
     const user = getUser();
     const q = getCachedQuota();
 
+    const roleLabel = q.role === "supporter"
+      ? "⭐ Piano Supporter"
+      : (q.role === "registrato" ? "👤 Utente Registrato" : "👋 Ospite");
+    const quotaMsg = `${roleLabel} • ${q.remaining} su ${q.limit} token IA rimasti oggi`;
+
     document.querySelectorAll("[data-quota-badge]").forEach(el => {
-      const icon = q.role === "supporter" ? "⭐" : "⚡";
-      el.textContent = `${icon} Ricerche IA: ${q.remaining}/${q.limit}`;
+      el.textContent = `⭐ ${q.remaining}/${q.limit}`;
+      el.dataset.quotaMsg = quotaMsg;
+      el.title = quotaMsg;
+      el.style.cursor = "pointer";
+
+      if (!el.dataset.quotaToastBound) {
+        el.dataset.quotaToastBound = "1";
+        el.addEventListener("click", () => {
+          if (window.__ciaviaStatusToast) {
+            window.__ciaviaStatusToast(el.dataset.quotaMsg || quotaMsg);
+          }
+        });
+      }
     });
 
     document.querySelectorAll("[data-profile-label]").forEach(el => {
@@ -847,9 +863,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     st.textContent = `
       .cb-quota-stack {
         display: inline-flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
       }
       .cb-cloud-pill {
         display: inline-flex;
@@ -941,6 +957,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       toast.setAttribute("aria-live", "polite");
       document.body.appendChild(toast);
     }
+    window.__ciaviaStatusToast = showCloudStatusToast;
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(cloudToastTimer);
