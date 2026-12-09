@@ -280,7 +280,19 @@
         body: { currentPassword, newPassword }
       });
     },
+    async requestPasswordReset(email) {
+      return await apiCall("/auth/forgot-password", {
+        method: "POST",
+        body: { email }
+      });
+    },
 
+    async confirmPasswordReset(email, code, newPassword) {
+      return await apiCall("/auth/reset-password", {
+        method: "POST",
+        body: { email, code, newPassword }
+      });
+    },
     async activateSupporter(code) {
       const data = await apiCall("/auth/supporter", {
         method: "POST",

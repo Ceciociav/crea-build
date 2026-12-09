@@ -596,8 +596,55 @@
             <button class="btn-primary" id="btn-login" type="submit">🔑 Accedi al Profilo</button>
           </div>
           <p class="helper-link">
-            Password dimenticata? <a href="assistenza.html?tab=assistenza&oggetto=password">Scrivici dalla pagina Assistenza</a> per richiedere il ripristino.
+            Password dimenticata? <a href="#" id="link-open-reset">Fai un reset qui</a> oppure <a href="assistenza.html?tab=assistenza&oggetto=password">scrivici dalla pagina Assistenza</a> se non riesci ad effettuarlo.
           </p>
+        </form>
+
+        <!-- FORM RESET PASSWORD — STEP 1: RICHIESTA CODICE -->
+        <form id="form-reset-request" class="form-stack hidden">
+          <p class="card-desc">
+            Inserisci l'email del tuo account: ti invieremo un <strong>codice a 6 cifre</strong> per reimpostare la password.
+          </p>
+          <div class="field">
+            <label for="reset-email">Email account *</label>
+            <input type="email" id="reset-email" placeholder="nome@esempio.it" required />
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-reset-request" type="submit">📩 Invia codice di ripristino</button>
+            <button class="btn-secondary" id="btn-cancel-reset-req" type="button">← Torna al Login</button>
+          </div>
+        </form>
+
+        <!-- FORM RESET PASSWORD — STEP 2: CODICE + NUOVA PASSWORD -->
+        <form id="form-reset-confirm" class="form-stack hidden">
+          <p class="card-desc">
+            Inserisci il codice a 6 cifre inviato a <strong id="reset-target-email">-</strong> e scegli la tua nuova password.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="reset-otp-code">Codice a 6 cifre *</label>
+              <input
+                type="text"
+                id="reset-otp-code"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="one-time-code"
+                placeholder="123456"
+                style="font-size:18px; font-weight:800; letter-spacing:4px; text-align:center;"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="reset-new-password">Nuova password (min. 6 caratteri) *</label>
+              <input type="password" id="reset-new-password" placeholder="Nuova password" required minlength="6" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-reset-confirm" type="submit">✅ Imposta nuova password</button>
+            <button class="btn-secondary" id="btn-resend-reset-otp" type="button">🔄 Reinvia codice</button>
+            <button class="btn-secondary" id="btn-cancel-reset-confirm" type="button">← Annulla</button>
+          </div>
         </form>
 
         <!-- FORM REGISTRAZIONE -->
@@ -749,6 +796,9 @@
     const formLogin = document.getElementById("form-login");
     const formRegister = document.getElementById("form-register");
     const formVerifyOtp = document.getElementById("form-verify-otp");
+    const formResetRequest = document.getElementById("form-reset-request");
+    const formResetConfirm = document.getElementById("form-reset-confirm");
+    let pendingResetEmail = "";
     let pendingRegData = null;
 
     function updateDateTime() {
@@ -790,6 +840,8 @@
       formLogin.classList.toggle("hidden", isReg);
       formRegister.classList.toggle("hidden", !isReg);
       formVerifyOtp.classList.add("hidden");
+      formResetRequest.classList.add("hidden");
+      formResetConfirm.classList.add("hidden");
     }
 
     tabLogin.addEventListener("click", () => switchTab("login"));
@@ -962,6 +1014,100 @@
       hideNotice();
       formVerifyOtp.classList.add("hidden");
       formRegister.classList.remove("hidden");
+    });
+    // RECUPERO PASSWORD AUTONOMO VIA OTP
+    document.getElementById("link-open-reset").addEventListener("click", (e) => {
+      e.preventDefault();
+      hideNotice();
+      const loginEmailVal = document.getElementById("login-email").value.trim();
+      if (loginEmailVal) document.getElementById("reset-email").value = loginEmailVal;
+      formLogin.classList.add("hidden");
+      formRegister.classList.add("hidden");
+      formVerifyOtp.classList.add("hidden");
+      formResetConfirm.classList.add("hidden");
+      formResetRequest.classList.remove("hidden");
+      document.getElementById("reset-email").focus();
+    });
+
+    document.getElementById("btn-cancel-reset-req").addEventListener("click", () => {
+      switchTab("login");
+    });
+
+    document.getElementById("btn-cancel-reset-confirm").addEventListener("click", () => {
+      pendingResetEmail = "";
+      switchTab("login");
+    });
+
+    formResetRequest.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-reset-request");
+      const emailVal = document.getElementById("reset-email").value.trim().toLowerCase();
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio codice...";
+      hideNotice();
+
+      try {
+        const res = await window.CreaBuildQuota.requestPasswordReset(emailVal);
+        pendingResetEmail = emailVal;
+        document.getElementById("reset-target-email").textContent = emailVal;
+        document.getElementById("reset-otp-code").value = "";
+        document.getElementById("reset-new-password").value = "";
+        formResetRequest.classList.add("hidden");
+        formResetConfirm.classList.remove("hidden");
+        document.getElementById("reset-otp-code").focus();
+        showNotice(res.messaggio || "📩 Se l'email è registrata, ti abbiamo inviato un codice a 6 cifre.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📩 Invia codice di ripristino";
+      }
+    });
+
+    formResetConfirm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingResetEmail) return;
+      const btn = document.getElementById("btn-reset-confirm");
+      btn.disabled = true;
+      btn.textContent = "⏳ Salvataggio...";
+      hideNotice();
+
+      try {
+        const res = await window.CreaBuildQuota.confirmPasswordReset(
+          pendingResetEmail,
+          document.getElementById("reset-otp-code").value.trim(),
+          document.getElementById("reset-new-password").value
+        );
+        document.getElementById("login-email").value = pendingResetEmail;
+        document.getElementById("login-password").value = "";
+        pendingResetEmail = "";
+        formResetRequest.reset();
+        formResetConfirm.reset();
+        switchTab("login");
+        showNotice(res.messaggio || "✅ Password reimpostata! Ora puoi accedere.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Imposta nuova password";
+      }
+    });
+
+    document.getElementById("btn-resend-reset-otp").addEventListener("click", async () => {
+      if (!pendingResetEmail) return;
+      const btn = document.getElementById("btn-resend-reset-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.requestPasswordReset(pendingResetEmail);
+        showNotice("🔄 Nuovo codice inviato! Controlla la posta (anche Spam).", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Reinvia codice";
+      }
     });
 
     // COPIA ID UTENTE E NOTA PAYPAL
