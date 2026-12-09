@@ -2,8 +2,8 @@ import os
 from collections import deque
 from PIL import Image
 
-INPUT_FILE = "welcome.webp"
-OUTPUT_FILE = "welcome.webp"
+INPUT_FILE = "scrittura_logo.jpeg"
+OUTPUT_FILE = "scrittura_logo.png"
 MAX_SIZE = 512         # Lato massimo in px
 QUALITY = 85           # Qualità WebP
 PADDING = 8            # Piccolo margine trasparente dopo il ritaglio
