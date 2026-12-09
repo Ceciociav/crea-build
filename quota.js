@@ -155,27 +155,33 @@
     const hideOnThisPage = skipWelcomePages.includes(page);
 
     document.querySelectorAll("[data-quota-badge]").forEach(badge => {
-      let btn = badge.parentElement ? badge.parentElement.querySelector(".cb-supporter-pill") : null;
+      const anchor = (badge.parentElement && badge.parentElement.classList.contains("cb-quota-stack"))
+        ? badge.parentElement
+        : badge;
+      const container = anchor.parentElement;
+      let btn = container ? container.querySelector(".cb-supporter-pill") : null;
 
       if (isSupporter || hideOnThisPage) {
         if (btn) btn.remove();
         return;
       }
 
-      if (!btn) {
+      if (!btn && container) {
         btn = document.createElement("a");
         btn.className = "cb-supporter-pill";
         btn.href = "login.html#supporter-box";
         btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
-        badge.insertAdjacentElement("afterend", btn);
+        anchor.insertAdjacentElement("afterend", btn);
       }
 
-      if (q.remaining <= 0) {
-        btn.textContent = "⭐ Sblocca 30 Token";
-        btn.classList.add("is-empty");
-      } else {
-        btn.textContent = "☕ Supporter";
-        btn.classList.remove("is-empty");
+      if (btn) {
+        if (q.remaining <= 0) {
+          btn.textContent = "⭐ Sblocca 30 Token";
+          btn.classList.add("is-empty");
+        } else {
+          btn.textContent = "☕ Supporter";
+          btn.classList.remove("is-empty");
+        }
       }
     });
   }
