@@ -560,14 +560,20 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   if (window.__ciaviaAiLoaderInstalled) return;
   window.__ciaviaAiLoaderInstalled = true;
 
-  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia"];
+  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta"];
 
   const MESSAGES_BY_PATH = {
+    "/dieta": [
+      "Calcolo fabbisogno e strategia nutrizionale...",
+      "Bilancio pasti, porzioni e ingredienti...",
+      "Preparo il tuo piano alimentare..."
+    ],
     "/viaggi": [
       "Cerco le tratte e le alternative migliori...",
       "Controllo collegamenti e compagnie...",
       "Preparo la scheda di viaggio..."
     ],
+    
     "/eventi": [
       "Esploro eventi e locali in zona...",
       "Verifico indirizzi e contatti reali...",

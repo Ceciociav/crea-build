@@ -889,6 +889,25 @@
       </div>
 
       <div class="card">
+        <h2>🎬 Tutorial & Guide Rapide</h2>
+        <p class="card-desc">Gestisci la comparsa automatica della guida animata iniziale sulle schede di CiavIA.</p>
+
+        <div class="storage-grid" style="grid-template-columns: 1fr;">
+          <div class="storage-item">
+            <label for="toggle-tutorial-startup" class="storage-info" style="cursor:pointer;">
+              <span class="storage-name">Mostra tutorial all'avvio</span>
+              <span class="storage-meta" id="stat-tutorial">Attivo (verrà mostrato sulle pagine non ancora viste)</span>
+            </label>
+            <input type="checkbox" id="toggle-tutorial-startup" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" id="btn-reset-tutorials" type="button">🔄 Ripristina tutti i tutorial</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>💾 Dati locali & Archivi Cloud (0 token)</h2>
         <p class="card-desc">
           <strong>Cache e cronologie</strong> restano solo su questo dispositivo e puoi pulirle in qualsiasi momento.
@@ -1072,6 +1091,72 @@
     }
 
     tabs.forEach((t, i) => t.btn.addEventListener("click", () => activateTab(i)));
+
+    // --- FLAG MOSTRA / NASCONDI TUTORIAL ---
+    const TUTORIAL_PREFS_KEY = "ciavia_tutorial_prefs_v1";
+    const toggleTutorialEl = document.getElementById("toggle-tutorial-startup");
+    const statTutorialEl = document.getElementById("stat-tutorial");
+    const btnResetTutorials = document.getElementById("btn-reset-tutorials");
+
+    function readTutorialPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(TUTORIAL_PREFS_KEY) || "null");
+        if (p && typeof p === "object") {
+          return {
+            enabled: p.enabled !== false,
+            dismissedPages: Array.isArray(p.dismissedPages) ? p.dismissedPages : []
+          };
+        }
+      } catch {}
+      return { enabled: true, dismissedPages: [] };
+    }
+
+    function syncTutorialToggleUI() {
+      if (!toggleTutorialEl) return;
+      const prefs = readTutorialPrefs();
+      toggleTutorialEl.checked = prefs.enabled;
+      if (statTutorialEl) {
+        statTutorialEl.textContent = prefs.enabled
+          ? "Attivo (mostra le guide iniziali)"
+          : "Disattivato (nessun tutorial automatico all'avvio)";
+      }
+    }
+
+    if (toggleTutorialEl) {
+      toggleTutorialEl.addEventListener("change", () => {
+        const enabled = toggleTutorialEl.checked;
+        if (window.CiavIATutorial) {
+          window.CiavIATutorial.setEnabled(enabled);
+        } else {
+          const prefs = readTutorialPrefs();
+          prefs.enabled = enabled;
+          if (enabled) prefs.dismissedPages = [];
+          localStorage.setItem(TUTORIAL_PREFS_KEY, JSON.stringify(prefs));
+        }
+        syncTutorialToggleUI();
+        showNotice(
+          enabled
+            ? "✅ Tutorial riattivato: verrà mostrato al prossimo accesso in Home."
+            : "🔕 Tutorial disattivato all'avvio.",
+          "ok"
+        );
+      });
+    }
+
+    if (btnResetTutorials) {
+      btnResetTutorials.addEventListener("click", () => {
+        if (window.CiavIATutorial) {
+          window.CiavIATutorial.resetAll();
+        } else {
+          localStorage.setItem(TUTORIAL_PREFS_KEY, JSON.stringify({ enabled: true, dismissedPages: [] }));
+        }
+        syncTutorialToggleUI();
+        showNotice("🔄 Tutti i tutorial sono stati ripristinati e riattivati.", "ok");
+      });
+    }
+
+    syncTutorialToggleUI();
+
 
     // --- STATO RETE ---
     function updateNetworkStatus() {
@@ -1345,5 +1430,6 @@
     window.addEventListener("load", syncSupporterBanner);
   </script>
   <script src="quota.js"></script>
+  <script src="tutorial.js"></script>
 </body>
 </html>

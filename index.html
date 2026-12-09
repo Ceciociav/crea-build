@@ -313,6 +313,38 @@
     .tile-icon.tone-eventi { background: rgba(236, 72, 153, 0.14); }
     .tile-icon.tone-viaggi { background: rgba(14, 165, 233, 0.16); }
 
+    .tile-icon.tone-dieta { background: rgba(16, 185, 129, 0.16); }
+
+    .new-module-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid #10b981;
+      border-left: 4px solid #10b981;
+      box-shadow: var(--shadow);
+    }
+    .new-module-banner.show { display: flex; }
+    .new-module-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-add-module {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
     .app-tile {
       position: relative;
       display: flex;
@@ -892,6 +924,14 @@
       </div>
     </header>
 
+    <div class="new-module-banner" id="new-module-banner" role="region" aria-live="polite">
+      <div id="new-module-text" style="font-size:13.5px;"></div>
+      <div class="new-module-actions">
+        <button type="button" class="btn-add-module" id="btn-add-new-module">✅ Aggiungi subito</button>
+        <button type="button" class="btn-modal-sec" id="btn-skip-new-module">Più tardi</button>
+      </div>
+    </div>
+
     <main class="launcher-grid" aria-label="Moduli CiavIA">
       <a class="app-tile" href="ia.html">
         <div class="tile-head">
@@ -967,6 +1007,17 @@
         <div class="tile-body">
           <h2>Viaggi e Trasporti</h2>
           <p>Tratte, trasporti città, traghetti e costi.</p>
+        </div>
+      </a>
+
+      <a class="app-tile" href="dieta.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-dieta" aria-hidden="true">🥗</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
+        </div>
+        <div class="tile-body">
+          <h2>Alimentazione & Dieta</h2>
+          <p>Piano personalizzato, menu 7 giorni, spesa e svuota-frigo.</p>
         </div>
       </a>
 
@@ -1312,22 +1363,89 @@
     function loadHomeLayout() {
       const saved = safeJsonParse(HOME_LAYOUT_KEY);
       const validIds = defaultTiles.map((t) => t.id);
-      const order = Array.isArray(saved?.order)
+
+      // Se l'utente non ha mai personalizzato la Home, mostra tutto normalmente
+      if (!saved) {
+        return { order: [...validIds], hidden: [], known: [...validIds], isCustom: false };
+      }
+
+      const order = Array.isArray(saved.order)
         ? saved.order.filter((id) => validIds.includes(id))
         : [];
-      validIds.forEach((id) => { if (!order.includes(id)) order.push(id); });
-
-      const hidden = Array.isArray(saved?.hidden)
+      const hidden = Array.isArray(saved.hidden)
         ? saved.hidden.filter((id) => validIds.includes(id))
         : [];
+      const known = Array.isArray(saved.known)
+        ? saved.known.filter((id) => validIds.includes(id))
+        : [...order];
 
-      // Sicurezza: almeno 1 modulo deve restare sempre visibile
+      // Eventuali nuove schede non ancora note restano temporaneamente nascoste finché l'utente non sceglie
+      validIds.forEach((id) => {
+        if (!order.includes(id)) {
+          order.push(id);
+          if (!known.includes(id) && !hidden.includes(id)) {
+            hidden.push(id);
+          }
+        }
+      });
+
       if (hidden.length >= validIds.length) hidden.pop();
-      return { order, hidden };
+      return { order, hidden, known, isCustom: true };
     }
 
     function saveHomeLayout(layout) {
-      try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
+      try {
+        const clean = {
+          order: layout.order,
+          hidden: layout.hidden,
+          known: Array.isArray(layout.known) ? layout.known : defaultTiles.map((t) => t.id)
+        };
+        localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(clean));
+      } catch {}
+    }
+
+    function checkNewModulesForCustomHome() {
+      const banner = document.getElementById("new-module-banner");
+      const textEl = document.getElementById("new-module-text");
+      const btnAdd = document.getElementById("btn-add-new-module");
+      const btnSkip = document.getElementById("btn-skip-new-module");
+      if (!banner || !textEl) return;
+
+      const layout = loadHomeLayout();
+      if (!layout.isCustom) {
+        banner.classList.remove("show");
+        return;
+      }
+
+      const map = new Map(defaultTiles.map((t) => [t.id, t]));
+      const newIds = defaultTiles
+        .map((t) => t.id)
+        .filter((id) => !layout.known.includes(id));
+
+      if (!newIds.length) {
+        banner.classList.remove("show");
+        return;
+      }
+
+      const first = map.get(newIds[0]);
+      textEl.innerHTML = `🎉 <strong>Nuova scheda disponibile:</strong> ${first.icon} <strong>${first.title}</strong>. Vuoi aggiungerla subito alla tua Home?`;
+      banner.classList.add("show");
+
+      btnAdd.onclick = () => {
+        const cur = loadHomeLayout();
+        cur.hidden = cur.hidden.filter((id) => !newIds.includes(id));
+        cur.known = [...new Set([...cur.known, ...newIds])];
+        saveHomeLayout(cur);
+        applyHomeLayout();
+        banner.classList.remove("show");
+      };
+
+      btnSkip.onclick = () => {
+        const cur = loadHomeLayout();
+        cur.known = [...new Set([...cur.known, ...newIds])];
+        saveHomeLayout(cur);
+        banner.classList.remove("show");
+      };
     }
 
     function applyHomeLayout() {
@@ -1340,6 +1458,7 @@
         launcherGrid.appendChild(item.el);
       });
     }
+    checkNewModulesForCustomHome();
 
     function renderCustomizeList() {
       const layout = loadHomeLayout();
@@ -1504,5 +1623,6 @@
     window.addEventListener("load", syncSupporterBanner);
   </script>
   <script src="quota.js"></script>
+  <script src="tutorial.js"></script>
 </body>
 </html>
