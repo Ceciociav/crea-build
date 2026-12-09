@@ -90,7 +90,19 @@
     header.hero {
       margin-bottom: 18px;
     }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
+    .brand-logo {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
     header.hero h1 {
       margin: 0 0 6px;
       font-size: 24px;
@@ -339,8 +351,13 @@
 
   <main class="container">
     <header class="hero">
-      <h1>🥗 Alimentazione & Dieta Guidata</h1>
-      <p>Inserisci i tuoi dati per ottenere la strategia su misura, genera il menu settimanale con lista della spesa oppure usa lo Svuota-Frigo per un'alternativa al volo.</p>
+      <div class="hero-head">
+        <img class="brand-logo" src="Assets/chef_logo.webp" alt="Mascotte Alimentazione CiavIA" />
+        <div>
+          <h1>🥗 Alimentazione & Dieta Guidata</h1>
+          <p>Inserisci i tuoi dati per ottenere la strategia su misura, genera il menu settimanale con lista della spesa oppure usa lo Svuota-Frigo per un'alternativa al volo.</p>
+        </div>
+      </div>
       <div class="disclaimer">
         ℹ️ <strong>Nota informativa:</strong> i piani generati hanno scopo organizzativo ed educativo. In presenza di patologie, gravidanza o esigenze cliniche specifiche consulta sempre un medico o un nutrizionista.
       </div>
@@ -638,7 +655,7 @@
       } catch {}
       updateProfileSummaryBox();
     }
-
+    
     function updateProfileSummaryBox() {
       const box = document.getElementById("riepilogo-profilo-attivo");
       try {
@@ -889,6 +906,8 @@
     });
 
     fillFormFromSaved();
+    window.addEventListener("ciavia:cloud-synced", fillFormFromSaved);
+    
   </script>
 </body>
 </html>

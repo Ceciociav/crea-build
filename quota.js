@@ -808,7 +808,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_garage_v1",
     "ciavia_saved_builds_v1",
     "ciavia_saved_events_v1",
-    "ciavia_viaggi_saved_v1"
+    "ciavia_viaggi_saved_v1",
+    "ciavia_dieta_profile_v1",
+    "ciavia_dieta_plan_v1",
+    "ciavia_dieta_menu_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";

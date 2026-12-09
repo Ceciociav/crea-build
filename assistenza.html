@@ -986,6 +986,14 @@
             </div>
             <button class="btn-danger-mini" type="button" data-clear="viaggi">🗑️ Svuota</button>
           </div>
+          
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">🥗 Dieta & Menu</span>
+              <span class="storage-meta" id="stat-dieta">Nessun piano</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="dieta">🗑️ Svuota</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1278,6 +1286,17 @@
       const vCount = Array.isArray(viaggi) ? viaggi.length : 0;
       const statViaggi = document.getElementById("stat-viaggi");
       if (statViaggi) statViaggi.textContent = vCount > 0 ? (vCount === 1 ? "1 viaggio salvato" : vCount + " viaggi salvati") : "Nessun viaggio";
+
+      const dietaProfile = safeParse("ciavia_dieta_profile_v1");
+      const hasPlan = Boolean(localStorage.getItem("ciavia_dieta_plan_v1"));
+      const hasMenu = Boolean(localStorage.getItem("ciavia_dieta_menu_v1"));
+      const statDieta = document.getElementById("stat-dieta");
+      if (statDieta) {
+        if (hasMenu) statDieta.textContent = "Profilo + Menu 7 giorni";
+        else if (hasPlan) statDieta.textContent = "Profilo + Strategia";
+        else if (dietaProfile) statDieta.textContent = "Solo profilo salvato";
+        else statDieta.textContent = "Nessun piano";
+      }
     }
 
     document.querySelectorAll("[data-clear]").forEach(btn => {
@@ -1330,6 +1349,12 @@
           if (!window.confirm("Vuoi davvero eliminare tutti i Viaggi e le guide Trasporti salvate?" + cloudWarn)) return;
           localStorage.removeItem("ciavia_viaggi_saved_v1");
           showNotice("🗑️ Viaggi & Trasporti svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
+        } else if (target === "dieta") {
+          if (!window.confirm("Vuoi davvero eliminare il profilo dieta, la strategia e il menu settimanale salvato?" + cloudWarn)) return;
+          localStorage.removeItem("ciavia_dieta_profile_v1");
+          localStorage.removeItem("ciavia_dieta_plan_v1");
+          localStorage.removeItem("ciavia_dieta_menu_v1");
+          showNotice("🗑️ Dieta & Menu svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
         }
         refreshStorageStats();
       });
