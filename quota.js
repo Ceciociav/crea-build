@@ -835,60 +835,110 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
 
-  if (!document.getElementById("ciavia-cloud-badge-style")) {
+ if (!document.getElementById("ciavia-cloud-badge-style")) {
     const st = document.createElement("style");
     st.id = "ciavia-cloud-badge-style";
     st.textContent = `
+      .cb-quota-stack {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
       .cb-cloud-pill {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        margin-left: 6px;
-        padding: 4px 9px;
+        justify-content: center;
+        padding: 2px 9px;
         border-radius: 999px;
-        font-size: 11.5px;
-        font-weight: 700;
-        white-space: nowrap;
+        font-size: 13px;
+        line-height: 1.2;
+        cursor: pointer;
         background: rgba(16, 185, 129, 0.14);
         color: #059669;
-        border: 1px solid rgba(16, 185, 129, 0.28);
-        transition: opacity 0.2s ease, background-color 0.2s ease;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        touch-action: manipulation;
+        transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
       }
+      .cb-cloud-pill:active { transform: scale(0.94); }
       body.dark-theme .cb-cloud-pill {
         background: rgba(16, 185, 129, 0.2);
         color: #6ee7b7;
-        border-color: rgba(16, 185, 129, 0.35);
+        border-color: rgba(16, 185, 129, 0.38);
       }
       .cb-cloud-pill.is-syncing {
         background: rgba(59, 130, 246, 0.14);
         color: #2563eb;
-        border-color: rgba(59, 130, 246, 0.3);
+        border-color: rgba(59, 130, 246, 0.32);
         animation: ciaviaCloudPulse 1.1s ease-in-out infinite;
       }
       body.dark-theme .cb-cloud-pill.is-syncing {
         background: rgba(59, 130, 246, 0.24);
         color: #93c5fd;
-        border-color: rgba(59, 130, 246, 0.4);
+        border-color: rgba(59, 130, 246, 0.42);
       }
       .cb-cloud-pill.is-offline {
         background: rgba(245, 158, 11, 0.14);
         color: #b45309;
-        border-color: rgba(245, 158, 11, 0.3);
+        border-color: rgba(245, 158, 11, 0.32);
       }
       body.dark-theme .cb-cloud-pill.is-offline {
         background: rgba(245, 158, 11, 0.2);
         color: #fcd34d;
-        border-color: rgba(245, 158, 11, 0.35);
+        border-color: rgba(245, 158, 11, 0.38);
+      }
+      .cb-cloud-toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(18px, env(safe-area-inset-bottom));
+        transform: translateX(-50%) translateY(10px);
+        z-index: 100001;
+        padding: 9px 15px;
+        border-radius: 999px;
+        background: #182032;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        max-width: 92vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      body.dark-theme .cb-cloud-toast {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      .cb-cloud-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
       }
       @keyframes ciaviaCloudPulse {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.55; }
-      }
-      @media (max-width: 640px) {
-        .cb-cloud-pill { margin-left: 0; margin-top: 4px; }
+        50% { opacity: 0.5; }
       }
     `;
     document.head.appendChild(st);
+  }
+
+  let cloudToastTimer = null;
+  function showCloudStatusToast(msg) {
+    let toast = document.getElementById("ciavia-cloud-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "ciavia-cloud-toast";
+      toast.className = "cb-cloud-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(cloudToastTimer);
+    cloudToastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
   }
 
   function getAuthToken() {
@@ -898,9 +948,18 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   function setCloudBadge(state) {
     const hasToken = !!getAuthToken();
     document.querySelectorAll("[data-quota-badge]").forEach((badge) => {
-      const parent = badge.parentElement;
-      if (!parent) return;
-      let pill = parent.querySelector(".cb-cloud-pill");
+      if (!badge.parentElement) return;
+
+      // Raggruppa il contatore token e la nuvola in verticale
+      let stack = badge.parentElement;
+      if (!stack.classList.contains("cb-quota-stack")) {
+        stack = document.createElement("div");
+        stack.className = "cb-quota-stack";
+        badge.parentElement.insertBefore(stack, badge);
+        stack.appendChild(badge);
+      }
+
+      let pill = stack.querySelector(".cb-cloud-pill");
 
       if (!hasToken || state === "hidden") {
         if (pill) pill.remove();
@@ -908,25 +967,29 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
 
       if (!pill) {
-        pill = document.createElement("span");
+        pill = document.createElement("button");
+        pill.type = "button";
         pill.className = "cb-cloud-pill";
-        const anchor = parent.querySelector(".cb-supporter-pill") || badge;
-        anchor.insertAdjacentElement("afterend", pill);
+        pill.setAttribute("aria-label", "Stato sincronizzazione Cloud");
+        pill.addEventListener("click", () => {
+          showCloudStatusToast(pill.dataset.cloudMsg || "☁️ Dati sincronizzati nel Cloud");
+        });
+        stack.appendChild(pill);
       }
 
       pill.classList.remove("is-syncing", "is-offline");
+      pill.textContent = "☁️";
+
       if (state === "syncing") {
         pill.classList.add("is-syncing");
-        pill.textContent = "☁️ Salvataggio...";
-        pill.title = "Sincronizzazione dei tuoi dati sul cloud in corso";
+        pill.dataset.cloudMsg = "☁️ Salvataggio nel Cloud in corso...";
       } else if (state === "offline") {
         pill.classList.add("is-offline");
-        pill.textContent = "☁️ Locale";
-        pill.title = "Server non raggiungibile: dati salvati in locale";
+        pill.dataset.cloudMsg = "☁️ Modalità Locale: server non raggiungibile";
       } else {
-        pill.textContent = "☁️ Cloud";
-        pill.title = "Garage, Build, Eventi e Viaggi salvati sul tuo account";
+        pill.dataset.cloudMsg = "☁️ Dati sincronizzati nel Cloud";
       }
+      pill.title = pill.dataset.cloudMsg;
     });
   }
 
