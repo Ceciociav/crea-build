@@ -879,11 +879,31 @@
         </div>
         <div class="install-help" id="install-help"></div>
 
-        <details style="margin-top:12px;">
-          <summary>Come rimuovere l'icona o disinstallare CiavIA</summary>
+        <details style="margin-top:12px;" open>
+          <summary>Guida completa: come aggiungere l'icona su tutti i dispositivi</summary>
           <div class="faq-body">
+            <strong>💻 PC — Microsoft Edge:</strong><br />
+            1. Apri CiavIA in Edge su connessione sicura (HTTPS).<br />
+            2. Clicca i tre puntini <strong>⋯</strong> in alto a destra, vai su <strong>App</strong> (o <em>Altri strumenti</em>) e seleziona <strong>Installa questo sito come app</strong> — oppure clicca l'icona app/schermo con il <strong>+</strong> nella barra dell'indirizzo, se visibile.<br />
+            3. Conferma: l'app si aprirà in una finestra dedicata e potrai aggiungerla a Start o alla barra delle applicazioni.<br /><br />
+
+            <strong>💻 PC — Google Chrome:</strong><br />
+            1. Apri CiavIA su Chrome e clicca l'icona di installazione nella barra dell'indirizzo oppure i tre puntini <strong>⋮</strong> in alto a destra.<br />
+            2. Seleziona <strong>Installa CiavIA</strong> (o <em>Cast, salva e condividi → Installa pagina come app</em>) e conferma.<br /><br />
+
+            <strong>📱 Android — Chrome o Edge:</strong><br />
+            1. Apri CiavIA nel browser.<br />
+            2. Tocca i tre puntini <strong>⋮</strong> (o <strong>⋯</strong> / <strong>≡</strong> su Edge) e scegli <strong>Aggiungi a schermata Home</strong> oppure <strong>Installa app</strong>.<br />
+            3. Conferma per trovare l'icona tra le tue app.<br /><br />
+
+            <strong>📱 iPhone / iPad — Safari (o Edge):</strong><br />
+            1. Apri CiavIA in Safari (consigliato su iOS/iPadOS).<br />
+            2. Tocca il tasto <strong>Condividi</strong> (l'icona con il quadrato e la freccia verso l'alto).<br />
+            3. Scorri le opzioni, tocca <strong>Aggiungi alla schermata Home</strong> e conferma con <strong>Aggiungi</strong> in alto a destra.<br /><br />
+
+            <strong>🗑️ Come rimuovere o disinstallare l'icona:</strong><br />
             • <strong>iPhone / Android:</strong> tieni premuta l'icona di CiavIA sulla schermata Home e tocca <strong>Rimuovi</strong> o <strong>Disinstalla</strong>.<br />
-            • <strong>PC (Chrome / Edge):</strong> apri CiavIA, clicca i tre puntini <strong>⋯</strong> in alto nella finestra e scegli <strong>Disinstalla CiavIA</strong>.
+            • <strong>PC (Edge / Chrome):</strong> apri CiavIA, clicca i tre puntini <strong>⋯</strong> o <strong>⋮</strong> in alto nella finestra dell'app e scegli <strong>Disinstalla CiavIA</strong>.
           </div>
         </details>
       </div>
@@ -1223,8 +1243,8 @@
           (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
         installHelp.style.display = "block";
         installHelp.innerHTML = isIOS
-          ? "<strong>Su iPhone / iPad (Safari):</strong> tocca <strong>Condividi ⬆️</strong> in basso, poi <strong>Aggiungi alla schermata Home</strong>."
-          : "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong>) e seleziona <strong>Installa CiavIA</strong> o <strong>Aggiungi a schermata Home</strong>.";
+          ? "<strong>Su iPhone / iPad (Safari):</strong> tocca <strong>Condividi ⬆️</strong> in basso, poi <strong>Aggiungi alla schermata Home</strong> e <strong>Aggiungi</strong>. Vedi tutti i dettagli nella guida qui sotto."
+          : "<strong>Su PC o Android (Edge / Chrome):</strong> apri il menu del browser (<strong>⋯</strong> o <strong>⋮</strong>) e seleziona <strong>Installa questo sito come app</strong>, <strong>Installa CiavIA</strong> o <strong>Aggiungi a schermata Home</strong>. Trovi tutti i passaggi nella guida qui sotto.";
       });
     }
 
