@@ -313,34 +313,90 @@
       line-height: 1.4;
     }
 
+    /* BOX INSTALLAZIONE IN ALTO CON BORDO COLORATO ANIMATO */
     .install-box {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 4px solid transparent;
+      background:
+        linear-gradient(var(--card), var(--card)) padding-box,
+        linear-gradient(125deg, #3b5bfd, #10b981, #f59e0b, #ec4899, #3b5bfd) border-box;
+      background-size: 100% 100%, 300% 300%;
+      box-shadow: 0 8px 24px rgba(59, 91, 253, 0.14);
+      animation: ciaviaInstallBorderSpin 4.2s ease infinite;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .install-box.is-hiding {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
     }
 
     .install-box-text {
+      flex: 1;
+      min-width: 220px;
       font-size: 13px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
-    .install-box-text strong { display: block; margin-bottom: 2px; }
+    .install-box-text strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
     .install-box-text span { color: var(--muted); }
+
+    .install-box-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-already-installed {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-already-installed:hover {
+      color: var(--text);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    @keyframes ciaviaInstallBorderSpin {
+      0% { background-position: 0% 0%, 0% 50%; }
+      50% { background-position: 0% 0%, 100% 50%; }
+      100% { background-position: 0% 0%, 0% 50%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .install-box { animation: none; }
+    }
 
     .install-help {
       width: 100%;
       margin-top: 4px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: var(--card);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--text);
+      line-height: 1.45;
       display: none;
     }
 
@@ -418,6 +474,9 @@
       h1 { font-size: 20px; }
       .entry-choice { grid-template-columns: 1fr; }
       .tiers-grid { grid-template-columns: 1fr; }
+      .install-box-actions { width: 100%; }
+      .install-box-actions .btn,
+      .install-box-actions .btn-already-installed { flex: 1; }
     }
   </style>
 </head>
@@ -433,18 +492,19 @@
       </div>
     </div>
 
-
     <!-- COLLEGAMENTO DIRETTO SU DISPOSITIVO -->
     <section class="install-box" id="install-box">
       <div class="install-box-text">
         <strong>📲 Vuoi l'icona di CiavIA sul telefono o sul PC?</strong>
         <span>Sei stato selezionato come tester! Salva l'icona sul dispositivo: non ti servirà più il link ogni volta e la apri subito.</span>
       </div>
-      <button class="btn btn-secondary" id="btn-install-app" type="button" style="padding:8px 13px; font-size:12.5px;">📲 Aggiungi icona</button>
+      <div class="install-box-actions">
+        <button class="btn btn-primary" id="btn-install-app" type="button" style="padding:8px 14px; font-size:12.5px;">📲 Aggiungi icona</button>
+        <button class="btn-already-installed" id="btn-already-installed" type="button">Ho già aggiunto l'icona</button>
+      </div>
       <div class="install-help" id="install-help"></div>
     </section>
 
-    
     <section class="hero">
       <img class="hero-logo" src="Assets/welcome.webp" alt="Mascotte Benvenuto CiavIA" />
       <div class="hero-text">
@@ -460,9 +520,11 @@
         </p>
       </div>
     </section>
+
     <div id="expired-notice" style="display:none; padding:11px 14px; border-radius:12px; background:var(--amber-bg); color:var(--amber-text); font-size:13px; font-weight:700;">
       ⏳ Sessione scaduta per inattività: accedi di nuovo oppure entra gratis come ospite.
     </div>
+
     <!-- STEP 1: SEI GIÀ REGISTRATO O NUOVO UTENTE -->
     <section class="entry-choice" aria-label="Modalità di accesso">
       <a class="entry-btn primary-entry" href="login.html">
@@ -527,19 +589,20 @@
         <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma e Avvia CiavIA →</button>
       </footer>
     </section>
-
-    
   </main>
 
   <script>
     const KEYS = {
       theme: "creabuild_theme_mode",
       guestId: "creabuild_guest_id",
-      guestSession: "ciavia_guest_session_v1"
+      guestSession: "ciavia_guest_session_v1",
+      installed: "ciavia_pwa_installed_v1"
     };
+
     if (localStorage.getItem("creabuild_user_v1") && new URLSearchParams(window.location.search).get("from") !== "assistenza") {
       window.location.replace("index.html");
     }
+
     let selectedMode = null;
     let deferredPrompt = null;
 
@@ -553,32 +616,75 @@
     const chkPrivacy = document.getElementById("chk-privacy");
     const installBox = document.getElementById("install-box");
     const installBtn = document.getElementById("btn-install-app");
+    const btnAlreadyInstalled = document.getElementById("btn-already-installed");
     const installHelp = document.getElementById("install-help");
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isStandalone && installBox) {
-      installBox.style.display = "none";
+    function isStandaloneMode() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function hideInstallBox(animate = false) {
+      if (!installBox) return;
+      if (!animate) {
+        installBox.style.display = "none";
+        return;
+      }
+      installBox.classList.add("is-hiding");
+      setTimeout(() => {
+        installBox.style.display = "none";
+        installBox.classList.remove("is-hiding");
+      }, 220);
+    }
+
+    if (isStandaloneMode()) {
+      try { localStorage.setItem(KEYS.installed, "1"); } catch {}
+      hideInstallBox(false);
+    } else {
+      try {
+        if (localStorage.getItem(KEYS.installed) === "1") {
+          hideInstallBox(false);
+        }
+      } catch {}
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
+      try { localStorage.removeItem(KEYS.installed); } catch {}
+      if (installBox && !isStandaloneMode()) {
+        installBox.style.display = "flex";
+      }
     });
 
     window.addEventListener("appinstalled", () => {
-      if (installBox) installBox.style.display = "none";
+      try { localStorage.setItem(KEYS.installed, "1"); } catch {}
+      hideInstallBox(true);
     });
+
+    if (btnAlreadyInstalled) {
+      btnAlreadyInstalled.addEventListener("click", () => {
+        try { localStorage.setItem(KEYS.installed, "1"); } catch {}
+        hideInstallBox(true);
+      });
+    }
 
     installBtn.addEventListener("click", async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         deferredPrompt = null;
-        if (choice && choice.outcome === "accepted") installBox.style.display = "none";
+        if (choice && choice.outcome === "accepted") {
+          try { localStorage.setItem(KEYS.installed, "1"); } catch {}
+          hideInstallBox(true);
+        }
         return;
       }
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
