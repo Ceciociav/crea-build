@@ -1174,56 +1174,95 @@
       return data;
     }
 
-    function formatSportMarkdown(raw) {
-      let text = escapeHtml(raw || "").replace(/\r\n/g, "\n").trim();
-      if (!text) return "<p>Nessun risultato ricevuto.</p>";
+    function renderEventsHtml(eventi) {
+      if (!Array.isArray(eventi) || !eventi.length) return "";
+      return eventi.map(ev => {
+        const isFree = Boolean(ev.in_chiaro);
+        const badgeHtml = isFree
+          ? `<span class="badge free">📺 IN CHIARO</span>`
+          : `<span class="badge pay">📡 PAY TV / STREAMING</span>`;
+        const comp = ev.competizione ? `<span class="badge">${escapeHtml(ev.competizione)}</span>` : "";
+        const dataOra = ev.data_ora ? `<div style="font-size:13px; color:var(--muted);">🕒 ${escapeHtml(ev.data_ora)}</div>` : "";
+        const canale = ev.canale ? `<div style="font-size:13.5px; font-weight:700;">📺 ${escapeHtml(ev.canale)}</div>` : "";
+        const note = ev.note ? `<div style="font-size:12.5px; color:var(--muted);">ℹ️ ${escapeHtml(ev.note)}</div>` : "";
 
-      text = text.replace(/^#{1,3}\s+(.+)$/gm, "<h3>$1</h3>");
-      text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
-      text = text.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
-
-      const lines = text.split("\n");
-      const out = [];
-      let inUl = false;
-      let inOl = false;
-
-      function closeLists() {
-        if (inUl) { out.push("</ul>"); inUl = false; }
-        if (inOl) { out.push("</ol>"); inOl = false; }
-      }
-
-      lines.forEach(line => {
-        const trimmed = line.trim();
-        if (!trimmed) { closeLists(); return; }
-        if (trimmed.startsWith("<h3>")) {
-          closeLists();
-          out.push(trimmed);
-          return;
-        }
-        const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
-        if (ulMatch) {
-          if (inOl) { out.push("</ol>"); inOl = false; }
-          if (!inUl) { out.push("<ul>"); inUl = true; }
-          out.push("<li>" + ulMatch[1] + "</li>");
-          return;
-        }
-        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
-        if (olMatch) {
-          if (inUl) { out.push("</ul>"); inUl = false; }
-          if (!inOl) { out.push("<ol>"); inOl = true; }
-          out.push("<li>" + olMatch[1] + "</li>");
-          return;
-        }
-        closeLists();
-        out.push("<p>" + trimmed + "</p>");
-      });
-      closeLists();
-      return out.join("");
+        return `
+          <div class="event-card ${isFree ? "free-tv" : ""}">
+            <div class="event-top">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                ${comp}
+                ${badgeHtml}
+              </div>
+            </div>
+            <div style="font-size:15px; font-weight:800; margin-top:2px;">${escapeHtml(ev.titolo || "Evento sportivo")}</div>
+            ${dataOra}
+            ${canale}
+            ${note}
+          </div>
+        `;
+      }).join("");
     }
 
-    function buildWhatsAppText(title, raw) {
-      const clean = String(raw || "").trim().replace(/\*\*([^*\n]+)\*\*/g, "*$1*");
-      return `*${title}*\n\n${clean}\n\n_Creato con CiavIA_`;
+    function renderNotFoundBox(data, queryLabel) {
+      const fallbackTerm = [...sportPrefs.squadre, ...sportPrefs.campionati].slice(0, 2).join(" ");
+      const term = String(queryLabel || fallbackTerm || "calcio sport").trim();
+      const fbUrl = "https://www.google.com/search?q=" + encodeURIComponent(term + " pagina ufficiale facebook diretta");
+      const tcUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:tuttocampo.it " + term);
+      const consiglio = data.consiglio_fonti || "Per campionati dilettantistici (es. Serie D) o gare senza copertura TV fissa, controlla le pagine Facebook ufficiali delle società, Tuttocampo o LND.";
+
+      return `
+        <div class="event-card free-tv" style="gap:10px;">
+          <div class="event-top">
+            <span class="badge free">🛡️ 0 Token scalati</span>
+          </div>
+          <div style="font-size:14.5px; font-weight:700;">${escapeHtml(data.riepilogo || "Nessun dato ufficiale o palinsesto TV confermato.")}</div>
+          <div style="font-size:13px; color:var(--muted);">${escapeHtml(consiglio)}</div>
+          <div class="btn-row" style="margin-top:4px;">
+            <a class="btn-action" href="${fbUrl}" target="_blank" rel="noopener noreferrer">📘 Pagine FB ufficiali</a>
+            <a class="btn-action" href="${tcUrl}" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo</a>
+            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND Serie D</a>
+            <a class="btn-action" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSportShareText(data, forWhatsApp = false) {
+      const b = (s) => forWhatsApp ? `*${s}*` : s;
+      const lines = [];
+      if (data.titolo) lines.push(b(data.titolo));
+      if (data.riepilogo) lines.push(data.riepilogo);
+      if (data.prossimo_turno) {
+        lines.push("");
+        lines.push(b("📅 Prossimo turno:"));
+        lines.push(data.prossimo_turno);
+      }
+      if (Array.isArray(data.eventi) && data.eventi.length) {
+        lines.push("");
+        data.eventi.forEach(ev => {
+          const tag = ev.in_chiaro ? "IN CHIARO" : "Pay-TV";
+          const parts = [
+            ev.competizione ? `[${ev.competizione}]` : "",
+            ev.titolo || "",
+            ev.data_ora ? `— ${ev.data_ora}` : "",
+            ev.canale ? `• ${ev.canale} (${tag})` : ""
+          ].filter(Boolean);
+          lines.push("• " + parts.join(" "));
+        });
+      }
+      if (Array.isArray(data.classifica) && data.classifica.length) {
+        lines.push("");
+        lines.push(b("🏆 Classifica:"));
+        data.classifica.forEach(r => {
+          lines.push(`${r.pos}. ${r.squadra} — ${r.punti} pt${r.dettagli ? ` (${r.dettagli})` : ""}`);
+        });
+      }
+      if (data.consiglio_fonti) {
+        lines.push("");
+        lines.push(data.consiglio_fonti);
+      }
+      if (forWhatsApp) lines.push("\n_Creato con CiavIA_");
+      return lines.join("\n").trim();
     }
 
     // --- TAB 1: IN TV & ORARI ---
@@ -1243,20 +1282,31 @@
           preferiti: sportPrefs
         });
 
-        const risposta = data.risposta || "Nessuna programmazione trovata.";
-        document.getElementById("tv-res-title").textContent = "📺 Programmazione TV & Streaming";
-        document.getElementById("tv-res-summary").style.display = "none";
+        const titleEl = document.getElementById("tv-res-title");
+        const sumEl = document.getElementById("tv-res-summary");
         const listEl = document.getElementById("tv-events-list");
-        listEl.className = "sport-markdown";
-        listEl.innerHTML = formatSportMarkdown(risposta);
-        document.getElementById("tv-res-notice").textContent = data.modelloUsato
-          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
-          : "ℹ️ Verifica sempre orari e palinsesti ufficiali prima della diretta.";
+        const noticeEl = document.getElementById("tv-res-notice");
+
+        titleEl.textContent = "📺 " + (data.titolo || "Programmazione TV & Streaming");
+        listEl.className = "event-list";
+
+        if (data.trovato === false) {
+          sumEl.style.display = "none";
+          listEl.innerHTML = renderNotFoundBox(data, "");
+          noticeEl.textContent = "🛡️ Nessun dato TV confermato trovato: il tuo token NON è stato scalato.";
+          showToast("🛡️ 0 Token scalati");
+        } else {
+          sumEl.style.display = data.riepilogo ? "block" : "none";
+          sumEl.textContent = data.riepilogo || "";
+          listEl.innerHTML = renderEventsHtml(data.eventi);
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre orari e palinsesti ufficiali prima della diretta.");
+        }
+
         document.getElementById("res-tv").classList.add("show");
         setStatus("status-tv", "");
 
-        lastTvRaw = risposta;
-        lastTvShare = buildWhatsAppText("📺 Guida TV Sport", risposta);
+        lastTvRaw = buildSportShareText(data, false);
+        lastTvShare = buildSportShareText(data, true);
       } catch (err) {
         setStatus("status-tv", `⚠️ ${err.message}`, true);
       } finally {
@@ -1291,22 +1341,58 @@
           preferiti: sportPrefs
         });
 
-        const risposta = data.risposta || "Nessun dato trovato.";
-        document.getElementById("st-res-title").textContent = "🏆 " + campionato;
-        document.getElementById("st-res-summary").style.display = "none";
-        document.getElementById("st-table-wrap").style.display = "none";
-        const bodyEl = document.getElementById("st-next-turn");
-        bodyEl.className = "sport-markdown";
-        bodyEl.style.fontWeight = "400";
-        bodyEl.innerHTML = formatSportMarkdown(risposta);
-        document.getElementById("st-res-notice").textContent = data.modelloUsato
-          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
-          : "ℹ️ Per risultati live controlla anche Tuttocampo / Diretta.it.";
+        const titleEl = document.getElementById("st-res-title");
+        const sumEl = document.getElementById("st-res-summary");
+        const nextEl = document.getElementById("st-next-turn");
+        const tableWrap = document.getElementById("st-table-wrap");
+        const tbody = document.getElementById("st-tbody");
+        const noticeEl = document.getElementById("st-res-notice");
+
+        titleEl.textContent = "🏆 " + (data.titolo || campionato);
+        nextEl.className = "";
+        nextEl.style.fontWeight = "600";
+
+        if (data.trovato === false) {
+          sumEl.style.display = "none";
+          tableWrap.style.display = "none";
+          tbody.innerHTML = "";
+          nextEl.style.fontWeight = "400";
+          nextEl.innerHTML = renderNotFoundBox(data, campionato);
+          noticeEl.textContent = "🛡️ Classifica aggiornata non disponibile con certezza: il tuo token NON è stato scalato.";
+          showToast("🛡️ 0 Token scalati");
+        } else {
+          sumEl.style.display = data.riepilogo ? "block" : "none";
+          sumEl.textContent = data.riepilogo || "";
+
+          if (data.prossimo_turno) {
+            nextEl.innerHTML = `<div class="event-card" style="font-weight:500;"><strong>📅 Prossimo turno</strong><div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(data.prossimo_turno)}</div></div>`;
+          } else {
+            nextEl.innerHTML = "";
+          }
+
+          if (Array.isArray(data.classifica) && data.classifica.length) {
+            tbody.innerHTML = data.classifica.map(row => `
+              <tr>
+                <td><strong>${escapeHtml(row.pos)}</strong></td>
+                <td><strong>${escapeHtml(row.squadra)}</strong></td>
+                <td><strong>${escapeHtml(row.punti)}</strong></td>
+                <td style="color:var(--muted);">${escapeHtml(row.dettagli || "-")}</td>
+              </tr>
+            `).join("");
+            tableWrap.style.display = "block";
+          } else {
+            tbody.innerHTML = "";
+            tableWrap.style.display = "none";
+          }
+
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Per risultati live controlla anche Tuttocampo o Diretta.it.");
+        }
+
         document.getElementById("res-standings").classList.add("show");
         setStatus("status-standings", "");
 
-        lastStRaw = risposta;
-        lastStShare = buildWhatsAppText("🏆 " + campionato, risposta);
+        lastStRaw = buildSportShareText(data, false);
+        lastStShare = buildSportShareText(data, true);
       } catch (err) {
         setStatus("status-standings", `⚠️ ${err.message}`, true);
       } finally {
@@ -1339,21 +1425,31 @@
           preferiti: sportPrefs
         });
 
-        const risposta = data.risposta || "Nessuna risposta trovata.";
-        document.getElementById("ask-res-title").textContent = "🔍 Risposta Sport";
+        const titleEl = document.getElementById("ask-res-title");
         const bodyEl = document.getElementById("ask-res-body");
-        bodyEl.className = "sport-markdown";
-        bodyEl.style.whiteSpace = "normal";
-        bodyEl.innerHTML = formatSportMarkdown(risposta);
-        document.getElementById("ask-events-list").innerHTML = "";
-        document.getElementById("ask-res-notice").textContent = data.modelloUsato
-          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
-          : "ℹ️ Verifica sempre i palinsesti ufficiali prima dell'inizio.";
+        const listEl = document.getElementById("ask-events-list");
+        const noticeEl = document.getElementById("ask-res-notice");
+
+        titleEl.textContent = "🔍 " + (data.titolo || "Risposta Sport");
+        bodyEl.className = "";
+        bodyEl.style.whiteSpace = "pre-wrap";
+
+        if (data.trovato === false) {
+          bodyEl.textContent = "";
+          listEl.innerHTML = renderNotFoundBox(data, domanda);
+          noticeEl.textContent = "🛡️ Nessun dato ufficiale confermato trovato: il tuo token NON è stato scalato.";
+          showToast("🛡️ 0 Token scalati");
+        } else {
+          bodyEl.textContent = data.riepilogo || "";
+          listEl.innerHTML = renderEventsHtml(data.eventi);
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre i palinsesti ufficiali prima dell'inizio.");
+        }
+
         document.getElementById("res-ask").classList.add("show");
         setStatus("status-ask", "");
 
-        lastAskRaw = risposta;
-        lastAskShare = buildWhatsAppText("🔍 Sport CiavIA", risposta);
+        lastAskRaw = buildSportShareText(data, false);
+        lastAskShare = buildSportShareText(data, true);
       } catch (err) {
         setStatus("status-ask", `⚠️ ${err.message}`, true);
       } finally {
