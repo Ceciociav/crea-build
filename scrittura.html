@@ -1808,7 +1808,7 @@
       const list = loadHistory();
 
       if (!isUserRegistered()) {
-        // Attiva il modale standard di quota.js "Registrati per salvare" senza scrivere
+        // Attiva il modale standard di quota.js "Registrati per salvare" senza resettare il testo
         try {
           localStorage.setItem(HISTORY_KEY, JSON.stringify([...list, currentRecord]));
         } catch {}
@@ -1822,11 +1822,28 @@
         localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
       } catch {}
 
-      currentRecord = toSave;
-      currentRecordSaved = true;
-      syncSaveFavButton();
+      // Ripristina la pagina allo stato iniziale per una nuova ricerca
+      activeTemplate = null;
+      selectedMode = null;
+      currentRecord = null;
+      currentRecordSaved = false;
+      istruzioniInput.value = "";
+      origineInput.value = "";
+      supporterDropdown.classList.remove("open");
+      templateMicroDesc.classList.remove("visible");
+      document.querySelectorAll(".template-choice").forEach(b => b.classList.remove("selected"));
+      resultCard.classList.remove("visible");
+      setEditorCollapsed(false);
+      setOrigineOpen(false, false);
+      updateCounters();
+      syncWizardUI();
       renderHistory();
-      showNotice("⭐ Testo salvato nei tuoi preferiti Cloud!", "ok");
+
+      showNotice(
+        "⭐ Testo salvato nei tuoi preferiti Cloud! Puoi consultarlo, copiarlo o condividerlo in qualsiasi momento dal riquadro '⭐ Testi salvati' qui sotto.",
+        "ok"
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     function copyWithFeedback(text, btn, defaultLabel) {
