@@ -873,6 +873,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let cloudReady = false;
   let isApplyingRemote = false;
   let pushTimer = null;
+  const origSetItem = Storage.prototype.setItem;
+  const origRemoveItem = Storage.prototype.removeItem;
   function clearLocalCloudCache() {
     clearTimeout(pushTimer);
     pushTimer = null;
@@ -916,8 +918,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     clearLocalCloudCache();
   }
 
-  const origSetItem = Storage.prototype.setItem;
-  const origRemoveItem = Storage.prototype.removeItem;
+  
 
  if (!document.getElementById("ciavia-cloud-badge-style")) {
     const st = document.createElement("style");
@@ -1033,50 +1034,49 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   function setCloudBadge(state) {
     const hasToken = !!getAuthToken();
-    document.querySelectorAll("[data-quota-badge]").forEach((badge) => {
-      if (!badge.parentElement) return;
+    const existing = document.getElementById("ciavia-cloud-pill");
 
-      // Raggruppa il contatore token e la nuvola in verticale
-      let stack = badge.parentElement;
-      if (!stack.classList.contains("cb-quota-stack")) {
-        stack = document.createElement("div");
-        stack.className = "cb-quota-stack";
-        badge.parentElement.insertBefore(stack, badge);
-        stack.appendChild(badge);
+    if (!hasToken || state === "hidden") {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const slot = document.getElementById("ciavia-cloud-slot");
+    let pill = existing;
+
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.id = "ciavia-cloud-pill";
+      pill.type = "button";
+      pill.className = "cb-cloud-pill";
+      pill.setAttribute("aria-label", "Stato sincronizzazione Cloud");
+      pill.addEventListener("click", () => {
+        showCloudStatusToast(pill.dataset.cloudMsg || "☁️ Dati sincronizzati nel Cloud");
+      });
+    }
+
+    if (slot) {
+      if (pill.parentElement !== slot) slot.appendChild(pill);
+    } else {
+      const badge = document.querySelector("[data-quota-badge]");
+      if (badge && badge.parentElement && !pill.parentElement) {
+        badge.insertAdjacentElement("afterend", pill);
       }
+    }
 
-      let pill = stack.querySelector(".cb-cloud-pill");
+    pill.classList.remove("is-syncing", "is-offline");
+    pill.textContent = "☁️";
 
-      if (!hasToken || state === "hidden") {
-        if (pill) pill.remove();
-        return;
-      }
-
-      if (!pill) {
-        pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "cb-cloud-pill";
-        pill.setAttribute("aria-label", "Stato sincronizzazione Cloud");
-        pill.addEventListener("click", () => {
-          showCloudStatusToast(pill.dataset.cloudMsg || "☁️ Dati sincronizzati nel Cloud");
-        });
-        stack.appendChild(pill);
-      }
-
-      pill.classList.remove("is-syncing", "is-offline");
-      pill.textContent = "☁️";
-
-      if (state === "syncing") {
-        pill.classList.add("is-syncing");
-        pill.dataset.cloudMsg = "☁️ Salvataggio nel Cloud in corso...";
-      } else if (state === "offline") {
-        pill.classList.add("is-offline");
-        pill.dataset.cloudMsg = "☁️ Modalità Locale: server non raggiungibile";
-      } else {
-        pill.dataset.cloudMsg = "☁️ Dati sincronizzati nel Cloud";
-      }
-      pill.title = pill.dataset.cloudMsg;
-    });
+    if (state === "syncing") {
+      pill.classList.add("is-syncing");
+      pill.dataset.cloudMsg = "☁️ Salvataggio nel Cloud in corso...";
+    } else if (state === "offline") {
+      pill.classList.add("is-offline");
+      pill.dataset.cloudMsg = "☁️ Modalità Locale: server non raggiungibile";
+    } else {
+      pill.dataset.cloudMsg = "☁️ Dati sincronizzati nel Cloud";
+    }
+    pill.title = pill.dataset.cloudMsg;
   }
 
   function readLocalBundle() {
@@ -1366,7 +1366,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     }, 800);
   });
 })();
-// --- BARRA NAVIGAZIONE UNIFICATA (TESTATA SFUMATA + MENU SX / CENTRO / LOGIN DX) ---
+// --- BARRA NAVIGAZIONE UNIFICATA (MENU SX / HOME + NUVOLA CENTRO / LOGIN DX) ---
 (function injectCleanNavBar() {
   if (window.__ciaviaCleanNavInstalled) return;
   window.__ciaviaCleanNavInstalled = true;
@@ -1381,7 +1381,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-moved-to-menu {
         display: none !important;
       }
-      /* TESTATA CON SFONDO SFUMATO PER STACCO VISIVO DAL CORPO */
+      /* TESTATA CON SFONDO SFUMATO */
       .top-bar {
         background: linear-gradient(135deg, rgba(59, 91, 253, 0.11) 0%, rgba(14, 165, 233, 0.06) 55%, rgba(255, 255, 255, 0.85) 100%);
         border: 1px solid rgba(59, 91, 253, 0.16);
@@ -1399,21 +1399,41 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         align-items: stretch !important;
         margin-left: 0 !important;
       }
+      /* GRIGLIA RIGIDA A 3 COLONNE: SX / CENTRO / DX */
       .utility-toolbar {
         width: 100% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+        align-items: start !important;
         gap: 8px !important;
-        flex-wrap: nowrap !important;
       }
-      .ciavia-nav-center {
+      .ciavia-nav-left {
+        justify-self: start;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 8px;
-        flex: 1;
+      }
+      .ciavia-nav-center {
+        justify-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+      .ciavia-nav-right {
+        justify-self: end;
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
         min-width: 0;
+      }
+      .ciavia-cloud-slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 22px;
+      }
+      .ciavia-cloud-slot:empty {
+        display: none;
       }
       .ciavia-sub-quota-row {
         display: flex;
@@ -1426,7 +1446,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         width: auto !important;
         height: 38px !important;
         min-height: 38px !important;
-        padding: 0 12px !important;
+        padding: 0 11px !important;
         gap: 6px !important;
         font-size: 13px !important;
         font-weight: 700 !important;
@@ -1434,13 +1454,25 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
+        max-width: 100% !important;
       }
-      .tool-btn.ciavia-nav-pill [data-profile-label] {
-        display: inline !important;
-        max-width: 96px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      .tool-btn.ciavia-nav-pill.is-active-home {
+        border-color: var(--primary, #3b5bfd) !important;
+        background: var(--primary-soft, #eef2ff) !important;
+        color: var(--primary, #3b5bfd) !important;
+      }
+      /* LIMITE RIGIDO NOME UTENTE NEL LOGIN */
+      .tool-btn.ciavia-login-pill {
+        max-width: 138px !important;
+        overflow: hidden !important;
+      }
+      .tool-btn.ciavia-login-pill [data-profile-label] {
+        display: inline-block !important;
+        max-width: 92px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        vertical-align: middle;
       }
       .ciavia-nav-pill + .tool-tooltip {
         display: none !important;
@@ -1454,7 +1486,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         position: absolute;
         top: calc(100% + 8px);
         left: 0;
-        right: auto;
         min-width: 235px;
         background: var(--card, #ffffff);
         color: var(--text, #182032);
@@ -1509,8 +1540,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           border-radius: 16px;
         }
         .tool-btn.ciavia-nav-pill {
-          padding: 0 10px !important;
+          padding: 0 9px !important;
           font-size: 12.5px !important;
+        }
+        .tool-btn.ciavia-login-pill {
+          max-width: 112px !important;
+        }
+        .tool-btn.ciavia-login-pill [data-profile-label] {
+          max-width: 68px !important;
         }
       }
     `;
@@ -1522,7 +1559,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (!toolbar || toolbar.dataset.cleanNavReady === "1") return;
     toolbar.dataset.cleanNavReady = "1";
 
-    const homeLink = toolbar.querySelector('a.tool-btn[href="index.html"]');
+    let homeLink = toolbar.querySelector('a.tool-btn[href="index.html"]');
     const loginLink = toolbar.querySelector('a.tool-btn[href*="login.html"]');
     const quotaBadge = toolbar.querySelector("[data-quota-badge]");
     const themeBtn = toolbar.querySelector("#btn-theme");
@@ -1531,22 +1568,29 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const installWrap = toolbar.querySelector("#install-action-wrap");
     const installBtn = toolbar.querySelector("#btn-install-app");
 
-    // 1. Etichette chiare su Home e Login
-    if (homeLink) {
-      homeLink.classList.add("ciavia-nav-pill");
-      if (!homeLink.querySelector(".ciavia-nav-label")) {
-        const lbl = document.createElement("span");
-        lbl.className = "ciavia-nav-label";
-        lbl.textContent = "Home";
-        homeLink.appendChild(lbl);
-      }
+    // 1. Tasto Home (sempre presente su tutte le pagine)
+    if (!homeLink) {
+      homeLink = document.createElement("a");
+      homeLink.href = "index.html";
+      homeLink.className = "tool-btn";
+      homeLink.setAttribute("aria-label", "Home");
+      homeLink.innerHTML = "<span>🏠</span>";
+    }
+    homeLink.classList.add("ciavia-nav-pill");
+    if (isHomePage) homeLink.classList.add("is-active-home");
+    if (!homeLink.querySelector(".ciavia-nav-label")) {
+      const lbl = document.createElement("span");
+      lbl.className = "ciavia-nav-label";
+      lbl.textContent = "Home";
+      homeLink.appendChild(lbl);
     }
 
+    // 2. Tasto Login / Profilo con larghezza bloccata
     if (loginLink) {
-      loginLink.classList.add("ciavia-nav-pill");
+      loginLink.classList.add("ciavia-nav-pill", "ciavia-login-pill");
       const profLbl = loginLink.querySelector("[data-profile-label]");
       if (profLbl) {
-        profLbl.style.display = "inline";
+        profLbl.style.display = "inline-block";
       } else {
         const lbl = document.createElement("span");
         lbl.setAttribute("data-profile-label", "");
@@ -1555,7 +1599,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
     }
 
-    // 2. Nascondi i tasti secondari originali nella barra
+    // 3. Nascondi i tasti secondari originali nella barra
     const hideNode = (el) => {
       if (!el) return;
       const target = el.closest(".tool-action") || el;
@@ -1566,30 +1610,31 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (testerWrap) testerWrap.classList.add("ciavia-moved-to-menu");
     if (installWrap) installWrap.classList.add("ciavia-moved-to-menu");
 
-    // 3. Posizionamento contatore token:
-    //    - In Home (index.html): nascosto dalla barra, mostrato dentro il Menu
-    //    - Nelle altre schede: spostato sotto mascotte e descrizione (.brand-text)
+    // 4. Posizionamento contatore token
     if (quotaBadge) {
-      const quotaAnchor = (quotaBadge.parentElement && quotaBadge.parentElement.classList.contains("cb-quota-stack"))
-        ? quotaBadge.parentElement
-        : quotaBadge;
+      const quotaStack = quotaBadge.closest(".cb-quota-stack");
+      const supPill = toolbar.querySelector(".cb-supporter-pill");
 
       if (isHomePage) {
-        quotaAnchor.classList.add("ciavia-moved-to-menu");
+        (quotaStack || quotaBadge).classList.add("ciavia-moved-to-menu");
+        if (supPill) supPill.classList.add("ciavia-moved-to-menu");
       } else {
         const brandText = document.querySelector(".brand-text") || document.querySelector(".brand-inline");
         if (brandText) {
           const subRow = document.createElement("div");
           subRow.className = "ciavia-sub-quota-row";
           subRow.appendChild(quotaBadge);
-          const supPill = toolbar.querySelector(".cb-supporter-pill");
           if (supPill) subRow.appendChild(supPill);
           brandText.appendChild(subRow);
+          if (quotaStack && quotaStack.children.length === 0) quotaStack.remove();
         }
       }
     }
 
-    // 4. Crea ☰ Menu a SINISTRA
+    // 5. Crea ☰ Menu a SINISTRA
+    const leftSlot = document.createElement("div");
+    leftSlot.className = "ciavia-nav-left";
+
     const menuWrap = document.createElement("div");
     menuWrap.className = "ciavia-menu-wrap";
 
@@ -1598,7 +1643,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     menuBtn.className = "tool-btn ciavia-nav-pill";
     menuBtn.setAttribute("aria-haspopup", "true");
     menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.innerHTML = '<span>☰</span><span>Menu</span>';
+    menuBtn.innerHTML = "<span>☰</span><span>Menu</span>";
 
     const dropdown = document.createElement("div");
     dropdown.className = "ciavia-menu-dropdown";
@@ -1697,40 +1742,30 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     });
 
     menuWrap.append(menuBtn, dropdown);
+    leftSlot.appendChild(menuWrap);
 
-    // 5. Crea contenitore CENTRALE (Nuvola Cloud + Home nelle pagine interne)
+    // 6. Crea colonna CENTRALE: [🏠 Home] + sotto [☁️ Cloud]
     const centerSlot = document.createElement("div");
     centerSlot.className = "ciavia-nav-center";
-    if (homeLink && !isHomePage) {
-      const homeWrap = homeLink.closest(".tool-action") || homeLink;
-      centerSlot.appendChild(homeWrap);
-    }
+    const homeWrap = homeLink.closest(".tool-action") || homeLink;
+    centerSlot.appendChild(homeWrap);
 
-    // Sposta la nuvola Cloud nel contenitore centrale appena esiste o si aggiorna
-    function relocateCloudPill() {
-      const cloudPill = document.querySelector(".cb-cloud-pill");
-      if (cloudPill && cloudPill.parentElement !== centerSlot) {
-        centerSlot.prepend(cloudPill);
-      }
-      // In Home nasconde la pillola supporter nella barra (c'è già il banner in basso)
-      if (isHomePage) {
-        const sup = toolbar.querySelector(".cb-supporter-pill");
-        if (sup) sup.style.display = "none";
-      }
-    }
+    const cloudSlot = document.createElement("div");
+    cloudSlot.id = "ciavia-cloud-slot";
+    cloudSlot.className = "ciavia-cloud-slot";
+    const existingCloud = document.getElementById("ciavia-cloud-pill");
+    if (existingCloud) cloudSlot.appendChild(existingCloud);
+    centerSlot.appendChild(cloudSlot);
 
-    // 6. Ordine finale nella barra: [Menu SX] — [Centro] — [Login DX]
-    toolbar.prepend(menuWrap);
-    menuWrap.insertAdjacentElement("afterend", centerSlot);
+    // 7. Crea colonna DESTRA: [👤 Login]
+    const rightSlot = document.createElement("div");
+    rightSlot.className = "ciavia-nav-right";
     if (loginLink) {
       const loginWrap = loginLink.closest(".tool-action") || loginLink;
-      toolbar.appendChild(loginWrap);
+      rightSlot.appendChild(loginWrap);
     }
 
-    relocateCloudPill();
-    window.addEventListener("ciavia:cloud-synced", relocateCloudPill);
-    const obs = new MutationObserver(relocateCloudPill);
-    obs.observe(document.querySelector(".top-bar") || document.body, { childList: true, subtree: true });
+    toolbar.prepend(leftSlot, centerSlot, rightSlot);
   }
 
   if (document.readyState === "loading") {
