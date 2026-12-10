@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiavIA — Sport & Guida TV</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #1e293b;
+      --surface-soft: #263349;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-text: #fca5a5;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 48px;
+    }
+
+    /* TESTATA COMPATTA UNIFORME */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .datetime-ghost {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.55;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .datetime-ghost:hover { opacity: 1; }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .tool-tooltip {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--text);
+      color: var(--card);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      z-index: 30;
+    }
+
+    .tool-action:hover .tool-tooltip,
+    .tool-btn:focus-visible + .tool-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* BARRA PREFERITI CLOUD */
+    .prefs-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prefs-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prefs-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .prefs-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .prefs-panel.open { display: flex; }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pref-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(59, 91, 253, 0.25);
+    }
+
+    .pref-chip.team {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .pref-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .preset-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toggle-free-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .toggle-free-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* 3 SCHEDE PRINCIPALI */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .tab-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-action:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .btn-action.wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-bg);
+      color: #ffffff;
+    }
+    .btn-action.wa:hover { background: var(--wa-hover); }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    /* RISULTATI */
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .result-box.show { display: block; }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .event-card.free-tv {
+      border-left: 4px solid var(--accent);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .badge.free {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.pay {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .disclaimer-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10000;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 14px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+    }
+
+    .sport-markdown {
+      font-size: 14.5px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .sport-markdown p { margin: 0 0 8px 0; }
+    .sport-markdown p:last-child { margin-bottom: 0; }
+    .sport-markdown ul, .sport-markdown ol {
+      margin: 4px 0 10px 0;
+      padding-left: 20px;
+    }
+    .sport-markdown li { margin-bottom: 5px; }
+    .sport-markdown h3, .sport-markdown h4 {
+      margin: 12px 0 6px 0;
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+    .sport-markdown h3:first-child, .sport-markdown h4:first-child { margin-top: 0; }
+
+    @media (max-width: 600px) {
+      .grid-2, .tabs { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/sport_logo.webp" alt="Mascotte Sport CiavIA" onerror="this.src='Assets/logo.webp'" />
+        <div class="brand-text">
+          <h1>⚽ Sport & Guida TV</h1>
+          <p class="brand-tagline">Dove vederla in TV, anticipi/posticipi, classifiche e i tuoi campionati in Cloud.</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
+              <span id="theme-icon">🌙</span>
+            </button>
+            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home" aria-describedby="tip-home">
+              <span>🏠</span>
+            </a>
+            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA PREFERITI SALVATI NEL CLOUD -->
+    <section class="prefs-card" aria-label="I miei Preferiti Sportivi">
+      <div class="prefs-top">
+        <div class="prefs-summary" id="prefs-summary">
+          ⭐ I miei Preferiti: nessun campionato selezionato
+        </div>
+        <div class="btn-row">
+          <label class="toggle-free-label" title="Mostra prima le partite e gare in chiaro">
+            <input type="checkbox" id="chk-solo-chiaro" />
+            📺 Solo in chiaro
+          </label>
+          <button type="button" class="btn-action" id="btn-toggle-prefs">⚙️ Gestisci Preferiti ▾</button>
+        </div>
+      </div>
+
+      <div class="prefs-panel" id="prefs-panel">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">AGGIUNTA RAPIDA CAMPIONATI / SPORT:</div>
+          <div class="chips-wrap" id="quick-presets">
+            <button type="button" class="preset-chip" data-add-camp="Serie A">+ Serie A</button>
+            <button type="button" class="preset-chip" data-add-camp="Champions League">+ Champions League</button>
+            <button type="button" class="preset-chip" data-add-camp="Serie B">+ Serie B</button>
+            <button type="button" class="preset-chip" data-add-camp="Serie C">+ Serie C</button>
+            <button type="button" class="preset-chip" data-add-camp="Serie D - Girone H">+ Serie D - Girone H</button>
+            <button type="button" class="preset-chip" data-add-camp="Serie D - Girone I">+ Serie D - Girone I</button>
+            <button type="button" class="preset-chip" data-add-camp="Formula 1">+ Formula 1</button>
+            <button type="button" class="preset-chip" data-add-camp="MotoGP">+ MotoGP</button>
+            <button type="button" class="preset-chip" data-add-camp="ATP Tennis">+ ATP Tennis</button>
+            <button type="button" class="preset-chip" data-add-camp="LBA Basket">+ LBA Basket</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="input-campionato">Aggiungi Campionato / Girone (es. Serie D - Girone H)</label>
+            <div class="add-row">
+              <input type="text" id="input-campionato" placeholder="Es. Serie D - Girone H, Eccellenza..." maxlength="80" />
+              <button type="button" class="btn-action" id="btn-add-camp">➕ Aggiungi</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="input-squadra">Aggiungi Squadra o Atleta del cuore</label>
+            <div class="add-row">
+              <input type="text" id="input-squadra" placeholder="Es. Reggina, Milan, Sinner, Ferrari..." maxlength="60" />
+              <button type="button" class="btn-action" id="btn-add-team">➕ Aggiungi</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">CAMPIONATI E SQUADRE SALVATE (CLOUD):</div>
+          <div class="chips-wrap" id="saved-prefs-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 SCHEDE PRINCIPALI -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-tv" type="button">
+        📺 In TV & Orari
+        <small>Sky, DAZN, Prime, Chiaro • 1 tk</small>
+      </button>
+      <button class="tab-btn" data-tab="tab-standings" type="button">
+        🏆 Classifiche & Turno
+        <small>Campionati & Gironi • 1 tk</small>
+      </button>
+      <button class="tab-btn" data-tab="tab-ask" type="button">
+        🔍 Cerca Evento
+        <small>Domanda secca • 1 tk</small>
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: IN TV & ORARI ==================== -->
+    <section id="tab-tv" class="panel active">
+      <div class="card">
+        <h2 class="card-title">📺 Programmazione TV & Streaming</h2>
+        <p class="card-sub">Controlla anticipi, posticipi e dirette TV (DAZN, Sky, Prime Video, Rai, TV8, VivoAzzurro) filtrati sui tuoi preferiti.</p>
+
+        <div class="field">
+          <label for="tv-periodo">Periodo da controllare</label>
+          <select id="tv-periodo">
+            <option value="oggi_domani">Oggi e domani</option>
+            <option value="prossimi_giorni" selected>Questo weekend / Prossimi 3-4 giorni</option>
+            <option value="settimana">Tutta la settimana</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-cerca-tv">
+          📺 Controlla Dirette & Canali TV (1 token)
+        </button>
+
+        <div id="status-tv" class="status-box"></div>
+      </div>
+
+      <div id="res-tv" class="result-box">
+        <div class="result-header">
+          <strong id="tv-res-title">📺 Programmazione TV</strong>
+          <div class="btn-row">
+            <button type="button" class="btn-action" id="btn-copy-tv">📋 Copia</button>
+            <button type="button" class="btn-action wa" id="btn-wa-tv">💬 WhatsApp</button>
+          </div>
+        </div>
+        <p id="tv-res-summary" style="margin:0 0 12px; font-size:14px; color:var(--muted);"></p>
+        <div id="tv-events-list" class="event-list"></div>
+        <div id="tv-res-notice" class="disclaimer-note"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CLASSIFICHE & CALENDARI ==================== -->
+    <section id="tab-standings" class="panel">
+      <div class="card">
+        <h2 class="card-title">🏆 Classifiche & Prossimo Turno</h2>
+        <p class="card-sub">Scegli uno dei tuoi campionati preferiti oppure scrivi qualsiasi lega o girone (es. <strong>Serie D - Girone H</strong>).</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="select-camp-saved">Dai tuoi preferiti</label>
+            <select id="select-camp-saved">
+              <option value="">-- Seleziona un preferito --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="input-camp-custom">Oppure scrivi campionato / girone</label>
+            <input type="text" id="input-camp-custom" placeholder="Es. Serie D - Girone H, Serie A..." />
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-cerca-standings">
+          🏆 Carica Classifica & Prossimo Turno (1 token)
+        </button>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <a class="btn-action" id="link-tuttocampo" href="https://www.tuttocampo.it" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo (0 tk)</a>
+          <a class="btn-action" id="link-diretta" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it (0 tk)</a>
+          <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND Serie D (0 tk)</a>
+        </div>
+
+        <div id="status-standings" class="status-box"></div>
+      </div>
+
+      <div id="res-standings" class="result-box">
+        <div class="result-header">
+          <strong id="st-res-title">🏆 Classifica</strong>
+          <div class="btn-row">
+            <button type="button" class="btn-action" id="btn-copy-st">📋 Copia</button>
+            <button type="button" class="btn-action wa" id="btn-wa-st">💬 WhatsApp</button>
+          </div>
+        </div>
+        <p id="st-res-summary" style="margin:0 0 10px; font-size:14px; color:var(--muted);"></p>
+        <div id="st-next-turn" style="margin-bottom:12px; font-size:14px; font-weight:600;"></div>
+        <div class="table-wrap" id="st-table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Squadra / Atleta</th>
+                <th>Punti</th>
+                <th>Dettagli</th>
+              </tr>
+            </thead>
+            <tbody id="st-tbody"></tbody>
+          </table>
+        </div>
+        <div id="st-res-notice" class="disclaimer-note"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CERCA EVENTO / PARTITA ==================== -->
+    <section id="tab-ask" class="panel">
+      <div class="card">
+        <h2 class="card-title">🔍 Cerca Partita, Gara o Canale TV</h2>
+        <p class="card-sub">Fai una domanda secca su qualsiasi sport, squadra o trasmissione TV.</p>
+
+        <div class="field">
+          <label for="ask-input">La tua domanda</label>
+          <textarea id="ask-input" rows="3" maxlength="600" placeholder="Es. Dove fanno vedere la Reggina domenica? Oppure: A che ora parte la MotoGP e la fanno su TV8?"></textarea>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-cerca-ask">
+          🔍 Chiedi all'Assistente Sport (1 token)
+        </button>
+
+        <div id="status-ask" class="status-box"></div>
+      </div>
+
+      <div id="res-ask" class="result-box">
+        <div class="result-header">
+          <strong id="ask-res-title">🔍 Risposta</strong>
+          <div class="btn-row">
+            <button type="button" class="btn-action" id="btn-copy-ask">📋 Copia</button>
+            <button type="button" class="btn-action wa" id="btn-wa-ask">💬 WhatsApp</button>
+          </div>
+        </div>
+        <div id="ask-res-body" style="font-size:14.5px; white-space:pre-wrap; margin-bottom:12px;"></div>
+        <div id="ask-events-list" class="event-list"></div>
+        <div id="ask-res-notice" class="disclaimer-note"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_STORAGE_KEY = "creabuild_theme_mode";
+    const PREFS_STORAGE_KEY = "ciavia_sport_prefs_v1";
+    const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+
+    // --- Tema & Data/Ora ---
+    const datetimeEl = document.getElementById("live-datetime");
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeTooltip = document.getElementById("tip-theme");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+      });
+    }
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // --- Helper ---
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!msg) {
+        el.className = "status-box";
+        el.textContent = "";
+        return;
+      }
+      el.textContent = msg;
+      el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    async function copyText(text) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✅ Copiato negli appunti!");
+      } catch {
+        showToast("⚠️ Impossibile copiare");
+      }
+    }
+
+    function shareWhatsApp(text) {
+      if (!text) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // --- Preferiti Sportivi (Cloud) ---
+    let sportPrefs = { campionati: [], squadre: [], soloInChiaro: false };
+
+    function loadPrefs() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "null");
+        if (parsed && typeof parsed === "object") {
+          sportPrefs = {
+            campionati: Array.isArray(parsed.campionati) ? parsed.campionati : [],
+            squadre: Array.isArray(parsed.squadre) ? parsed.squadre : [],
+            soloInChiaro: Boolean(parsed.soloInChiaro)
+          };
+        }
+      } catch {}
+      renderPrefs();
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(sportPrefs));
+      renderPrefs();
+    }
+
+    function renderPrefs() {
+      const chk = document.getElementById("chk-solo-chiaro");
+      chk.checked = Boolean(sportPrefs.soloInChiaro);
+
+      const summary = document.getElementById("prefs-summary");
+      const tot = sportPrefs.campionati.length + sportPrefs.squadre.length;
+      if (tot === 0) {
+        summary.textContent = "⭐ I miei Preferiti: nessun campionato o squadra salvati";
+      } else {
+        const preview = [...sportPrefs.campionati, ...sportPrefs.squadre].slice(0, 3).join(", ");
+        summary.textContent = `⭐ Preferiti (${tot}): ${preview}${tot > 3 ? "…" : ""}`;
+      }
+
+      const chipsEl = document.getElementById("saved-prefs-chips");
+      if (tot === 0) {
+        chipsEl.innerHTML = `<span style="font-size:13px; color:var(--muted);">Aggiungi campionati (es. Serie D - Girone H) o squadre qui sopra: si salveranno nel tuo account Cloud.</span>`;
+      } else {
+        const campHtml = sportPrefs.campionati.map((c, idx) =>
+          `<span class="pref-chip">🏆 ${escapeHtml(c)} <button type="button" data-del-camp="${idx}" aria-label="Rimuovi">✕</button></span>`
+        ).join("");
+        const teamHtml = sportPrefs.squadre.map((t, idx) =>
+          `<span class="pref-chip team">❤️ ${escapeHtml(t)} <button type="button" data-del-team="${idx}" aria-label="Rimuovi">✕</button></span>`
+        ).join("");
+        chipsEl.innerHTML = campHtml + teamHtml;
+
+        chipsEl.querySelectorAll("[data-del-camp]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            sportPrefs.campionati.splice(Number(btn.dataset.delCamp), 1);
+            savePrefs();
+          });
+        });
+        chipsEl.querySelectorAll("[data-del-team]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            sportPrefs.squadre.splice(Number(btn.dataset.delTeam), 1);
+            savePrefs();
+          });
+        });
+      }
+
+      // Aggiorna select nella scheda Classifiche
+      const sel = document.getElementById("select-camp-saved");
+      const prevVal = sel.value;
+      sel.innerHTML = `<option value="">-- Seleziona un preferito --</option>` +
+        sportPrefs.campionati.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (sportPrefs.campionati.includes(prevVal)) {
+        sel.value = prevVal;
+      } else if (sportPrefs.campionati.length > 0) {
+        sel.value = sportPrefs.campionati[0];
+      }
+    }
+
+    const prefsPanel = document.getElementById("prefs-panel");
+    const btnTogglePrefs = document.getElementById("btn-toggle-prefs");
+    btnTogglePrefs.addEventListener("click", () => {
+      const open = prefsPanel.classList.toggle("open");
+      btnTogglePrefs.textContent = open ? "Chiudi Preferiti ▴" : "⚙️ Gestisci Preferiti ▾";
+    });
+
+    document.getElementById("chk-solo-chiaro").addEventListener("change", (e) => {
+      sportPrefs.soloInChiaro = e.target.checked;
+      savePrefs();
+    });
+
+    function addCampionato(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return;
+      if (!sportPrefs.campionati.some(x => x.toLowerCase() === clean.toLowerCase())) {
+        sportPrefs.campionati.push(clean);
+        savePrefs();
+        showToast(`🏆 Aggiunto: ${clean}`);
+      }
+    }
+
+    function addSquadra(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return;
+      if (!sportPrefs.squadre.some(x => x.toLowerCase() === clean.toLowerCase())) {
+        sportPrefs.squadre.push(clean);
+        savePrefs();
+        showToast(`❤️ Aggiunto: ${clean}`);
+      }
+    }
+
+    document.getElementById("btn-add-camp").addEventListener("click", () => {
+      const inp = document.getElementById("input-campionato");
+      addCampionato(inp.value);
+      inp.value = "";
+    });
+
+    document.getElementById("btn-add-team").addEventListener("click", () => {
+      const inp = document.getElementById("input-squadra");
+      addSquadra(inp.value);
+      inp.value = "";
+    });
+
+    document.querySelectorAll("[data-add-camp]").forEach(btn => {
+      btn.addEventListener("click", () => addCampionato(btn.dataset.addCamp));
+    });
+
+    // --- Navigazione Tab ---
+    const tabButtons = document.querySelectorAll(".tabs .tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.toggle("active", b === btn));
+        panels.forEach(p => p.classList.toggle("active", p.id === target));
+      });
+    });
+
+    // --- Chiamata Backend /sport ---
+    async function callSportEndpoint(payload) {
+      const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+        ? window.CreaBuildQuota.getAuthHeaders()
+        : { "Content-Type": "application/json" };
+
+      const res = await fetch(`${API_BASE}/sport`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (data.quota && window.CreaBuildQuota) {
+          window.CreaBuildQuota.applyServerQuota(data.quota);
+        }
+        throw new Error(data.errore || data.error || `Errore server (${res.status})`);
+      }
+
+      if (data._quota && window.CreaBuildQuota) {
+        window.CreaBuildQuota.applyServerQuota(data._quota);
+      }
+      return data;
+    }
+
+    function formatSportMarkdown(raw) {
+      let text = escapeHtml(raw || "").replace(/\r\n/g, "\n").trim();
+      if (!text) return "<p>Nessun risultato ricevuto.</p>";
+
+      text = text.replace(/^#{1,3}\s+(.+)$/gm, "<h3>$1</h3>");
+      text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      text = text.replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+
+      const lines = text.split("\n");
+      const out = [];
+      let inUl = false;
+      let inOl = false;
+
+      function closeLists() {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      }
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) { closeLists(); return; }
+        if (trimmed.startsWith("<h3>")) {
+          closeLists();
+          out.push(trimmed);
+          return;
+        }
+        const ulMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+        if (ulMatch) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push("<li>" + ulMatch[1] + "</li>");
+          return;
+        }
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push("<li>" + olMatch[1] + "</li>");
+          return;
+        }
+        closeLists();
+        out.push("<p>" + trimmed + "</p>");
+      });
+      closeLists();
+      return out.join("");
+    }
+
+    function buildWhatsAppText(title, raw) {
+      const clean = String(raw || "").trim().replace(/\*\*([^*\n]+)\*\*/g, "*$1*");
+      return `*${title}*\n\n${clean}\n\n_Creato con CiavIA_`;
+    }
+
+    // --- TAB 1: IN TV & ORARI ---
+    let lastTvRaw = "";
+    let lastTvShare = "";
+    document.getElementById("btn-cerca-tv").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-cerca-tv");
+      const periodo = document.getElementById("tv-periodo").value;
+      btn.disabled = true;
+      setStatus("status-tv", "⏳ Controllo palinsesti TV, anticipi, posticipi e dirette...");
+
+      try {
+        const data = await callSportEndpoint({
+          mode: "tv",
+          periodo,
+          soloInChiaro: sportPrefs.soloInChiaro,
+          preferiti: sportPrefs
+        });
+
+        const risposta = data.risposta || "Nessuna programmazione trovata.";
+        document.getElementById("tv-res-title").textContent = "📺 Programmazione TV & Streaming";
+        document.getElementById("tv-res-summary").style.display = "none";
+        const listEl = document.getElementById("tv-events-list");
+        listEl.className = "sport-markdown";
+        listEl.innerHTML = formatSportMarkdown(risposta);
+        document.getElementById("tv-res-notice").textContent = data.modelloUsato
+          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
+          : "ℹ️ Verifica sempre orari e palinsesti ufficiali prima della diretta.";
+        document.getElementById("res-tv").classList.add("show");
+        setStatus("status-tv", "");
+
+        lastTvRaw = risposta;
+        lastTvShare = buildWhatsAppText("📺 Guida TV Sport", risposta);
+      } catch (err) {
+        setStatus("status-tv", `⚠️ ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-copy-tv").addEventListener("click", () => copyText(lastTvRaw));
+    document.getElementById("btn-wa-tv").addEventListener("click", () => shareWhatsApp(lastTvShare));
+
+    // --- TAB 2: CLASSIFICHE & CALENDARI ---
+    let lastStRaw = "";
+    let lastStShare = "";
+    document.getElementById("btn-cerca-standings").addEventListener("click", async () => {
+      const custom = document.getElementById("input-camp-custom").value.trim();
+      const saved = document.getElementById("select-camp-saved").value.trim();
+      const campionato = custom || saved;
+
+      if (!campionato) {
+        setStatus("status-standings", "⚠️ Seleziona un campionato dai preferiti o scrivine uno (es. Serie D - Girone I).", true);
+        return;
+      }
+
+      const btn = document.getElementById("btn-cerca-standings");
+      btn.disabled = true;
+      setStatus("status-standings", `⏳ Recupero classifica e prossimo turno per ${campionato}...`);
+
+      try {
+        const data = await callSportEndpoint({
+          mode: "standings",
+          campionato,
+          preferiti: sportPrefs
+        });
+
+        const risposta = data.risposta || "Nessun dato trovato.";
+        document.getElementById("st-res-title").textContent = "🏆 " + campionato;
+        document.getElementById("st-res-summary").style.display = "none";
+        document.getElementById("st-table-wrap").style.display = "none";
+        const bodyEl = document.getElementById("st-next-turn");
+        bodyEl.className = "sport-markdown";
+        bodyEl.style.fontWeight = "400";
+        bodyEl.innerHTML = formatSportMarkdown(risposta);
+        document.getElementById("st-res-notice").textContent = data.modelloUsato
+          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
+          : "ℹ️ Per risultati live controlla anche Tuttocampo / Diretta.it.";
+        document.getElementById("res-standings").classList.add("show");
+        setStatus("status-standings", "");
+
+        lastStRaw = risposta;
+        lastStShare = buildWhatsAppText("🏆 " + campionato, risposta);
+      } catch (err) {
+        setStatus("status-standings", `⚠️ ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-copy-st").addEventListener("click", () => copyText(lastStRaw));
+    document.getElementById("btn-wa-st").addEventListener("click", () => shareWhatsApp(lastStShare));
+
+    // --- TAB 3: CERCA EVENTO / PARTITA ---
+    let lastAskRaw = "";
+    let lastAskShare = "";
+    document.getElementById("btn-cerca-ask").addEventListener("click", async () => {
+      const domanda = document.getElementById("ask-input").value.trim();
+      if (!domanda) {
+        setStatus("status-ask", "⚠️ Scrivi una domanda prima di inviare.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btn-cerca-ask");
+      btn.disabled = true;
+      setStatus("status-ask", "⏳ Cerco orari, canali TV e dettagli...");
+
+      try {
+        const data = await callSportEndpoint({
+          mode: "ask",
+          domanda,
+          soloInChiaro: sportPrefs.soloInChiaro,
+          preferiti: sportPrefs
+        });
+
+        const risposta = data.risposta || "Nessuna risposta trovata.";
+        document.getElementById("ask-res-title").textContent = "🔍 Risposta Sport";
+        const bodyEl = document.getElementById("ask-res-body");
+        bodyEl.className = "sport-markdown";
+        bodyEl.style.whiteSpace = "normal";
+        bodyEl.innerHTML = formatSportMarkdown(risposta);
+        document.getElementById("ask-events-list").innerHTML = "";
+        document.getElementById("ask-res-notice").textContent = data.modelloUsato
+          ? `⚙️ Ricerca live completata (${data.modelloUsato})`
+          : "ℹ️ Verifica sempre i palinsesti ufficiali prima dell'inizio.";
+        document.getElementById("res-ask").classList.add("show");
+        setStatus("status-ask", "");
+
+        lastAskRaw = risposta;
+        lastAskShare = buildWhatsAppText("🔍 Sport CiavIA", risposta);
+      } catch (err) {
+        setStatus("status-ask", `⚠️ ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-copy-ask").addEventListener("click", () => copyText(lastAskRaw));
+    document.getElementById("btn-wa-ask").addEventListener("click", () => shareWhatsApp(lastAskShare));
+
+    // Avvio
+    loadPrefs();
+    window.addEventListener("ciavia:cloud-synced", loadPrefs);
+  </script>
+</body>
+</html>

@@ -314,6 +314,7 @@
     .tile-icon.tone-viaggi { background: rgba(14, 165, 233, 0.16); }
 
     .tile-icon.tone-dieta { background: rgba(16, 185, 129, 0.16); }
+    .tile-icon.tone-sport { background: rgba(249, 115, 22, 0.15); }
 
     .new-module-banner {
       display: none;
@@ -1026,6 +1027,17 @@
         </div>
       </a>
 
+      <a class="app-tile" href="sport.html">
+        <div class="tile-head">
+          <span class="tile-icon tone-sport" aria-hidden="true">⚽</span>
+          <span class="tile-arrow" aria-hidden="true">›</span>
+        </div>
+        <div class="tile-body">
+          <h2>Sport & Guida TV</h2>
+          <p>Dirette TV, anticipi, classifiche e preferiti in Cloud.</p>
+        </div>
+      </a>
+
       <a class="app-tile" href="assistenza.html">
         <div class="tile-head">
           <span class="tile-icon tone-guida" aria-hidden="true">🛟</span>
@@ -1440,17 +1452,23 @@
 
       const layout = loadHomeLayout();
       if (!layout.isCustom) {
-        banner.classList.remove("show");
-        return;
-      }
+        if (localStorage.getItem("ciavia_announced_sport_v1") === "1") {
+          banner.classList.remove("show");
+          return;
+        }
+        textEl.innerHTML = `🎉 <strong>Novità su CiavIA:</strong> è arrivata la scheda ⚽ <strong>Sport & Guida TV</strong>! Controlla dirette TV, orari, classifiche e salva i tuoi campionati in Cloud.`;
+        btnAdd.textContent = "⚽ Provala ora";
+        btnSkip.textContent = "Ho capito";
+        banner.classList.add("show");
 
-      const map = new Map(defaultTiles.map((t) => [t.id, t]));
-      const newIds = defaultTiles
-        .map((t) => t.id)
-        .filter((id) => !layout.known.includes(id));
-
-      if (!newIds.length) {
-        banner.classList.remove("show");
+        btnAdd.onclick = () => {
+          try { localStorage.setItem("ciavia_announced_sport_v1", "1"); } catch {}
+          window.location.href = "sport.html";
+        };
+        btnSkip.onclick = () => {
+          try { localStorage.setItem("ciavia_announced_sport_v1", "1"); } catch {}
+          banner.classList.remove("show");
+        };
         return;
       }
 
