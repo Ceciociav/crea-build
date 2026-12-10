@@ -1365,3 +1365,257 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     }, 800);
   });
 })();
+// --- BARRA NAVIGAZIONE UNIFICATA (ETICHETTE CHIARE + MENU A TENDINA) ---
+(function injectCleanNavBar() {
+  if (window.__ciaviaCleanNavInstalled) return;
+  window.__ciaviaCleanNavInstalled = true;
+
+  if (!document.getElementById("ciavia-clean-nav-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-clean-nav-style";
+    st.textContent = `
+      .ciavia-moved-to-menu {
+        display: none !important;
+      }
+      .tool-btn.ciavia-nav-pill {
+        width: auto !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 12px !important;
+        gap: 6px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .tool-btn.ciavia-nav-pill [data-profile-label] {
+        display: inline !important;
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ciavia-nav-pill + .tool-tooltip {
+        display: none !important;
+      }
+      .ciavia-menu-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .ciavia-menu-dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 225px;
+        background: var(--card, #ffffff);
+        color: var(--text, #182032);
+        border: 1px solid var(--border, #e5e9f2);
+        border-radius: 14px;
+        padding: 6px;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        z-index: 99990;
+      }
+      .ciavia-menu-dropdown.open {
+        display: flex;
+      }
+      .ciavia-menu-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text, #182032);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: background-color 0.15s ease;
+      }
+      .ciavia-menu-item:hover {
+        background: var(--surface-hover, #f1f5f9);
+      }
+      .ciavia-menu-item.is-tester {
+        color: #10b981;
+      }
+      .ciavia-menu-item.is-install {
+        color: var(--primary, #3b5bfd);
+      }
+      @media (max-width: 680px) {
+        .utility-toolbar {
+          justify-content: flex-start !important;
+          gap: 7px !important;
+        }
+        .tool-btn.ciavia-nav-pill {
+          padding: 0 10px !important;
+          font-size: 12.5px !important;
+        }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function setupCleanNav() {
+    const toolbar = document.querySelector(".utility-toolbar");
+    if (!toolbar || toolbar.dataset.cleanNavReady === "1") return;
+    toolbar.dataset.cleanNavReady = "1";
+
+    // 1. Etichetta chiara su Home (pagine interne)
+    const homeLink = toolbar.querySelector('a.tool-btn[href="index.html"]');
+    if (homeLink) {
+      homeLink.classList.add("ciavia-nav-pill");
+      if (!homeLink.querySelector(".ciavia-nav-label")) {
+        const lbl = document.createElement("span");
+        lbl.className = "ciavia-nav-label";
+        lbl.textContent = "Home";
+        homeLink.appendChild(lbl);
+      }
+    }
+
+    // 2. Etichetta chiara su Login / Profilo
+    const loginLink = toolbar.querySelector('a.tool-btn[href*="login.html"]');
+    if (loginLink) {
+      loginLink.classList.add("ciavia-nav-pill");
+      const profLbl = loginLink.querySelector("[data-profile-label]");
+      if (profLbl) {
+        profLbl.style.display = "inline";
+      } else {
+        const lbl = document.createElement("span");
+        lbl.setAttribute("data-profile-label", "");
+        lbl.textContent = "Accedi";
+        loginLink.appendChild(lbl);
+      }
+    }
+
+    // 3. Nascondi nella barra i tasti secondari (verranno pilotati dal menu ☰)
+    const themeBtn = toolbar.querySelector("#btn-theme");
+    const customizeBtn = toolbar.querySelector("#btn-customize-home");
+    const testerWrap = toolbar.querySelector("#tester-action-wrap");
+    const installWrap = toolbar.querySelector("#install-action-wrap");
+    const installBtn = toolbar.querySelector("#btn-install-app");
+
+    const hideNode = (el) => {
+      if (!el) return;
+      const target = el.closest(".tool-action") || el;
+      target.classList.add("ciavia-moved-to-menu");
+    };
+
+    hideNode(themeBtn);
+    hideNode(customizeBtn);
+    if (testerWrap) testerWrap.classList.add("ciavia-moved-to-menu");
+    if (installWrap) installWrap.classList.add("ciavia-moved-to-menu");
+
+    if (!themeBtn && !customizeBtn && !testerWrap && !installWrap) return;
+
+    // 4. Crea il pulsante ☰ Menu + tendina
+    const menuWrap = document.createElement("div");
+    menuWrap.className = "ciavia-menu-wrap";
+
+    const menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "tool-btn ciavia-nav-pill";
+    menuBtn.setAttribute("aria-haspopup", "true");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.innerHTML = '<span>☰</span><span>Menu</span>';
+
+    const dropdown = document.createElement("div");
+    dropdown.className = "ciavia-menu-dropdown";
+    dropdown.setAttribute("role", "menu");
+
+    function buildMenuItems() {
+      dropdown.innerHTML = "";
+
+      if (customizeBtn) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ciavia-menu-item";
+        item.innerHTML = "<span>🎛️</span><span>Personalizza Home</span>";
+        item.addEventListener("click", () => {
+          closeMenu();
+          customizeBtn.click();
+        });
+        dropdown.appendChild(item);
+      }
+
+      if (themeBtn) {
+        const isDark = document.body.classList.contains("dark-theme");
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ciavia-menu-item";
+        item.innerHTML = isDark
+          ? "<span>☀️</span><span>Modalità Chiara</span>"
+          : "<span>🌙</span><span>Modalità Scura</span>";
+        item.addEventListener("click", () => {
+          themeBtn.click();
+          closeMenu();
+        });
+        dropdown.appendChild(item);
+      }
+
+      if (testerWrap && testerWrap.style.display !== "none") {
+        const item = document.createElement("a");
+        item.href = "tester.html";
+        item.className = "ciavia-menu-item is-tester";
+        item.innerHTML = "<span>🧪</span><span>Area Beta Tester</span>";
+        dropdown.appendChild(item);
+      }
+
+      if (installWrap && installBtn && installWrap.style.display && installWrap.style.display !== "none") {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ciavia-menu-item is-install";
+        item.innerHTML = "<span>📲</span><span>Installa su dispositivo</span>";
+        item.addEventListener("click", () => {
+          closeMenu();
+          installBtn.click();
+        });
+        dropdown.appendChild(item);
+      }
+    }
+
+    function openMenu() {
+      buildMenuItems();
+      dropdown.classList.add("open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMenu() {
+      dropdown.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (dropdown.classList.contains("open")) closeMenu();
+      else openMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!menuWrap.contains(e.target)) closeMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    menuWrap.append(menuBtn, dropdown);
+    toolbar.appendChild(menuWrap);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupCleanNav);
+  } else {
+    setupCleanNav();
+  }
+})();
