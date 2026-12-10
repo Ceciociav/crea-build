@@ -866,14 +866,14 @@
           <details>
             <summary>Quali moduli sono attivi su CiavIA?</summary>
             <div class="faq-body">
-              Dalla Home puoi aprire <strong>7 moduli operativi</strong>: <strong>IA Generica</strong> (chat con memoria fino a 10 scambi o domanda rapida), <strong>Ricambi Auto & Moto</strong> (Garage, Libretto & Scadenze e ricerca pezzi), <strong>Crea Build PC</strong> (Guidata, Manuale e Upgrade), <strong>Cerca Giochi</strong> (catalogo ordinabile con store ufficiali), <strong>Scrittura Testi</strong> (email, annunci, post, riassunti e CV), <strong>Eventi & Locali</strong> (concerti, locali, teatro, cinema e sagre con Maps e contatti) e <strong>Viaggi & Trasporti</strong> (tratte a lunga percorrenza, trasporti urbani e strumenti rapidi a 0 token).
+              Dalla Home puoi aprire <strong>9 moduli operativi</strong>: <strong>IA Generica</strong> (chat con memoria fino a 10 scambi o domanda rapida), <strong>Ricambi Auto & Moto</strong> (Garage, Libretto & Scadenze e ricerca pezzi), <strong>Crea Build PC</strong> (Guidata, Manuale e Upgrade), <strong>Cerca Giochi</strong> (catalogo ordinabile con store ufficiali), <strong>Scrittura Testi</strong> (percorso guidato in 3 step per email, annunci, post, riassunti, CV e testo libero), <strong>Eventi & Locali</strong> (concerti, locali, teatro, cinema e sagre con Maps e contatti), <strong>Viaggi & Trasporti</strong> (tratte, trasporti urbani e strumenti rapidi a 0 token), <strong>Alimentazione & Dieta</strong> (piano, menu settimanale e ricette dal frigo) e <strong>Sport & Guida TV</strong> (classifiche, dirette TV e campionati preferiti).
             </div>
           </details>
 
           <details>
             <summary>Come funziona il salvataggio nel ☁️ Cloud?</summary>
             <div class="faq-body">
-              Con un <strong>account gratuito</strong> (o Supporter) tutti i tuoi archivi personali — <strong>Garage, Le Mie Build, Eventi & Locali e Viaggi</strong> — vengono salvati automaticamente sul <strong>Cloud a 0 token</strong> e sincronizzati su tutti i tuoi dispositivi. Chi entra come <strong>Ospite</strong> può usare le ricerche IA, ma per salvare i dati deve prima creare un account gratuito dalla pagina Profilo (👤).
+              Con un <strong>account gratuito</strong> (o Supporter) tutti i tuoi archivi personali — <strong>Garage, Le Mie Build, Eventi & Locali, Viaggi, Dieta, Preferiti Sport e Testi salvati</strong> — vengono salvati automaticamente sul <strong>Cloud a 0 token</strong> e sincronizzati su tutti i tuoi dispositivi. Chi entra come <strong>Ospite</strong> può usare le ricerche IA, ma per salvare i dati deve prima creare un account gratuito dalla pagina Profilo (👤).
             </div>
           </details>
 
@@ -1014,7 +1014,7 @@
         <h2>💾 Dati locali & Archivi Cloud (0 token)</h2>
         <p class="card-desc">
           <strong>Cache e cronologie</strong> restano solo su questo dispositivo e puoi pulirle in qualsiasi momento.
-          Gli <strong>archivi personali</strong> (Garage, Build, Eventi e Viaggi) sono invece sincronizzati sul <strong>☁️ Cloud</strong> del tuo account: svuotarli li rimuove anche dal Cloud.
+          Gli <strong>archivi personali</strong> (Garage, Build, Eventi, Viaggi, Dieta, Sport e Testi salvati) sono invece sincronizzati sul <strong>☁️ Cloud</strong> del tuo account: svuotarli li rimuove anche dal Cloud.
         </p>
 
         <div class="storage-grid">
@@ -1024,14 +1024,6 @@
               <span class="storage-meta" id="stat-ia">Vuota</span>
             </div>
             <button class="btn-mini" type="button" data-clear="ia">Pulisci</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">✍️ Storico Scrittura</span>
-              <span class="storage-meta" id="stat-scrittura">Vuoto</span>
-            </div>
-            <button class="btn-mini" type="button" data-clear="scrittura">Pulisci</button>
           </div>
 
           <div class="storage-item">
@@ -1097,8 +1089,25 @@
             </div>
             <button class="btn-danger-mini" type="button" data-clear="dieta">🗑️ Svuota</button>
           </div>
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">✍️ Testi Salvati</span>
+              <span class="storage-meta" id="stat-scrittura">Nessun testo</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="scrittura">🗑️ Svuota</button>
+          </div>
+
+          <div class="storage-item">
+            <div class="storage-info">
+              <span class="storage-name">⚽ Preferiti Sport</span>
+              <span class="storage-meta" id="stat-sport">Nessun preferito</span>
+            </div>
+            <button class="btn-danger-mini" type="button" data-clear="sport">🗑️ Svuota</button>
+          </div>
         </div>
+
       </div>
+
     </section>
 
     <!-- TAB 3: ASSISTENZA -->
@@ -1423,7 +1432,7 @@
       const scrCount = Array.isArray(scr) ? scr.length : 0;
       const statScr = document.getElementById("stat-scrittura");
       if (statScr) {
-        statScr.textContent = scrCount > 0 ? (scrCount === 1 ? "1 testo salvato" : scrCount + " testi salvati") : "Vuoto";
+        statScr.textContent = scrCount > 0 ? (scrCount === 1 ? "1 testo salvato" : scrCount + " testi salvati") : "Nessun testo";
       }
 
       const hasCache = Boolean(
@@ -1467,6 +1476,16 @@
         else if (dietaProfile) statDieta.textContent = "Solo profilo salvato";
         else statDieta.textContent = "Nessun piano";
       }
+      const sport = safeParse("ciavia_sport_prefs_v1");
+      const sportCount = sport
+        ? ((Array.isArray(sport.campionati) ? sport.campionati.length : 0) + (Array.isArray(sport.squadre) ? sport.squadre.length : 0))
+        : 0;
+      const statSport = document.getElementById("stat-sport");
+      if (statSport) {
+        statSport.textContent = sportCount > 0
+          ? (sportCount === 1 ? "1 preferito salvato" : sportCount + " preferiti salvati")
+          : "Nessun preferito";
+      }
     }
 
     document.querySelectorAll("[data-clear]").forEach(btn => {
@@ -1482,8 +1501,9 @@
           localStorage.removeItem("ciavia_ia_quick_v1");
           showNotice("✅ Cronologia IA Generica pulita (solo su questo dispositivo).", "ok");
         } else if (target === "scrittura") {
+          if (!window.confirm("Vuoi davvero eliminare tutti i Testi salvati nei preferiti?" + cloudWarn)) return;
           localStorage.removeItem("ciavia_scrittura_history_v1");
-          showNotice("✅ Storico Scrittura Testi svuotato (solo su questo dispositivo).", "ok");
+          showNotice("🗑️ Testi salvati svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
         } else if (target === "cache_build") {
           localStorage.removeItem("ciavia_build_guided_cache_v1");
           localStorage.removeItem("ciavia_build_upgrade_cache_v1");
@@ -1494,10 +1514,9 @@
           showNotice("✅ Tema chiaro ripristinato.", "ok");
           return;
         } else if (target === "all_cache") {
-          if (!window.confirm("Vuoi pulire tutta la cache locale (Chat IA, Storico Scrittura e Bozze Build)?\n\nI tuoi archivi personali (Garage, Build, Eventi, Viaggi) e il Cloud NON verranno toccati.")) return;
+          if (!window.confirm("Vuoi pulire tutta la cache locale (Chat IA e Bozze Build)?\n\nI tuoi archivi personali (Garage, Build, Eventi, Viaggi, Dieta, Sport e Testi salvati) e il Cloud NON verranno toccati.")) return;
           localStorage.removeItem("ciavia_ia_chat_v1");
           localStorage.removeItem("ciavia_ia_quick_v1");
-          localStorage.removeItem("ciavia_scrittura_history_v1");
           localStorage.removeItem("ciavia_build_guided_cache_v1");
           localStorage.removeItem("ciavia_build_upgrade_cache_v1");
           localStorage.removeItem("creabuild_wizard_saved_v2");
@@ -1525,6 +1544,10 @@
           localStorage.removeItem("ciavia_dieta_plan_v1");
           localStorage.removeItem("ciavia_dieta_menu_v1");
           showNotice("🗑️ Dieta & Menu svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
+        } else if (target === "sport") {
+          if (!window.confirm("Vuoi davvero eliminare tutti i campionati e le squadre salvate in Sport & Guida TV?" + cloudWarn)) return;
+          localStorage.removeItem("ciavia_sport_prefs_v1");
+          showNotice("🗑️ Preferiti Sport svuotati" + (isLogged ? " (anche dal Cloud)." : "."), "warn");
         }
         refreshStorageStats();
       });
