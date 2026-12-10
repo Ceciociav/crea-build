@@ -594,7 +594,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   if (window.__ciaviaAiLoaderInstalled) return;
   window.__ciaviaAiLoaderInstalled = true;
 
-  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta"];
+  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta","/sport"];
 
   const MESSAGES_BY_PATH = {
     "/dieta": [
@@ -606,6 +606,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       "Cerco le tratte e le alternative migliori...",
       "Controllo collegamenti e compagnie...",
       "Preparo la scheda di viaggio..."
+    ],
+    
+    "/sport": [
+      "Controllo palinsesti TV, orari e dirette...",
+      "Verifico classifiche e prossimi turni...",
+      "Preparo la scheda sportiva per te..."
     ],
     
     "/eventi": [
@@ -845,7 +851,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_viaggi_saved_v1",
     "ciavia_dieta_profile_v1",
     "ciavia_dieta_plan_v1",
-    "ciavia_dieta_menu_v1"
+    "ciavia_dieta_menu_v1",
+    "ciavia_sport_prefs_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
@@ -1241,4 +1248,65 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   } else {
     pullFromCloud();
   }
+})();
+// --- TELEMETRIA SILENZIOSA & HELPER CIAVIA (0 TOKEN) ---
+(function () {
+  function getApiBase() {
+    return (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+  }
+
+  function getHeaders() {
+    if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function") {
+      return window.CreaBuildQuota.getAuthHeaders();
+    }
+    return { "Content-Type": "application/json" };
+  }
+
+  function detectDevice() {
+    const w = window.innerWidth || 0;
+    const ua = navigator.userAgent || "";
+    if (/ipad|tablet/i.test(ua) || (w >= 681 && w <= 1024 && "ontouchstart" in window)) return "tablet";
+    if (w <= 680 || /mobi|android|iphone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+
+  function detectTheme() {
+    return localStorage.getItem("creabuild_theme_mode") === "dark" ? "dark" : "light";
+  }
+
+  function detectModulo() {
+    const file = (location.pathname.split("/").pop() || "index.html").toLowerCase().replace(/\.html$/, "");
+    if (!file || file === "index") return "home";
+    return file.replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "home";
+  }
+
+  function track(tipoEvento, modulo, dettaglio = null, extra = {}) {
+    try {
+      const payload = {
+        tipo_evento: tipoEvento,
+        modulo: modulo || detectModulo(),
+        dettaglio: dettaglio || null,
+        dispositivo: detectDevice(),
+        tema: detectTheme(),
+        esito_ok: extra.esito_ok !== false,
+        durata_ms: typeof extra.durata_ms === "number" ? extra.durata_ms : null
+      };
+
+      fetch(`${getApiBase()}/telemetry`, {
+        method: "POST",
+        headers: getHeaders(),
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+    } catch {}
+  }
+
+  window.CiavIATelemetry = { track, detectDevice, detectTheme, detectModulo };
+
+  // Traccia automaticamente 1 page_view all'apertura della pagina
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      track("page_view", detectModulo());
+    }, 800);
+  });
 })();
