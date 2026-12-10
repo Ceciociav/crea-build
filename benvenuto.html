@@ -496,7 +496,7 @@
     <section class="install-box" id="install-box">
       <div class="install-box-text">
         <strong>📲 Vuoi l'icona di CiavIA sul telefono o sul PC?</strong>
-        <span>Sei stato selezionato come tester! Salva l'icona sul dispositivo: non ti servirà più il link ogni volta e la apri subito.</span>
+        <span>Salva l'icona sul dispositivo per aprire CiavIA subito come un'app, senza dover cercare il link ogni volta.</span>
       </div>
       <div class="install-box-actions">
         <button class="btn btn-primary" id="btn-install-app" type="button" style="padding:8px 14px; font-size:12.5px;">📲 Aggiungi icona</button>
@@ -510,8 +510,8 @@
       <div class="hero-text">
         <h1>CiavIA: l'IA pratica e gratuita per ogni giorno</h1>
         <p class="subtitle">
-          Una suite leggera, <strong>senza pubblicità</strong> e che <strong>non raccoglie dati sensibili</strong>:
-          chat IA, eventi e locali, viaggi, ricambi auto e moto, scrittura testi, build PC e catalogo giochi.
+          Una suite leggera, <strong>senza pubblicità e senza tracker</strong>:
+          chat IA, eventi e locali, viaggi, ricambi auto e moto, scrittura testi, build PC, catalogo giochi, alimentazione e sport in TV.
         </p>
         <p class="subtitle">
           Sia l'accesso <strong>Ospite</strong> che l'<strong>account Registrato</strong> sono <strong>100% gratuiti</strong>:
@@ -561,7 +561,7 @@
           </div>
           <div class="tier-number">10 <span class="tier-unit">ricerche IA / giorno</span></div>
           <p class="tier-desc">
-            <strong>100% gratuito, senza costi nascosti.</strong> Sblocca il <strong>Cloud Sync</strong> per salvare e ritrovare Garage, Build, Eventi e Viaggi su tutti i dispositivi.
+            <strong>100% gratuito, senza costi nascosti.</strong> Sblocca il <strong>Cloud Sync</strong> per salvare e ritrovare Garage, Build, Eventi, Viaggi, Testi, Dieta e Sport su tutti i dispositivi.
           </p>
         </div>
 
@@ -580,7 +580,7 @@
       <label class="privacy-box">
         <input type="checkbox" id="chk-privacy" />
         <span>
-          Ho letto l'<a class="privacy-link" href="privacy.html">Informativa Privacy & Dati</a>: non raccogliamo dati sensibili e i dati minimi servono solo al funzionamento dell'app. Nessun dato viene venduto a terzi.
+          Ho letto e accetto l'<a class="privacy-link" href="privacy.html">Informativa Privacy, Cookie e Termini d'Uso</a> (nessuna pubblicità né vendita di dati; i moduli IA hanno scopo informativo).
         </span>
       </label>
 
@@ -589,6 +589,10 @@
         <button class="btn btn-primary" id="btn-confirm-start" type="button">Conferma e Avvia CiavIA →</button>
       </footer>
     </section>
+
+    <div style="text-align:center; font-size:12px; color:var(--muted); padding-top:4px; border-top:1px solid var(--border);">
+      <a class="privacy-link" href="privacy.html">Informativa Privacy, Cookie & Termini d'Uso</a>
+    </div>
   </main>
 
   <script>
@@ -743,7 +747,7 @@
         return;
       }
       if (!chkPrivacy.checked) {
-        alert("Spunta la casella di presa visione dell'Informativa Privacy & Dati per continuare.");
+        alert("Spunta la casella per accettare l'Informativa Privacy e i Termini d'Uso prima di continuare.");
         return;
       }
 

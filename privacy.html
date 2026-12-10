@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy & Dati — CREA BUILD</title>
+  <title>Privacy, Cookie & Termini d'Uso — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -13,10 +16,13 @@
       --text: #182032;
       --muted: #5f6c84;
       --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
       --primary: #3b5bfd;
       --primary-soft: #eef2ff;
       --green-bg: #dcfce7;
       --green-text: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
@@ -27,65 +33,144 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --surface-subtle: #0f172a;
+      --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-soft: rgba(79, 107, 255, 0.16);
       --green-bg: rgba(21, 128, 61, 0.22);
       --green-text: #4ade80;
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
       --shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
+      padding: 24px 16px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px 32px;
+      padding: 28px 30px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
+    .top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .badge {
       display: inline-block;
       background: var(--green-bg);
       color: var(--green-text);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       padding: 5px 12px;
       border-radius: 999px;
       width: fit-content;
     }
 
-    h1 { margin: 0; font-size: 26px; }
-    h2 { margin: 0 0 8px 0; font-size: 17px; }
-    p, li { color: var(--muted); font-size: 14px; line-height: 1.6; }
-    ul { margin: 0; padding-left: 20px; }
+    .updated-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    p, li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    p { margin: 0 0 8px 0; }
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--text); }
+
+    ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover { text-decoration: underline; }
 
     .box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 16px 18px;
+    }
+
+    .box.warn {
+      background: var(--amber-bg);
+      border-color: transparent;
+    }
+    .box.warn h2,
+    .box.warn p,
+    .box.warn li {
+      color: var(--text);
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
     }
 
     .btn-back {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      width: fit-content;
       padding: 10px 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -94,46 +179,160 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
     }
-    .btn-back:hover { border-color: var(--primary); }
+    .btn-back:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 28px; }
+      .container { padding: 20px 18px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      h2 { font-size: 15.5px; }
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <div class="badge">Trasparenza & Privacy</div>
-    <h1>Informativa Privacy & Gestione Dati</h1>
+    <div class="top-header">
+      <div>
+        <div class="badge">Trasparenza, Privacy & Termini</div>
+        <h1>Informativa Privacy, Cookie & Termini d'Uso</h1>
+      </div>
+      <div class="updated-tag">Ultimo aggiornamento: Dicembre 2026</div>
+    </div>
+
     <p>
-      CREA BUILD è un progetto indipendente progettato per raccogliere solo lo stretto necessario al funzionamento dell'app, nel pieno rispetto della tua privacy.
+      <strong>CiavIA</strong> è una Web App indipendente progettata per offrire strumenti pratici basati su Intelligenza Artificiale e utility personali nel rispetto del principio di minimizzazione dei dati (Regolamento UE 2016/679 — <strong>GDPR</strong> e normativa italiana vigente).
     </p>
 
+    <!-- 1. TITOLARE -->
     <div class="box">
-      <h2>1. Quali dati utilizziamo</h2>
-      <ul>
-        <li><strong>Modalità Ospite (senza registrazione):</strong> nessuna email o dato personale. Viene generato solo un codice casuale anonimo del dispositivo per contare le 3 ricerche IA giornaliere e rilevare lo stato di connessione.</li>
-        <li><strong>Account Registrato (facoltativo):</strong> nickname, email, eventuale città/regione (facoltativa) e orari di accesso per gestire il profilo da 10 ricerche/giorno e le statistiche d'uso complessive.</li>
-        <li><strong>Build Manuale e Tema:</strong> salvati in locale sul tuo PC (o sul tuo profilo se accedi).</li>
-      </ul>
-    </div>
-
-    <div class="box">
-      <h2>2. Chi può vedere e usare questi dati</h2>
-      <ul>
-        <li>I dati sono accessibili <strong>esclusivamente allo sviluppatore di CREA BUILD</strong> per mantenere attivo il servizio, prevenire abusi sulle ricerche IA e migliorare l'app.</li>
-        <li><strong>Nessun dato viene mai venduto, ceduto o condiviso</strong> con agenzie pubblicitarie o terze parti.</li>
-        <li>Le richieste di ricerca inviate all'IA contengono solo il testo della ricerca (es. genere del gioco o budget PC), mai i tuoi dati personali.</li>
-      </ul>
-    </div>
-
-    <div class="box">
-      <h2>3. Cancellazione e controllo</h2>
-      <p style="margin: 0;">
-        Puoi smettere di usare l'app, disconnetterti o cancellare i dati locali in qualsiasi momento dalla pagina <strong>Assistenza → Ripristino Rapido</strong>. Puoi rileggere questa informativa quando vuoi da <strong>Assistenza</strong>.
+      <h2>1. Titolare del trattamento e contatti</h2>
+      <p>
+        Il Titolare del trattamento dei dati personali è <strong>Vincenzo Ciavarella</strong>.
+      </p>
+      <p>
+        Per qualsiasi richiesta relativa alla privacy, all'esercizio dei tuoi diritti o alla cancellazione dei dati puoi scrivere a:
+        <a href="mailto:cianfre267@hotmail.it">cianfre267@hotmail.it</a> oppure utilizzare il modulo nella sezione <a href="assistenza.html">Assistenza</a>.
       </p>
     </div>
 
-    <button class="btn-back" type="button" onclick="history.length > 1 ? history.back() : (window.location.href='assistenza.html')">
-      ← Torna indietro
-    </button>
+    <!-- 2. DATI RACCOLTI -->
+    <div class="box">
+      <h2>2. Quali dati trattiamo e perché</h2>
+      <ul>
+        <li>
+          <strong>Modalità Ospite (senza registrazione):</strong> non richiediamo email né dati anagrafici. Per contare i 3 token giornalieri e prevenire abusi viene utilizzato un identificativo tecnico anonimo del dispositivo e un'impronta crittografica anonimizzata dell'indirizzo IP (<em>IP hash</em>, mai salvato in chiaro).
+        </li>
+        <li>
+          <strong>Account Registrato (facoltativo):</strong> email, nickname/username, password (conservata esclusivamente in forma cifrata tramite autenticazione sicura), stato del piano (Registrato / Supporter / Beta Tester) e contatori dei token giornalieri. Base giuridica: esecuzione del servizio richiesto dall'utente (Art. 6.1.b GDPR).
+        </li>
+        <li>
+          <strong>Archivi personali sincronizzati nel Cloud (solo utenti registrati):</strong> i contenuti che scegli volontariamente di salvare — <em>Garage & Libretto veicoli, Le Mie Build PC, Eventi & Locali, Viaggi & Trasporti, Testi salvati in Scrittura, Preferiti Sport e Agenda Alimentazione & Dieta</em> — vengono salvati nel tuo spazio Cloud per renderli disponibili su tutti i tuoi dispositivi.
+        </li>
+        <li>
+          <strong>Dati facoltativi del modulo Alimentazione & Dieta:</strong> se scegli di compilare il profilo (sesso, età, altezza, peso, livello di attività, preferenze/intolleranze) o di caricare una foto del frigorifero nello <em>Svuota-Frigo</em>, tali dati vengono usati unicamente per generare i suggerimenti richiesti. <strong>Le foto caricate vengono elaborate al volo e non vengono archiviate sui nostri server.</strong> Inserendo tali dati acconsenti al loro trattamento per la sola finalità richiesta (Art. 6.1.a / Art. 9.2.a GDPR).
+        </li>
+        <li>
+          <strong>Segnalazioni Assistenza e Area Beta Tester:</strong> email, nickname, oggetto, testo del messaggio e valutazioni inviati volontariamente per ricevere supporto o contribuire al miglioramento della suite.
+        </li>
+        <li>
+          <strong>Richieste inviate ai moduli IA:</strong> i testi, le domande o le bozze inseriti nei moduli IA vengono elaborati per produrre la risposta. Ti invitiamo a <strong>non inserire dati personali sensibili, codici fiscali, dati bancari o informazioni riservate di terzi</strong> nei campi di testo libero.
+        </li>
+      </ul>
+    </div>
+
+    <!-- 3. FORNITORI TERZI -->
+    <div class="box">
+      <h2>3. Servizi tecnici di terze parti utilizzati</h2>
+      <p>
+        <strong>CiavIA non vende, non affitta e non cede mai i tuoi dati a fini pubblicitari o di marketing.</strong> Per garantire il funzionamento tecnico dell'app ci avvaliamo esclusivamente dei seguenti fornitori di infrastruttura:
+      </p>
+      <ul>
+        <li><strong>Supabase:</strong> gestione sicura dell'autenticazione, del database utenti e della sincronizzazione Cloud degli archivi personali.</li>
+        <li><strong>Render:</strong> hosting del server backend che gestisce le richieste API, i token e la sicurezza.</li>
+        <li><strong>Google Gemini API:</strong> elaborazione delle richieste testuali e visive (foto Svuota-Frigo) per generare le risposte dei moduli IA.</li>
+        <li><strong>API dati sportivi (es. football-data.org):</strong> recupero di calendari e classifiche pubbliche senza invio di alcun dato personale dell'utente.</li>
+        <li><strong>PayPal (facoltativo):</strong> solo se decidi spontaneamente di cliccare sul link esterno di supporto. CiavIA non raccoglie, non vede e non memorizza mai carte di credito o dati bancari.</li>
+        <li><strong>Link esterni:</strong> alcuni moduli offrono collegamenti rapidi a siti esterni (es. Google Maps, Amazon, Auto-Doc, TicketOne, WhatsApp, Tuttocampo). Cliccandoli accedi a servizi di terze parti regolati dalle rispettive informative privacy.</li>
+      </ul>
+      <p style="margin-top:8px;">
+        Alcuni fornitori tecnologici possono trattare dati su server situati anche al di fuori dello Spazio Economico Europeo nel rispetto delle garanzie previste dal GDPR (es. Clausole Contrattuali Standard o EU-US Data Privacy Framework).
+      </p>
+    </div>
+
+    <!-- 4. COOKIE & LOCALSTORAGE -->
+    <div class="box">
+      <h2>4. Cookie e archiviazione locale (localStorage)</h2>
+      <p>
+        <strong>CiavIA non utilizza cookie di profilazione, cookie pubblicitari né tracker di terze parti (come Google Analytics o Meta Pixel).</strong> Per questo motivo non è necessario mostrare banner invasivi di consenso ai cookie.
+      </p>
+      <ul>
+        <li>
+          Utilizziamo esclusivamente l'<strong>archiviazione tecnica locale del browser</strong> (<code>localStorage</code> e <code>sessionStorage</code>) per funzioni strettamente necessarie: mantenere la sessione di accesso, ricordare il tema chiaro/scuro, gestire la personalizzazione della Home, memorizzare le bozze locali e la copia cache degli archivi Cloud (che viene rimossa automaticamente dal browser al momento del logout).
+        </li>
+        <li>
+          Puoi pulire la cache locale o svuotare i singoli archivi in qualsiasi momento da <a href="assistenza.html">Assistenza → Impostazioni</a> oppure dalle impostazioni del tuo browser.
+        </li>
+      </ul>
+    </div>
+
+    <!-- 5. CONSERVAZIONE E SICUREZZA -->
+    <div class="box">
+      <h2>5. Conservazione, sicurezza ed età minima</h2>
+      <ul>
+        <li><strong>Conservazione:</strong> i dati dell'account e gli archivi Cloud restano salvati finché mantieni attivo il tuo account. In caso di eliminazione dell'account, i dati associati vengono rimossi definitivamente. Le segnalazioni di assistenza vengono conservate solo per il tempo necessario a gestire la richiesta.</li>
+        <li><strong>Sicurezza:</strong> tutte le comunicazioni avvengono su connessione cifrata <strong>HTTPS</strong>. L'accesso agli archivi Cloud è protetto da autenticazione e isolato per singolo utente.</li>
+        <li><strong>Età minima:</strong> la creazione di un account su CiavIA è rivolta a utenti di età pari o superiore a <strong>14 anni</strong> (o all'età minima prevista nel proprio Paese di residenza) oppure sotto la supervisione di un genitore/tutore.</li>
+      </ul>
+    </div>
+
+    <!-- 6. DIRITTI GDPR -->
+    <div class="box">
+      <h2>6. I tuoi diritti (Artt. 15–22 GDPR)</h2>
+      <p>In qualsiasi momento hai diritto di:</p>
+      <ul>
+        <li>Accedere ai tuoi dati personali, chiederne la rettifica, l'aggiornamento o la cancellazione completa.</li>
+        <li>Limitare o opporti al trattamento e richiedere la portabilità dei dati forniti.</li>
+        <li><strong>Eliminare autonomamente</strong> singoli elementi salvati nelle rispettive schede, svuotare interi archivi da <a href="assistenza.html">Assistenza → Impostazioni</a> oppure cancellare definitivamente il tuo account dalla pagina <a href="login.html">Profilo</a>.</li>
+        <li>Scrivere direttamente a <a href="mailto:cianfre267@hotmail.it">cianfre267@hotmail.it</a> per qualsiasi richiesta privacy (risponderemo entro i termini di legge).</li>
+        <li>Proporre reclamo all'Autorità di controllo competente (in Italia: <strong>Garante per la protezione dei dati personali</strong> — <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>).</li>
+      </ul>
+    </div>
+
+    <hr class="section-divider" />
+
+    <!-- 7. TRASPARENZA IA & TERMINI D'USO -->
+    <div class="box warn">
+      <h2>7. Trasparenza sull'Intelligenza Artificiale e Avvertenze</h2>
+      <ul>
+        <li><strong>Interazione con IA:</strong> i moduli contrassegnati con consumo token utilizzano sistemi di Intelligenza Artificiale generativa. I testi, i piani, gli orari, i prezzi, le compatibilità hardware/ricambi e i suggerimenti generati hanno finalità puramente informativa e possono contenere errori, omissioni o dati non aggiornati.</li>
+        <li><strong>Verifica sempre le fonti ufficiali:</strong> prima di effettuare acquisti (ricambi, componenti PC, biglietti), spostamenti o seguire programmi TV/eventi, verifica sempre i dettagli sui siti ufficiali.</li>
+        <li><strong>Nessun valore medico o nutrizionale clinico:</strong> il modulo <em>Alimentazione & Dieta</em> ha esclusivo scopo organizzativo ed educativo e <strong>non sostituisce in alcun modo</strong> il parere, la diagnosi o la prescrizione di un medico o di un nutrizionista abilitato.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>8. Termini d'Uso del servizio</h2>
+      <ul>
+        <li><strong>Utilizzo consentito:</strong> l'utente si impegna a usare CiavIA in modo lecito, senza tentare di aggirare i limiti di token, automatizzare richieste abusive o compromettere la stabilità del servizio.</li>
+        <li><strong>Disponibilità "così com'è":</strong> CiavIA è un progetto indipendente offerto gratuitamente nella sua versione base (Ospite e Registrato) "così com'è" (<em>as-is</em>). Il Titolare non garantisce l'assenza di interruzioni temporanee dovute a manutenzione o limiti dei fornitori esterni e non risponde di eventuali danni indiretti derivanti dall'uso delle informazioni generate dall'IA.</li>
+        <li><strong>Supporto facoltativo (Supporter):</strong> l'eventuale contributo tramite link esterno è completamente facoltativo e destinato a sostenere i costi di server e API del progetto.</li>
+        <li><strong>Modifiche:</strong> questa informativa può essere aggiornata in caso di introduzione di nuove funzionalità o modifiche normative. La data in alto indica sempre l'ultima revisione pubblicata.</li>
+      </ul>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-back" type="button" onclick="history.length > 1 ? history.back() : (window.location.href='assistenza.html')">
+        ← Torna indietro
+      </button>
+      <a class="btn-back" href="index.html">🏠 Torna alla Home</a>
+    </div>
   </main>
 
   <script>
