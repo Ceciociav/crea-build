@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiavIA — Area Beta Tester</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-text: #b91c1c;
+      --star-off: #cbd5e1;
+      --star-on: #f59e0b;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #1e293b;
+      --surface-soft: #263349;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-text: #fca5a5;
+      --star-off: #475569;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .tool-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .badge-tester {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rating-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rating-label {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .rating-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--star-off);
+      padding: 2px;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn:hover { transform: scale(1.12); }
+    .star-btn.active { color: var(--star-on); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .checks-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-chip input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .status-box.show { display: block; }
+    .status-box.ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      body { padding: 14px 14px 32px; }
+      .ratings-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/logo.webp" alt="CiavIA" />
+        <div class="brand-text">
+          <h1>🧪 Area Beta Tester</h1>
+          <p class="brand-tagline">Valuta CiavIA e aiutaci a renderla più semplice, veloce e utile.</p>
+        </div>
+      </div>
+
+      <div class="utility-toolbar">
+        <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <a class="tool-btn" href="index.html" aria-label="Home">🏠</a>
+      </div>
+    </header>
+
+    <!-- STATO CARICAMENTO -->
+    <section class="card" id="box-loading">
+      <p style="margin:0; color:var(--muted);">⏳ Verifica accesso Beta Tester in corso...</p>
+    </section>
+
+    <!-- ACCESSO NEGATO (NON TESTER O NON LOGGATO) -->
+    <section class="card hidden" id="box-denied">
+      <h2 class="card-title">🔒 Area riservata ai Beta Tester</h2>
+      <p class="card-sub" id="denied-msg">
+        Questa sezione è visibile solo agli account abilitati al programma Beta Tester di CiavIA.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-secondary" href="login.html">👤 Accedi al profilo</a>
+        <a class="btn-secondary" href="index.html">🏠 Torna alla Home</a>
+      </div>
+    </section>
+
+    <!-- FORM FEEDBACK TESTER -->
+    <form class="card hidden" id="tester-form">
+      <div class="badge-tester" id="tester-greeting">🧪 Beta Tester abilitato</div>
+      <h2 class="card-title">Come ti stai trovando con CiavIA?</h2>
+      <p class="card-sub">Ci vuole 1 minuto. Puoi inviare un nuovo feedback ogni volta che provi una sezione o hai un'idea.</p>
+
+      <div class="ratings-grid">
+        <div class="rating-box" data-rating-field="voto_semplicita">
+          <div class="rating-label">🧭 Semplicità d'uso</div>
+          <div class="rating-hint">Si capisce subito cosa fare?</div>
+          <div class="stars" role="radiogroup" aria-label="Semplicità d'uso"></div>
+        </div>
+
+        <div class="rating-box" data-rating-field="voto_velocita">
+          <div class="rating-label">⚡ Velocità</div>
+          <div class="rating-hint">Tempi di risposta accettabili?</div>
+          <div class="stars" role="radiogroup" aria-label="Velocità"></div>
+        </div>
+
+        <div class="rating-box" data-rating-field="voto_utilita">
+          <div class="rating-label">🎯 Utilità reale</div>
+          <div class="rating-hint">La useresti nella vita di tutti i giorni?</div>
+          <div class="stars" role="radiogroup" aria-label="Utilità reale"></div>
+        </div>
+
+        <div class="rating-box" data-rating-field="voto_grafica">
+          <div class="rating-label">🎨 Grafica e leggibilità</div>
+          <div class="rating-hint">Comoda soprattutto da smartphone?</div>
+          <div class="stars" role="radiogroup" aria-label="Grafica e leggibilità"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="modulo_preferito">Modulo che usi di più</label>
+          <select id="modulo_preferito">
+            <option value="">-- Seleziona --</option>
+            <option value="dieta">🥗 Dieta & Spesa</option>
+            <option value="ricambi">🔧 Ricambi Auto & Moto</option>
+            <option value="viaggi">✈️ Viaggi & Trasporti</option>
+            <option value="eventi">🎭 Eventi & Locali</option>
+            <option value="build">🖥️ Build & Upgrade PC</option>
+            <option value="scrittura">✍️ Assistente Scrittura</option>
+            <option value="ia">💬 Chat IA</option>
+            <option value="giochi">🎮 Catalogo Giochi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="modulo_meno_utile">Modulo meno utile per te</label>
+          <select id="modulo_meno_utile">
+            <option value="">-- Seleziona --</option>
+            <option value="nessuno">Nessuno in particolare</option>
+            <option value="dieta">🥗 Dieta & Spesa</option>
+            <option value="ricambi">🔧 Ricambi Auto & Moto</option>
+            <option value="viaggi">✈️ Viaggi & Trasporti</option>
+            <option value="eventi">🎭 Eventi & Locali</option>
+            <option value="build">🖥️ Build & Upgrade PC</option>
+            <option value="scrittura">✍️ Assistente Scrittura</option>
+            <option value="ia">💬 Chat IA</option>
+            <option value="giochi">🎮 Catalogo Giochi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dove servirebbe un mini-tutorial o un esempio guidato? (opzionale)</label>
+        <div class="checks-wrap" id="tutorial-checks">
+          <label class="check-chip"><input type="checkbox" value="home" /> Home / Personalizzazione</label>
+          <label class="check-chip"><input type="checkbox" value="dieta" /> Dieta</label>
+          <label class="check-chip"><input type="checkbox" value="ricambi" /> Ricambi</label>
+          <label class="check-chip"><input type="checkbox" value="viaggi" /> Viaggi</label>
+          <label class="check-chip"><input type="checkbox" value="eventi" /> Eventi</label>
+          <label class="check-chip"><input type="checkbox" value="build" /> Build PC</label>
+          <label class="check-chip"><input type="checkbox" value="scrittura" /> Scrittura</label>
+          <label class="check-chip"><input type="checkbox" value="cloud" /> Salvataggi Cloud</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cosa_ha_bloccato">Cosa ti ha dato fastidio, rallentato o bloccato? (opzionale)</label>
+        <textarea id="cosa_ha_bloccato" rows="3" maxlength="1200" placeholder="Es. Un pulsante poco chiaro, una risposta lenta, un errore..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="idee_nuove">Che funzione nuova o miglioramento vorresti vedere? (opzionale)</label>
+        <textarea id="idee_nuove" rows="3" maxlength="1200" placeholder="Proponi pure nuove idee o migliorie sui moduli esistenti..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="motivo_supporter">Cosa ti farebbe venire voglia di supportare il progetto (es. 1-5 €)? (opzionale)</label>
+        <textarea id="motivo_supporter" rows="2" maxlength="800" placeholder="Es. Più funzioni in un modulo specifico, nessuna pubblicità, supporto al progetto..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" id="btn-submit">
+        🚀 Invia Feedback Beta Tester
+      </button>
+
+      <div class="status-box" id="status-box"></div>
+    </form>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_STORAGE_KEY = "creabuild_theme_mode";
+    const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+
+    // Tema
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    // Gestione stelle 1-5
+    const ratings = {
+      voto_semplicita: 0,
+      voto_velocita: 0,
+      voto_utilita: 0,
+      voto_grafica: 0
+    };
+
+    document.querySelectorAll("[data-rating-field]").forEach(box => {
+      const field = box.dataset.ratingField;
+      const starsWrap = box.querySelector(".stars");
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.textContent = "★";
+        btn.setAttribute("aria-label", `${i} su 5`);
+        btn.addEventListener("click", () => {
+          ratings[field] = i;
+          starsWrap.querySelectorAll(".star-btn").forEach((s, idx) => {
+            s.classList.toggle("active", idx < i);
+          });
+        });
+        starsWrap.appendChild(btn);
+      }
+    });
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById("status-box");
+      if (!msg) {
+        el.className = "status-box";
+        el.textContent = "";
+        return;
+      }
+      el.textContent = msg;
+      el.className = `status-box show ${isError ? "error" : "ok"}`;
+    }
+
+    // Verifica accesso is_tester
+    async function verificaAccessoTester() {
+      const boxLoading = document.getElementById("box-loading");
+      const boxDenied = document.getElementById("box-denied");
+      const form = document.getElementById("tester-form");
+
+      try {
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+
+        const res = await fetch(`${API_BASE}/quota`, { headers });
+        const data = await res.json().catch(() => ({}));
+
+        boxLoading.classList.add("hidden");
+
+        if (data?.user?.is_tester === true) {
+          document.getElementById("tester-greeting").textContent =
+            `🧪 Beta Tester: ${data.user.nickname || data.user.email}`;
+          form.classList.remove("hidden");
+        } else {
+          if (!data?.user) {
+            document.getElementById("denied-msg").textContent =
+              "Effettua prima l'accesso con il tuo account abilitato al programma Beta Tester.";
+          }
+          boxDenied.classList.remove("hidden");
+        }
+      } catch {
+        boxLoading.classList.add("hidden");
+        document.getElementById("denied-msg").textContent =
+          "Impossibile verificare l'accesso in questo momento. Riprova tra poco.";
+        boxDenied.classList.remove("hidden");
+      }
+    }
+
+    // Invio feedback
+    document.getElementById("tester-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showStatus("");
+
+      if (!ratings.voto_semplicita || !ratings.voto_velocita || !ratings.voto_utilita || !ratings.voto_grafica) {
+        showStatus("⚠️ Assegna tutte e 4 le valutazioni a stelle prima di inviare.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+
+      try {
+        const servonoTutorial = Array.from(document.querySelectorAll("#tutorial-checks input:checked"))
+          .map(el => el.value);
+
+        const dispositivo = (window.CiavIATelemetry && typeof window.CiavIATelemetry.detectDevice === "function")
+          ? window.CiavIATelemetry.detectDevice()
+          : (window.innerWidth <= 680 ? "mobile" : "desktop");
+
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+
+        const res = await fetch(`${API_BASE}/tester-feedback`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            ...ratings,
+            modulo_preferito: document.getElementById("modulo_preferito").value,
+            modulo_meno_utile: document.getElementById("modulo_meno_utile").value,
+            servono_tutorial: servonoTutorial,
+            cosa_ha_bloccato: document.getElementById("cosa_ha_bloccato").value.trim(),
+            idee_nuove: document.getElementById("idee_nuove").value.trim(),
+            motivo_supporter: document.getElementById("motivo_supporter").value.trim(),
+            dispositivo
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.errore || "Errore durante l'invio del feedback.");
+        }
+
+        showStatus("✅ " + (data.messaggio || "Feedback salvato con successo! Grazie!"), false);
+        e.target.reset();
+        Object.keys(ratings).forEach(k => { ratings[k] = 0; });
+        document.querySelectorAll(".star-btn").forEach(s => s.classList.remove("active"));
+      } catch (err) {
+        showStatus("⚠️ " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    verificaAccessoTester();
+  </script>
+</body>
+</html>

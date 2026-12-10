@@ -892,7 +892,12 @@
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
-
+          <div class="tool-action" id="tester-action-wrap" style="display: none;">
+            <a class="tool-btn" href="tester.html" aria-label="Area Beta Tester" aria-describedby="tip-tester" style="border-color: #10b981; background: rgba(16, 185, 129, 0.14);">
+              <span>🧪</span>
+            </a>
+            <span class="tool-tooltip" id="tip-tester" role="tooltip">Area Beta Tester</span>
+          </div>
           <div class="tool-action" id="install-action-wrap">
             <button class="tool-btn install-btn" id="btn-install-app" type="button" aria-label="Aggiungi icona ad Home">
               <span>📲</span>
@@ -1481,8 +1486,10 @@
         cb.checked = !isHidden;
         cb.addEventListener("change", () => {
           const cur = loadHomeLayout();
+          const modName = String(id || "").replace(/\.html$/i, "");
           if (cb.checked) {
             cur.hidden = cur.hidden.filter((x) => x !== id);
+            if (window.CiavIATelemetry) window.CiavIATelemetry.track("home_show", modName);
           } else {
             const visibleCount = cur.order.length - cur.hidden.length;
             if (visibleCount <= 1) {
@@ -1490,6 +1497,7 @@
               return;
             }
             if (!cur.hidden.includes(id)) cur.hidden.push(id);
+            if (window.CiavIATelemetry) window.CiavIATelemetry.track("home_hide", modName);
           }
           saveHomeLayout(cur);
           applyHomeLayout();
@@ -1603,7 +1611,19 @@
         }
       } catch {}
     }
-
+    async function syncTesterAccess() {
+      const wrap = document.getElementById("tester-action-wrap");
+      if (!wrap) return;
+      try {
+        const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+        const res = await fetch(`${apiBase}/quota`, { headers });
+        const data = await res.json().catch(() => ({}));
+        wrap.style.display = data?.user?.is_tester === true ? "inline-flex" : "none";
+      } catch {}
+    }
     themeBtn.addEventListener("click", () => {
       const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
       applyTheme(nextMode);
@@ -1621,6 +1641,7 @@
     updateLocalBadges();
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     window.addEventListener("load", syncSupporterBanner);
+    window.addEventListener("load", syncTesterAccess);
   </script>
   <script src="quota.js"></script>
   <script src="tutorial.js"></script>
