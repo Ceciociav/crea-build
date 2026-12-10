@@ -929,6 +929,13 @@
       adviceCard.style.display = "none";
       setSearchCollapsed(false);
       renderResults();
+      renderRadarLinks();
+    renderSaved();
+    renderResults();
+    window.addEventListener("ciavia:cloud-synced", () => {
+      renderSaved();
+      renderResults();
+    });
       cityInput.focus();
     });
 

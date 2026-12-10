@@ -1159,8 +1159,27 @@
     }
 
     function updateLocalBadges() {
-      // 1. Garage & Scadenze (ciavia_garage_v1)
+      const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+      const resetBadge = (el) => {
+        if (!el) return;
+        el.textContent = "";
+        el.className = "tile-meta is-empty";
+      };
+
       const ricambiBadge = document.getElementById("badge-ricambi");
+      const buildBadge = document.getElementById("badge-build");
+      const eventiBadge = document.getElementById("badge-eventi");
+      const viaggiBadge = document.getElementById("badge-viaggi");
+
+      if (!isLogged) {
+        resetBadge(ricambiBadge);
+        resetBadge(buildBadge);
+        resetBadge(eventiBadge);
+        resetBadge(viaggiBadge);
+        return;
+      }
+
+      // 1. Garage & Scadenze (ciavia_garage_v1)
       if (ricambiBadge) {
         const garageData = safeJsonParse("ciavia_garage_v1");
         const vehicles = Array.isArray(garageData)
@@ -1198,7 +1217,7 @@
             });
           });
 
-          ricambiBadge.classList.remove("is-empty", "alert-warn", "alert-danger");
+          ricambiBadge.className = "tile-meta";
           if (expiredCount > 0) {
             ricambiBadge.textContent = expiredCount === 1 ? "⚠️ 1 scaduta" : `⚠️ ${expiredCount} scadute`;
             ricambiBadge.classList.add("alert-danger");
@@ -1208,11 +1227,12 @@
           } else {
             ricambiBadge.textContent = vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`;
           }
+        } else {
+          resetBadge(ricambiBadge);
         }
       }
 
       // 2. Build salvate (ciavia_saved_builds_v1)
-      const buildBadge = document.getElementById("badge-build");
       if (buildBadge) {
         const buildsData = safeJsonParse("ciavia_saved_builds_v1");
         const builds = Array.isArray(buildsData)
@@ -1222,26 +1242,30 @@
         if (Array.isArray(builds) && builds.length > 0) {
           buildBadge.classList.remove("is-empty");
           buildBadge.textContent = builds.length === 1 ? "1 salvata" : `${builds.length} salvate`;
+        } else {
+          resetBadge(buildBadge);
         }
       }
 
       // 3. Eventi & Locali salvati (ciavia_saved_events_v1)
-      const eventiBadge = document.getElementById("badge-eventi");
       if (eventiBadge) {
         const evData = safeJsonParse("ciavia_saved_events_v1");
         if (Array.isArray(evData) && evData.length > 0) {
           eventiBadge.classList.remove("is-empty");
           eventiBadge.textContent = evData.length === 1 ? "1 salvato" : `${evData.length} salvati`;
+        } else {
+          resetBadge(eventiBadge);
         }
       }
 
       // 4. Viaggi & Trasporti salvati (ciavia_viaggi_saved_v1)
-      const viaggiBadge = document.getElementById("badge-viaggi");
       if (viaggiBadge) {
         const viData = safeJsonParse("ciavia_viaggi_saved_v1");
         if (Array.isArray(viData) && viData.length > 0) {
           viaggiBadge.classList.remove("is-empty");
           viaggiBadge.textContent = viData.length === 1 ? "1 salvato" : `${viData.length} salvati`;
+        } else {
+          resetBadge(viaggiBadge);
         }
       }
     }
@@ -1612,6 +1636,7 @@
 
     applyHomeLayout();
     window.addEventListener("ciavia:cloud-synced", applyHomeLayout);
+    window.addEventListener("ciavia:cloud-synced", updateLocalBadges);
 
     function updateDateTime() {
       if (!datetimeEl) return;

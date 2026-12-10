@@ -56,6 +56,9 @@
     const last = Number(localStorage.getItem(KEYS.lastActive) || 0);
     if (last > 0 && (Date.now() - last) > SESSION_TIMEOUT_MS) {
       localStorage.removeItem(KEYS.token);
+      if (typeof window.__ciaviaClearLocalCloud === "function") {
+  window.__ciaviaClearLocalCloud();
+}
       localStorage.removeItem(KEYS.user);
       localStorage.removeItem(KEYS.lastActive);
       localStorage.removeItem(KEYS.welcome);
@@ -327,6 +330,9 @@
     async deleteAccount() {
       await apiCall("/auth/account", { method: "DELETE" });
       saveState({ token: "", user: null, quota: { limit: 3, used: 0, remaining: 3, role: "ospite" } });
+      if (typeof window.__ciaviaClearLocalCloud === "function") {
+        window.__ciaviaClearLocalCloud();
+      }
       await syncWithServer();
     },
 
@@ -338,10 +344,16 @@
     },
 
     logout() {
+      if (typeof window.__ciaviaFlushCloudNow === "function") {
+        window.__ciaviaFlushCloudNow();
+      }
       localStorage.removeItem(KEYS.welcome);
       localStorage.removeItem("ciavia_guest_session_v1");
       try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
       saveState({ token: "", user: null, quota: { limit: 3, used: 0, remaining: 3, role: "ospite" } });
+      if (typeof window.__ciaviaClearLocalCloud === "function") {
+        window.__ciaviaClearLocalCloud();
+      }
       window.location.replace("benvenuto.html");
     }
   };
@@ -861,6 +873,48 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let cloudReady = false;
   let isApplyingRemote = false;
   let pushTimer = null;
+  function clearLocalCloudCache() {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    cloudReady = false;
+    isApplyingRemote = true;
+    try {
+      for (const k of CLOUD_KEYS) {
+        origRemoveItem.call(localStorage, k);
+      }
+    } finally {
+      isApplyingRemote = false;
+    }
+    if (typeof window.updateLocalBadges === "function") {
+      try { window.updateLocalBadges(); } catch {}
+    }
+    window.dispatchEvent(new CustomEvent("ciavia:cloud-synced"));
+  }
+
+  function flushCloudNow() {
+    const token = getAuthToken();
+    if (!token || !cloudReady || !pushTimer) return;
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    try {
+      fetch(API_BASE + "/cloud/data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ data: readLocalBundle() }),
+        keepalive: true
+      }).catch(() => {});
+    } catch {}
+  }
+
+  window.__ciaviaClearLocalCloud = clearLocalCloudCache;
+  window.__ciaviaFlushCloudNow = flushCloudNow;
+
+  if (!getAuthToken()) {
+    clearLocalCloudCache();
+  }
 
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
@@ -1064,7 +1118,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   async function pullFromCloud() {
     const token = getAuthToken();
     if (!token) {
-      cloudReady = false;
+      clearLocalCloudCache();
       setCloudBadge("hidden");
       return;
     }
