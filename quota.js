@@ -1029,6 +1029,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   function getAuthToken() {
     try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
   }
+  window.__ciaviaStatusToast = showCloudStatusToast;
 
   function setCloudBadge(state) {
     const hasToken = !!getAuthToken();
@@ -1365,10 +1366,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     }, 800);
   });
 })();
-// --- BARRA NAVIGAZIONE UNIFICATA (ETICHETTE CHIARE + MENU A TENDINA) ---
+// --- BARRA NAVIGAZIONE UNIFICATA (TESTATA SFUMATA + MENU SX / CENTRO / LOGIN DX) ---
 (function injectCleanNavBar() {
   if (window.__ciaviaCleanNavInstalled) return;
   window.__ciaviaCleanNavInstalled = true;
+
+  const pageFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const isHomePage = pageFile === "" || pageFile === "index.html";
 
   if (!document.getElementById("ciavia-clean-nav-style")) {
     const st = document.createElement("style");
@@ -1376,6 +1380,47 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     st.textContent = `
       .ciavia-moved-to-menu {
         display: none !important;
+      }
+      /* TESTATA CON SFONDO SFUMATO PER STACCO VISIVO DAL CORPO */
+      .top-bar {
+        background: linear-gradient(135deg, rgba(59, 91, 253, 0.11) 0%, rgba(14, 165, 233, 0.06) 55%, rgba(255, 255, 255, 0.85) 100%);
+        border: 1px solid rgba(59, 91, 253, 0.16);
+        border-radius: 18px;
+        padding: 14px 16px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      body.dark-theme .top-bar {
+        background: linear-gradient(135deg, rgba(79, 107, 255, 0.22) 0%, rgba(14, 165, 233, 0.10) 55%, rgba(30, 41, 59, 0.85) 100%);
+        border-color: rgba(79, 107, 255, 0.28);
+        box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35);
+      }
+      .top-controls {
+        width: 100% !important;
+        align-items: stretch !important;
+        margin-left: 0 !important;
+      }
+      .utility-toolbar {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+      }
+      .ciavia-nav-center {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+      .ciavia-sub-quota-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
       }
       .tool-btn.ciavia-nav-pill {
         width: auto !important;
@@ -1392,7 +1437,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       .tool-btn.ciavia-nav-pill [data-profile-label] {
         display: inline !important;
-        max-width: 110px;
+        max-width: 96px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1408,14 +1453,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-menu-dropdown {
         position: absolute;
         top: calc(100% + 8px);
-        right: 0;
-        min-width: 225px;
+        left: 0;
+        right: auto;
+        min-width: 235px;
         background: var(--card, #ffffff);
         color: var(--text, #182032);
         border: 1px solid var(--border, #e5e9f2);
         border-radius: 14px;
         padding: 6px;
-        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
         display: none;
         flex-direction: column;
         gap: 4px;
@@ -1446,6 +1492,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-menu-item:hover {
         background: var(--surface-hover, #f1f5f9);
       }
+      .ciavia-menu-item.is-quota {
+        background: var(--primary-soft, #eef2ff);
+        color: var(--primary, #3b5bfd);
+        font-weight: 700;
+      }
       .ciavia-menu-item.is-tester {
         color: #10b981;
       }
@@ -1453,9 +1504,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         color: var(--primary, #3b5bfd);
       }
       @media (max-width: 680px) {
-        .utility-toolbar {
-          justify-content: flex-start !important;
-          gap: 7px !important;
+        .top-bar {
+          padding: 12px 12px;
+          border-radius: 16px;
         }
         .tool-btn.ciavia-nav-pill {
           padding: 0 10px !important;
@@ -1471,8 +1522,16 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (!toolbar || toolbar.dataset.cleanNavReady === "1") return;
     toolbar.dataset.cleanNavReady = "1";
 
-    // 1. Etichetta chiara su Home (pagine interne)
     const homeLink = toolbar.querySelector('a.tool-btn[href="index.html"]');
+    const loginLink = toolbar.querySelector('a.tool-btn[href*="login.html"]');
+    const quotaBadge = toolbar.querySelector("[data-quota-badge]");
+    const themeBtn = toolbar.querySelector("#btn-theme");
+    const customizeBtn = toolbar.querySelector("#btn-customize-home");
+    const testerWrap = toolbar.querySelector("#tester-action-wrap");
+    const installWrap = toolbar.querySelector("#install-action-wrap");
+    const installBtn = toolbar.querySelector("#btn-install-app");
+
+    // 1. Etichette chiare su Home e Login
     if (homeLink) {
       homeLink.classList.add("ciavia-nav-pill");
       if (!homeLink.querySelector(".ciavia-nav-label")) {
@@ -1483,8 +1542,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
     }
 
-    // 2. Etichetta chiara su Login / Profilo
-    const loginLink = toolbar.querySelector('a.tool-btn[href*="login.html"]');
     if (loginLink) {
       loginLink.classList.add("ciavia-nav-pill");
       const profLbl = loginLink.querySelector("[data-profile-label]");
@@ -1498,27 +1555,41 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
     }
 
-    // 3. Nascondi nella barra i tasti secondari (verranno pilotati dal menu ☰)
-    const themeBtn = toolbar.querySelector("#btn-theme");
-    const customizeBtn = toolbar.querySelector("#btn-customize-home");
-    const testerWrap = toolbar.querySelector("#tester-action-wrap");
-    const installWrap = toolbar.querySelector("#install-action-wrap");
-    const installBtn = toolbar.querySelector("#btn-install-app");
-
+    // 2. Nascondi i tasti secondari originali nella barra
     const hideNode = (el) => {
       if (!el) return;
       const target = el.closest(".tool-action") || el;
       target.classList.add("ciavia-moved-to-menu");
     };
-
     hideNode(themeBtn);
     hideNode(customizeBtn);
     if (testerWrap) testerWrap.classList.add("ciavia-moved-to-menu");
     if (installWrap) installWrap.classList.add("ciavia-moved-to-menu");
 
-    if (!themeBtn && !customizeBtn && !testerWrap && !installWrap) return;
+    // 3. Posizionamento contatore token:
+    //    - In Home (index.html): nascosto dalla barra, mostrato dentro il Menu
+    //    - Nelle altre schede: spostato sotto mascotte e descrizione (.brand-text)
+    if (quotaBadge) {
+      const quotaAnchor = (quotaBadge.parentElement && quotaBadge.parentElement.classList.contains("cb-quota-stack"))
+        ? quotaBadge.parentElement
+        : quotaBadge;
 
-    // 4. Crea il pulsante ☰ Menu + tendina
+      if (isHomePage) {
+        quotaAnchor.classList.add("ciavia-moved-to-menu");
+      } else {
+        const brandText = document.querySelector(".brand-text") || document.querySelector(".brand-inline");
+        if (brandText) {
+          const subRow = document.createElement("div");
+          subRow.className = "ciavia-sub-quota-row";
+          subRow.appendChild(quotaBadge);
+          const supPill = toolbar.querySelector(".cb-supporter-pill");
+          if (supPill) subRow.appendChild(supPill);
+          brandText.appendChild(subRow);
+        }
+      }
+    }
+
+    // 4. Crea ☰ Menu a SINISTRA
     const menuWrap = document.createElement("div");
     menuWrap.className = "ciavia-menu-wrap";
 
@@ -1535,6 +1606,24 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     function buildMenuItems() {
       dropdown.innerHTML = "";
+
+      if (isHomePage && window.CreaBuildQuota) {
+        const q = window.CreaBuildQuota.getStatus();
+        const roleLabel = q.role === "supporter"
+          ? "⭐ Piano Supporter"
+          : (q.role === "registrato" ? "👤 Utente Registrato" : "👋 Ospite");
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ciavia-menu-item is-quota";
+        item.innerHTML = `<span>⚡</span><span>Token oggi: ${q.remaining}/${q.limit}</span>`;
+        item.addEventListener("click", () => {
+          closeMenu();
+          if (window.__ciaviaStatusToast) {
+            window.__ciaviaStatusToast(`${roleLabel} • ${q.remaining} su ${q.limit} token IA rimasti oggi`);
+          }
+        });
+        dropdown.appendChild(item);
+      }
 
       if (customizeBtn) {
         const item = document.createElement("button");
@@ -1600,17 +1689,48 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       if (dropdown.classList.contains("open")) closeMenu();
       else openMenu();
     });
-
     document.addEventListener("click", (e) => {
       if (!menuWrap.contains(e.target)) closeMenu();
     });
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeMenu();
     });
 
     menuWrap.append(menuBtn, dropdown);
-    toolbar.appendChild(menuWrap);
+
+    // 5. Crea contenitore CENTRALE (Nuvola Cloud + Home nelle pagine interne)
+    const centerSlot = document.createElement("div");
+    centerSlot.className = "ciavia-nav-center";
+    if (homeLink && !isHomePage) {
+      const homeWrap = homeLink.closest(".tool-action") || homeLink;
+      centerSlot.appendChild(homeWrap);
+    }
+
+    // Sposta la nuvola Cloud nel contenitore centrale appena esiste o si aggiorna
+    function relocateCloudPill() {
+      const cloudPill = document.querySelector(".cb-cloud-pill");
+      if (cloudPill && cloudPill.parentElement !== centerSlot) {
+        centerSlot.prepend(cloudPill);
+      }
+      // In Home nasconde la pillola supporter nella barra (c'è già il banner in basso)
+      if (isHomePage) {
+        const sup = toolbar.querySelector(".cb-supporter-pill");
+        if (sup) sup.style.display = "none";
+      }
+    }
+
+    // 6. Ordine finale nella barra: [Menu SX] — [Centro] — [Login DX]
+    toolbar.prepend(menuWrap);
+    menuWrap.insertAdjacentElement("afterend", centerSlot);
+    if (loginLink) {
+      const loginWrap = loginLink.closest(".tool-action") || loginLink;
+      toolbar.appendChild(loginWrap);
+    }
+
+    relocateCloudPill();
+    window.addEventListener("ciavia:cloud-synced", relocateCloudPill);
+    const obs = new MutationObserver(relocateCloudPill);
+    obs.observe(document.querySelector(".top-bar") || document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === "loading") {
