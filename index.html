@@ -1496,7 +1496,16 @@
         return;
       }
 
+      const newIds = layout.order.filter((id) => !layout.known.includes(id));
+      if (!newIds.length) {
+        banner.classList.remove("show");
+        return;
+      }
+
+      const map = new Map(defaultTiles.map((t) => [t.id, t]));
       const first = map.get(newIds[0]);
+      if (!first) return;
+
       textEl.innerHTML = `🎉 <strong>Nuova scheda disponibile:</strong> ${first.icon} <strong>${first.title}</strong>. Vuoi aggiungerla subito alla tua Home?`;
       banner.classList.add("show");
 
