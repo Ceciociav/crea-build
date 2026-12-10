@@ -65,7 +65,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -234,6 +234,11 @@
       font-weight: 600;
       display: none;
     }
+    .notice.ok {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: transparent;
+    }
     .notice.warn {
       background: var(--amber-bg);
       color: var(--amber-text);
@@ -251,9 +256,10 @@
       border-radius: 16px;
       padding: 18px 20px;
       box-shadow: var(--shadow);
+      transition: opacity 0.25s ease, border-color 0.2s ease, filter 0.25s ease, box-shadow 0.2s ease;
     }
 
-    /* STORICO RICHIUDIBILE IN ALTO (STILE GARAGE / LE MIE BUILD) */
+    /* TESTI SALVATI / PREFERITI CLOUD RICHIUDIBILE IN ALTO */
     .history-bar-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -318,7 +324,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 280px;
+      max-height: 300px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -354,117 +360,268 @@
       color: var(--muted);
     }
 
-    /* BARRA COMPATTA 5 TEMPLATE */
-    .template-bar-wrap {
+    .btn-danger-icon {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-danger-icon:hover {
+      filter: brightness(0.95);
+    }
+
+    /* PERCORSO GUIDATO A 3 STEP */
+    .step-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 12px;
     }
 
-    .template-switcher {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .template-switcher::-webkit-scrollbar { display: none; }
-
-    .template-tab {
-      flex: 1 0 auto;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 9px 12px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .template-tab:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-    .template-tab.active {
-      background: var(--primary);
-      color: #ffffff;
+    .step-card.step-active {
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+      box-shadow: 0 4px 18px rgba(59, 91, 253, 0.1);
     }
 
-    .template-micro-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      padding: 0 4px;
+    .step-card.step-locked {
+      opacity: 0.42;
+      filter: grayscale(0.45);
+      pointer-events: none;
+      user-select: none;
     }
 
-    /* STRISCIA SOTTILE STANDARD / IA PRO (COME IA.HTML) */
-    .pro-strip {
+    .step-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
     }
 
-    .pro-strip-status {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      display: inline-flex;
+    .step-title-group {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .pro-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+    .step-badge-num {
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .step-card.step-locked .step-badge-num {
+      background: var(--border);
+      color: var(--muted);
+    }
+
+    .step-card.step-done .step-badge-num {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .step-title-text {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .step-card.step-active .step-status-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-card.step-done .step-status-pill {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    /* STEP 1: GRIGLIA 6 TEMPLATE */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .template-choice {
+      border: 1.5px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 10px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
       touch-action: manipulation;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
-    .pro-toggle-btn:hover { border-color: var(--primary); }
-    .pro-toggle-btn.active {
-      background: linear-gradient(135deg, #3b5bfd, #6366f1);
+
+    .template-choice:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .template-choice.selected {
+      background: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.28);
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.26);
     }
-    .pro-toggle-btn.locked {
+
+    .template-choice-title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .template-choice-sub {
+      font-size: 11.5px;
+      opacity: 0.8;
+      line-height: 1.25;
+    }
+
+    .template-micro-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .template-micro-desc.visible { display: block; }
+
+    /* STEP 2: MODALITÀ STANDARD VS IA PRO */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-choice {
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .mode-choice:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .mode-choice.selected-std {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.25);
+    }
+
+    .mode-choice.selected-pro {
+      background: linear-gradient(135deg, #3b5bfd, #6366f1);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(59, 91, 253, 0.3);
+    }
+
+    .mode-choice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .mode-choice-sub {
+      font-size: 12px;
+      opacity: 0.84;
+      line-height: 1.35;
+    }
+
+    .mode-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
       background: var(--amber-bg);
       color: var(--amber-text);
-      border-color: transparent;
-    }
-    .pro-toggle-btn.exhausted {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      cursor: default;
+      white-space: nowrap;
     }
 
-    /* EDITOR RICHIUDIBILE */
+    .mode-choice.selected-std .mode-pill,
+    .mode-choice.selected-pro .mode-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* BOX A SCOMPARSA INVITO SUPPORTER PER IA PRO */
+    .supporter-dropdown {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      animation: fadeSlideDown 0.2s ease;
+    }
+
+    .supporter-dropdown.open {
+      display: flex;
+    }
+
+    .supporter-dropdown-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STEP 3: EDITOR RICHIUDIBILE */
     .collapsible-strip {
       display: none;
       align-items: center;
@@ -542,7 +699,7 @@
     }
 
     textarea {
-      min-height: 84px;
+      min-height: 92px;
       max-height: 240px;
       resize: vertical;
     }
@@ -622,6 +779,22 @@
       font-weight: 600;
     }
 
+    /* TASTO GENERA VISIBILE SOLO QUANDO L'UTENTE SCRIVE */
+    .generate-ready-wrap {
+      display: none;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      animation: fadeSlideDown 0.18s ease;
+    }
+    .generate-ready-wrap.visible {
+      display: flex;
+    }
+
     .btn-row {
       display: flex;
       gap: 8px;
@@ -633,11 +806,15 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       touch-action: manipulation;
       transition: 0.15s;
     }
@@ -653,10 +830,36 @@
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       touch-action: manipulation;
       transition: 0.15s;
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-fav {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-fav:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+    .btn-fav.saved {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+      cursor: default;
+    }
 
     .btn-wa {
       background: rgba(37, 211, 102, 0.14);
@@ -743,6 +946,53 @@
       color: var(--text);
     }
 
+    /* MODALE NOVITÀ IN STILE SUITE */
+    .suite-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99990;
+    }
+    .suite-modal-backdrop.open {
+      display: flex;
+    }
+    .suite-modal-box {
+      width: min(94vw, 460px);
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .suite-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .suite-modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .suite-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
     @media (max-width: 680px) {
       body { padding: 14px 14px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -756,7 +1006,8 @@
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
       .card { padding: 14px 15px; }
-      .template-tab { padding: 8px 10px; font-size: 12.5px; }
+      .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mode-grid { grid-template-columns: 1fr; }
       .controls-grid { gap: 8px; }
       select { font-size: 13px; padding: 9px 10px; }
     }
@@ -769,7 +1020,7 @@
         <img class="brand-logo" src="Assets/scrittura_logo.png" alt="Logo Scrittura Testi" />
         <div class="brand-text">
           <h1>✍️ Scrittura Testi</h1>
-          <p class="brand-tagline">Email, annunci, post, riassunti e CV pronti da copiare (<strong>1 token</strong> a generazione).</p>
+          <p class="brand-tagline">Crea testi pronti in 3 passaggi guidati (<strong>1 token</strong> a generazione).</p>
         </div>
       </div>
 
@@ -808,11 +1059,11 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <!-- STORICO TESTI RICHIUDIBILE IN ALTO -->
-    <section class="history-bar-card" id="history-bar-card" aria-label="Storico testi salvati">
+    <!-- CONTENITORE TESTI SALVATI IN CLOUD (SEMPRE ACCESSIBILE) -->
+    <section class="history-bar-card" id="history-bar-card" aria-label="Testi salvati nel Cloud">
       <div class="history-compact-row">
         <div class="history-compact-left">
-          <span class="history-active-label">🕒 Ultimi testi</span>
+          <span class="history-active-label">⭐ Testi salvati</span>
           <span class="history-count-tag" id="history-count-tag">0 salvati</span>
         </div>
         <div class="history-compact-actions">
@@ -823,36 +1074,107 @@
       <div class="history-expanded-panel" id="history-expanded-panel">
         <div class="history-list" id="history-list"></div>
         <div style="display:flex; justify-content:flex-end;">
-          <button class="btn-secondary" id="btn-clear-history" type="button" style="display:none;">🗑️ Svuota storico</button>
+          <button class="btn-secondary" id="btn-clear-history" type="button" style="display:none;">🗑️ Svuota tutti</button>
         </div>
       </div>
     </section>
 
-    <!-- BARRA COMPATTA 5 TEMPLATE -->
-    <div class="template-bar-wrap">
-      <div class="template-switcher" role="tablist" aria-label="Modelli di scrittura">
-        <button class="template-tab active" type="button" data-template="email" role="tab" aria-selected="true">📧 Email</button>
-        <button class="template-tab" type="button" data-template="annuncio" role="tab" aria-selected="false">🏷️ Annuncio</button>
-        <button class="template-tab" type="button" data-template="social" role="tab" aria-selected="false">📱 Social</button>
-        <button class="template-tab" type="button" data-template="riassumi" role="tab" aria-selected="false">📝 Riassumi</button>
-        <button class="template-tab" type="button" data-template="presentazione" role="tab" aria-selected="false">💼 CV / Bio</button>
+    <!-- STEP 1: SCEGLI DI COSA HAI BISOGNO -->
+    <section class="card step-card step-active" id="step-1-card">
+      <div class="step-head">
+        <div class="step-title-group">
+          <span class="step-badge-num" id="step-1-num">1</span>
+          <h2 class="step-title-text">Di cosa hai bisogno?</h2>
+        </div>
+        <span class="step-status-pill" id="step-1-status">Seleziona un'opzione</span>
       </div>
+
+      <div class="template-grid" role="radiogroup" aria-label="Tipo di testo da creare">
+        <button class="template-choice" type="button" data-template="email">
+          <span class="template-choice-title">📧 Email</span>
+          <span class="template-choice-sub">Lavoro, richieste, risposte</span>
+        </button>
+        <button class="template-choice" type="button" data-template="annuncio">
+          <span class="template-choice-title">🏷️ Annuncio</span>
+          <span class="template-choice-sub">Subito, Vinted, eBay</span>
+        </button>
+        <button class="template-choice" type="button" data-template="social">
+          <span class="template-choice-title">📱 Social</span>
+          <span class="template-choice-sub">Instagram, LinkedIn, FB</span>
+        </button>
+        <button class="template-choice" type="button" data-template="riassumi">
+          <span class="template-choice-title">📝 Riassumi</span>
+          <span class="template-choice-sub">Sintesi o riscrittura</span>
+        </button>
+        <button class="template-choice" type="button" data-template="presentazione">
+          <span class="template-choice-title">💼 CV / Bio</span>
+          <span class="template-choice-sub">Profilo o candidatura</span>
+        </button>
+        <button class="template-choice" type="button" data-template="libero">
+          <span class="template-choice-title">✍️ Testo libero</span>
+          <span class="template-choice-sub">Qualsiasi idea o messaggio</span>
+        </button>
+      </div>
+
       <div class="template-micro-desc" id="template-micro-desc"></div>
-    </div>
+    </section>
 
-    <!-- STRISCIA SOTTILE STANDARD / IA PRO -->
-    <div class="pro-strip">
-      <div class="pro-strip-status" id="pro-bar-desc">⚡ Modalità: Standard</div>
-      <button class="pro-toggle-btn locked" id="btn-pro-toggle" type="button">⭐ IA Pro</button>
-    </div>
+    <!-- STEP 2: SCEGLI MODALITÀ (STANDARD O IA PRO) -->
+    <section class="card step-card step-locked" id="step-2-card" aria-disabled="true">
+      <div class="step-head">
+        <div class="step-title-group">
+          <span class="step-badge-num" id="step-2-num">2</span>
+          <h2 class="step-title-text">Scegli la modalità</h2>
+        </div>
+        <span class="step-status-pill" id="step-2-status">🔒 Completa lo Step 1</span>
+      </div>
 
-    <!-- EDITOR PRINCIPALE (RICHIUDIBILE DOPO GENERAZIONE) -->
-    <section class="card">
+      <div class="mode-grid">
+        <button class="mode-choice" id="btn-mode-standard" type="button">
+          <div class="mode-choice-top">
+            <span>⚡ Standard</span>
+            <span class="mode-pill" style="background:var(--primary-soft); color:var(--primary);">1 token</span>
+          </div>
+          <span class="mode-choice-sub">Veloce, chiara e subito pronta per tutti gli utenti.</span>
+        </button>
+
+        <button class="mode-choice" id="btn-mode-pro" type="button">
+          <div class="mode-choice-top">
+            <span>⭐ IA Pro</span>
+            <span class="mode-pill" id="pro-mode-pill">Solo Supporter</span>
+          </div>
+          <span class="mode-choice-sub" id="pro-mode-sub">Modello avanzato per testi più curati e approfonditi.</span>
+        </button>
+      </div>
+
+      <!-- RIQUADRO A SCOMPARSA INVITO SUPPORTER -->
+      <div class="supporter-dropdown" id="supporter-dropdown" role="region" aria-live="polite">
+        <div class="supporter-dropdown-text" id="supporter-dropdown-text">
+          <strong>⭐ IA Pro è riservata agli utenti Supporter!</strong><br />
+          Sostenendo CiavIA sblocchi <strong>30 token al giorno + 10 generazioni IA Pro</strong> con modello avanzato per testi ancora più efficaci.
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary" href="login.html#supporter-box" style="background:linear-gradient(135deg,#f59e0b,#d97706);">☕ Diventa Supporter</a>
+          <button class="btn-secondary" id="btn-continue-standard" type="button">⚡ Continua con Standard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: IMPOSTAZIONI E COSA VUOI SCRIVERE -->
+    <section class="card step-card step-locked" id="step-3-card" aria-disabled="true">
+      <div class="step-head" id="step-3-head">
+        <div class="step-title-group">
+          <span class="step-badge-num" id="step-3-num">3</span>
+          <h2 class="step-title-text">Impostazioni e contenuto</h2>
+        </div>
+        <span class="step-status-pill" id="step-3-status">🔒 Completa lo Step 2</span>
+      </div>
+
       <div class="collapsible-strip" id="editor-form-strip">
-        <span class="collapsible-strip-text" id="editor-strip-text">📧 Email • Professionale • Media</span>
+        <span class="collapsible-strip-text" id="editor-strip-text">📧 Email • Standard • Professionale</span>
         <div class="btn-row">
           <button class="btn-secondary" id="btn-expand-editor" type="button">✏️ Modifica ▾</button>
-          <button class="btn-secondary" id="btn-new-text" type="button">↻ Nuovo</button>
+          <button class="btn-secondary" id="btn-new-text" type="button">↻ Nuovo testo</button>
         </div>
       </div>
 
@@ -889,7 +1211,7 @@
           <textarea
             id="istruzioni-input"
             maxlength="1500"
-            placeholder="Es. Scrivi un'email al servizio clienti per chiedere informazioni sulla garanzia..."
+            placeholder="Scrivi qui cosa ti serve..."
           ></textarea>
         </div>
 
@@ -912,10 +1234,12 @@
 
         <div class="composer-footer">
           <span class="char-counter" id="char-counter">0 / 1500</span>
-          <div class="btn-row">
-            <button class="btn-secondary" id="btn-reset" type="button">🧹 Pulisci</button>
-            <button class="btn-primary" id="btn-generate" type="button">✍️ Genera (1 token)</button>
-          </div>
+          <button class="btn-secondary" id="btn-reset" type="button">🧹 Pulisci campi</button>
+        </div>
+
+        <!-- COMPARE SOLO QUANDO L'UTENTE HA SCRITTO -->
+        <div class="generate-ready-wrap" id="generate-ready-wrap">
+          <button class="btn-primary" id="btn-generate" type="button">✍️ Genera testo (1 token)</button>
         </div>
       </div>
     </section>
@@ -935,6 +1259,7 @@
       <div class="generated-body" id="result-body"></div>
 
       <div class="btn-row" style="justify-content: flex-end;">
+        <button class="btn-fav" id="btn-save-fav" type="button">⭐ Salva nei preferiti</button>
         <button class="btn-wa" id="btn-wa-result" type="button">💬 WhatsApp</button>
         <button class="btn-secondary" id="btn-copy-all" type="button">📑 Copia tutto</button>
         <button class="btn-primary" id="btn-copy-body" type="button">📋 Copia testo</button>
@@ -942,11 +1267,37 @@
     </section>
   </div>
 
+  <!-- MODALE NOVITÀ PRIMO ACCESSO (SOLO UTENTI REGISTRATI) -->
+  <div class="suite-modal-backdrop" id="novita-modal" role="dialog" aria-modal="true" aria-labelledby="novita-modal-title">
+    <div class="suite-modal-box">
+      <div class="suite-modal-header">
+        <h3 id="novita-modal-title">✨ Novità in Scrittura Testi!</h3>
+        <button class="btn-secondary" id="btn-close-novita" type="button" style="padding:6px 10px;">✕</button>
+      </div>
+      <p style="margin:0; font-size:14px; color:var(--text); line-height:1.55;">
+        Abbiamo migliorato questa sezione per renderla ancora più <strong>semplice, chiara e guidata</strong> passo dopo passo:
+      </p>
+      <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--muted); line-height:1.55;">
+        <li><strong>Percorso in 3 step:</strong> scegli prima di cosa hai bisogno, poi la modalità e infine scrivi cosa ti serve.</li>
+        <li><strong>Nuova voce "Testo libero":</strong> ideale per qualsiasi messaggio o idea personalizzata.</li>
+        <li><strong>Preferiti nel Cloud:</strong> salva solo i testi che vuoi conservare ed eliminali singolarmente quando vuoi.</li>
+      </ul>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none; padding-top:4px;">
+        <input type="checkbox" id="chk-hide-novita" style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;" />
+        Non mostrare più questo messaggio
+      </label>
+      <div class="suite-modal-actions">
+        <button class="btn-primary" id="btn-ok-novita" type="button">Ho capito, iniziamo!</button>
+      </div>
+    </div>
+  </div>
+
   <script src="quota.js"></script>
   <script>
     const THEME_KEY = "creabuild_theme_mode";
     const HISTORY_KEY = "ciavia_scrittura_history_v1";
-    const MAX_HISTORY_ITEMS = 8;
+    const NOVITA_HIDE_KEY = "ciavia_hide_scrittura_novita_v1";
+    const MAX_HISTORY_ITEMS = 20;
 
     const TEMPLATE_CONFIG = {
       email: {
@@ -1023,6 +1374,21 @@
           { label: "🔗 Bio LinkedIn", text: "Scrivi una sezione 'Informazioni' per LinkedIn autentica e orientata ai risultati per: " },
           { label: "✉️ Candidatura", text: "Scrivi una breve lettera di presentazione mirata per candidarmi a questa posizione: " }
         ]
+      },
+      libero: {
+        label: "✍️ Testo libero",
+        desc: "Scrivi qualsiasi testo su misura: messaggi, discorsi, dediche, avvisi o spiegazioni.",
+        istruzioniLabel: "✍️ Descrivi liberamente il testo che vuoi creare",
+        istruzioniPlaceholder: "Es. Scrivi un messaggio di ringraziamento per un collega oppure un avviso chiaro per il condominio...",
+        origineLabel: "📄 Appunti o bozza di partenza",
+        originePlaceholder: "Incolla qui eventuali appunti o una prima bozza da sviluppare...",
+        defaultTono: "amichevole",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "💬 Messaggio chiaro", text: "Scrivi un messaggio chiaro, educato ed efficace per: " },
+          { label: "📣 Avviso / Comunicazione", text: "Scrivi una comunicazione breve e ordinata da condividere con più persone riguardo a: " },
+          { label: "💡 Sviluppa idea", text: "Trasforma questi spunti in un testo scorrevole e ben organizzato: " }
+        ]
       }
     };
 
@@ -1041,10 +1407,25 @@
     const historyList = document.getElementById("history-list");
     const btnClearHistory = document.getElementById("btn-clear-history");
 
+    const step1Card = document.getElementById("step-1-card");
+    const step1Num = document.getElementById("step-1-num");
+    const step1Status = document.getElementById("step-1-status");
     const templateMicroDesc = document.getElementById("template-micro-desc");
-    const btnProToggle = document.getElementById("btn-pro-toggle");
-    const proBarDesc = document.getElementById("pro-bar-desc");
 
+    const step2Card = document.getElementById("step-2-card");
+    const step2Num = document.getElementById("step-2-num");
+    const step2Status = document.getElementById("step-2-status");
+    const btnModeStandard = document.getElementById("btn-mode-standard");
+    const btnModePro = document.getElementById("btn-mode-pro");
+    const proModePill = document.getElementById("pro-mode-pill");
+    const proModeSub = document.getElementById("pro-mode-sub");
+    const supporterDropdown = document.getElementById("supporter-dropdown");
+    const supporterDropdownText = document.getElementById("supporter-dropdown-text");
+    const btnContinueStandard = document.getElementById("btn-continue-standard");
+
+    const step3Card = document.getElementById("step-3-card");
+    const step3Num = document.getElementById("step-3-num");
+    const step3Status = document.getElementById("step-3-status");
     const editorFormStrip = document.getElementById("editor-form-strip");
     const editorStripText = document.getElementById("editor-strip-text");
     const editorFormBody = document.getElementById("editor-form-body");
@@ -1063,6 +1444,7 @@
     const origineWrap = document.getElementById("origine-wrap");
     const charCounter = document.getElementById("char-counter");
     const btnReset = document.getElementById("btn-reset");
+    const generateReadyWrap = document.getElementById("generate-ready-wrap");
     const btnGenerate = document.getElementById("btn-generate");
 
     const resultCard = document.getElementById("result-card");
@@ -1070,18 +1452,24 @@
     const resultModelTag = document.getElementById("result-model-tag");
     const resultSubject = document.getElementById("result-subject");
     const resultBody = document.getElementById("result-body");
+    const btnSaveFav = document.getElementById("btn-save-fav");
     const btnCopySubject = document.getElementById("btn-copy-subject");
     const btnCopyBody = document.getElementById("btn-copy-body");
     const btnCopyAll = document.getElementById("btn-copy-all");
     const btnWaResult = document.getElementById("btn-wa-result");
 
-    let activeTemplate = "email";
+    let activeTemplate = null;      // null finché l'utente non completa Step 1
+    let selectedMode = null;        // "standard" | "pro" | null
     let historyOpen = false;
     let origineOpen = false;
-    let useProModel = false;
     let proRemaining = 10;
     let proLimit = 10;
-    let currentOutput = { titolo_oggetto: "", testo: "" };
+    let currentRecord = null;
+    let currentRecordSaved = false;
+
+    function isUserRegistered() {
+      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+    }
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -1112,127 +1500,87 @@
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
 
-    // --- STRISCIA STANDARD / IA PRO ---
-    function syncProToggleUI() {
+    // --- AGGIORNAMENTO VISUALE DEI 3 STEP ---
+    function syncWizardUI() {
+      // STEP 1
+      const hasStep1 = Boolean(activeTemplate);
+      step1Card.classList.toggle("step-done", hasStep1);
+      step1Card.classList.toggle("step-active", !hasStep1);
+      step1Num.textContent = hasStep1 ? "✓" : "1";
+      step1Status.textContent = hasStep1
+        ? ("✅ " + TEMPLATE_CONFIG[activeTemplate].label)
+        : "Seleziona un'opzione";
+
+      // STEP 2
+      const hasStep2 = Boolean(selectedMode);
+      step2Card.classList.toggle("step-locked", !hasStep1);
+      step2Card.setAttribute("aria-disabled", String(!hasStep1));
+      step2Card.classList.toggle("step-active", hasStep1 && !hasStep2);
+      step2Card.classList.toggle("step-done", hasStep1 && hasStep2);
+      step2Num.textContent = (hasStep1 && hasStep2) ? "✓" : "2";
+      if (!hasStep1) {
+        step2Status.textContent = "🔒 Completa lo Step 1";
+      } else if (!hasStep2) {
+        step2Status.textContent = "Scegli Standard o IA Pro";
+      } else {
+        step2Status.textContent = selectedMode === "pro" ? "✅ IA Pro" : "✅ Standard";
+      }
+
+      btnModeStandard.classList.toggle("selected-std", selectedMode === "standard");
+      btnModePro.classList.toggle("selected-pro", selectedMode === "pro");
+
+      // STEP 3
+      const step3Unlocked = hasStep1 && hasStep2;
+      step3Card.classList.toggle("step-locked", !step3Unlocked);
+      step3Card.setAttribute("aria-disabled", String(!step3Unlocked));
+      step3Card.classList.toggle("step-active", step3Unlocked);
+      if (!step3Unlocked) {
+        step3Status.textContent = hasStep1 ? "🔒 Completa lo Step 2" : "🔒 Completa gli step 1 e 2";
+      } else {
+        step3Status.textContent = "Compila e genera";
+      }
+
+      syncProModeLabels();
+      syncGenerateButtonVisibility();
+    }
+
+    function syncProModeLabels() {
       const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
       const isSupporter = status.role === "supporter";
 
       if (!isSupporter) {
-        useProModel = false;
-        proBarDesc.textContent = "⚡ Modalità: Standard";
-        btnProToggle.className = "pro-toggle-btn locked";
-        btnProToggle.textContent = "⭐ IA Pro";
+        proModePill.textContent = "Solo Supporter";
+        proModeSub.textContent = "Modello avanzato per testi più curati e approfonditi.";
+        if (selectedMode === "pro") selectedMode = "standard";
         return;
       }
 
       if (proRemaining <= 0) {
-        useProModel = false;
-        proBarDesc.textContent = "⚡ Modalità: Standard";
-        btnProToggle.className = "pro-toggle-btn exhausted";
-        btnProToggle.textContent = "IA Pro esaurita per oggi";
+        proModePill.textContent = "0/" + proLimit + " oggi";
+        proModeSub.textContent = "Hai già usato le generazioni IA Pro di oggi: tornano domani.";
+        if (selectedMode === "pro") selectedMode = "standard";
         return;
       }
 
-      if (useProModel) {
-        proBarDesc.textContent = "🧠 Modalità: IA Pro attiva";
-        btnProToggle.className = "pro-toggle-btn active";
-        btnProToggle.textContent = "🧠 IA Pro ON (" + proRemaining + "/" + proLimit + ")";
-      } else {
-        proBarDesc.textContent = "⚡ Modalità: Standard";
-        btnProToggle.className = "pro-toggle-btn";
-        btnProToggle.textContent = "🧠 IA Pro (" + proRemaining + "/" + proLimit + ")";
-      }
+      proModePill.textContent = proRemaining + "/" + proLimit + " rimaste";
+      proModeSub.textContent = "Modello avanzato attivo nel tuo piano Supporter.";
     }
 
-    btnProToggle.addEventListener("click", () => {
-      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
-      if (status.role !== "supporter") {
-        showNotice("⭐ IA Pro è inclusa nel piano Supporter (30 token/giorno + 10 generazioni avanzate). Clicca ☕ Supporter in alto per attivarla.", "warn");
-        return;
-      }
-      if (proRemaining <= 0) {
-        showNotice("Hai già usato le generazioni IA Pro di oggi: tornano disponibili domani. Continui comunque in modalità Standard!", "warn");
-        return;
-      }
-      useProModel = !useProModel;
-      syncProToggleUI();
-    });
-
-    // --- CONTROLLO CAMPO BOZZA / TESTO DI PARTENZA ---
-    function setOrigineOpen(open, forceAlwaysOpen = false) {
-      origineOpen = Boolean(open || forceAlwaysOpen);
-      origineWrap.classList.toggle("open", origineOpen);
-      if (forceAlwaysOpen) {
-        origineToggleRow.style.display = "none";
-      } else {
-        origineToggleRow.style.display = "flex";
-        btnToggleOrigine.textContent = origineOpen
-          ? "➖ Nascondi testo di partenza"
-          : "➕ Aggiungi bozza o testo a cui rispondere (opzionale)";
-      }
-      updateCounters();
-    }
-
-    btnToggleOrigine.addEventListener("click", () => {
-      setOrigineOpen(!origineOpen, false);
-      if (origineOpen) origineInput.focus();
-    });
-
-    // --- COLLAPSE EDITOR DOPO GENERAZIONE ---
-    function setEditorCollapsed(collapsed) {
-      editorFormBody.classList.toggle("collapsed", collapsed);
-      editorFormStrip.classList.toggle("visible", collapsed);
-      if (collapsed) {
-        const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
-        const tonoText = selectTono.options[selectTono.selectedIndex]?.text || selectTono.value;
-        const lungText = (selectLunghezza.options[selectLunghezza.selectedIndex]?.text || selectLunghezza.value).split(" (")[0];
-        editorStripText.textContent = cfg.label + " • " + tonoText + " • " + lungText;
-      }
-    }
-
-    btnExpandEditor.addEventListener("click", () => {
-      setEditorCollapsed(false);
-    });
-
-    btnNewText.addEventListener("click", () => {
-      istruzioniInput.value = "";
-      origineInput.value = "";
-      resultCard.classList.remove("visible");
-      setEditorCollapsed(false);
-      const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
-      setOrigineOpen(cfg.autoOpenOrigine, cfg.autoOpenOrigine);
-      syncActivePresetChips();
-      updateCounters();
-      hideNotice();
-      (cfg.autoOpenOrigine ? origineInput : istruzioniInput).focus();
-    });
-
-    function updateCounters() {
-      const basePart = origineOpen || origineInput.value.length > 0
-        ? " • " + origineInput.value.length + " / 4000 base"
-        : "";
-      charCounter.textContent = istruzioniInput.value.length + " / 1500" + basePart;
-    }
-
-    function syncActivePresetChips() {
-      const val = istruzioniInput.value;
-      quickPresets.querySelectorAll(".preset-chip").forEach(btn => {
-        const pref = btn.getAttribute("data-prefix") || "";
-        btn.classList.toggle("active", Boolean(pref) && val.startsWith(pref));
-      });
-    }
-
+    // --- STEP 1: SELEZIONE TEMPLATE ---
     function selectTemplate(tplKey) {
-      const cfg = TEMPLATE_CONFIG[tplKey] || TEMPLATE_CONFIG.email;
+      const cfg = TEMPLATE_CONFIG[tplKey];
+      if (!cfg) return;
+      const isFirstSelection = !activeTemplate;
       activeTemplate = tplKey;
 
-      document.querySelectorAll(".template-tab").forEach(tab => {
-        const isSelected = tab.getAttribute("data-template") === tplKey;
-        tab.classList.toggle("active", isSelected);
-        tab.setAttribute("aria-selected", String(isSelected));
+      document.querySelectorAll(".template-choice").forEach(btn => {
+        const isSelected = btn.getAttribute("data-template") === tplKey;
+        btn.classList.toggle("selected", isSelected);
       });
 
       templateMicroDesc.textContent = cfg.desc;
+      templateMicroDesc.classList.add("visible");
+
       labelIstruzioni.textContent = cfg.istruzioniLabel;
       istruzioniInput.placeholder = cfg.istruzioniPlaceholder;
       labelOrigine.textContent = cfg.origineLabel;
@@ -1261,25 +1609,159 @@
           istruzioniInput.focus();
           updateCounters();
           syncActivePresetChips();
+          syncGenerateButtonVisibility();
         });
         quickPresets.appendChild(btn);
       });
 
       syncActivePresetChips();
       setEditorCollapsed(false);
+      syncWizardUI();
+
+      if (isFirstSelection) {
+        step2Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
-    document.querySelectorAll(".template-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        selectTemplate(tab.getAttribute("data-template"));
+    document.querySelectorAll(".template-choice").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectTemplate(btn.getAttribute("data-template"));
       });
     });
+
+    // --- STEP 2: SCELTA STANDARD / IA PRO ---
+    function chooseStandardMode() {
+      if (!activeTemplate) return;
+      selectedMode = "standard";
+      supporterDropdown.classList.remove("open");
+      hideNotice();
+      syncWizardUI();
+      step3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const cfg = TEMPLATE_CONFIG[activeTemplate];
+      setTimeout(() => {
+        (cfg && cfg.autoOpenOrigine ? origineInput : istruzioniInput).focus();
+      }, 220);
+    }
+
+    btnModeStandard.addEventListener("click", chooseStandardMode);
+    btnContinueStandard.addEventListener("click", chooseStandardMode);
+
+    btnModePro.addEventListener("click", () => {
+      if (!activeTemplate) return;
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
+
+      if (status.role !== "supporter") {
+        supporterDropdownText.innerHTML =
+          "<strong>⭐ IA Pro è riservata agli utenti Supporter!</strong><br />" +
+          "Sostenendo CiavIA sblocchi <strong>30 token al giorno + 10 generazioni IA Pro</strong> con modello avanzato per testi ancora più efficaci.";
+        supporterDropdown.classList.toggle("open");
+        return;
+      }
+
+      if (proRemaining <= 0) {
+        supporterDropdownText.innerHTML =
+          "<strong>⏳ Generazioni IA Pro esaurite per oggi</strong><br />" +
+          "Tornano disponibili domani. Nel frattempo puoi continuare subito in modalità <strong>⚡ Standard</strong>!";
+        supporterDropdown.classList.add("open");
+        return;
+      }
+
+      selectedMode = "pro";
+      supporterDropdown.classList.remove("open");
+      hideNotice();
+      syncWizardUI();
+      step3Card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const cfg = TEMPLATE_CONFIG[activeTemplate];
+      setTimeout(() => {
+        (cfg && cfg.autoOpenOrigine ? origineInput : istruzioniInput).focus();
+      }, 220);
+    });
+
+    // --- STEP 3: CONTROLLI & VISIBILITÀ TASTO GENERA ---
+    function setOrigineOpen(open, forceAlwaysOpen = false) {
+      origineOpen = Boolean(open || forceAlwaysOpen);
+      origineWrap.classList.toggle("open", origineOpen);
+      if (forceAlwaysOpen) {
+        origineToggleRow.style.display = "none";
+      } else {
+        origineToggleRow.style.display = "flex";
+        btnToggleOrigine.textContent = origineOpen
+          ? "➖ Nascondi testo di partenza"
+          : "➕ Aggiungi bozza o testo a cui rispondere (opzionale)";
+      }
+      updateCounters();
+    }
+
+    btnToggleOrigine.addEventListener("click", () => {
+      setOrigineOpen(!origineOpen, false);
+      if (origineOpen) origineInput.focus();
+    });
+
+    function syncGenerateButtonVisibility() {
+      const hasInput = istruzioniInput.value.trim().length > 0 || origineInput.value.trim().length > 0;
+      const ready = Boolean(activeTemplate && selectedMode && hasInput);
+      generateReadyWrap.classList.toggle("visible", ready);
+    }
+
+    function updateCounters() {
+      const basePart = origineOpen || origineInput.value.length > 0
+        ? " • " + origineInput.value.length + " / 4000 base"
+        : "";
+      charCounter.textContent = istruzioniInput.value.length + " / 1500" + basePart;
+    }
+
+    function syncActivePresetChips() {
+      const val = istruzioniInput.value;
+      quickPresets.querySelectorAll(".preset-chip").forEach(btn => {
+        const pref = btn.getAttribute("data-prefix") || "";
+        btn.classList.toggle("active", Boolean(pref) && val.startsWith(pref));
+      });
+    }
 
     istruzioniInput.addEventListener("input", () => {
       updateCounters();
       syncActivePresetChips();
+      syncGenerateButtonVisibility();
     });
-    origineInput.addEventListener("input", updateCounters);
+
+    origineInput.addEventListener("input", () => {
+      updateCounters();
+      syncGenerateButtonVisibility();
+    });
+
+    function setEditorCollapsed(collapsed) {
+      editorFormBody.classList.toggle("collapsed", collapsed);
+      editorFormStrip.classList.toggle("visible", collapsed);
+      if (collapsed && activeTemplate) {
+        const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.email;
+        const modeTxt = selectedMode === "pro" ? "IA Pro" : "Standard";
+        const tonoText = selectTono.options[selectTono.selectedIndex]?.text || selectTono.value;
+        editorStripText.textContent = cfg.label + " • " + modeTxt + " • " + tonoText;
+      }
+    }
+
+    btnExpandEditor.addEventListener("click", () => {
+      setEditorCollapsed(false);
+    });
+
+    btnNewText.addEventListener("click", () => {
+      activeTemplate = null;
+      selectedMode = null;
+      currentRecord = null;
+      currentRecordSaved = false;
+      istruzioniInput.value = "";
+      origineInput.value = "";
+      supporterDropdown.classList.remove("open");
+      templateMicroDesc.classList.remove("visible");
+      document.querySelectorAll(".template-choice").forEach(b => b.classList.remove("selected"));
+      resultCard.classList.remove("visible");
+      setEditorCollapsed(false);
+      setOrigineOpen(false, false);
+      updateCounters();
+      hideNotice();
+      syncWizardUI();
+      step1Card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     btnReset.addEventListener("click", () => {
       istruzioniInput.value = "";
@@ -1288,24 +1770,64 @@
       setOrigineOpen(cfg.autoOpenOrigine, cfg.autoOpenOrigine);
       syncActivePresetChips();
       updateCounters();
+      syncGenerateButtonVisibility();
       hideNotice();
     });
 
-    // --- RISULTATO & CONDIVISIONE ---
-    function renderResult(item, collapseEditor = true) {
-      currentOutput = {
-        titolo_oggetto: item.titolo_oggetto || "Testo generato",
-        testo: item.testo || ""
-      };
-      const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.email;
+    // --- RISULTATO, PREFERITI CLOUD & CONDIVISIONE ---
+    function syncSaveFavButton() {
+      if (currentRecordSaved) {
+        btnSaveFav.className = "btn-fav saved";
+        btnSaveFav.textContent = "✅ Salvato nei preferiti";
+        btnSaveFav.disabled = true;
+      } else {
+        btnSaveFav.className = "btn-fav";
+        btnSaveFav.textContent = "⭐ Salva nei preferiti";
+        btnSaveFav.disabled = false;
+      }
+    }
+
+    function renderResult(item, { collapseEditor = true, alreadySaved = false } = {}) {
+      currentRecord = item;
+      currentRecordSaved = Boolean(alreadySaved);
+
+      const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.libero;
       resultTemplateBadge.textContent = "✅ " + cfg.label + " pronto";
       resultModelTag.textContent = item.modelloUsato ? ("⚙️ " + item.modelloUsato) : "";
-      resultSubject.textContent = currentOutput.titolo_oggetto;
-      resultBody.textContent = currentOutput.testo;
+      resultSubject.textContent = item.titolo_oggetto || "Testo generato";
+      resultBody.textContent = item.testo || "";
+
+      syncSaveFavButton();
       resultCard.classList.add("visible");
-      if (collapseEditor) setEditorCollapsed(true);
+      if (collapseEditor && activeTemplate) setEditorCollapsed(true);
       resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+
+    btnSaveFav.addEventListener("click", () => {
+      if (!currentRecord || currentRecordSaved) return;
+      const list = loadHistory();
+
+      if (!isUserRegistered()) {
+        // Attiva il modale standard di quota.js "Registrati per salvare" senza scrivere
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify([...list, currentRecord]));
+        } catch {}
+        return;
+      }
+
+      const toSave = { ...currentRecord, id: currentRecord.id || ("txt_" + Date.now()) };
+      list.unshift(toSave);
+      const trimmed = list.slice(0, MAX_HISTORY_ITEMS);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+      } catch {}
+
+      currentRecord = toSave;
+      currentRecordSaved = true;
+      syncSaveFavButton();
+      renderHistory();
+      showNotice("⭐ Testo salvato nei tuoi preferiti Cloud!", "ok");
+    });
 
     function copyWithFeedback(text, btn, defaultLabel) {
       if (!text) return;
@@ -1315,21 +1837,24 @@
     }
 
     btnCopySubject.addEventListener("click", () => {
-      copyWithFeedback(currentOutput.titolo_oggetto, btnCopySubject, "📋 Copia oggetto");
+      if (!currentRecord) return;
+      copyWithFeedback(currentRecord.titolo_oggetto, btnCopySubject, "📋 Copia oggetto");
     });
 
     btnCopyBody.addEventListener("click", () => {
-      copyWithFeedback(currentOutput.testo, btnCopyBody, "📋 Copia testo");
+      if (!currentRecord) return;
+      copyWithFeedback(currentRecord.testo, btnCopyBody, "📋 Copia testo");
     });
 
     btnCopyAll.addEventListener("click", () => {
-      const combined = currentOutput.titolo_oggetto + "\n\n" + currentOutput.testo;
+      if (!currentRecord) return;
+      const combined = (currentRecord.titolo_oggetto || "") + "\n\n" + (currentRecord.testo || "");
       copyWithFeedback(combined, btnCopyAll, "📑 Copia tutto");
     });
 
     btnWaResult.addEventListener("click", () => {
-      if (!currentOutput.testo) return;
-      const waText = "*" + currentOutput.titolo_oggetto + "*\n\n" + currentOutput.testo;
+      if (!currentRecord || !currentRecord.testo) return;
+      const waText = "*" + (currentRecord.titolo_oggetto || "Testo CiavIA") + "*\n\n" + currentRecord.testo;
       if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
         window.CiavIAShare.openWhatsApp(waText);
       } else {
@@ -1337,7 +1862,7 @@
       }
     });
 
-    // --- STORICO RICHIUDIBILE (0 TOKEN) ---
+    // --- GESTIONE PREFERITI SALVATI (CLOUD) + CESTINO SINGOLO ---
     function setHistoryOpen(open) {
       historyOpen = Boolean(open);
       historyExpandedPanel.classList.toggle("open", historyOpen);
@@ -1358,12 +1883,15 @@
       }
     }
 
-    function saveHistoryItem(entry) {
+    function deleteHistoryItemAt(index) {
       const list = loadHistory();
-      list.unshift(entry);
-      const trimmed = list.slice(0, MAX_HISTORY_ITEMS);
+      if (index < 0 || index >= list.length) return;
+      const item = list[index];
+      if (!window.confirm(`Vuoi eliminare "${item.titolo_oggetto || "questo testo"}" dai testi salvati?`)) return;
+
+      list.splice(index, 1);
       try {
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
       } catch {}
       renderHistory();
     }
@@ -1371,20 +1899,22 @@
     function renderHistory() {
       const list = loadHistory();
       historyCountTag.textContent = list.length === 1 ? "1 salvato" : (list.length + " salvati");
-      btnClearHistory.style.display = list.length ? "inline-flex" : "none";
+      btnClearHistory.style.display = list.length > 1 ? "inline-flex" : "none";
       historyList.innerHTML = "";
 
       if (!list.length) {
         const empty = document.createElement("div");
         empty.style.fontSize = "13px";
         empty.style.color = "var(--muted)";
-        empty.textContent = "Nessun testo generato di recente. I tuoi ultimi 8 testi verranno salvati automaticamente qui.";
+        empty.textContent = isUserRegistered()
+          ? "Nessun testo salvato. Dopo aver generato un testo, premi ⭐ Salva nei preferiti per sincronizzarlo nel Cloud."
+          : "Accedi o registrati gratis per salvare i tuoi testi preferiti nel Cloud.";
         historyList.appendChild(empty);
         return;
       }
 
-      list.forEach(item => {
-        const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.email;
+      list.forEach((item, index) => {
+        const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.libero;
         const row = document.createElement("div");
         row.className = "history-item";
 
@@ -1393,7 +1923,7 @@
 
         const titleEl = document.createElement("div");
         titleEl.className = "history-item-title";
-        titleEl.textContent = cfg.label + " — " + item.titolo_oggetto;
+        titleEl.textContent = cfg.label + " — " + (item.titolo_oggetto || "Testo salvato");
 
         const subEl = document.createElement("div");
         subEl.className = "history-item-sub";
@@ -1411,7 +1941,7 @@
         openBtn.textContent = "👁️ Apri";
         openBtn.addEventListener("click", () => {
           setHistoryOpen(false);
-          renderResult(item, true);
+          renderResult(item, { collapseEditor: Boolean(activeTemplate), alreadySaved: true });
         });
 
         const copyBtn = document.createElement("button");
@@ -1424,8 +1954,17 @@
           setTimeout(() => { copyBtn.textContent = "📋 Copia"; }, 1500);
         });
 
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger-icon";
+        delBtn.textContent = "🗑️";
+        delBtn.title = "Elimina questo testo";
+        delBtn.setAttribute("aria-label", "Elimina questo testo");
+        delBtn.addEventListener("click", () => deleteHistoryItemAt(index));
+
         actions.appendChild(openBtn);
         actions.appendChild(copyBtn);
+        actions.appendChild(delBtn);
 
         row.appendChild(meta);
         row.appendChild(actions);
@@ -1434,8 +1973,10 @@
     }
 
     btnClearHistory.addEventListener("click", () => {
-      if (!window.confirm("Vuoi svuotare lo storico degli ultimi testi generati?")) return;
-      localStorage.removeItem(HISTORY_KEY);
+      if (!window.confirm("Vuoi eliminare tutti i testi salvati (anche dal Cloud)?")) return;
+      try {
+        localStorage.setItem(HISTORY_KEY, "[]");
+      } catch {}
       renderHistory();
       setHistoryOpen(false);
     });
@@ -1445,8 +1986,13 @@
       const istruzioni = istruzioniInput.value.trim();
       const testoOrigine = origineInput.value.trim();
 
+      if (!activeTemplate || !selectedMode) {
+        showNotice("Completa prima lo Step 1 e lo Step 2.", "warn");
+        return;
+      }
+
       if (!istruzioni && !testoOrigine) {
-        showNotice("Inserisci una breve descrizione di cosa vuoi scrivere oppure incolla un testo di partenza.", "warn");
+        showNotice("Scrivi cosa vuoi ottenere oppure incolla un testo di partenza.", "warn");
         istruzioniInput.focus();
         return;
       }
@@ -1476,7 +2022,7 @@
             testoOrigine,
             tono: selectTono.value,
             lunghezza: selectLunghezza.value,
-            usePro: useProModel
+            usePro: selectedMode === "pro"
           })
         });
 
@@ -1488,7 +2034,7 @@
         if (data._proQuota && typeof data._proQuota.remaining === "number") {
           proRemaining = data._proQuota.remaining;
           if (typeof data._proQuota.limit === "number") proLimit = data._proQuota.limit;
-          syncProToggleUI();
+          syncWizardUI();
         }
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
@@ -1505,6 +2051,7 @@
         }
 
         const record = {
+          id: "txt_" + Date.now(),
           template: activeTemplate,
           tono: selectTono.value,
           titolo_oggetto: data.titolo_oggetto || "Testo generato",
@@ -1513,14 +2060,42 @@
           dataOra: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         };
 
-        renderResult(record, true);
-        saveHistoryItem(record);
+        renderResult(record, { collapseEditor: true, alreadySaved: false });
       } catch (err) {
         showNotice("Errore di connessione al server. Controlla la rete e riprova.", "error");
       } finally {
         btnGenerate.disabled = false;
-        btnGenerate.textContent = "✍️ Genera (1 token)";
+        btnGenerate.textContent = "✍️ Genera testo (1 token)";
       }
+    });
+
+    // --- MODALE NOVITÀ PRIMO ACCESSO (SOLO UTENTI REGISTRATI) ---
+    const novitaModal = document.getElementById("novita-modal");
+    const chkHideNovita = document.getElementById("chk-hide-novita");
+
+    function closeNovitaModal() {
+      if (chkHideNovita && chkHideNovita.checked) {
+        try { localStorage.setItem(NOVITA_HIDE_KEY, "1"); } catch {}
+      }
+      if (novitaModal) novitaModal.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    function maybeOpenNovitaModal() {
+      if (!novitaModal) return;
+      if (!isUserRegistered()) return;
+      if (localStorage.getItem(NOVITA_HIDE_KEY) === "1") return;
+      if (chkHideNovita) chkHideNovita.checked = false;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      novitaModal.classList.add("open");
+    }
+
+    document.getElementById("btn-close-novita")?.addEventListener("click", closeNovitaModal);
+    document.getElementById("btn-ok-novita")?.addEventListener("click", closeNovitaModal);
+    novitaModal?.addEventListener("click", (e) => {
+      if (e.target.id === "novita-modal") closeNovitaModal();
     });
 
     themeBtn.addEventListener("click", () => {
@@ -1531,10 +2106,12 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    selectTemplate("email");
     updateCounters();
     renderHistory();
-    syncProToggleUI();
+    syncWizardUI();
+    window.addEventListener("ciavia:cloud-synced", renderHistory);
+
+    setTimeout(maybeOpenNovitaModal, 450);
 
     if (window.CreaBuildQuota && window.CreaBuildQuota.syncWithServer) {
       window.CreaBuildQuota.syncWithServer().then(data => {
@@ -1542,7 +2119,7 @@
           proRemaining = data.proQuota.remaining;
           if (typeof data.proQuota.limit === "number") proLimit = data.proQuota.limit;
         }
-        syncProToggleUI();
+        syncWizardUI();
       }).catch(() => {});
     }
   </script>

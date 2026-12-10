@@ -852,7 +852,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_dieta_profile_v1",
     "ciavia_dieta_plan_v1",
     "ciavia_dieta_menu_v1",
-    "ciavia_sport_prefs_v1"
+    "ciavia_sport_prefs_v1",
+    "ciavia_scrittura_history_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
