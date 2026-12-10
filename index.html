@@ -1127,6 +1127,29 @@
       </div>
     </div>
   </div>
+  <div class="install-modal-backdrop" id="privacy-update-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" style="cursor:default;">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="privacy-modal-title">🛡️ Aggiornamento Privacy & Termini</h3>
+      </div>
+      <p style="margin:0; font-size:14px; color:var(--text); line-height:1.55;">
+        Abbiamo aggiornato l'<strong>Informativa Privacy, Cookie e i Termini d'Uso</strong> di CiavIA per includere tutti i nuovi moduli, il Cloud Sync e la trasparenza sull'Intelligenza Artificiale.
+      </p>
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">
+        Per continuare a usare il tuo account, leggi il documento aggiornato e conferma l'accettazione qui sotto:
+        <br />
+        <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline;">📄 Leggi Informativa Privacy, Cookie & Termini d'Uso</a>
+      </p>
+      <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; user-select:none; padding:10px 12px; border-radius:10px; background:var(--surface-subtle); border:1px solid var(--border);">
+        <input type="checkbox" id="chk-accept-privacy-update" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
+        <span>Ho letto e accetto la nuova Informativa Privacy, Cookie e i Termini d'Uso di CiavIA.</span>
+      </label>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-logout-privacy" type="button">Esci</button>
+        <button class="btn-modal-sec" id="btn-accept-privacy-update" type="button" disabled style="background:var(--primary); color:#fff; border-color:var(--primary); opacity:0.45; cursor:not-allowed;">Accetto e continuo</button>
+      </div>
+    </div>
+  </div>
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
@@ -1755,6 +1778,55 @@
     updateLocalBadges();
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     window.addEventListener("load", syncSupporterBanner);
+    // --- ACCETTAZIONE OBBLIGATORIA PRIVACY AGGIORNATA (UTENTI GIÀ REGISTRATI) ---
+    const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
+
+    function checkPrivacyUpdateModal() {
+      const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+      if (!isLogged) return;
+      if (localStorage.getItem(PRIVACY_VERSION_KEY) === "1") return;
+
+      const modal = document.getElementById("privacy-update-modal");
+      const chk = document.getElementById("chk-accept-privacy-update");
+      const btnAccept = document.getElementById("btn-accept-privacy-update");
+      const btnLogout = document.getElementById("btn-logout-privacy");
+      if (!modal || !chk || !btnAccept) return;
+
+      chk.checked = false;
+      btnAccept.disabled = true;
+      btnAccept.style.opacity = "0.45";
+      btnAccept.style.cursor = "not-allowed";
+
+      chk.onchange = () => {
+        btnAccept.disabled = !chk.checked;
+        btnAccept.style.opacity = chk.checked ? "1" : "0.45";
+        btnAccept.style.cursor = chk.checked ? "pointer" : "not-allowed";
+      };
+
+      btnAccept.onclick = () => {
+        if (!chk.checked) return;
+        try { localStorage.setItem(PRIVACY_VERSION_KEY, "1"); } catch {}
+        modal.classList.remove("open");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      };
+
+      if (btnLogout) {
+        btnLogout.onclick = () => {
+          if (window.CreaBuildQuota && typeof window.CreaBuildQuota.logout === "function") {
+            window.CreaBuildQuota.logout();
+          } else {
+            window.location.replace("benvenuto.html");
+          }
+        };
+      }
+
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      modal.classList.add("open");
+    }
+
+    window.addEventListener("load", checkPrivacyUpdateModal);
     window.addEventListener("load", syncTesterAccess);
   </script>
   <script src="quota.js"></script>
