@@ -1093,6 +1093,28 @@
       </div>
     </div>
   </div>
+  <div class="install-modal-backdrop" id="tester-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="tester-modal-title">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="tester-modal-title">🧪 Sei un Beta Tester di CiavIA!</h3>
+        <button class="btn-modal-sec" id="btn-close-tester-modal" type="button">✕</button>
+      </div>
+      <p style="margin:0; font-size:14px; color:var(--text); line-height:1.55;">
+        Il tuo account è stato selezionato per provare in anteprima le novità di <strong>CiavIA</strong> e aiutarci a migliorarla.
+      </p>
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">
+        Quando vuoi, clicca sull'icona verde <strong>🧪</strong> nella barra in alto per compilare il breve questionario e inviarci voti, segnalazioni o idee nuove.
+      </p>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none; padding-top:4px;">
+        <input type="checkbox" id="chk-hide-tester-notice" style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;" />
+        Non mostrare più questo messaggio
+      </label>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-ok-tester-modal" type="button">Ho capito</button>
+        <a href="tester.html" class="btn-modal-sec" id="btn-go-tester-modal" style="background:var(--primary); color:#fff; border-color:var(--primary); text-decoration:none;">🧪 Apri Area Tester</a>
+      </div>
+    </div>
+  </div>
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
@@ -1611,6 +1633,41 @@
         }
       } catch {}
     }
+    const TESTER_NOTICE_HIDE_KEY = "ciavia_hide_tester_notice_v1";
+
+    function closeTesterWelcomeModal() {
+      const modal = document.getElementById("tester-welcome-modal");
+      const chk = document.getElementById("chk-hide-tester-notice");
+      if (chk && chk.checked) {
+        try { localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1"); } catch {}
+      }
+      if (modal) modal.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    function openTesterWelcomeModal() {
+      const modal = document.getElementById("tester-welcome-modal");
+      if (!modal || document.querySelector(".install-modal-backdrop.open")) return;
+      const chk = document.getElementById("chk-hide-tester-notice");
+      if (chk) chk.checked = false;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("btn-close-tester-modal")?.addEventListener("click", closeTesterWelcomeModal);
+    document.getElementById("btn-ok-tester-modal")?.addEventListener("click", closeTesterWelcomeModal);
+    document.getElementById("btn-go-tester-modal")?.addEventListener("click", () => {
+      const chk = document.getElementById("chk-hide-tester-notice");
+      if (chk && chk.checked) {
+        try { localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1"); } catch {}
+      }
+    });
+    document.getElementById("tester-welcome-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "tester-welcome-modal") closeTesterWelcomeModal();
+    });
+
     async function syncTesterAccess() {
       const wrap = document.getElementById("tester-action-wrap");
       if (!wrap) return;
@@ -1621,7 +1678,12 @@
           : { "Content-Type": "application/json" };
         const res = await fetch(`${apiBase}/quota`, { headers });
         const data = await res.json().catch(() => ({}));
-        wrap.style.display = data?.user?.is_tester === true ? "inline-flex" : "none";
+        const isTester = data?.user?.is_tester === true;
+        wrap.style.display = isTester ? "inline-flex" : "none";
+
+        if (isTester && localStorage.getItem(TESTER_NOTICE_HIDE_KEY) !== "1") {
+          setTimeout(openTesterWelcomeModal, 500);
+        }
       } catch {}
     }
     themeBtn.addEventListener("click", () => {

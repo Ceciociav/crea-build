@@ -992,7 +992,24 @@
           <button class="btn-secondary" id="btn-reset-tutorials" type="button">🔄 Ripristina tutti i tutorial</button>
         </div>
       </div>
+      <div class="card" id="card-tester-settings" style="display:none;">
+        <h2>🧪 Programma Beta Tester</h2>
+        <p class="card-desc">Il tuo account è abilitato come Beta Tester. Scegli se mostrare il promemoria automatico all'apertura della Home.</p>
 
+        <div class="storage-grid" style="grid-template-columns: 1fr;">
+          <div class="storage-item">
+            <label for="toggle-tester-notice" class="storage-info" style="cursor:pointer;">
+              <span class="storage-name">Mostra avviso Beta Tester all'avvio</span>
+              <span class="storage-meta" id="stat-tester-notice">Attivo (verrà mostrato al prossimo accesso in Home)</span>
+            </label>
+            <input type="checkbox" id="toggle-tester-notice" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn-secondary" href="tester.html">🧪 Apri Area Tester</a>
+        </div>
+      </div>
       <div class="card">
         <h2>💾 Dati locali & Archivi Cloud (0 token)</h2>
         <p class="card-desc">
@@ -1263,7 +1280,62 @@
 
     syncTutorialToggleUI();
 
+    // --- FLAG AVVISO BETA TESTER (SOLO UTENTI CON is_tester = true) ---
+    const TESTER_NOTICE_HIDE_KEY = "ciavia_hide_tester_notice_v1";
+    const cardTesterSettings = document.getElementById("card-tester-settings");
+    const toggleTesterNoticeEl = document.getElementById("toggle-tester-notice");
+    const statTesterNoticeEl = document.getElementById("stat-tester-notice");
 
+    function syncTesterNoticeUI() {
+      if (!toggleTesterNoticeEl) return;
+      const isVisible = localStorage.getItem(TESTER_NOTICE_HIDE_KEY) !== "1";
+      toggleTesterNoticeEl.checked = isVisible;
+      if (statTesterNoticeEl) {
+        statTesterNoticeEl.textContent = isVisible
+          ? "Attivo (verrà mostrato al prossimo accesso in Home)"
+          : "Disattivato (nascosto all'avvio in Home)";
+      }
+    }
+
+    if (toggleTesterNoticeEl) {
+      toggleTesterNoticeEl.addEventListener("change", () => {
+        const showOnStart = toggleTesterNoticeEl.checked;
+        try {
+          if (showOnStart) {
+            localStorage.removeItem(TESTER_NOTICE_HIDE_KEY);
+          } else {
+            localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1");
+          }
+        } catch {}
+        syncTesterNoticeUI();
+        showNotice(
+          showOnStart
+            ? "✅ Avviso Beta Tester riattivato: verrà mostrato al prossimo accesso in Home."
+            : "🔕 Avviso Beta Tester disattivato all'avvio.",
+          "ok"
+        );
+      });
+    }
+
+    async function initTesterSettingsCard() {
+      if (!cardTesterSettings) return;
+      const cachedUser = safeParse("creabuild_user_v1");
+      if (cachedUser && cachedUser.is_tester === true) {
+        cardTesterSettings.style.display = "";
+        syncTesterNoticeUI();
+      }
+      try {
+        const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+        const res = await fetch(`${apiBase}/quota`, { headers });
+        const data = await res.json().catch(() => ({}));
+        const isTester = data?.user?.is_tester === true;
+        cardTesterSettings.style.display = isTester ? "" : "none";
+        if (isTester) syncTesterNoticeUI();
+      } catch {}
+    }
     // --- STATO RETE ---
     function updateNetworkStatus() {
       if (navigator.onLine) {
@@ -1649,6 +1721,7 @@ showNotice(data.messaggio || "✅ Segnalazione inviata con successo!", "ok");
     prefillUserSupport();
     refreshStorageStats();
     window.addEventListener("load", syncSupporterBanner);
+    window.addEventListener("load", initTesterSettingsCard);
 
     renderActiveTicketBanner();
   </script>
