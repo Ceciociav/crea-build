@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiavIA — Ricambi Auto & Moto</title>
+  <title>Ricambi Auto & Moto — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
@@ -17,17 +19,9 @@
       --muted: #5f6c84;
       --surface-subtle: #f8fafc;
       --surface-hover: #f1f5f9;
-      --th-bg: #fafbfe;
-      --row-hover: #fcfdff;
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --build-btn: #0d9488;
-      --build-btn-hover: #0f766e;
-      --autodoc-bg: #f97316;
-      --autodoc-hover: #ea580c;
-      --amazon-bg: #f59e0b;
-      --amazon-hover: #d97706;
       --purple-bg: #f3e8ff;
       --purple-text: #7e22ce;
       --blue-bg: #e0f2fe;
@@ -50,17 +44,9 @@
       --muted: #94a3b8;
       --surface-subtle: #0f172a;
       --surface-hover: #273549;
-      --th-bg: #162032;
-      --row-hover: #243247;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
       --primary-soft: rgba(79, 107, 255, 0.16);
-      --build-btn: #14b8a6;
-      --build-btn-hover: #0d9488;
-      --autodoc-bg: #f97316;
-      --autodoc-hover: #ea580c;
-      --amazon-bg: #f59e0b;
-      --amazon-hover: #d97706;
       --purple-bg: rgba(126, 34, 206, 0.25);
       --purple-text: #d8b4fe;
       --blue-bg: rgba(3, 105, 161, 0.25);
@@ -87,11 +73,11 @@
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* TESTATA COMPATTA UNIFORME */
@@ -211,8 +197,7 @@
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .tool-btn:hover,
-    .tool-btn:focus-visible {
+    .tool-btn:hover, .tool-btn:focus-visible {
       transform: translateY(-1px);
       background: var(--surface-hover);
       border-color: var(--primary);
@@ -251,160 +236,98 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
       display: none;
     }
-
-    
+    .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
+    .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 22px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
 
-    
-
-    /* GARAGE INTELLIGENTE RICHIUDIBILE */
-    .garage-card {
+    /* 1. GARAGE COMPATTO (SI RIMPICCIOLISCE AUTOMATICAMENTE) */
+    .garage-bar {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
+      border-radius: 15px;
+      padding: 12px 15px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .garage-compact-bar {
+    .garage-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .garage-compact-left {
+    .garage-active-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       min-width: 0;
     }
 
-    .garage-active-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .garage-active-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--text);
     }
 
-    .garage-store-tag {
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 4px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .garage-compact-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .garage-expanded-panel {
+    .garage-panel {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-
-    .garage-expanded-panel.open {
-      display: flex;
-    }
-
-    .garage-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .vehicle-pills {
-      display: inline-flex;
-      gap: 6px;
-      background: var(--surface-subtle);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .vehicle-pill {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .vehicle-pill.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .garage-panel.open { display: flex; }
 
     .garage-list {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .garage-chip {
-      display: inline-flex;
+    .garage-item {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface-subtle);
-      color: var(--text);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      transition: 0.15s ease;
     }
-
-    .garage-chip:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .garage-chip.active {
+    .garage-item:hover { border-color: var(--primary); }
+    .garage-item.active {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
 
-    .garage-chip-main {
+    .garage-item-main {
       display: flex;
       flex-direction: column;
-      text-align: left;
       gap: 2px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .garage-chip-name {
+    .garage-item-name {
       font-size: 14px;
       font-weight: 800;
       display: flex;
@@ -413,209 +336,68 @@
       flex-wrap: wrap;
     }
 
-    .garage-chip-meta {
+    .garage-item-meta {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .garage-chip-actions {
+    .garage-item-actions {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-left: 4px;
-    }
-
-    .garage-mini-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 4px 6px;
+      justify-content: center;
       font-size: 13px;
       cursor: pointer;
+      touch-action: manipulation;
     }
-
-    .garage-mini-btn:hover {
-      background: var(--card);
-      border-color: var(--border);
-      color: var(--text);
-    }
+    .icon-mini:hover { border-color: var(--primary); background: var(--surface-hover); }
 
     .garage-form {
       display: none;
-      padding-top: 12px;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
     }
+    .garage-form.open { display: flex; }
 
-    .garage-form.open {
-      display: block;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .garage-form-grid {
+    .grid-search {
       display: grid;
-      grid-template-columns: 150px 1.4fr 100px 1.2fr;
-      gap: 12px;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
       align-items: end;
-    }
-
-    @media (max-width: 900px) {
-      .garage-form-grid { grid-template-columns: 1fr; }
-    }
-
-    /* BARRA COMPATTA A 3 MODALITA' (CON RIDUZIONE AUTOMATICA DI QUELLE NON IN USO) */
-    .mode-bar-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .mode-switcher {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-    }
-
-    .mode-tab {
-      flex: 1;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .mode-tab:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .mode-tab.active {
-      flex: 1.55;
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
-    }
-
-    .mode-tab-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .mode-tab-sub {
-      font-size: 11.5px;
-      opacity: 0.9;
-      display: none;
-    }
-
-    .mode-tab.active .mode-tab-sub {
-      display: block;
-    }
-
-    @media (max-width: 640px) {
-      .mode-switcher {
-        gap: 6px;
-        padding: 5px;
-      }
-      .mode-tab {
-        padding: 9px 6px;
-      }
-      .mode-tab-title {
-        font-size: 12.5px;
-      }
-      .mode-tab-sub {
-        font-size: 10.5px;
-      }
-    }
-
-    .macro-section { display: none; flex-direction: column; gap: 16px; }
-    .macro-section.active { display: flex; }
-
-    /* SUB-SWITCHER RICERCA SINGOLA VS INTERVENTO */
-    .search-scope-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .scope-pill {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .scope-pill:hover { border-color: var(--primary); }
-    .scope-pill.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .form-grid-single {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 130px;
-      gap: 14px;
-      align-items: end;
-    }
-
-    .form-grid-task {
-      display: grid;
-      grid-template-columns: 1.2fr 1.2fr 130px;
-      gap: 14px;
-      align-items: end;
-    }
-
-    .form-grid-free {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 14px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .form-grid-single,
-      .form-grid-task,
-      .form-grid-free { grid-template-columns: 1fr; }
     }
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .field input, .field select, .field textarea {
+    .field input, .field select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
@@ -624,247 +406,100 @@
       color: var(--text);
       outline: none;
     }
-
-    .field textarea {
-      resize: vertical;
-      min-height: 84px;
-      line-height: 1.45;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
+    .field input:focus, .field select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
+    /* 2. DUE SOLE SCHEDE: RICAMBI / SCADENZE */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
-      touch-action: manipulation;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
-    .btn-build {
-      background: var(--build-btn);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-    .btn-build:hover { background: var(--build-btn-hover); }
-
-    .btn-autodoc {
-      background: var(--autodoc-bg);
-      color: #ffffff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-    .btn-autodoc:hover {
-      background: var(--autodoc-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 13px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-    .btn-secondary:hover { background: var(--surface-hover); }
-
-    .btn-wa-local {
-      background: #25d366;
-      color: #ffffff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-    .btn-wa-local:hover { background: #1ebe5d; }
-
-    /* ICONA INFO */
-    .action-with-info {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      position: relative;
-    }
-
-    .info-badge-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .info-badge-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: help;
-      padding: 0;
-    }
-
-    .info-popover {
-      position: absolute;
-      bottom: calc(100% + 10px);
-      right: 0;
-      width: 295px;
-      max-width: 82vw;
-      background: var(--text);
-      color: var(--card);
-      font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.45;
-      padding: 10px 13px;
-      border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(4px);
-      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
-      z-index: 140;
-      pointer-events: none;
-      text-align: left;
-    }
-
-    .info-badge-wrap:hover .info-popover,
-    .info-badge-wrap:focus-within .info-popover,
-    .info-badge-wrap.open .info-popover {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .bottom-action-bar {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
+      border-radius: 14px;
+      padding: 5px;
       box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-panel.active { display: flex; }
+
+    /* RICAMBI SALVATI (COLLASSABILE) */
+    .saved-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .bottom-action-label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .bottom-action-buttons {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .summary-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-    .summary-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .summary-value { font-size: 23px; font-weight: 800; }
-    .summary-sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
-
-    .advice-card {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 16px 18px;
+    .saved-body {
       display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
-    .advice-card-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-    .advice-card-body {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-line;
-    }
+    .saved-body.open { display: flex; }
 
-    .badge {
-      display: inline-block;
+    .count-tag {
       font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 8px;
       border-radius: 8px;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
     .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
     .badge-oem { background: var(--blue-bg); color: var(--blue-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -872,367 +507,194 @@
     .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
     .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
 
-    .table-wrap {
+    /* PULSANTI */
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    /* CONSIGLIO / NOTA TECNICA */
+    .advice-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-line;
+      display: none;
+    }
+
+    /* SCHEDE RICAMBI (NIENTE TABELLE LARGHE) */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .parts-grid:empty { display: none; }
+
+    .part-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-
-    table { width: 100%; border-collapse: collapse; min-width: 920px; }
-    th {
-      text-align: left;
-      padding: 13px 15px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      background: var(--th-bg);
-      border-bottom: 1px solid var(--border);
-    }
-    td {
+      border-radius: 15px;
       padding: 14px 15px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-      font-size: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: var(--row-hover); }
 
-    .store-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-store {
-      background: var(--primary-soft);
+    .part-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-price {
+      font-size: 16px;
+      font-weight: 900;
       color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .part-title {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .part-note {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .btn-store:hover { background: var(--surface-hover); border-color: var(--primary); }
-
-    .btn-store.autodoc {
-      background: rgba(249, 115, 22, 0.12);
-      color: #ea580c;
-      border-color: rgba(249, 115, 22, 0.35);
-    }
-    body.dark-theme .btn-store.autodoc { color: #fb923c; }
-    .btn-store.autodoc:hover { background: rgba(249, 115, 22, 0.22); border-color: #f97316; }
-
-    .btn-store.amazon {
-      background: rgba(245, 158, 11, 0.14);
-      color: #b45309;
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-    body.dark-theme .btn-store.amazon { color: #fbbf24; }
-    .btn-store.amazon:hover { background: rgba(245, 158, 11, 0.25); border-color: #f59e0b; }
-
-    /* WIZARD A FISARMONICA */
-    .wizard-list { display: flex; flex-direction: column; gap: 12px; }
-
-    .wizard-step {
-      background: var(--card);
+      padding: 6px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .wizard-step.active {
-      border: 2px solid var(--build-btn);
-      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.14);
-    }
-    .wizard-step.completed { border-left: 5px solid var(--green-text); }
-
-    .step-header {
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      background: var(--card);
-      cursor: pointer;
-    }
-    .step-header:hover { background: var(--surface-subtle); }
-
-    .step-header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13.5px;
-      font-weight: 800;
-      background: var(--surface-hover);
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .wizard-step.active .step-num { background: var(--build-btn); color: #fff; }
-    .wizard-step.completed .step-num { background: var(--green-text); color: #fff; }
-
-    .step-title { font-size: 15.5px; font-weight: 800; margin-bottom: 2px; }
-    .step-chosen-summary { font-size: 13px; font-weight: 700; color: var(--primary); }
-
-    .step-header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .step-chevron { font-size: 16px; color: var(--muted); margin-left: 4px; user-select: none; }
-
-    .step-body {
-      padding: 18px 20px 20px 20px;
-      border-top: 1px solid var(--border);
       background: var(--surface-subtle);
-    }
-
-    .manual-step-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 90px 120px;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 820px) {
-      .manual-step-grid { grid-template-columns: 1fr; }
-    }
-
-    .preset-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .preset-chip {
-      background: var(--card);
-      border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .preset-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
-
-    .step-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* FINESTRE MODALI (IOS / MOBILE SAFE, SENZA TRANSFORM) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: max(48px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) 14px;
-      z-index: 99999;
-      cursor: pointer;
-      overscroll-behavior: contain;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 780px;
-      max-height: 78vh;
-      max-height: 78dvh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      position: relative;
-      cursor: default;
-      overflow: hidden;
-    }
-
-    .modal-header {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      flex-shrink: 0;
-    }
-    .modal-header h2 { margin: 0; font-size: 18px; line-height: 1.3; }
-
-    .modal-close-btn {
-      flex-shrink: 0;
-      white-space: nowrap;
-      min-width: 92px;
-      min-height: 42px;
-      padding: 8px 14px;
-      font-size: 14px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
       touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      position: relative;
-      z-index: 10;
+      transition: 0.15s;
+    }
+    .act-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .act-btn.autodoc {
+      background: rgba(249, 115, 22, 0.13);
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #ea580c;
+    }
+    body.dark-theme .act-btn.autodoc { color: #fb923c; }
+
+    .act-btn.amazon {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #b45309;
+    }
+    body.dark-theme .act-btn.amazon { color: #fbbf24; }
+
+    .act-btn.wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #15803d;
+    }
+    body.dark-theme .act-btn.wa { color: #4ade80; }
+
+    .act-btn.saved {
+      background: var(--amber-bg);
+      border-color: transparent;
+      color: var(--amber-text);
     }
 
-    .modal-subbar {
-      padding: 10px 20px;
-      background: var(--primary-soft);
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
+    /* AGENDA SCADENZE */
+    .agenda-item {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .modal-body {
-      padding: 16px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      flex-wrap: wrap;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
-    }
-
-    .summary-row.checked { opacity: 0.62; background: var(--green-bg); }
-    .summary-row.checked .summary-item-title { text-decoration: line-through; }
-
-    .summary-check-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .summary-check-label input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
-      accent-color: var(--build-btn);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .summary-row-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      border-radius: 0 0 18px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
+      border-radius: 13px;
       background: var(--card);
-    }
-
-    .modal-footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       flex-wrap: wrap;
     }
 
-    /* LIBRETTO & SCADENZE */
-    .libretto-box-section {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+    .agenda-footer {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .libretto-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .libretto-entry-grid {
-      display: grid;
-      grid-template-columns: 150px 1.4fr 145px 105px;
-      gap: 10px;
-      align-items: end;
-    }
-
-    @media (max-width: 760px) {
-      .libretto-meta-grid,
-      .libretto-entry-grid { grid-template-columns: 1fr; }
-    }
-
-    .libretto-item-row {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card);
+      gap: 10px;
       flex-wrap: wrap;
+      padding-top: 6px;
     }
 
-    .status-msg { padding: 22px; text-align: center; color: var(--muted); font-size: 14.5px; }
-  @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
+    .empty-msg {
+      text-align: center;
+      padding: 20px 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-search, .parts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
@@ -1243,6 +705,7 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .card { padding: 14px; }
     }
   </style>
 </head>
@@ -1250,10 +713,10 @@
   <div class="container">
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CiavIA" />
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo Ricambi Auto e Moto" />
         <div class="brand-text">
-          <h1>🏍️ Ricambi Auto & Moto</h1>
-          <p class="brand-tagline">Garage, Libretto & Scadenze e ricerca ricambi su Autodoc e Amazon.</p>
+          <h1>🏍️ Garage & Ricambi</h1>
+          <p class="brand-tagline">I tuoi mezzi, le scadenze e i ricambi compatibili.</p>
         </div>
       </div>
 
@@ -1281,7 +744,7 @@
           </div>
 
           <div class="tool-action">
-            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home" aria-describedby="tip-home">
+            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
               <span>🏠</span>
             </a>
             <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
@@ -1292,637 +755,177 @@
 
     <div class="notice" id="notice-box"></div>
 
-    
-
-    <!-- IL MIO GARAGE (COMPATTO QUANDO ATTIVO, ESPANDIBILE CON UN CLIC) -->
-    <section class="garage-card" id="garage-card" aria-label="Il Mio Garage">
-      <div class="garage-compact-bar" id="garage-compact-bar">
-        <div class="garage-compact-left">
-          <span class="garage-active-pill" id="garage-compact-info">🚘 Nessun veicolo selezionato</span>
-          <span class="garage-store-tag" id="vehicle-domain-hint">moto.auto-doc.it</span>
-          <span id="garage-compact-alerts"></span>
+    <!-- 1. IL MIO GARAGE (COMPATTO QUANDO HAI UN MEZZO ATTIVO) -->
+    <section class="garage-bar" aria-label="Il Mio Garage">
+      <div class="garage-head">
+        <div class="garage-active-info">
+          <span class="garage-active-title" id="garage-active-title">🚘 Nessun mezzo nel Garage</span>
+          <span id="garage-active-alerts"></span>
         </div>
-        <div class="garage-compact-actions">
-          <button class="btn-build" id="btn-open-libretto-compact" type="button" style="display:none;">📒 Libretto & Scadenze</button>
-          <button class="btn-secondary" id="btn-toggle-garage-expand" type="button">🚘 Gestisci Garage ▾</button>
-        </div>
+        <button class="btn-secondary" id="btn-toggle-garage" type="button">Apri Garage ▾</button>
       </div>
 
-      <div class="garage-expanded-panel" id="garage-expanded-panel">
-        <div class="garage-top-row">
-          <div class="vehicle-pills" role="group" aria-label="Tipo veicolo attivo">
-            <button class="vehicle-pill active" id="pill-moto" type="button">🏍️ Moto</button>
-            <button class="vehicle-pill" id="pill-auto" type="button">🚗 Auto</button>
-          </div>
-          <button class="btn-build" id="btn-toggle-garage-form" type="button">➕ Aggiungi veicolo</button>
-        </div>
-
+      <div class="garage-panel" id="garage-panel">
         <div class="garage-list" id="garage-list"></div>
 
+        <div>
+          <button class="btn-secondary" id="btn-show-add-vehicle" type="button">➕ Aggiungi mezzo</button>
+        </div>
+
         <div class="garage-form" id="garage-form">
-          <div class="garage-form-grid">
+          <div class="grid-2">
             <div class="field">
-              <label for="garage-type">Tipo Veicolo</label>
-              <select id="garage-type">
+              <label for="veh-type">Tipo</label>
+              <select id="veh-type">
                 <option value="moto">🏍️ Moto / Scooter</option>
                 <option value="auto">🚗 Auto</option>
               </select>
             </div>
             <div class="field">
-              <label for="garage-model">Marca e Modello</label>
-              <input type="text" id="garage-model" placeholder="Es. Yamaha MT-07 oppure Fiat Panda 1.2 69CV" />
-            </div>
-            <div class="field">
-              <label for="garage-year">Anno</label>
-              <input type="text" id="garage-year" placeholder="Es. 2021" maxlength="10" />
-            </div>
-            <div class="field">
-              <label for="garage-details">Allestimento / Note tecniche</label>
-              <input type="text" id="garage-details" placeholder="Es. Con ABS, cerchi 17, codice motore..." />
+              <label for="veh-year">Anno</label>
+              <input type="text" id="veh-year" placeholder="Es. 2021" maxlength="10" />
             </div>
           </div>
-          <div class="btn-row" style="margin-top:12px;">
-            <button class="btn-primary" id="btn-save-vehicle" type="button">💾 Salva nel Garage</button>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="veh-model">Marca e Modello</label>
+              <input type="text" id="veh-model" placeholder="Es. Yamaha MT-07 / Fiat Panda 1.2" />
+            </div>
+            <div class="field">
+              <label for="veh-details">Note (opzionale)</label>
+              <input type="text" id="veh-details" placeholder="Es. ABS, 69CV, cilindrata..." />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" id="btn-save-vehicle" type="button" style="width:auto; padding:10px 18px;">💾 Salva mezzo</button>
             <button class="btn-secondary" id="btn-cancel-vehicle" type="button">Annulla</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BARRA COMPATTA 3 MODALITA' (LE NON SELEZIONATE RESTANO RIDOTTE) -->
-    <div class="mode-bar-wrap">
-      <div class="mode-switcher" id="mode-switcher" role="tablist" aria-label="Modalità ricerca ricambi">
-        <button class="mode-tab active" id="tab-guided" type="button" role="tab" aria-selected="true">
-          <span class="mode-tab-title">🤖 Guidata</span>
-          <span class="mode-tab-sub">Pezzo o tagliando (1 Token)</span>
-        </button>
-
-        <button class="mode-tab" id="tab-manual" type="button" role="tab" aria-selected="false">
-          <span class="mode-tab-title">🛠️ Manuale</span>
-          <span class="mode-tab-sub">Lista 9 step (0 Token)</span>
-        </button>
-
-        <button class="mode-tab" id="tab-free" type="button" role="tab" aria-selected="false">
-          <span class="mode-tab-title">✨ Ricerca Libera</span>
-          <span class="mode-tab-sub">Richieste particolari (1 Token)</span>
-        </button>
-      </div>
+    <!-- 2. DUE SOLE SCHEDE: RICAMBI / SCADENZE -->
+    <div class="tabs-bar" role="tablist" aria-label="Sezioni veicolo">
+      <button class="tab-btn active" id="tab-parts" type="button" role="tab" aria-selected="true">🔍 Ricambi</button>
+      <button class="tab-btn" id="tab-agenda" type="button" role="tab" aria-selected="false">
+        <span>📅 Scadenze</span>
+        <span id="tab-agenda-badge"></span>
+      </button>
     </div>
 
-    <!-- MACRO-SEZIONE 1: RICERCA GUIDATA (GEMINI) -->
-    <section class="macro-section active" id="section-guided">
-      <div class="card">
-        <div class="search-scope-bar" role="group" aria-label="Tipo di ricerca">
-          <button class="scope-pill active" id="scope-single" type="button">🔍 Ricambio Singolo / Pezzo Specifico</button>
-          <button class="scope-pill" id="scope-task" type="button">🧰 Intervento Completo / Tagliando</button>
+    <!-- SCHEDA A: CERCA & SALVA RICAMBI -->
+    <section class="tab-panel active" id="panel-parts">
+      <div class="saved-card" id="saved-parts-card">
+        <div class="saved-head">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:14px; font-weight:800;">⭐ Ricambi salvati</span>
+            <span class="count-tag" id="saved-parts-count">0</span>
+          </div>
+          <button class="btn-secondary" id="btn-toggle-saved-parts" type="button">Apri ▾</button>
         </div>
-
-        <div class="field" style="margin-bottom:14px;">
-          <label for="guided-vehicle">Veicolo di Riferimento (compilato dal Garage o modificabile)</label>
-          <input type="text" id="guided-vehicle" placeholder="Seleziona un veicolo dal Garage sopra oppure scrivi es. Yamaha MT-07 2021 (con ABS)" />
-        </div>
-
-        <!-- PEZZO SINGOLO -->
-        <div id="box-scope-single" class="form-grid-single">
-          <div class="field">
-            <label for="guided-part-query">Quale ricambio stai cercando?</label>
-            <input type="text" id="guided-part-query" placeholder="Es. Specchietto retrovisore destro, disco freno anteriore, guarnizione carter..." />
-          </div>
-          <div class="field">
-            <label for="guided-prefs-single">Preferenze / Posizione</label>
-            <input type="text" id="guided-prefs-single" placeholder="Es. Lato guida, originale o equivalente" />
-          </div>
-          <div class="field">
-            <label for="guided-budget-single">Budget (€)</label>
-            <input type="number" id="guided-budget-single" value="120" min="10" max="5000" step="10" />
-          </div>
-        </div>
-
-        <!-- INTERVENTO COMPLETO -->
-        <div id="box-scope-task" class="form-grid-task" style="display:none;">
-          <div class="field">
-            <label for="guided-task">Tipo di Intervento</label>
-            <select id="guided-task">
-              <option value="Tagliando completo (olio, filtro olio, filtro aria, candele)" selected>Tagliando completo</option>
-              <option value="Impianto frenante (pastiglie anteriori e posteriori, liquido freni)">Impianto frenante</option>
-              <option value="Trasmissione / Catena / Corona / Pignone o Frizione">Trasmissione / Frizione</option>
-              <option value="Accensione e Batteria (candele, bobine, batteria)">Accensione & Batteria</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="guided-prefs-task">Marchio preferito o note</label>
-            <input type="text" id="guided-prefs-task" value="Ricambi di prima qualità (es. Motul, Brembo, NGK, Hiflofiltro)" />
-          </div>
-          <div class="field">
-            <label for="guided-budget-task">Budget (€)</label>
-            <input type="number" id="guided-budget-task" value="150" min="20" max="5000" step="10" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-primary" id="btn-generate-parts" type="button">⚡ Trova Ricambi Compatibili (1 Token)</button>
-          <button class="btn-secondary" id="btn-copy-guided" type="button">📋 Copia lista</button>
-          <button class="btn-secondary" id="btn-reset-guided" type="button">↻ Azzera</button>
-        </div>
+        <div class="saved-body" id="saved-parts-body"></div>
       </div>
 
-      <div class="summary-grid" id="guided-summary" style="display: none;">
-        <div class="summary-card">
-          <div class="summary-label">Totale Stimato</div>
-          <div class="summary-value" id="guided-total">0,00 €</div>
-          <div class="summary-sub" id="guided-title-display">Ricerca completata</div>
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="grid-search">
+          <div class="field">
+            <label for="part-query">Cosa ti serve per questo mezzo?</label>
+            <input type="text" id="part-query" placeholder="Es. Pastiglie freno, olio + filtro, specchietto destro..." />
+          </div>
+          <div class="field">
+            <label for="part-budget">Budget € (opz.)</label>
+            <input type="number" id="part-budget" value="150" min="10" max="10000" step="10" />
+          </div>
         </div>
-        <div class="summary-card">
-          <div class="summary-label">Confronto Budget</div>
-          <div class="summary-value" id="guided-budget-diff">—</div>
-          <div class="summary-sub" id="guided-budget-badge"></div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Misure & Compatibilità</div>
-          <div class="summary-sub" id="guided-compat" style="margin-top:0; font-size:14px; color:var(--text);">—</div>
-        </div>
+        <button class="btn-primary" id="btn-search-parts" type="button">🔍 Cerca ricambi (1 token)</button>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Ricambio</th>
-              <th>Modello Consigliato</th>
-              <th>Codice Ricambio</th>
-              <th>Q.tà</th>
-              <th>Prezzo Previsto</th>
-              <th>Apri Store</th>
-              <th>Note Compatibilità</th>
-            </tr>
-          </thead>
-          <tbody id="guided-tbody">
-            <tr><td colspan="7" class="status-msg">Scegli un veicolo dal <strong>Garage</strong>, scrivi il ricambio che cerchi e clicca su <strong>Trova Ricambi Compatibili (1 Token)</strong>.</td></tr>
-          </tbody>
-        </table>
+      <div class="advice-box" id="parts-advice"></div>
+      <div class="parts-grid" id="parts-results"></div>
+    </section>
+
+    <!-- SCHEDA B: AGENDA SCADENZE DEL MEZZO -->
+    <section class="tab-panel" id="panel-agenda">
+      <div class="card" id="agenda-no-vehicle" style="display:none; text-align:center; color:var(--muted); font-size:13.5px;">
+        Aggiungi prima un mezzo nel <strong>Garage</strong> qui sopra per gestire le sue scadenze.
       </div>
 
-      <div class="bottom-action-bar" id="guided-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Risultati pronti: apri la checklist o condividi su WhatsApp</span>
-        <div class="bottom-action-buttons">
-          <div class="action-with-info">
-            <button class="btn-autodoc" id="btn-open-summary-guided" type="button">👁️ Riepilogo & Checklist</button>
-            <div class="info-badge-wrap">
-              <button class="info-badge-btn" type="button" aria-label="Informazioni ricerca Autodoc">ℹ️</button>
-              <div class="info-popover" role="tooltip">
-                Dal Riepilogo puoi aprire ogni ricambio già filtrato sul codice esatto, spuntarlo man mano che lo aggiungi al carrello oppure inviare tutta la lista su WhatsApp.
+      <div id="agenda-content" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- STATO RAPIDO KM / TAGLIANDO -->
+        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="agenda-km">🛣️ Km attuali</label>
+              <input type="text" id="agenda-km" placeholder="Es. 38.400 km" />
+            </div>
+            <div class="field">
+              <label for="agenda-last-service">🔧 Ultimo tagliando</label>
+              <input type="text" id="agenda-last-service" placeholder="Es. 10/2026 a 35.000 km" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary" id="btn-save-meta" type="button">💾 Salva km</button>
+            <button class="btn-secondary" id="btn-toggle-add-agenda" type="button" style="border-color:var(--primary); color:var(--primary);">➕ Nuova scadenza / spesa</button>
+          </div>
+
+          <!-- FORM AGGIUNTA SCADENZA (A SCOMPARSA) -->
+          <div class="garage-form" id="agenda-form">
+            <div class="grid-2">
+              <div class="field">
+                <label for="agenda-type">Tipo</label>
+                <select id="agenda-type">
+                  <option value="Bollo">🧾 Bollo</option>
+                  <option value="Assicurazione">🛡️ Assicurazione</option>
+                  <option value="Revisione">🔎 Revisione</option>
+                  <option value="Tagliando">🔧 Tagliando</option>
+                  <option value="Gomme">🛞 Gomme</option>
+                  <option value="Riparazione">🛠️ Riparazione</option>
+                  <option value="Nota">📝 Altro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="agenda-date">Data scadenza (opz.)</label>
+                <input type="date" id="agenda-date" />
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MACRO-SEZIONE 2: WIZARD MANUALE A 9 STEP (0 TOKEN) -->
-    <section class="macro-section" id="section-manual">
-      <div class="summary-grid">
-        <div class="summary-card">
-          <div class="summary-label">Totale Lista Manuale</div>
-          <div class="summary-value" id="manual-total">0,00 €</div>
-          <div class="summary-sub" id="manual-progress">0 / 9 voci compilate</div>
-        </div>
-
-        <div class="summary-card">
-          <div class="summary-label">Veicolo di Riferimento</div>
-          <input type="text" id="manual-vehicle-name" placeholder="Es. Yamaha MT-07 2021" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-weight:700; font-size:14px;" />
-          <div class="summary-sub" id="manual-budget-status" style="margin-top:8px;">Compila gli step qui sotto (inclusi Tappezzeria & Accessori)</div>
-        </div>
-
-        <div class="summary-card">
-          <div class="summary-label">Budget (€) & Azioni</div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <input type="number" id="manual-budget" value="150" min="10" step="10" style="width:95px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-weight:700;" />
-            <button class="btn-build" id="btn-save-manual" type="button">💾 Salva</button>
-            <button class="btn-secondary" id="btn-copy-manual" type="button">📋 Copia</button>
-            <button class="btn-secondary" id="btn-reset-manual" type="button">↻ Azzera</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="wizard-list" id="wizard-list"></div>
-
-      <div class="bottom-action-bar" id="manual-bottom-bar">
-        <span class="bottom-action-label" id="manual-bottom-status">Apri il Riepilogo con checklist per cercare ogni voce su Autodoc o Amazon:</span>
-        <div class="bottom-action-buttons">
-          <div class="action-with-info">
-            <button class="btn-autodoc" id="btn-open-summary-manual" type="button">👁️ Riepilogo & Checklist</button>
-            <div class="info-badge-wrap">
-              <button class="info-badge-btn" type="button" aria-label="Informazioni lista manuale">ℹ️</button>
-              <div class="info-popover" role="tooltip">
-                La lista manuale non consuma token: puoi compilare tagliando, tappezzeria e accessori, aprire i link diretti e condividere su WhatsApp.
+            <div class="grid-2">
+              <div class="field">
+                <label for="agenda-desc">Nota / Descrizione</label>
+                <input type="text" id="agenda-desc" placeholder="Es. Polizza annuale, Cambio olio..." />
+              </div>
+              <div class="field">
+                <label for="agenda-cost">Costo € (opz.)</label>
+                <input type="number" id="agenda-cost" min="0" step="0.5" placeholder="0" />
               </div>
             </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-primary" id="btn-add-agenda" type="button" style="width:auto; padding:10px 18px;">➕ Aggiungi</button>
+              <button class="btn-secondary" id="btn-cancel-agenda" type="button">Annulla</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="agenda-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="agenda-footer" id="agenda-footer" style="display:none;">
+          <div style="font-size:13.5px; font-weight:800;">
+            Totale spese: <span id="agenda-total" style="color:var(--primary);">0,00 €</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="act-btn" id="btn-copy-agenda" type="button">📋 Copia</button>
+            <button class="act-btn wa" id="btn-wa-agenda" type="button">💬 WhatsApp</button>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- MACRO-SEZIONE 3: RICERCA LIBERA (1 TOKEN) -->
-    <section class="macro-section" id="section-free">
-      <div class="card">
-        <div class="field" style="margin-bottom:14px;">
-          <label for="free-vehicle">Veicolo di Riferimento (dal Garage o inserimento rapido)</label>
-          <input type="text" id="free-vehicle" placeholder="Es. Fiat Panda 1.2 2016 oppure Yamaha MT-07 2021" />
-        </div>
-
-        <div class="form-grid-free">
-          <div class="field">
-            <label for="free-prompt">Chiedi qualsiasi cosa particolare per il tuo veicolo</label>
-            <textarea id="free-prompt" placeholder="Es. Cerco coprisedili su misura e tappetini 3D resistenti all'acqua — oppure: Voglio montare bauletto, piastra e presa USB da manubrio — oppure: Sento un cigolio all'anteriore sui dossi, cosa controllare e quali pezzi servono?"></textarea>
-          </div>
-          <div class="field">
-            <label for="free-budget">Budget (€)</label>
-            <input type="number" id="free-budget" value="200" min="10" max="10000" step="10" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-primary" id="btn-generate-free" type="button">✨ Chiedi all'IA per il mio veicolo (1 Token)</button>
-          <button class="btn-secondary" id="btn-copy-free" type="button">📋 Copia risultati</button>
-          <button class="btn-secondary" id="btn-reset-free" type="button">↻ Azzera</button>
-        </div>
-      </div>
-
-      <div class="advice-card" id="free-advice-box">
-        <div class="advice-card-title">💡 Consiglio Tecnico per il tuo Veicolo</div>
-        <div class="advice-card-body" id="free-advice-text"></div>
-      </div>
-
-      <div class="summary-grid" id="free-summary" style="display: none;">
-        <div class="summary-card">
-          <div class="summary-label">Totale Stimato Proposte</div>
-          <div class="summary-value" id="free-total">0,00 €</div>
-          <div class="summary-sub" id="free-title-display">Ricerca libera completata</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Misure & Dettagli da Verificare</div>
-          <div class="summary-sub" id="free-compat" style="margin-top:0; font-size:14px; color:var(--text);">—</div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Categoria</th>
-              <th>Prodotto / Soluzione</th>
-              <th>Codice / Riferimento</th>
-              <th>Q.tà</th>
-              <th>Prezzo Previsto</th>
-              <th>Apri Store</th>
-              <th>Note</th>
-            </tr>
-          </thead>
-          <tbody id="free-tbody">
-            <tr><td colspan="7" class="status-msg">Scrivi la tua richiesta libera sopra (tappezzeria, accessori, problemi meccanici, upgrade) e clicca su <strong>Chiedi all'IA (1 Token)</strong>.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="bottom-action-bar" id="free-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Proposte pronte: apri il riepilogo con link Autodoc/Amazon e WhatsApp</span>
-        <div class="bottom-action-buttons">
-          <button class="btn-autodoc" id="btn-open-summary-free" type="button">👁️ Riepilogo & Checklist</button>
-        </div>
-      </div>
-    </section>
   </div>
 
-  <!-- FINESTRA MODALE RIEPILOGO CON CHECKLIST (COMPATIBILE CON WHATSAPP DI QUOTA.JS) -->
-  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="summary-modal-title">📋 Riepilogo Ricambi & Checklist</h2>
-        <button class="btn-secondary modal-close-btn" id="btn-close-summary" type="button" onclick="closeSummaryModal()">✕ Chiudi</button>
-      </div>
-      <div class="modal-subbar">
-        <span id="summary-checklist-counter">Spunta ogni voce man mano che la aggiungi al carrello (0 / 0)</span>
-        <button class="btn-store" id="btn-clear-checks" type="button">↺ Azzera spunte</button>
-      </div>
-      <div class="modal-body" id="summary-modal-body"></div>
-      <div class="modal-footer">
-        <div>
-          <span style="font-size:13px; color:var(--muted); font-weight:700;">TOTALE STIMATO: </span>
-          <span id="summary-modal-total" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
-        </div>
-        <div class="modal-footer-actions">
-          <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
-          <button class="btn-secondary modal-close-btn" id="btn-close-summary-footer" type="button" onclick="closeSummaryModal()">Chiudi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FINESTRA MODALE LIBRETTO & SCADENZE VEICOLO -->
-  <div class="modal-backdrop" id="libretto-modal" role="dialog" aria-modal="true" aria-labelledby="libretto-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="libretto-modal-title">📒 Libretto & Scadenze</h2>
-        <button class="btn-secondary modal-close-btn" id="btn-close-libretto" type="button" onclick="closeLibrettoModal()">✕ Chiudi</button>
-      </div>
-      <div class="modal-subbar" id="libretto-vehicle-banner">Veicolo attivo</div>
-      <div class="modal-body">
-        <div class="libretto-box-section">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:var(--muted);">Stato Generale Veicolo</div>
-          <div class="libretto-meta-grid">
-            <div class="field">
-              <label for="libretto-km">Km Attuali</label>
-              <input type="text" id="libretto-km" placeholder="Es. 38.400 km" />
-            </div>
-            <div class="field">
-              <label for="libretto-last-service">Ultimo Tagliando (data / km)</label>
-              <input type="text" id="libretto-last-service" placeholder="Es. 10/2026 a 35.000 km" />
-            </div>
-            <button class="btn-build" id="btn-save-libretto-meta" type="button">💾 Salva dati</button>
-          </div>
-        </div>
-
-        <div class="libretto-box-section">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:var(--muted);">Aggiungi Scadenza, Spesa o Promemoria</div>
-          <div class="libretto-entry-grid">
-            <div class="field">
-              <label for="libretto-type">Tipo</label>
-              <select id="libretto-type">
-                <option value="Bollo">🧾 Bollo</option>
-                <option value="Assicurazione">🛡️ Assicurazione</option>
-                <option value="Revisione">🔎 Revisione</option>
-                <option value="Tagliando">🔧 Tagliando</option>
-                <option value="Gomme">🛞 Gomme</option>
-                <option value="Riparazione">🛠️ Riparazione</option>
-                <option value="Personalizzato">📝 Altro / Nota</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="libretto-desc">Descrizione / Nota libera</label>
-              <input type="text" id="libretto-desc" placeholder="Es. Polizza annuale, Cambio olio Motul..." />
-            </div>
-            <div class="field">
-              <label for="libretto-date">Scadenza (opz.)</label>
-              <input type="date" id="libretto-date" />
-            </div>
-            <div class="field">
-              <label for="libretto-cost">Costo € (opz.)</label>
-              <input type="number" id="libretto-cost" min="0" step="0.5" placeholder="0" />
-            </div>
-          </div>
-          <div>
-            <button class="btn-primary" id="btn-add-libretto-entry" type="button">➕ Aggiungi al Libretto</button>
-          </div>
-        </div>
-
-        <div id="libretto-entries-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
-      <div class="modal-footer">
-        <div>
-          <span style="font-size:13px; color:var(--muted); font-weight:700;">TOTALE SPESE: </span>
-          <span id="libretto-total-cost" style="font-size:20px; font-weight:800; color:var(--primary);">0,00 €</span>
-        </div>
-        <div class="modal-footer-actions">
-          <button class="btn-build" id="btn-copy-libretto" type="button">📋 Copia</button>
-          <button class="btn-wa-local" id="btn-wa-libretto" type="button">💬 WhatsApp</button>
-          <button class="btn-secondary modal-close-btn" id="btn-close-libretto-footer" type="button" onclick="closeLibrettoModal()">Chiudi</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <script src="quota.js"></script>
   <script>
-    const APP_CONFIG = {
-      themeStorageKey: "creabuild_theme_mode",
-      garageStorageKey: "ciavia_garage_v1",
-      manualStorageKey: "ciavia_ricambi_manual_v1",
-      routes: { home: "index.html", assistenza: "assistenza.html" },
-      messages: {
-        confirmClose: "Vuoi davvero chiudere CiavIA?",
-        closedFallback: "Chiusura annullata oppure bloccata dal browser: puoi chiudere la scheda manualmente."
-      }
-    };
-
-    const STEPS_BY_VEHICLE = {
-      moto: [
-        {
-          key: "OLIO",
-          title: "Olio Motore 4T",
-          placeholder: "Es. Motul 7100 10W-40 4T",
-          codePlaceholder: "Es. 10W40 4T",
-          defaultQty: 3,
-          presets: [
-            { name: "Motul 7100 10W-40 4T (1L)", code: "Motul 7100 10W40", qty: 3, price: 14 },
-            { name: "Castrol Power 1 Racing 10W-40 (1L)", code: "Castrol Power 1 10W40", qty: 3, price: 12 },
-            { name: "Bardahl XTC C60 10W-50 (1L)", code: "Bardahl XTC C60 10W50", qty: 3, price: 16 }
-          ]
-        },
-        {
-          key: "FILTRO_OLIO",
-          title: "Filtro Olio",
-          placeholder: "Es. Hiflofiltro HF204 / K&N KN-204",
-          codePlaceholder: "Codice articolo o HF...",
-          defaultQty: 1,
-          presets: [
-            { name: "Hiflofiltro HF204", code: "HF204", qty: 1, price: 10 },
-            { name: "Hiflofiltro HF138", code: "HF138", qty: 1, price: 11 },
-            { name: "K&N KN-204-1", code: "KN-204-1", qty: 1, price: 16 }
-          ]
-        },
-        {
-          key: "FILTRO_ARIA",
-          title: "Filtro Aria",
-          placeholder: "Es. Hiflofiltro HFA4707 / BMC",
-          codePlaceholder: "Codice articolo o HFA...",
-          defaultQty: 1,
-          presets: [
-            { name: "Filtro Aria Hiflofiltro", code: "HFA", qty: 1, price: 24 },
-            { name: "Filtro Aria Sportivo BMC", code: "BMC", qty: 1, price: 65 }
-          ]
-        },
-        {
-          key: "ACCENSIONE",
-          title: "Candele Accensione",
-          placeholder: "Es. NGK CR9E / NGK Iridium CR9EIX",
-          codePlaceholder: "Es. CR9E",
-          defaultQty: 2,
-          presets: [
-            { name: "NGK CR9E Standard", code: "CR9E", qty: 2, price: 9 },
-            { name: "NGK CR9EIX Iridium", code: "CR9EIX", qty: 2, price: 17 },
-            { name: "NGK CPR8EA-9", code: "CPR8EA-9", qty: 2, price: 10 }
-          ]
-        },
-        {
-          key: "FRENI",
-          title: "Pastiglie Freno (Anteriori / Posteriori)",
-          placeholder: "Es. Brembo Sinterizzate 07BB19SA",
-          codePlaceholder: "Es. 07BB19SA",
-          defaultQty: 2,
-          presets: [
-            { name: "Brembo Pastiglie Sinterizzate", code: "Brembo SA", qty: 2, price: 34 },
-            { name: "TRW Pastiglie Organiche", code: "TRW MCB", qty: 2, price: 25 },
-            { name: "Liquido Freni Motul DOT 4 (0.5L)", code: "Motul DOT 4", qty: 1, price: 9 }
-          ]
-        },
-        {
-          key: "TRASMISSIONE",
-          title: "Kit Catena, Corona e Pignone",
-          placeholder: "Es. Kit DID 525 VX3 + PBR",
-          codePlaceholder: "Es. 525 VX3",
-          defaultQty: 1,
-          presets: [
-            { name: "Kit Trasmissione DID 525 VX3", code: "DID 525 VX3", qty: 1, price: 125 },
-            { name: "Kit Trasmissione DID 520 VX3", code: "DID 520 VX3", qty: 1, price: 115 }
-          ]
-        },
-        {
-          key: "BATTERIA_ALTRO",
-          title: "Batteria / Liquido Radiatore",
-          placeholder: "Es. Yuasa YTZ10S / Motul Motocool",
-          codePlaceholder: "Es. YTZ10S",
-          defaultQty: 1,
-          presets: [
-            { name: "Batteria Yuasa YTZ10S", code: "YTZ10S", qty: 1, price: 68 },
-            { name: "Liquido Radiatore Motul Motocool (1L)", code: "Motocool", qty: 2, price: 11 }
-          ]
-        },
-        {
-          key: "TAPPEZZERIA",
-          title: "Tappezzeria, Sella & Protezioni",
-          placeholder: "Es. Coprisella antiscivolo, imbottitura gel, paraserbatoio...",
-          codePlaceholder: "Modello / Misura (opz.)",
-          defaultQty: 1,
-          showAmazon: true,
-          presets: [
-            { name: "Rivestimento Sella Antiscivolo / Impermeabile", code: "", qty: 1, price: 35 },
-            { name: "Cuscino Sella Moto in Gel Comfort", code: "", qty: 1, price: 29 },
-            { name: "Kit Paraserbatoio + Grip Laterali Serbatoio", code: "", qty: 1, price: 24 }
-          ]
-        },
-        {
-          key: "ACCESSORI",
-          title: "Accessori & Personalizzazione",
-          placeholder: "Es. Bauletto Givi + piastra, supporto telefono, cupolino, presa USB...",
-          codePlaceholder: "Codice accessorio (opz.)",
-          defaultQty: 1,
-          showAmazon: true,
-          presets: [
-            { name: "Supporto Smartphone da Manubrio Antivibrazione", code: "", qty: 1, price: 32 },
-            { name: "Bauletto Posteriore Moto 42L/47L + Piastra", code: "", qty: 1, price: 135 },
-            { name: "Presa USB / USB-C Impermeabile da Manubrio", code: "", qty: 1, price: 18 },
-            { name: "Coppia Borse Laterali Moto + Telaietti", code: "", qty: 1, price: 145 }
-          ]
-        }
-      ],
-      auto: [
-        {
-          key: "OLIO",
-          title: "Olio Motore Auto",
-          placeholder: "Es. Castrol EDGE 5W-30 LL (4L)",
-          codePlaceholder: "Es. 5W30 LL",
-          defaultQty: 1,
-          presets: [
-            { name: "Castrol EDGE 5W-30 LL (4L)", code: "Castrol EDGE 5W30 4L", qty: 1, price: 42 },
-            { name: "Shell Helix Ultra 5W-40 (4L)", code: "Shell Helix Ultra 5W40 4L", qty: 1, price: 36 },
-            { name: "Motul 8100 X-clean 5W-30 (5L)", code: "Motul 8100 5W30 5L", qty: 1, price: 48 }
-          ]
-        },
-        {
-          key: "FILTRO_OLIO",
-          title: "Filtro Olio",
-          placeholder: "Es. Mann-Filter HU 7008 z / Bosch",
-          codePlaceholder: "Codice articolo o Mann...",
-          defaultQty: 1,
-          presets: [
-            { name: "Filtro Olio Mann-Filter", code: "Mann-Filter", qty: 1, price: 12 },
-            { name: "Filtro Olio Bosch", code: "Bosch filtro olio", qty: 1, price: 10 }
-          ]
-        },
-        {
-          key: "FILTRO_ARIA",
-          title: "Filtro Aria Motore",
-          placeholder: "Es. Mann-Filter C 27 009 / Bosch",
-          codePlaceholder: "Codice articolo o filtro aria",
-          defaultQty: 1,
-          presets: [
-            { name: "Filtro Aria Mann-Filter", code: "Mann C", qty: 1, price: 16 },
-            { name: "Filtro Aria Bosch", code: "Bosch filtro aria", qty: 1, price: 14 }
-          ]
-        },
-        {
-          key: "ACCENSIONE",
-          title: "Filtro Abitacolo (Antipolline)",
-          placeholder: "Es. Mann-Filter CUK 29 005 Carboni Attivi",
-          codePlaceholder: "Es. CUK",
-          defaultQty: 1,
-          presets: [
-            { name: "Filtro Abitacolo Carboni Attivi Mann", code: "Mann CUK", qty: 1, price: 18 },
-            { name: "Filtro Abitacolo Bosch", code: "Bosch filtro abitacolo", qty: 1, price: 14 }
-          ]
-        },
-        {
-          key: "FRENI",
-          title: "Pastiglie & Dischi Freno",
-          placeholder: "Es. Brembo P 85 075 (Serie 4 pastiglie)",
-          codePlaceholder: "Codice articolo o Brembo...",
-          defaultQty: 1,
-          presets: [
-            { name: "Set Pastiglie Freno Anteriori Brembo", code: "Brembo pastiglie", qty: 1, price: 42 },
-            { name: "Coppia Dischi Freno Anteriori Brembo", code: "Brembo dischi", qty: 1, price: 78 }
-          ]
-        },
-        {
-          key: "TRASMISSIONE",
-          title: "Candele / Candelette / Distribuzione",
-          placeholder: "Es. NGK Laser Iridium / Kit INA",
-          codePlaceholder: "Codice articolo o NGK...",
-          defaultQty: 1,
-          presets: [
-            { name: "Set 4 Candele NGK", code: "NGK", qty: 4, price: 11 },
-            { name: "Kit Cinghia Distribuzione + Pompa Acqua", code: "Kit distribuzione", qty: 1, price: 115 }
-          ]
-        },
-        {
-          key: "BATTERIA_ALTRO",
-          title: "Batteria / Tergicristalli",
-          placeholder: "Es. Varta Blue Dynamic D24 60Ah / Bosch Aerotwin",
-          codePlaceholder: "Es. Varta D24",
-          defaultQty: 1,
-          presets: [
-            { name: "Batteria Varta Blue Dynamic 60Ah", code: "Varta D24", qty: 1, price: 82 },
-            { name: "Spazzole Tergicristallo Bosch Aerotwin", code: "Bosch Aerotwin", qty: 1, price: 24 }
-          ]
-        },
-        {
-          key: "TAPPEZZERIA",
-          title: "Tappezzeria & Interni Auto",
-          placeholder: "Es. Tappetini in gomma 3D su misura, coprisedili, coprivolante, cuffia cambio...",
-          codePlaceholder: "Modello / Colore (opz.)",
-          defaultQty: 1,
-          showAmazon: true,
-          presets: [
-            { name: "Set Tappetini Auto su Misura (Gomma 3D / Moquette)", code: "", qty: 1, price: 38 },
-            { name: "Set Coprisedili Auto Anteriori e Posteriori", code: "", qty: 1, price: 55 },
-            { name: "Coprivolante in Pelle / Ecopelle + Cuffia Cambio", code: "", qty: 1, price: 24 },
-            { name: "Vasca Protezione Baule su Misura", code: "", qty: 1, price: 34 }
-          ]
-        },
-        {
-          key: "ACCESSORI",
-          title: "Accessori & Personalizzazione",
-          placeholder: "Es. Dashcam, supporto telefono magnetico, barre portatutto, catene neve, lampade LED...",
-          codePlaceholder: "Codice accessorio (opz.)",
-          defaultQty: 1,
-          showAmazon: true,
-          presets: [
-            { name: "Dashcam Auto Full HD / 4K Anteriore + Posteriore", code: "", qty: 1, price: 69 },
-            { name: "Supporto Smartphone Auto Magnetico MagSafe / Bocchetta", code: "", qty: 1, price: 19 },
-            { name: "Coppia Barre Portatutto Auto", code: "", qty: 1, price: 95 },
-            { name: "Kit Lampadine Fari LED Omologate / Osram Night Breaker", code: "", qty: 1, price: 45 }
-          ]
-        }
-      ]
-    };
+    const THEME_KEY = "creabuild_theme_mode";
+    const GARAGE_KEY = "ciavia_garage_v1";
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
@@ -1930,390 +933,344 @@
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
-    }
+    const garageActiveTitle = document.getElementById("garage-active-title");
+    const garageActiveAlerts = document.getElementById("garage-active-alerts");
+    const btnToggleGarage = document.getElementById("btn-toggle-garage");
+    const garagePanel = document.getElementById("garage-panel");
+    const garageListEl = document.getElementById("garage-list");
+    const garageForm = document.getElementById("garage-form");
+    const vehTypeInput = document.getElementById("veh-type");
+    const vehModelInput = document.getElementById("veh-model");
+    const vehYearInput = document.getElementById("veh-year");
+    const vehDetailsInput = document.getElementById("veh-details");
 
-    applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
+    const tabParts = document.getElementById("tab-parts");
+    const tabAgenda = document.getElementById("tab-agenda");
+    const tabAgendaBadge = document.getElementById("tab-agenda-badge");
+    const panelParts = document.getElementById("panel-parts");
+    const panelAgenda = document.getElementById("panel-agenda");
 
-    function updateDateTime() {
-      if (!datetimeEl) return;
-      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      });
-    }
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
+    const savedPartsCount = document.getElementById("saved-parts-count");
+    const btnToggleSavedParts = document.getElementById("btn-toggle-saved-parts");
+    const savedPartsBody = document.getElementById("saved-parts-body");
+    const partQueryInput = document.getElementById("part-query");
+    const partBudgetInput = document.getElementById("part-budget");
+    const btnSearchParts = document.getElementById("btn-search-parts");
+    const partsAdviceEl = document.getElementById("parts-advice");
+    const partsResultsEl = document.getElementById("parts-results");
 
-    function showNotice(text) {
-      if (!noticeBox) return;
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    const agendaNoVehicle = document.getElementById("agenda-no-vehicle");
+    const agendaContent = document.getElementById("agenda-content");
+    const agendaKmInput = document.getElementById("agenda-km");
+    const agendaLastServiceInput = document.getElementById("agenda-last-service");
+    const agendaForm = document.getElementById("agenda-form");
+    const agendaTypeInput = document.getElementById("agenda-type");
+    const agendaDateInput = document.getElementById("agenda-date");
+    const agendaDescInput = document.getElementById("agenda-desc");
+    const agendaCostInput = document.getElementById("agenda-cost");
+    const agendaListEl = document.getElementById("agenda-list");
+    const agendaFooter = document.getElementById("agenda-footer");
+    const agendaTotalEl = document.getElementById("agenda-total");
 
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-      });
-    }
-
-    
-
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".info-badge-btn");
-      document.querySelectorAll(".info-badge-wrap.open").forEach(wrap => {
-        if (!btn || !wrap.contains(btn)) wrap.classList.remove("open");
-      });
-      if (btn) {
-        e.stopPropagation();
-        btn.closest(".info-badge-wrap").classList.toggle("open");
-      }
-    });
-
-    function formatEuro(num) {
-      return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    }
+    let garageState = { vehicles: [], selectedId: null };
+    let garageOpen = false;
+    let savedPartsOpen = false;
+    let editingVehicleId = null;
+    let searchResults = [];
+    let searchAdvice = "";
 
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&" + "amp;")
         .replace(/</g, "&" + "lt;")
-        .replace(/>/g, "&" + "gt;");
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/"/g, "&" + "quot;");
+    function formatEuro(num) {
+      return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
-    // --- STATO GLOBALE ---
-    let vehicleType = "moto";
-    let activeMode = "guided"; // guided | manual | free
-    let garageExpanded = false;
-    let garageState = { vehicles: [], selectedId: null };
-    let editingVehicleId = null;
-
-    // Riferimenti DOM principali
-    const garageExpandedPanel = document.getElementById("garage-expanded-panel");
-    const garageCompactInfo = document.getElementById("garage-compact-info");
-    const garageCompactAlerts = document.getElementById("garage-compact-alerts");
-    const btnOpenLibrettoCompact = document.getElementById("btn-open-libretto-compact");
-    const btnToggleGarageExpand = document.getElementById("btn-toggle-garage-expand");
-    const garageListEl = document.getElementById("garage-list");
-    const garageFormEl = document.getElementById("garage-form");
-    const garageTypeInput = document.getElementById("garage-type");
-    const garageModelInput = document.getElementById("garage-model");
-    const garageYearInput = document.getElementById("garage-year");
-    const garageDetailsInput = document.getElementById("garage-details");
-
-    const pillMoto = document.getElementById("pill-moto");
-    const pillAuto = document.getElementById("pill-auto");
-    const domainHint = document.getElementById("vehicle-domain-hint");
-
-    const guidedVehicleInput = document.getElementById("guided-vehicle");
-    const guidedPartQueryInput = document.getElementById("guided-part-query");
-    const guidedPrefsSingleInput = document.getElementById("guided-prefs-single");
-    const guidedPrefsTaskInput = document.getElementById("guided-prefs-task");
-    const manualVehicleInput = document.getElementById("manual-vehicle-name");
-    const freeVehicleInput = document.getElementById("free-vehicle");
-
-    // --- HELPER STORE (AUTODOC + AMAZON) ---
-    function getAutodocBaseUrl() {
-      return vehicleType === "moto" ? "https://moto.auto-doc.it" : "https://www.auto-doc.it";
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
     }
 
-    function buildAutodocUrl(codeOrQuery) {
-      return getAutodocBaseUrl() + "/search?keyword=" + encodeURIComponent(String(codeOrQuery || "").trim());
+    function showNotice(text, type = "") {
+      noticeBox.className = "notice" + (type ? " " + type : "");
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function buildAmazonSearchUrl(query) {
-      const veh = getCurrentActiveVehicleLabel();
-      const q = String(query || "").trim();
-      const fullQuery = veh && !q.toLowerCase().includes(veh.split(" ")[0].toLowerCase()) ? (q + " " + veh) : q;
-      return "https://www.amazon.it/s?k=" + encodeURIComponent(fullQuery.trim());
+    function hideNotice() {
+      noticeBox.style.display = "none";
     }
 
-    function buildStoreButtonsHtml(code, fallbackName, includeAmazon = false) {
-      const primaryQuery = (code || "").trim() || (fallbackName || "").trim();
-      if (!primaryQuery) return "";
-      const autodocLabel = (code || "").trim() ? "🛒 Autodoc (Cod.)" : "🛒 Autodoc";
-      let html = '<a class="btn-store autodoc" href="' + buildAutodocUrl(primaryQuery) + '" target="_blank" rel="noopener noreferrer">' + autodocLabel + '</a>';
-      if (includeAmazon) {
-        const amzQuery = (fallbackName || code || "").trim();
-        html += '<a class="btn-store amazon" href="' + buildAmazonSearchUrl(amzQuery) + '" target="_blank" rel="noopener noreferrer">📦 Amazon</a>';
-      }
-      return html;
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
 
-    // --- GESTIONE SCADENZE LIBRETTO ---
-    function ensureVehicleLibretto(v) {
-      if (!v) return { kmAttuali: "", ultimoTagliando: "", voci: [] };
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    // --- DATI GARAGE (COMPATIBILE CON CLOUD SYNC ciavia_garage_v1) ---
+    function ensureVehicleData(v) {
+      if (!v) return v;
       if (!v.libretto || typeof v.libretto !== "object") {
         v.libretto = { kmAttuali: "", ultimoTagliando: "", voci: [] };
       }
       if (!Array.isArray(v.libretto.voci)) v.libretto.voci = [];
-      return v.libretto;
+      if (!Array.isArray(v.ricambiSalvati)) v.ricambiSalvati = [];
+      return v;
     }
 
-    function getDaysUntilDate(isoDate) {
-      if (!isoDate) return null;
-      const parts = String(isoDate).split("-");
-      if (parts.length !== 3) return null;
-      const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      if (isNaN(target.getTime())) return null;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      return Math.round((target - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function formatDateIT(isoDate) {
-      if (!isoDate) return "";
-      const parts = String(isoDate).split("-");
-      if (parts.length !== 3) return isoDate;
-      return parts[2] + "/" + parts[1] + "/" + parts[0];
-    }
-
-    function getVehicleExpirySummary(v) {
-      const lib = ensureVehicleLibretto(v);
-      let expired = 0;
-      let soon = 0;
-      lib.voci.forEach(entry => {
-        const days = getDaysUntilDate(entry.scadenza);
-        if (days === null) return;
-        if (days < 0) expired++;
-        else if (days <= 30) soon++;
-      });
-      return { expired, soon, totalEntries: lib.voci.length };
-    }
-
-    function buildAlertBadgesHtml(v) {
-      const s = getVehicleExpirySummary(v);
-      let out = "";
-      if (s.expired > 0) {
-        out += '<span class="badge badge-danger">⚠️ ' + s.expired + (s.expired === 1 ? ' scaduta' : ' scadute') + '</span> ';
-      }
-      if (s.soon > 0) {
-        out += '<span class="badge badge-warn">⏰ ' + s.soon + ' in scadenza</span>';
-      }
-      return out.trim();
-    }
-
-    // --- GESTIONE GARAGE PERSISTENTE ---
     function loadGarage() {
       try {
-        const raw = localStorage.getItem(APP_CONFIG.garageStorageKey);
+        const raw = localStorage.getItem(GARAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.vehicles)) {
-            parsed.vehicles.forEach(v => ensureVehicleLibretto(v));
+            parsed.vehicles.forEach(ensureVehicleData);
             garageState = {
               vehicles: parsed.vehicles,
               selectedId: parsed.selectedId || (parsed.vehicles[0] ? parsed.vehicles[0].id : null)
             };
+            return;
           }
         }
-      } catch (e) {}
+      } catch {}
+      garageState = { vehicles: [], selectedId: null };
     }
 
     function saveGarage() {
-      localStorage.setItem(APP_CONFIG.garageStorageKey, JSON.stringify(garageState));
+      try {
+        localStorage.setItem(GARAGE_KEY, JSON.stringify(garageState));
+      } catch {}
     }
 
-    function getActiveVehicleObj() {
+    function getActiveVehicle() {
       return garageState.vehicles.find(v => v.id === garageState.selectedId) || null;
     }
 
-    function formatVehicleFullLabel(v) {
+    function formatVehicleLabel(v) {
       if (!v) return "";
       return [v.model, v.year, v.details ? "(" + v.details + ")" : ""].filter(Boolean).join(" ").trim();
     }
 
-    function getCurrentActiveVehicleLabel() {
-      const v = getActiveVehicleObj();
-      if (v) return formatVehicleFullLabel(v);
-      if (activeMode === "manual") return (manualVehicleInput.value || "").trim();
-      if (activeMode === "free") return (freeVehicleInput.value || "").trim();
-      return (guidedVehicleInput.value || "").trim();
+    // --- SCADENZE HELPERS ---
+    function getDaysUntil(isoDate) {
+      if (!isoDate) return null;
+      const p = String(isoDate).split("-");
+      if (p.length !== 3) return null;
+      const target = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (isNaN(target.getTime())) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / 86400000);
     }
 
-    function setGarageExpanded(open) {
-      garageExpanded = Boolean(open);
-      garageExpandedPanel.classList.toggle("open", garageExpanded);
-      if (btnToggleGarageExpand) {
-        btnToggleGarageExpand.textContent = garageExpanded ? "Chiudi Garage ▴" : "🚘 Cambia / Gestisci ▾";
+    function formatDateIT(isoDate) {
+      const p = String(isoDate || "").split("-");
+      return p.length === 3 ? (p[2] + "/" + p[1] + "/" + p[0]) : (isoDate || "");
+    }
+
+    function getExpirySummary(v) {
+      ensureVehicleData(v);
+      let expired = 0;
+      let soon = 0;
+      v.libretto.voci.forEach(e => {
+        const d = getDaysUntil(e.scadenza);
+        if (d === null) return;
+        if (d < 0) expired++;
+        else if (d <= 30) soon++;
+      });
+      return { expired, soon };
+    }
+
+    function buildAlertsHtml(v) {
+      if (!v) return "";
+      const s = getExpirySummary(v);
+      const out = [];
+      if (s.expired > 0) out.push('<span class="badge badge-danger">⚠️ ' + s.expired + (s.expired === 1 ? " scaduta" : " scadute") + "</span>");
+      if (s.soon > 0) out.push('<span class="badge badge-warn">⏰ ' + s.soon + " in scadenza</span>");
+      return out.join(" ");
+    }
+
+    // --- STORE LINKS & CONDIVISIONE ---
+    function buildStoreUrls(part, vehicle) {
+      const isMoto = !vehicle || vehicle.type !== "auto";
+      const baseAutodoc = isMoto ? "https://moto.auto-doc.it" : "https://www.auto-doc.it";
+      const code = (part.codice_oem || part.codice_aftermarket || "").trim();
+      const name = (part.modello || "").trim();
+      const vehName = vehicle ? [vehicle.model, vehicle.year].filter(Boolean).join(" ") : "";
+
+      const autodocUrl = baseAutodoc + "/search?keyword=" + encodeURIComponent(code || name);
+      const amazonUrl = "https://www.amazon.it/s?k=" + encodeURIComponent([name || code, vehName].filter(Boolean).join(" "));
+      return { code, autodocUrl, amazonUrl };
+    }
+
+    function buildPartShareText(part, vehicle) {
+      const { code, autodocUrl, amazonUrl } = buildStoreUrls(part, vehicle);
+      const lines = ["*" + (part.modello || "Ricambio") + "*"];
+      if (vehicle) lines.push("🚘 " + formatVehicleLabel(vehicle));
+      if (code) lines.push("🏷️ Codice: " + code);
+      if (part.prezzo_testo || part.prezzo_numero) {
+        lines.push("💶 " + (part.prezzo_testo || formatEuro(part.prezzo_numero)));
+      }
+      if (part.note_compatibilita) lines.push("ℹ️ " + part.note_compatibilita);
+      lines.push("🛒 Autodoc: " + autodocUrl);
+      lines.push("📦 Amazon: " + amazonUrl);
+      lines.push("_Trovato con CiavIA_");
+      return lines.join("\n");
+    }
+
+    function shareWhatsApp(text) {
+      if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       }
     }
 
-    function openGarageForm(vehicleToEdit = null) {
-      editingVehicleId = vehicleToEdit ? vehicleToEdit.id : null;
-      garageTypeInput.value = vehicleToEdit ? vehicleToEdit.type : vehicleType;
-      garageModelInput.value = vehicleToEdit ? vehicleToEdit.model : "";
-      garageYearInput.value = vehicleToEdit ? vehicleToEdit.year : "";
-      garageDetailsInput.value = vehicleToEdit ? vehicleToEdit.details : "";
-      setGarageExpanded(true);
-      garageFormEl.classList.add("open");
-      garageModelInput.focus();
+    // --- RENDER GARAGE ---
+    function setGarageOpen(open) {
+      garageOpen = Boolean(open);
+      garagePanel.classList.toggle("open", garageOpen);
+      btnToggleGarage.textContent = garageOpen ? "Chiudi ▴" : (getActiveVehicle() ? "Cambia ▾" : "Aggiungi ▾");
     }
 
-    function closeGarageForm() {
+    function openVehicleForm(veh = null) {
+      editingVehicleId = veh ? veh.id : null;
+      vehTypeInput.value = veh ? veh.type : "moto";
+      vehModelInput.value = veh ? veh.model : "";
+      vehYearInput.value = veh ? (veh.year || "") : "";
+      vehDetailsInput.value = veh ? (veh.details || "") : "";
+      setGarageOpen(true);
+      garageForm.classList.add("open");
+      vehModelInput.focus();
+    }
+
+    function closeVehicleForm() {
       editingVehicleId = null;
-      garageFormEl.classList.remove("open");
-    }
-
-    function syncVehicleNameInputs(label) {
-      if (guidedVehicleInput) guidedVehicleInput.value = label;
-      if (manualVehicleInput) manualVehicleInput.value = label;
-      if (freeVehicleInput) freeVehicleInput.value = label;
-    }
-
-    function selectGarageVehicle(id, applyToFields = true, collapseAfter = true) {
-      const found = garageState.vehicles.find(v => v.id === id);
-      if (!found) return;
-      garageState.selectedId = found.id;
-      saveGarage();
-      setVehicleType(found.type);
-      if (applyToFields) {
-        syncVehicleNameInputs(formatVehicleFullLabel(found));
-      }
-      if (collapseAfter) {
-        setGarageExpanded(false);
-      }
-      renderGarage();
+      garageForm.classList.remove("open");
     }
 
     function renderGarage() {
-      const activeVeh = getActiveVehicleObj();
-
-      if (activeVeh) {
-        const icon = activeVeh.type === "auto" ? "🚗" : "🏍️";
-        garageCompactInfo.textContent = icon + " " + formatVehicleFullLabel(activeVeh);
-        garageCompactAlerts.innerHTML = buildAlertBadgesHtml(activeVeh);
-        btnOpenLibrettoCompact.style.display = "inline-flex";
+      const active = getActiveVehicle();
+      if (active) {
+        const icon = active.type === "auto" ? "🚗" : "🏍️";
+        garageActiveTitle.textContent = icon + " " + formatVehicleLabel(active);
+        garageActiveAlerts.innerHTML = buildAlertsHtml(active);
+        const s = getExpirySummary(active);
+        const totAlerts = s.expired + s.soon;
+        tabAgendaBadge.innerHTML = totAlerts > 0
+          ? '<span class="badge ' + (s.expired > 0 ? "badge-danger" : "badge-warn") + '">' + totAlerts + "</span>"
+          : "";
       } else {
-        garageCompactInfo.textContent = "🚘 Il Mio Garage — Nessun veicolo salvato";
-        garageCompactAlerts.innerHTML = "";
-        btnOpenLibrettoCompact.style.display = "none";
+        garageActiveTitle.textContent = "🚘 Nessun mezzo nel Garage";
+        garageActiveAlerts.innerHTML = "";
+        tabAgendaBadge.innerHTML = "";
       }
 
       if (!garageState.vehicles.length) {
-        garageListEl.innerHTML = '<div style="font-size:13.5px; color:var(--muted);">Salva la tua auto o moto una volta sola: la ritroverai sempre pronta insieme al suo Libretto & Scadenze.</div>';
-        return;
+        garageListEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Aggiungi la tua auto o moto per salvare scadenze e cercare ricambi compatibili.</div>';
+      } else {
+        garageListEl.innerHTML = garageState.vehicles.map(v => {
+          const isSel = v.id === garageState.selectedId;
+          const icon = v.type === "auto" ? "🚗" : "🏍️";
+          const meta = [v.year, v.details, v.libretto?.kmAttuali ? ("🛣️ " + v.libretto.kmAttuali) : ""].filter(Boolean).join(" • ");
+          return (
+            '<div class="garage-item ' + (isSel ? "active" : "") + '" data-vid="' + escapeHtml(v.id) + '">' +
+              '<div class="garage-item-main">' +
+                '<div class="garage-item-name">' + icon + " " + escapeHtml(v.model) + " " + buildAlertsHtml(v) + "</div>" +
+                (meta ? '<div class="garage-item-meta">' + escapeHtml(meta) + "</div>" : "") +
+              "</div>" +
+              '<div class="garage-item-actions">' +
+                '<button type="button" class="icon-mini btn-edit-veh" data-vid="' + escapeHtml(v.id) + '" title="Modifica">✏️</button>' +
+                '<button type="button" class="icon-mini btn-del-veh" data-vid="' + escapeHtml(v.id) + '" title="Elimina">🗑️</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        garageListEl.querySelectorAll(".garage-item").forEach(row => {
+          row.addEventListener("click", e => {
+            if (e.target.closest("button")) return;
+            garageState.selectedId = row.dataset.vid;
+            saveGarage();
+            searchResults = [];
+            searchAdvice = "";
+            setGarageOpen(false);
+            renderAll();
+          });
+        });
+
+        garageListEl.querySelectorAll(".btn-edit-veh").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            const v = garageState.vehicles.find(x => x.id === btn.dataset.vid);
+            if (v) openVehicleForm(v);
+          });
+        });
+
+        garageListEl.querySelectorAll(".btn-del-veh").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            if (!window.confirm("Rimuovere questo mezzo, le sue scadenze e i ricambi salvati?")) return;
+            garageState.vehicles = garageState.vehicles.filter(x => x.id !== btn.dataset.vid);
+            if (garageState.selectedId === btn.dataset.vid) {
+              garageState.selectedId = garageState.vehicles[0] ? garageState.vehicles[0].id : null;
+            }
+            saveGarage();
+            searchResults = [];
+            searchAdvice = "";
+            if (!garageState.selectedId) setGarageOpen(true);
+            renderAll();
+          });
+        });
       }
 
-      garageListEl.innerHTML = garageState.vehicles.map(v => {
-        const isSelected = v.id === garageState.selectedId;
-        const icon = v.type === "auto" ? "🚗" : "🏍️";
-        const lib = ensureVehicleLibretto(v);
-        const metaParts = [v.year, v.details, lib.kmAttuali ? ("🛣️ " + lib.kmAttuali) : ""].filter(Boolean);
-        const meta = metaParts.join(" • ") || (v.type === "auto" ? "Autovettura" : "Moto / Scooter");
-        const alertHtml = buildAlertBadgesHtml(v);
-
-        return (
-          '<div class="garage-chip ' + (isSelected ? "active" : "") + '" data-vid="' + escapeAttr(v.id) + '" role="button" tabindex="0">' +
-            '<span style="font-size:22px;">' + icon + '</span>' +
-            '<div class="garage-chip-main">' +
-              '<div class="garage-chip-name">' +
-                escapeHtml(v.model) +
-                (isSelected ? '<span class="badge badge-ok" style="font-size:10px; padding:2px 6px;">Attivo</span>' : '') +
-                (alertHtml ? ' ' + alertHtml : '') +
-              '</div>' +
-              '<div class="garage-chip-meta">' + escapeHtml(meta) + '</div>' +
-            '</div>' +
-            '<div class="garage-chip-actions">' +
-              '<button type="button" class="garage-mini-btn btn-libretto-veh" data-vid="' + escapeAttr(v.id) + '" title="Libretto & Scadenze">📒</button>' +
-              '<button type="button" class="garage-mini-btn btn-edit-veh" data-vid="' + escapeAttr(v.id) + '" title="Modifica veicolo">✏️</button>' +
-              '<button type="button" class="garage-mini-btn btn-del-veh" data-vid="' + escapeAttr(v.id) + '" title="Rimuovi veicolo">🗑️</button>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join("");
-
-      garageListEl.querySelectorAll(".garage-chip").forEach(chip => {
-        chip.addEventListener("click", (e) => {
-          if (e.target.closest("button")) return;
-          selectGarageVehicle(chip.dataset.vid, true, true);
-        });
-      });
-
-      garageListEl.querySelectorAll(".btn-libretto-veh").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          selectGarageVehicle(btn.dataset.vid, true, true);
-          openLibrettoModal(btn.dataset.vid);
-        });
-      });
-
-      garageListEl.querySelectorAll(".btn-edit-veh").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const target = garageState.vehicles.find(v => v.id === btn.dataset.vid);
-          if (target) openGarageForm(target);
-        });
-      });
-
-      garageListEl.querySelectorAll(".btn-del-veh").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const vid = btn.dataset.vid;
-          if (!window.confirm("Vuoi rimuovere questo veicolo e il suo libretto dal Garage?")) return;
-          garageState.vehicles = garageState.vehicles.filter(v => v.id !== vid);
-          if (garageState.selectedId === vid) {
-            garageState.selectedId = garageState.vehicles[0] ? garageState.vehicles[0].id : null;
-          }
-          saveGarage();
-          if (garageState.selectedId) {
-            selectGarageVehicle(garageState.selectedId, true, false);
-          } else {
-            syncVehicleNameInputs("");
-            setGarageExpanded(true);
-            renderGarage();
-          }
-          showNotice("Veicolo rimosso dal Garage.");
-        });
-      });
+      btnToggleGarage.textContent = garageOpen ? "Chiudi ▴" : (active ? "Cambia ▾" : "Aggiungi ▾");
     }
 
-    btnToggleGarageExpand.addEventListener("click", () => {
-      setGarageExpanded(!garageExpanded);
+    btnToggleGarage.addEventListener("click", () => setGarageOpen(!garageOpen));
+    document.getElementById("btn-show-add-vehicle").addEventListener("click", () => {
+      if (garageForm.classList.contains("open")) closeVehicleForm();
+      else openVehicleForm(null);
     });
-
-    btnOpenLibrettoCompact.addEventListener("click", () => {
-      const v = getActiveVehicleObj();
-      if (!v) return showNotice("Salva o seleziona prima un veicolo nel Garage.");
-      openLibrettoModal(v.id);
-    });
-
-    document.getElementById("btn-toggle-garage-form").addEventListener("click", () => {
-      if (garageFormEl.classList.contains("open")) {
-        closeGarageForm();
-      } else {
-        openGarageForm(null);
-      }
-    });
-
-    document.getElementById("btn-cancel-vehicle").addEventListener("click", closeGarageForm);
+    document.getElementById("btn-cancel-vehicle").addEventListener("click", closeVehicleForm);
 
     document.getElementById("btn-save-vehicle").addEventListener("click", () => {
-      const model = garageModelInput.value.trim();
+      const model = vehModelInput.value.trim();
       if (!model) {
-        showNotice("Inserisci almeno marca e modello del veicolo.");
-        garageModelInput.focus();
+        showNotice("Inserisci almeno marca e modello del mezzo.", "warn");
+        vehModelInput.focus();
         return;
       }
-      const type = garageTypeInput.value === "auto" ? "auto" : "moto";
-      const year = garageYearInput.value.trim();
-      const details = garageDetailsInput.value.trim();
+      const type = vehTypeInput.value === "auto" ? "auto" : "moto";
+      const year = vehYearInput.value.trim();
+      const details = vehDetailsInput.value.trim();
 
       if (editingVehicleId) {
         const idx = garageState.vehicles.findIndex(v => v.id === editingVehicleId);
-        if (idx !== -1) {
-          const existingLibretto = ensureVehicleLibretto(garageState.vehicles[idx]);
-          garageState.vehicles[idx] = { id: editingVehicleId, type, model, year, details, libretto: existingLibretto };
+        if (idx >= 0) {
+          const prev = ensureVehicleData(garageState.vehicles[idx]);
+          garageState.vehicles[idx] = {
+            ...prev,
+            type,
+            model,
+            year,
+            details
+          };
           garageState.selectedId = editingVehicleId;
         }
       } else {
@@ -2324,365 +1281,212 @@
           model,
           year,
           details,
-          libretto: { kmAttuali: "", ultimoTagliando: "", voci: [] }
+          libretto: { kmAttuali: "", ultimoTagliando: "", voci: [] },
+          ricambiSalvati: []
         });
         garageState.selectedId = newId;
       }
 
       saveGarage();
-      closeGarageForm();
-      selectGarageVehicle(garageState.selectedId, true, true);
-      showNotice("Veicolo salvato nel Garage! Il pannello si è compattato per lasciare più spazio.");
+      closeVehicleForm();
+      setGarageOpen(false);
+      hideNotice();
+      renderAll();
     });
 
-    function setVehicleType(type) {
-      vehicleType = type === "auto" ? "auto" : "moto";
-      const isMoto = vehicleType === "moto";
-      pillMoto.classList.toggle("active", isMoto);
-      pillAuto.classList.toggle("active", !isMoto);
+    // --- SWITCHER 2 SCHEDE ---
+    function switchTab(name) {
+      const isParts = name === "parts";
+      tabParts.classList.toggle("active", isParts);
+      tabAgenda.classList.toggle("active", !isParts);
+      tabParts.setAttribute("aria-selected", String(isParts));
+      tabAgenda.setAttribute("aria-selected", String(!isParts));
+      panelParts.classList.toggle("active", isParts);
+      panelAgenda.classList.toggle("active", !isParts);
+    }
+    tabParts.addEventListener("click", () => switchTab("parts"));
+    tabAgenda.addEventListener("click", () => switchTab("agenda"));
 
-      if (domainHint) {
-        domainHint.textContent = isMoto ? "moto.auto-doc.it" : "auto-doc.it";
-      }
-
-      if (isMoto) {
-        guidedVehicleInput.placeholder = "Seleziona dal Garage oppure scrivi es. Yamaha MT-07 2021 (con ABS)";
-        guidedPartQueryInput.placeholder = "Es. Specchietto retrovisore destro, disco freno anteriore, guarnizione carter...";
-        if (!guidedPrefsTaskInput.dataset.edited) {
-          guidedPrefsTaskInput.value = "Ricambi di prima qualità (es. Motul, Brembo, NGK, Hiflofiltro)";
-        }
-        manualVehicleInput.placeholder = "Es. Yamaha MT-07 2021";
-      } else {
-        guidedVehicleInput.placeholder = "Seleziona dal Garage oppure scrivi es. Fiat Panda 1.2 69CV 2016";
-        guidedPartQueryInput.placeholder = "Es. Specchietto sinistro elettrico, cerchio in lega 16, dischi freno, guarnizione punterie...";
-        if (!guidedPrefsTaskInput.dataset.edited) {
-          guidedPrefsTaskInput.value = "Ricambi di prima fascia (es. Castrol, Mann-Filter, Bosch, Brembo)";
-        }
-        manualVehicleInput.placeholder = "Es. Fiat Panda 1.2 69CV 2016";
-      }
-
-      renderGuidedParts();
-      renderWizard();
-      renderFreeResults();
+    // --- RICAMBI SALVATI ---
+    function getPartKey(p) {
+      return ((p.modello || "") + "|" + (p.codice_oem || p.codice_aftermarket || "")).toLowerCase().trim();
     }
 
-    guidedPrefsTaskInput.addEventListener("input", () => {
-      guidedPrefsTaskInput.dataset.edited = "1";
-    });
-    pillMoto.addEventListener("click", () => setVehicleType("moto"));
-    pillAuto.addEventListener("click", () => setVehicleType("auto"));
-
-    // Mantieni sincronizzato il nome veicolo anche se modificato a mano (utile per quota.js WhatsApp)
-    [guidedVehicleInput, manualVehicleInput, freeVehicleInput].forEach(inp => {
-      if (!inp) return;
-      inp.addEventListener("input", () => {
-        const val = inp.value;
-        if (guidedVehicleInput !== inp) guidedVehicleInput.value = val;
-        if (manualVehicleInput !== inp) manualVehicleInput.value = val;
-        if (freeVehicleInput !== inp) freeVehicleInput.value = val;
-      });
-    });
-
-    // --- SWITCHER A 3 MODALITA' (CON RIDUZIONE AUTOMATICA DELLE NON ATTIVE) ---
-    const tabGuided = document.getElementById("tab-guided");
-    const tabManual = document.getElementById("tab-manual");
-    const tabFree = document.getElementById("tab-free");
-    const sectionGuided = document.getElementById("section-guided");
-    const sectionManual = document.getElementById("section-manual");
-    const sectionFree = document.getElementById("section-free");
-
-    function switchMode(mode) {
-      activeMode = ["guided", "manual", "free"].includes(mode) ? mode : "guided";
-      const map = {
-        guided: { tab: tabGuided, sec: sectionGuided },
-        manual: { tab: tabManual, sec: sectionManual },
-        free: { tab: tabFree, sec: sectionFree }
-      };
-      Object.keys(map).forEach(k => {
-        const isOn = k === activeMode;
-        map[k].tab.classList.toggle("active", isOn);
-        map[k].tab.setAttribute("aria-selected", String(isOn));
-        map[k].sec.classList.toggle("active", isOn);
-      });
+    function isPartSaved(p) {
+      const v = getActiveVehicle();
+      if (!v) return false;
+      ensureVehicleData(v);
+      const k = getPartKey(p);
+      return v.ricambiSalvati.some(x => getPartKey(x) === k);
     }
 
-    tabGuided.addEventListener("click", () => switchMode("guided"));
-    tabManual.addEventListener("click", () => switchMode("manual"));
-    tabFree.addEventListener("click", () => switchMode("free"));
-
-    // SUB-SWITCHER PEZZO SINGOLO VS INTERVENTO (IN MODALITA' GUIDATA)
-    let searchScope = "single";
-    const scopeSingleBtn = document.getElementById("scope-single");
-    const scopeTaskBtn = document.getElementById("scope-task");
-    const boxScopeSingle = document.getElementById("box-scope-single");
-    const boxScopeTask = document.getElementById("box-scope-task");
-
-    function setSearchScope(scope) {
-      searchScope = scope === "task" ? "task" : "single";
-      const isSingle = searchScope === "single";
-      scopeSingleBtn.classList.toggle("active", isSingle);
-      scopeTaskBtn.classList.toggle("active", !isSingle);
-      boxScopeSingle.style.display = isSingle ? "grid" : "none";
-      boxScopeTask.style.display = isSingle ? "none" : "grid";
-    }
-    scopeSingleBtn.addEventListener("click", () => setSearchScope("single"));
-    scopeTaskBtn.addEventListener("click", () => setSearchScope("task"));
-
-    // --- MACRO-SEZIONE 1: RICERCA GUIDATA ---
-    let guidedParts = [];
-    let guidedTitle = "";
-    const guidedTaskSelect = document.getElementById("guided-task");
-    const guidedBudgetSingleInput = document.getElementById("guided-budget-single");
-    const guidedBudgetTaskInput = document.getElementById("guided-budget-task");
-    const btnGenerateParts = document.getElementById("btn-generate-parts");
-    const guidedTbody = document.getElementById("guided-tbody");
-    const guidedSummary = document.getElementById("guided-summary");
-    const guidedBottomBar = document.getElementById("guided-bottom-bar");
-
-    function getActiveGuidedBudget() {
-      return searchScope === "single"
-        ? (Number(guidedBudgetSingleInput.value) || 120)
-        : (Number(guidedBudgetTaskInput.value) || 150);
-    }
-
-    function renderGuidedParts() {
-      if (!guidedParts.length) {
-        guidedSummary.style.display = "none";
-        guidedBottomBar.style.display = "none";
+    function toggleSavePart(p) {
+      const v = getActiveVehicle();
+      if (!v) {
+        showNotice("Aggiungi prima un mezzo nel Garage per salvare i ricambi.", "warn");
         return;
       }
-      const budget = getActiveGuidedBudget();
-      const total = guidedParts.reduce((acc, item) => acc + (Number(item.prezzo_numero) || 0), 0);
-      const diff = budget - total;
-
-      guidedSummary.style.display = "grid";
-      guidedBottomBar.style.display = "flex";
-      document.getElementById("guided-total").textContent = formatEuro(total);
-      document.getElementById("guided-title-display").textContent = guidedTitle;
-      document.getElementById("guided-budget-diff").textContent = diff >= 0 ? ("-" + formatEuro(diff)) : ("+" + formatEuro(Math.abs(diff)));
-      document.getElementById("guided-budget-badge").innerHTML = diff >= 0
-        ? '<span class="badge badge-ok">Dentro il budget di ' + formatEuro(budget) + '</span>'
-        : '<span class="badge badge-warn">Sopra il budget di ' + formatEuro(budget) + '</span>';
-
-      guidedTbody.innerHTML = guidedParts.map(p => {
-        const bestCode = (p.codice_oem || p.codice_aftermarket || "").trim();
-        const codeHtml = [
-          p.codice_oem ? '<div><span class="badge badge-oem">Cod: ' + escapeHtml(p.codice_oem) + '</span></div>' : "",
-          p.codice_aftermarket ? '<div style="margin-top:4px; font-size:12px; color:var(--muted);">Alt: <strong>' + escapeHtml(p.codice_aftermarket) + '</strong></div>' : ""
-        ].filter(Boolean).join("") || "—";
-
-        return (
-          '<tr>' +
-            '<td><span class="badge badge-cat">' + escapeHtml(p.categoria || "Ricambio") + '</span></td>' +
-            '<td><strong>' + escapeHtml(p.modello || "N/D") + '</strong></td>' +
-            '<td>' + codeHtml + '</td>' +
-            '<td><strong>' + escapeHtml(String(p.quantita || "1")) + '</strong></td>' +
-            '<td><strong>' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + '</strong></td>' +
-            '<td><div class="store-actions">' + buildStoreButtonsHtml(bestCode, p.modello, false) + '</div></td>' +
-            '<td style="color:var(--muted); font-size:13px;">' + escapeHtml(p.note_compatibilita || "—") + '</td>' +
-          '</tr>'
-        );
-      }).join("");
+      ensureVehicleData(v);
+      const k = getPartKey(p);
+      const idx = v.ricambiSalvati.findIndex(x => getPartKey(x) === k);
+      if (idx >= 0) v.ricambiSalvati.splice(idx, 1);
+      else v.ricambiSalvati.unshift(Object.assign({}, p));
+      saveGarage();
+      renderSavedParts();
+      renderSearchResults();
     }
 
-    btnGenerateParts.addEventListener("click", async () => {
-      const veicolo = guidedVehicleInput.value.trim();
-      if (!veicolo) {
-        showNotice("Seleziona un veicolo dal Garage oppure scrivi marca, modello e anno prima di cercare.");
-        guidedVehicleInput.focus();
+    function renderSavedParts() {
+      const v = getActiveVehicle();
+      const list = v ? (ensureVehicleData(v).ricambiSalvati || []) : [];
+      savedPartsCount.textContent = String(list.length);
+      savedPartsBody.innerHTML = "";
+
+      if (!list.length) {
+        savedPartsBody.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nessun ricambio salvato per questo mezzo. Tocca ☆ Salva su un risultato per tenerlo qui.</div>';
         return;
       }
 
-      const partQuery = guidedPartQueryInput.value.trim();
-      if (searchScope === "single" && !partQuery) {
-        showNotice("Scrivi quale ricambio stai cercando (es. specchietto destro, cerchio in lega, dischi freno...).");
-        guidedPartQueryInput.focus();
-        return;
-      }
+      list.forEach((p, idx) => {
+        const { code, autodocUrl, amazonUrl } = buildStoreUrls(p, v);
+        const card = document.createElement("div");
+        card.className = "part-card";
+        card.style.boxShadow = "none";
+        card.style.background = "var(--surface-subtle)";
+        card.innerHTML =
+          '<div>' +
+            '<div class="part-top">' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                (p.categoria ? '<span class="badge badge-cat">' + escapeHtml(p.categoria) + "</span>" : "") +
+                (code ? '<span class="badge badge-oem">' + escapeHtml(code) + "</span>" : "") +
+              "</div>" +
+              '<span class="part-price">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + "</span>" +
+            "</div>" +
+            '<div class="part-title">' + escapeHtml(p.modello || "Ricambio") + "</div>" +
+            (p.note_compatibilita ? '<p class="part-note">' + escapeHtml(p.note_compatibilita) + "</p>" : "") +
+          "</div>" +
+          '<div class="actions-row">' +
+            '<a class="act-btn autodoc" href="' + autodocUrl + '" target="_blank" rel="noopener noreferrer">🛒 Autodoc</a>' +
+            '<a class="act-btn amazon" href="' + amazonUrl + '" target="_blank" rel="noopener noreferrer">📦 Amazon</a>' +
+            '<button type="button" class="act-btn btn-copy-saved">📋 Copia</button>' +
+            '<button type="button" class="act-btn wa btn-wa-saved">💬 WhatsApp</button>' +
+            '<button type="button" class="act-btn btn-del-saved">🗑️ Rimuovi</button>' +
+          "</div>";
 
-      if (window.CreaBuildQuota) {
-        const status = window.CreaBuildQuota.getStatus();
-        if (status.remaining <= 0) {
-          guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Hai esaurito le ' + status.limit + ' ricerche IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altre!</td></tr>';
-          return;
-        }
-      }
-
-      btnGenerateParts.disabled = true;
-      btnGenerateParts.textContent = "⏳ Ricerca ricambi compatibili...";
-      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Sto cercando i ricambi compatibili e i codici esatti con Gemini...</td></tr>';
-
-      try {
-        const payload = {
-          tipo_veicolo: vehicleType,
-          veicolo: veicolo,
-          modalita_ricerca: searchScope,
-          ricambio_cercato: searchScope === "single" ? partQuery : "",
-          intervento: searchScope === "single" ? ("Ricambio specifico: " + partQuery) : guidedTaskSelect.value,
-          budget: getActiveGuidedBudget(),
-          preferenze: searchScope === "single" ? guidedPrefsSingleInput.value.trim() : guidedPrefsTaskInput.value.trim()
-        };
-
-        const res = await fetch(window.CreaBuildQuota.API_BASE + "/ricambi", {
-          method: "POST",
-          headers: window.CreaBuildQuota.getAuthHeaders(),
-          body: JSON.stringify(payload)
+        card.querySelector(".btn-copy-saved").addEventListener("click", (e) => {
+          const txt = buildPartShareText(p, v).replace(/\*/g, "").replace(/_/g, "");
+          if (navigator.clipboard) navigator.clipboard.writeText(txt);
+          e.currentTarget.textContent = "✅ Copiato";
+          setTimeout(() => { e.target.textContent = "📋 Copia"; }, 1400);
+        });
+        card.querySelector(".btn-wa-saved").addEventListener("click", () => shareWhatsApp(buildPartShareText(p, v)));
+        card.querySelector(".btn-del-saved").addEventListener("click", () => {
+          v.ricambiSalvati.splice(idx, 1);
+          saveGarage();
+          renderSavedParts();
+          renderSearchResults();
         });
 
-        const data = await res.json().catch(() => ({}));
-        if (window.CreaBuildQuota && data._quota) {
-          window.CreaBuildQuota.applyServerQuota(data._quota);
-        }
-
-        if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
-          guidedSummary.style.display = "none";
-          guidedBottomBar.style.display = "none";
-          guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:var(--amber-text);font-weight:600;">' + escapeHtml(msg) + '</td></tr>';
-          return;
-        }
-
-        if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca dei ricambi. Riprova.");
-
-        guidedTitle = data.titolo_intervento || ("Ricambi " + veicolo);
-        guidedParts = Array.isArray(data.ricambi) ? data.ricambi : [];
-        checkedItemsMap = {};
-        document.getElementById("guided-compat").textContent = data.compatibilita || "Verifica anno, lato e misure prima dell'ordine.";
-        renderGuidedParts();
-      } catch (err) {
-        guidedSummary.style.display = "none";
-        guidedBottomBar.style.display = "none";
-        guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ' + escapeHtml(err.message) + '</td></tr>';
-      } finally {
-        btnGenerateParts.disabled = false;
-        btnGenerateParts.textContent = "⚡ Trova Ricambi Compatibili (1 Token)";
-      }
-    });
-
-    document.getElementById("btn-reset-guided").addEventListener("click", () => {
-      guidedPartQueryInput.value = "";
-      guidedPrefsSingleInput.value = "";
-      guidedParts = [];
-      guidedTitle = "";
-      checkedItemsMap = {};
-      guidedSummary.style.display = "none";
-      guidedBottomBar.style.display = "none";
-      guidedTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Ricerca azzerata. Scrivi il ricambio che cerchi e clicca su <strong>Trova Ricambi Compatibili (1 Token)</strong>.</td></tr>';
-    });
-
-    document.getElementById("btn-copy-guided").addEventListener("click", () => {
-      if (!guidedParts.length) return showNotice("Genera prima una lista ricambi.");
-      const total = guidedParts.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
-      const lines = [
-        "LISTA RICAMBI (" + vehicleType.toUpperCase() + "): " + guidedTitle,
-        ...guidedParts.map(p => {
-          const codes = [p.codice_oem ? "Cod: " + p.codice_oem : "", p.codice_aftermarket ? "Alt: " + p.codice_aftermarket : ""].filter(Boolean).join(" / ");
-          return "- " + p.categoria + ": " + p.modello + (codes ? " [" + codes + "]" : "") + " (Q.tà: " + (p.quantita || 1) + ") — " + (p.prezzo_testo || formatEuro(p.prezzo_numero));
-        }),
-        "TOTALE STIMATO: " + formatEuro(total)
-      ];
-      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
-      showNotice("Lista ricambi copiata negli appunti!");
-    });
-
-    // --- MACRO-SEZIONE 3: RICERCA LIBERA (1 TOKEN) ---
-    let freeParts = [];
-    let freeTitle = "";
-    let freeAdvice = "";
-    const freePromptInput = document.getElementById("free-prompt");
-    const freeBudgetInput = document.getElementById("free-budget");
-    const btnGenerateFree = document.getElementById("btn-generate-free");
-    const freeTbody = document.getElementById("free-tbody");
-    const freeSummary = document.getElementById("free-summary");
-    const freeAdviceBox = document.getElementById("free-advice-box");
-    const freeAdviceText = document.getElementById("free-advice-text");
-    const freeBottomBar = document.getElementById("free-bottom-bar");
-
-    function renderFreeResults() {
-      if (!freeParts.length && !freeAdvice) {
-        freeSummary.style.display = "none";
-        freeAdviceBox.style.display = "none";
-        freeBottomBar.style.display = "none";
-        return;
-      }
-
-      if (freeAdvice) {
-        freeAdviceText.textContent = freeAdvice;
-        freeAdviceBox.style.display = "block";
-      } else {
-        freeAdviceBox.style.display = "none";
-      }
-
-      if (!freeParts.length) {
-        freeSummary.style.display = "none";
-        freeBottomBar.style.display = "none";
-        freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Consulta il consiglio tecnico qui sopra.</td></tr>';
-        return;
-      }
-
-      const total = freeParts.reduce((acc, item) => acc + (Number(item.prezzo_numero) || 0), 0);
-      freeSummary.style.display = "grid";
-      freeBottomBar.style.display = "flex";
-      document.getElementById("free-total").textContent = formatEuro(total);
-      document.getElementById("free-title-display").textContent = freeTitle;
-
-      freeTbody.innerHTML = freeParts.map(p => {
-        const bestCode = (p.codice_oem || p.codice_aftermarket || "").trim();
-        const codeHtml = [
-          p.codice_oem ? '<div><span class="badge badge-oem">Cod: ' + escapeHtml(p.codice_oem) + '</span></div>' : "",
-          p.codice_aftermarket ? '<div style="margin-top:4px; font-size:12px; color:var(--muted);">Alt: <strong>' + escapeHtml(p.codice_aftermarket) + '</strong></div>' : ""
-        ].filter(Boolean).join("") || "—";
-
-        return (
-          '<tr>' +
-            '<td><span class="badge badge-cat">' + escapeHtml(p.categoria || "Proposta") + '</span></td>' +
-            '<td><strong>' + escapeHtml(p.modello || "N/D") + '</strong></td>' +
-            '<td>' + codeHtml + '</td>' +
-            '<td><strong>' + escapeHtml(String(p.quantita || "1")) + '</strong></td>' +
-            '<td><strong>' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + '</strong></td>' +
-            '<td><div class="store-actions">' + buildStoreButtonsHtml(bestCode, p.modello, true) + '</div></td>' +
-            '<td style="color:var(--muted); font-size:13px;">' + escapeHtml(p.note_compatibilita || "—") + '</td>' +
-          '</tr>'
-        );
-      }).join("");
+        savedPartsBody.appendChild(card);
+      });
     }
 
-    btnGenerateFree.addEventListener("click", async () => {
-      const veicolo = freeVehicleInput.value.trim();
-      const prompt = freePromptInput.value.trim();
-      if (!veicolo) {
-        showNotice("Seleziona un veicolo dal Garage oppure scrivi marca e modello.");
-        freeVehicleInput.focus();
+    btnToggleSavedParts.addEventListener("click", () => {
+      savedPartsOpen = !savedPartsOpen;
+      savedPartsBody.classList.toggle("open", savedPartsOpen);
+      btnToggleSavedParts.textContent = savedPartsOpen ? "Chiudi ▴" : "Apri ▾";
+    });
+
+    // --- RICERCA RICAMBI IA ---
+    function renderSearchResults() {
+      if (searchAdvice) {
+        partsAdviceEl.textContent = "💡 " + searchAdvice;
+        partsAdviceEl.style.display = "block";
+      } else {
+        partsAdviceEl.style.display = "none";
+      }
+
+      partsResultsEl.innerHTML = "";
+      if (!searchResults.length) return;
+
+      const v = getActiveVehicle();
+      searchResults.forEach(p => {
+        const { code, autodocUrl, amazonUrl } = buildStoreUrls(p, v);
+        const saved = isPartSaved(p);
+        const card = document.createElement("article");
+        card.className = "part-card";
+        card.innerHTML =
+          '<div>' +
+            '<div class="part-top">' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<span class="badge badge-cat">' + escapeHtml(p.categoria || "Ricambio") + "</span>" +
+                (code ? '<span class="badge badge-oem">' + escapeHtml(code) + "</span>" : "") +
+              "</div>" +
+              '<span class="part-price">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + "</span>" +
+            "</div>" +
+            '<h2 class="part-title">' + escapeHtml(p.modello || "Ricambio") + (p.quantita && String(p.quantita) !== "1" ? " (x" + escapeHtml(String(p.quantita)) + ")" : "") + "</h2>" +
+            (p.note_compatibilita ? '<p class="part-note">' + escapeHtml(p.note_compatibilita) + "</p>" : "") +
+          "</div>" +
+          '<div class="actions-row">' +
+            '<a class="act-btn autodoc" href="' + autodocUrl + '" target="_blank" rel="noopener noreferrer">🛒 Autodoc</a>' +
+            '<a class="act-btn amazon" href="' + amazonUrl + '" target="_blank" rel="noopener noreferrer">📦 Amazon</a>' +
+            '<button type="button" class="act-btn ' + (saved ? "saved" : "") + ' btn-save-part">' + (saved ? "★ Salvato" : "☆ Salva") + "</button>" +
+            '<button type="button" class="act-btn btn-copy-part">📋 Copia</button>' +
+            '<button type="button" class="act-btn wa btn-wa-part">💬 WhatsApp</button>' +
+          "</div>";
+
+        card.querySelector(".btn-save-part").addEventListener("click", () => toggleSavePart(p));
+        card.querySelector(".btn-copy-part").addEventListener("click", (e) => {
+          const btn = e.currentTarget;
+          const txt = buildPartShareText(p, v).replace(/\*/g, "").replace(/_/g, "");
+          if (navigator.clipboard) navigator.clipboard.writeText(txt);
+          btn.textContent = "✅ Copiato";
+          setTimeout(() => { btn.textContent = "📋 Copia"; }, 1400);
+        });
+        card.querySelector(".btn-wa-part").addEventListener("click", () => shareWhatsApp(buildPartShareText(p, v)));
+
+        partsResultsEl.appendChild(card);
+      });
+    }
+
+    async function searchParts() {
+      const v = getActiveVehicle();
+      if (!v) {
+        showNotice("Aggiungi prima il tuo mezzo nel Garage qui sopra.", "warn");
+        openVehicleForm(null);
         return;
       }
-      if (!prompt) {
-        showNotice("Descrivi cosa cerchi o di cosa hai bisogno per il tuo veicolo.");
-        freePromptInput.focus();
+      const query = partQueryInput.value.trim();
+      if (!query) {
+        showNotice("Scrivi quale ricambio stai cercando.", "warn");
+        partQueryInput.focus();
         return;
       }
 
       if (window.CreaBuildQuota) {
         const status = window.CreaBuildQuota.getStatus();
         if (status.remaining <= 0) {
-          freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Hai esaurito le ' + status.limit + ' ricerche IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altre!</td></tr>';
+          showNotice("Hai esaurito i " + status.limit + " token IA di oggi.", "warn");
           return;
         }
       }
 
-      btnGenerateFree.disabled = true;
-      btnGenerateFree.textContent = "⏳ Elaborazione richiesta...";
-      freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Sto analizzando la tua richiesta specifica per ' + escapeHtml(veicolo) + '...</td></tr>';
+      hideNotice();
+      btnSearchParts.disabled = true;
+      btnSearchParts.textContent = "⏳ Cerco ricambi...";
+      partsResultsEl.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">Cerco ricambi compatibili per <strong>' + escapeHtml(v.model) + "</strong>...</div>";
 
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/ricambi", {
           method: "POST",
           headers: window.CreaBuildQuota.getAuthHeaders(),
           body: JSON.stringify({
-            tipo_veicolo: vehicleType,
-            veicolo: veicolo,
+            tipo_veicolo: v.type || "moto",
+            veicolo: formatVehicleLabel(v),
             modalita_ricerca: "free",
-            richiesta_libera: prompt,
-            budget: Number(freeBudgetInput.value) || 200
+            richiesta_libera: query,
+            ricambio_cercato: query,
+            budget: Number(partBudgetInput.value) || 150
           })
         });
 
@@ -2692,538 +1496,42 @@
         }
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
-          freeSummary.style.display = "none";
-          freeAdviceBox.style.display = "none";
-          freeBottomBar.style.display = "none";
-          freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:var(--amber-text);font-weight:600;">' + escapeHtml(msg) + '</td></tr>';
+          showNotice(data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", "warn");
+          renderSearchResults();
           return;
         }
 
-        if (!res.ok) throw new Error(data.errore || "Errore durante l'elaborazione della richiesta. Riprova.");
+        if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca. Riprova.");
 
-        freeTitle = data.titolo_intervento || ("Proposte per " + veicolo);
-        freeAdvice = String(data.consiglio_tecnico || "").trim();
-        freeParts = Array.isArray(data.ricambi) ? data.ricambi : [];
-        checkedItemsMap = {};
-        document.getElementById("free-compat").textContent = data.compatibilita || "Verifica misure, attacchi e annata del veicolo prima dell'acquisto.";
-        renderFreeResults();
+        searchResults = Array.isArray(data.ricambi) ? data.ricambi : [];
+        searchAdvice = [data.consiglio_tecnico, data.compatibilita].filter(Boolean).join("\n");
+        renderSearchResults();
       } catch (err) {
-        freeSummary.style.display = "none";
-        freeAdviceBox.style.display = "none";
-        freeBottomBar.style.display = "none";
-        freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg" style="color:#b91c1c;">Errore: ' + escapeHtml(err.message) + '</td></tr>';
+        showNotice(err.message, "error");
+        renderSearchResults();
       } finally {
-        btnGenerateFree.disabled = false;
-        btnGenerateFree.textContent = "✨ Chiedi all'IA per il mio veicolo (1 Token)";
-      }
-    });
-
-    document.getElementById("btn-reset-free").addEventListener("click", () => {
-      freePromptInput.value = "";
-      freeParts = [];
-      freeTitle = "";
-      freeAdvice = "";
-      checkedItemsMap = {};
-      freeSummary.style.display = "none";
-      freeAdviceBox.style.display = "none";
-      freeBottomBar.style.display = "none";
-      freeTbody.innerHTML = '<tr><td colspan="7" class="status-msg">Ricerca azzerata. Scrivi la tua richiesta libera sopra e clicca su <strong>Chiedi all\'IA (1 Token)</strong>.</td></tr>';
-    });
-
-    document.getElementById("btn-copy-free").addEventListener("click", () => {
-      if (!freeParts.length && !freeAdvice) return showNotice("Genera prima una risposta in Ricerca Libera.");
-      const total = freeParts.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
-      const lines = ["RICERCA LIBERA (" + vehicleType.toUpperCase() + "): " + freeTitle];
-      if (freeAdvice) lines.push("\nCONSIGLIO:\n" + freeAdvice);
-      if (freeParts.length) {
-        lines.push("\nPROPOSTE:");
-        freeParts.forEach(p => {
-          const code = (p.codice_oem || p.codice_aftermarket || "").trim();
-          lines.push("- " + p.categoria + ": " + p.modello + (code ? " [" + code + "]" : "") + " (Q.tà: " + (p.quantita || 1) + ") — " + (p.prezzo_testo || formatEuro(p.prezzo_numero)));
-        });
-        lines.push("TOTALE STIMATO: " + formatEuro(total));
-      }
-      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
-      showNotice("Risultati della Ricerca Libera copiati negli appunti!");
-    });
-
-    // --- MACRO-SEZIONE 2: WIZARD MANUALE A 9 STEP ---
-    let activeStepIndex = 0;
-    let selectedParts = {};
-    let draftInputs = {};
-
-    const wizardListEl = document.getElementById("wizard-list");
-    const manualBudgetInput = document.getElementById("manual-budget");
-
-    function getCurrentSteps() {
-      return STEPS_BY_VEHICLE[vehicleType] || STEPS_BY_VEHICLE.moto;
-    }
-
-    function updateManualSummary() {
-      const steps = getCurrentSteps();
-      const keys = steps.map(s => s.key).filter(k => selectedParts[k]);
-      const total = keys.reduce((acc, k) => {
-        const it = selectedParts[k];
-        if (!it || it.skipped) return acc;
-        return acc + ((Number(it.price) || 0) * (Number(it.qty) || 1));
-      }, 0);
-
-      document.getElementById("manual-total").textContent = formatEuro(total);
-      document.getElementById("manual-progress").textContent = keys.length + " / " + steps.length + " voci compilate";
-
-      const bottomStatus = document.getElementById("manual-bottom-status");
-      if (bottomStatus) {
-        bottomStatus.textContent = keys.length === steps.length
-          ? "🎉 Tutti i " + steps.length + " step completati! Apri la checklist per Autodoc/Amazon:"
-          : "Hai compilato " + keys.length + " su " + steps.length + " voci — apri il Riepilogo per cercare su Autodoc o Amazon:";
-      }
-
-      const budget = Number(manualBudgetInput.value) || 0;
-      const statusEl = document.getElementById("manual-budget-status");
-      if (keys.length === 0) {
-        statusEl.textContent = "Compila gli step qui sotto (inclusi Tappezzeria & Accessori)";
-      } else if (budget > 0) {
-        const diff = budget - total;
-        statusEl.innerHTML = diff >= 0
-          ? '<span class="badge badge-ok">Margine residuo: ' + formatEuro(diff) + '</span>'
-          : '<span class="badge badge-warn">Fuori budget di ' + formatEuro(Math.abs(diff)) + '</span>';
+        btnSearchParts.disabled = false;
+        btnSearchParts.textContent = "🔍 Cerca ricambi (1 token)";
       }
     }
 
-    function renderStepBodyHtml(step, idx, draft) {
-      const prevBtn = idx > 0
-        ? '<button class="btn-secondary btn-prev-step" data-idx="' + idx + '" type="button">← Indietro</button>'
-        : "";
-      const steps = getCurrentSteps();
-      const confirmLabel = idx < steps.length - 1
-        ? "✅ Conferma & Step " + (idx + 2)
-        : "✅ Completa Lista";
+    btnSearchParts.addEventListener("click", searchParts);
+    partQueryInput.addEventListener("keydown", e => { if (e.key === "Enter") searchParts(); });
 
-      const presetsHtml = (step.presets || []).map(pr => (
-        '<button type="button" class="preset-chip" ' +
-          'data-key="' + step.key + '" ' +
-          'data-name="' + escapeAttr(pr.name) + '" ' +
-          'data-code="' + escapeAttr(pr.code || "") + '" ' +
-          'data-qty="' + (pr.qty || 1) + '" ' +
-          'data-price="' + (pr.price || 0) + '">' +
-          escapeHtml(pr.name) + ' (~' + formatEuro(pr.price) + ')' +
-        '</button>'
-      )).join("");
-
-      return (
-        '<div class="step-body">' +
-          '<div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px;">SUGGERIMENTI RAPIDI:</div>' +
-          '<div class="preset-chips">' + presetsHtml + '</div>' +
-          '<div class="manual-step-grid">' +
-            '<div class="field">' +
-              '<label>Modello / Descrizione</label>' +
-              '<input type="text" class="manual-name-input" data-key="' + step.key + '" value="' + escapeAttr(draft.name) + '" placeholder="' + escapeAttr(step.placeholder) + '" />' +
-            '</div>' +
-            '<div class="field">' +
-              '<label>Codice / Nota</label>' +
-              '<input type="text" class="manual-code-input" data-key="' + step.key + '" value="' + escapeAttr(draft.code) + '" placeholder="' + escapeAttr(step.codePlaceholder) + '" />' +
-            '</div>' +
-            '<div class="field">' +
-              '<label>Q.tà</label>' +
-              '<input type="number" class="manual-qty-input" data-key="' + step.key + '" value="' + (draft.qty || step.defaultQty || 1) + '" min="1" step="1" />' +
-            '</div>' +
-            '<div class="field">' +
-              '<label>Prezzo cad. (€)</label>' +
-              '<input type="number" class="manual-price-input" data-key="' + step.key + '" value="' + (draft.price || 0) + '" min="0" step="0.5" />' +
-            '</div>' +
-          '</div>' +
-          '<div class="step-footer">' +
-            '<div class="store-actions" id="step-store-' + step.key + '">' + buildStoreButtonsHtml(draft.code, draft.name, Boolean(step.showAmazon)) + '</div>' +
-            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-              prevBtn +
-              '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>' +
-              '<button class="btn-secondary btn-skip-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">⏭️ Salta</button>' +
-              '<button class="btn-build btn-confirm-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">' + confirmLabel + '</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    function renderWizard() {
-      const steps = getCurrentSteps();
-      wizardListEl.innerHTML = steps.map((step, idx) => {
-        const chosen = selectedParts[step.key];
-        const isActive = idx === activeStepIndex;
-        const isCompleted = Boolean(chosen) && !isActive;
-        const stateClass = isActive ? "active" : (isCompleted ? "completed" : "");
-
-        const draft = draftInputs[step.key] || {
-          name: (chosen && !chosen.skipped) ? chosen.name : "",
-          code: (chosen && !chosen.skipped) ? (chosen.code || "") : "",
-          qty: (chosen && !chosen.skipped) ? (chosen.qty || 1) : (step.defaultQty || 1),
-          price: (chosen && !chosen.skipped) ? (chosen.price || 0) : 0
-        };
-
-        const rowTotal = chosen && !chosen.skipped ? ((Number(chosen.price) || 0) * (Number(chosen.qty) || 1)) : 0;
-        const summaryHtml = chosen
-          ? '<div class="step-chosen-summary">' + (chosen.skipped
-              ? '⏭️ Saltato / Già in garage'
-              : (escapeHtml(chosen.name) + (chosen.code ? ' [' + escapeHtml(chosen.code) + ']' : '') + ' • Q.tà ' + chosen.qty + ' • ' + formatEuro(rowTotal))) + '</div>'
-          : '<div style="font-size:12.5px; color:var(--muted);">Clicca per espandere e compilare</div>';
-
-        const storeHtml = (chosen && !chosen.skipped)
-          ? '<div class="store-actions">' + buildStoreButtonsHtml(chosen.code, chosen.name, Boolean(step.showAmazon)) + '</div>'
-          : "";
-        const chevron = isActive ? "▾" : "▸";
-
-        return (
-          '<div class="wizard-step ' + stateClass + '" data-step-idx="' + idx + '">' +
-            '<div class="step-header" data-toggle-idx="' + idx + '">' +
-              '<div class="step-header-left">' +
-                '<span class="step-num">' + (isCompleted ? "✓" : (idx + 1)) + '</span>' +
-                '<div>' +
-                  '<div class="step-title">Step ' + (idx + 1) + ' — ' + step.title + '</div>' +
-                  summaryHtml +
-                '</div>' +
-              '</div>' +
-              '<div class="step-header-right">' +
-                storeHtml +
-                '<span class="step-chevron">' + chevron + '</span>' +
-              '</div>' +
-            '</div>' +
-            (isActive ? renderStepBodyHtml(step, idx, draft) : "") +
-          '</div>'
-        );
-      }).join("");
-
-      bindWizardEvents();
-      updateManualSummary();
-    }
-
-    function updateStepStoreButton(key) {
-      const box = document.getElementById("step-store-" + key);
-      if (!box) return;
-      const step = getCurrentSteps().find(s => s.key === key);
-      const d = draftInputs[key] || {};
-      box.innerHTML = buildStoreButtonsHtml(d.code, d.name, Boolean(step && step.showAmazon));
-    }
-
-    function bindWizardEvents() {
-      document.querySelectorAll(".step-header").forEach(hdr => {
-        hdr.addEventListener("click", (e) => {
-          if (e.target.closest("a") || e.target.closest("button")) return;
-          const idx = Number(hdr.dataset.toggleIdx);
-          activeStepIndex = (activeStepIndex === idx) ? -1 : idx;
-          renderWizard();
-        });
-      });
-
-      document.querySelectorAll(".preset-chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          const key = chip.dataset.key;
-          draftInputs[key] = {
-            name: chip.dataset.name,
-            code: chip.dataset.code || "",
-            qty: Number(chip.dataset.qty) || 1,
-            price: Number(chip.dataset.price) || 0
-          };
-          const nameInp = document.querySelector('.manual-name-input[data-key="' + key + '"]');
-          const codeInp = document.querySelector('.manual-code-input[data-key="' + key + '"]');
-          const qtyInp = document.querySelector('.manual-qty-input[data-key="' + key + '"]');
-          const priceInp = document.querySelector('.manual-price-input[data-key="' + key + '"]');
-          if (nameInp) nameInp.value = draftInputs[key].name;
-          if (codeInp) codeInp.value = draftInputs[key].code;
-          if (qtyInp) qtyInp.value = draftInputs[key].qty;
-          if (priceInp) priceInp.value = draftInputs[key].price;
-          updateStepStoreButton(key);
-        });
-      });
-
-      document.querySelectorAll(".manual-name-input").forEach(inp => {
-        inp.addEventListener("input", () => {
-          const key = inp.dataset.key;
-          draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { name: inp.value });
-          updateStepStoreButton(key);
-        });
-      });
-
-      document.querySelectorAll(".manual-code-input").forEach(inp => {
-        inp.addEventListener("input", () => {
-          const key = inp.dataset.key;
-          draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { code: inp.value });
-          updateStepStoreButton(key);
-        });
-      });
-
-      document.querySelectorAll(".manual-qty-input").forEach(inp => {
-        inp.addEventListener("input", () => {
-          const key = inp.dataset.key;
-          draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { qty: Math.max(1, Number(inp.value) || 1) });
-        });
-      });
-
-      document.querySelectorAll(".manual-price-input").forEach(inp => {
-        inp.addEventListener("input", () => {
-          const key = inp.dataset.key;
-          draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { price: Number(inp.value) || 0 });
-        });
-      });
-
-      document.querySelectorAll(".btn-prev-step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeStepIndex = Math.max(0, Number(btn.dataset.idx) - 1);
-          renderWizard();
-        });
-      });
-
-      document.querySelectorAll(".btn-reset-single-step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx);
-          const key = btn.dataset.key;
-          delete selectedParts[key];
-          delete draftInputs[key];
-          activeStepIndex = idx;
-          renderWizard();
-        });
-      });
-
-      document.querySelectorAll(".btn-skip-step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx);
-          const key = btn.dataset.key;
-          selectedParts[key] = { name: "Già in garage", code: "", qty: 1, price: 0, skipped: true };
-          const steps = getCurrentSteps();
-          activeStepIndex = idx < steps.length - 1 ? idx + 1 : -1;
-          renderWizard();
-        });
-      });
-
-      document.querySelectorAll(".btn-confirm-step").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx);
-          const key = btn.dataset.key;
-          const steps = getCurrentSteps();
-          const nameInp = document.querySelector('.manual-name-input[data-key="' + key + '"]');
-          const codeInp = document.querySelector('.manual-code-input[data-key="' + key + '"]');
-          const qtyInp = document.querySelector('.manual-qty-input[data-key="' + key + '"]');
-          const priceInp = document.querySelector('.manual-price-input[data-key="' + key + '"]');
-
-          const finalName = (nameInp ? nameInp.value : "").trim();
-          if (!finalName) {
-            showNotice("Inserisci il nome del prodotto per " + steps[idx].title + " prima di confermare.");
-            if (nameInp) nameInp.focus();
-            return;
-          }
-
-          selectedParts[key] = {
-            name: finalName,
-            code: (codeInp ? codeInp.value : "").trim(),
-            qty: Math.max(1, Number(qtyInp ? qtyInp.value : 1) || 1),
-            price: Number(priceInp ? priceInp.value : 0) || 0,
-            skipped: false
-          };
-
-          if (idx < steps.length - 1) {
-            activeStepIndex = idx + 1;
-          } else {
-            activeStepIndex = -1;
-            showNotice("Lista manuale completata! Apri il Riepilogo & Checklist per i link o WhatsApp.");
-          }
-          renderWizard();
-        });
-      });
-    }
-
-    // --- FINESTRA MODALE RIEPILOGO & CHECKLIST ---
-    const summaryModal = document.getElementById("summary-modal");
-    const summaryModalBody = document.getElementById("summary-modal-body");
-    const summaryModalTotal = document.getElementById("summary-modal-total");
-    const checklistCounter = document.getElementById("summary-checklist-counter");
-    let checkedItemsMap = {};
-
-    function updateChecklistCounter(totalActive) {
-      const checkedCount = Array.from(summaryModalBody.querySelectorAll(".summary-item-check")).filter(c => c.checked).length;
-      checklistCounter.textContent = "Spunta ogni voce man mano che la aggiungi al carrello (" + checkedCount + " / " + totalActive + ")";
-    }
-
-    function renderAiListToSummary(list, prefix, includeAmazon, emptyHtml) {
-      if (!list.length) {
-        summaryModalBody.innerHTML = '<div class="status-msg">' + emptyHtml + '</div>';
-        summaryModalTotal.textContent = formatEuro(0);
-        updateChecklistCounter(0);
+    // --- AGENDA SCADENZE ---
+    function renderAgenda() {
+      const v = getActiveVehicle();
+      if (!v) {
+        agendaNoVehicle.style.display = "block";
+        agendaContent.style.display = "none";
         return;
       }
-      let total = 0;
-      summaryModalBody.innerHTML = list.map((p, idx) => {
-        total += Number(p.prezzo_numero) || 0;
-        const rowId = prefix + "_" + idx;
-        const isChecked = Boolean(checkedItemsMap[rowId]);
-        const bestCode = (p.codice_oem || p.codice_aftermarket || "").trim();
-        const codeBadge = bestCode ? ' <span class="badge badge-oem">' + escapeHtml(bestCode) + '</span>' : "";
+      agendaNoVehicle.style.display = "none";
+      agendaContent.style.display = "flex";
 
-        return (
-          '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
-            '<div style="flex:1; min-width:210px;">' +
-              '<label class="summary-check-label">' +
-                '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
-                '<div>' +
-                  '<span class="badge badge-cat" style="margin-bottom:4px;">' + escapeHtml(p.categoria || "Ricambio") + '</span>' + codeBadge +
-                  '<div class="summary-item-title" style="font-weight:700; font-size:15px;">' + escapeHtml(p.modello || "N/D") + ' (Q.tà: ' + escapeHtml(String(p.quantita || 1)) + ')</div>' +
-                  '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + escapeHtml(p.note_compatibilita || "") + '</div>' +
-                '</div>' +
-              '</label>' +
-            '</div>' +
-            '<div class="summary-row-right">' +
-              buildStoreButtonsHtml(bestCode, p.modello, includeAmazon) +
-              '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + '</div>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join("");
-      summaryModalTotal.textContent = formatEuro(total);
-      updateChecklistCounter(list.length);
-    }
-
-    function openSummaryModal() {
-      const modalTitleEl = document.getElementById("summary-modal-title");
-      const vehLabel = vehicleType === "moto" ? "Moto" : "Auto";
-
-      if (activeMode === "guided") {
-        modalTitleEl.textContent = "📋 Riepilogo Ricambi (" + vehLabel + ")";
-        renderAiListToSummary(
-          guidedParts,
-          "g",
-          false,
-          "Nessuna lista generata. Scrivi il ricambio e clicca su <strong>Trova Ricambi Compatibili (1 Token)</strong>."
-        );
-      } else if (activeMode === "free") {
-        modalTitleEl.textContent = "📋 Riepilogo Ricerca Libera (" + vehLabel + ")";
-        renderAiListToSummary(
-          freeParts,
-          "f",
-          true,
-          "Nessuna proposta generata in Ricerca Libera. Scrivi cosa cerchi per il tuo veicolo e clicca su <strong>Chiedi all'IA</strong>."
-        );
-      } else {
-        modalTitleEl.textContent = "📋 Riepilogo Lista Manuale (" + vehLabel + ")";
-        const steps = getCurrentSteps();
-        const selectedSteps = steps.filter(s => selectedParts[s.key]);
-        if (!selectedSteps.length) {
-          summaryModalBody.innerHTML = '<div class="status-msg">Nessuna voce ancora compilata. Espandi uno step per iniziare.</div>';
-          summaryModalTotal.textContent = formatEuro(0);
-          updateChecklistCounter(0);
-        } else {
-          let total = 0;
-          let activeCount = 0;
-          summaryModalBody.innerHTML = selectedSteps.map(s => {
-            const it = selectedParts[s.key];
-            const rowTotal = it.skipped ? 0 : ((Number(it.price) || 0) * (Number(it.qty) || 1));
-            total += rowTotal;
-            if (!it.skipped) activeCount++;
-
-            const rowId = "m_" + s.key;
-            const isChecked = Boolean(checkedItemsMap[rowId]);
-            const codeBadge = (!it.skipped && it.code) ? ' <span class="badge badge-oem">' + escapeHtml(it.code) + '</span>' : "";
-            const subText = it.skipped
-              ? "Già in garage (escluso dal totale)"
-              : ("Quantità: " + (it.qty || 1) + " × " + formatEuro(it.price));
-
-            return (
-              '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
-                '<div style="flex:1; min-width:210px;">' +
-                  '<label class="summary-check-label">' +
-                    '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
-                    '<div>' +
-                      '<span class="badge badge-cat" style="margin-bottom:4px;">' + s.title + '</span>' + codeBadge +
-                      '<div class="summary-item-title" style="font-weight:700; font-size:15px;">' + escapeHtml(it.name) + '</div>' +
-                      '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + subText + '</div>' +
-                    '</div>' +
-                  '</label>' +
-                '</div>' +
-                '<div class="summary-row-right">' +
-                  (!it.skipped ? buildStoreButtonsHtml(it.code, it.name, Boolean(s.showAmazon)) : "") +
-                  '<div style="font-weight:800; font-size:15px; white-space:nowrap;">' + formatEuro(rowTotal) + '</div>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("");
-          summaryModalTotal.textContent = formatEuro(total);
-          updateChecklistCounter(activeCount);
-        }
-      }
-
-      summaryModalBody.querySelectorAll(".summary-item-check").forEach(chk => {
-        chk.addEventListener("change", () => {
-          const rid = chk.dataset.rowId;
-          checkedItemsMap[rid] = chk.checked;
-          const rowEl = summaryModalBody.querySelector('.summary-row[data-row-id="' + rid + '"]');
-          if (rowEl) rowEl.classList.toggle("checked", chk.checked);
-          updateChecklistCounter(summaryModalBody.querySelectorAll(".summary-item-check").length);
-        });
-      });
-
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      summaryModal.classList.add("open");
-    }
-
-    function closeSummaryModal(e) {
-      if (e && e.type === "touchend") e.preventDefault();
-      summaryModal.classList.remove("open");
-      if (!librettoModal.classList.contains("open")) {
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-      }
-    }
-
-    ["btn-open-summary", "btn-open-summary-guided", "btn-open-summary-manual", "btn-open-summary-free"].forEach(id => {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener("click", openSummaryModal);
-    });
-
-    ["btn-close-summary", "btn-close-summary-footer"].forEach(id => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.addEventListener("click", closeSummaryModal);
-      btn.addEventListener("touchend", closeSummaryModal, { passive: false });
-    });
-
-    summaryModal.addEventListener("click", e => {
-      if (e.target === summaryModal) closeSummaryModal();
-    });
-    summaryModal.addEventListener("touchend", e => {
-      if (e.target === summaryModal) closeSummaryModal(e);
-    }, { passive: false });
-
-    document.getElementById("btn-clear-checks").addEventListener("click", () => {
-      checkedItemsMap = {};
-      openSummaryModal();
-    });
-
-    document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
-      const mapBtn = { guided: "btn-copy-guided", manual: "btn-copy-manual", free: "btn-copy-free" };
-      const target = document.getElementById(mapBtn[activeMode] || "btn-copy-guided");
-      if (target) target.click();
-    });
-
-    // --- FINESTRA MODALE LIBRETTO & SCADENZE ---
-    const librettoModal = document.getElementById("libretto-modal");
-    const librettoVehicleBanner = document.getElementById("libretto-vehicle-banner");
-    const librettoKmInput = document.getElementById("libretto-km");
-    const librettoLastServiceInput = document.getElementById("libretto-last-service");
-    const librettoTypeSelect = document.getElementById("libretto-type");
-    const librettoDescInput = document.getElementById("libretto-desc");
-    const librettoDateInput = document.getElementById("libretto-date");
-    const librettoCostInput = document.getElementById("libretto-cost");
-    const librettoEntriesList = document.getElementById("libretto-entries-list");
-    const librettoTotalCostEl = document.getElementById("libretto-total-cost");
-    let librettoVehicleId = null;
-
-    function getLibrettoVehicle() {
-      return garageState.vehicles.find(v => v.id === librettoVehicleId) || getActiveVehicleObj();
-    }
-
-    function renderLibrettoEntries() {
-      const v = getLibrettoVehicle();
-      if (!v) return;
-      const lib = ensureVehicleLibretto(v);
+      const lib = ensureVehicleData(v).libretto;
+      agendaKmInput.value = lib.kmAttuali || "";
+      agendaLastServiceInput.value = lib.ultimoTagliando || "";
 
       const sorted = [...lib.voci].sort((a, b) => {
         if (a.scadenza && b.scadenza) return a.scadenza.localeCompare(b.scadenza);
@@ -3232,130 +1540,83 @@
         return 0;
       });
 
-      const totalCost = sorted.reduce((acc, item) => acc + (Number(item.costo) || 0), 0);
-      librettoTotalCostEl.textContent = formatEuro(totalCost);
+      const total = sorted.reduce((acc, x) => acc + (Number(x.costo) || 0), 0);
+      agendaTotalEl.textContent = formatEuro(total);
+      agendaFooter.style.display = sorted.length ? "flex" : "none";
 
       if (!sorted.length) {
-        librettoEntriesList.innerHTML = '<div class="status-msg" style="padding:14px;">Nessuna scadenza o spesa registrata. Usa il modulo qui sopra per aggiungere bollo, assicurazione, revisione o tagliandi.</div>';
+        agendaListEl.innerHTML = '<div class="empty-msg">Nessuna scadenza salvata. Usa <strong>➕ Nuova scadenza / spesa</strong> per iniziare.</div>';
         return;
       }
 
-      librettoEntriesList.innerHTML = sorted.map(entry => {
-        const days = getDaysUntilDate(entry.scadenza);
-        let statusBadge = "";
-        if (days !== null) {
-          if (days < 0) {
-            statusBadge = '<span class="badge badge-danger">⚠️ Scaduto da ' + Math.abs(days) + ' gg (' + formatDateIT(entry.scadenza) + ')</span>';
-          } else if (days === 0) {
-            statusBadge = '<span class="badge badge-danger">⚠️ Scade OGGI (' + formatDateIT(entry.scadenza) + ')</span>';
-          } else if (days <= 30) {
-            statusBadge = '<span class="badge badge-warn">⏰ Tra ' + days + ' gg (' + formatDateIT(entry.scadenza) + ')</span>';
-          } else {
-            statusBadge = '<span class="badge badge-ok">📅 ' + formatDateIT(entry.scadenza) + '</span>';
-          }
+      agendaListEl.innerHTML = sorted.map(e => {
+        const d = getDaysUntil(e.scadenza);
+        let badge = "";
+        if (d !== null) {
+          if (d < 0) badge = '<span class="badge badge-danger">⚠️ Scaduto (' + formatDateIT(e.scadenza) + ")</span>";
+          else if (d === 0) badge = '<span class="badge badge-danger">⚠️ Scade OGGI</span>';
+          else if (d <= 30) badge = '<span class="badge badge-warn">⏰ Tra ' + d + " gg (" + formatDateIT(e.scadenza) + ")</span>";
+          else badge = '<span class="badge badge-ok">📅 ' + formatDateIT(e.scadenza) + "</span>";
         }
-
-        const costHtml = Number(entry.costo) > 0
-          ? '<span style="font-weight:800; font-size:14.5px; white-space:nowrap;">' + formatEuro(entry.costo) + '</span>'
-          : "";
-
         return (
-          '<div class="libretto-item-row">' +
-            '<div style="flex:1; min-width:200px;">' +
-              '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">' +
-                '<span class="badge badge-cat">' + escapeHtml(entry.tipo || "Nota") + '</span>' +
-                statusBadge +
-              '</div>' +
-              '<div style="font-weight:700; font-size:14px;">' + escapeHtml(entry.descrizione || "—") + '</div>' +
-            '</div>' +
-            '<div style="display:flex; align-items:center; gap:10px;">' +
-              costHtml +
-              '<button type="button" class="garage-mini-btn btn-del-libretto-entry" data-eid="' + escapeAttr(entry.id) + '" title="Elimina voce">🗑️</button>' +
-            '</div>' +
-          '</div>'
+          '<div class="agenda-item">' +
+            '<div style="flex:1; min-width:180px;">' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">' +
+                '<span class="badge badge-cat">' + escapeHtml(e.tipo || "Nota") + "</span>" +
+                badge +
+              "</div>" +
+              '<div style="font-size:14px; font-weight:700;">' + escapeHtml(e.descrizione || "—") + "</div>" +
+            "</div>" +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              (Number(e.costo) > 0 ? '<strong style="font-size:14px;">' + formatEuro(e.costo) + "</strong>" : "") +
+              '<button type="button" class="icon-mini btn-del-agenda" data-eid="' + escapeHtml(e.id) + '" title="Elimina">🗑️</button>' +
+            "</div>" +
+          "</div>"
         );
       }).join("");
 
-      librettoEntriesList.querySelectorAll(".btn-del-libretto-entry").forEach(btn => {
+      agendaListEl.querySelectorAll(".btn-del-agenda").forEach(btn => {
         btn.addEventListener("click", () => {
-          const eid = btn.dataset.eid;
-          lib.voci = lib.voci.filter(x => x.id !== eid);
+          lib.voci = lib.voci.filter(x => x.id !== btn.dataset.eid);
           saveGarage();
-          renderLibrettoEntries();
           renderGarage();
+          renderAgenda();
         });
       });
     }
 
-    function openLibrettoModal(vid) {
-      librettoVehicleId = vid || garageState.selectedId;
-      const v = getLibrettoVehicle();
-      if (!v) return showNotice("Salva prima un veicolo nel Garage per usare il Libretto.");
-      const lib = ensureVehicleLibretto(v);
-      const icon = v.type === "auto" ? "🚗" : "🏍️";
-      librettoVehicleBanner.textContent = icon + " " + formatVehicleFullLabel(v);
-      librettoKmInput.value = lib.kmAttuali || "";
-      librettoLastServiceInput.value = lib.ultimoTagliando || "";
-      librettoDescInput.value = "";
-      librettoDateInput.value = "";
-      librettoCostInput.value = "";
-      renderLibrettoEntries();
-
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      librettoModal.classList.add("open");
-    }
-
-    function closeLibrettoModal(e) {
-      if (e && e.type === "touchend") e.preventDefault();
-      librettoModal.classList.remove("open");
-      if (!summaryModal.classList.contains("open")) {
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-      }
-    }
-
-    ["btn-close-libretto", "btn-close-libretto-footer"].forEach(id => {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      btn.addEventListener("click", closeLibrettoModal);
-      btn.addEventListener("touchend", closeLibrettoModal, { passive: false });
-    });
-
-    librettoModal.addEventListener("click", e => {
-      if (e.target === librettoModal) closeLibrettoModal();
-    });
-    librettoModal.addEventListener("touchend", e => {
-      if (e.target === librettoModal) closeLibrettoModal(e);
-    }, { passive: false });
-
-    document.getElementById("btn-save-libretto-meta").addEventListener("click", () => {
-      const v = getLibrettoVehicle();
+    document.getElementById("btn-save-meta").addEventListener("click", () => {
+      const v = getActiveVehicle();
       if (!v) return;
-      const lib = ensureVehicleLibretto(v);
-      lib.kmAttuali = librettoKmInput.value.trim();
-      lib.ultimoTagliando = librettoLastServiceInput.value.trim();
+      ensureVehicleData(v).libretto.kmAttuali = agendaKmInput.value.trim();
+      v.libretto.ultimoTagliando = agendaLastServiceInput.value.trim();
       saveGarage();
       renderGarage();
-      showNotice("Chilometraggio e ultimo tagliando salvati nel Libretto.");
+      showNotice("✅ Km e ultimo tagliando salvati.");
     });
 
-    document.getElementById("btn-add-libretto-entry").addEventListener("click", () => {
-      const v = getLibrettoVehicle();
-      if (!v) return;
-      const lib = ensureVehicleLibretto(v);
-      const tipo = librettoTypeSelect.value || "Nota";
-      const descrizione = librettoDescInput.value.trim() || tipo;
-      const scadenza = librettoDateInput.value || "";
-      const costo = Number(librettoCostInput.value) || 0;
+    document.getElementById("btn-toggle-add-agenda").addEventListener("click", () => {
+      agendaForm.classList.toggle("open");
+      if (agendaForm.classList.contains("open")) agendaDescInput.focus();
+    });
+    document.getElementById("btn-cancel-agenda").addEventListener("click", () => {
+      agendaForm.classList.remove("open");
+    });
 
-      if (!librettoDescInput.value.trim() && !scadenza && !costo) {
-        showNotice("Inserisci almeno una descrizione, una scadenza o un costo.");
-        librettoDescInput.focus();
+    document.getElementById("btn-add-agenda").addEventListener("click", () => {
+      const v = getActiveVehicle();
+      if (!v) return;
+      const tipo = agendaTypeInput.value || "Nota";
+      const descrizione = agendaDescInput.value.trim() || tipo;
+      const scadenza = agendaDateInput.value || "";
+      const costo = Number(agendaCostInput.value) || 0;
+
+      if (!agendaDescInput.value.trim() && !scadenza && !costo) {
+        showNotice("Inserisci almeno una nota, una data o un costo.", "warn");
         return;
       }
 
-      lib.voci.push({
+      ensureVehicleData(v).libretto.voci.push({
         id: "lib_" + Date.now(),
         tipo,
         descrizione,
@@ -3363,128 +1624,61 @@
         costo
       });
       saveGarage();
-      librettoDescInput.value = "";
-      librettoDateInput.value = "";
-      librettoCostInput.value = "";
-      renderLibrettoEntries();
+      agendaDescInput.value = "";
+      agendaDateInput.value = "";
+      agendaCostInput.value = "";
+      agendaForm.classList.remove("open");
+      hideNotice();
       renderGarage();
+      renderAgenda();
     });
 
-    function buildLibrettoText() {
-      const v = getLibrettoVehicle();
+    function buildAgendaText() {
+      const v = getActiveVehicle();
       if (!v) return "";
-      const lib = ensureVehicleLibretto(v);
-      const lines = ["*📒 LIBRETTO VEICOLO — " + formatVehicleFullLabel(v) + "*"];
-      if (lib.kmAttuali) lines.push("• *Km attuali:* " + lib.kmAttuali);
-      if (lib.ultimoTagliando) lines.push("• *Ultimo tagliando:* " + lib.ultimoTagliando);
-      if (lib.voci.length) {
-        lines.push("");
-        let tot = 0;
-        lib.voci.forEach(entry => {
-          tot += Number(entry.costo) || 0;
-          let row = "• *" + entry.tipo + ":* " + entry.descrizione;
-          if (entry.scadenza) row += " (Scad: " + formatDateIT(entry.scadenza) + ")";
-          if (Number(entry.costo) > 0) row += " — " + formatEuro(entry.costo);
-          lines.push(row);
-        });
-        if (tot > 0) {
-          lines.push("");
-          lines.push("*Totale spese registrate:* " + formatEuro(tot));
-        }
-      }
+      const lib = ensureVehicleData(v).libretto;
+      const lines = ["*📅 SCADENZE — " + formatVehicleLabel(v) + "*"];
+      if (lib.kmAttuali) lines.push("🛣️ Km: " + lib.kmAttuali);
+      if (lib.ultimoTagliando) lines.push("🔧 Ultimo tagliando: " + lib.ultimoTagliando);
+      lib.voci.forEach(e => {
+        let row = "• *" + e.tipo + ":* " + e.descrizione;
+        if (e.scadenza) row += " (" + formatDateIT(e.scadenza) + ")";
+        if (Number(e.costo) > 0) row += " — " + formatEuro(e.costo);
+        lines.push(row);
+      });
       lines.push("_Creato con CiavIA_");
       return lines.join("\n");
     }
 
-    document.getElementById("btn-copy-libretto").addEventListener("click", () => {
-      const txt = buildLibrettoText().replace(/\*/g, "").replace(/_/g, "");
-      if (!txt) return;
+    document.getElementById("btn-copy-agenda").addEventListener("click", (e) => {
+      const txt = buildAgendaText().replace(/\*/g, "").replace(/_/g, "");
       if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      showNotice("Libretto copiato negli appunti!");
+      e.currentTarget.textContent = "✅ Copiato";
+      setTimeout(() => { e.target.textContent = "📋 Copia"; }, 1400);
     });
+    document.getElementById("btn-wa-agenda").addEventListener("click", () => shareWhatsApp(buildAgendaText()));
 
-    document.getElementById("btn-wa-libretto").addEventListener("click", () => {
-      const txt = buildLibrettoText();
-      if (!txt) return;
-      if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
-        window.CiavIAShare.openWhatsApp(txt);
-      } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
-      }
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        if (librettoModal.classList.contains("open")) closeLibrettoModal();
-        else if (summaryModal.classList.contains("open")) closeSummaryModal();
-      }
-    });
-
-    // --- AZIONI LISTA MANUALE ---
-    manualBudgetInput.addEventListener("input", updateManualSummary);
-
-    document.getElementById("btn-save-manual").addEventListener("click", () => {
-      localStorage.setItem(APP_CONFIG.manualStorageKey, JSON.stringify({
-        vehicleType: vehicleType,
-        vehicleName: manualVehicleInput.value.trim(),
-        budget: Number(manualBudgetInput.value) || 150,
-        selectedParts: selectedParts
-      }));
-      showNotice("Lista manuale salvata nel browser!");
-    });
-
-    document.getElementById("btn-copy-manual").addEventListener("click", () => {
-      const steps = getCurrentSteps();
-      const rows = steps.filter(s => selectedParts[s.key]).map(s => {
-        const it = selectedParts[s.key];
-        if (it.skipped) return "- " + s.title + ": Già in garage";
-        const rowTotal = (Number(it.price) || 0) * (Number(it.qty) || 1);
-        return "- " + s.title + ": " + it.name + (it.code ? " [" + it.code + "]" : "") + " (Q.tà: " + (it.qty || 1) + ") — " + formatEuro(rowTotal);
-      });
-      if (!rows.length) return showNotice("Compila almeno una voce prima di copiare.");
-      const total = steps.reduce((a, s) => {
-        const it = selectedParts[s.key];
-        if (!it || it.skipped) return a;
-        return a + ((Number(it.price) || 0) * (Number(it.qty) || 1));
-      }, 0);
-      const header = "LISTA RICAMBI (" + vehicleType.toUpperCase() + ")" + (manualVehicleInput.value.trim() ? " — " + manualVehicleInput.value.trim() : "");
-      if (navigator.clipboard) navigator.clipboard.writeText(header + "\n" + rows.join("\n") + "\nTOTALE: " + formatEuro(total));
-      showNotice("Lista manuale copiata negli appunti!");
-    });
-
-    document.getElementById("btn-reset-manual").addEventListener("click", () => {
-      selectedParts = {};
-      draftInputs = {};
-      checkedItemsMap = {};
-      activeStepIndex = 0;
-      renderWizard();
-      showNotice("Lista manuale azzerata.");
-    });
-
-    // --- INIZIALIZZAZIONE ---
-    loadGarage();
-    const saved = localStorage.getItem(APP_CONFIG.manualStorageKey);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed.vehicleType) vehicleType = parsed.vehicleType;
-        if (parsed.vehicleName) manualVehicleInput.value = parsed.vehicleName;
-        if (parsed.budget) manualBudgetInput.value = parsed.budget;
-        if (parsed.selectedParts) selectedParts = parsed.selectedParts;
-        const steps = getCurrentSteps();
-        const firstEmpty = steps.findIndex(s => !selectedParts[s.key]);
-        activeStepIndex = firstEmpty === -1 ? -1 : firstEmpty;
-      } catch (e) {}
-    }
-
-    if (garageState.selectedId) {
-      selectGarageVehicle(garageState.selectedId, true, true);
-    } else {
-      setGarageExpanded(true);
+    // --- INIT ---
+    function renderAll() {
       renderGarage();
-      setVehicleType(vehicleType);
+      renderSavedParts();
+      renderSearchResults();
+      renderAgenda();
     }
+
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+    loadGarage();
+    setGarageOpen(!garageState.selectedId);
+    renderAll();
+
+    window.addEventListener("ciavia:cloud-synced", () => {
+      loadGarage();
+      setGarageOpen(!garageState.selectedId);
+      renderAll();
+    });
   </script>
-  <script src="quota.js"></script>
 </body>
 </html>

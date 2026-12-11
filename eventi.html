@@ -73,7 +73,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -237,7 +237,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 11px 14px;
       font-size: 13.5px;
       font-weight: 600;
       display: none;
@@ -253,7 +253,7 @@
       box-shadow: var(--shadow);
     }
 
-    /* I MIEI EVENTI & LOCALI (RICHIUDIBILE IN ALTO) */
+    /* I MIEI EVENTI & LOCALI (RICHIUDIBILE + RIGHE ESPANDIBILI) */
     .saved-bar-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -262,7 +262,7 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .saved-compact-row {
@@ -295,7 +295,7 @@
     .saved-expanded-panel {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
     }
@@ -305,74 +305,79 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 300px;
+      max-height: 360px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    .saved-row {
+    .saved-item {
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .saved-row-head {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
+      padding: 11px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
     }
+    .saved-row-head:hover { background: var(--surface-hover); }
 
     .saved-row-main {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 180px;
+      min-width: 0;
       flex: 1;
     }
 
-    .saved-row-title { font-size: 13.5px; font-weight: 700; }
-    .saved-row-meta { font-size: 12px; color: var(--muted); }
-
-    /* BARRA COMPATTA 6 CATEGORIE */
-    .cat-switcher {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .cat-switcher::-webkit-scrollbar { display: none; }
-
-    .cat-tab {
-      flex: 1 0 auto;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 9px 12px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 13px;
+    .saved-row-title {
+      font-size: 13.5px;
       font-weight: 800;
-      white-space: nowrap;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      line-height: 1.25;
     }
-    .cat-tab:hover { background: var(--surface-hover); color: var(--text); }
-    .cat-tab.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
+    .saved-row-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* FORM RICHIUDIBILE */
+    .saved-chevron {
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .saved-item.open .saved-chevron {
+      transform: rotate(180deg);
+    }
+
+    .saved-row-details {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 12px 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .saved-item.open .saved-row-details {
+      display: flex;
+      padding-top: 10px;
+    }
+
+    /* CARD RICERCA UNICA E PULITA */
     .collapsible-strip {
       display: none;
       align-items: center;
@@ -392,9 +397,8 @@
 
     .search-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr auto;
+      grid-template-columns: 1.3fr 1fr;
       gap: 10px;
-      align-items: end;
     }
 
     .field label {
@@ -422,28 +426,86 @@
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    /* RADAR RAPIDO A 0 TOKEN */
-    .radar-wrap {
+    /* PILLOLE CATEGORIE COMPATTE DENTRO LA CARD */
+    .cat-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-switcher::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: 0.15s ease;
+    }
+    .cat-tab:hover { background: var(--surface-hover); color: var(--text); }
+    .cat-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .search-footer {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      gap: 10px;
     }
 
-    .radar-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
     }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    /* RADAR LINK RAPIDI A SCOMPARSA (0 TOKEN) */
+    .radar-toggle {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .radar-toggle:hover { color: var(--primary); }
 
     .radar-links {
-      display: flex;
+      display: none;
       gap: 7px;
       flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
+    .radar-links.open { display: flex; }
 
     .radar-pill {
       display: inline-flex;
@@ -471,18 +533,19 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--primary);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 15px;
       font-size: 13.5px;
       line-height: 1.5;
       display: none;
     }
 
-    /* GRIGLIA SCHEDE EVENTI & LOCALI */
+    /* GRIGLIA RISULTATI */
     .results-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
+    .results-grid:empty { display: none; }
 
     .event-card {
       background: var(--card);
@@ -529,12 +592,12 @@
       gap: 4px;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .event-meta-list strong { color: var(--text); }
 
     .event-desc {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       font-size: 13px;
       line-height: 1.45;
       color: var(--text);
@@ -559,6 +622,7 @@
       background: var(--surface-subtle);
       color: var(--text);
       text-decoration: none;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -587,27 +651,13 @@
       color: var(--amber-text);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
     .btn-secondary {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 10px;
+      font-family: inherit;
       font-weight: 600;
       font-size: 12.5px;
       cursor: pointer;
@@ -616,10 +666,10 @@
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-    .empty-state {
+    .loading-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 28px 18px;
+      padding: 24px 16px;
       color: var(--muted);
       font-size: 14px;
       background: var(--card);
@@ -627,13 +677,13 @@
       border-radius: 16px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 720px) {
       .search-grid { grid-template-columns: 1fr; }
       .results-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
+      body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
@@ -644,8 +694,7 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .card { padding: 14px 15px; }
-      .cat-tab { padding: 8px 10px; font-size: 12.5px; }
+      .card { padding: 14px; }
     }
   </style>
 </head>
@@ -656,7 +705,7 @@
         <img class="brand-logo" src="Assets/eventi_logo.webp" alt="Logo Eventi e Locali" />
         <div class="brand-text">
           <h1 id="page-title">🎭 Eventi & Locali</h1>
-          <p class="brand-tagline">Concerti, underground, teatro, cinema e sagre con Maps, contatti, social e WhatsApp.</p>
+          <p class="brand-tagline">Concerti, locali, teatro, cinema e sagre vicino a te.</p>
         </div>
       </div>
 
@@ -695,12 +744,12 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <!-- I MIEI EVENTI & LOCALI SALVATI (0 TOKEN) -->
+    <!-- I MIEI EVENTI & LOCALI SALVATI (ESPANDIBILI CON DETTAGLI COMPLETI) -->
     <section class="saved-bar-card" aria-label="I Miei Eventi e Locali">
       <div class="saved-compact-row">
         <div class="saved-compact-left">
-          <span class="saved-label">⭐ I Miei Eventi & Locali</span>
-          <span class="count-tag" id="saved-count-tag">0 salvati</span>
+          <span class="saved-label">⭐ Salvati</span>
+          <span class="count-tag" id="saved-count-tag">0</span>
         </div>
         <button class="btn-secondary" id="btn-toggle-saved" type="button">Apri ▾</button>
       </div>
@@ -710,17 +759,7 @@
       </div>
     </section>
 
-    <!-- BARRA 6 CATEGORIE -->
-    <div class="cat-switcher" role="tablist" aria-label="Categorie eventi">
-      <button class="cat-tab active" type="button" data-cat="tutti" role="tab" aria-selected="true">✨ Tutti</button>
-      <button class="cat-tab" type="button" data-cat="concerti" role="tab" aria-selected="false">🎵 Concerti</button>
-      <button class="cat-tab" type="button" data-cat="underground" role="tab" aria-selected="false">🎸 Underground</button>
-      <button class="cat-tab" type="button" data-cat="teatro" role="tab" aria-selected="false">🎭 Teatro</button>
-      <button class="cat-tab" type="button" data-cat="cinema" role="tab" aria-selected="false">🎬 Cinema</button>
-      <button class="cat-tab" type="button" data-cat="sagre" role="tab" aria-selected="false">🍷 Sagre</button>
-    </div>
-
-    <!-- RICERCA IA + RADAR A 0 TOKEN -->
+    <!-- CARD RICERCA UNICA E PULITA -->
     <section class="card">
       <div class="collapsible-strip" id="search-strip">
         <span class="collapsible-strip-text" id="search-strip-text">📍 Città • Periodo</span>
@@ -733,12 +772,12 @@
       <div class="search-body" id="search-body">
         <div class="search-grid">
           <div class="field">
-            <label for="city-input">📍 Città (salvata sul dispositivo)</label>
-            <input type="text" id="city-input" placeholder="Es. Reggio Calabria, Milano, Bologna..." />
+            <label for="city-input">📍 Città</label>
+            <input type="text" id="city-input" placeholder="Es. Reggio Calabria, Milano..." />
           </div>
 
           <div class="field">
-            <label for="period-select">📅 Quando / Cosa cercare</label>
+            <label for="period-select">📅 Quando</label>
             <select id="period-select">
               <option value="weekend" selected>Questo Weekend</option>
               <option value="oggi">Oggi e Domani</option>
@@ -746,12 +785,20 @@
               <option value="locali">🎸 Locali & Punti di riferimento</option>
             </select>
           </div>
-
-          <button class="btn-primary" id="btn-search-events" type="button">✨ Cerca con IA (1 token)</button>
         </div>
 
-        <div class="radar-wrap">
-          <span class="radar-label">⚡ Link rapidi diretti (0 token)</span>
+        <div class="cat-switcher" role="tablist" aria-label="Categorie eventi">
+          <button class="cat-tab active" type="button" data-cat="tutti" role="tab" aria-selected="true">✨ Tutti</button>
+          <button class="cat-tab" type="button" data-cat="concerti" role="tab" aria-selected="false">🎵 Concerti</button>
+          <button class="cat-tab" type="button" data-cat="underground" role="tab" aria-selected="false">🎸 Underground</button>
+          <button class="cat-tab" type="button" data-cat="teatro" role="tab" aria-selected="false">🎭 Teatro</button>
+          <button class="cat-tab" type="button" data-cat="cinema" role="tab" aria-selected="false">🎬 Cinema</button>
+          <button class="cat-tab" type="button" data-cat="sagre" role="tab" aria-selected="false">🍷 Sagre</button>
+        </div>
+
+        <div class="search-footer">
+          <button class="btn-primary" id="btn-search-events" type="button">✨ Cerca con IA (1 token)</button>
+          <button class="radar-toggle" id="btn-toggle-radar" type="button" aria-expanded="false">⚡ Link rapidi gratuiti (0 token) ▾</button>
           <div class="radar-links" id="radar-links"></div>
         </div>
       </div>
@@ -759,11 +806,7 @@
 
     <div class="advice-card" id="advice-card"></div>
 
-    <main class="results-grid" id="results-grid">
-      <div class="empty-state">
-        Inserisci la tua città, scegli una categoria e usa i <strong>link rapidi a 0 token</strong> oppure clicca su <strong>Cerca con IA (1 token)</strong> per avere schede complete di orari, Maps, telefono, social e WhatsApp.
-      </div>
-    </main>
+    <main class="results-grid" id="results-grid"></main>
   </div>
 
   <script src="quota.js"></script>
@@ -787,6 +830,7 @@
     const cityInput = document.getElementById("city-input");
     const periodSelect = document.getElementById("period-select");
     const btnSearchEvents = document.getElementById("btn-search-events");
+    const btnToggleRadar = document.getElementById("btn-toggle-radar");
     const radarLinksEl = document.getElementById("radar-links");
     const searchStrip = document.getElementById("search-strip");
     const searchStripText = document.getElementById("search-strip-text");
@@ -796,6 +840,7 @@
 
     let activeCategory = "tutti";
     let savedOpen = false;
+    let radarOpen = false;
     let currentItems = [];
     let currentAdvice = "";
 
@@ -846,28 +891,28 @@
 
       if (activeCategory === "underground") {
         links = [
-          { label: "🎸 Locali Live su Google", url: "https://www.google.com/search?q=" + encodeURIComponent("locali musica dal vivo club underground " + city) },
+          { label: "🎸 Locali Live", url: "https://www.google.com/search?q=" + encodeURIComponent("locali musica dal vivo club underground " + city) },
           { label: "🎟️ DICE", url: "https://dice.fm/search?query=" + encCity },
           { label: "🎧 Resident Advisor", url: "https://ra.co/search?q=" + encCity },
-          { label: "📍 Pub & Circoli su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("live music pub circolo " + city) },
+          { label: "📍 Pub & Circoli", url: "https://www.google.com/maps/search/" + encodeURIComponent("live music pub circolo " + city) },
           { label: "🎫 Eventbrite", url: "https://www.eventbrite.it/d/italy--" + encCity + "/music--events/" }
         ];
       } else if (activeCategory === "cinema") {
         links = [
-          { label: "🎬 Orari Cinema Google", url: "https://www.google.com/search?q=" + encodeURIComponent("cinema programmazione oggi " + city) },
+          { label: "🎬 Cinema Google", url: "https://www.google.com/search?q=" + encodeURIComponent("cinema programmazione oggi " + city) },
           { label: "🍿 MYmovies", url: "https://www.google.com/search?q=" + encodeURIComponent("site:mymovies.it cinema " + city) },
-          { label: "📍 Multisala su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("cinema " + city) }
+          { label: "📍 Multisala Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("cinema " + city) }
         ];
       } else if (activeCategory === "teatro") {
         links = [
           { label: "🎭 Spettacoli Google", url: "https://www.google.com/search?q=" + encodeURIComponent("teatro spettacoli " + city) },
           { label: "🎟️ Vivaticket", url: "https://www.vivaticket.com/it/search?q=" + encCity },
           { label: "🎫 TicketOne", url: "https://www.ticketone.it/search/?searchterm=" + encCity },
-          { label: "📍 Teatri su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("teatro " + city) }
+          { label: "📍 Teatri Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("teatro " + city) }
         ];
       } else if (activeCategory === "sagre") {
         links = [
-          { label: "🍷 Sagre e Feste Google", url: "https://www.google.com/search?q=" + encodeURIComponent("sagre feste mercatini questo weekend " + city) },
+          { label: "🍷 Sagre Google", url: "https://www.google.com/search?q=" + encodeURIComponent("sagre feste mercatini questo weekend " + city) },
           { label: "🎪 Eventi locali", url: "https://www.google.com/search?q=" + encodeURIComponent("eventi weekend " + city) },
           { label: "🎫 Eventbrite", url: "https://www.eventbrite.it/d/italy--" + encCity + "/events/" }
         ];
@@ -893,6 +938,15 @@
       ).join("");
     }
 
+    btnToggleRadar.addEventListener("click", () => {
+      radarOpen = !radarOpen;
+      radarLinksEl.classList.toggle("open", radarOpen);
+      btnToggleRadar.setAttribute("aria-expanded", String(radarOpen));
+      btnToggleRadar.textContent = radarOpen
+        ? "⚡ Nascondi link rapidi ▴"
+        : "⚡ Link rapidi gratuiti (0 token) ▾";
+    });
+
     cityInput.addEventListener("input", () => {
       localStorage.setItem(CITY_KEY, cityInput.value.trim());
       renderRadarLinks();
@@ -907,7 +961,6 @@
           t.setAttribute("aria-selected", String(isOn));
         });
         renderRadarLinks();
-        setSearchCollapsed(false);
       });
     });
 
@@ -929,19 +982,12 @@
       adviceCard.style.display = "none";
       setSearchCollapsed(false);
       renderResults();
-      renderRadarLinks();
-    renderSaved();
-    renderResults();
-    window.addEventListener("ciavia:cloud-synced", () => {
-      renderSaved();
-      renderResults();
-    });
       cityInput.focus();
     });
 
-    // --- COSTRUZIONE LINK AZIONI SCHEDA ---
+    // --- COSTRUZIONE LINK AZIONI ---
     function buildItemLinks(it) {
-      const city = cityInput.value.trim();
+      const city = it.citta || cityInput.value.trim();
       const placeQuery = [it.luogo || it.titolo, it.indirizzo, city].filter(Boolean).join(" ");
       const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(placeQuery);
 
@@ -974,7 +1020,7 @@
       return lines.join("\n");
     }
 
-    // --- SALVATI (0 TOKEN) ---
+    // --- SALVATI (0 TOKEN, ESPANDIBILI CON DETTAGLI COMPLETI) ---
     function loadSaved() {
       try {
         const raw = localStorage.getItem(SAVED_KEY);
@@ -1014,52 +1060,73 @@
 
     function renderSaved() {
       const list = loadSaved();
-      savedCountTag.textContent = list.length === 1 ? "1 salvato" : (list.length + " salvati");
+      savedCountTag.textContent = String(list.length);
       savedListEl.innerHTML = "";
 
       if (!list.length) {
-        savedListEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nessun evento o locale salvato. Usa ⭐ Salva sulle schede per tenerli sempre a portata di mano (anche offline).</div>';
+        savedListEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nessun evento salvato. Tocca ☆ Salva su una scheda per ritrovarla qui.</div>';
         return;
       }
 
       list.forEach((it, idx) => {
         const links = buildItemLinks(it);
-        const row = document.createElement("div");
-        row.className = "saved-row";
+        const isLocale = String(it.tipo || "").toLowerCase() === "locale";
+        const item = document.createElement("div");
+        item.className = "saved-item";
 
-        const main = document.createElement("div");
-        main.className = "saved-row-main";
-        main.innerHTML =
-          '<div class="saved-row-title">' + escapeHtml(it.titolo) + "</div>" +
-          '<div class="saved-row-meta">' + escapeHtml([it.data_orario, it.luogo || it.indirizzo, it.telefono].filter(Boolean).join(" • ") || it.categoria || "") + "</div>";
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "saved-row-head";
+        head.setAttribute("aria-expanded", "false");
+        head.innerHTML =
+          '<span class="saved-row-main">' +
+            '<span class="saved-row-title">' + escapeHtml(it.titolo || "Senza titolo") + "</span>" +
+            '<span class="saved-row-meta">' + escapeHtml([it.data_orario, it.luogo || it.citta].filter(Boolean).join(" • ") || it.categoria || "") + "</span>" +
+          "</span>" +
+          '<span class="saved-chevron">▾</span>';
 
-        const actions = document.createElement("div");
-        actions.style.display = "flex";
-        actions.style.gap = "6px";
-        actions.style.flexWrap = "wrap";
+        const details = document.createElement("div");
+        details.className = "saved-row-details";
+        details.innerHTML =
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<span class="badge ' + (isLocale ? "badge-local" : "badge-cat") + '">' + escapeHtml(it.categoria || (isLocale ? "Locale" : "Evento")) + "</span>" +
+            (it.prezzo ? '<span class="badge badge-price">' + escapeHtml(it.prezzo) + "</span>" : "") +
+          "</div>" +
+          '<div class="event-meta-list">' +
+            (it.data_orario ? "<div>🕒 <strong>" + escapeHtml(it.data_orario) + "</strong></div>" : "") +
+            (it.luogo || it.indirizzo ? "<div>📍 " + escapeHtml([it.luogo, it.indirizzo].filter(Boolean).join(" — ")) + "</div>" : "") +
+            (links.hasPhone ? "<div>📞 <strong>" + escapeHtml(it.telefono) + "</strong></div>" : "") +
+          "</div>" +
+          (it.descrizione ? '<p class="event-desc">' + escapeHtml(it.descrizione) + "</p>" : "") +
+          '<div class="event-actions">' +
+            '<a class="act-btn" href="' + links.mapsUrl + '" target="_blank" rel="noopener noreferrer">📍 Maps</a>' +
+            (links.hasPhone ? '<a class="act-btn call" href="tel:' + encodeURIComponent(links.cleanPhone) + '">📞 Chiama</a>' : "") +
+            '<a class="act-btn" href="' + links.igUrl + '" target="_blank" rel="noopener noreferrer">📸 IG</a>' +
+            '<a class="act-btn" href="' + links.fbUrl + '" target="_blank" rel="noopener noreferrer">📘 FB</a>' +
+            '<button type="button" class="act-btn wa btn-saved-wa">💬 WhatsApp</button>' +
+            '<button type="button" class="act-btn btn-saved-del" title="Rimuovi">🗑️ Rimuovi</button>' +
+          "</div>";
 
-        actions.innerHTML =
-          '<a class="act-btn" href="' + links.mapsUrl + '" target="_blank" rel="noopener noreferrer">📍 Maps</a>' +
-          (links.hasPhone ? '<a class="act-btn call" href="tel:' + encodeURIComponent(links.cleanPhone) + '">📞</a>' : "") +
-          '<button type="button" class="act-btn wa btn-saved-wa">💬</button>' +
-          '<button type="button" class="act-btn btn-saved-del" title="Rimuovi">🗑️</button>';
+        head.addEventListener("click", () => {
+          const isOpen = item.classList.toggle("open");
+          head.setAttribute("aria-expanded", String(isOpen));
+        });
 
-        actions.querySelector(".btn-saved-wa").addEventListener("click", () => {
+        details.querySelector(".btn-saved-wa").addEventListener("click", () => {
           const txt = buildShareText(it);
           if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) window.CiavIAShare.openWhatsApp(txt);
           else window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
         });
 
-        actions.querySelector(".btn-saved-del").addEventListener("click", () => {
+        details.querySelector(".btn-saved-del").addEventListener("click", () => {
           const next = loadSaved();
           next.splice(idx, 1);
           saveList(next);
           renderResults();
         });
 
-        row.appendChild(main);
-        row.appendChild(actions);
-        savedListEl.appendChild(row);
+        item.append(head, details);
+        savedListEl.appendChild(item);
       });
     }
 
@@ -1078,13 +1145,9 @@
         adviceCard.style.display = "none";
       }
 
-      if (!currentItems.length) {
-        resultsGrid.innerHTML =
-          '<div class="empty-state">Inserisci la tua città, scegli una categoria e usa i <strong>link rapidi a 0 token</strong> oppure clicca su <strong>Cerca con IA (1 token)</strong> per avere schede complete di orari, Maps, telefono, social e WhatsApp.</div>';
-        return;
-      }
-
       resultsGrid.innerHTML = "";
+      if (!currentItems.length) return;
+
       currentItems.forEach(it => {
         const links = buildItemLinks(it);
         const alreadySaved = isSaved(it);
@@ -1160,7 +1223,7 @@
       hideNotice();
       btnSearchEvents.disabled = true;
       btnSearchEvents.textContent = "⏳ Ricerca in corso...";
-      resultsGrid.innerHTML = '<div class="empty-state">Sto cercando eventi, locali live e contatti verificati per <strong>' + escapeHtml(citta) + "</strong>...</div>";
+      resultsGrid.innerHTML = '<div class="loading-state">Sto cercando eventi e locali per <strong>' + escapeHtml(citta) + "</strong>...</div>";
 
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/eventi", {
@@ -1247,6 +1310,11 @@
     renderRadarLinks();
     renderSaved();
     renderResults();
+
+    window.addEventListener("ciavia:cloud-synced", () => {
+      renderSaved();
+      renderResults();
+    });
   </script>
 </body>
 </html>

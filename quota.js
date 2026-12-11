@@ -1383,16 +1383,16 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       /* TESTATA CON SFONDO SFUMATO */
       .top-bar {
-        background: linear-gradient(135deg, rgba(59, 91, 253, 0.11) 0%, rgba(14, 165, 233, 0.06) 55%, rgba(255, 255, 255, 0.85) 100%);
-        border: 1px solid rgba(59, 91, 253, 0.16);
+        background: linear-gradient(145deg, rgba(59, 91, 253, 0.20) 0%, rgba(14, 165, 233, 0.12) 52%, rgba(255, 255, 255, 0.96) 100%);
+        border: 1px solid rgba(59, 91, 253, 0.24);
         border-radius: 18px;
         padding: 14px 16px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
       }
       body.dark-theme .top-bar {
-        background: linear-gradient(135deg, rgba(79, 107, 255, 0.22) 0%, rgba(14, 165, 233, 0.10) 55%, rgba(30, 41, 59, 0.85) 100%);
-        border-color: rgba(79, 107, 255, 0.28);
-        box-shadow: 0 6px 20px rgba(2, 6, 23, 0.35);
+        background: linear-gradient(145deg, rgba(79, 107, 255, 0.34) 0%, rgba(14, 165, 233, 0.18) 52%, rgba(30, 41, 59, 0.96) 100%);
+        border-color: rgba(79, 107, 255, 0.38);
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.42);
       }
       .top-controls {
         width: 100% !important;
