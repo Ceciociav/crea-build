@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ricambi Auto & Moto — CiavIA</title>
+  <title>Garage & Ricambi — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -32,8 +32,10 @@
       --amber-text: #b45309;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
-      --danger-border: #fecaca;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     body.dark-theme {
@@ -57,8 +59,8 @@
       --amber-text: #fbbf24;
       --danger-soft: rgba(185, 28, 28, 0.22);
       --danger-text: #f87171;
-      --danger-border: rgba(248, 113, 113, 0.35);
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
@@ -68,16 +70,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      padding-bottom: 40px;
     }
 
     /* TESTATA COMPATTA UNIFORME */
@@ -231,120 +235,371 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
-    }
-    .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
-    .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
-
-    .card {
+    /* PLANCIA MINIMAL: 1 RETTANGOLARE + 2 QUADRATI (STILE DIETA) */
+    .garage-tile {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    /* 1. GARAGE COMPATTO (SI RIMPICCIOLISCE AUTOMATICAMENTE) */
-    .garage-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 15px;
+      border-radius: 18px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .garage-head {
+    .garage-tile-trigger {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .garage-active-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .garage-active-title {
-      font-size: 15px;
-      font-weight: 800;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
       color: var(--text);
-    }
-
-    .garage-panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .garage-panel.open { display: flex; }
-
-    .garage-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .garage-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-subtle);
+      font-family: inherit;
+      text-align: left;
       cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .garage-item:hover { border-color: var(--primary); }
-    .garage-item.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      touch-action: manipulation;
     }
 
-    .garage-item-main {
+    .garage-tile-left {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      gap: 12px;
       min-width: 0;
       flex: 1;
     }
 
-    .garage-item-name {
+    .tile-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .tile-icon.tone-garage { background: var(--primary-soft); }
+    .tile-icon.tone-saved { background: var(--amber-bg); }
+    .tile-icon.tone-agenda { background: var(--blue-bg); }
+
+    .garage-tile-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .garage-tile-text strong {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .garage-tile-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .tile-edit-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .garage-tile-trigger:hover .tile-edit-pill {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .garage-actions {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 2 QUADRATI AFFIANCATI */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .square-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 152px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .square-tile:hover,
+    .square-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+    .square-tile:active { transform: scale(0.985); }
+
+    .square-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .square-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .square-badge.has-items { background: var(--primary-soft); color: var(--primary); }
+    .square-badge.is-warn { background: var(--amber-bg); color: var(--amber-text); }
+    .square-badge.is-danger { background: var(--danger-soft); color: var(--danger-text); }
+
+    .square-body h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .square-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* PULSANTI & BADGE */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
+    .badge-oem { background: var(--blue-bg); color: var(--blue-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-ok { background: var(--green-bg); color: var(--green-text); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 430px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
     }
 
-    .garage-item-meta {
-      font-size: 12px;
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* CAMPI FORM */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .grid-search {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
 
-    .garage-item-actions {
-      display: inline-flex;
-      gap: 4px;
-      flex-shrink: 0;
+    /* ELEMENTI LISTE NELLE MODALI */
+    .garage-item,
+    .agenda-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+    .garage-item { cursor: pointer; transition: 0.15s ease; }
+    .garage-item:hover { border-color: var(--primary); }
+    .garage-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .icon-mini {
@@ -363,213 +618,25 @@
     }
     .icon-mini:hover { border-color: var(--primary); background: var(--surface-hover); }
 
-    .garage-form {
+    .sub-form {
       display: none;
       flex-direction: column;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-    .garage-form.open { display: flex; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .grid-search {
-      display: grid;
-      grid-template-columns: 1fr 120px;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
+      padding: 12px;
+      border-radius: 12px;
       background: var(--surface-subtle);
-      color: var(--text);
-      outline: none;
+      border: 1px dashed var(--border);
     }
-    .field input:focus, .field select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
-    }
+    .sub-form.open { display: flex; }
 
-    /* 2. DUE SOLE SCHEDE: RICAMBI / SCADENZE */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 5px;
-      box-shadow: var(--shadow);
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
-      transition: 0.15s ease;
-    }
-    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .tab-panel.active { display: flex; }
-
-    /* RICAMBI SALVATI (COLLASSABILE) */
-    .saved-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 15px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .saved-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .saved-body {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .saved-body.open { display: flex; }
-
-    .count-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 3px 8px;
-      border-radius: 8px;
-    }
-
-    /* BADGES */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
-    .badge-oem { background: var(--blue-bg); color: var(--blue-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .badge-ok { background: var(--green-bg); color: var(--green-text); }
-    .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
-
-    /* PULSANTI */
-    .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
-    .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
-
-    /* CONSIGLIO / NOTA TECNICA */
-    .advice-box {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 12px 15px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      white-space: pre-line;
-      display: none;
-    }
-
-    /* SCHEDE RICAMBI (NIENTE TABELLE LARGHE) */
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .parts-grid:empty { display: none; }
-
+    /* SCHEDE RICAMBI */
     .part-card {
-      background: var(--card);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 15px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
     }
 
@@ -582,7 +649,7 @@
     }
 
     .part-price {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--primary);
       white-space: nowrap;
@@ -590,13 +657,13 @@
 
     .part-title {
       margin: 4px 0 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       line-height: 1.25;
     }
 
     .part-note {
-      margin: 6px 0 0;
+      margin: 5px 0 0;
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.45;
@@ -606,7 +673,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
@@ -617,7 +684,7 @@
       padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      background: var(--card);
       color: var(--text);
       text-decoration: none;
       font-family: inherit;
@@ -625,73 +692,101 @@
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
-      transition: 0.15s;
     }
     .act-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
-
     .act-btn.autodoc {
       background: rgba(249, 115, 22, 0.13);
       border-color: rgba(249, 115, 22, 0.35);
       color: #ea580c;
     }
     body.dark-theme .act-btn.autodoc { color: #fb923c; }
-
     .act-btn.amazon {
       background: rgba(245, 158, 11, 0.14);
       border-color: rgba(245, 158, 11, 0.4);
       color: #b45309;
     }
     body.dark-theme .act-btn.amazon { color: #fbbf24; }
-
     .act-btn.wa {
       background: rgba(37, 211, 102, 0.14);
       border-color: rgba(37, 211, 102, 0.45);
       color: #15803d;
     }
     body.dark-theme .act-btn.wa { color: #4ade80; }
-
     .act-btn.saved {
       background: var(--amber-bg);
       border-color: transparent;
       color: var(--amber-text);
     }
 
-    /* AGENDA SCADENZE */
-    .agenda-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--card);
+    .advice-box {
+      background: var(--primary-soft);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      flex-wrap: wrap;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-line;
+      display: none;
     }
 
-    .agenda-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 6px;
+    .status-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
     }
 
-    .empty-msg {
+    .empty-state {
       text-align: center;
-      padding: 20px 14px;
+      padding: 22px 12px;
       color: var(--muted);
-      font-size: 13.5px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
     }
 
-    @media (max-width: 720px) {
-      .grid-2, .grid-search, .parts-grid { grid-template-columns: 1fr; }
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
     }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
       body { padding: 14px 12px 28px; }
@@ -705,7 +800,12 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .card { padding: 14px; }
+      .garage-tile { padding: 14px; }
+      .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 42px; height: 42px; font-size: 21px; border-radius: 12px; }
+      .square-body h2 { font-size: 15px; }
+      .square-body p { font-size: 12px; }
+      .grid-2, .grid-search { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -713,10 +813,10 @@
   <div class="container">
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/logo.webp" alt="Logo Ricambi Auto e Moto" />
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo Garage e Ricambi" />
         <div class="brand-text">
           <h1>🏍️ Garage & Ricambi</h1>
-          <p class="brand-tagline">I tuoi mezzi, le scadenze e i ricambi compatibili.</p>
+          <p class="brand-tagline">I tuoi mezzi, le scadenze e i ricambi compatibili in Cloud.</p>
         </div>
       </div>
 
@@ -753,26 +853,65 @@
       </div>
     </header>
 
-    <div class="notice" id="notice-box"></div>
+    <!-- 1. RIQUADRO RETTANGOLARE: IL MIO GARAGE + CERCA RICAMBI -->
+    <section class="garage-tile" aria-label="Il Mio Garage">
+      <button type="button" class="garage-tile-trigger" id="btn-open-garage">
+        <span class="garage-tile-left">
+          <span class="tile-icon tone-garage" id="garage-tile-icon" aria-hidden="true">🚘</span>
+          <span class="garage-tile-text">
+            <strong id="garage-tile-title">Aggiungi il tuo mezzo</strong>
+            <span id="garage-tile-sub">Salva la tua auto o moto per cercare ricambi e gestire scadenze.</span>
+          </span>
+        </span>
+        <span class="tile-edit-pill" id="garage-edit-pill">➕ Aggiungi</span>
+      </button>
 
-    <!-- 1. IL MIO GARAGE (COMPATTO QUANDO HAI UN MEZZO ATTIVO) -->
-    <section class="garage-bar" aria-label="Il Mio Garage">
-      <div class="garage-head">
-        <div class="garage-active-info">
-          <span class="garage-active-title" id="garage-active-title">🚘 Nessun mezzo nel Garage</span>
-          <span id="garage-active-alerts"></span>
-        </div>
-        <button class="btn-secondary" id="btn-toggle-garage" type="button">Apri Garage ▾</button>
+      <div class="garage-actions" id="garage-actions" style="display:none;">
+        <button type="button" class="btn-primary" id="btn-open-search">🔍 Cerca Ricambi (1 token)</button>
       </div>
+    </section>
 
-      <div class="garage-panel" id="garage-panel">
-        <div class="garage-list" id="garage-list"></div>
+    <!-- 2. DUE RIQUADRI QUADRATI: RICAMBI SALVATI & SCADENZE -->
+    <section class="squares-grid" aria-label="Strumenti del mezzo">
+      <button type="button" class="square-tile" id="btn-open-saved">
+        <div class="square-head">
+          <span class="tile-icon tone-saved" aria-hidden="true">⭐</span>
+          <span class="square-badge" id="saved-count-badge">0 salvati</span>
+        </div>
+        <div class="square-body">
+          <h2>Ricambi Salvati</h2>
+          <p>Link venditori, copia e WhatsApp.</p>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-agenda">
+        <div class="square-head">
+          <span class="tile-icon tone-agenda" aria-hidden="true">📅</span>
+          <span class="square-badge" id="agenda-count-badge">0 voci</span>
+        </div>
+        <div class="square-body">
+          <h2>Scadenze & Km</h2>
+          <p>Bollo, assicurazione, revisione e spese.</p>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <!-- MODALE 1: IL MIO GARAGE -->
+  <div class="modal-backdrop" id="garage-modal" role="dialog" aria-modal="true" aria-labelledby="garage-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="garage-modal-title">🚘 Il Mio Garage</h3>
+        <button type="button" class="btn-secondary" data-close-modal="garage-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div id="garage-list" style="display:flex; flex-direction:column; gap:8px;"></div>
 
         <div>
-          <button class="btn-secondary" id="btn-show-add-vehicle" type="button">➕ Aggiungi mezzo</button>
+          <button type="button" class="btn-secondary" id="btn-show-add-vehicle">➕ Aggiungi nuovo mezzo</button>
         </div>
 
-        <div class="garage-form" id="garage-form">
+        <div class="sub-form" id="garage-form">
           <div class="grid-2">
             <div class="field">
               <label for="veh-type">Tipo</label>
@@ -799,185 +938,202 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary" id="btn-save-vehicle" type="button" style="width:auto; padding:10px 18px;">💾 Salva mezzo</button>
-            <button class="btn-secondary" id="btn-cancel-vehicle" type="button">Annulla</button>
+            <button type="button" class="btn-primary" id="btn-save-vehicle" style="width:auto; padding:10px 18px;">💾 Salva mezzo</button>
+            <button type="button" class="btn-secondary" id="btn-cancel-vehicle">Annulla</button>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 2. DUE SOLE SCHEDE: RICAMBI / SCADENZE -->
-    <div class="tabs-bar" role="tablist" aria-label="Sezioni veicolo">
-      <button class="tab-btn active" id="tab-parts" type="button" role="tab" aria-selected="true">🔍 Ricambi</button>
-      <button class="tab-btn" id="tab-agenda" type="button" role="tab" aria-selected="false">
-        <span>📅 Scadenze</span>
-        <span id="tab-agenda-badge"></span>
-      </button>
     </div>
+  </div>
 
-    <!-- SCHEDA A: CERCA & SALVA RICAMBI -->
-    <section class="tab-panel active" id="panel-parts">
-      <div class="saved-card" id="saved-parts-card">
-        <div class="saved-head">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:14px; font-weight:800;">⭐ Ricambi salvati</span>
-            <span class="count-tag" id="saved-parts-count">0</span>
+  <!-- MODALE 2: CERCA RICAMBI (OPZIONE A: MANTIENE ULTIMA RICERCA + PULIZIA CON CONFERMA) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="search-modal-title">🔍 Cerca Ricambi</h3>
+        <button type="button" class="btn-secondary" data-close-modal="search-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <!-- VISTA 1: FORM DI RICERCA -->
+        <div id="search-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro" id="search-vehicle-intro">Scrivi il ricambio o l'intervento che cerchi per il tuo mezzo.</p>
+          <div class="grid-search">
+            <div class="field">
+              <label for="part-query">Cosa ti serve?</label>
+              <input type="text" id="part-query" placeholder="Es. Pastiglie freno, olio + filtro, specchietto destro..." />
+            </div>
+            <div class="field">
+              <label for="part-budget">Budget € (opz.)</label>
+              <input type="number" id="part-budget" value="150" min="10" max="10000" step="10" />
+            </div>
           </div>
-          <button class="btn-secondary" id="btn-toggle-saved-parts" type="button">Apri ▾</button>
+          <button type="button" class="btn-primary" id="btn-run-search">🔍 Cerca ricambi (1 token)</button>
+          <div id="status-search" class="status-box"></div>
         </div>
-        <div class="saved-body" id="saved-parts-body"></div>
-      </div>
 
-      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
-        <div class="grid-search">
+        <!-- VISTA 2: RISULTATI -->
+        <div id="search-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span id="search-result-label" style="font-size:13px; font-weight:700; color:var(--muted);"></span>
+            <button type="button" class="btn-secondary" id="btn-new-search">🧹 Nuova ricerca</button>
+          </div>
+          <div class="advice-box" id="parts-advice"></div>
+          <div id="parts-results" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA ELIMINAZIONE RICERCA (CON SPUNTA "NON MOSTRARE PIÙ") -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Nuova ricerca</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Avviando una nuova ricerca <strong>i risultati attuali verranno eliminati</strong>. Assicurati di aver salvato i ricambi che ti interessano con <strong>☆ Salva</strong>.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci e cerca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: RICAMBI SALVATI -->
+  <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="saved-modal-title">⭐ Ricambi Salvati</h3>
+        <button type="button" class="btn-secondary" data-close-modal="saved-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body" id="saved-list"></div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: SCADENZE & KM -->
+  <div class="modal-backdrop" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="agenda-modal-title">📅 Scadenze & Km</h3>
+        <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
           <div class="field">
-            <label for="part-query">Cosa ti serve per questo mezzo?</label>
-            <input type="text" id="part-query" placeholder="Es. Pastiglie freno, olio + filtro, specchietto destro..." />
+            <label for="agenda-km">🛣️ Km attuali</label>
+            <input type="text" id="agenda-km" placeholder="Es. 38.400 km" />
           </div>
           <div class="field">
-            <label for="part-budget">Budget € (opz.)</label>
-            <input type="number" id="part-budget" value="150" min="10" max="10000" step="10" />
+            <label for="agenda-last-service">🔧 Ultimo tagliando</label>
+            <input type="text" id="agenda-last-service" placeholder="Es. 10/2026 a 35.000 km" />
           </div>
         </div>
-        <button class="btn-primary" id="btn-search-parts" type="button">🔍 Cerca ricambi (1 token)</button>
-      </div>
 
-      <div class="advice-box" id="parts-advice"></div>
-      <div class="parts-grid" id="parts-results"></div>
-    </section>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btn-save-meta">💾 Salva km</button>
+          <button type="button" class="btn-secondary" id="btn-toggle-add-agenda" style="border-color:var(--primary); color:var(--primary);">➕ Nuova scadenza / spesa</button>
+        </div>
 
-    <!-- SCHEDA B: AGENDA SCADENZE DEL MEZZO -->
-    <section class="tab-panel" id="panel-agenda">
-      <div class="card" id="agenda-no-vehicle" style="display:none; text-align:center; color:var(--muted); font-size:13.5px;">
-        Aggiungi prima un mezzo nel <strong>Garage</strong> qui sopra per gestire le sue scadenze.
-      </div>
-
-      <div id="agenda-content" style="display:flex; flex-direction:column; gap:12px;">
-        <!-- STATO RAPIDO KM / TAGLIANDO -->
-        <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="sub-form" id="agenda-form">
           <div class="grid-2">
             <div class="field">
-              <label for="agenda-km">🛣️ Km attuali</label>
-              <input type="text" id="agenda-km" placeholder="Es. 38.400 km" />
+              <label for="agenda-type">Tipo</label>
+              <select id="agenda-type">
+                <option value="Bollo">🧾 Bollo</option>
+                <option value="Assicurazione">🛡️ Assicurazione</option>
+                <option value="Revisione">🔎 Revisione</option>
+                <option value="Tagliando">🔧 Tagliando</option>
+                <option value="Gomme">🛞 Gomme</option>
+                <option value="Riparazione">🛠️ Riparazione</option>
+                <option value="Nota">📝 Altro</option>
+              </select>
             </div>
             <div class="field">
-              <label for="agenda-last-service">🔧 Ultimo tagliando</label>
-              <input type="text" id="agenda-last-service" placeholder="Es. 10/2026 a 35.000 km" />
+              <label for="agenda-date">Data scadenza (opz.)</label>
+              <input type="date" id="agenda-date" />
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button class="btn-secondary" id="btn-save-meta" type="button">💾 Salva km</button>
-            <button class="btn-secondary" id="btn-toggle-add-agenda" type="button" style="border-color:var(--primary); color:var(--primary);">➕ Nuova scadenza / spesa</button>
+          <div class="grid-2">
+            <div class="field">
+              <label for="agenda-desc">Descrizione / Nota</label>
+              <input type="text" id="agenda-desc" placeholder="Es. Polizza annuale, Cambio olio..." />
+            </div>
+            <div class="field">
+              <label for="agenda-cost">Costo € (opz.)</label>
+              <input type="number" id="agenda-cost" min="0" step="0.5" placeholder="0" />
+            </div>
           </div>
-
-          <!-- FORM AGGIUNTA SCADENZA (A SCOMPARSA) -->
-          <div class="garage-form" id="agenda-form">
-            <div class="grid-2">
-              <div class="field">
-                <label for="agenda-type">Tipo</label>
-                <select id="agenda-type">
-                  <option value="Bollo">🧾 Bollo</option>
-                  <option value="Assicurazione">🛡️ Assicurazione</option>
-                  <option value="Revisione">🔎 Revisione</option>
-                  <option value="Tagliando">🔧 Tagliando</option>
-                  <option value="Gomme">🛞 Gomme</option>
-                  <option value="Riparazione">🛠️ Riparazione</option>
-                  <option value="Nota">📝 Altro</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="agenda-date">Data scadenza (opz.)</label>
-                <input type="date" id="agenda-date" />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="agenda-desc">Nota / Descrizione</label>
-                <input type="text" id="agenda-desc" placeholder="Es. Polizza annuale, Cambio olio..." />
-              </div>
-              <div class="field">
-                <label for="agenda-cost">Costo € (opz.)</label>
-                <input type="number" id="agenda-cost" min="0" step="0.5" placeholder="0" />
-              </div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn-primary" id="btn-add-agenda" type="button" style="width:auto; padding:10px 18px;">➕ Aggiungi</button>
-              <button class="btn-secondary" id="btn-cancel-agenda" type="button">Annulla</button>
-            </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-primary" id="btn-add-agenda" style="width:auto; padding:10px 18px;">➕ Aggiungi</button>
+            <button type="button" class="btn-secondary" id="btn-cancel-agenda">Annulla</button>
           </div>
         </div>
 
         <div id="agenda-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-
-        <div class="agenda-footer" id="agenda-footer" style="display:none;">
-          <div style="font-size:13.5px; font-weight:800;">
-            Totale spese: <span id="agenda-total" style="color:var(--primary);">0,00 €</span>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="act-btn" id="btn-copy-agenda" type="button">📋 Copia</button>
-            <button class="act-btn wa" id="btn-wa-agenda" type="button">💬 WhatsApp</button>
-          </div>
+      </div>
+      <div class="modal-footer" id="agenda-footer" style="display:none;">
+        <div style="font-size:13.5px; font-weight:800;">
+          Totale spese: <span id="agenda-total" style="color:var(--primary);">0,00 €</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="act-btn" id="btn-copy-agenda">📋 Copia</button>
+          <button type="button" class="act-btn wa" id="btn-wa-agenda">💬 WhatsApp</button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="quota.js"></script>
   <script>
     const THEME_KEY = "creabuild_theme_mode";
     const GARAGE_KEY = "ciavia_garage_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_ricambi_skip_clear_warn_v1";
 
+    // --- TEMA & DATA/ORA ---
     const datetimeEl = document.getElementById("live-datetime");
-    const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
-    const garageActiveTitle = document.getElementById("garage-active-title");
-    const garageActiveAlerts = document.getElementById("garage-active-alerts");
-    const btnToggleGarage = document.getElementById("btn-toggle-garage");
-    const garagePanel = document.getElementById("garage-panel");
-    const garageListEl = document.getElementById("garage-list");
-    const garageForm = document.getElementById("garage-form");
-    const vehTypeInput = document.getElementById("veh-type");
-    const vehModelInput = document.getElementById("veh-model");
-    const vehYearInput = document.getElementById("veh-year");
-    const vehDetailsInput = document.getElementById("veh-details");
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeBtn?.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
 
-    const tabParts = document.getElementById("tab-parts");
-    const tabAgenda = document.getElementById("tab-agenda");
-    const tabAgendaBadge = document.getElementById("tab-agenda-badge");
-    const panelParts = document.getElementById("panel-parts");
-    const panelAgenda = document.getElementById("panel-agenda");
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
 
-    const savedPartsCount = document.getElementById("saved-parts-count");
-    const btnToggleSavedParts = document.getElementById("btn-toggle-saved-parts");
-    const savedPartsBody = document.getElementById("saved-parts-body");
-    const partQueryInput = document.getElementById("part-query");
-    const partBudgetInput = document.getElementById("part-budget");
-    const btnSearchParts = document.getElementById("btn-search-parts");
-    const partsAdviceEl = document.getElementById("parts-advice");
-    const partsResultsEl = document.getElementById("parts-results");
-
-    const agendaNoVehicle = document.getElementById("agenda-no-vehicle");
-    const agendaContent = document.getElementById("agenda-content");
-    const agendaKmInput = document.getElementById("agenda-km");
-    const agendaLastServiceInput = document.getElementById("agenda-last-service");
-    const agendaForm = document.getElementById("agenda-form");
-    const agendaTypeInput = document.getElementById("agenda-type");
-    const agendaDateInput = document.getElementById("agenda-date");
-    const agendaDescInput = document.getElementById("agenda-desc");
-    const agendaCostInput = document.getElementById("agenda-cost");
-    const agendaListEl = document.getElementById("agenda-list");
-    const agendaFooter = document.getElementById("agenda-footer");
-    const agendaTotalEl = document.getElementById("agenda-total");
-
-    let garageState = { vehicles: [], selectedId: null };
-    let garageOpen = false;
-    let savedPartsOpen = false;
-    let editingVehicleId = null;
-    let searchResults = [];
-    let searchAdvice = "";
+    // --- HELPERS ---
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -991,38 +1147,56 @@
       return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
 
-    function updateDateTime() {
-      if (!datetimeEl) return;
-      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
       });
-    }
-
-    function showNotice(text, type = "") {
-      noticeBox.className = "notice" + (type ? " " + type : "");
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function hideNotice() {
-      noticeBox.style.display = "none";
-    }
-
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-    }
-
-    themeBtn.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const confirmM = document.getElementById("confirm-clear-modal");
+        if (confirmM.classList.contains("open")) {
+          closeModal("confirm-clear-modal");
+          return;
+        }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
     });
 
-    // --- DATI GARAGE (COMPATIBILE CON CLOUD SYNC ciavia_garage_v1) ---
+    // --- STATO GARAGE ---
+    let garageState = { vehicles: [], selectedId: null };
+    let editingVehicleId = null;
+    let searchResults = [];
+    let searchAdvice = "";
+    let lastSearchQuery = "";
+
     function ensureVehicleData(v) {
       if (!v) return v;
       if (!v.libretto || typeof v.libretto !== "object") {
@@ -1052,9 +1226,7 @@
     }
 
     function saveGarage() {
-      try {
-        localStorage.setItem(GARAGE_KEY, JSON.stringify(garageState));
-      } catch {}
+      try { localStorage.setItem(GARAGE_KEY, JSON.stringify(garageState)); } catch {}
     }
 
     function getActiveVehicle() {
@@ -1093,19 +1265,10 @@
         if (d < 0) expired++;
         else if (d <= 30) soon++;
       });
-      return { expired, soon };
+      return { expired, soon, total: v.libretto.voci.length };
     }
 
-    function buildAlertsHtml(v) {
-      if (!v) return "";
-      const s = getExpirySummary(v);
-      const out = [];
-      if (s.expired > 0) out.push('<span class="badge badge-danger">⚠️ ' + s.expired + (s.expired === 1 ? " scaduta" : " scadute") + "</span>");
-      if (s.soon > 0) out.push('<span class="badge badge-warn">⏰ ' + s.soon + " in scadenza</span>");
-      return out.join(" ");
-    }
-
-    // --- STORE LINKS & CONDIVISIONE ---
+    // --- STORE & WHATSAPP ---
     function buildStoreUrls(part, vehicle) {
       const isMoto = !vehicle || vehicle.type !== "auto";
       const baseAutodoc = isMoto ? "https://moto.auto-doc.it" : "https://www.auto-doc.it";
@@ -1141,12 +1304,61 @@
       }
     }
 
-    // --- RENDER GARAGE ---
-    function setGarageOpen(open) {
-      garageOpen = Boolean(open);
-      garagePanel.classList.toggle("open", garageOpen);
-      btnToggleGarage.textContent = garageOpen ? "Chiudi ▴" : (getActiveVehicle() ? "Cambia ▾" : "Aggiungi ▾");
+    // --- RENDER PLANCIA PRINCIPALE ---
+    function renderDashboard() {
+      const v = getActiveVehicle();
+      const iconEl = document.getElementById("garage-tile-icon");
+      const titleEl = document.getElementById("garage-tile-title");
+      const subEl = document.getElementById("garage-tile-sub");
+      const pillEl = document.getElementById("garage-edit-pill");
+      const actionsEl = document.getElementById("garage-actions");
+      const savedBadge = document.getElementById("saved-count-badge");
+      const agendaBadge = document.getElementById("agenda-count-badge");
+
+      if (v) {
+        ensureVehicleData(v);
+        iconEl.textContent = v.type === "auto" ? "🚗" : "🏍️";
+        titleEl.textContent = v.model;
+        const meta = [v.year, v.details, v.libretto.kmAttuali ? ("🛣️ " + v.libretto.kmAttuali) : ""].filter(Boolean).join(" • ");
+        subEl.textContent = meta || (v.type === "auto" ? "Auto attiva nel Garage" : "Moto attiva nel Garage");
+        pillEl.textContent = "✏️ Cambia";
+        actionsEl.style.display = "block";
+
+        const savedCount = v.ricambiSalvati.length;
+        savedBadge.textContent = savedCount === 1 ? "1 salvato" : `${savedCount} salvati`;
+        savedBadge.className = "square-badge" + (savedCount > 0 ? " has-items" : "");
+
+        const exp = getExpirySummary(v);
+        if (exp.expired > 0) {
+          agendaBadge.textContent = `⚠️ ${exp.expired} ${exp.expired === 1 ? "scaduta" : "scadute"}`;
+          agendaBadge.className = "square-badge is-danger";
+        } else if (exp.soon > 0) {
+          agendaBadge.textContent = `⏰ ${exp.soon} in scadenza`;
+          agendaBadge.className = "square-badge is-warn";
+        } else {
+          agendaBadge.textContent = exp.total === 1 ? "1 voce" : `${exp.total} voci`;
+          agendaBadge.className = "square-badge" + (exp.total > 0 ? " has-items" : "");
+        }
+      } else {
+        iconEl.textContent = "🚘";
+        titleEl.textContent = "Aggiungi il tuo mezzo";
+        subEl.textContent = "Salva la tua auto o moto per cercare ricambi e gestire scadenze.";
+        pillEl.textContent = "➕ Aggiungi";
+        actionsEl.style.display = "none";
+
+        savedBadge.textContent = "0 salvati";
+        savedBadge.className = "square-badge";
+        agendaBadge.textContent = "0 voci";
+        agendaBadge.className = "square-badge";
+      }
     }
+
+    // --- MODALE 1: GARAGE ---
+    const garageForm = document.getElementById("garage-form");
+    const vehTypeInput = document.getElementById("veh-type");
+    const vehModelInput = document.getElementById("veh-model");
+    const vehYearInput = document.getElementById("veh-year");
+    const vehDetailsInput = document.getElementById("veh-details");
 
     function openVehicleForm(veh = null) {
       editingVehicleId = veh ? veh.id : null;
@@ -1154,7 +1366,6 @@
       vehModelInput.value = veh ? veh.model : "";
       vehYearInput.value = veh ? (veh.year || "") : "";
       vehDetailsInput.value = veh ? (veh.details || "") : "";
-      setGarageOpen(true);
       garageForm.classList.add("open");
       vehModelInput.focus();
     }
@@ -1164,85 +1375,80 @@
       garageForm.classList.remove("open");
     }
 
-    function renderGarage() {
-      const active = getActiveVehicle();
-      if (active) {
-        const icon = active.type === "auto" ? "🚗" : "🏍️";
-        garageActiveTitle.textContent = icon + " " + formatVehicleLabel(active);
-        garageActiveAlerts.innerHTML = buildAlertsHtml(active);
-        const s = getExpirySummary(active);
-        const totAlerts = s.expired + s.soon;
-        tabAgendaBadge.innerHTML = totAlerts > 0
-          ? '<span class="badge ' + (s.expired > 0 ? "badge-danger" : "badge-warn") + '">' + totAlerts + "</span>"
-          : "";
-      } else {
-        garageActiveTitle.textContent = "🚘 Nessun mezzo nel Garage";
-        garageActiveAlerts.innerHTML = "";
-        tabAgendaBadge.innerHTML = "";
-      }
-
+    function renderGarageModalList() {
+      const listEl = document.getElementById("garage-list");
       if (!garageState.vehicles.length) {
-        garageListEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Aggiungi la tua auto o moto per salvare scadenze e cercare ricambi compatibili.</div>';
-      } else {
-        garageListEl.innerHTML = garageState.vehicles.map(v => {
-          const isSel = v.id === garageState.selectedId;
-          const icon = v.type === "auto" ? "🚗" : "🏍️";
-          const meta = [v.year, v.details, v.libretto?.kmAttuali ? ("🛣️ " + v.libretto.kmAttuali) : ""].filter(Boolean).join(" • ");
-          return (
-            '<div class="garage-item ' + (isSel ? "active" : "") + '" data-vid="' + escapeHtml(v.id) + '">' +
-              '<div class="garage-item-main">' +
-                '<div class="garage-item-name">' + icon + " " + escapeHtml(v.model) + " " + buildAlertsHtml(v) + "</div>" +
-                (meta ? '<div class="garage-item-meta">' + escapeHtml(meta) + "</div>" : "") +
-              "</div>" +
-              '<div class="garage-item-actions">' +
-                '<button type="button" class="icon-mini btn-edit-veh" data-vid="' + escapeHtml(v.id) + '" title="Modifica">✏️</button>' +
-                '<button type="button" class="icon-mini btn-del-veh" data-vid="' + escapeHtml(v.id) + '" title="Elimina">🗑️</button>' +
-              "</div>" +
-            "</div>"
-          );
-        }).join("");
-
-        garageListEl.querySelectorAll(".garage-item").forEach(row => {
-          row.addEventListener("click", e => {
-            if (e.target.closest("button")) return;
-            garageState.selectedId = row.dataset.vid;
-            saveGarage();
-            searchResults = [];
-            searchAdvice = "";
-            setGarageOpen(false);
-            renderAll();
-          });
-        });
-
-        garageListEl.querySelectorAll(".btn-edit-veh").forEach(btn => {
-          btn.addEventListener("click", e => {
-            e.stopPropagation();
-            const v = garageState.vehicles.find(x => x.id === btn.dataset.vid);
-            if (v) openVehicleForm(v);
-          });
-        });
-
-        garageListEl.querySelectorAll(".btn-del-veh").forEach(btn => {
-          btn.addEventListener("click", e => {
-            e.stopPropagation();
-            if (!window.confirm("Rimuovere questo mezzo, le sue scadenze e i ricambi salvati?")) return;
-            garageState.vehicles = garageState.vehicles.filter(x => x.id !== btn.dataset.vid);
-            if (garageState.selectedId === btn.dataset.vid) {
-              garageState.selectedId = garageState.vehicles[0] ? garageState.vehicles[0].id : null;
-            }
-            saveGarage();
-            searchResults = [];
-            searchAdvice = "";
-            if (!garageState.selectedId) setGarageOpen(true);
-            renderAll();
-          });
-        });
+        listEl.innerHTML = '<div class="empty-state">Nessun mezzo salvato. Aggiungi la tua auto o moto qui sotto.</div>';
+        return;
       }
 
-      btnToggleGarage.textContent = garageOpen ? "Chiudi ▴" : (active ? "Cambia ▾" : "Aggiungi ▾");
+      listEl.innerHTML = garageState.vehicles.map(v => {
+        const isSel = v.id === garageState.selectedId;
+        const icon = v.type === "auto" ? "🚗" : "🏍️";
+        const meta = [v.year, v.details].filter(Boolean).join(" • ");
+        return `
+          <div class="garage-item ${isSel ? "active" : ""}" data-vid="${escapeHtml(v.id)}">
+            <div style="flex:1; min-width:160px;">
+              <div style="font-size:14px; font-weight:800;">${icon} ${escapeHtml(v.model)} ${isSel ? '<span class="badge badge-ok">Attivo</span>' : ""}</div>
+              ${meta ? `<div style="font-size:12px; color:var(--muted);">${escapeHtml(meta)}</div>` : ""}
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="icon-mini btn-edit-veh" data-vid="${escapeHtml(v.id)}" title="Modifica">✏️</button>
+              <button type="button" class="icon-mini btn-del-veh" data-vid="${escapeHtml(v.id)}" title="Elimina">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".garage-item").forEach(row => {
+        row.addEventListener("click", e => {
+          if (e.target.closest("button")) return;
+          if (garageState.selectedId !== row.dataset.vid) {
+            garageState.selectedId = row.dataset.vid;
+            searchResults = [];
+            searchAdvice = "";
+            lastSearchQuery = "";
+            saveGarage();
+          }
+          renderDashboard();
+          closeModal("garage-modal");
+          showToast("✅ Mezzo selezionato!");
+        });
+      });
+
+      listEl.querySelectorAll(".btn-edit-veh").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const v = garageState.vehicles.find(x => x.id === btn.dataset.vid);
+          if (v) openVehicleForm(v);
+        });
+      });
+
+      listEl.querySelectorAll(".btn-del-veh").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          if (!window.confirm("Rimuovere questo mezzo, le sue scadenze e i ricambi salvati?")) return;
+          garageState.vehicles = garageState.vehicles.filter(x => x.id !== btn.dataset.vid);
+          if (garageState.selectedId === btn.dataset.vid) {
+            garageState.selectedId = garageState.vehicles[0] ? garageState.vehicles[0].id : null;
+            searchResults = [];
+            searchAdvice = "";
+            lastSearchQuery = "";
+          }
+          saveGarage();
+          renderDashboard();
+          renderGarageModalList();
+        });
+      });
     }
 
-    btnToggleGarage.addEventListener("click", () => setGarageOpen(!garageOpen));
+    document.getElementById("btn-open-garage").addEventListener("click", () => {
+      renderGarageModalList();
+      if (!garageState.vehicles.length) openVehicleForm(null);
+      else closeVehicleForm();
+      openModal("garage-modal");
+    });
+
     document.getElementById("btn-show-add-vehicle").addEventListener("click", () => {
       if (garageForm.classList.contains("open")) closeVehicleForm();
       else openVehicleForm(null);
@@ -1252,7 +1458,7 @@
     document.getElementById("btn-save-vehicle").addEventListener("click", () => {
       const model = vehModelInput.value.trim();
       if (!model) {
-        showNotice("Inserisci almeno marca e modello del mezzo.", "warn");
+        showToast("⚠️ Inserisci marca e modello");
         vehModelInput.focus();
         return;
       }
@@ -1264,13 +1470,7 @@
         const idx = garageState.vehicles.findIndex(v => v.id === editingVehicleId);
         if (idx >= 0) {
           const prev = ensureVehicleData(garageState.vehicles[idx]);
-          garageState.vehicles[idx] = {
-            ...prev,
-            type,
-            model,
-            year,
-            details
-          };
+          garageState.vehicles[idx] = { ...prev, type, model, year, details };
           garageState.selectedId = editingVehicleId;
         }
       } else {
@@ -1285,29 +1485,32 @@
           ricambiSalvati: []
         });
         garageState.selectedId = newId;
+        searchResults = [];
+        searchAdvice = "";
+        lastSearchQuery = "";
       }
 
       saveGarage();
       closeVehicleForm();
-      setGarageOpen(false);
-      hideNotice();
-      renderAll();
+      renderDashboard();
+      closeModal("garage-modal");
+      showToast("💾 Mezzo salvato nel Garage!");
     });
 
-    // --- SWITCHER 2 SCHEDE ---
-    function switchTab(name) {
-      const isParts = name === "parts";
-      tabParts.classList.toggle("active", isParts);
-      tabAgenda.classList.toggle("active", !isParts);
-      tabParts.setAttribute("aria-selected", String(isParts));
-      tabAgenda.setAttribute("aria-selected", String(!isParts));
-      panelParts.classList.toggle("active", isParts);
-      panelAgenda.classList.toggle("active", !isParts);
-    }
-    tabParts.addEventListener("click", () => switchTab("parts"));
-    tabAgenda.addEventListener("click", () => switchTab("agenda"));
+    // --- MODALE 2: CERCA RICAMBI (OPZIONE A) ---
+    const searchInputView = document.getElementById("search-input-view");
+    const searchResultView = document.getElementById("search-result-view");
+    const partQueryInput = document.getElementById("part-query");
+    const partBudgetInput = document.getElementById("part-budget");
+    const btnRunSearch = document.getElementById("btn-run-search");
+    const partsAdviceEl = document.getElementById("parts-advice");
+    const partsResultsEl = document.getElementById("parts-results");
 
-    // --- RICAMBI SALVATI ---
+    function showSearchView(view) {
+      searchInputView.style.display = view === "input" ? "flex" : "none";
+      searchResultView.style.display = view === "result" ? "flex" : "none";
+    }
+
     function getPartKey(p) {
       return ((p.modello || "") + "|" + (p.codice_oem || p.codice_aftermarket || "")).toLowerCase().trim();
     }
@@ -1322,83 +1525,28 @@
 
     function toggleSavePart(p) {
       const v = getActiveVehicle();
-      if (!v) {
-        showNotice("Aggiungi prima un mezzo nel Garage per salvare i ricambi.", "warn");
-        return;
-      }
+      if (!v) return;
       ensureVehicleData(v);
       const k = getPartKey(p);
       const idx = v.ricambiSalvati.findIndex(x => getPartKey(x) === k);
-      if (idx >= 0) v.ricambiSalvati.splice(idx, 1);
-      else v.ricambiSalvati.unshift(Object.assign({}, p));
+      if (idx >= 0) {
+        v.ricambiSalvati.splice(idx, 1);
+        showToast("Rimosso dai Ricambi Salvati");
+      } else {
+        v.ricambiSalvati.unshift(Object.assign({}, p));
+        showToast("⭐ Salvato nei Ricambi del mezzo!");
+      }
       saveGarage();
-      renderSavedParts();
+      renderDashboard();
       renderSearchResults();
     }
 
-    function renderSavedParts() {
-      const v = getActiveVehicle();
-      const list = v ? (ensureVehicleData(v).ricambiSalvati || []) : [];
-      savedPartsCount.textContent = String(list.length);
-      savedPartsBody.innerHTML = "";
-
-      if (!list.length) {
-        savedPartsBody.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nessun ricambio salvato per questo mezzo. Tocca ☆ Salva su un risultato per tenerlo qui.</div>';
-        return;
-      }
-
-      list.forEach((p, idx) => {
-        const { code, autodocUrl, amazonUrl } = buildStoreUrls(p, v);
-        const card = document.createElement("div");
-        card.className = "part-card";
-        card.style.boxShadow = "none";
-        card.style.background = "var(--surface-subtle)";
-        card.innerHTML =
-          '<div>' +
-            '<div class="part-top">' +
-              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-                (p.categoria ? '<span class="badge badge-cat">' + escapeHtml(p.categoria) + "</span>" : "") +
-                (code ? '<span class="badge badge-oem">' + escapeHtml(code) + "</span>" : "") +
-              "</div>" +
-              '<span class="part-price">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + "</span>" +
-            "</div>" +
-            '<div class="part-title">' + escapeHtml(p.modello || "Ricambio") + "</div>" +
-            (p.note_compatibilita ? '<p class="part-note">' + escapeHtml(p.note_compatibilita) + "</p>" : "") +
-          "</div>" +
-          '<div class="actions-row">' +
-            '<a class="act-btn autodoc" href="' + autodocUrl + '" target="_blank" rel="noopener noreferrer">🛒 Autodoc</a>' +
-            '<a class="act-btn amazon" href="' + amazonUrl + '" target="_blank" rel="noopener noreferrer">📦 Amazon</a>' +
-            '<button type="button" class="act-btn btn-copy-saved">📋 Copia</button>' +
-            '<button type="button" class="act-btn wa btn-wa-saved">💬 WhatsApp</button>' +
-            '<button type="button" class="act-btn btn-del-saved">🗑️ Rimuovi</button>' +
-          "</div>";
-
-        card.querySelector(".btn-copy-saved").addEventListener("click", (e) => {
-          const txt = buildPartShareText(p, v).replace(/\*/g, "").replace(/_/g, "");
-          if (navigator.clipboard) navigator.clipboard.writeText(txt);
-          e.currentTarget.textContent = "✅ Copiato";
-          setTimeout(() => { e.target.textContent = "📋 Copia"; }, 1400);
-        });
-        card.querySelector(".btn-wa-saved").addEventListener("click", () => shareWhatsApp(buildPartShareText(p, v)));
-        card.querySelector(".btn-del-saved").addEventListener("click", () => {
-          v.ricambiSalvati.splice(idx, 1);
-          saveGarage();
-          renderSavedParts();
-          renderSearchResults();
-        });
-
-        savedPartsBody.appendChild(card);
-      });
-    }
-
-    btnToggleSavedParts.addEventListener("click", () => {
-      savedPartsOpen = !savedPartsOpen;
-      savedPartsBody.classList.toggle("open", savedPartsOpen);
-      btnToggleSavedParts.textContent = savedPartsOpen ? "Chiudi ▴" : "Apri ▾";
-    });
-
-    // --- RICERCA RICAMBI IA ---
     function renderSearchResults() {
+      const v = getActiveVehicle();
+      document.getElementById("search-result-label").textContent = lastSearchQuery
+        ? `Risultati per "${lastSearchQuery}"`
+        : "Risultati ricerca";
+
       if (searchAdvice) {
         partsAdviceEl.textContent = "💡 " + searchAdvice;
         partsAdviceEl.style.display = "block";
@@ -1407,9 +1555,11 @@
       }
 
       partsResultsEl.innerHTML = "";
-      if (!searchResults.length) return;
+      if (!searchResults.length) {
+        partsResultsEl.innerHTML = '<div class="empty-state">Nessun ricambio trovato per questa ricerca.</div>';
+        return;
+      }
 
-      const v = getActiveVehicle();
       searchResults.forEach(p => {
         const { code, autodocUrl, amazonUrl } = buildStoreUrls(p, v);
         const saved = isPartSaved(p);
@@ -1424,7 +1574,7 @@
               "</div>" +
               '<span class="part-price">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + "</span>" +
             "</div>" +
-            '<h2 class="part-title">' + escapeHtml(p.modello || "Ricambio") + (p.quantita && String(p.quantita) !== "1" ? " (x" + escapeHtml(String(p.quantita)) + ")" : "") + "</h2>" +
+            '<div class="part-title">' + escapeHtml(p.modello || "Ricambio") + (p.quantita && String(p.quantita) !== "1" ? " (x" + escapeHtml(String(p.quantita)) + ")" : "") + "</div>" +
             (p.note_compatibilita ? '<p class="part-note">' + escapeHtml(p.note_compatibilita) + "</p>" : "") +
           "</div>" +
           '<div class="actions-row">' +
@@ -1436,12 +1586,10 @@
           "</div>";
 
         card.querySelector(".btn-save-part").addEventListener("click", () => toggleSavePart(p));
-        card.querySelector(".btn-copy-part").addEventListener("click", (e) => {
-          const btn = e.currentTarget;
+        card.querySelector(".btn-copy-part").addEventListener("click", () => {
           const txt = buildPartShareText(p, v).replace(/\*/g, "").replace(/_/g, "");
           if (navigator.clipboard) navigator.clipboard.writeText(txt);
-          btn.textContent = "✅ Copiato";
-          setTimeout(() => { btn.textContent = "📋 Copia"; }, 1400);
+          showToast("✅ Copiato!");
         });
         card.querySelector(".btn-wa-part").addEventListener("click", () => shareWhatsApp(buildPartShareText(p, v)));
 
@@ -1449,16 +1597,55 @@
       });
     }
 
-    async function searchParts() {
+    document.getElementById("btn-open-search").addEventListener("click", () => {
       const v = getActiveVehicle();
-      if (!v) {
-        showNotice("Aggiungi prima il tuo mezzo nel Garage qui sopra.", "warn");
-        openVehicleForm(null);
-        return;
+      if (!v) return;
+      document.getElementById("search-vehicle-intro").textContent =
+        `Cerca ricambi compatibili per ${formatVehicleLabel(v)}.`;
+      setStatus("status-search", "");
+      if (searchResults.length > 0) {
+        renderSearchResults();
+        showSearchView("result");
+      } else {
+        showSearchView("input");
       }
+      openModal("search-modal");
+    });
+
+    function clearSearchAndReset() {
+      searchResults = [];
+      searchAdvice = "";
+      lastSearchQuery = "";
+      partQueryInput.value = "";
+      setStatus("status-search", "");
+      showSearchView("input");
+      partQueryInput.focus();
+    }
+
+    document.getElementById("btn-new-search").addEventListener("click", () => {
+      const skipWarn = localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1";
+      if (skipWarn) {
+        clearSearchAndReset();
+      } else {
+        document.getElementById("chk-skip-clear-warn").checked = false;
+        openModal("confirm-clear-modal");
+      }
+    });
+
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      closeModal("confirm-clear-modal");
+      clearSearchAndReset();
+    });
+
+    async function runPartsSearch() {
+      const v = getActiveVehicle();
+      if (!v) return;
       const query = partQueryInput.value.trim();
       if (!query) {
-        showNotice("Scrivi quale ricambio stai cercando.", "warn");
+        setStatus("status-search", "⚠️ Scrivi quale ricambio stai cercando.", true);
         partQueryInput.focus();
         return;
       }
@@ -1466,15 +1653,14 @@
       if (window.CreaBuildQuota) {
         const status = window.CreaBuildQuota.getStatus();
         if (status.remaining <= 0) {
-          showNotice("Hai esaurito i " + status.limit + " token IA di oggi.", "warn");
+          setStatus("status-search", `⚠️ Hai esaurito i ${status.limit} token IA di oggi.`, true);
           return;
         }
       }
 
-      hideNotice();
-      btnSearchParts.disabled = true;
-      btnSearchParts.textContent = "⏳ Cerco ricambi...";
-      partsResultsEl.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">Cerco ricambi compatibili per <strong>' + escapeHtml(v.model) + "</strong>...</div>";
+      btnRunSearch.disabled = true;
+      btnRunSearch.textContent = "⏳ Cerco ricambi...";
+      setStatus("status-search", `⏳ Cerco ricambi compatibili per ${v.model}...`);
 
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/ricambi", {
@@ -1496,38 +1682,111 @@
         }
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          showNotice(data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", "warn");
-          renderSearchResults();
+          setStatus("status-search", data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", true);
           return;
         }
-
         if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca. Riprova.");
 
+        lastSearchQuery = query;
         searchResults = Array.isArray(data.ricambi) ? data.ricambi : [];
         searchAdvice = [data.consiglio_tecnico, data.compatibilita].filter(Boolean).join("\n");
+        setStatus("status-search", "");
         renderSearchResults();
+        showSearchView("result");
       } catch (err) {
-        showNotice(err.message, "error");
-        renderSearchResults();
+        setStatus("status-search", "⚠️ " + err.message, true);
       } finally {
-        btnSearchParts.disabled = false;
-        btnSearchParts.textContent = "🔍 Cerca ricambi (1 token)";
+        btnRunSearch.disabled = false;
+        btnRunSearch.textContent = "🔍 Cerca ricambi (1 token)";
       }
     }
 
-    btnSearchParts.addEventListener("click", searchParts);
-    partQueryInput.addEventListener("keydown", e => { if (e.key === "Enter") searchParts(); });
+    btnRunSearch.addEventListener("click", runPartsSearch);
+    partQueryInput.addEventListener("keydown", e => { if (e.key === "Enter") runPartsSearch(); });
 
-    // --- AGENDA SCADENZE ---
-    function renderAgenda() {
+    // --- MODALE 3: RICAMBI SALVATI ---
+    function renderSavedModal() {
       const v = getActiveVehicle();
+      const body = document.getElementById("saved-list");
+      body.innerHTML = "";
+
       if (!v) {
-        agendaNoVehicle.style.display = "block";
-        agendaContent.style.display = "none";
+        body.innerHTML = '<div class="empty-state">Aggiungi prima un mezzo nel Garage.</div>';
         return;
       }
-      agendaNoVehicle.style.display = "none";
-      agendaContent.style.display = "flex";
+
+      const list = ensureVehicleData(v).ricambiSalvati;
+      if (!list.length) {
+        body.innerHTML = '<div class="empty-state">Nessun ricambio salvato per questo mezzo.<br />Cerca un ricambio e tocca <strong>☆ Salva</strong> per tenerlo qui.</div>';
+        return;
+      }
+
+      list.forEach((p, idx) => {
+        const { code, autodocUrl, amazonUrl } = buildStoreUrls(p, v);
+        const card = document.createElement("div");
+        card.className = "part-card";
+        card.innerHTML =
+          '<div>' +
+            '<div class="part-top">' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                (p.categoria ? '<span class="badge badge-cat">' + escapeHtml(p.categoria) + "</span>" : "") +
+                (code ? '<span class="badge badge-oem">' + escapeHtml(code) + "</span>" : "") +
+              "</div>" +
+              '<span class="part-price">' + escapeHtml(p.prezzo_testo || formatEuro(p.prezzo_numero)) + "</span>" +
+            "</div>" +
+            '<div class="part-title">' + escapeHtml(p.modello || "Ricambio") + "</div>" +
+            (p.note_compatibilita ? '<p class="part-note">' + escapeHtml(p.note_compatibilita) + "</p>" : "") +
+          "</div>" +
+          '<div class="actions-row">' +
+            '<a class="act-btn autodoc" href="' + autodocUrl + '" target="_blank" rel="noopener noreferrer">🛒 Autodoc</a>' +
+            '<a class="act-btn amazon" href="' + amazonUrl + '" target="_blank" rel="noopener noreferrer">📦 Amazon</a>' +
+            '<button type="button" class="act-btn btn-copy-saved">📋 Copia</button>' +
+            '<button type="button" class="act-btn wa btn-wa-saved">💬 WhatsApp</button>' +
+            '<button type="button" class="act-btn btn-del-saved">🗑️ Rimuovi</button>' +
+          "</div>";
+
+        card.querySelector(".btn-copy-saved").addEventListener("click", () => {
+          const txt = buildPartShareText(p, v).replace(/\*/g, "").replace(/_/g, "");
+          if (navigator.clipboard) navigator.clipboard.writeText(txt);
+          showToast("✅ Copiato!");
+        });
+        card.querySelector(".btn-wa-saved").addEventListener("click", () => shareWhatsApp(buildPartShareText(p, v)));
+        card.querySelector(".btn-del-saved").addEventListener("click", () => {
+          v.ricambiSalvati.splice(idx, 1);
+          saveGarage();
+          renderDashboard();
+          renderSavedModal();
+          showToast("🗑️ Ricambio rimosso");
+        });
+
+        body.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-open-saved").addEventListener("click", () => {
+      renderSavedModal();
+      openModal("saved-modal");
+    });
+
+    // --- MODALE 4: SCADENZE & KM ---
+    const agendaKmInput = document.getElementById("agenda-km");
+    const agendaLastServiceInput = document.getElementById("agenda-last-service");
+    const agendaForm = document.getElementById("agenda-form");
+    const agendaTypeInput = document.getElementById("agenda-type");
+    const agendaDateInput = document.getElementById("agenda-date");
+    const agendaDescInput = document.getElementById("agenda-desc");
+    const agendaCostInput = document.getElementById("agenda-cost");
+    const agendaListEl = document.getElementById("agenda-list");
+    const agendaFooter = document.getElementById("agenda-footer");
+    const agendaTotalEl = document.getElementById("agenda-total");
+
+    function renderAgendaModal() {
+      const v = getActiveVehicle();
+      if (!v) {
+        agendaListEl.innerHTML = '<div class="empty-state">Aggiungi prima un mezzo nel Garage per gestire le sue scadenze.</div>';
+        agendaFooter.style.display = "none";
+        return;
+      }
 
       const lib = ensureVehicleData(v).libretto;
       agendaKmInput.value = lib.kmAttuali || "";
@@ -1545,7 +1804,7 @@
       agendaFooter.style.display = sorted.length ? "flex" : "none";
 
       if (!sorted.length) {
-        agendaListEl.innerHTML = '<div class="empty-msg">Nessuna scadenza salvata. Usa <strong>➕ Nuova scadenza / spesa</strong> per iniziare.</div>';
+        agendaListEl.innerHTML = '<div class="empty-state">Nessuna scadenza salvata. Usa <strong>➕ Nuova scadenza / spesa</strong> per iniziare.</div>';
         return;
       }
 
@@ -1553,37 +1812,44 @@
         const d = getDaysUntil(e.scadenza);
         let badge = "";
         if (d !== null) {
-          if (d < 0) badge = '<span class="badge badge-danger">⚠️ Scaduto (' + formatDateIT(e.scadenza) + ")</span>";
-          else if (d === 0) badge = '<span class="badge badge-danger">⚠️ Scade OGGI</span>';
-          else if (d <= 30) badge = '<span class="badge badge-warn">⏰ Tra ' + d + " gg (" + formatDateIT(e.scadenza) + ")</span>";
-          else badge = '<span class="badge badge-ok">📅 ' + formatDateIT(e.scadenza) + "</span>";
+          if (d < 0) badge = `<span class="badge badge-danger">⚠️ Scaduto (${formatDateIT(e.scadenza)})</span>`;
+          else if (d === 0) badge = `<span class="badge badge-danger">⚠️ Scade OGGI</span>`;
+          else if (d <= 30) badge = `<span class="badge badge-warn">⏰ Tra ${d} gg (${formatDateIT(e.scadenza)})</span>`;
+          else badge = `<span class="badge badge-ok">📅 ${formatDateIT(e.scadenza)}</span>`;
         }
-        return (
-          '<div class="agenda-item">' +
-            '<div style="flex:1; min-width:180px;">' +
-              '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">' +
-                '<span class="badge badge-cat">' + escapeHtml(e.tipo || "Nota") + "</span>" +
-                badge +
-              "</div>" +
-              '<div style="font-size:14px; font-weight:700;">' + escapeHtml(e.descrizione || "—") + "</div>" +
-            "</div>" +
-            '<div style="display:flex; align-items:center; gap:8px;">' +
-              (Number(e.costo) > 0 ? '<strong style="font-size:14px;">' + formatEuro(e.costo) + "</strong>" : "") +
-              '<button type="button" class="icon-mini btn-del-agenda" data-eid="' + escapeHtml(e.id) + '" title="Elimina">🗑️</button>' +
-            "</div>" +
-          "</div>"
-        );
+        return `
+          <div class="agenda-item">
+            <div style="flex:1; min-width:170px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <span class="badge badge-cat">${escapeHtml(e.tipo || "Nota")}</span>
+                ${badge}
+              </div>
+              <div style="font-size:14px; font-weight:700;">${escapeHtml(e.descrizione || "—")}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${Number(e.costo) > 0 ? `<strong style="font-size:14px;">${formatEuro(e.costo)}</strong>` : ""}
+              <button type="button" class="icon-mini btn-del-agenda" data-eid="${escapeHtml(e.id)}" title="Elimina">🗑️</button>
+            </div>
+          </div>
+        `;
       }).join("");
 
       agendaListEl.querySelectorAll(".btn-del-agenda").forEach(btn => {
         btn.addEventListener("click", () => {
           lib.voci = lib.voci.filter(x => x.id !== btn.dataset.eid);
           saveGarage();
-          renderGarage();
-          renderAgenda();
+          renderDashboard();
+          renderAgendaModal();
+          showToast("🗑️ Voce eliminata");
         });
       });
     }
+
+    document.getElementById("btn-open-agenda").addEventListener("click", () => {
+      agendaForm.classList.remove("open");
+      renderAgendaModal();
+      openModal("agenda-modal");
+    });
 
     document.getElementById("btn-save-meta").addEventListener("click", () => {
       const v = getActiveVehicle();
@@ -1591,17 +1857,19 @@
       ensureVehicleData(v).libretto.kmAttuali = agendaKmInput.value.trim();
       v.libretto.ultimoTagliando = agendaLastServiceInput.value.trim();
       saveGarage();
-      renderGarage();
-      showNotice("✅ Km e ultimo tagliando salvati.");
+      renderDashboard();
+      showToast("💾 Km e ultimo tagliando salvati!");
     });
 
     document.getElementById("btn-toggle-add-agenda").addEventListener("click", () => {
+      if (!getActiveVehicle()) {
+        showToast("⚠️ Aggiungi prima un mezzo nel Garage");
+        return;
+      }
       agendaForm.classList.toggle("open");
       if (agendaForm.classList.contains("open")) agendaDescInput.focus();
     });
-    document.getElementById("btn-cancel-agenda").addEventListener("click", () => {
-      agendaForm.classList.remove("open");
-    });
+    document.getElementById("btn-cancel-agenda").addEventListener("click", () => agendaForm.classList.remove("open"));
 
     document.getElementById("btn-add-agenda").addEventListener("click", () => {
       const v = getActiveVehicle();
@@ -1612,7 +1880,7 @@
       const costo = Number(agendaCostInput.value) || 0;
 
       if (!agendaDescInput.value.trim() && !scadenza && !costo) {
-        showNotice("Inserisci almeno una nota, una data o un costo.", "warn");
+        showToast("⚠️ Inserisci almeno una nota, data o costo");
         return;
       }
 
@@ -1628,9 +1896,9 @@
       agendaDateInput.value = "";
       agendaCostInput.value = "";
       agendaForm.classList.remove("open");
-      hideNotice();
-      renderGarage();
-      renderAgenda();
+      renderDashboard();
+      renderAgendaModal();
+      showToast("💾 Aggiunto alle Scadenze!");
     });
 
     function buildAgendaText() {
@@ -1650,34 +1918,20 @@
       return lines.join("\n");
     }
 
-    document.getElementById("btn-copy-agenda").addEventListener("click", (e) => {
+    document.getElementById("btn-copy-agenda").addEventListener("click", () => {
       const txt = buildAgendaText().replace(/\*/g, "").replace(/_/g, "");
       if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      e.currentTarget.textContent = "✅ Copiato";
-      setTimeout(() => { e.target.textContent = "📋 Copia"; }, 1400);
+      showToast("✅ Scadenze copiate!");
     });
     document.getElementById("btn-wa-agenda").addEventListener("click", () => shareWhatsApp(buildAgendaText()));
 
     // --- INIT ---
-    function renderAll() {
-      renderGarage();
-      renderSavedParts();
-      renderSearchResults();
-      renderAgenda();
-    }
-
-    updateDateTime();
-    setInterval(updateDateTime, 30000);
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
-
     loadGarage();
-    setGarageOpen(!garageState.selectedId);
-    renderAll();
+    renderDashboard();
 
     window.addEventListener("ciavia:cloud-synced", () => {
       loadGarage();
-      setGarageOpen(!garageState.selectedId);
-      renderAll();
+      renderDashboard();
     });
   </script>
 </body>

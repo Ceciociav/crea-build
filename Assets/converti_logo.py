@@ -2,8 +2,8 @@ import os
 from collections import deque
 from PIL import Image
 
-INPUT_FILE = "sport_logo.jpeg"
-OUTPUT_FILE = "sport_logo.png"
+INPUT_FILE = "ia_logo.jpeg"
+OUTPUT_FILE = "ia_logo.png"
 MAX_SIZE = 512         # Lato massimo in px
 QUALITY = 85           # Qualità WebP
 PADDING = 8            # Piccolo margine trasparente dopo il ritaglio
