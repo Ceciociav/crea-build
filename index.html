@@ -1223,6 +1223,24 @@
     </div>
   </div>
   <script>
+    <div class="install-modal-backdrop" id="admin-message-modal" role="dialog" aria-modal="true" aria-labelledby="admin-msg-modal-title" style="cursor:default;">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="admin-msg-modal-title">💬 Messaggio da CiavIA</h3>
+      </div>
+      <p id="admin-msg-modal-text" style="margin:0; font-size:14px; color:var(--text); line-height:1.55; white-space:pre-line;"></p>
+      <div id="admin-msg-modal-link-wrap" style="display:none;">
+        <a id="admin-msg-modal-link" href="#" style="color:var(--primary); font-weight:700; text-decoration:underline;">Apri</a>
+      </div>
+      <label id="admin-msg-ack-wrap" style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; user-select:none; padding:10px 12px; border-radius:10px; background:var(--surface-subtle); border:1px solid var(--border);">
+        <input type="checkbox" id="chk-admin-msg-ack" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
+        <span>Confermo di aver preso visione del messaggio.</span>
+      </label>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-confirm-admin-msg" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Conferma presa visione</button>
+      </div>
+    </div>
+  </div>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
 
@@ -1987,6 +2005,92 @@
 
     window.addEventListener("load", checkPrivacyUpdateModal);
     window.addEventListener("load", syncTesterAccess);
+  </script>
+  <script>
+    async function syncAdminMessageAndPreview() {
+      const token = localStorage.getItem("creabuild_auth_token_v1");
+      if (!token) return;
+
+      const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+        ? window.CreaBuildQuota.getAuthHeaders()
+        : { "Content-Type": "application/json" };
+
+      try {
+        const res = await fetch(`${apiBase}/quota`, { headers });
+        const data = await res.json().catch(() => ({}));
+        const user = data?.user;
+        if (!user) return;
+
+        if (Array.isArray(user.preview_modules)) {
+          try {
+            localStorage.setItem("ciavia_preview_modules_v1", JSON.stringify(user.preview_modules));
+          } catch {}
+          syncConcorsiPreviewTile();
+        }
+
+        const msg = (user.admin_message && typeof user.admin_message === "object" && String(user.admin_message.text || "").trim())
+          ? user.admin_message
+          : null;
+        if (!msg) return;
+
+        const modal = document.getElementById("admin-message-modal");
+        const titleEl = document.getElementById("admin-msg-modal-title");
+        const textEl = document.getElementById("admin-msg-modal-text");
+        const linkWrap = document.getElementById("admin-msg-modal-link-wrap");
+        const linkEl = document.getElementById("admin-msg-modal-link");
+        const ackWrap = document.getElementById("admin-msg-ack-wrap");
+        const chkAck = document.getElementById("chk-admin-msg-ack");
+        const btnConfirm = document.getElementById("btn-confirm-admin-msg");
+        if (!modal || !textEl || !chkAck || !btnConfirm) return;
+
+        const requireAck = msg.ack_required !== false;
+        if (titleEl) titleEl.textContent = "💬 Messaggio da CiavIA";
+        textEl.textContent = String(msg.text || "").trim();
+
+        if (linkWrap && linkEl && msg.link) {
+          linkEl.href = String(msg.link).trim();
+          linkEl.textContent = String(msg.link_label || "Apri link").trim();
+          linkWrap.style.display = "block";
+        } else if (linkWrap) {
+          linkWrap.style.display = "none";
+        }
+
+        chkAck.checked = false;
+        if (ackWrap) ackWrap.style.display = requireAck ? "flex" : "none";
+
+        function setAckBtnState() {
+          const allowed = !requireAck || chkAck.checked;
+          btnConfirm.disabled = !allowed;
+          btnConfirm.style.opacity = allowed ? "1" : "0.45";
+          btnConfirm.style.cursor = allowed ? "pointer" : "not-allowed";
+        }
+        setAckBtnState();
+        chkAck.onchange = setAckBtnState;
+
+        btnConfirm.onclick = async () => {
+          if (requireAck && !chkAck.checked) return;
+          btnConfirm.disabled = true;
+          try {
+            await fetch(`${apiBase}/user/dismiss-admin-message`, {
+              method: "POST",
+              headers
+            });
+          } catch {}
+          modal.classList.remove("open");
+          document.documentElement.style.overflow = "";
+          document.body.style.overflow = "";
+        };
+
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        modal.classList.add("open");
+      } catch {}
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(syncAdminMessageAndPreview, 700);
+    });
   </script>
   <script src="quota.js"></script>
   <script src="tutorial.js"></script>

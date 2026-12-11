@@ -428,6 +428,10 @@
         <input id="umPreviewConcorsi" type="checkbox" style="width:auto;" />
         <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong> per questo utente</span>
       </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="umAckRequired" type="checkbox" checked style="width:auto;" />
+        <span>Richiedi conferma di <strong>presa visione</strong> all'utente</span>
+      </label>
       <div id="umError" class="msg-err"></div>
       <div class="row-actions" style="justify-content:space-between;">
         <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
@@ -890,6 +894,7 @@
           $("umLink").value = activeMsg.link || "";
           $("umLinkLabel").value = activeMsg.link_label || "";
           $("umPreviewConcorsi").checked = prevMods.includes("concorsi");
+          $("umAckRequired").checked = activeMsg.ack_required !== false;
           $("umError").textContent = "";
           $("userMsgModal").classList.add("open");
         };
@@ -906,12 +911,20 @@
         if (!msgTargetUserId) return;
         $("umError").textContent = "";
         const u = (state.utenti || []).find(x => String(x.id) === String(msgTargetUserId));
-        const textVal = clearOnly ? "" : $("umText").value.trim();
-        const linkVal = clearOnly ? "" : $("umLink").value.trim();
-        const labelVal = clearOnly ? "" : $("umLinkLabel").value.trim();
+        const wasConcorsi = Array.isArray(u?.preview_modules) && u.preview_modules.includes("concorsi");
         const wantConcorsi = $("umPreviewConcorsi").checked;
+        const ackRequired = $("umAckRequired").checked;
+        let textVal = clearOnly ? "" : $("umText").value.trim();
+        let linkVal = clearOnly ? "" : $("umLink").value.trim();
+        let labelVal = clearOnly ? "" : $("umLinkLabel").value.trim();
 
-        if (!clearOnly && !textVal && wantConcorsi === (Array.isArray(u?.preview_modules) && u.preview_modules.includes("concorsi"))) {
+        if (!clearOnly && !textVal && wantConcorsi && !wasConcorsi) {
+          textVal = "Ti ho abilitato in anteprima il modulo Concorsi Pubblici! Provalo e dimmi come ti sembra.";
+          if (!linkVal) linkVal = "concorsi.html";
+          if (!labelVal) labelVal = "Apri Concorsi";
+        }
+
+        if (!clearOnly && !textVal && wantConcorsi === wasConcorsi) {
           $("umError").textContent = "Scrivi un messaggio oppure modifica lo stato dell'anteprima.";
           return;
         }
@@ -920,7 +933,7 @@
           id: msgTargetUserId,
           preview_modules: buildNextPreviewModules(u?.preview_modules, wantConcorsi),
           admin_message: textVal
-            ? { text: textVal, link: linkVal, link_label: labelVal }
+            ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
             : null
         };
 
