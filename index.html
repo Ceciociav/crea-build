@@ -1907,11 +1907,23 @@
       installNoticeBanner.classList.add("show");
     }
 
-    btnNoticeOpenGuide?.addEventListener("click", () => {
+    btnNoticeOpenGuide?.addEventListener("click", async () => {
       if (chkHideInstallNotice?.checked) {
         localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
       }
       installNoticeBanner?.classList.remove("show");
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          localStorage.setItem(INSTALL_FLAG_KEY, "1");
+          hideInstallButton();
+        }
+        return;
+      }
+
       openInstallGuide();
     });
 

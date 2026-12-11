@@ -230,7 +230,7 @@
     .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
     .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
 
-    /* BARRA TAB PRINCIPALE */
+    /* BARRA A 3 TAB PRINCIPALI */
     .mode-switcher {
       display: flex;
       align-items: stretch;
@@ -311,7 +311,7 @@
     }
 
     h2 {
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       font-size: 17px;
       font-weight: 800;
     }
@@ -323,85 +323,219 @@
       line-height: 1.5;
     }
 
-    /* TAB / COLLEGAMENTI ALLE PAGINE DEDICATE */
-    .page-tabs-grid {
+    /* GRIGLIA SCHEDE PULITE (APRONO MODALI O PAGINE) */
+    .action-tiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
 
-    .page-link-tab {
+    .action-tile {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .page-link-tab:hover {
+    .action-tile:hover,
+    .action-tile:focus-visible {
       transform: translateY(-1px);
       border-color: var(--primary);
       background: var(--primary-soft);
+      box-shadow: 0 6px 16px rgba(59, 91, 253, 0.10);
+      outline: none;
     }
 
-    .page-link-info {
+    .action-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .action-tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .action-tile-info {
       display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
     }
 
-    .page-link-title {
-      font-size: 13.5px;
+    .action-tile-title {
+      font-size: 14px;
       font-weight: 800;
+      line-height: 1.25;
     }
 
-    .page-link-sub {
-      font-size: 11.5px;
+    .action-tile-sub {
+      font-size: 12px;
       color: var(--muted);
+      line-height: 1.35;
     }
 
-    .page-link-arrow {
+    .action-tile-arrow {
+      font-size: 16px;
       font-weight: 800;
       color: var(--primary);
       flex-shrink: 0;
     }
 
-    /* LIVELLI TOKEN */
-    .tier-strip {
+    /* STRISCIA STATO COMPATTA IN IMPOSTAZIONI */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-ok { background: var(--green-bg); color: var(--green-text); }
+    .status-warn { background: var(--amber-bg); color: var(--amber-text); }
+    .status-neutral { background: var(--surface-hover); color: var(--muted); }
+
+    /* MODALI CLEAN (iOS-SAFE) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 1200;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.30);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .modal-intro strong { color: var(--text); }
+
+    /* LIVELLI TOKEN DENTRO MODALE */
+    .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 12px;
     }
 
     .tier-box {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       background: var(--surface-subtle);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
+    }
+    .tier-box.highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .tier-title { font-weight: 800; font-size: 13.5px; }
-    .tier-count { font-size: 17px; font-weight: 800; color: var(--primary); }
-    .tier-desc { font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .tier-count { font-size: 16.5px; font-weight: 800; color: var(--primary); }
+    .tier-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-    /* FAQ ESSENZIALI */
+    .rules-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      padding: 13px 15px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rules-box strong { color: var(--text); }
+
+    /* FAQ DENTRO MODALE */
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
     }
 
     details {
@@ -413,7 +547,7 @@
 
     summary {
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -436,52 +570,16 @@
       padding-top: 9px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.55;
     }
     .faq-body strong { color: var(--text); }
 
-    /* STRISCIA STATO & AZIONI */
-    .status-strip {
+    /* RIGHE IMPOSTAZIONI E DATI DENTRO MODALI */
+    .setting-list {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .status-left {
-      display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .status-ok { background: var(--green-bg); color: var(--green-text); }
-    .status-warn { background: var(--amber-bg); color: var(--amber-text); }
-    .status-neutral { background: var(--surface-hover); color: var(--muted); }
-
-    /* PULIZIA DATI */
-    .storage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
     }
 
     .storage-item {
@@ -506,15 +604,26 @@
     .storage-meta { font-size: 12px; color: var(--muted); }
 
     .storage-divider {
-      margin: 14px 0 10px;
-      padding-top: 12px;
+      margin: 6px 0 2px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
+
+    .install-steps-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .install-steps-box strong { color: var(--text); }
 
     /* MODULO ASSISTENZA */
     .form-grid {
@@ -559,7 +668,7 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .btn-primary {
@@ -686,49 +795,6 @@
       text-decoration: none;
     }
 
-    /* MODALE GUIDA INSTALLAZIONE PWA */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1200;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-
-    .modal-steps {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-    .modal-steps strong { color: var(--text); }
-
     @media (max-width: 680px) {
       body { padding: 14px 14px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -746,8 +812,10 @@
       .mode-tab-title { font-size: 12.5px; }
       .mode-tab-sub { font-size: 10px; }
       .card { padding: 14px 15px; }
-      .tier-strip { grid-template-columns: 1fr; }
+      .action-tiles-grid { grid-template-columns: 1fr; }
+      .tier-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+      .modal-card { padding: 16px; }
       .supporter-banner-actions { width: 100%; }
       .supporter-banner-actions a { flex: 1; justify-content: center; }
     }
@@ -760,7 +828,7 @@
         <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Guida e Assistenza" />
         <div class="brand-text">
           <h1>🛟 Guida & Assistenza</h1>
-          <p class="brand-tagline">Accesso rapido alle pagine dedicate, impostazioni e supporto.</p>
+          <p class="brand-tagline">Tutto organizzato in schede rapide: premi una voce per aprire la finestra dedicata.</p>
         </div>
       </div>
 
@@ -801,7 +869,7 @@
     <div class="mode-switcher" role="tablist" aria-label="Sezioni Guida e Assistenza">
       <button class="mode-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">
         <span class="mode-tab-title">📖 Guida</span>
-        <span class="mode-tab-sub">Token, schede pagine e FAQ</span>
+        <span class="mode-tab-sub">Livelli, FAQ e pagine</span>
       </button>
 
       <button class="mode-tab" id="tab-impostazioni" type="button" role="tab" aria-selected="false">
@@ -815,234 +883,118 @@
       </button>
     </div>
 
-    <!-- TAB 1: GUIDA & APERTURA PAGINE DEDICATE -->
+    <!-- TAB 1: GUIDA (SOLO SCHEDE PULITE CHE APRONO FINESTRE O PAGINE) -->
     <section class="tab-panel active" id="panel-guida">
       <div class="card">
-        <h2>🗂️ Pagine di approfondimento</h2>
-        <p class="card-desc">Apri direttamente la pagina dedicata per leggere i dettagli completi o gestire il tuo profilo.</p>
+        <h2>📖 Centro Guida</h2>
+        <p class="card-desc">Scegli una scheda per aprire la finestra informativa o la pagina dedicata.</p>
 
-        <div class="page-tabs-grid">
-          <a class="page-link-tab" href="benvenuto.html?from=assistenza">
-            <div class="page-link-info">
-              <span class="page-link-title">📋 Livelli & Regole (3-10-30)</span>
-              <span class="page-link-sub">Confronto Ospite, Registrato e Supporter</span>
+        <div class="action-tiles-grid">
+          <button class="action-tile" type="button" data-open-modal="modal-livelli">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">📋</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Livelli & Regole (3-10-30)</span>
+                <span class="action-tile-sub">Confronto Ospite, Registrato, Supporter e funzioni a 0 token</span>
+              </div>
             </div>
-            <span class="page-link-arrow">→</span>
+            <span class="action-tile-arrow">↗</span>
+          </button>
+
+          <button class="action-tile" type="button" data-open-modal="modal-faq">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">❓</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Domande Frequenti (FAQ)</span>
+                <span class="action-tile-sub">Risposte complete su Cloud, token, moduli e account</span>
+              </div>
+            </div>
+            <span class="action-tile-arrow">↗</span>
+          </button>
+
+          <a class="action-tile" href="privacy.html">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">🔒</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Privacy & Termini d'Uso</span>
+                <span class="action-tile-sub">Informativa dati, Cloud Sync, cookie e copyright</span>
+              </div>
+            </div>
+            <span class="action-tile-arrow">→</span>
           </a>
 
-          <a class="page-link-tab" href="privacy.html">
-            <div class="page-link-info">
-              <span class="page-link-title">🔒 Privacy & Termini</span>
-              <span class="page-link-sub">Informativa dati, cloud e copyright</span>
+          <a class="action-tile" href="login.html">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">👤</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Profilo & Account</span>
+                <span class="action-tile-sub">Accesso, registrazione, codice Supporter e sicurezza</span>
+              </div>
             </div>
-            <span class="page-link-arrow">→</span>
+            <span class="action-tile-arrow">→</span>
           </a>
 
-          <a class="page-link-tab" href="login.html">
-            <div class="page-link-info">
-              <span class="page-link-title">👤 Profilo & Account</span>
-              <span class="page-link-sub">Accesso, registrazione e codici</span>
+          <a class="action-tile" id="tab-link-tester" href="tester.html" style="display:none;">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">🧪</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Area Beta Tester</span>
+                <span class="action-tile-sub">Feedback, valutazioni e funzioni in anteprima</span>
+              </div>
             </div>
-            <span class="page-link-arrow">→</span>
+            <span class="action-tile-arrow">→</span>
           </a>
-
-          <a class="page-link-tab" id="tab-link-tester" href="tester.html" style="display:none;">
-            <div class="page-link-info">
-              <span class="page-link-title">🧪 Area Beta Tester</span>
-              <span class="page-link-sub">Feedback e test anticipati</span>
-            </div>
-            <span class="page-link-arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>⚡ Token giornalieri vs Funzioni a 0 Token</h2>
-        <p class="card-desc">
-          Le funzioni IA consumano <strong>1 token</strong> (mai scalato in caso di errore temporaneo del servizio).
-          <strong>Garage, Libretto & Scadenze, Le Mie Build, liste manuali e cronologie</strong> sono sempre a <strong>0 token</strong>.
-        </p>
-
-        <div class="tier-strip">
-          <div class="tier-box">
-            <div class="tier-title">👤 Ospite</div>
-            <div class="tier-count">3 token / giorno</div>
-            <div class="tier-desc">Accesso immediato senza account.</div>
-          </div>
-          <div class="tier-box">
-            <div class="tier-title">✅ Registrato</div>
-            <div class="tier-count">10 token / giorno</div>
-            <div class="tier-desc">Account gratuito e sincronizzazione Cloud.</div>
-          </div>
-          <div class="tier-box">
-            <div class="tier-title">⭐ Supporter</div>
-            <div class="tier-count">30 + 10 IA Pro</div>
-            <div class="tier-desc">30 token/giorno + 10 utilizzi IA Pro.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>❓ Domande essenziali</h2>
-        <div class="faq-list">
-          <details>
-            <summary>Come funziona il salvataggio sul Cloud?</summary>
-            <div class="faq-body">
-              Con un account <strong>Registrato</strong> o <strong>Supporter</strong> i tuoi archivi personali (Garage, Build, Eventi, Viaggi, Dieta, Sport e Testi salvati) si sincronizzano sul Cloud a <strong>0 token</strong>. Come <strong>Ospite</strong> i dati restano solo sul dispositivo finché non accedi a un account.
-            </div>
-          </details>
-
-          <details>
-            <summary>Posso passare da una risposta IA a una modifica manuale a 0 token?</summary>
-            <div class="faq-body">
-              Sì: in <strong>Crea Build PC</strong> puoi trasferire una configurazione guidata nella modalità manuale a <strong>0 token</strong>, e in <strong>Ricambi Auto & Moto</strong> puoi usare Garage e Libretto senza consumare token.
-            </div>
-          </details>
-
-          <details>
-            <summary>Come installo CiavIA su telefono o PC?</summary>
-            <div class="faq-body">
-              Apri la tab <strong>⚙️ Impostazioni</strong> e premi <strong>📲 Aggiungi icona su dispositivo</strong> per installare la Web App (PWA) o consultare la guida rapida in finestra.
-            </div>
-          </details>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: IMPOSTAZIONI -->
+    <!-- TAB 2: IMPOSTAZIONI (SOLO STATO + 3 SCHEDE CHE APRONO FINESTRE) -->
     <section class="tab-panel" id="panel-impostazioni">
       <div class="status-strip">
         <div class="status-left">
           <span id="net-status-badge" class="status-pill status-ok">● Online</span>
           <span id="pwa-installed-badge" class="status-pill status-ok" style="display:none;">✅ App installata</span>
         </div>
-        <div class="btn-row" style="margin-top:0;">
-          <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona</button>
-          <button class="btn-secondary" id="btn-open-install-guide" type="button">📖 Guida installazione</button>
-        </div>
+        <span style="font-size:12px; color:var(--muted); font-weight:600;">Apri una scheda qui sotto per gestire le opzioni</span>
       </div>
 
       <div class="card">
-        <h2>🎬 Tutorial & Beta Tester</h2>
-        <p class="card-desc">Controlla la comparsa automatica delle guide iniziali all'apertura delle pagine.</p>
+        <h2>⚙️ Impostazioni App & Dati</h2>
+        <p class="card-desc">Ogni sezione si apre in una finestra dedicata per mantenere la pagina ordinata.</p>
 
-        <div class="storage-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-          <div class="storage-item">
-            <label for="toggle-tutorial-startup" class="storage-info" style="cursor:pointer;">
-              <span class="storage-name">Tutorial all'avvio</span>
-              <span class="storage-meta" id="stat-tutorial">Attivo</span>
-            </label>
-            <input type="checkbox" id="toggle-tutorial-startup" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
-          </div>
-
-          <div class="storage-item" id="box-tester-setting" style="display:none;">
-            <label for="toggle-tester-notice" class="storage-info" style="cursor:pointer;">
-              <span class="storage-name">Avviso Beta Tester</span>
-              <span class="storage-meta" id="stat-tester-notice">Attivo</span>
-            </label>
-            <input type="checkbox" id="toggle-tester-notice" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" id="btn-reset-tutorials" type="button">🔄 Ripristina tutorial</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>💾 Dati locali & Archivi Cloud (0 token)</h2>
-        <p class="card-desc">
-          La <strong>cache locale</strong> riguarda solo questo dispositivo. Gli <strong>archivi personali</strong>, se sei connesso, vengono svuotati anche dal <strong>Cloud</strong>.
-        </p>
-
-        <div class="storage-grid">
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">💬 Chat IA Generica</span>
-              <span class="storage-meta" id="stat-ia">Vuota</span>
+        <div class="action-tiles-grid">
+          <button class="action-tile" type="button" data-open-modal="modal-app">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">📲</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">App & Installazione Icona</span>
+                <span class="action-tile-sub">Aggiungi CiavIA alla Home su iPhone, Android o PC</span>
+              </div>
             </div>
-            <button class="btn-mini" type="button" data-clear="ia">Pulisci</button>
-          </div>
+            <span class="action-tile-arrow">↗</span>
+          </button>
 
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">⚡ Cache Build & Bozza</span>
-              <span class="storage-meta" id="stat-cache-build">Vuota</span>
+          <button class="action-tile" type="button" data-open-modal="modal-tutorial">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">🎬</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Tutorial & Avvisi</span>
+                <span class="action-tile-sub">Gestisci guide iniziali, avviso icona e avviso Tester</span>
+              </div>
             </div>
-            <button class="btn-mini" type="button" data-clear="cache_build">Pulisci</button>
-          </div>
+            <span class="action-tile-arrow">↗</span>
+          </button>
 
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">🎨 Tema Grafico</span>
-              <span class="storage-meta" id="stat-theme">Chiaro</span>
+          <button class="action-tile" type="button" data-open-modal="modal-dati">
+            <div class="action-tile-left">
+              <span class="action-tile-icon" aria-hidden="true">💾</span>
+              <div class="action-tile-info">
+                <span class="action-tile-title">Gestione Dati & Cloud</span>
+                <span class="action-tile-sub">Pulisci cache locale o svuota singoli archivi Cloud</span>
+              </div>
             </div>
-            <button class="btn-mini" type="button" data-clear="theme">Ripristina</button>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-secondary" type="button" data-clear="all_cache">🧹 Pulisci tutta la cache locale</button>
-        </div>
-
-        <div class="storage-divider">☁️ Archivi personali — Dispositivo + Cloud</div>
-
-        <div class="storage-grid" style="margin-top:0;">
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">🏍️ Garage & Libretto</span>
-              <span class="storage-meta" id="stat-garage">Nessun veicolo</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="garage">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">💻 Le Mie Build</span>
-              <span class="storage-meta" id="stat-builds">Nessuna build</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="builds">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">🎭 Eventi & Locali</span>
-              <span class="storage-meta" id="stat-events">Nessun evento</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="events">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">✈️ Viaggi & Trasporti</span>
-              <span class="storage-meta" id="stat-viaggi">Nessun viaggio</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="viaggi">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">🥗 Dieta & Menu</span>
-              <span class="storage-meta" id="stat-dieta">Nessun piano</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="dieta">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">✍️ Testi Salvati</span>
-              <span class="storage-meta" id="stat-scrittura">Nessun testo</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="scrittura">🗑️ Svuota</button>
-          </div>
-
-          <div class="storage-item">
-            <div class="storage-info">
-              <span class="storage-name">⚽ Preferiti Sport</span>
-              <span class="storage-meta" id="stat-sport">Nessun preferito</span>
-            </div>
-            <button class="btn-danger-mini" type="button" data-clear="sport">🗑️ Svuota</button>
-          </div>
+            <span class="action-tile-arrow">↗</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1091,32 +1043,306 @@
           </div>
         </form>
       </div>
+    </section>
 
-      <section class="supporter-banner" id="supporter-banner">
-        <div class="supporter-banner-text">
-          <strong>⭐ Supporta CiavIA: 30 Token al giorno + 10 IA Pro</strong>
-          <span>Sostieni lo sviluppo indipendente con una donazione libera e sblocca il piano Supporter.</span>
-        </div>
-        <div class="supporter-banner-actions">
-          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
-          <a class="btn-secondary" href="login.html">Ho un codice</a>
-        </div>
-      </section>
+    <section class="supporter-banner" id="supporter-banner">
+      <div class="supporter-banner-text">
+        <strong>⭐ Supporta CiavIA: 30 Token al giorno + 10 IA Pro</strong>
+        <span>Sostieni lo sviluppo indipendente con una donazione libera e sblocca il piano Supporter.</span>
+      </div>
+      <div class="supporter-banner-actions">
+        <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
+        <a class="btn-secondary" href="login.html">Ho un codice</a>
+      </div>
     </section>
   </div>
 
-  <!-- MODALE GUIDA INSTALLAZIONE PWA -->
-  <div class="modal-backdrop" id="install-guide-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+  <!-- MODALE 1: LIVELLI & REGOLE (3-10-30) -->
+  <div class="modal-backdrop" id="modal-livelli" role="dialog" aria-modal="true" aria-labelledby="title-modal-livelli">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="install-modal-title">📲 Installare CiavIA su dispositivo</h3>
-        <button class="btn-mini" id="btn-close-install-modal" type="button">✕ Chiudi</button>
+        <h3 id="title-modal-livelli">📋 Livelli & Regole Token (3-10-30)</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
       </div>
-      <div class="modal-steps">
-        <strong>💻 PC (Edge / Chrome):</strong> apri il menu <strong>⋯</strong> o <strong>⋮</strong> e scegli <em>Installa questo sito come app</em> o <em>Installa CiavIA</em>.<br /><br />
-        <strong>📱 iPhone / iPad (Safari):</strong> tocca <strong>Condividi ⬆️</strong> → <em>Aggiungi alla schermata Home</em> → <em>Aggiungi</em>.<br /><br />
-        <strong>📱 Android (Chrome / Edge):</strong> tocca <strong>⋮</strong> o <strong>⋯</strong> → <em>Aggiungi a schermata Home</em> o <em>Installa app</em>.<br /><br />
-        <strong>🗑️ Rimozione:</strong> tieni premuta l'icona su smartphone per rimuoverla, oppure scegli <em>Disinstalla CiavIA</em> dal menu della finestra app su PC.
+
+      <p class="modal-intro">
+        Ogni giorno i token si ricaricano automaticamente. Scegli la modalità più adatta a come usi <strong>CiavIA</strong>:
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-box">
+          <div class="tier-title">👤 Ospite</div>
+          <div class="tier-count">3 token / giorno</div>
+          <div class="tier-desc">Accesso immediato senza registrazione. Dati solo temporanei sul dispositivo.</div>
+        </div>
+        <div class="tier-box">
+          <div class="tier-title">✅ Registrato</div>
+          <div class="tier-count">10 token / giorno</div>
+          <div class="tier-desc">Account gratuito con salvataggio e sincronizzazione Cloud su tutti i tuoi dispositivi.</div>
+        </div>
+        <div class="tier-box highlight">
+          <div class="tier-title">⭐ Supporter</div>
+          <div class="tier-count">30 + 10 IA Pro</div>
+          <div class="tier-desc">30 token/giorno standard + 10 utilizzi giornalieri del motore IA Pro.</div>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <div><strong>⚡ Quando si usa 1 token:</strong> ogni volta che avvii una ricerca o generazione con l'Intelligenza Artificiale (chat, scrittura, build guidata, ricambi IA, giochi, eventi, viaggi, dieta, sport).</div>
+        <div><strong>🛡️ Garanzia anti-spreco:</strong> se il server o il servizio IA è momentaneamente saturo o restituisce un errore temporaneo, <strong>il token NON viene scalato</strong>.</div>
+        <div><strong>🆓 Cosa è sempre a 0 token:</strong> Garage & Libretto veicoli, Le Mie Build, liste manuali, Eventi/Viaggi/Testi salvati, preferiti Sport, personalizzazione Home, sincronizzazione Cloud e ricerca Google.</div>
+      </div>
+
+      <div class="btn-row" style="justify-content:flex-end; margin-top:4px;">
+        <a class="btn-secondary" href="login.html">👤 Vai al Profilo / Accedi</a>
+        <button class="btn-primary" type="button" data-close-modal>Ho capito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: DOMANDE FREQUENTI (FAQ COMPLETE) -->
+  <div class="modal-backdrop" id="modal-faq" role="dialog" aria-modal="true" aria-labelledby="title-modal-faq">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="title-modal-faq">❓ Domande Frequenti (FAQ)</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+      </div>
+
+      <p class="modal-intro">
+        Tocca una domanda per aprire la spiegazione completa.
+      </p>
+
+      <div class="faq-list">
+        <details>
+          <summary>Come funziona il salvataggio nel Cloud?</summary>
+          <div class="faq-body">
+            Con un account <strong>Registrato</strong> o <strong>Supporter</strong> tutti i tuoi archivi personali (Garage e scadenze, Build PC, Eventi, Viaggi, Dieta, Sport e Testi salvati) vengono sincronizzati automaticamente sul Cloud a <strong>0 token</strong>. Accedendo da telefono o PC ritrovi tutto aggiornato.
+          </div>
+        </details>
+
+        <details>
+          <summary>Cosa cambia tra Ospite e Registrato?</summary>
+          <div class="faq-body">
+            Come <strong>Ospite</strong> provi subito la suite con <strong>3 token/giorno</strong> senza creare account, ma non puoi salvare archivi nel Cloud. Registrandoti gratis sali subito a <strong>10 token/giorno</strong> e attivi il Cloud Sync su tutti i dispositivi.
+          </div>
+        </details>
+
+        <details>
+          <summary>Quali funzioni posso usare senza consumare token?</summary>
+          <div class="faq-body">
+            Sono sempre a <strong>0 token</strong>: consultazione e modifica di <strong>Garage & Libretto</strong>, creazione/modifica manuale in <strong>Crea Build PC</strong>, gestione di <strong>Eventi, Viaggi, Dieta, Sport e Testi salvati</strong>, filtri locali su risultati già generati e condivisione WhatsApp.
+          </div>
+        </details>
+
+        <details>
+          <summary>Se l'IA dà errore o è lenta, perdo il token?</summary>
+          <div class="faq-body">
+            No. Il server scala il token solo quando la risposta viene completata correttamente. In caso di sovraccarico temporaneo o errore di rete, il tuo contatore resta intatto.
+          </div>
+        </details>
+
+        <details>
+          <summary>Posso passare da una proposta IA a una modifica manuale?</summary>
+          <div class="faq-body">
+            Sì: in <strong>Crea Build PC</strong> puoi trasferire una configurazione generata dall'IA direttamente nella scheda manuale per cambiare singoli componenti a <strong>0 token</strong>, e in <strong>Ricambi Auto & Moto</strong> puoi salvare e gestire liberamente il tuo Garage.
+          </div>
+        </details>
+
+        <details>
+          <summary>Come si attiva il piano Supporter?</summary>
+          <div class="faq-body">
+            Il supporto è facoltativo tramite donazione libera. Una volta ricevuto il codice di attivazione, vai su <strong>Profilo & Account</strong> (<code>login.html</code>) e inseriscilo nella sezione dedicata per sbloccare subito <strong>30 token/giorno + 10 IA Pro</strong>.
+          </div>
+        </details>
+
+        <details>
+          <summary>Perché la sessione si disconnette dopo un po' di inattività?</summary>
+          <div class="faq-body">
+            Per proteggere i tuoi dati su dispositivi condivisi, la sessione scade automaticamente dopo <strong>1 ora di inattività</strong> e pulisce la copia cache dal browser. Ti basterà rifare l'accesso per ricaricare subito tutto dal Cloud.
+          </div>
+        </details>
+
+        <details>
+          <summary>Come posso cancellare i miei dati o eliminare l'account?</summary>
+          <div class="faq-body">
+            Puoi svuotare singoli archivi dalla tab <strong>⚙️ Impostazioni → Gestione Dati & Cloud</strong> oppure eliminare definitivamente l'account dalla pagina <strong>Profilo</strong>. In alternativa puoi scriverci dalla tab <strong>✉️ Assistenza</strong>.
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: APP & INSTALLAZIONE ICONA -->
+  <div class="modal-backdrop" id="modal-app" role="dialog" aria-modal="true" aria-labelledby="title-modal-app">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="title-modal-app">📲 App & Installazione Icona</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+      </div>
+
+      <p class="modal-intro">
+        Puoi aggiungere <strong>CiavIA</strong> alla schermata Home di smartphone o PC per aprirla a schermo intero come una vera app, senza occupare spazio nello store.
+      </p>
+
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona ora</button>
+        <span id="pwa-installed-modal-badge" class="status-pill status-ok" style="display:none;">✅ App già installata su questo dispositivo</span>
+      </div>
+
+      <div class="install-steps-box">
+        <strong>📱 iPhone / iPad (Safari):</strong> tocca il tasto <strong>Condividi ⬆️</strong> in basso → scorri e tocca <em>Aggiungi alla schermata Home</em> → <em>Aggiungi</em>.<br /><br />
+        <strong>📱 Android (Chrome / Edge):</strong> tocca il menu <strong>⋮</strong> o <strong>⋯</strong> → scegli <em>Aggiungi a schermata Home</em> oppure <em>Installa app</em>.<br /><br />
+        <strong>💻 PC (Edge / Chrome):</strong> apri il menu <strong>⋯</strong> o <strong>⋮</strong> in alto a destra → <em>App</em> → <em>Installa CiavIA</em>.<br /><br />
+        <strong>🗑️ Come rimuoverla:</strong> tieni premuta l'icona sul telefono per eliminarla, oppure scegli <em>Disinstalla CiavIA</em> dal menu della finestra app su PC.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: TUTORIAL & AVVISI -->
+  <div class="modal-backdrop" id="modal-tutorial" role="dialog" aria-modal="true" aria-labelledby="title-modal-tutorial">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="title-modal-tutorial">🎬 Tutorial & Avvisi</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+      </div>
+
+      <p class="modal-intro">
+        Decidi quali avvisi o guide iniziali mostrare all'apertura delle pagine. Le preferenze valgono su questo dispositivo.
+      </p>
+
+      <div class="setting-list">
+        <div class="storage-item">
+          <label for="toggle-tutorial-startup" class="storage-info" style="cursor:pointer;">
+            <span class="storage-name">Tutorial all'avvio dei moduli</span>
+            <span class="storage-meta" id="stat-tutorial">Attivo</span>
+          </label>
+          <input type="checkbox" id="toggle-tutorial-startup" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">Avviso icona in Home</span>
+            <span class="storage-meta" id="stat-install-notice">Visibile se non installata</span>
+          </div>
+          <button class="btn-mini" id="btn-reset-install-notice" type="button">🔄 Riattiva</button>
+        </div>
+
+        <div class="storage-item" id="box-tester-setting" style="display:none;">
+          <label for="toggle-tester-notice" class="storage-info" style="cursor:pointer;">
+            <span class="storage-name">Avviso benvenuto Beta Tester</span>
+            <span class="storage-meta" id="stat-tester-notice">Attivo</span>
+          </label>
+          <input type="checkbox" id="toggle-tester-notice" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between;">
+        <button class="btn-secondary" id="btn-reset-tutorials" type="button">🔄 Ripristina tutti i tutorial</button>
+        <button class="btn-primary" type="button" data-close-modal>Fatto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 5: GESTIONE DATI & CLOUD -->
+  <div class="modal-backdrop" id="modal-dati" role="dialog" aria-modal="true" aria-labelledby="title-modal-dati">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="title-modal-dati">💾 Gestione Dati & Archivi Cloud</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+      </div>
+
+      <p class="modal-intro">
+        La <strong>cache locale</strong> riguarda solo questo browser. Gli <strong>archivi personali</strong>, se sei connesso al tuo account, vengono svuotati anche dal <strong>Cloud</strong> (sempre a 0 token).
+      </p>
+
+      <div class="storage-divider">📱 Cache locale — Solo questo dispositivo</div>
+      <div class="setting-list">
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">💬 Chat IA Generica</span>
+            <span class="storage-meta" id="stat-ia">Vuota</span>
+          </div>
+          <button class="btn-mini" type="button" data-clear="ia">Pulisci</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">⚡ Cache Build & Bozza</span>
+            <span class="storage-meta" id="stat-cache-build">Vuota</span>
+          </div>
+          <button class="btn-mini" type="button" data-clear="cache_build">Pulisci</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">🎨 Tema Grafico</span>
+            <span class="storage-meta" id="stat-theme">Chiaro</span>
+          </div>
+          <button class="btn-mini" type="button" data-clear="theme">Ripristina</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn-secondary" type="button" data-clear="all_cache">🧹 Pulisci tutta la cache locale</button>
+      </div>
+
+      <div class="storage-divider">☁️ Archivi personali — Dispositivo + Cloud</div>
+      <div class="setting-list">
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">🏍️ Garage & Libretto</span>
+            <span class="storage-meta" id="stat-garage">Nessun veicolo</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="garage">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">💻 Le Mie Build</span>
+            <span class="storage-meta" id="stat-builds">Nessuna build</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="builds">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">🎭 Eventi & Locali</span>
+            <span class="storage-meta" id="stat-events">Nessun evento</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="events">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">✈️ Viaggi & Trasporti</span>
+            <span class="storage-meta" id="stat-viaggi">Nessun viaggio</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="viaggi">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">🥗 Dieta & Menu</span>
+            <span class="storage-meta" id="stat-dieta">Nessun piano</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="dieta">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">✍️ Testi Salvati</span>
+            <span class="storage-meta" id="stat-scrittura">Nessun testo</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="scrittura">🗑️ Svuota</button>
+        </div>
+
+        <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">⚽ Preferiti Sport</span>
+            <span class="storage-meta" id="stat-sport">Nessun preferito</span>
+          </div>
+          <button class="btn-danger-mini" type="button" data-clear="sport">🗑️ Svuota</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1124,6 +1350,7 @@
   <script>
     const THEME_KEY = "creabuild_theme_mode";
     const PWA_KEY = "ciavia_pwa_installed_v1";
+    const INSTALL_NOTICE_HIDE_KEY = "ciavia_hide_install_notice_v1";
     const TUTORIAL_PREFS_KEY = "ciavia_tutorial_prefs_v1";
     const TESTER_NOTICE_HIDE_KEY = "ciavia_hide_tester_notice_v1";
     const ACTIVE_TICKET_KEY = "ciavia_active_ticket_v1";
@@ -1157,7 +1384,6 @@
       noticeBox.className = "notice" + (type ? " " + type : "");
       noticeBox.textContent = text;
       noticeBox.style.display = "block";
-      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function applyTheme(mode) {
@@ -1171,7 +1397,49 @@
       refreshStorageStats();
     }
 
-    // --- SWITCHER 3 TAB ---
+    // --- GESTIONE FINESTRE MODALI ---
+    function openModalById(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      if (id === "modal-dati") refreshStorageStats();
+      if (id === "modal-tutorial") {
+        syncTutorialToggleUI();
+        syncInstallNoticeUI();
+        syncTesterNoticeUI();
+      }
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      modal.classList.add("open");
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-open-modal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-open-modal");
+        if (id) openModalById(id);
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", closeAllModals);
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllModals();
+    });
+
+    // --- SWITCHER 3 TAB PRINCIPALI ---
     const tabs = [
       { btn: document.getElementById("tab-guida"), panel: document.getElementById("panel-guida") },
       { btn: document.getElementById("tab-impostazioni"), panel: document.getElementById("panel-impostazioni") },
@@ -1190,27 +1458,12 @@
 
     tabs.forEach((t, i) => t.btn.addEventListener("click", () => activateTab(i)));
 
-    // --- MODALE GUIDA INSTALLAZIONE PWA ---
-    const installGuideModal = document.getElementById("install-guide-modal");
-    const btnOpenInstallGuide = document.getElementById("btn-open-install-guide");
-    const btnCloseInstallModal = document.getElementById("btn-close-install-modal");
-
-    if (btnOpenInstallGuide && installGuideModal) {
-      btnOpenInstallGuide.addEventListener("click", () => installGuideModal.classList.add("open"));
-    }
-    if (btnCloseInstallModal && installGuideModal) {
-      btnCloseInstallModal.addEventListener("click", () => installGuideModal.classList.remove("open"));
-    }
-    if (installGuideModal) {
-      installGuideModal.addEventListener("click", (e) => {
-        if (e.target === installGuideModal) installGuideModal.classList.remove("open");
-      });
-    }
-
-    // --- TUTORIAL PREFS ---
+    // --- TUTORIAL & AVVISI ---
     const toggleTutorialEl = document.getElementById("toggle-tutorial-startup");
     const statTutorialEl = document.getElementById("stat-tutorial");
     const btnResetTutorials = document.getElementById("btn-reset-tutorials");
+    const statInstallNoticeEl = document.getElementById("stat-install-notice");
+    const btnResetInstallNotice = document.getElementById("btn-reset-install-notice");
 
     function readTutorialPrefs() {
       try {
@@ -1234,6 +1487,12 @@
       }
     }
 
+    function syncInstallNoticeUI() {
+      if (!statInstallNoticeEl) return;
+      const hidden = localStorage.getItem(INSTALL_NOTICE_HIDE_KEY) === "1";
+      statInstallNoticeEl.textContent = hidden ? "Nascosto su tua richiesta" : "Attivo (se app non installata)";
+    }
+
     if (toggleTutorialEl) {
       toggleTutorialEl.addEventListener("change", () => {
         const enabled = toggleTutorialEl.checked;
@@ -1250,6 +1509,14 @@
       });
     }
 
+    if (btnResetInstallNotice) {
+      btnResetInstallNotice.addEventListener("click", () => {
+        try { localStorage.removeItem(INSTALL_NOTICE_HIDE_KEY); } catch {}
+        syncInstallNoticeUI();
+        showNotice("🔄 Avviso icona Home riattivato.", "ok");
+      });
+    }
+
     if (btnResetTutorials) {
       btnResetTutorials.addEventListener("click", () => {
         if (window.CiavIATutorial) {
@@ -1263,6 +1530,7 @@
     }
 
     syncTutorialToggleUI();
+    syncInstallNoticeUI();
 
     // --- BETA TESTER (SOLO SE is_tester === true) ---
     const boxTesterSetting = document.getElementById("box-tester-setting");
@@ -1327,10 +1595,12 @@
     // --- PWA INSTALL ---
     let deferredPrompt = null;
     const pwaInstalledBadge = document.getElementById("pwa-installed-badge");
+    const pwaInstalledModalBadge = document.getElementById("pwa-installed-modal-badge");
     const btnInstallApp = document.getElementById("btn-install-app");
 
     function setInstalledState(installed) {
       if (pwaInstalledBadge) pwaInstalledBadge.style.display = installed ? "inline-flex" : "none";
+      if (pwaInstalledModalBadge) pwaInstalledModalBadge.style.display = installed ? "inline-flex" : "none";
       if (btnInstallApp) btnInstallApp.style.display = installed ? "none" : "inline-flex";
       if (installed) localStorage.setItem(PWA_KEY, "1");
       else localStorage.removeItem(PWA_KEY);
@@ -1361,7 +1631,7 @@
           if (choice && choice.outcome === "accepted") setInstalledState(true);
           return;
         }
-        if (installGuideModal) installGuideModal.classList.add("open");
+        showNotice("ℹ️ Segui i 3 passaggi qui sotto per il tuo dispositivo (Safari su iPhone, Chrome/Edge su Android o PC).", "ok");
       });
     }
 
@@ -1524,6 +1794,8 @@
         if (obj === "supporter") subjEl.value = "Attivazione piano Supporter";
         else if (obj === "password") subjEl.value = "Ripristino password";
       }
+    } else if (urlParams.get("tab") === "impostazioni") {
+      activateTab(1);
     }
 
     function syncSupporterBanner() {

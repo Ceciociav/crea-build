@@ -1806,4 +1806,440 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   } else {
     setupCleanNav();
   }
+
+})();
+// --- MODALE SUPPORTER PAYPAL A 2 STEP (STILE SUITE) ---
+(function injectSupporterDonationModal() {
+  if (window.__ciaviaSupporterModalInstalled) return;
+  window.__ciaviaSupporterModalInstalled = true;
+
+  const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+  const DONATION_URL = (window.CreaBuildQuota && window.CreaBuildQuota.DONATION_URL) || "https://paypal.me/VCiavarella446";
+
+  if (!document.getElementById("ciavia-supporter-modal-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-supporter-modal-style";
+    st.textContent = `
+      .ciavia-sup-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        background: rgba(15, 23, 42, 0.62);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .ciavia-sup-backdrop.open { display: flex; }
+      .ciavia-sup-box {
+        width: min(94vw, 460px);
+        max-height: 88dvh;
+        overflow-y: auto;
+        background: var(--card, #ffffff);
+        color: var(--text, #182032);
+        border: 1px solid var(--border, #e5e9f2);
+        border-radius: 18px;
+        padding: 20px 22px;
+        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.30);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ciavia-sup-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border, #e5e9f2);
+      }
+      .ciavia-sup-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+      .ciavia-sup-close {
+        background: var(--surface-subtle, #f8fafc);
+        border: 1px solid var(--border, #e5e9f2);
+        color: var(--text, #182032);
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .ciavia-sup-info {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted, #5f6c84);
+      }
+      .ciavia-sup-info strong { color: var(--text, #182032); }
+      .ciavia-sup-card {
+        background: var(--surface-subtle, #f8fafc);
+        border: 1px solid var(--border, #e5e9f2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted, #5f6c84);
+      }
+      .ciavia-sup-card strong { color: var(--text, #182032); }
+      .ciavia-sup-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .ciavia-sup-field label {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted, #5f6c84);
+      }
+      .ciavia-sup-field input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border, #e5e9f2);
+        background: var(--surface-subtle, #f8fafc);
+        color: var(--text, #182032);
+        font-size: 14px;
+        font-family: inherit;
+      }
+      .ciavia-sup-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .ciavia-sup-btn-gold {
+        width: 100%;
+        padding: 11px 16px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .ciavia-sup-btn-primary {
+        width: 100%;
+        padding: 11px 16px;
+        border: none;
+        border-radius: 12px;
+        background: var(--primary, #3b5bfd);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .ciavia-sup-btn-sec {
+        width: 100%;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border, #e5e9f2);
+        background: transparent;
+        color: var(--text, #182032);
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+      .ciavia-sup-msg {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 9px 12px;
+        border-radius: 10px;
+        display: none;
+      }
+      .ciavia-sup-msg.err { display: block; background: #fee2e2; color: #b91c1c; }
+      .ciavia-sup-msg.ok { display: block; background: #dcfce7; color: #15803d; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  let modalEl = null;
+
+  function ensureModal() {
+    if (modalEl) return modalEl;
+    modalEl = document.createElement("div");
+    modalEl.id = "ciavia-supporter-modal";
+    modalEl.className = "ciavia-sup-backdrop";
+    modalEl.innerHTML = `
+      <div class="ciavia-sup-box" role="dialog" aria-modal="true">
+        <div class="ciavia-sup-head">
+          <h3 id="ciavia-sup-title">⭐ Diventa Supporter CiavIA</h3>
+          <button type="button" class="ciavia-sup-close" id="ciavia-sup-close">✕ Chiudi</button>
+        </div>
+
+        <div id="ciavia-sup-step1">
+          <p class="ciavia-sup-info">
+            Con una <strong>donazione libera</strong> (nessun abbonamento automatico) sostieni i costi dei server e sblocchi subito sul tuo account:
+          </p>
+          <div class="ciavia-sup-card" style="margin-top:10px;">
+            <div>⚡ <strong>30 Token IA al giorno</strong> (invece di 10)</div>
+            <div>🚀 <strong>10 utilizzi giornalieri IA Pro</strong></div>
+            <div>🔍 <strong>Verifica manuale:</strong> dopo la donazione su PayPal torna qui e conferma. Attiveremo il tuo account appena verificato il movimento (di solito entro poche ore).</div>
+          </div>
+          <div class="ciavia-sup-actions" style="margin-top:12px;">
+            <button type="button" class="ciavia-sup-btn-gold" id="ciavia-sup-go-paypal">☕ Vai a PayPal.Me</button>
+            <button type="button" class="ciavia-sup-btn-sec" id="ciavia-sup-already-paid">Ho già effettuato la donazione</button>
+            <a class="ciavia-sup-btn-sec" href="assistenza.html?tab=assistenza&oggetto=supporter">✉️ Hai dubbi? Contatta Assistenza</a>
+          </div>
+        </div>
+
+        <div id="ciavia-sup-step2" style="display:none;">
+          <p class="ciavia-sup-info">
+            <strong>Hai completato la donazione?</strong> Compila questi 2 campi per inviare la richiesta di attivazione:
+          </p>
+          <div class="ciavia-sup-field" style="margin-top:10px;">
+            <label for="ciavia-sup-amount">Importo donato *</label>
+            <input type="text" id="ciavia-sup-amount" placeholder="Es. 5 €" maxlength="40" />
+          </div>
+          <div class="ciavia-sup-field" style="margin-top:8px;">
+            <label for="ciavia-sup-ref">Nome o email PayPal (facoltativo)</label>
+            <input type="text" id="ciavia-sup-ref" placeholder="Solo se diverso dal tuo account CiavIA" maxlength="120" />
+          </div>
+          <div id="ciavia-sup-msg" class="ciavia-sup-msg" style="margin-top:8px;"></div>
+          <div class="ciavia-sup-actions" style="margin-top:10px;">
+            <button type="button" class="ciavia-sup-btn-primary" id="ciavia-sup-submit">✅ Ho donato, richiedi attivazione</button>
+            <button type="button" class="ciavia-sup-btn-sec" id="ciavia-sup-back">← Torna indietro</button>
+          </div>
+        </div>
+
+        <div id="ciavia-sup-pending" style="display:none;">
+          <div class="ciavia-sup-card">
+            <strong>⏳ Richiesta già in attesa di verifica</strong><br />
+            <span id="ciavia-sup-pending-txt">Abbiamo già ricevuto la tua conferma di donazione. Appena verificata su PayPal attiveremo il piano Supporter e ti avviseremo via email.</span>
+          </div>
+          <div class="ciavia-sup-actions" style="margin-top:10px;">
+            <a class="ciavia-sup-btn-sec" href="assistenza.html?tab=assistenza&oggetto=supporter">✉️ Scrivi ad Assistenza</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const closeModal = () => modalEl.classList.remove("open");
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
+    modalEl.querySelector("#ciavia-sup-close").addEventListener("click", closeModal);
+
+    const showStep = (name) => {
+      modalEl.querySelector("#ciavia-sup-step1").style.display = name === "step1" ? "block" : "none";
+      modalEl.querySelector("#ciavia-sup-step2").style.display = name === "step2" ? "block" : "none";
+      modalEl.querySelector("#ciavia-sup-pending").style.display = name === "pending" ? "block" : "none";
+      const msg = modalEl.querySelector("#ciavia-sup-msg");
+      msg.className = "ciavia-sup-msg";
+      msg.textContent = "";
+    };
+
+    modalEl.querySelector("#ciavia-sup-go-paypal").addEventListener("click", () => {
+      window.open(DONATION_URL, "_blank", "noopener,noreferrer");
+      showStep("step2");
+    });
+
+    modalEl.querySelector("#ciavia-sup-already-paid").addEventListener("click", () => showStep("step2"));
+    modalEl.querySelector("#ciavia-sup-back").addEventListener("click", () => showStep("step1"));
+
+    modalEl.querySelector("#ciavia-sup-submit").addEventListener("click", async () => {
+      const btn = modalEl.querySelector("#ciavia-sup-submit");
+      const msg = modalEl.querySelector("#ciavia-sup-msg");
+      const importo = modalEl.querySelector("#ciavia-sup-amount").value.trim();
+      const paypalRef = modalEl.querySelector("#ciavia-sup-ref").value.trim();
+
+      if (!importo) {
+        msg.className = "ciavia-sup-msg err";
+        msg.textContent = "Inserisci l'importo donato (es. 5 €).";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio in corso...";
+      msg.className = "ciavia-sup-msg";
+
+      try {
+        const res = await fetch(API_BASE + "/supporter/request", {
+          method: "POST",
+          headers: window.CreaBuildQuota.getAuthHeaders(),
+          body: JSON.stringify({ importo, paypalRef })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          msg.className = "ciavia-sup-msg err";
+          msg.textContent = data.errore || "Errore durante l'invio della richiesta.";
+        } else {
+          modalEl.querySelector("#ciavia-sup-pending-txt").textContent =
+            data.messaggio || "Richiesta inviata! Verificheremo la donazione e attiveremo il tuo piano Supporter appena possibile.";
+          showStep("pending");
+        }
+      } catch {
+        msg.className = "ciavia-sup-msg err";
+        msg.textContent = "Errore di connessione al server. Riprova tra poco.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Ho donato, richiedi attivazione";
+      }
+    });
+
+    modalEl.__showStep = showStep;
+    document.body.appendChild(modalEl);
+    return modalEl;
+  }
+
+  async function openSupporterFlow() {
+    const token = localStorage.getItem("creabuild_auth_token_v1");
+    if (!token) {
+      if (window.__ciaviaStatusToast) {
+        window.__ciaviaStatusToast("🔒 Registrati o accedi prima di supportare CiavIA.");
+      }
+      window.location.href = "login.html?supporter=1";
+      return;
+    }
+
+    const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
+    if (status && status.role === "supporter") {
+      if (window.__ciaviaStatusToast) {
+        window.__ciaviaStatusToast("⭐ Il tuo account è già Supporter!");
+      }
+      return;
+    }
+
+    const modal = ensureModal();
+    modal.__showStep("step1");
+    modal.classList.add("open");
+
+    try {
+      const res = await fetch(API_BASE + "/supporter/my-request", {
+        headers: window.CreaBuildQuota.getAuthHeaders()
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.pending) {
+        modal.querySelector("#ciavia-sup-pending-txt").textContent =
+          `Hai già inviato una conferma di donazione (${data.pending.importo}). Appena verificata su PayPal attiveremo il piano Supporter e ti avviseremo via email.`;
+        modal.__showStep("pending");
+      }
+    } catch {}
+  }
+
+  if (window.CreaBuildQuota) {
+    window.CreaBuildQuota.openSupporterFlow = openSupporterFlow;
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href*="paypal.me"]');
+    if (!link) return;
+    e.preventDefault();
+    openSupporterFlow();
+  });
+})();
+// --- AVVISO REGALO SUPPORTER DA ADMIN (CON PRESA VISIONE) ---
+(function injectSupporterGiftModal() {
+  if (window.__ciaviaGiftModalInstalled) return;
+  window.__ciaviaGiftModalInstalled = true;
+
+  const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (["benvenuto.html", "login.html"].includes(page)) return;
+
+  const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+  let alreadyOpened = false;
+
+  function dismissGiftOnServer() {
+    try {
+      const raw = localStorage.getItem("creabuild_user_v1");
+      if (raw) {
+        const u = JSON.parse(raw);
+        u.supporter_gift_notice = false;
+        localStorage.setItem("creabuild_user_v1", JSON.stringify(u));
+      }
+    } catch {}
+
+    if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function") {
+      fetch(API_BASE + "/user/dismiss-gift-notice", {
+        method: "POST",
+        headers: window.CreaBuildQuota.getAuthHeaders(),
+        keepalive: true
+      }).catch(() => {});
+    }
+  }
+
+  function showGiftModal(user) {
+    if (alreadyOpened || document.getElementById("ciavia-gift-modal")) return;
+    alreadyOpened = true;
+
+    const feedbackHref = user.is_tester ? "tester.html" : "assistenza.html?tab=assistenza";
+    const feedbackLabel = user.is_tester
+      ? "🧪 Apri Area Tester e lascia un feedback"
+      : "🧪 Lascia un feedback in Assistenza";
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "ciavia-gift-modal";
+    backdrop.className = "ciavia-sup-backdrop open";
+    backdrop.innerHTML = `
+      <div class="ciavia-sup-box" role="dialog" aria-modal="true">
+        <div class="ciavia-sup-head">
+          <h3>🎁 Regalo dallo sviluppatore!</h3>
+          <button type="button" class="ciavia-sup-close" id="ciavia-gift-close-top">✕</button>
+        </div>
+
+        <p class="ciavia-sup-info">
+          Ciao <strong>${(user.nickname || "amico").replace(/</g, "<")}</strong>! Lo sviluppatore ti ha regalato la modalità <strong>⭐ Supporter</strong> su CiavIA.
+        </p>
+
+        <div class="ciavia-sup-card">
+          <div>⚡ Ora hai <strong>30 Token IA al giorno + 10 IA Pro</strong> attivi sul tuo account.</div>
+          <div style="margin-top:6px;">💬 Se non l'hai già fatto, ci aiuteresti tantissimo lasciando un breve feedback cliccando il pulsante qui sotto!</div>
+        </div>
+
+        <div class="ciavia-sup-actions">
+          <a class="ciavia-sup-btn-gold" id="ciavia-gift-feedback-link" href="${feedbackHref}" style="text-align:center;text-decoration:none;">
+            ${feedbackLabel}
+          </a>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-top:4px;">
+          <input type="checkbox" id="ciavia-gift-ack" style="width:17px;height:17px;accent-color:var(--primary,#3b5bfd);cursor:pointer;" />
+          <span>Ho preso visione, non mostrare più questo avviso</span>
+        </label>
+
+        <button type="button" class="ciavia-sup-btn-sec" id="ciavia-gift-close-btn">Chiudi</button>
+      </div>
+    `;
+
+    const closeModal = () => {
+      if (backdrop.querySelector("#ciavia-gift-ack")?.checked) {
+        dismissGiftOnServer();
+      }
+      backdrop.remove();
+    };
+
+    backdrop.querySelector("#ciavia-gift-close-top").addEventListener("click", closeModal);
+    backdrop.querySelector("#ciavia-gift-close-btn").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    backdrop.querySelector("#ciavia-gift-feedback-link").addEventListener("click", () => {
+      if (backdrop.querySelector("#ciavia-gift-ack")?.checked) {
+        dismissGiftOnServer();
+      }
+    });
+
+    document.body.appendChild(backdrop);
+  }
+
+  function checkGiftNotice() {
+    if (alreadyOpened) return;
+    try {
+      const token = localStorage.getItem("creabuild_auth_token_v1");
+      if (!token) return;
+      const u = JSON.parse(localStorage.getItem("creabuild_user_v1") || "null");
+      if (u && u.ruolo === "supporter" && u.supporter_gift_notice === true) {
+        showGiftModal(u);
+      }
+    } catch {}
+  }
+
+  window.addEventListener("load", () => {
+    checkGiftNotice();
+    setTimeout(checkGiftNotice, 1500);
+  });
 })();

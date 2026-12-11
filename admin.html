@@ -351,6 +351,10 @@
     <!-- TAB 3: SEGNALAZIONI & TESTER -->
     <section id="tab-support" class="panel hidden">
       <div class="panel-head">
+        <div class="panel-head">
+        <h2>⭐ Richieste Supporter (PayPal)</h2>
+      </div>
+      <div id="supporterReqList" class="ticket-list"></div>
         <h2>Segnalazioni Utenti</h2>
         <select id="ticketFilter" style="width:auto;">
           <option value="tutte">Tutte</option>
@@ -543,6 +547,7 @@
       telemetria: [],
       segnalazioni: [],
       feedback_tester: [],
+      supporter_requests: [],
       editingChartId: null,
       replyTicketId: null,
       pendingConfirmAction: null
@@ -773,6 +778,11 @@
                 <button type="button" data-u-role="${u.id}" data-val="${nextRole}" ${!state.canWrite ? "disabled" : ""}>
                   ${u.ruolo === "supporter" ? "Passa Registrato" : "Rendi Supporter"}
                 </button>
+                ${u.ruolo !== "supporter" ? `
+                  <button type="button" class="primary" data-u-gift="${u.id}" ${!state.canWrite ? "disabled" : ""}>
+                    🎁 Regala Supporter
+                  </button>
+                ` : ""}
                 <button type="button" class="danger" data-u-ban="${u.id}" data-val="${!isBanned}" ${!state.canWrite ? "disabled" : ""}>
                   ${isBanned ? "Sblocca" : "Banna"}
                 </button>
@@ -812,7 +822,22 @@
           } catch (e) { alert(e.message); }
         };
       });
-
+      $("usersContainer").querySelectorAll("[data-u-gift]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!window.confirm("Vuoi regalare il piano Supporter a questo utente e mostrargli l'avviso dedicato?")) return;
+          try {
+            await adminFetch("/admin/users/update", {
+              method: "POST",
+              body: {
+                id: btn.dataset.uGift,
+                ruolo: "supporter",
+                supporter_gift_notice: true
+              }
+            });
+            await loadAllData();
+          } catch (e) { alert(e.message); }
+        };
+      });
       $("usersContainer").querySelectorAll("[data-u-ban]").forEach(btn => {
         const wantBan = btn.dataset.val === "true";
         const userId = btn.dataset.uBan;
@@ -856,6 +881,52 @@
     }
 
     function renderSupport() {
+      const supReqs = state.supporter_requests || [];
+      $("supporterReqList").innerHTML = supReqs.length
+        ? supReqs.map(r => {
+            const isPending = r.stato === "in_attesa";
+            const pillCls = isPending ? "warn" : (r.stato === "approvata" ? "ok" : "err");
+            return `
+              <div class="ticket">
+                <div class="ticket-top">
+                  <div>
+                    <strong>⭐ ${escapeText(r.nickname || "Utente")}</strong>
+                    <span class="pill ${pillCls}">${escapeText(r.stato)}</span>
+                  </div>
+                  <div class="chart-meta">${escapeText(r.email || "")} • ${escapeText(r.created_at ? new Date(r.created_at).toLocaleString("it-IT") : "")}</div>
+                </div>
+                <div class="ticket-msg">
+                  <strong>Importo dichiarato:</strong> ${escapeText(r.importo || "-")}<br />
+                  <strong>Rif. PayPal:</strong> ${escapeText(r.paypal_ref || "Uguale all'account CiavIA")}
+                </div>
+                ${isPending ? `
+                  <div class="row-actions">
+                    <button type="button" class="primary" data-sup-action="approva" data-sup-id="${r.id}" ${!state.canWrite ? "disabled" : ""}>⭐ Approva & Attiva Supporter</button>
+                    <button type="button" class="danger" data-sup-action="rifiuta" data-sup-id="${r.id}" ${!state.canWrite ? "disabled" : ""}>✕ Rifiuta</button>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")
+        : `<div class="chart-meta">Nessuna richiesta Supporter presente.</div>`;
+
+      $("supporterReqList").querySelectorAll("[data-sup-action]").forEach(btn => {
+        btn.onclick = async () => {
+          const act = btn.dataset.supAction;
+          const id = btn.dataset.supId;
+          const msg = act === "approva"
+            ? "Confermi di aver verificato la donazione su PayPal e vuoi attivare subito il piano Supporter a questo utente?"
+            : "Vuoi segnare questa richiesta come rifiutata?";
+          if (!window.confirm(msg)) return;
+          try {
+            await adminFetch("/admin/supporter-requests/resolve", {
+              method: "POST",
+              body: { id, action: act }
+            });
+            await loadAllData();
+          } catch (e) { alert(e.message); }
+        };
+      });
       const filter = $("ticketFilter").value;
       const tickets = (state.segnalazioni || []).filter(t => filter === "tutte" || t.stato === filter);
       $("ticketsList").innerHTML = tickets.length
@@ -979,9 +1050,10 @@
         setBanner("", "ok");
       }
 
-      const [ov, sup] = await Promise.all([
+      const [ov, sup, supReq] = await Promise.all([
         adminFetch("/admin/overview"),
-        adminFetch("/admin/support")
+        adminFetch("/admin/support"),
+        adminFetch("/admin/supporter-requests").catch(() => ({ requests: [] }))
       ]);
 
       state.utenti = ov.utenti || [];
@@ -989,6 +1061,7 @@
       state.telemetria = ov.telemetria || [];
       state.segnalazioni = sup.segnalazioni || [];
       state.feedback_tester = sup.feedback_tester || [];
+      state.supporter_requests = supReq.requests || [];
 
       renderKpis();
       renderCharts();
