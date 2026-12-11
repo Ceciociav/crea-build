@@ -1717,19 +1717,19 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         dropdown.appendChild(item);
       }
 
-      
-
-      if (installWrap && installBtn && installWrap.style.display && installWrap.style.display !== "none") {
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "ciavia-menu-item is-install";
-        item.innerHTML = "<span>📲</span><span>Installa su dispositivo</span>";
-        item.addEventListener("click", () => {
-          closeMenu();
+      const installNoticeItem = document.createElement("button");
+      installNoticeItem.type = "button";
+      installNoticeItem.className = "ciavia-menu-item is-install";
+      installNoticeItem.innerHTML = "<span>📲</span><span>Avviso & Guida icona</span>";
+      installNoticeItem.addEventListener("click", () => {
+        closeMenu();
+        if (typeof window.__ciaviaOpenInstallNotice === "function") {
+          window.__ciaviaOpenInstallNotice();
+        } else if (installBtn) {
           installBtn.click();
-        });
-        dropdown.appendChild(item);
-      }
+        }
+      });
+      dropdown.appendChild(installNoticeItem);
     }
 
     function openMenu() {

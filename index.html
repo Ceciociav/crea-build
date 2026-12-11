@@ -1813,6 +1813,53 @@
       modal.classList.add("open");
     }
 
+    const INSTALL_NOTICE_HIDE_KEY = "ciavia_hide_install_notice_v1";
+    const installNoticeBanner = document.getElementById("install-notice-banner");
+    const chkHideInstallNotice = document.getElementById("chk-hide-install-notice");
+    const btnNoticeOpenGuide = document.getElementById("btn-notice-open-guide");
+    const btnNoticeDismiss = document.getElementById("btn-notice-dismiss");
+
+    function syncInstallNoticeBanner(forceShow = false) {
+      if (!installNoticeBanner) return;
+      if (isAppInstalledMode() && !forceShow) {
+        installNoticeBanner.classList.remove("show");
+        return;
+      }
+      const hiddenByPref =
+        localStorage.getItem(INSTALL_NOTICE_HIDE_KEY) === "1" ||
+        localStorage.getItem(INSTALL_FLAG_KEY) === "1";
+      if (!forceShow && hiddenByPref) {
+        installNoticeBanner.classList.remove("show");
+        return;
+      }
+      if (chkHideInstallNotice) chkHideInstallNotice.checked = false;
+      installNoticeBanner.classList.add("show");
+    }
+
+    btnNoticeOpenGuide?.addEventListener("click", () => {
+      if (chkHideInstallNotice?.checked) {
+        localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
+      }
+      installNoticeBanner?.classList.remove("show");
+      openInstallGuide();
+    });
+
+    btnNoticeDismiss?.addEventListener("click", () => {
+      if (chkHideInstallNotice?.checked) {
+        localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
+      }
+      installNoticeBanner?.classList.remove("show");
+    });
+
+    window.__ciaviaOpenInstallNotice = () => {
+      syncInstallNoticeBanner(true);
+      installNoticeBanner?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.addEventListener("load", () => {
+      setTimeout(() => syncInstallNoticeBanner(false), 350);
+    });
+
     window.addEventListener("load", checkPrivacyUpdateModal);
     window.addEventListener("load", syncTesterAccess);
   </script>
