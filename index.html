@@ -315,7 +315,11 @@
 
     .tile-icon.tone-dieta { background: rgba(16, 185, 129, 0.16); }
     .tile-icon.tone-sport { background: rgba(249, 115, 22, 0.15); }
-
+    .tile-icon.tone-concorsi { background: rgba(99, 102, 241, 0.15); }
+    .tile-meta.soon-badge {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
     .new-module-banner {
       display: none;
       align-items: center;
@@ -1104,7 +1108,16 @@
           <p>Dirette TV, anticipi, classifiche e preferiti in Cloud.</p>
         </div>
       </a>
-
+      <a class="app-tile coming-soon" href="concorsi.html" id="tile-concorsi" data-preview-module="concorsi" data-soon="Concorsi Pubblici">
+        <div class="tile-head">
+          <span class="tile-icon tone-concorsi" aria-hidden="true">🏛️</span>
+          <span class="tile-meta soon-badge" id="badge-concorsi">⏳ In arrivo</span>
+        </div>
+        <div class="tile-body">
+          <h2>Concorsi Pubblici</h2>
+          <p>Bandi, scadenze, come verificare esiti e simulatore quiz.</p>
+        </div>
+      </a>
       <a class="app-tile" href="assistenza.html">
         <div class="tile-head">
           <span class="tile-icon tone-guida" aria-hidden="true">🛟</span>
@@ -1350,9 +1363,39 @@
         }
       }
     }
+    function syncConcorsiPreviewTile() {
+      const tile = document.getElementById("tile-concorsi");
+      const badge = document.getElementById("badge-concorsi");
+      if (!tile || !badge) return;
 
+      let allowed = false;
+      try {
+        const token = localStorage.getItem("creabuild_auth_token_v1");
+        if (token) {
+          const prevList = JSON.parse(localStorage.getItem("ciavia_preview_modules_v1") || "[]");
+          allowed = Array.isArray(prevList) && prevList.includes("concorsi");
+        }
+      } catch {}
+
+      if (allowed) {
+        tile.classList.remove("coming-soon");
+        tile.removeAttribute("data-soon");
+        badge.textContent = "🧪 Anteprima";
+        badge.className = "tile-meta alert-warn";
+      } else {
+        tile.classList.add("coming-soon");
+        tile.setAttribute("data-soon", "Concorsi Pubblici");
+        badge.textContent = "⏳ In arrivo";
+        badge.className = "tile-meta soon-badge";
+      }
+    }
+
+    syncConcorsiPreviewTile();
+    window.addEventListener("ciavia:preview-modules-updated", syncConcorsiPreviewTile);
+    window.addEventListener("load", () => setTimeout(syncConcorsiPreviewTile, 600));
     document.querySelectorAll("[data-soon]").forEach((el) => {
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
         const name = el.getAttribute("data-soon");
         showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
       });

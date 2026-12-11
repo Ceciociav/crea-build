@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiavIA — Concorsi Pubblici</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --subtle: #f8fafc;
+      --hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #0f172a;
+      --hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(245, 158, 11, 0.2);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(185, 28, 28, 0.25);
+      --err-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 18px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .back-link:hover { border-color: var(--primary); background: var(--hover); }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn:hover { border-color: var(--primary); background: var(--hover); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .levels-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .level-chip {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .level-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .level-chip.done {
+      border-color: #16a34a;
+      background: var(--ok-bg);
+    }
+
+    .level-chip-title {
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .level-chip-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-sec {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sec:hover { border-color: var(--primary); background: var(--hover); }
+
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .err-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .meta-line {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .verify-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .quiz-q-card {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--hover); }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { border-color: #16a34a; background: var(--ok-bg); color: var(--ok-text); }
+    .opt-btn.wrong { border-color: #dc2626; background: var(--err-bg); color: var(--err-text); }
+
+    .explain-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar" id="concorsi-header" data-tutorial="header">
+      <div class="top-left">
+        <a class="back-link" href="index.html">← Home</a>
+        <div>
+          <h1>🏛️ Concorsi Pubblici</h1>
+          <p class="subtitle">Bandi, verifica esiti, 5 livelli quiz e storico in Cloud</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="quota-pill" data-quota-badge id="concorsi-quota" data-tutorial="quota">⚡ Token...</div>
+        <button class="icon-btn" id="btn-theme" type="button" title="Cambia tema">🌙</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="concorsi-tabs" data-tutorial="tabs" aria-label="Sezioni Concorsi">
+      <button class="tab-btn active" data-tab="search" id="tab-btn-search" type="button">🔍 Cerca Concorsi</button>
+      <button class="tab-btn" data-tab="quiz" id="tab-btn-quiz" type="button">📝 Simulatore Quiz</button>
+      <button class="tab-btn" data-tab="history" id="tab-btn-history" type="button">🏆 Storico & Salvati (<span id="saved-count">0</span>)</button>
+    </nav>
+
+    <div class="err-box" id="err-box"></div>
+
+    <!-- TAB 1: CERCA CONCORSI -->
+    <section class="card" id="tab-search" data-tutorial="search-panel">
+      <form id="search-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="grid-2">
+          <label class="field">
+            Profilo, ente o parola chiave
+            <input id="q-input" type="text" placeholder="Es. Istruttore amministrativo, infermiere, comune..." required />
+          </label>
+          <label class="field">
+            Area / Regione
+            <input id="area-input" type="text" placeholder="Es. Calabria, Lombardia, Nazionale..." />
+          </label>
+          <label class="field">
+            Stato bando
+            <select id="stato-select">
+              <option value="tutti">Tutti (aperti e recenti/scaduti)</option>
+              <option value="aperti">Solo aperti</option>
+              <option value="scaduti">Scaduti / verifica esiti</option>
+            </select>
+          </label>
+          <label class="field">
+            Titolo di studio indicativo
+            <select id="titolo-select">
+              <option value="qualsiasi">Qualsiasi</option>
+              <option value="Diploma">Diploma</option>
+              <option value="Laurea">Laurea</option>
+              <option value="Licenza media / Operativo">Licenza / Operativo</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <span class="meta-line">Costo ricerca: <strong>1 Token</strong> • Salvataggio: <strong>0 Token</strong></span>
+          <button class="btn-primary" id="btn-search" type="submit">🔍 Cerca concorsi (1 Token)</button>
+        </div>
+      </form>
+
+      <div class="notice-box" id="search-disclaimer" style="display:none;"></div>
+      <div class="results-list" id="search-results"></div>
+    </section>
+
+    <!-- TAB 2: SIMULATORE QUIZ -->
+    <section class="card hidden" id="tab-quiz" data-tutorial="quiz-panel">
+      <div class="item-card" id="levels-box" data-tutorial="levels-strip">
+        <div class="item-head">
+          <div>
+            <h2 class="item-title" id="active-level-summary">Livello 1 • Base: 0/2 quiz completati</h2>
+            <div class="item-sub" id="bonus-daily-summary">Premi quiz oggi: 0/2 token bonus • Quiz extra oltre traguardo: 0 token premio (sempre salvabili)</div>
+          </div>
+          <button class="btn-sec" id="btn-open-rules" type="button">ℹ️ Livelli & Premi</button>
+        </div>
+        <div class="levels-strip" id="levels-strip"></div>
+      </div>
+
+      <form id="quiz-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="grid-2">
+          <label class="field">
+            Materia o profilo concorsuale
+            <input id="quiz-topic" type="text" placeholder="Es. Diritto amministrativo, Enti locali, Logica..." required />
+          </label>
+          <label class="field">
+            Livello di difficoltà
+            <select id="quiz-level-select"></select>
+          </label>
+          <label class="field">
+            Numero domande
+            <select id="quiz-num">
+              <option value="5">5 domande</option>
+              <option value="10" selected>10 domande</option>
+              <option value="15">15 domande</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <span class="meta-line">Generazione quiz: <strong>1 Token</strong> • Ripetizione quiz salvati: <strong>0 Token</strong></span>
+          <button class="btn-primary" id="btn-gen-quiz" type="submit">📝 Genera Quiz (1 Token)</button>
+        </div>
+      </form>
+
+      <div id="quiz-arena" data-tutorial="quiz-arena" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- TAB 3: STORICO & SALVATI -->
+    <section class="card hidden" id="tab-history" data-tutorial="history-panel">
+      <div class="actions-row">
+        <div>
+          <h2 class="item-title">🏆 Classifica Personale & Storico Quiz</h2>
+          <div class="meta-line">Confronta i tuoi punteggi con la data e rivedi le motivazioni dove hai sbagliato.</div>
+        </div>
+        <select id="history-sort" style="width:auto;">
+          <option value="score">Ordina per punteggio migliore</option>
+          <option value="date">Ordina per data più recente</option>
+        </select>
+      </div>
+      <div class="results-list" id="history-list"></div>
+
+      <div class="actions-row" style="margin-top:8px;">
+        <div>
+          <h2 class="item-title">⭐ Concorsi e Quiz Salvati</h2>
+          <div class="meta-line">Sempre accessibili e salvabili in Cloud senza scalare token.</div>
+        </div>
+        <button class="btn-sec" id="btn-open-info-modal" type="button">ℹ️ Verifica graduatorie</button>
+      </div>
+      <div class="results-list" id="saved-list"></div>
+    </section>
+  </div>
+
+  <!-- MODALE REGOLE 5 LIVELLI & PREMI -->
+  <div class="modal-backdrop" id="rules-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="item-head">
+        <h3 style="margin:0;font-size:16px;">🎯 Percorso a 5 Livelli & Regole Premi</h3>
+        <button class="btn-sec" id="btn-close-rules" type="button">✕</button>
+      </div>
+      <div class="verify-box">
+        <strong>1. Base:</strong> 2 quiz<br />
+        <strong>2. Intermedio:</strong> 3 quiz (difficoltà leggermente superiore)<br />
+        <strong>3. Avanzato:</strong> 3 quiz (difficoltà superiore)<br />
+        <strong>4. Esperto:</strong> 5 quiz (quesiti più articolati)<br />
+        <strong>5. Impossibile:</strong> 10 quiz → <strong>3 token</strong> se chiudi senza errori nel livello, oppure <strong>1 token garantito</strong> anche con almeno una risposta sbagliata.
+      </div>
+      <div class="meta-line">
+        • I token di vincita hanno un tetto massimo di <strong>2 token al giorno</strong>.<br />
+        • I quiz extra oltre il traguardo del livello o oltre il limite giornaliero non assegnano altri token, ma puoi sempre salvarli nello storico.
+      </div>
+      <div class="actions-row" style="justify-content:flex-end;">
+        <button class="btn-primary" id="btn-ok-rules" type="button">Capito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE RIPASSO DETTAGLIO TENTATIVO / ERRORI -->
+  <div class="modal-backdrop" id="review-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="item-head">
+        <div>
+          <h3 id="review-title" style="margin:0;font-size:16px;">Dettaglio tentativo</h3>
+          <div id="review-sub" class="item-sub"></div>
+        </div>
+        <button class="btn-sec" id="btn-close-review" type="button">✕</button>
+      </div>
+      <div id="review-body" class="results-list"></div>
+      <div class="actions-row" style="justify-content:flex-end;">
+        <button class="btn-primary" id="btn-ok-review" type="button">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE GUIDA VERIFICA ESITI / GRADUATORIE -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="item-head">
+        <h3 style="margin:0;font-size:16px;">ℹ️ Come verificare esiti e graduatorie</h3>
+        <button class="btn-sec" id="btn-close-info" type="button">✕</button>
+      </div>
+      <div class="verify-box">
+        1. Accedi al portale ufficiale <strong>inPA</strong> (Portale del Reclutamento) con SPID o CIE e cerca il concorso.<br /><br />
+        2. Controlla il sito dell'ente nella sezione <strong>Amministrazione Trasparente → Bandi di concorso</strong> o l'<strong>Albo Pretorio</strong>.<br /><br />
+        3. Verifica sempre sedi, orari e avvisi ufficiali prima di spostarti.
+      </div>
+      <div class="actions-row" style="justify-content:flex-end;">
+        <a class="btn-sec" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🌐 Apri Portale inPA</a>
+        <button class="btn-primary" id="btn-ok-info" type="button">Ho capito</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://crea-build-server.onrender.com";
+    const THEME_KEY = "creabuild_theme_mode";
+    const SAVED_KEY = "ciavia_concorsi_saved_v1";
+    const PROGRESS_KEY = "ciavia_concorsi_progress_v1";
+
+    const LEVELS = [
+      { id: 1, name: "Base", required: 2, apiDifficulty: "Base" },
+      { id: 2, name: "Intermedio", required: 3, apiDifficulty: "Intermedia" },
+      { id: 3, name: "Avanzato", required: 3, apiDifficulty: "Avanzata" },
+      { id: 4, name: "Esperto", required: 5, apiDifficulty: "Avanzata" },
+      { id: 5, name: "Impossibile", required: 10, apiDifficulty: "Avanzata" }
+    ];
+
+    const DAILY_BONUS_CAP = 2;
+
+    const errBox = document.getElementById("err-box");
+    const themeBtn = document.getElementById("btn-theme");
+
+    let lastSearchItems = [];
+    let currentQuiz = null;
+    let quizAnswers = {};
+    let currentQuizIsReplay = false;
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        errBox.style.display = "none";
+        errBox.textContent = "";
+        return;
+      }
+      errBox.textContent = msg;
+      errBox.style.display = "block";
+    }
+
+    function escapeHtml(s) {
+  return String(s ?? "")
+    .split("&").join("&amp;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;")
+    .split('"').join("&quot;");
+}
+
+    function getHeaders() {
+      const h = { "Content-Type": "application/json" };
+      try {
+        const token = localStorage.getItem("creabuild_auth_token_v1");
+        if (token) h["Authorization"] = `Bearer ${token}`;
+        let gid = localStorage.getItem("creabuild_guest_id_v1");
+        if (!gid) {
+          gid = "g_" + Math.random().toString(36).slice(2, 12);
+          localStorage.setItem("creabuild_guest_id_v1", gid);
+        }
+        h["x-guest-id"] = gid;
+      } catch {}
+      return h;
+    }
+
+    function syncQuotaFromResponse(data) {
+      if (!data || !data._quota) return;
+      try {
+        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.setQuota === "function") {
+          window.CreaBuildQuota.setQuota(data._quota);
+        } else {
+          document.querySelectorAll("[data-quota-badge]").forEach(el => {
+            el.textContent = `⚡ ${data._quota.remaining}/${data._quota.limit} token`;
+          });
+        }
+      } catch {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+        if (raw && typeof raw === "object") {
+          return {
+            currentLevel: Math.max(1, Math.min(5, Number(raw.currentLevel) || 1)),
+            levelRuns: raw.levelRuns && typeof raw.levelRuns === "object"
+              ? raw.levelRuns
+              : { 1: [], 2: [], 3: [], 4: [], 5: [] },
+            completedLevels: Array.isArray(raw.completedLevels) ? raw.completedLevels : [],
+            history: Array.isArray(raw.history) ? raw.history : [],
+            bonusAwarded: raw.bonusAwarded && typeof raw.bonusAwarded === "object" ? raw.bonusAwarded : {},
+            dailyBonusDate: raw.dailyBonusDate || todayISO(),
+            dailyBonusUsed: Number(raw.dailyBonusUsed || 0)
+          };
+        }
+      } catch {}
+      return {
+        currentLevel: 1,
+        levelRuns: { 1: [], 2: [], 3: [], 4: [], 5: [] },
+        completedLevels: [],
+        history: [],
+        bonusAwarded: {},
+        dailyBonusDate: todayISO(),
+        dailyBonusUsed: 0
+      };
+    }
+
+    function saveProgress(prog, notifyCloud = true) {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(prog));
+        if (notifyCloud) {
+          window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key: PROGRESS_KEY } }));
+        }
+      } catch {}
+      renderLevelsUI();
+      renderHistory();
+    }
+
+    function getDailyBonusRemaining(prog) {
+      if (prog.dailyBonusDate !== todayISO()) {
+        prog.dailyBonusDate = todayISO();
+        prog.dailyBonusUsed = 0;
+      }
+      return Math.max(0, DAILY_BONUS_CAP - Number(prog.dailyBonusUsed || 0));
+    }
+
+    function renderLevelsUI() {
+      const prog = loadProgress();
+      const remBonus = getDailyBonusRemaining(prog);
+      const lvlObj = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
+      const runsInLvl = Array.isArray(prog.levelRuns[lvlObj.id]) ? prog.levelRuns[lvlObj.id] : [];
+      const counted = Math.min(lvlObj.required, runsInLvl.length);
+
+      document.getElementById("active-level-summary").textContent =
+        `Livello ${lvlObj.id} • ${lvlObj.name}: ${counted}/${lvlObj.required} quiz completati`;
+      document.getElementById("bonus-daily-summary").textContent =
+        `Premi quiz oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token bonus • Quiz extra non contano per i premi ma si salvano sempre`;
+
+      const selectEl = document.getElementById("quiz-level-select");
+      selectEl.innerHTML = LEVELS.map(l => {
+        const unlocked = l.id === 1 || prog.completedLevels.includes(l.id - 1) || prog.currentLevel >= l.id;
+        return `<option value="${l.id}" ${l.id === prog.currentLevel ? "selected" : ""} ${!unlocked ? "disabled" : ""}>Livello ${l.id} — ${l.name} (${l.required} quiz)${!unlocked ? " [Completa livello precedente]" : ""}</option>`;
+      }).join("");
+
+      const strip = document.getElementById("levels-strip");
+      strip.innerHTML = LEVELS.map(l => {
+        const doneCount = Math.min(l.required, (prog.levelRuns[l.id] || []).length);
+        const isDone = prog.completedLevels.includes(l.id);
+        const isActive = prog.currentLevel === l.id;
+        const unlocked = l.id === 1 || prog.completedLevels.includes(l.id - 1) || prog.currentLevel >= l.id;
+        const cls = ["level-chip", isActive ? "active" : "", isDone ? "done" : ""].filter(Boolean).join(" ");
+        const extraTag = l.id === 5 ? " • Premio 3/1 tok" : "";
+        return `
+          <button type="button" class="${cls}" data-pick-level="${l.id}" ${!unlocked ? "disabled" : ""}>
+            <span class="level-chip-title">${isDone ? "✓ " : ""}Liv. ${l.id} ${escapeHtml(l.name)}</span>
+            <span class="level-chip-sub">${doneCount}/${l.required} quiz${extraTag}</span>
+          </button>
+        `;
+      }).join("");
+
+      strip.querySelectorAll("[data-pick-level]").forEach(btn => {
+        btn.onclick = () => {
+          const cur = loadProgress();
+          cur.currentLevel = Number(btn.dataset.pickLevel);
+          saveProgress(cur, false);
+        };
+      });
+    }
+
+    function loadSaved() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSaved(list) {
+      try {
+        localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+        window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key: SAVED_KEY } }));
+      } catch {}
+      renderSaved();
+    }
+
+    function saveConcorso(item) {
+      const list = loadSaved();
+      const id = `c_${item.ente || ""}_${item.profilo || ""}`.toLowerCase().slice(0, 80);
+      if (list.some(x => x.id === id)) return;
+      list.unshift({ id, kind: "concorso", savedAt: new Date().toISOString(), item });
+      saveSaved(list.slice(0, 50));
+    }
+
+    function saveQuizTemplate(quizObj) {
+      const list = loadSaved();
+      const id = `q_${Date.now()}`;
+      list.unshift({ id, kind: "quiz", savedAt: new Date().toISOString(), quiz: quizObj });
+      saveSaved(list.slice(0, 50));
+    }
+
+    function removeSaved(id) {
+      saveSaved(loadSaved().filter(x => x.id !== id));
+    }
+
+    function renderSearchResults(data) {
+      const container = document.getElementById("search-results");
+      const disc = document.getElementById("search-disclaimer");
+      const items = Array.isArray(data?.concorsi) ? data.concorsi : [];
+      lastSearchItems = items;
+
+      if (data?.avviso_affidabilita) {
+        disc.textContent = `ℹ️ ${data.avviso_affidabilita}`;
+        disc.style.display = "block";
+      } else {
+        disc.style.display = "none";
+      }
+
+      if (!items.length) {
+        container.innerHTML = `<div class="meta-line">Nessun concorso trovato con questi filtri. Controlla anche direttamente sul portale inPA.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((c, idx) => {
+        const qSearch = encodeURIComponent(c.query_ricerca_ufficiale || `${c.ente || ""} ${c.profilo || ""} concorso inpa`);
+        const isOpen = /aperto/i.test(String(c.stato || ""));
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3 class="item-title">${escapeHtml(c.profilo || "Bando pubblico")}</h3>
+                <div class="item-sub">${escapeHtml(c.ente || "Ente non indicato")} • Posti: ${escapeHtml(c.posti || "Da verificare")}</div>
+              </div>
+              <span class="badge ${isOpen ? "ok" : "warn"}">${escapeHtml(c.stato || "Da verificare")}</span>
+            </div>
+            <div class="meta-line">
+              <strong>Scadenza:</strong> ${escapeHtml(c.scadenza || "Verifica su bando")} •
+              <strong>Sede/Area:</strong> ${escapeHtml(c.luogo_sede || "Verifica su bando")}<br />
+              <strong>Requisiti:</strong> ${escapeHtml(c.requisiti_sintesi || "Verifica su bando")}
+            </div>
+            <div class="verify-box">
+              <strong>📋 Come verificare esiti / graduatorie:</strong><br />
+              ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o la sezione Amministrazione Trasparente dell'ente.")}
+            </div>
+            <div class="actions-row">
+              <button class="btn-sec" type="button" data-save-c="${idx}">⭐ Salva (0 token)</button>
+              <a class="btn-sec" href="https://www.google.com/search?q=${qSearch}" target="_blank" rel="noopener noreferrer">🔎 Cerca bando / esiti</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-save-c]").forEach(btn => {
+        btn.onclick = () => {
+          const item = lastSearchItems[Number(btn.dataset.saveC)];
+          if (!item) return;
+          saveConcorso(item);
+          btn.textContent = "✓ Salvato";
+          btn.disabled = true;
+        };
+      });
+    }
+
+    function renderQuizArena(quizObj, isReplay = false) {
+      const arena = document.getElementById("quiz-arena");
+      currentQuiz = quizObj;
+      quizAnswers = {};
+      currentQuizIsReplay = Boolean(isReplay);
+
+      if (!quizObj || !Array.isArray(quizObj.domande) || !quizObj.domande.length) {
+        arena.innerHTML = "";
+        return;
+      }
+
+      const qHtml = quizObj.domande.map((d, i) => {
+        const opts = ["A", "B", "C", "D"].map(k =>
+          `<button type="button" class="opt-btn" data-q-idx="${i}" data-opt="${k}"><strong>${k})</strong> ${escapeHtml(d.opzioni?.[k] || "")}</button>`
+        ).join("");
+
+        return `
+          <div class="quiz-q-card" id="q-card-${i}">
+            <div><strong>Domanda ${i + 1} di ${quizObj.domande.length}:</strong> ${escapeHtml(d.domanda)}</div>
+            <div class="opt-list">${opts}</div>
+            <div class="explain-box hidden" id="q-exp-${i}"></div>
+          </div>
+        `;
+      }).join("");
+
+      arena.innerHTML = `
+        <div class="item-card">
+          <div class="item-head">
+            <div>
+              <h3 class="item-title">${escapeHtml(quizObj.titolo_quiz || "Simulazione Quiz")}</h3>
+              <div class="item-sub">Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")}) • ${escapeHtml(quizObj.materia || "")}</div>
+            </div>
+            <button class="btn-sec" type="button" id="btn-save-quiz">⭐ Salva quiz (0 token)</button>
+          </div>
+          <div id="quiz-score-box" class="notice-box hidden"></div>
+        </div>
+        ${qHtml}
+        <div class="actions-row">
+          <button class="btn-primary" type="button" id="btn-check-quiz">✓ Correggi e salva nello storico</button>
+          <button class="btn-sec" type="button" id="btn-reset-quiz">↺ Ripeti da capo (0 token)</button>
+        </div>
+      `;
+
+      arena.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.onclick = () => {
+          const qIdx = Number(btn.dataset.qIdx);
+          const opt = btn.dataset.opt;
+          quizAnswers[qIdx] = opt;
+          const card = document.getElementById(`q-card-${qIdx}`);
+          card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        };
+      });
+
+      document.getElementById("btn-save-quiz").onclick = (e) => {
+        saveQuizTemplate(currentQuiz);
+        e.target.textContent = "✓ Quiz salvato";
+        e.target.disabled = true;
+      };
+
+      document.getElementById("btn-check-quiz").onclick = () => {
+        let correctCount = 0;
+        const reviewItems = [];
+
+        currentQuiz.domande.forEach((d, i) => {
+          const chosen = quizAnswers[i] || "";
+          const right = String(d.risposta_corretta || "A").toUpperCase();
+          const isOk = chosen === right;
+          if (isOk) correctCount++;
+
+          const card = document.getElementById(`q-card-${i}`);
+          const exp = document.getElementById(`q-exp-${i}`);
+
+          card.querySelectorAll(".opt-btn").forEach(b => {
+            b.classList.remove("selected", "correct", "wrong");
+            if (b.dataset.opt === right) b.classList.add("correct");
+            else if (b.dataset.opt === chosen) b.classList.add("wrong");
+          });
+
+          exp.classList.remove("hidden");
+          exp.innerHTML = `<strong>Risposta corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "Nessuna spiegazione aggiuntiva.")}`;
+
+          reviewItems.push({
+            num: i + 1,
+            domanda: d.domanda,
+            chosen: chosen || "Nessuna",
+            right,
+            isOk,
+            spiegazione: d.spiegazione || ""
+          });
+        });
+
+        const totalQ = currentQuiz.domande.length;
+        const prog = loadProgress();
+        const lvlId = Number(currentQuiz.levelId || prog.currentLevel || 1);
+        const lvlCfg = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
+        const prevRuns = Array.isArray(prog.levelRuns[lvlId]) ? prog.levelRuns[lvlId] : [];
+        const countsForLevel = !currentQuizIsReplay && prevRuns.length < lvlCfg.required;
+
+        let extraNote = "";
+        if (countsForLevel) {
+          prevRuns.push({
+            date: new Date().toISOString(),
+            score: correctCount,
+            total: totalQ,
+            perfect: correctCount === totalQ
+          });
+          prog.levelRuns[lvlId] = prevRuns;
+
+          if (prevRuns.length >= lvlCfg.required && !prog.completedLevels.includes(lvlId)) {
+          prog.completedLevels.push(lvlId);
+          if (lvlId < 5 && prog.currentLevel < lvlId + 1) {
+            prog.currentLevel = lvlId + 1;
+          }
+          if (lvlId === 5 && !prog.bonusAwarded[5]) {
+            const allPerfect = prevRuns.every(r => r.perfect);
+            const rawReward = allPerfect ? 3 : 1;
+            const remCap = getDailyBonusRemaining(prog);
+            const granted = Math.min(rawReward, remCap);
+            const alreadyUsedBefore = Number(prog.dailyBonusUsed || 0);
+            prog.bonusAwarded[5] = { reward: granted, date: todayISO() };
+            prog.dailyBonusUsed = alreadyUsedBefore + granted;
+
+            extraNote = granted > 0
+              ? `<br />🏆 <strong>Livello 5 Impossibile completato!</strong> Premio sbloccato: <strong>+${granted} Token</strong> (tetto giornaliero premi: 2 token/giorno).`
+              : `<br />🏆 <strong>Livello 5 completato!</strong> Hai già raggiunto il tetto giornaliero di 2 token bonus per oggi.`;
+
+            fetch(`${API_BASE}/concorsi/claim-reward`, {
+              method: "POST",
+              headers: getHeaders(),
+              body: JSON.stringify({
+                levelId: 5,
+                allPerfect,
+                alreadyAwarded: false,
+                dailyBonusUsed: alreadyUsedBefore
+              })
+            })
+              .then(r => r.json().catch(() => ({})))
+              .then(d => {
+                if (d && d._quota) syncQuotaFromResponse(d);
+              })
+              .catch(() => {});
+          } else {
+            extraNote = `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong>`;
+          }
+        }
+      } else {
+        extraNote = "<br />📌 Quiz extra / ripetizione: <strong>non conta per la scalata/premi</strong>, ma è stato salvato nello storico.";
+      }
+
+      const attemptRecord = {
+        id: `att_${Date.now()}`,
+        date: new Date().toISOString(),
+        title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
+        materia: currentQuiz.materia || "",
+        levelId: lvlId,
+        levelName: lvlCfg.name,
+        score: correctCount,
+        total: totalQ,
+        pct: Math.round((correctCount / Math.max(1, totalQ)) * 100),
+        items: reviewItems
+      };
+
+        prog.history = [attemptRecord, ...(prog.history || [])].slice(0, 60);
+        saveProgress(prog, true);
+
+        const scoreBox = document.getElementById("quiz-score-box");
+        scoreBox.classList.remove("hidden");
+        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ}</strong> (${attemptRecord.pct}%) — Salvato nello storico in Cloud.${extraNote}`;
+        scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      document.getElementById("btn-reset-quiz").onclick = () => renderQuizArena(currentQuiz, true);
+    }
+
+    function openReviewModal(attempt) {
+      if (!attempt) return;
+      document.getElementById("review-title").textContent = `${attempt.title} (${attempt.score}/${attempt.total})`;
+      document.getElementById("review-sub").textContent =
+        `Livello ${attempt.levelId} • ${attempt.levelName} • ${new Date(attempt.date).toLocaleString("it-IT")}`;
+
+      const body = document.getElementById("review-body");
+      const items = Array.isArray(attempt.items) ? attempt.items : [];
+      body.innerHTML = items.map(it => `
+        <div class="quiz-q-card">
+          <div class="item-head">
+            <strong>Domanda ${it.num}: ${escapeHtml(it.domanda)}</strong>
+            <span class="badge ${it.isOk ? "ok" : "warn"}">${it.isOk ? "Corretta" : "Errata"}</span>
+          </div>
+          <div class="meta-line">
+            Tua risposta: <strong>${escapeHtml(it.chosen)}</strong> • Risposta corretta: <strong>${escapeHtml(it.right)}</strong>
+          </div>
+          ${!it.isOk || it.spiegazione ? `
+            <div class="explain-box">
+              <strong>Motivazione:</strong> ${escapeHtml(it.spiegazione || "Controlla la norma o il principio relativo all'opzione corretta.")}
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+
+      document.getElementById("review-modal").classList.add("open");
+    }
+
+    function renderHistory() {
+      const prog = loadProgress();
+      const sortBy = document.getElementById("history-sort").value;
+      const list = [...(prog.history || [])];
+
+      if (sortBy === "date") {
+        list.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      } else {
+        list.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (new Date(b.date) - new Date(a.date)));
+      }
+
+      const container = document.getElementById("history-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="meta-line">Nessun quiz completato finora. Avvia una simulazione per creare la tua classifica personale!</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((att, idx) => {
+        const rankBadge = sortBy === "score" ? `#${idx + 1} • ` : "";
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3 class="item-title">${rankBadge}${escapeHtml(att.title)} — ${att.score}/${att.total} (${att.pct}%)</h3>
+                <div class="item-sub">Liv. ${att.levelId} ${escapeHtml(att.levelName)} • ${escapeHtml(new Date(att.date).toLocaleString("it-IT"))}</div>
+              </div>
+              <span class="badge ${att.pct >= 70 ? "ok" : "warn"}">${att.pct}%</span>
+            </div>
+            <div class="actions-row">
+              <button class="btn-sec" type="button" data-rev-idx="${idx}">📖 Rivedi risposte & motivazioni errori</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-rev-idx]").forEach(btn => {
+        btn.onclick = () => openReviewModal(list[Number(btn.dataset.revIdx)]);
+      });
+    }
+
+    function renderSaved() {
+      const list = loadSaved();
+      document.getElementById("saved-count").textContent = String(list.length);
+      const container = document.getElementById("saved-list");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="meta-line">Non hai ancora salvato concorsi o quiz.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((entry, idx) => {
+        if (entry.kind === "quiz" && entry.quiz) {
+          return `
+            <article class="item-card">
+              <div class="item-head">
+                <div>
+                  <h3 class="item-title">📝 ${escapeHtml(entry.quiz.titolo_quiz || "Quiz salvato")}</h3>
+                  <div class="item-sub">${escapeHtml(entry.quiz.materia || "")} • ${entry.quiz.domande?.length || 0} domande</div>
+                </div>
+                <span class="badge">Quiz</span>
+              </div>
+              <div class="actions-row">
+                <button class="btn-primary" type="button" data-play-saved="${idx}">▶ Avvia quiz (0 token)</button>
+                <button class="btn-sec" type="button" data-del-saved="${escapeHtml(entry.id)}">Elimina</button>
+              </div>
+            </article>
+          `;
+        }
+        const c = entry.item || {};
+        return `
+          <article class="item-card">
+            <div class="item-head">
+              <div>
+                <h3 class="item-title">🏛️ ${escapeHtml(c.profilo || "Concorso salvato")}</h3>
+                <div class="item-sub">${escapeHtml(c.ente || "")} • Scadenza: ${escapeHtml(c.scadenza || "Verifica su bando")}</div>
+              </div>
+              <span class="badge">${escapeHtml(c.stato || "Salvato")}</span>
+            </div>
+            <div class="verify-box">${escapeHtml(c.come_verificare_risultati || "Verifica su portale inPA o sito dell'ente.")}</div>
+            <div class="actions-row">
+              <button class="btn-sec" type="button" data-del-saved="${escapeHtml(entry.id)}">Elimina</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-play-saved]").forEach(btn => {
+        btn.onclick = () => {
+          const entry = list[Number(btn.dataset.playSaved)];
+          if (!entry?.quiz) return;
+          switchTab("quiz");
+          renderQuizArena(entry.quiz, true);
+        };
+      });
+
+      container.querySelectorAll("[data-del-saved]").forEach(btn => {
+        btn.onclick = () => removeSaved(btn.dataset.delSaved);
+      });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.getElementById("tab-search").classList.toggle("hidden", tabName !== "search");
+      document.getElementById("tab-quiz").classList.toggle("hidden", tabName !== "quiz");
+      document.getElementById("tab-history").classList.toggle("hidden", tabName !== "history");
+      showError("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("history-sort").onchange = renderHistory;
+
+    document.getElementById("search-form").onsubmit = async (e) => {
+      e.preventDefault();
+      showError("");
+      const btn = document.getElementById("btn-search");
+      btn.disabled = true;
+      btn.textContent = "Ricerca in corso...";
+      try {
+        const res = await fetch(`${API_BASE}/concorsi`, {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify({
+            action: "search",
+            query: document.getElementById("q-input").value.trim(),
+            area: document.getElementById("area-input").value.trim() || "Tutta Italia",
+            stato: document.getElementById("stato-select").value,
+            titoloStudio: document.getElementById("titolo-select").value
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca.");
+        syncQuotaFromResponse(data);
+        renderSearchResults(data);
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 Cerca concorsi (1 Token)";
+      }
+    };
+
+    document.getElementById("quiz-form").onsubmit = async (e) => {
+      e.preventDefault();
+      showError("");
+      const btn = document.getElementById("btn-gen-quiz");
+      btn.disabled = true;
+      btn.textContent = "Generazione quiz...";
+
+      const pickedLvlId = Number(document.getElementById("quiz-level-select").value) || 1;
+      const lvlCfg = LEVELS.find(l => l.id === pickedLvlId) || LEVELS[0];
+
+      try {
+        const res = await fetch(`${API_BASE}/concorsi`, {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify({
+            action: "quiz",
+            materia: document.getElementById("quiz-topic").value.trim(),
+            difficolta: lvlCfg.apiDifficulty,
+            numDomande: Number(document.getElementById("quiz-num").value) || 10
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.errore || "Errore durante la generazione del quiz.");
+        syncQuotaFromResponse(data);
+        renderQuizArena({
+          ...data,
+          levelId: lvlCfg.id,
+          levelName: lvlCfg.name
+        }, false);
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📝 Genera Quiz (1 Token)";
+      }
+    };
+
+    // Modali
+    const rulesModal = document.getElementById("rules-modal");
+    document.getElementById("btn-open-rules").onclick = () => rulesModal.classList.add("open");
+    document.getElementById("btn-close-rules").onclick = () => rulesModal.classList.remove("open");
+    document.getElementById("btn-ok-rules").onclick = () => rulesModal.classList.remove("open");
+    rulesModal.onclick = (e) => { if (e.target === rulesModal) rulesModal.classList.remove("open"); };
+
+    const reviewModal = document.getElementById("review-modal");
+    document.getElementById("btn-close-review").onclick = () => reviewModal.classList.remove("open");
+    document.getElementById("btn-ok-review").onclick = () => reviewModal.classList.remove("open");
+    reviewModal.onclick = (e) => { if (e.target === reviewModal) reviewModal.classList.remove("open"); };
+
+    const infoModal = document.getElementById("info-modal");
+    document.getElementById("btn-open-info-modal").onclick = () => infoModal.classList.add("open");
+    document.getElementById("btn-close-info").onclick = () => infoModal.classList.remove("open");
+    document.getElementById("btn-ok-info").onclick = () => infoModal.classList.remove("open");
+    infoModal.onclick = (e) => { if (e.target === infoModal) infoModal.classList.remove("open"); };
+
+    function applyTheme(mode) {
+      const dark = mode === "dark";
+      document.body.classList.toggle("dark-theme", dark);
+      themeBtn.textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    }
+
+    themeBtn.onclick = () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    };
+
+    // Gancio predisposto per futuro tutorial.js
+    window.CiavIAConcorsiTour = {
+      goToTab: switchTab,
+      openRules: () => rulesModal.classList.add("open"),
+      closeAllModals: () => {
+        rulesModal.classList.remove("open");
+        reviewModal.classList.remove("open");
+        infoModal.classList.remove("open");
+      }
+    };
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    renderLevelsUI();
+    renderHistory();
+    renderSaved();
+    window.addEventListener("ciavia:cloud-synced", () => {
+      renderLevelsUI();
+      renderHistory();
+      renderSaved();
+    });
+  </script>
+  <script src="quota.js"></script>
+</body>
+</html>

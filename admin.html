@@ -405,7 +405,39 @@
       <div id="connectedGuestsList" class="table-wrap"></div>
     </div>
   </div>
-
+  <!-- MODALE MESSAGGIO & ANTEPRIMA SINGOLO UTENTE -->
+  <div id="userMsgModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="umTitle" style="margin:0;">💬 Messaggio personale</h3>
+      <div id="umTargetInfo" class="chart-meta"></div>
+      <label class="field">
+        Testo del messaggio (lascia vuoto solo se vuoi cancellare quello attivo)
+        <textarea id="umText" placeholder="Scrivi qui il tuo messaggio personalizzato per questo utente..."></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          Link opzionale (es. concorsi.html)
+          <input id="umLink" type="text" placeholder="concorsi.html" />
+        </label>
+        <label class="field">
+          Testo bottone link
+          <input id="umLinkLabel" type="text" placeholder="Apri Concorsi" />
+        </label>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="umPreviewConcorsi" type="checkbox" style="width:auto;" />
+        <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong> per questo utente</span>
+      </label>
+      <div id="umError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:space-between;">
+        <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
+        <div class="row-actions">
+          <button id="umCancelBtn" type="button">Annulla</button>
+          <button id="umSendBtn" class="primary" type="button">Salva & Invia</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- MODALE DOPPIA CONFERMA -->
   <div id="confirmModal" class="modal-backdrop">
     <div class="modal">
@@ -782,7 +814,11 @@
                   <button type="button" class="primary" data-u-gift="${u.id}" ${!state.canWrite ? "disabled" : ""}>
                     🎁 Regala Supporter
                   </button>
+                  
                 ` : ""}
+                <button type="button" data-u-msg="${u.id}" ${!state.canWrite ? "disabled" : ""}>
+                  💬 Messaggio / Anteprima
+                </button>
                 <button type="button" class="danger" data-u-ban="${u.id}" data-val="${!isBanned}" ${!state.canWrite ? "disabled" : ""}>
                   ${isBanned ? "Sblocca" : "Banna"}
                 </button>
@@ -838,6 +874,78 @@
           } catch (e) { alert(e.message); }
         };
       });
+      let msgTargetUserId = null;
+
+      $("usersContainer").querySelectorAll("[data-u-msg]").forEach(btn => {
+        btn.onclick = () => {
+          const u = (state.utenti || []).find(x => String(x.id) === String(btn.dataset.uMsg));
+          if (!u) return;
+          msgTargetUserId = u.id;
+          const activeMsg = (u.admin_message && typeof u.admin_message === "object") ? u.admin_message : {};
+          const prevMods = Array.isArray(u.preview_modules) ? u.preview_modules : [];
+
+          $("umTitle").textContent = `💬 Messaggio a ${u.nickname || u.email || "Utente"}`;
+          $("umTargetInfo").textContent = `${u.email || ""} • Ruolo: ${u.ruolo || "registrato"}`;
+          $("umText").value = activeMsg.text || "";
+          $("umLink").value = activeMsg.link || "";
+          $("umLinkLabel").value = activeMsg.link_label || "";
+          $("umPreviewConcorsi").checked = prevMods.includes("concorsi");
+          $("umError").textContent = "";
+          $("userMsgModal").classList.add("open");
+        };
+      });
+
+      function buildNextPreviewModules(currentList, wantConcorsi) {
+        const set = new Set((Array.isArray(currentList) ? currentList : []).map(x => String(x).toLowerCase()));
+        if (wantConcorsi) set.add("concorsi");
+        else set.delete("concorsi");
+        return [...set];
+      }
+
+      async function saveUserMessageAndPreview(clearOnly = false) {
+        if (!msgTargetUserId) return;
+        $("umError").textContent = "";
+        const u = (state.utenti || []).find(x => String(x.id) === String(msgTargetUserId));
+        const textVal = clearOnly ? "" : $("umText").value.trim();
+        const linkVal = clearOnly ? "" : $("umLink").value.trim();
+        const labelVal = clearOnly ? "" : $("umLinkLabel").value.trim();
+        const wantConcorsi = $("umPreviewConcorsi").checked;
+
+        if (!clearOnly && !textVal && wantConcorsi === (Array.isArray(u?.preview_modules) && u.preview_modules.includes("concorsi"))) {
+          $("umError").textContent = "Scrivi un messaggio oppure modifica lo stato dell'anteprima.";
+          return;
+        }
+
+        const payload = {
+          id: msgTargetUserId,
+          preview_modules: buildNextPreviewModules(u?.preview_modules, wantConcorsi),
+          admin_message: textVal
+            ? { text: textVal, link: linkVal, link_label: labelVal }
+            : null
+        };
+
+        try {
+          await adminFetch("/admin/users/update", { method: "POST", body: payload });
+          $("userMsgModal").classList.remove("open");
+          msgTargetUserId = null;
+          await loadAllData();
+        } catch (e) {
+          $("umError").textContent = e.message;
+        }
+      }
+
+      $("umSendBtn").onclick = () => saveUserMessageAndPreview(false);
+      $("umClearBtn").onclick = () => saveUserMessageAndPreview(true);
+      $("umCancelBtn").onclick = () => {
+        msgTargetUserId = null;
+        $("userMsgModal").classList.remove("open");
+        $("userMsgModal").addEventListener("click", (e) => {
+        if (e.target === $("userMsgModal")) {
+          msgTargetUserId = null;
+          $("userMsgModal").classList.remove("open");
+        }
+      });
+      };
       $("usersContainer").querySelectorAll("[data-u-ban]").forEach(btn => {
         const wantBan = btn.dataset.val === "true";
         const userId = btn.dataset.uBan;

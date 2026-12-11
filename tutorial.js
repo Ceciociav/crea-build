@@ -5,29 +5,43 @@
 
   const TUTORIALS = {
     "index.html": {
-      title: "Guida rapida alla Home",
+      title: "Guida rapida a CiavIA",
       scenes: [
         {
           icon: "🏠",
-          badge: "1 di 3 • La tua Home",
-          heading: "Tutti i moduli CiavIA in un unico posto",
-          text: "Ogni scheda apre uno strumento dedicato (IA, Eventi, Ricambi, PC, Giochi, Viaggi, Alimentazione). In alto trovi i tuoi token giornalieri e l'accesso al profilo.",
+          badge: "1 di 4 • La tua Suite",
+          heading: "Tutti gli strumenti CiavIA in un unico posto",
+          text: "Ogni scheda apre un modulo dedicato: IA, Eventi, Ricambi, Scrittura, Build PC, Giochi, Viaggi, Dieta, Sport e nuove funzioni in arrivo.",
           visual: `
             <div class="ct-mini-grid">
               <div class="ct-mini-tile ct-anim-pop">🤖<span>IA</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.1s">🥗<span>Dieta</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.2s">🏍️<span>Ricambi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.3s">✈️<span>Viaggi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🏍️<span>Ricambi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">🛠️<span>Build PC</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">⚽<span>Sport</span></div>
+            </div>
+          `
+        },
+        {
+          icon: "⚡",
+          badge: "2 di 4 • Token & Cloud",
+          heading: "Ricerche IA e salvataggi a 0 token",
+          text: "Hai 3 token/giorno da Ospite, 10 gratis registrandoti (con salvataggi sincronizzati in Cloud tra telefono e PC) e 30 da Supporter. Tutto ciò che salvi si riapre sempre a 0 token.",
+          visual: `
+            <div class="ct-mini-bar" style="flex-wrap:wrap; justify-content:center;">
+              <span class="ct-pill-demo">👤 Ospite: 3</span>
+              <span class="ct-pill-demo ct-pulse">✅ Gratis: 10 + Cloud</span>
+              <span class="ct-pill-demo">⭐ Supporter: 30</span>
             </div>
           `
         },
         {
           icon: "🎛️",
-          badge: "2 di 3 • Personalizza",
-          heading: "Ordina o nascondi le schede come preferisci",
-          text: "Tocca il tasto 🎛️ in alto per aprire 'Personalizza Home': puoi nascondere i moduli che non usi e spostare in cima quelli che apri più spesso.",
+          badge: "3 di 4 • Menu & Home",
+          heading: "Personalizza la Home e naviga col Menu",
+          text: "Tocca 🎛️ in alto per ordinare o nascondere le schede che non usi. In ogni pagina trovi anche il tasto ☰ Menu in alto a sinistra per passare subito da un modulo all'altro.",
           visual: `
             <div class="ct-mini-bar">
+              <span class="ct-btn-demo ct-pulse">☰</span>
               <span class="ct-pill-demo">⚡ Token</span>
               <span class="ct-btn-demo ct-pulse">🎛️</span>
               <span class="ct-btn-demo">🌙</span>
@@ -36,21 +50,19 @@
           `
         },
         {
-          icon: "✨",
-          badge: "3 di 3 • Nuove schede",
-          heading: "Quando arrivano nuovi moduli, decidi tu",
-          text: "Se hai già personalizzato la tua Home, non la modifichiamo a sorpresa: ti avvisiamo quando esce una nuova scheda e puoi aggiungerla con un tocco (o attivarla dopo da 🎛️ Personalizza).",
+          icon: "🛟",
+          badge: "4 di 4 • Sempre aggiornata",
+          heading: "Nuovi moduli e Assistenza dedicata",
+          text: "Quando esce una nuova scheda ti avvisiamo senza stravolgere la tua Home personalizzata. Per dubbi, FAQ o segnalazioni apri la scheda Assistenza & Guida.",
           visual: `
             <div class="ct-mini-toast ct-anim-slide">
-              <span>🎉 Nuova scheda disponibile</span>
+              <span>🎉 Nuovi moduli in arrivo</span>
               <span class="ct-mini-cta">+ Aggiungi</span>
             </div>
           `
         }
       ]
     }
-    // Qui potrai aggiungere facilmente altri tutorial, es:
-    // "dieta.html": { title: "Guida Alimentazione", scenes: [...] }
   };
 
   function getCurrentPage() {
@@ -220,7 +232,6 @@
       }
       .ct-btn-ghost:hover { opacity: 1; }
 
-      /* Mini animazioni leggere delle scene */
       .ct-mini-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -407,7 +418,10 @@
     const prefs = loadPrefs();
     if (!prefs.enabled) return;
     if (prefs.dismissedPages.includes(pageKey)) return;
-    setTimeout(() => openTutorial(pageKey), 450);
+    setTimeout(() => {
+      if (document.querySelector(".install-modal-backdrop.open, .ciavia-sup-backdrop.open")) return;
+      openTutorial(pageKey);
+    }, 650);
   }
 
   window.CiavIATutorial = {

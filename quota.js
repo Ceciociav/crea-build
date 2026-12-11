@@ -2299,4 +2299,100 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     checkGiftNotice();
     setTimeout(checkGiftNotice, 1500);
   });
+  const PREVIEW_MODULES_KEY = "ciavia_preview_modules_v1";
+  let adminMsgOpened = false;
+
+  function syncPreviewModulesFromUser(u) {
+    try {
+      const list = (u && Array.isArray(u.preview_modules)) ? u.preview_modules : [];
+      localStorage.setItem(PREVIEW_MODULES_KEY, JSON.stringify(list));
+      window.dispatchEvent(new CustomEvent("ciavia:preview-modules-updated", { detail: list }));
+    } catch {}
+  }
+
+  async function dismissAdminMessageOnServer() {
+    try {
+      const token = localStorage.getItem("creabuild_auth_token_v1");
+      if (!token) return;
+      await fetch(`${API_BASE}/user/dismiss-admin-message`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      const rawUser = localStorage.getItem("creabuild_user_v1");
+      if (rawUser) {
+        const parsed = JSON.parse(rawUser);
+        parsed.admin_message = null;
+        localStorage.setItem("creabuild_user_v1", JSON.stringify(parsed));
+      }
+    } catch {}
+  }
+
+  function showAdminMessageModal(u) {
+    const msg = u && u.admin_message;
+    if (!msg || !String(msg.text || "").trim()) return;
+    if (adminMsgOpened || document.getElementById("ciavia-admin-msg-backdrop")) return;
+    adminMsgOpened = true;
+
+    const safeName = String(u.nickname || "utente").replace(/</g, "");
+    const safeText = String(msg.text || "").trim().replace(/</g, "");
+    const safeLink = String(msg.link || "").trim();
+    const safeLabel = String(msg.link_label || "Apri link").trim().replace(/</g, "");
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "ciavia-admin-msg-backdrop";
+    backdrop.className = "ciavia-sup-backdrop";
+
+    const linkHtml = safeLink && !/^javascript:/i.test(safeLink)
+      ? `<a class="ciavia-sup-btn-gold" href="${safeLink}" style="text-align:center;text-decoration:none;">${safeLabel}</a>`
+      : "";
+
+    backdrop.innerHTML = `
+      <div class="ciavia-sup-box" role="dialog" aria-modal="true">
+        <div class="ciavia-sup-head">
+          <h3>💬 Messaggio per te</h3>
+          <button type="button" class="ciavia-sup-close" id="ciavia-adm-close-top">✕</button>
+        </div>
+        <p class="ciavia-sup-info">Ciao <strong>${safeName}</strong>, hai un messaggio personale dallo sviluppatore:</p>
+        <div class="ciavia-sup-card" style="white-space:pre-line;line-height:1.5;">${safeText}</div>
+        <div class="ciavia-sup-actions">${linkHtml}</div>
+        <button type="button" class="ciavia-sup-btn-prim" id="ciavia-adm-read-btn">✓ Ho letto</button>
+      </div>
+    `;
+
+    const closeAndMarkRead = () => {
+      dismissAdminMessageOnServer();
+      backdrop.remove();
+    };
+
+    backdrop.querySelector("#ciavia-adm-close-top").addEventListener("click", closeAndMarkRead);
+    backdrop.querySelector("#ciavia-adm-read-btn").addEventListener("click", closeAndMarkRead);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeAndMarkRead();
+    });
+
+    document.body.appendChild(backdrop);
+  }
+
+  function checkUserExtras() {
+    try {
+      const token = localStorage.getItem("creabuild_auth_token_v1");
+      if (!token) {
+        syncPreviewModulesFromUser(null);
+        return;
+      }
+      const u = JSON.parse(localStorage.getItem("creabuild_user_v1") || "null");
+      syncPreviewModulesFromUser(u);
+      if (u && u.admin_message && String(u.admin_message.text || "").trim()) {
+        showAdminMessageModal(u);
+      }
+    } catch {}
+  }
+
+  window.addEventListener("load", () => {
+    checkUserExtras();
+    setTimeout(checkUserExtras, 1600);
+  });
 })();
