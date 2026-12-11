@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CiavIA — Suite Admin & Analytics</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --hover: #eef2ff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #3b5bfd;
+      --primary-soft: #eef2ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --subtle: #0f172a;
+      --hover: #1e293b;
+      --border: #243046;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #4f6bff;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(180, 83, 9, 0.22);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(185, 28, 28, 0.24);
+      --err-text: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover { border-color: var(--primary); background: var(--hover); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover { filter: brightness(1.06); }
+    button.danger { background: var(--err-bg); border-color: transparent; color: var(--err-text); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    input, select, textarea {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      width: 100%;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+
+    .login-box {
+      max-width: 460px;
+      margin: 40px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .login-box h2 { margin: 0; font-size: 20px; }
+    .login-box p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .chart-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chart-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chart-title { font-weight: 800; font-size: 14.5px; }
+    .chart-meta { font-size: 11.5px; color: var(--muted); }
+    .chart-btns { display: flex; gap: 5px; }
+    .chart-btns button { padding: 5px 8px; font-size: 11.5px; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row { display: flex; flex-direction: column; gap: 3px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .ticket-list { display: flex; flex-direction: column; gap: 10px; }
+    .ticket {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-msg {
+      white-space: pre-wrap;
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: var(--subtle); font-weight: 800; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .msg-err { color: var(--err-text); font-size: 13px; font-weight: 700; }
+    .msg-ok { color: var(--ok-text); font-size: 13px; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginScreen" class="login-box">
+    <div class="pill">CiavIA • Area Sviluppatore</div>
+    <h2>Accesso Suite Admin</h2>
+    <p>Inserisci la chiave di accesso. La chiave resta solo nella sessione corrente del browser e viene verificata dal backend su Render.</p>
+    <label class="field">
+      URL Backend Render
+      <input id="apiUrlInput" type="url" value="https://crea-build-server.onrender.com" />
+    </label>
+    <label class="field">
+      Chiave Admin / Collaboratore
+      <input id="adminKeyInput" type="password" placeholder="Incolla qui la chiave segreta" autocomplete="off" />
+    </label>
+    <div id="loginError" class="msg-err"></div>
+    <button id="loginBtn" class="primary" type="button">Entra nella Dashboard</button>
+  </div>
+
+  <!-- APP -->
+  <div id="appScreen" class="wrap hidden">
+    <header class="topbar">
+      <div class="brand">
+        <h1>CiavIA Admin</h1>
+        <span id="roleBadge" class="pill ok">ADMIN</span>
+        <span id="dbBadge" class="pill">DB: ...</span>
+      </div>
+      <div class="row-actions">
+        <button id="refreshBtn" type="button">Aggiorna dati</button>
+        <button id="themeBtn" type="button">Tema</button>
+        <button id="lockBtn" class="danger" type="button">Blocca sessione</button>
+      </div>
+    </header>
+
+    <div id="globalBanner" class="hidden"></div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="charts">Grafici & Builder</button>
+      <button class="tab-btn" data-tab="support">Segnalazioni & Tester</button>
+      <button class="tab-btn" data-tab="data">Esplora Tutti i Dati</button>
+    </nav>
+
+    <!-- TAB 1: GRAFICI -->
+    <section id="tab-charts" class="panel">
+      <div class="panel-head">
+        <h2>Grafici Predefiniti e Personalizzati</h2>
+        <div class="row-actions">
+          <button id="newChartBtn" class="primary" type="button">+ Nuovo grafico</button>
+          <button id="resetDefaultsBtn" type="button">Ripristina predefiniti</button>
+          <button id="exportChartsBtn" type="button">Esporta JSON</button>
+          <button id="importChartsBtn" type="button">Importa JSON</button>
+          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </div>
+      <div id="chartsGrid" class="charts-grid"></div>
+    </section>
+
+    <!-- TAB 2: SEGNALAZIONI & TESTER -->
+    <section id="tab-support" class="panel hidden">
+      <div class="panel-head">
+        <h2>Segnalazioni Utenti</h2>
+        <div class="row-actions">
+          <select id="ticketFilter" style="width:auto;">
+            <option value="tutte">Tutte</option>
+            <option value="aperta" selected>Aperte</option>
+            <option value="chiusa">Chiuse</option>
+          </select>
+        </div>
+      </div>
+      <div id="ticketsList" class="ticket-list"></div>
+
+      <div class="panel-head" style="margin-top:12px;">
+        <h2>Feedback Beta Tester</h2>
+      </div>
+      <div id="testerList" class="ticket-list"></div>
+    </section>
+
+    <!-- TAB 3: ESPLORA DATI -->
+    <section id="tab-data" class="panel hidden">
+      <div class="panel-head">
+        <h2>Esplora Tabelle Database</h2>
+        <div class="row-actions">
+          <select id="tableSelector" style="width:auto;">
+            <option value="utenti">utenti</option>
+            <option value="ricerche_giornaliere">ricerche_giornaliere</option>
+            <option value="telemetria_eventi">telemetria_eventi</option>
+            <option value="segnalazioni">segnalazioni</option>
+            <option value="feedback_tester">feedback_tester</option>
+          </select>
+          <input id="tableSearch" type="search" placeholder="Filtra testo..." style="width:220px;" />
+        </div>
+      </div>
+      <div id="dataTableContainer" class="table-wrap"></div>
+    </section>
+  </div>
+
+  <!-- MODALE CREA/MODIFICA GRAFICO -->
+  <div id="chartModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="chartModalTitle" style="margin:0;">Nuovo grafico</h3>
+      <div class="form-grid">
+        <label class="field">
+          Titolo grafico
+          <input id="cTitle" type="text" placeholder="Es. Token consumati per giorno" />
+        </label>
+        <label class="field">
+          Sorgente dati
+          <select id="cSource">
+            <option value="ricerche_giornaliere">ricerche_giornaliere</option>
+            <option value="telemetria_eventi">telemetria_eventi</option>
+            <option value="utenti">utenti</option>
+            <option value="segnalazioni">segnalazioni</option>
+            <option value="feedback_tester">feedback_tester</option>
+          </select>
+        </label>
+        <label class="field">
+          Raggruppa per (Asse X)
+          <select id="cGroupBy"></select>
+        </label>
+        <label class="field">
+          Metrica
+          <select id="cMetric">
+            <option value="count">Conteggio record</option>
+            <option value="sum:conteggio">Somma conteggio/richieste</option>
+            <option value="sum:token_input">Somma token input</option>
+            <option value="sum:token_output">Somma token output</option>
+            <option value="sum:costo_stimato_usd">Somma costo USD</option>
+            <option value="sum:ricerche_totali">Somma ricerche totali</option>
+            <option value="avg:voto_utilita">Media voto utilità (1-5)</option>
+            <option value="avg:voto_semplicita">Media voto semplicità (1-5)</option>
+          </select>
+        </label>
+        <label class="field">
+          Tipo visualizzazione
+          <select id="cType">
+            <option value="bar">Barre orizzontali</option>
+            <option value="line">Andamento (lista/linea)</option>
+            <option value="share">Quote percentuali</option>
+          </select>
+        </label>
+        <label class="field">
+          Massimo righe mostrate
+          <input id="cLimit" type="number" min="3" max="50" value="10" />
+        </label>
+      </div>
+      <div id="chartModalError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="cancelChartModal" type="button">Annulla</button>
+        <button id="saveChartModal" class="primary" type="button">Salva grafico</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE RISPOSTA BREVO -->
+  <div id="replyModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin:0;">Rispondi via Brevo</h3>
+      <label class="field">
+        Destinatario
+        <input id="rEmail" type="email" readonly />
+      </label>
+      <label class="field">
+        Oggetto email
+        <input id="rSubject" type="text" />
+      </label>
+      <label class="field">
+        Messaggio
+        <textarea id="rMessage" placeholder="Scrivi qui la risposta per l'utente..."></textarea>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="rCloseTicket" type="checkbox" checked style="width:auto;" />
+        Segna anche la segnalazione come <strong>chiusa</strong>
+      </label>
+      <div id="replyError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="cancelReplyModal" type="button">Annulla</button>
+        <button id="sendReplyBtn" class="primary" type="button">Invia email</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_CHARTS_KEY = "ciavia_admin_charts_v1";
+    const STORAGE_HIDDEN_DEFAULTS = "ciavia_admin_hidden_defaults_v1";
+    const SESSION_KEY_STORE = "ciavia_admin_session_key_v1";
+    const SESSION_URL_STORE = "ciavia_admin_session_url_v1";
+
+    const GROUP_OPTIONS = {
+      ricerche_giornaliere: ["data_giorno", "identificativo"],
+      telemetria_eventi: ["modulo", "tipo_evento", "dispositivo", "tema", "ruolo"],
+      utenti: ["ruolo", "regione", "is_tester", "bannato"],
+      segnalazioni: ["stato", "oggetto", "email"],
+      feedback_tester: ["modulo_preferito", "modulo_meno_utile", "dispositivo", "nickname"]
+    };
+
+    const DEFAULT_CHARTS = [
+      { id: "def_daily_req", title: "Richieste giornaliere", source: "ricerche_giornaliere", groupBy: "data_giorno", metric: "sum:conteggio", type: "bar", limit: 14, isDefault: true },
+      { id: "def_daily_cost", title: "Costo stimato USD / giorno", source: "ricerche_giornaliere", groupBy: "data_giorno", metric: "sum:costo_stimato_usd", type: "bar", limit: 14, isDefault: true },
+      { id: "def_modules", title: "Eventi per modulo", source: "telemetria_eventi", groupBy: "modulo", metric: "count", type: "share", limit: 12, isDefault: true },
+      { id: "def_devices", title: "Dispositivi", source: "telemetria_eventi", groupBy: "dispositivo", metric: "count", type: "share", limit: 6, isDefault: true },
+      { id: "def_themes", title: "Temi Chiaro / Scuro", source: "telemetria_eventi", groupBy: "tema", metric: "count", type: "share", limit: 4, isDefault: true },
+      { id: "def_roles", title: "Utenti per ruolo", source: "utenti", groupBy: "ruolo", metric: "count", type: "share", limit: 6, isDefault: true }
+    ];
+
+    let state = {
+      baseUrl: "",
+      key: "",
+      role: "admin",
+      canWrite: true,
+      dbActive: false,
+      utenti: [],
+      ricerche_giornaliere: [],
+      telemetria: [],
+      segnalazioni: [],
+      feedback_tester: [],
+      editingChartId: null,
+      replyTicketId: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setBanner(text, type = "warn") {
+      const el = $("globalBanner");
+      if (!text) { el.className = "hidden"; el.textContent = ""; return; }
+      el.className = `pill ${type}`;
+      el.textContent = text;
+    }
+
+    async function adminFetch(path, opts = {}) {
+      const url = `${state.baseUrl.replace(/\/+$/, "")}${path}`;
+      const res = await fetch(url, {
+        method: opts.method || "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": state.key
+        },
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.errore || `Errore HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function getCustomCharts() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_CHARTS_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function saveCustomCharts(arr) {
+      localStorage.setItem(STORAGE_CHARTS_KEY, JSON.stringify(arr));
+    }
+
+    function getHiddenDefaults() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN_DEFAULTS) || "[]"));
+      } catch { return new Set(); }
+    }
+
+    function setHiddenDefaults(setObj) {
+      localStorage.setItem(STORAGE_HIDDEN_DEFAULTS, JSON.stringify([...setObj]));
+    }
+
+    function getAllCharts() {
+      const hidden = getHiddenDefaults();
+      const visibleDefaults = DEFAULT_CHARTS.filter(c => !hidden.has(c.id));
+      return [...visibleDefaults, ...getCustomCharts()];
+    }
+
+    function computeChartSeries(cfg) {
+      const rows = state[cfg.source] || [];
+      const buckets = new Map();
+
+      for (const r of rows) {
+        const kRaw = r[cfg.groupBy];
+        const key = (kRaw === null || kRaw === undefined || String(kRaw).trim() === "")
+          ? "Non specificato"
+          : String(kRaw);
+
+        if (!buckets.has(key)) buckets.set(key, { sum: 0, count: 0 });
+        const b = buckets.get(key);
+        b.count += 1;
+
+        if (cfg.metric.startsWith("sum:") || cfg.metric.startsWith("avg:")) {
+          const field = cfg.metric.split(":")[1];
+          const num = Number(r[field] || 0);
+          if (Number.isFinite(num)) b.sum += num;
+        }
+      }
+
+      const list = [];
+      for (const [label, b] of buckets.entries()) {
+        let value = b.count;
+        if (cfg.metric.startsWith("sum:")) value = Number(b.sum.toFixed(6));
+        if (cfg.metric.startsWith("avg:")) value = b.count ? Number((b.sum / b.count).toFixed(2)) : 0;
+        list.push({ label, value });
+      }
+
+      if (cfg.groupBy === "data_giorno") {
+        list.sort((a, b) => a.label.localeCompare(b.label));
+      } else {
+        list.sort((a, b) => b.value - a.value);
+      }
+
+      return list.slice(0, Number(cfg.limit) || 10);
+    }
+
+    function formatMetricVal(metric, v) {
+      if (metric === "sum:costo_stimato_usd") return `$${Number(v).toFixed(4)}`;
+      if (metric.startsWith("avg:")) return `${Number(v).toFixed(2)} ★`;
+      return Number(v).toLocaleString("it-IT");
+    }
+
+    function renderCharts() {
+      const charts = getAllCharts();
+      const grid = $("chartsGrid");
+      grid.innerHTML = "";
+
+      if (!charts.length) {
+        grid.innerHTML = `<div class="chart-meta">Nessun grafico attivo. Crea un nuovo grafico o ripristina quelli predefiniti.</div>`;
+        return;
+      }
+
+      for (const cfg of charts) {
+        const series = computeChartSeries(cfg);
+        const maxVal = Math.max(1, ...series.map(s => s.value));
+        const totalVal = series.reduce((acc, s) => acc + s.value, 0) || 1;
+
+        const card = document.createElement("div");
+        card.className = "chart-card";
+
+        const editBtnHtml = cfg.isDefault
+          ? `<button type="button" data-hide-def="${cfg.id}">Nascondi</button>`
+          : `<button type="button" data-edit-chart="${cfg.id}">Modifica</button><button type="button" class="danger" data-del-chart="${cfg.id}">Elimina</button>`;
+
+        const rowsHtml = series.length
+          ? series.map(item => {
+              const pct = cfg.type === "share"
+                ? Math.round((item.value / totalVal) * 100)
+                : Math.round((item.value / maxVal) * 100);
+              const rightTxt = cfg.type === "share"
+                ? `${formatMetricVal(cfg.metric, item.value)} (${pct}%)`
+                : formatMetricVal(cfg.metric, item.value);
+              return `
+                <div class="bar-row">
+                  <div class="bar-label">
+                    <span>${escapeText(item.label)}</span>
+                    <strong>${escapeText(rightTxt)}</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, pct))}%"></div></div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="chart-meta">Nessun dato disponibile per questo grafico.</div>`;
+
+        card.innerHTML = `
+          <div class="chart-top">
+            <div>
+              <div class="chart-title">${escapeText(cfg.title)}</div>
+              <div class="chart-meta">${escapeText(cfg.source)} • per ${escapeText(cfg.groupBy)} • ${escapeText(cfg.metric)}</div>
+            </div>
+            <div class="chart-btns">${editBtnHtml}</div>
+          </div>
+          <div class="bar-list">${rowsHtml}</div>
+        `;
+        grid.appendChild(card);
+      }
+
+      grid.querySelectorAll("[data-hide-def]").forEach(btn => {
+        btn.onclick = () => {
+          const h = getHiddenDefaults();
+          h.add(btn.dataset.hideDef);
+          setHiddenDefaults(h);
+          renderCharts();
+        };
+      });
+
+      grid.querySelectorAll("[data-edit-chart]").forEach(btn => {
+        btn.onclick = () => openChartModal(btn.dataset.editChart);
+      });
+
+      grid.querySelectorAll("[data-del-chart]").forEach(btn => {
+        btn.onclick = () => {
+          const next = getCustomCharts().filter(c => c.id !== btn.dataset.delChart);
+          saveCustomCharts(next);
+          renderCharts();
+        };
+      });
+    }
+
+    function renderKpis() {
+      const utenti = state.utenti || [];
+      const giornaliere = state.ricerche_giornaliere || [];
+      const telemetria = state.telemetria || [];
+      const segnalazioni = state.segnalazioni || [];
+      const feedback = state.feedback_tester || [];
+
+      const today = new Date().toISOString().slice(0, 10);
+      const todayRows = giornaliere.filter(r => r.data_giorno === today);
+      const todayReq = todayRows.reduce((s, r) => s + Number(r.conteggio || 0), 0);
+      const todayCost = todayRows.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const totCost = utenti.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const openTickets = segnalazioni.filter(s => s.stato !== "chiusa").length;
+
+      $("kpiGrid").innerHTML = `
+        <div class="kpi"><div class="label">Utenti Registrati</div><div class="val">${utenti.length}</div><div class="sub">Totale account attivi</div></div>
+        <div class="kpi"><div class="label">Richieste Oggi</div><div class="val">${todayReq}</div><div class="sub">Costo oggi: $${todayCost.toFixed(4)}</div></div>
+        <div class="kpi"><div class="label">Costo Totale Utenti</div><div class="val">$${totCost.toFixed(4)}</div><div class="sub">Stima cumulativa USD</div></div>
+        <div class="kpi"><div class="label">Ticket Aperti</div><div class="val">${openTickets}</div><div class="sub">Su ${segnalazioni.length} segnalazioni</div></div>
+        <div class="kpi"><div class="label">Eventi Telemetria</div><div class="val">${telemetria.length}</div><div class="sub">Feedback tester: ${feedback.length}</div></div>
+      `;
+    }
+
+    function renderSupport() {
+      const filter = $("ticketFilter").value;
+      const tickets = (state.segnalazioni || []).filter(t => filter === "tutte" || t.stato === filter);
+
+      $("ticketsList").innerHTML = tickets.length
+        ? tickets.map(t => {
+            const isOpen = t.stato !== "chiusa";
+            return `
+              <div class="ticket">
+                <div class="ticket-top">
+                  <div>
+                    <strong>#${escapeText(t.id)} — ${escapeText(t.oggetto || "Senza oggetto")}</strong>
+                    <span class="pill ${isOpen ? "warn" : "ok"}">${escapeText(t.stato || "aperta")}</span>
+                  </div>
+                  <div class="chart-meta">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
+                </div>
+                <div class="ticket-msg">${escapeText(t.messaggio || "")}</div>
+                <div class="row-actions">
+                  <button type="button" data-reply-id="${t.id}" ${!state.canWrite ? "disabled" : ""}>Rispondi via Brevo</button>
+                  <button type="button" data-toggle-id="${t.id}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>
+                    ${isOpen ? "Chiudi ticket" : "Riapri ticket"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="chart-meta">Nessuna segnalazione in questo filtro.</div>`;
+
+      $("ticketsList").querySelectorAll("[data-reply-id]").forEach(btn => {
+        btn.onclick = () => {
+          const t = (state.segnalazioni || []).find(x => String(x.id) === String(btn.dataset.replyId));
+          if (!t) return;
+          state.replyTicketId = t.id;
+          $("rEmail").value = t.email || "";
+          $("rSubject").value = `Re: ${t.oggetto || "Assistenza CiavIA"}`;
+          $("rMessage").value = "";
+          $("replyError").textContent = "";
+          $("replyModal").classList.add("open");
+        };
+      });
+
+      $("ticketsList").querySelectorAll("[data-toggle-id]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await adminFetch("/admin/support/status", {
+              method: "POST",
+              body: { id: btn.dataset.toggleId, stato: btn.dataset.nextStato }
+            });
+            await loadAllData();
+          } catch (e) {
+            alert(e.message);
+          }
+        };
+      });
+
+      const fb = state.feedback_tester || [];
+      $("testerList").innerHTML = fb.length
+        ? fb.map(item => `
+            <div class="ticket">
+              <div class="ticket-top">
+                <strong>${escapeText(item.nickname || "Tester")} (${escapeText(item.dispositivo || "n/d")})</strong>
+                <span class="pill">Semplicità ${item.voto_semplicita}★ • Velocità ${item.voto_velocita}★ • Utilità ${item.voto_utilita}★ • Grafica ${item.voto_grafica}★</span>
+              </div>
+              <div class="chart-meta">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
+              ${item.cosa_ha_bloccato ? `<div class="ticket-msg"><strong>Blocchi:</strong> ${escapeText(item.cosa_ha_bloccato)}</div>` : ""}
+              ${item.idee_nuove ? `<div class="ticket-msg"><strong>Idee:</strong> ${escapeText(item.idee_nuove)}</div>` : ""}
+            </div>
+          `).join("")
+        : `<div class="chart-meta">Nessun feedback tester presente.</div>`;
+    }
+
+    function renderDataTable() {
+      const tableName = $("tableSelector").value;
+      const query = $("tableSearch").value.trim().toLowerCase();
+      let rows = state[tableName] || [];
+      if (query) {
+        rows = rows.filter(r => JSON.stringify(r).toLowerCase().includes(query));
+      }
+      rows = rows.slice(0, 150);
+
+      if (!rows.length) {
+        $("dataTableContainer").innerHTML = `<div style="padding:14px;" class="chart-meta">Nessun record trovato.</div>`;
+        return;
+      }
+
+      const cols = Object.keys(rows[0]);
+      const headHtml = `<tr>${cols.map(c => `<th>${escapeText(c)}</th>`).join("")}</tr>`;
+      const bodyHtml = rows.map(r => `<tr>${cols.map(c => `<td>${escapeText(String(r[c] ?? ""))}</td>`).join("")}</tr>`).join("");
+      $("dataTableContainer").innerHTML = `<table><thead>${headHtml}</thead><tbody>${bodyHtml}</tbody></table>`;
+    }
+
+    function populateGroupSelect(source, selectedVal = "") {
+      const opts = GROUP_OPTIONS[source] || ["id"];
+      $("cGroupBy").innerHTML = opts.map(o => `<option value="${o}" ${o === selectedVal ? "selected" : ""}>${o}</option>`).join("");
+    }
+
+    function openChartModal(editId = null) {
+      state.editingChartId = editId;
+      $("chartModalError").textContent = "";
+      if (editId) {
+        const c = getCustomCharts().find(x => x.id === editId);
+        if (!c) return;
+        $("chartModalTitle").textContent = "Modifica grafico";
+        $("cTitle").value = c.title;
+        $("cSource").value = c.source;
+        populateGroupSelect(c.source, c.groupBy);
+        $("cMetric").value = c.metric;
+        $("cType").value = c.type;
+        $("cLimit").value = c.limit || 10;
+      } else {
+        $("chartModalTitle").textContent = "Nuovo grafico";
+        $("cTitle").value = "";
+        $("cSource").value = "telemetria_eventi";
+        populateGroupSelect("telemetria_eventi");
+        $("cMetric").value = "count";
+        $("cType").value = "bar";
+        $("cLimit").value = 10;
+      }
+      $("chartModal").classList.add("open");
+    }
+
+    function escapeText(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+    async function loadAllData() {
+      const ping = await adminFetch("/admin/ping");
+      state.role = ping.role || "admin";
+      state.canWrite = Boolean(ping.canWrite);
+      state.dbActive = Boolean(ping.db);
+
+      $("roleBadge").textContent = state.role.toUpperCase();
+      $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
+      $("dbBadge").textContent = `DB: ${state.dbActive ? "ATTIVO" : "OFF"}`;
+
+      if (!state.canWrite) {
+        setBanner("Modalità sola lettura attiva: puoi consultare dati e grafici ma non modificare ticket o inviare email.", "warn");
+      } else {
+        setBanner("", "ok");
+      }
+
+      const [ov, sup] = await Promise.all([
+        adminFetch("/admin/overview"),
+        adminFetch("/admin/support")
+      ]);
+
+      state.utenti = ov.utenti || [];
+      state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
+      state.telemetria = ov.telemetria || [];
+      state.segnalazioni = sup.segnalazioni || [];
+      state.feedback_tester = sup.feedback_tester || [];
+
+      renderKpis();
+      renderCharts();
+      renderSupport();
+      renderDataTable();
+    }
+
+    // EVENTI UI
+    $("cSource").onchange = () => populateGroupSelect($("cSource").value);
+    $("newChartBtn").onclick = () => openChartModal(null);
+    $("cancelChartModal").onclick = () => $("chartModal").classList.remove("open");
+
+    $("saveChartModal").onclick = () => {
+      const title = $("cTitle").value.trim();
+      if (!title) {
+        $("chartModalError").textContent = "Inserisci un titolo per il grafico.";
+        return;
+      }
+      const charts = getCustomCharts();
+      const payload = {
+        id: state.editingChartId || `custom_${Date.now()}`,
+        title,
+        source: $("cSource").value,
+        groupBy: $("cGroupBy").value,
+        metric: $("cMetric").value,
+        type: $("cType").value,
+        limit: Math.max(3, Math.min(50, Number($("cLimit").value) || 10)),
+        isDefault: false
+      };
+
+      const idx = charts.findIndex(c => c.id === payload.id);
+      if (idx >= 0) charts[idx] = payload;
+      else charts.push(payload);
+
+      saveCustomCharts(charts);
+      $("chartModal").classList.remove("open");
+      renderCharts();
+    };
+
+    $("resetDefaultsBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_HIDDEN_DEFAULTS);
+      renderCharts();
+    };
+
+    $("exportChartsBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(getCustomCharts(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ciavia-grafici-admin.json";
+      a.click();
+    };
+
+    $("importChartsBtn").onclick = () => $("importFileInput").click();
+    $("importFileInput").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed)) throw new Error("Formato non valido.");
+        saveCustomCharts(parsed.map((x, i) => ({ ...x, id: x.id || `imp_${Date.now()}_${i}`, isDefault: false })));
+        renderCharts();
+      } catch (err) {
+        alert(err.message);
+      }
+      e.target.value = "";
+    };
+
+    $("cancelReplyModal").onclick = () => $("replyModal").classList.remove("open");
+    $("sendReplyBtn").onclick = async () => {
+      $("replyError").textContent = "";
+      try {
+        await adminFetch("/admin/support/reply", {
+          method: "POST",
+          body: {
+            id: state.replyTicketId,
+            toEmail: $("rEmail").value,
+            subject: $("rSubject").value,
+            message: $("rMessage").value,
+            closeTicket: $("rCloseTicket").checked
+          }
+        });
+        $("replyModal").classList.remove("open");
+        await loadAllData();
+      } catch (e) {
+        $("replyError").textContent = e.message;
+      }
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        $("tab-charts").classList.toggle("hidden", tab !== "charts");
+        $("tab-support").classList.toggle("hidden", tab !== "support");
+        $("tab-data").classList.toggle("hidden", tab !== "data");
+      };
+    });
+
+    $("ticketFilter").onchange = renderSupport;
+    $("tableSelector").onchange = renderDataTable;
+    $("tableSearch").oninput = renderDataTable;
+    $("refreshBtn").onclick = () => loadAllData().catch(err => alert(err.message));
+    $("themeBtn").onclick = () => document.body.classList.toggle("dark");
+
+    $("lockBtn").onclick = () => {
+      sessionStorage.removeItem(SESSION_KEY_STORE);
+      state.key = "";
+      $("appScreen").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      $("adminKeyInput").value = "";
+    };
+
+    $("loginBtn").onclick = async () => {
+      $("loginError").textContent = "";
+      const baseUrl = $("apiUrlInput").value.trim();
+      const key = $("adminKeyInput").value.trim();
+      if (!baseUrl || !key) {
+        $("loginError").textContent = "Inserisci URL del server e chiave.";
+        return;
+      }
+      state.baseUrl = baseUrl;
+      state.key = key;
+      try {
+        await loadAllData();
+        sessionStorage.setItem(SESSION_URL_STORE, baseUrl);
+        sessionStorage.setItem(SESSION_KEY_STORE, key);
+        $("loginScreen").classList.add("hidden");
+        $("appScreen").classList.remove("hidden");
+      } catch (e) {
+        $("loginError").textContent = e.message;
+      }
+    };
+
+    (async function autoRestoreSession() {
+      const savedUrl = sessionStorage.getItem(SESSION_URL_STORE);
+      const savedKey = sessionStorage.getItem(SESSION_KEY_STORE);
+      if (savedUrl) $("apiUrlInput").value = savedUrl;
+      if (savedUrl && savedKey) {
+        state.baseUrl = savedUrl;
+        state.key = savedKey;
+        try {
+          await loadAllData();
+          $("loginScreen").classList.add("hidden");
+          $("appScreen").classList.remove("hidden");
+        } catch {
+          sessionStorage.removeItem(SESSION_KEY_STORE);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
