@@ -289,9 +289,10 @@
         <h1>CiavIA Admin</h1>
         <span id="roleBadge" class="pill ok">ADMIN</span>
         <span id="dbBadge" class="pill">DB: ...</span>
-        <span id="emergencyBadge" class="pill ok">STATO: NORMALE</span>
+        <span id="emergencyBadge" class="pill ok">STATO: OPERATIVO</span>
       </div>
       <div class="row-actions">
+        <button id="checkConnectedBtn" class="primary" type="button">Verifica collegati</button>
         <button id="refreshBtn" type="button">Aggiorna</button>
         <button id="themeBtn" type="button">Tema</button>
         <button id="lockBtn" class="danger" type="button">Blocca sessione</button>
@@ -382,6 +383,23 @@
       </div>
       <div id="dataTableContainer" class="table-wrap"></div>
     </section>
+  </div>
+
+  <!-- MODALE VERIFICA COLLEGATI (ON-DEMAND) -->
+  <div id="connectedModal" class="modal-backdrop">
+    <div class="modal" style="max-width:740px;">
+      <div class="panel-head">
+        <h3 style="margin:0;">Riepilogo Ospiti & Registrati</h3>
+        <button id="closeConnectedBtn" type="button">Chiudi</button>
+      </div>
+      <div id="connectedSummary" class="chart-meta"></div>
+
+      <h4 style="margin:6px 0 0;">Utenti Registrati / Supporter</h4>
+      <div id="connectedRegisteredList" class="table-wrap"></div>
+
+      <h4 style="margin:8px 0 0;">Ospiti rilevati (sessioni / attività)</h4>
+      <div id="connectedGuestsList" class="table-wrap"></div>
+    </div>
   </div>
 
   <!-- MODALE DOPPIA CONFERMA -->
@@ -533,12 +551,12 @@
     const $ = (id) => document.getElementById(id);
 
     function escapeText(s) {
-  return String(s ?? "")
-    .replaceAll("&", "&" + "amp;")
-    .replaceAll("<", "&" + "lt;")
-    .replaceAll(">", "&" + "gt;")
-    .replaceAll('"', "&" + "quot;");
-}
+      return String(s ?? "")
+        .replaceAll("&", "&" + "amp;")
+        .replaceAll("<", "&" + "lt;")
+        .replaceAll(">", "&" + "gt;")
+        .replaceAll('"', "&" + "quot;");
+    }
 
     function setBanner(text, type = "warn") {
       const el = $("globalBanner");
@@ -978,6 +996,50 @@
       renderSupport();
       renderDataTable();
     }
+
+    // VERIFICA COLLEGATI ON-DEMAND (SENZA TIMER)
+    $("closeConnectedBtn").onclick = () => $("connectedModal").classList.remove("open");
+
+    $("checkConnectedBtn").onclick = async () => {
+      try {
+        const res = await adminFetch("/admin/active-check");
+        const c = res.counts || { registrati: 0, ospiti: 0, totale: 0 };
+        const oraIt = new Date(res.checkedAt || Date.now()).toLocaleTimeString("it-IT");
+
+        $("connectedSummary").textContent =
+          `Verifica alle ${oraIt} • Registrati: ${c.registrati} • Ospiti: ${c.ospiti} • Totale tracciati: ${c.totale} (basato su ultimi dati a DB, senza timer attivi).`;
+
+        const regRows = (res.registrati || []).slice(0, 60).map(u => `
+          <tr>
+            <td><strong>${escapeText(u.nickname)}</strong><br><span class="chart-meta">${escapeText(u.email)}</span></td>
+            <td><span class="pill">${escapeText(u.ruolo)}</span>${u.is_tester ? ` <span class="pill ok">TESTER</span>` : ""}</td>
+            <td>${escapeText(u.ultimo_modulo)}</td>
+            <td>${escapeText(u.ultimo_accesso ? new Date(u.ultimo_accesso).toLocaleString("it-IT") : "Mai")}</td>
+          </tr>
+        `).join("");
+
+        $("connectedRegisteredList").innerHTML = regRows
+          ? `<table><thead><tr><th>Utente</th><th>Ruolo</th><th>Ultimo modulo</th><th>Ultimo accesso</th></tr></thead><tbody>${regRows}</tbody></table>`
+          : `<div style="padding:12px;" class="chart-meta">Nessun utente registrato trovato.</div>`;
+
+        const guestRows = (res.ospiti || []).slice(0, 60).map(g => `
+          <tr>
+            <td><code>${escapeText(g.sessione_hash)}</code></td>
+            <td>${escapeText(g.ultimo_modulo)}</td>
+            <td>${escapeText(g.ultimo_evento)}</td>
+            <td>${escapeText(g.dispositivo)}</td>
+          </tr>
+        `).join("");
+
+        $("connectedGuestsList").innerHTML = guestRows
+          ? `<table><thead><tr><th>Sessione / ID</th><th>Ultimo modulo</th><th>Dettaglio</th><th>Dispositivo</th></tr></thead><tbody>${guestRows}</tbody></table>`
+          : `<div style="padding:12px;" class="chart-meta">Nessun ospite rilevato nei log recenti.</div>`;
+
+        $("connectedModal").classList.add("open");
+      } catch (e) {
+        alert(e.message);
+      }
+    };
 
     // PULSANTI STATO EMERGENZA CON DOPPIA CONFERMA
     document.querySelectorAll("[data-em-mode]").forEach(btn => {
