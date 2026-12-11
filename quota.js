@@ -155,6 +155,7 @@
 
   function syncSupporterButtons(q) {
     const isSupporter = q.role === "supporter";
+    const isGuest = q.role === "ospite";
     const hideOnThisPage = skipWelcomePages.includes(page);
 
     document.querySelectorAll("[data-quota-badge]").forEach(badge => {
@@ -173,17 +174,47 @@
         btn = document.createElement("a");
         btn.className = "cb-supporter-pill";
         btn.href = "login.html#supporter-box";
-        btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
         anchor.insertAdjacentElement("afterend", btn);
       }
 
       if (btn) {
-        if (q.remaining <= 0) {
-          btn.textContent = "⭐ Sblocca 30 Token";
-          btn.classList.add("is-empty");
+        if (!btn.dataset.supFlowBound) {
+          btn.dataset.supFlowBound = "1";
+          btn.addEventListener("click", (e) => {
+            const st = getCachedQuota();
+            if (st.role === "registrato" && window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
+              e.preventDefault();
+              window.CreaBuildQuota.openSupporterFlow();
+            }
+          });
+        }
+
+        if (isGuest) {
+          btn.href = "login.html";
+          btn.title = "Registrati gratis per avere 10 Token IA al giorno";
+          if (q.remaining <= 0) {
+            btn.textContent = "🚀 Registrati (10 gratis)";
+            btn.classList.add("is-empty");
+          } else if (q.remaining === 1) {
+            btn.textContent = "⚡ Ultimo token • 10 gratis";
+            btn.classList.add("is-empty");
+          } else {
+            btn.textContent = "☕ Supporter";
+            btn.classList.remove("is-empty");
+          }
         } else {
-          btn.textContent = "☕ Supporter";
-          btn.classList.remove("is-empty");
+          btn.href = "login.html#supporter-box";
+          btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
+          if (q.remaining <= 0) {
+            btn.textContent = "⭐ Sblocca 30 Token";
+            btn.classList.add("is-empty");
+          } else if (q.remaining <= 2) {
+            btn.textContent = `⚡ Ultimi ${q.remaining} token • Passa a 30`;
+            btn.classList.add("is-empty");
+          } else {
+            btn.textContent = "☕ Supporter";
+            btn.classList.remove("is-empty");
+          }
         }
       }
     });
@@ -1730,6 +1761,18 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         }
       });
       dropdown.appendChild(installNoticeItem);
+      const supportItem = document.createElement("button");
+      supportItem.type = "button";
+      supportItem.className = "ciavia-menu-item";
+      supportItem.style.color = "#d97706";
+      supportItem.innerHTML = "<span>☕</span><span>Sostieni CiavIA</span>";
+      supportItem.addEventListener("click", () => {
+        closeMenu();
+        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
+          window.CreaBuildQuota.openSupporterFlow();
+        }
+      });
+      dropdown.appendChild(supportItem);
     }
 
     function openMenu() {
@@ -2016,14 +2059,28 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
             <a class="ciavia-sup-btn-sec" href="assistenza.html?tab=assistenza&oggetto=supporter">✉️ Scrivi ad Assistenza</a>
           </div>
         </div>
+        <div id="ciavia-sup-already" style="display:none;">
+          <p class="ciavia-sup-info">
+            <strong>Sei già Supporter ⭐ — Grazie mille!</strong><br />
+            Il tuo account ha già attivi i <strong>30 Token IA/giorno + 10 IA Pro</strong>.
+          </p>
+          <div class="ciavia-sup-card" style="margin-top:10px;">
+            Se ti piace CiavIA e vuoi offrirci un altro caffè per sostenere i server, puoi fare una donazione libera diretta su PayPal.Me (non serve inviare nessuna nuova richiesta di attivazione).
+          </div>
+          <div class="ciavia-sup-actions" style="margin-top:12px;">
+            <a class="ciavia-sup-btn-gold" href="${DONATION_URL}" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;">☕ Offri un caffè su PayPal.Me</a>
+            <button type="button" class="ciavia-sup-btn-sec" id="ciavia-sup-already-close">Chiudi</button>
+          </div>
+        </div>
       </div>
     `;
 
     const closeModal = () => modalEl.classList.remove("open");
     modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
     modalEl.querySelector("#ciavia-sup-close").addEventListener("click", closeModal);
-
+    modalEl.querySelector("#ciavia-sup-already-close").addEventListener("click", closeModal);
     const showStep = (name) => {
+      modalEl.querySelector("#ciavia-sup-already").style.display = name === "already" ? "block" : "none";
       modalEl.querySelector("#ciavia-sup-step1").style.display = name === "step1" ? "block" : "none";
       modalEl.querySelector("#ciavia-sup-step2").style.display = name === "step2" ? "block" : "none";
       modalEl.querySelector("#ciavia-sup-pending").style.display = name === "pending" ? "block" : "none";
@@ -2097,9 +2154,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
     if (status && status.role === "supporter") {
-      if (window.__ciaviaStatusToast) {
-        window.__ciaviaStatusToast("⭐ Il tuo account è già Supporter!");
-      }
+      const modal = ensureModal();
+      modal.__showStep("already");
+      modal.classList.add("open");
       return;
     }
 

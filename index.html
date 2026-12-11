@@ -1119,26 +1119,14 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <form class="google-search-form" id="google-search-form" aria-label="Ricerca rapida su Google">
-      <span class="google-search-icon" aria-hidden="true">🔎</span>
-      <input
-        type="search"
-        id="google-search-input"
-        class="google-search-input"
-        placeholder="Cerca su Google..."
-        aria-label="Cerca su Google"
-      />
-      <button type="submit" class="btn-google">Google</button>
-    </form>
-
-    <!-- BANNER SUPPORTER (nascosto automaticamente se già Supporter) -->
+    <!-- BANNER SOSTIENI CIAVIA (visibile a tutti, adattato per Supporter) -->
     <section class="supporter-banner" id="supporter-banner">
       <div class="supporter-banner-text">
-        <strong>☕ CiavIA è gratis e senza pubblicità (Supporter facoltativo)</strong>
-        <span>Se vuoi aiutarci con i costi dei server, puoi sbloccare 30 ricerche/giorno + 10 IA Pro dal tuo profilo.</span>
+        <strong id="supporter-banner-title">☕ CiavIA è gratis e senza pubblicità</strong>
+        <span id="supporter-banner-desc">Con una donazione libera sostieni i server e sblocchi 30 token/giorno + 10 IA Pro.</span>
       </div>
       <div class="supporter-banner-actions">
-        <a class="btn-supporter" href="login.html#supporter-box">⭐ Scopri come supportare</a>
+        <a class="btn-supporter" id="supporter-banner-btn" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
       </div>
     </section>
   </div>
@@ -1230,8 +1218,7 @@
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
-    const googleForm = document.getElementById("google-search-form");
-    const googleInput = document.getElementById("google-search-input");
+    
     const supporterBanner = document.getElementById("supporter-banner");
 
     // --- MICRO-BADGE A 0 TOKEN DA LOCALSTORAGE ---
@@ -1758,8 +1745,14 @@
       if (!supporterBanner) return;
       try {
         const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
+        const titleEl = document.getElementById("supporter-banner-title");
+        const descEl = document.getElementById("supporter-banner-desc");
+        const btnEl = document.getElementById("supporter-banner-btn");
+
         if (status && status.role === "supporter") {
-          supporterBanner.style.display = "none";
+          if (titleEl) titleEl.textContent = "⭐ Sei un Supporter CiavIA — Grazie!";
+          if (descEl) descEl.textContent = "Hai già 30 token/giorno + 10 IA Pro attivi. Se vuoi offrirci un altro caffè per i server, puoi farlo quando vuoi.";
+          if (btnEl) btnEl.textContent = "☕ Offri un caffè";
         }
       } catch {}
     }
@@ -1821,12 +1814,7 @@
       applyTheme(nextMode);
     });
 
-    googleForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const query = googleInput.value.trim();
-      if (!query) return;
-      window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
-    });
+    
 
     updateDateTime();
     setInterval(updateDateTime, 30000);
