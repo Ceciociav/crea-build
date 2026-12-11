@@ -1499,23 +1499,7 @@
 
       const layout = loadHomeLayout();
       if (!layout.isCustom) {
-        if (localStorage.getItem("ciavia_announced_sport_v1") === "1") {
-          banner.classList.remove("show");
-          return;
-        }
-        textEl.innerHTML = `🎉 <strong>Novità su CiavIA:</strong> è arrivata la scheda ⚽ <strong>Sport & Guida TV</strong>! Controlla dirette TV, orari, classifiche e salva i tuoi campionati in Cloud.`;
-        btnAdd.textContent = "⚽ Provala ora";
-        btnSkip.textContent = "Ho capito";
-        banner.classList.add("show");
-
-        btnAdd.onclick = () => {
-          try { localStorage.setItem("ciavia_announced_sport_v1", "1"); } catch {}
-          window.location.href = "sport.html";
-        };
-        btnSkip.onclick = () => {
-          try { localStorage.setItem("ciavia_announced_sport_v1", "1"); } catch {}
-          banner.classList.remove("show");
-        };
+        banner.classList.remove("show");
         return;
       }
 
@@ -1782,8 +1766,6 @@
     const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
     function checkPrivacyUpdateModal() {
-      const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-      if (!isLogged) return;
       if (localStorage.getItem(PRIVACY_VERSION_KEY) === "1") return;
 
       const modal = document.getElementById("privacy-update-modal");
@@ -1813,9 +1795,14 @@
 
       if (btnLogout) {
         btnLogout.onclick = () => {
-          if (window.CreaBuildQuota && typeof window.CreaBuildQuota.logout === "function") {
+          const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+          if (isLogged && window.CreaBuildQuota && typeof window.CreaBuildQuota.logout === "function") {
             window.CreaBuildQuota.logout();
           } else {
+            try {
+              localStorage.removeItem("ciavia_guest_session_v1");
+              sessionStorage.removeItem("ciavia_guest_session_v1");
+            } catch {}
             window.location.replace("benvenuto.html");
           }
         };

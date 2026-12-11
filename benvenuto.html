@@ -575,6 +575,8 @@
         return;
       }
 
+      try { localStorage.setItem("ciavia_privacy_accepted_v2026_12", "1"); } catch {}
+
       ensureGuestId();
 
       if (selectedMode === "register") {
