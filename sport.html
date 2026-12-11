@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiavIA — Sport & Guida TV</title>
+  <title>Sport & Guida TV — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
@@ -27,11 +29,16 @@
       --accent-soft: rgba(16, 185, 129, 0.14);
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
-      --danger-soft: rgba(239, 68, 68, 0.12);
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
+      --teal-soft: #ccfbf1;
+      --teal-text: #0f766e;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --danger-text: #b91c1c;
       --wa-bg: #25d366;
       --wa-hover: #1ebe5d;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
       --radius: 14px;
     }
 
@@ -53,9 +60,14 @@
       --accent-soft: rgba(16, 185, 129, 0.18);
       --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(239, 68, 68, 0.2);
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --purple-text: #d8b4fe;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --teal-text: #5eead4;
+      --danger-soft: rgba(239, 68, 68, 0.22);
       --danger-text: #fca5a5;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
@@ -72,12 +84,12 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding-bottom: 48px;
+      gap: 14px;
+      padding-bottom: 40px;
     }
 
     /* TESTATA COMPATTA UNIFORME */
@@ -233,44 +245,245 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* BARRA PREFERITI CLOUD */
-    .prefs-card {
+    /* RIQUADRO RETTANGOLARE PREFERITI + SOLO IN CHIARO */
+    .prefs-banner {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
+      border-radius: 18px;
+      padding: 15px 18px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .prefs-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .prefs-summary {
+    .prefs-trigger {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .tone-prefs { background: var(--amber-soft); }
+    .tone-tv { background: var(--primary-soft); }
+    .tone-standings { background: var(--accent-soft); }
+    .tone-ask { background: var(--purple-soft); }
+    .tone-soon { background: var(--teal-soft); }
+    .tone-notebook { background: var(--primary-soft); }
+
+    .prefs-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .prefs-text strong {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .prefs-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .prefs-right-controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 14px;
+    }
+
+    .toggle-free-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      touch-action: manipulation;
+    }
+    .toggle-free-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
-    .prefs-panel {
-      display: none;
+    .pill-edit {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pill-edit:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    /* GRIGLIA 2x2 DI RIQUADRI */
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quad-tile {
+      display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      min-height: 148px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .prefs-panel.open { display: flex; }
 
+    .quad-tile:hover,
+    .quad-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+    .quad-tile:active { transform: scale(0.985); }
+
+    .quad-tile.is-coming {
+      border-style: dashed;
+    }
+
+    .quad-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quad-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .quad-tag.soon {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
+    .quad-body h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .quad-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* RIQUADRO TACCUINO SPORT IN BASSO */
+    .notebook-tile {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .notebook-tile:hover,
+    .notebook-tile:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .notebook-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notebook-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notebook-pill.has-items {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    /* CHIP & CONTROLLI INTERNI ALLE MODALI */
     .chips-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -283,19 +496,17 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid rgba(59, 91, 253, 0.25);
     }
-
     .pref-chip.team {
       background: var(--accent-soft);
       color: var(--accent);
       border-color: rgba(16, 185, 129, 0.3);
     }
-
     .pref-chip button {
       border: none;
       background: transparent;
@@ -311,8 +522,9 @@
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -324,90 +536,10 @@
       color: var(--primary);
     }
 
-    .toggle-free-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-    .toggle-free-label input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    /* 3 SCHEDE PRINCIPALI */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 12px 10px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: all 0.15s ease;
-      text-align: center;
-      touch-action: manipulation;
-    }
-
-    .tab-btn small {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      margin-top: 2px;
-      opacity: 0.85;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      margin: 0 0 4px;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .card-sub {
-      margin: 0 0 14px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .add-row {
@@ -420,16 +552,15 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .field input,
@@ -443,39 +574,34 @@
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
+      outline: none;
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
     .btn-primary {
       width: 100%;
       padding: 12px 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
       transition: background 0.15s ease;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-action {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -483,10 +609,57 @@
       padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
@@ -496,6 +669,18 @@
       border-color: var(--primary);
     }
 
+    .btn-action.save-note {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-text);
+    }
+    .btn-action.save-note.saved {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      cursor: default;
+    }
+
     .btn-action.wa {
       background: var(--wa-bg);
       border-color: var(--wa-bg);
@@ -503,12 +688,18 @@
     }
     .btn-action.wa:hover { background: var(--wa-hover); }
 
+    .btn-action.danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger-text);
+    }
+
     .status-box {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 600;
       background: var(--surface-soft);
       border: 1px solid var(--border);
     }
@@ -519,45 +710,21 @@
       border-color: transparent;
     }
 
-    /* RISULTATI */
-    .result-box {
-      display: none;
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .result-box.show { display: block; }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
     .event-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .event-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
-
     .event-card.free-tv {
       border-left: 4px solid var(--accent);
     }
@@ -594,38 +761,152 @@
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-top: 10px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 420px;
+      min-width: 400px;
     }
 
     th, td {
       text-align: left;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
     }
     th {
       background: var(--surface-soft);
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     tr:last-child td { border-bottom: none; }
 
     .disclaimer-note {
-      margin-top: 12px;
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 12px;
       color: var(--muted);
       background: var(--surface-soft);
       border: 1px solid var(--border);
+    }
+
+    .notebook-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notebook-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .notebook-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* FINESTRE MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 430px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .toast {
@@ -642,12 +923,12 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 10000;
+      z-index: 10100;
     }
     .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
+      body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
@@ -658,41 +939,24 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .prefs-banner, .notebook-tile { padding: 14px; }
+      .quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .quad-tile { min-height: 132px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+      .quad-body h2 { font-size: 15px; }
+      .quad-body p { font-size: 12px; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
-
-    .sport-markdown {
-      font-size: 14.5px;
-      line-height: 1.6;
-      word-break: break-word;
-    }
-    .sport-markdown p { margin: 0 0 8px 0; }
-    .sport-markdown p:last-child { margin-bottom: 0; }
-    .sport-markdown ul, .sport-markdown ol {
-      margin: 4px 0 10px 0;
-      padding-left: 20px;
-    }
-    .sport-markdown li { margin-bottom: 5px; }
-    .sport-markdown h3, .sport-markdown h4 {
-      margin: 12px 0 6px 0;
-      font-size: 15.5px;
-      color: var(--primary);
-    }
-    .sport-markdown h3:first-child, .sport-markdown h4:first-child { margin-top: 0; }
-
-    @media (max-width: 600px) {
-      .grid-2, .tabs { grid-template-columns: 1fr; }
-    }
-
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/sport_logo.webp" alt="Mascotte Sport CiavIA" onerror="this.src='Assets/logo.webp'" />
+        <img class="brand-logo" src="Assets/sport_logo.png" alt="Mascotte Sport CiavIA" onerror="this.src='Assets/logo.webp'" />
         <div class="brand-text">
           <h1>⚽ Sport & Guida TV</h1>
-          <p class="brand-tagline">Dove vederla in TV, anticipi/posticipi, classifiche e i tuoi campionati in Cloud.</p>
+          <p class="brand-tagline">Dirette TV, classifiche, ricerche rapide e preferiti in Cloud.</p>
         </div>
       </div>
 
@@ -729,24 +993,97 @@
       </div>
     </header>
 
-    <!-- BARRA PREFERITI SALVATI NEL CLOUD -->
-    <section class="prefs-card" aria-label="I miei Preferiti Sportivi">
-      <div class="prefs-top">
-        <div class="prefs-summary" id="prefs-summary">
-          ⭐ I miei Preferiti: nessun campionato selezionato
-        </div>
-        <div class="btn-row">
-          <label class="toggle-free-label" title="Mostra prima le partite e gare in chiaro">
-            <input type="checkbox" id="chk-solo-chiaro" />
-            📺 Solo in chiaro
-          </label>
-          <button type="button" class="btn-action" id="btn-toggle-prefs">⚙️ Gestisci Preferiti ▾</button>
-        </div>
-      </div>
+    <!-- RIQUADRO RETTANGOLARE: PREFERITI CLOUD + SOLO IN CHIARO -->
+    <section class="prefs-banner" aria-label="Preferiti sportivi e filtro TV">
+      <button type="button" class="prefs-trigger" id="btn-open-prefs">
+        <span class="tile-icon tone-prefs" aria-hidden="true">⭐</span>
+        <span class="prefs-text">
+          <strong id="prefs-summary">Preferiti: nessuno salvato</strong>
+          <span id="prefs-sub">Tocca per aggiungere campionati o squadre in Cloud.</span>
+        </span>
+      </button>
 
-      <div class="prefs-panel" id="prefs-panel">
+      <div class="prefs-right-controls">
+        <label class="toggle-free-label" title="Filtra le dirette in chiaro">
+          <input type="checkbox" id="chk-solo-chiaro" />
+          📺 Solo in chiaro
+        </label>
+        <button type="button" class="pill-edit" id="btn-edit-prefs">⚙️ Modifica</button>
+      </div>
+    </section>
+
+    <!-- GRIGLIA 2x2: TV, CLASSIFICHE, CERCA EVENTO, PRONOSTICI (IN ARRIVO) -->
+    <section class="quad-grid" aria-label="Sezioni Sport">
+      <button type="button" class="quad-tile" id="btn-open-tv">
+        <div class="quad-head">
+          <span class="tile-icon tone-tv" aria-hidden="true">📺</span>
+          <span class="quad-tag">1 token</span>
+        </div>
+        <div class="quad-body">
+          <h2>In TV & Orari</h2>
+          <p>Dirette, anticipi, posticipi e canali.</p>
+        </div>
+      </button>
+
+      <button type="button" class="quad-tile" id="btn-open-standings">
+        <div class="quad-head">
+          <span class="tile-icon tone-standings" aria-hidden="true">🏆</span>
+          <span class="quad-tag">1 token</span>
+        </div>
+        <div class="quad-body">
+          <h2>Classifiche & Turno</h2>
+          <p>Leghe, gironi e prossimo turno.</p>
+        </div>
+      </button>
+
+      <button type="button" class="quad-tile" id="btn-open-ask">
+        <div class="quad-head">
+          <span class="tile-icon tone-ask" aria-hidden="true">🔍</span>
+          <span class="quad-tag">1 token</span>
+        </div>
+        <div class="quad-body">
+          <h2>Cerca Evento</h2>
+          <p>Domanda rapida su partita o gara.</p>
+        </div>
+      </button>
+
+      <button type="button" class="quad-tile is-coming" id="btn-open-predictions">
+        <div class="quad-head">
+          <span class="tile-icon tone-soon" aria-hidden="true">🎯</span>
+          <span class="quad-tag soon">In arrivo</span>
+        </div>
+        <div class="quad-body">
+          <h2>Pronostici</h2>
+          <p>Sezione in arrivo prossimamente.</p>
+        </div>
+      </button>
+    </section>
+
+    <!-- RIQUADRO TACCUINO SPORT (REPORT SALVATI IN CLOUD) -->
+    <button type="button" class="notebook-tile" id="btn-open-notebook">
+      <span class="notebook-left">
+        <span class="tile-icon tone-notebook" aria-hidden="true">📒</span>
+        <span class="prefs-text">
+          <strong>Taccuino Sport</strong>
+          <span>I report completi che hai salvato restano qui finché non li elimini.</span>
+        </span>
+      </span>
+      <span class="notebook-pill" id="notebook-count-pill">0 salvati</span>
+    </button>
+  </div>
+
+  <!-- MODALE 1: GESTISCI PREFERITI CLOUD -->
+  <div class="modal-backdrop" id="prefs-modal" role="dialog" aria-modal="true" aria-labelledby="prefs-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="prefs-modal-title">⭐ I miei Preferiti Sportivi</h3>
+        <button type="button" class="btn-secondary" data-close-modal="prefs-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Aggiungi i campionati o le squadre che segui di più: vengono salvati nel tuo account Cloud per filtrare TV e classifiche.</p>
+
         <div>
-          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">AGGIUNTA RAPIDA CAMPIONATI / SPORT:</div>
+          <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Aggiunta rapida</div>
           <div class="chips-wrap" id="quick-presets">
             <button type="button" class="preset-chip" data-add-camp="Serie A">+ Serie A</button>
             <button type="button" class="preset-chip" data-add-camp="Champions League">+ Champions League</button>
@@ -762,172 +1099,243 @@
         </div>
 
         <div class="grid-2">
-          <div class="field" style="margin-bottom:0;">
-            <label for="input-campionato">Aggiungi Campionato / Girone (es. Serie D - Girone H)</label>
+          <div class="field">
+            <label for="input-campionato">Campionato / Girone</label>
             <div class="add-row">
-              <input type="text" id="input-campionato" placeholder="Es. Serie D - Girone H, Eccellenza..." maxlength="80" />
-              <button type="button" class="btn-action" id="btn-add-camp">➕ Aggiungi</button>
+              <input type="text" id="input-campionato" placeholder="Es. Serie D - Girone H..." maxlength="80" />
+              <button type="button" class="btn-secondary" id="btn-add-camp">➕</button>
             </div>
           </div>
 
-          <div class="field" style="margin-bottom:0;">
-            <label for="input-squadra">Aggiungi Squadra o Atleta del cuore</label>
+          <div class="field">
+            <label for="input-squadra">Squadra o Atleta</label>
             <div class="add-row">
-              <input type="text" id="input-squadra" placeholder="Es. Reggina, Milan, Sinner, Ferrari..." maxlength="60" />
-              <button type="button" class="btn-action" id="btn-add-team">➕ Aggiungi</button>
+              <input type="text" id="input-squadra" placeholder="Es. Reggina, Milan, Sinner..." maxlength="60" />
+              <button type="button" class="btn-secondary" id="btn-add-team">➕</button>
             </div>
           </div>
         </div>
 
         <div>
-          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">CAMPIONATI E SQUADRE SALVATE (CLOUD):</div>
+          <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Salvati in Cloud</div>
           <div class="chips-wrap" id="saved-prefs-chips"></div>
         </div>
       </div>
-    </section>
-
-    <!-- 3 SCHEDE PRINCIPALI -->
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="tab-tv" type="button">
-        📺 In TV & Orari
-        <small>Sky, DAZN, Prime, Chiaro • 1 tk</small>
-      </button>
-      <button class="tab-btn" data-tab="tab-standings" type="button">
-        🏆 Classifiche & Turno
-        <small>Campionati & Gironi • 1 tk</small>
-      </button>
-      <button class="tab-btn" data-tab="tab-ask" type="button">
-        🔍 Cerca Evento
-        <small>Domanda secca • 1 tk</small>
-      </button>
     </div>
+  </div>
 
-    <!-- ==================== TAB 1: IN TV & ORARI ==================== -->
-    <section id="tab-tv" class="panel active">
-      <div class="card">
-        <h2 class="card-title">📺 Programmazione TV & Streaming</h2>
-        <p class="card-sub">Controlla anticipi, posticipi e dirette TV (DAZN, Sky, Prime Video, Rai, TV8, VivoAzzurro) filtrati sui tuoi preferiti.</p>
-
-        <div class="field">
-          <label for="tv-periodo">Periodo da controllare</label>
-          <select id="tv-periodo">
-            <option value="oggi_domani">Oggi e domani</option>
-            <option value="prossimi_giorni" selected>Questo weekend / Prossimi 3-4 giorni</option>
-            <option value="settimana">Tutta la settimana</option>
-          </select>
-        </div>
-
-        <button type="button" class="btn-primary" id="btn-cerca-tv">
-          📺 Controlla Dirette & Canali TV (1 token)
-        </button>
-
-        <div id="status-tv" class="status-box"></div>
+  <!-- MODALE 2: IN TV & ORARI -->
+  <div class="modal-backdrop" id="tv-modal" role="dialog" aria-modal="true" aria-labelledby="tv-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="tv-modal-title">📺 In TV & Orari</h3>
+        <button type="button" class="btn-secondary" data-close-modal="tv-modal">✕ Chiudi</button>
       </div>
-
-      <div id="res-tv" class="result-box">
-        <div class="result-header">
-          <strong id="tv-res-title">📺 Programmazione TV</strong>
-          <div class="btn-row">
-            <button type="button" class="btn-action" id="btn-copy-tv">📋 Copia</button>
-            <button type="button" class="btn-action wa" id="btn-wa-tv">💬 WhatsApp</button>
-          </div>
-        </div>
-        <p id="tv-res-summary" style="margin:0 0 12px; font-size:14px; color:var(--muted);"></p>
-        <div id="tv-events-list" class="event-list"></div>
-        <div id="tv-res-notice" class="disclaimer-note"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: CLASSIFICHE & CALENDARI ==================== -->
-    <section id="tab-standings" class="panel">
-      <div class="card">
-        <h2 class="card-title">🏆 Classifiche & Prossimo Turno</h2>
-        <p class="card-sub">Scegli uno dei tuoi campionati preferiti oppure scrivi qualsiasi lega o girone (es. <strong>Serie D - Girone H</strong>).</p>
-
-        <div class="grid-2">
+      <div class="modal-body">
+        <div id="tv-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Controlla anticipi, posticipi e dirette TV sui tuoi campionati e squadre preferite.</p>
           <div class="field">
-            <label for="select-camp-saved">Dai tuoi preferiti</label>
-            <select id="select-camp-saved">
-              <option value="">-- Seleziona un preferito --</option>
+            <label for="tv-periodo">Periodo</label>
+            <select id="tv-periodo">
+              <option value="oggi_domani">Oggi e domani</option>
+              <option value="prossimi_giorni" selected>Questo weekend / Prossimi 3-4 giorni</option>
+              <option value="settimana">Tutta la settimana</option>
             </select>
           </div>
+          <button type="button" class="btn-primary" id="btn-cerca-tv">📺 Controlla Dirette & Canali TV (1 token)</button>
+          <div id="status-tv" class="status-box"></div>
+        </div>
+
+        <div id="tv-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="tv-res-title" style="font-size:15px;">📺 Programmazione TV</strong>
+            <div class="btn-row">
+              <button type="button" class="btn-action save-note" id="btn-save-tv">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-tv">🧹 Pulisci</button>
+              <button type="button" class="btn-action" id="btn-copy-tv">📋 Copia</button>
+              <button type="button" class="btn-action wa" id="btn-wa-tv">💬 WhatsApp</button>
+            </div>
+          </div>
+          <p id="tv-res-summary" style="margin:0; font-size:13.5px; color:var(--muted);"></p>
+          <div id="tv-events-list" class="event-list"></div>
+          <div id="tv-res-notice" class="disclaimer-note"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: CLASSIFICHE & TURNO -->
+  <div class="modal-backdrop" id="standings-modal" role="dialog" aria-modal="true" aria-labelledby="standings-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="standings-modal-title">🏆 Classifiche & Turno</h3>
+        <button type="button" class="btn-secondary" data-close-modal="standings-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div id="st-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Scegli un campionato dai preferiti o scrivi lega e girone.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="select-camp-saved">Dai tuoi preferiti</label>
+              <select id="select-camp-saved">
+                <option value="">-- Seleziona un preferito --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-camp-custom">Oppure scrivi campionato</label>
+              <input type="text" id="input-camp-custom" placeholder="Es. Serie D - Girone H, Serie A..." />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-cerca-standings">🏆 Carica Classifica & Turno (1 token)</button>
+          <div class="btn-row">
+            <a class="btn-action" href="https://www.tuttocampo.it" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo (0 tk)</a>
+            <a class="btn-action" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it (0 tk)</a>
+            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND Serie D (0 tk)</a>
+          </div>
+          <div id="status-standings" class="status-box"></div>
+        </div>
+
+        <div id="st-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="st-res-title" style="font-size:15px;">🏆 Classifica</strong>
+            <div class="btn-row">
+              <button type="button" class="btn-action save-note" id="btn-save-st">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-st">🧹 Pulisci</button>
+              <button type="button" class="btn-action" id="btn-copy-st">📋 Copia</button>
+              <button type="button" class="btn-action wa" id="btn-wa-st">💬 WhatsApp</button>
+            </div>
+          </div>
+          <p id="st-res-summary" style="margin:0; font-size:13.5px; color:var(--muted);"></p>
+          <div id="st-next-turn"></div>
+          <div class="table-wrap" id="st-table-wrap" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Squadra / Atleta</th>
+                  <th>Punti</th>
+                  <th>Dettagli</th>
+                </tr>
+              </thead>
+              <tbody id="st-tbody"></tbody>
+            </table>
+          </div>
+          <div id="st-res-notice" class="disclaimer-note"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: CERCA EVENTO -->
+  <div class="modal-backdrop" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="ask-modal-title">🔍 Cerca Evento</h3>
+        <button type="button" class="btn-secondary" data-close-modal="ask-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div id="ask-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Fai una domanda rapida su una partita, gara, orario o canale TV.</p>
           <div class="field">
-            <label for="input-camp-custom">Oppure scrivi campionato / girone</label>
-            <input type="text" id="input-camp-custom" placeholder="Es. Serie D - Girone H, Serie A..." />
+            <label for="ask-input">La tua domanda</label>
+            <textarea id="ask-input" rows="3" maxlength="600" placeholder="Es. Dove fanno vedere la partita domenica? A che ora parte la gara?"></textarea>
           </div>
+          <button type="button" class="btn-primary" id="btn-cerca-ask">🔍 Chiedi all'Assistente Sport (1 token)</button>
+          <div id="status-ask" class="status-box"></div>
         </div>
 
-        <button type="button" class="btn-primary" id="btn-cerca-standings">
-          🏆 Carica Classifica & Prossimo Turno (1 token)
-        </button>
-
-        <div class="btn-row" style="margin-top:12px;">
-          <a class="btn-action" id="link-tuttocampo" href="https://www.tuttocampo.it" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo (0 tk)</a>
-          <a class="btn-action" id="link-diretta" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it (0 tk)</a>
-          <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND Serie D (0 tk)</a>
-        </div>
-
-        <div id="status-standings" class="status-box"></div>
-      </div>
-
-      <div id="res-standings" class="result-box">
-        <div class="result-header">
-          <strong id="st-res-title">🏆 Classifica</strong>
-          <div class="btn-row">
-            <button type="button" class="btn-action" id="btn-copy-st">📋 Copia</button>
-            <button type="button" class="btn-action wa" id="btn-wa-st">💬 WhatsApp</button>
+        <div id="ask-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="ask-res-title" style="font-size:15px;">🔍 Risposta</strong>
+            <div class="btn-row">
+              <button type="button" class="btn-action save-note" id="btn-save-ask">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-ask">🧹 Pulisci</button>
+              <button type="button" class="btn-action" id="btn-copy-ask">📋 Copia</button>
+              <button type="button" class="btn-action wa" id="btn-wa-ask">💬 WhatsApp</button>
+            </div>
           </div>
+          <div id="ask-res-body" style="font-size:14px; white-space:pre-wrap;"></div>
+          <div id="ask-events-list" class="event-list"></div>
+          <div id="ask-res-notice" class="disclaimer-note"></div>
         </div>
-        <p id="st-res-summary" style="margin:0 0 10px; font-size:14px; color:var(--muted);"></p>
-        <div id="st-next-turn" style="margin-bottom:12px; font-size:14px; font-weight:600;"></div>
-        <div class="table-wrap" id="st-table-wrap" style="display:none;">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Squadra / Atleta</th>
-                <th>Punti</th>
-                <th>Dettagli</th>
-              </tr>
-            </thead>
-            <tbody id="st-tbody"></tbody>
-          </table>
-        </div>
-        <div id="st-res-notice" class="disclaimer-note"></div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- ==================== TAB 3: CERCA EVENTO / PARTITA ==================== -->
-    <section id="tab-ask" class="panel">
-      <div class="card">
-        <h2 class="card-title">🔍 Cerca Partita, Gara o Canale TV</h2>
-        <p class="card-sub">Fai una domanda secca su qualsiasi sport, squadra o trasmissione TV.</p>
+  <!-- MODALE 5: PRONOSTICI (IN ARRIVO) -->
+  <div class="modal-backdrop" id="predictions-modal" role="dialog" aria-modal="true" aria-labelledby="predictions-modal-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="predictions-modal-title">🎯 Pronostici — In arrivo</h3>
+        <button type="button" class="btn-secondary" data-close-modal="predictions-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          La sezione <strong>Pronostici</strong> è in arrivo in un prossimo aggiornamento di CiavIA.
+        </p>
+        <p class="modal-intro">
+          Nel frattempo puoi controllare dirette TV, orari, classifiche e risultati tramite i riquadri <strong>In TV & Orari</strong>, <strong>Classifiche & Turno</strong> e <strong>Cerca Evento</strong>.
+        </p>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" data-close-modal="predictions-modal">Ho capito</button>
+      </div>
+    </div>
+  </div>
 
-        <div class="field">
-          <label for="ask-input">La tua domanda</label>
-          <textarea id="ask-input" rows="3" maxlength="600" placeholder="Es. Dove fanno vedere la Reggina domenica? Oppure: A che ora parte la MotoGP e la fanno su TV8?"></textarea>
-        </div>
-
-        <button type="button" class="btn-primary" id="btn-cerca-ask">
-          🔍 Chiedi all'Assistente Sport (1 token)
-        </button>
-
-        <div id="status-ask" class="status-box"></div>
+  <!-- MODALE 6: TACCUINO SPORT (REPORT SALVATI IN CLOUD) -->
+  <div class="modal-backdrop" id="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="notebook-modal-title">📒 Taccuino Sport</h3>
+        <button type="button" class="btn-secondary" data-close-modal="notebook-modal">✕ Chiudi</button>
       </div>
 
-      <div id="res-ask" class="result-box">
-        <div class="result-header">
-          <strong id="ask-res-title">🔍 Risposta</strong>
-          <div class="btn-row">
-            <button type="button" class="btn-action" id="btn-copy-ask">📋 Copia</button>
-            <button type="button" class="btn-action wa" id="btn-wa-ask">💬 WhatsApp</button>
-          </div>
-        </div>
-        <div id="ask-res-body" style="font-size:14.5px; white-space:pre-wrap; margin-bottom:12px;"></div>
-        <div id="ask-events-list" class="event-list"></div>
-        <div id="ask-res-notice" class="disclaimer-note"></div>
+      <div class="modal-body" id="notebook-list-view">
+        <p class="modal-intro">I report salvati restano qui finché non decidi di eliminarli singolarmente.</p>
+        <div id="notebook-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
-    </section>
+
+      <div class="modal-body" id="notebook-detail-view" style="display:none;">
+        <div>
+          <button type="button" class="btn-secondary" id="btn-notebook-back">← Torna al Taccuino</button>
+        </div>
+        <strong id="notebook-detail-title" style="font-size:15.5px;"></strong>
+        <div id="notebook-detail-meta" style="font-size:12px; color:var(--muted);"></div>
+        <div id="notebook-detail-rendered" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <div class="modal-footer" id="notebook-detail-footer" style="display:none;">
+        <div class="btn-row">
+          <button type="button" class="btn-action" id="btn-notebook-copy">📋 Copia</button>
+          <button type="button" class="btn-action wa" id="btn-notebook-wa">💬 WhatsApp</button>
+        </div>
+        <button type="button" class="btn-action danger" id="btn-notebook-delete">🗑️ Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA PULIZIA (CON SPUNTA "NON MOSTRARE PIÙ") -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Pulisci risultati</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Vuoi davvero ripulire i risultati mostrati? I report già salvati nel <strong>Taccuino Sport</strong> e i tuoi <strong>Preferiti</strong> restano intatti.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -936,9 +1344,12 @@
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const PREFS_STORAGE_KEY = "ciavia_sport_prefs_v1";
+    const ARCHIVE_STORAGE_KEY = "ciavia_sport_archive_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_sport_skip_clear_warn_v1";
+    const MAX_ARCHIVE_ITEMS = 30;
     const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
 
-    // --- Tema & Data/Ora ---
+    // --- TEMA & DATA/ORA ---
     const datetimeEl = document.getElementById("live-datetime");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
@@ -952,24 +1363,28 @@
       localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
     }
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
-
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-      });
-    }
+    themeBtn?.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
 
     function updateDateTime() {
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        hour: "2-digit", minute: "2-digit"
       });
     }
     updateDateTime();
-    setInterval(updateDateTime, 1000);
+    setInterval(updateDateTime, 30000);
 
-    // --- Helper ---
+    // --- HELPERS ---
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&" + "amp;")
@@ -979,22 +1394,48 @@
         .replace(/'/g, "&" + "#39;");
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
     function setStatus(id, msg, isError = false) {
       const el = document.getElementById(id);
-      if (!msg) {
-        el.className = "status-box";
-        el.textContent = "";
-        return;
-      }
+      if (!el) return;
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
       el.textContent = msg;
       el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const confirmM = document.getElementById("confirm-clear-modal");
+        if (confirmM.classList.contains("open")) { closeModal("confirm-clear-modal"); return; }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
+    });
+
+    function isUserRegistered() {
+      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
     }
 
     async function copyText(text) {
@@ -1016,7 +1457,7 @@
       }
     }
 
-    // --- Preferiti Sportivi (Cloud) ---
+    // --- PREFERITI SPORTIVI (CLOUD) ---
     let sportPrefs = { campionati: [], squadre: [], soloInChiaro: false };
 
     function loadPrefs() {
@@ -1039,21 +1480,26 @@
     }
 
     function renderPrefs() {
-      const chk = document.getElementById("chk-solo-chiaro");
-      chk.checked = Boolean(sportPrefs.soloInChiaro);
+      document.getElementById("chk-solo-chiaro").checked = Boolean(sportPrefs.soloInChiaro);
 
       const summary = document.getElementById("prefs-summary");
+      const sub = document.getElementById("prefs-sub");
       const tot = sportPrefs.campionati.length + sportPrefs.squadre.length;
+
       if (tot === 0) {
-        summary.textContent = "⭐ I miei Preferiti: nessun campionato o squadra salvati";
+        summary.textContent = "Preferiti: nessuno salvato";
+        sub.textContent = "Tocca per aggiungere campionati o squadre in Cloud.";
       } else {
         const preview = [...sportPrefs.campionati, ...sportPrefs.squadre].slice(0, 3).join(", ");
-        summary.textContent = `⭐ Preferiti (${tot}): ${preview}${tot > 3 ? "…" : ""}`;
+        summary.textContent = `Preferiti (${tot}): ${preview}${tot > 3 ? "…" : ""}`;
+        sub.textContent = sportPrefs.soloInChiaro
+          ? "Filtro attivo: priorità alle dirette in chiaro."
+          : "Sincronizzati nel Cloud.";
       }
 
       const chipsEl = document.getElementById("saved-prefs-chips");
       if (tot === 0) {
-        chipsEl.innerHTML = `<span style="font-size:13px; color:var(--muted);">Aggiungi campionati (es. Serie D - Girone H) o squadre qui sopra: si salveranno nel tuo account Cloud.</span>`;
+        chipsEl.innerHTML = `<span style="font-size:12.5px; color:var(--muted);">Nessun preferito salvato. Aggiungine uno qui sopra.</span>`;
       } else {
         const campHtml = sportPrefs.campionati.map((c, idx) =>
           `<span class="pref-chip">🏆 ${escapeHtml(c)} <button type="button" data-del-camp="${idx}" aria-label="Rimuovi">✕</button></span>`
@@ -1077,24 +1523,21 @@
         });
       }
 
-      // Aggiorna select nella scheda Classifiche
       const sel = document.getElementById("select-camp-saved");
       const prevVal = sel.value;
       sel.innerHTML = `<option value="">-- Seleziona un preferito --</option>` +
         sportPrefs.campionati.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      if (sportPrefs.campionati.includes(prevVal)) {
-        sel.value = prevVal;
-      } else if (sportPrefs.campionati.length > 0) {
-        sel.value = sportPrefs.campionati[0];
-      }
+      if (sportPrefs.campionati.includes(prevVal)) sel.value = prevVal;
+      else if (sportPrefs.campionati.length > 0) sel.value = sportPrefs.campionati[0];
     }
 
-    const prefsPanel = document.getElementById("prefs-panel");
-    const btnTogglePrefs = document.getElementById("btn-toggle-prefs");
-    btnTogglePrefs.addEventListener("click", () => {
-      const open = prefsPanel.classList.toggle("open");
-      btnTogglePrefs.textContent = open ? "Chiudi Preferiti ▴" : "⚙️ Gestisci Preferiti ▾";
-    });
+    function openPrefsModal() {
+      renderPrefs();
+      openModal("prefs-modal");
+    }
+
+    document.getElementById("btn-open-prefs").addEventListener("click", openPrefsModal);
+    document.getElementById("btn-edit-prefs").addEventListener("click", openPrefsModal);
 
     document.getElementById("chk-solo-chiaro").addEventListener("change", (e) => {
       sportPrefs.soloInChiaro = e.target.checked;
@@ -1137,18 +1580,204 @@
       btn.addEventListener("click", () => addCampionato(btn.dataset.addCamp));
     });
 
-    // --- Navigazione Tab ---
-    const tabButtons = document.querySelectorAll(".tabs .tab-btn");
-    const panels = document.querySelectorAll(".panel");
-    tabButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach(b => b.classList.toggle("active", b === btn));
-        panels.forEach(p => p.classList.toggle("active", p.id === target));
+    // --- TACCUINO SPORT (ARCHIVIO REPORT COMPLETI IN CLOUD) ---
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveArchiveList(list) {
+      try {
+        localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(list.slice(0, MAX_ARCHIVE_ITEMS)));
+      } catch {}
+    }
+
+    function syncNotebookBadge() {
+      const n = loadArchive().length;
+      const pill = document.getElementById("notebook-count-pill");
+      if (!pill) return;
+      pill.textContent = n === 1 ? "1 salvato" : `${n} salvati`;
+      pill.className = "notebook-pill" + (n > 0 ? " has-items" : "");
+    }
+
+    function buildReportSnapshot(kind, data) {
+      const kindLabels = { tv: "📺 In TV & Orari", standings: "🏆 Classifiche & Turno", ask: "🔍 Cerca Evento" };
+      return {
+        id: "sp_" + Date.now().toString(36),
+        kind,
+        kindLabel: kindLabels[kind] || "⚽ Sport",
+        title: data.titolo || (kindLabels[kind] || "Report Sport"),
+        riepilogo: data.riepilogo || "",
+        prossimo_turno: data.prossimo_turno || "",
+        eventi: Array.isArray(data.eventi) ? data.eventi : [],
+        classifica: Array.isArray(data.classifica) ? data.classifica : [],
+        nota: data.consiglio_fonti || "",
+        trovato: data.trovato !== false,
+        rawText: buildSportShareText(data, false),
+        waText: buildSportShareText(data, true),
+        dataOra: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function saveSnapshotToNotebook(snapshot, btnEl) {
+      if (!snapshot) return;
+      const list = loadArchive();
+      if (!isUserRegistered()) {
+        // Attiva il modale standard di quota.js per gli ospiti senza perdere il report
+        try {
+          localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify([snapshot, ...list]));
+        } catch {}
+        return;
+      }
+      list.unshift(snapshot);
+      saveArchiveList(list);
+      syncNotebookBadge();
+      if (btnEl) {
+        btnEl.classList.add("saved");
+        btnEl.textContent = "✅ Salvato";
+        btnEl.disabled = true;
+      }
+      showToast("📒 Salvato nel Taccuino Sport!");
+    }
+
+    function renderReportBlocksInto(container, item) {
+      const parts = [];
+      if (item.riepilogo) {
+        parts.push(`<div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(item.riepilogo)}</div>`);
+      }
+      if (item.prossimo_turno) {
+        parts.push(`<div class="event-card"><strong>📅 Prossimo turno</strong><div style="font-size:13px; white-space:pre-wrap;">${escapeHtml(item.prossimo_turno)}</div></div>`);
+      }
+      if (Array.isArray(item.classifica) && item.classifica.length) {
+        const rows = item.classifica.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.pos)}</strong></td>
+            <td><strong>${escapeHtml(r.squadra)}</strong></td>
+            <td><strong>${escapeHtml(r.punti)}</strong></td>
+            <td style="color:var(--muted);">${escapeHtml(r.dettagli || "-")}</td>
+          </tr>
+        `).join("");
+        parts.push(`<div class="table-wrap"><table><thead><tr><th>#</th><th>Squadra / Atleta</th><th>Punti</th><th>Dettagli</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+      }
+      if (Array.isArray(item.eventi) && item.eventi.length) {
+        parts.push(`<div class="event-list">${renderEventsHtml(item.eventi)}</div>`);
+      }
+      if (item.nota) {
+        parts.push(`<div class="disclaimer-note">ℹ️ ${escapeHtml(item.nota)}</div>`);
+      }
+      container.innerHTML = parts.join("") || `<div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(item.rawText || "")}</div>`;
+    }
+
+    let openedNotebookIndex = -1;
+
+    function showNotebookView(view) {
+      const isList = view === "list";
+      document.getElementById("notebook-list-view").style.display = isList ? "flex" : "none";
+      document.getElementById("notebook-detail-view").style.display = isList ? "none" : "flex";
+      document.getElementById("notebook-detail-footer").style.display = isList ? "none" : "flex";
+      if (isList) openedNotebookIndex = -1;
+    }
+
+    function deleteNotebookItemAt(idx) {
+      const list = loadArchive();
+      if (idx < 0 || idx >= list.length) return;
+      if (!window.confirm(`Eliminare "${list[idx].title || "questo report"}" dal Taccuino Sport?`)) return;
+      list.splice(idx, 1);
+      saveArchiveList(list);
+      syncNotebookBadge();
+      renderNotebookModal();
+      showNotebookView("list");
+      showToast("🗑️ Report eliminato");
+    }
+
+    function renderNotebookModal() {
+      const list = loadArchive();
+      const body = document.getElementById("notebook-list");
+      body.innerHTML = "";
+
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-state">${
+          isUserRegistered()
+            ? "Nessun report salvato.<br />Apri una ricerca TV, Classifiche o Cerca Evento e tocca <strong>⭐ Salva</strong> per tenerla qui."
+            : "Accedi o registrati gratis per salvare i tuoi report nel Cloud."
+        }</div>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "notebook-item";
+        card.innerHTML = `
+          <div>
+            <div class="notebook-item-title">${escapeHtml(item.kindLabel || "⚽ Sport")} — ${escapeHtml(item.title || "Report")}</div>
+            <div class="notebook-item-meta">${escapeHtml(item.dataOra || "")}${item.riepilogo ? " • " + escapeHtml(String(item.riepilogo).slice(0, 85)) : ""}</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-action btn-nb-open" style="background:var(--primary); color:#fff; border-color:var(--primary);">👁️ Apri</button>
+            <button type="button" class="btn-action btn-nb-copy">📋 Copia</button>
+            <button type="button" class="btn-action wa btn-nb-wa">💬 WhatsApp</button>
+            <button type="button" class="btn-action danger btn-nb-del">🗑️</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-nb-open").addEventListener("click", () => {
+          openedNotebookIndex = idx;
+          document.getElementById("notebook-detail-title").textContent = item.title || "Report Sport";
+          document.getElementById("notebook-detail-meta").textContent = `${item.kindLabel || ""} • ${item.dataOra || ""}`;
+          renderReportBlocksInto(document.getElementById("notebook-detail-rendered"), item);
+          showNotebookView("detail");
+        });
+
+        card.querySelector(".btn-nb-copy").addEventListener("click", () => {
+          copyText(item.rawText || buildSportShareText(item, false));
+        });
+        card.querySelector(".btn-nb-wa").addEventListener("click", () => {
+          shareWhatsApp(item.waText || buildSportShareText(item, true));
+        });
+        card.querySelector(".btn-nb-del").addEventListener("click", () => deleteNotebookItemAt(idx));
+
+        body.appendChild(card);
       });
+    }
+
+    document.getElementById("btn-open-notebook").addEventListener("click", () => {
+      renderNotebookModal();
+      showNotebookView("list");
+      openModal("notebook-modal");
     });
 
-    // --- Chiamata Backend /sport ---
+    document.getElementById("btn-notebook-back").addEventListener("click", () => showNotebookView("list"));
+
+    document.getElementById("btn-notebook-copy").addEventListener("click", () => {
+      const it = loadArchive()[openedNotebookIndex];
+      if (it) copyText(it.rawText || buildSportShareText(it, false));
+    });
+    document.getElementById("btn-notebook-wa").addEventListener("click", () => {
+      const it = loadArchive()[openedNotebookIndex];
+      if (it) shareWhatsApp(it.waText || buildSportShareText(it, true));
+    });
+    document.getElementById("btn-notebook-delete").addEventListener("click", () => deleteNotebookItemAt(openedNotebookIndex));
+
+    function resetSaveButtonState(btnId, saved) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (saved) {
+        btn.classList.add("saved");
+        btn.textContent = "✅ Salvato";
+        btn.disabled = true;
+      } else {
+        btn.classList.remove("saved");
+        btn.textContent = "⭐ Salva";
+        btn.disabled = false;
+      }
+    }
+
+    // --- CHIAMATA ENDPOINT /SPORT ---
     async function callSportEndpoint(payload) {
       const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
         ? window.CreaBuildQuota.getAuthHeaders()
@@ -1162,15 +1791,10 @@
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        if (data.quota && window.CreaBuildQuota) {
-          window.CreaBuildQuota.applyServerQuota(data.quota);
-        }
+        if (data.quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data.quota);
         throw new Error(data.errore || data.error || `Errore server (${res.status})`);
       }
-
-      if (data._quota && window.CreaBuildQuota) {
-        window.CreaBuildQuota.applyServerQuota(data._quota);
-      }
+      if (data._quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data._quota);
       return data;
     }
 
@@ -1182,22 +1806,17 @@
           ? `<span class="badge free">📺 IN CHIARO</span>`
           : `<span class="badge pay">📡 PAY TV / STREAMING</span>`;
         const comp = ev.competizione ? `<span class="badge">${escapeHtml(ev.competizione)}</span>` : "";
-        const dataOra = ev.data_ora ? `<div style="font-size:13px; color:var(--muted);">🕒 ${escapeHtml(ev.data_ora)}</div>` : "";
-        const canale = ev.canale ? `<div style="font-size:13.5px; font-weight:700;">📺 ${escapeHtml(ev.canale)}</div>` : "";
-        const note = ev.note ? `<div style="font-size:12.5px; color:var(--muted);">ℹ️ ${escapeHtml(ev.note)}</div>` : "";
+        const dataOra = ev.data_ora ? `<div style="font-size:12.5px; color:var(--muted);">🕒 ${escapeHtml(ev.data_ora)}</div>` : "";
+        const canale = ev.canale ? `<div style="font-size:13px; font-weight:700;">📺 ${escapeHtml(ev.canale)}</div>` : "";
+        const note = ev.note ? `<div style="font-size:12px; color:var(--muted);">ℹ️ ${escapeHtml(ev.note)}</div>` : "";
 
         return `
           <div class="event-card ${isFree ? "free-tv" : ""}">
             <div class="event-top">
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                ${comp}
-                ${badgeHtml}
-              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">${comp}${badgeHtml}</div>
             </div>
-            <div style="font-size:15px; font-weight:800; margin-top:2px;">${escapeHtml(ev.titolo || "Evento sportivo")}</div>
-            ${dataOra}
-            ${canale}
-            ${note}
+            <div style="font-size:14.5px; font-weight:800;">${escapeHtml(ev.titolo || "Evento sportivo")}</div>
+            ${dataOra}${canale}${note}
           </div>
         `;
       }).join("");
@@ -1208,19 +1827,17 @@
       const term = String(queryLabel || fallbackTerm || "calcio sport").trim();
       const fbUrl = "https://www.google.com/search?q=" + encodeURIComponent(term + " pagina ufficiale facebook diretta");
       const tcUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:tuttocampo.it " + term);
-      const consiglio = data.consiglio_fonti || "Per campionati dilettantistici (es. Serie D) o gare senza copertura TV fissa, controlla le pagine Facebook ufficiali delle società, Tuttocampo o LND.";
+      const consiglio = data.consiglio_fonti || "Per campionati dilettantistici o gare senza copertura TV fissa, controlla le pagine ufficiali, Tuttocampo o LND.";
 
       return `
-        <div class="event-card free-tv" style="gap:10px;">
-          <div class="event-top">
-            <span class="badge free">🛡️ 0 Token scalati</span>
-          </div>
-          <div style="font-size:14.5px; font-weight:700;">${escapeHtml(data.riepilogo || "Nessun dato ufficiale o palinsesto TV confermato.")}</div>
-          <div style="font-size:13px; color:var(--muted);">${escapeHtml(consiglio)}</div>
-          <div class="btn-row" style="margin-top:4px;">
-            <a class="btn-action" href="${fbUrl}" target="_blank" rel="noopener noreferrer">📘 Pagine FB ufficiali</a>
+        <div class="event-card free-tv" style="gap:8px;">
+          <div class="event-top"><span class="badge free">🛡️ 0 Token scalati</span></div>
+          <div style="font-size:14px; font-weight:700;">${escapeHtml(data.riepilogo || "Nessun dato ufficiale o palinsesto TV confermato.")}</div>
+          <div style="font-size:12.5px; color:var(--muted);">${escapeHtml(consiglio)}</div>
+          <div class="btn-row" style="margin-top:2px;">
+            <a class="btn-action" href="${fbUrl}" target="_blank" rel="noopener noreferrer">📘 Pagine FB</a>
             <a class="btn-action" href="${tcUrl}" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo</a>
-            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND Serie D</a>
+            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND</a>
             <a class="btn-action" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it</a>
           </div>
         </div>
@@ -1233,9 +1850,7 @@
       if (data.titolo) lines.push(b(data.titolo));
       if (data.riepilogo) lines.push(data.riepilogo);
       if (data.prossimo_turno) {
-        lines.push("");
-        lines.push(b("📅 Prossimo turno:"));
-        lines.push(data.prossimo_turno);
+        lines.push("", b("📅 Prossimo turno:"), data.prossimo_turno);
       }
       if (Array.isArray(data.eventi) && data.eventi.length) {
         lines.push("");
@@ -1251,62 +1866,100 @@
         });
       }
       if (Array.isArray(data.classifica) && data.classifica.length) {
-        lines.push("");
-        lines.push(b("🏆 Classifica:"));
+        lines.push("", b("🏆 Classifica:"));
         data.classifica.forEach(r => {
           lines.push(`${r.pos}. ${r.squadra} — ${r.punti} pt${r.dettagli ? ` (${r.dettagli})` : ""}`);
         });
       }
-      if (data.consiglio_fonti) {
-        lines.push("");
-        lines.push(data.consiglio_fonti);
-      }
+      if (data.consiglio_fonti) lines.push("", data.consiglio_fonti);
       if (forWhatsApp) lines.push("\n_Creato con CiavIA_");
       return lines.join("\n").trim();
     }
 
-    // --- TAB 1: IN TV & ORARI ---
-    let lastTvRaw = "";
-    let lastTvShare = "";
+    // --- CONFERMA PULIZIA CON SPUNTA "NON MOSTRARE PIÙ" ---
+    let pendingClearCallback = null;
+
+    function requestClearAction(onConfirm) {
+      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
+        onConfirm();
+        return;
+      }
+      pendingClearCallback = onConfirm;
+      document.getElementById("chk-skip-clear-warn").checked = false;
+      openModal("confirm-clear-modal");
+    }
+
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      const fn = pendingClearCallback;
+      pendingClearCallback = null;
+      closeModal("confirm-clear-modal");
+      if (typeof fn === "function") fn();
+    });
+
+    // --- MODALE 2: IN TV & ORARI ---
+    let lastTvSnapshot = null;
+
+    function showTvView(view) {
+      document.getElementById("tv-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("tv-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-tv").addEventListener("click", () => {
+      setStatus("status-tv", "");
+      showTvView(lastTvSnapshot ? "result" : "input");
+      openModal("tv-modal");
+    });
+
+    document.getElementById("btn-clear-tv").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastTvSnapshot = null;
+        document.getElementById("tv-events-list").innerHTML = "";
+        setStatus("status-tv", "");
+        showTvView("input");
+      });
+    });
+
+    document.getElementById("btn-save-tv").addEventListener("click", (e) => {
+      saveSnapshotToNotebook(lastTvSnapshot, e.currentTarget);
+    });
+
     document.getElementById("btn-cerca-tv").addEventListener("click", async () => {
       const btn = document.getElementById("btn-cerca-tv");
-      const periodo = document.getElementById("tv-periodo").value;
       btn.disabled = true;
-      setStatus("status-tv", "⏳ Controllo palinsesti TV, anticipi, posticipi e dirette...");
+      setStatus("status-tv", "⏳ Controllo palinsesti TV e dirette...");
 
       try {
         const data = await callSportEndpoint({
           mode: "tv",
-          periodo,
+          periodo: document.getElementById("tv-periodo").value,
           soloInChiaro: sportPrefs.soloInChiaro,
           preferiti: sportPrefs
         });
 
-        const titleEl = document.getElementById("tv-res-title");
         const sumEl = document.getElementById("tv-res-summary");
         const listEl = document.getElementById("tv-events-list");
         const noticeEl = document.getElementById("tv-res-notice");
-
-        titleEl.textContent = "📺 " + (data.titolo || "Programmazione TV & Streaming");
-        listEl.className = "event-list";
+        document.getElementById("tv-res-title").textContent = "📺 " + (data.titolo || "Programmazione TV");
 
         if (data.trovato === false) {
           sumEl.style.display = "none";
           listEl.innerHTML = renderNotFoundBox(data, "");
-          noticeEl.textContent = "🛡️ Nessun dato TV confermato trovato: il tuo token NON è stato scalato.";
+          noticeEl.textContent = "🛡️ Nessun dato TV confermato: il token NON è stato scalato.";
           showToast("🛡️ 0 Token scalati");
         } else {
           sumEl.style.display = data.riepilogo ? "block" : "none";
           sumEl.textContent = data.riepilogo || "";
           listEl.innerHTML = renderEventsHtml(data.eventi);
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre orari e palinsesti ufficiali prima della diretta.");
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre orari e canali ufficiali.");
         }
 
-        document.getElementById("res-tv").classList.add("show");
+        lastTvSnapshot = buildReportSnapshot("tv", data);
+        resetSaveButtonState("btn-save-tv", false);
         setStatus("status-tv", "");
-
-        lastTvRaw = buildSportShareText(data, false);
-        lastTvShare = buildSportShareText(data, true);
+        showTvView("result");
       } catch (err) {
         setStatus("status-tv", `⚠️ ${err.message}`, true);
       } finally {
@@ -1314,25 +1967,55 @@
       }
     });
 
-    document.getElementById("btn-copy-tv").addEventListener("click", () => copyText(lastTvRaw));
-    document.getElementById("btn-wa-tv").addEventListener("click", () => shareWhatsApp(lastTvShare));
+    document.getElementById("btn-copy-tv").addEventListener("click", () => {
+      if (lastTvSnapshot) copyText(lastTvSnapshot.rawText);
+    });
+    document.getElementById("btn-wa-tv").addEventListener("click", () => {
+      if (lastTvSnapshot) shareWhatsApp(lastTvSnapshot.waText);
+    });
 
-    // --- TAB 2: CLASSIFICHE & CALENDARI ---
-    let lastStRaw = "";
-    let lastStShare = "";
+    // --- MODALE 3: CLASSIFICHE & TURNO ---
+    let lastStSnapshot = null;
+
+    function showStView(view) {
+      document.getElementById("st-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("st-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-standings").addEventListener("click", () => {
+      renderPrefs();
+      setStatus("status-standings", "");
+      showStView(lastStSnapshot ? "result" : "input");
+      openModal("standings-modal");
+    });
+
+    document.getElementById("btn-clear-st").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastStSnapshot = null;
+        document.getElementById("input-camp-custom").value = "";
+        document.getElementById("st-tbody").innerHTML = "";
+        setStatus("status-standings", "");
+        showStView("input");
+      });
+    });
+
+    document.getElementById("btn-save-st").addEventListener("click", (e) => {
+      saveSnapshotToNotebook(lastStSnapshot, e.currentTarget);
+    });
+
     document.getElementById("btn-cerca-standings").addEventListener("click", async () => {
       const custom = document.getElementById("input-camp-custom").value.trim();
       const saved = document.getElementById("select-camp-saved").value.trim();
       const campionato = custom || saved;
 
       if (!campionato) {
-        setStatus("status-standings", "⚠️ Seleziona un campionato dai preferiti o scrivine uno (es. Serie D - Girone I).", true);
+        setStatus("status-standings", "⚠️ Seleziona o scrivi un campionato o girone.", true);
         return;
       }
 
       const btn = document.getElementById("btn-cerca-standings");
       btn.disabled = true;
-      setStatus("status-standings", `⏳ Recupero classifica e prossimo turno per ${campionato}...`);
+      setStatus("status-standings", `⏳ Carico classifica e turno per ${campionato}...`);
 
       try {
         const data = await callSportEndpoint({
@@ -1341,34 +2024,26 @@
           preferiti: sportPrefs
         });
 
-        const titleEl = document.getElementById("st-res-title");
         const sumEl = document.getElementById("st-res-summary");
         const nextEl = document.getElementById("st-next-turn");
         const tableWrap = document.getElementById("st-table-wrap");
         const tbody = document.getElementById("st-tbody");
         const noticeEl = document.getElementById("st-res-notice");
-
-        titleEl.textContent = "🏆 " + (data.titolo || campionato);
-        nextEl.className = "";
-        nextEl.style.fontWeight = "600";
+        document.getElementById("st-res-title").textContent = "🏆 " + (data.titolo || campionato);
 
         if (data.trovato === false) {
           sumEl.style.display = "none";
           tableWrap.style.display = "none";
           tbody.innerHTML = "";
-          nextEl.style.fontWeight = "400";
           nextEl.innerHTML = renderNotFoundBox(data, campionato);
-          noticeEl.textContent = "🛡️ Classifica aggiornata non disponibile con certezza: il tuo token NON è stato scalato.";
+          noticeEl.textContent = "🛡️ Classifica non confermata: il token NON è stato scalato.";
           showToast("🛡️ 0 Token scalati");
         } else {
           sumEl.style.display = data.riepilogo ? "block" : "none";
           sumEl.textContent = data.riepilogo || "";
-
-          if (data.prossimo_turno) {
-            nextEl.innerHTML = `<div class="event-card" style="font-weight:500;"><strong>📅 Prossimo turno</strong><div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(data.prossimo_turno)}</div></div>`;
-          } else {
-            nextEl.innerHTML = "";
-          }
+          nextEl.innerHTML = data.prossimo_turno
+            ? `<div class="event-card"><strong>📅 Prossimo turno</strong><div style="font-size:13px; white-space:pre-wrap;">${escapeHtml(data.prossimo_turno)}</div></div>`
+            : "";
 
           if (Array.isArray(data.classifica) && data.classifica.length) {
             tbody.innerHTML = data.classifica.map(row => `
@@ -1384,15 +2059,13 @@
             tbody.innerHTML = "";
             tableWrap.style.display = "none";
           }
-
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Per risultati live controlla anche Tuttocampo o Diretta.it.");
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Controlla anche Tuttocampo o Diretta.it.");
         }
 
-        document.getElementById("res-standings").classList.add("show");
+        lastStSnapshot = buildReportSnapshot("standings", data);
+        resetSaveButtonState("btn-save-st", false);
         setStatus("status-standings", "");
-
-        lastStRaw = buildSportShareText(data, false);
-        lastStShare = buildSportShareText(data, true);
+        showStView("result");
       } catch (err) {
         setStatus("status-standings", `⚠️ ${err.message}`, true);
       } finally {
@@ -1400,12 +2073,41 @@
       }
     });
 
-    document.getElementById("btn-copy-st").addEventListener("click", () => copyText(lastStRaw));
-    document.getElementById("btn-wa-st").addEventListener("click", () => shareWhatsApp(lastStShare));
+    document.getElementById("btn-copy-st").addEventListener("click", () => {
+      if (lastStSnapshot) copyText(lastStSnapshot.rawText);
+    });
+    document.getElementById("btn-wa-st").addEventListener("click", () => {
+      if (lastStSnapshot) shareWhatsApp(lastStSnapshot.waText);
+    });
 
-    // --- TAB 3: CERCA EVENTO / PARTITA ---
-    let lastAskRaw = "";
-    let lastAskShare = "";
+    // --- MODALE 4: CERCA EVENTO ---
+    let lastAskSnapshot = null;
+
+    function showAskView(view) {
+      document.getElementById("ask-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("ask-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-ask").addEventListener("click", () => {
+      setStatus("status-ask", "");
+      showAskView(lastAskSnapshot ? "result" : "input");
+      openModal("ask-modal");
+    });
+
+    document.getElementById("btn-clear-ask").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastAskSnapshot = null;
+        document.getElementById("ask-input").value = "";
+        document.getElementById("ask-events-list").innerHTML = "";
+        setStatus("status-ask", "");
+        showAskView("input");
+      });
+    });
+
+    document.getElementById("btn-save-ask").addEventListener("click", (e) => {
+      saveSnapshotToNotebook(lastAskSnapshot, e.currentTarget);
+    });
+
     document.getElementById("btn-cerca-ask").addEventListener("click", async () => {
       const domanda = document.getElementById("ask-input").value.trim();
       if (!domanda) {
@@ -1425,31 +2127,26 @@
           preferiti: sportPrefs
         });
 
-        const titleEl = document.getElementById("ask-res-title");
         const bodyEl = document.getElementById("ask-res-body");
         const listEl = document.getElementById("ask-events-list");
         const noticeEl = document.getElementById("ask-res-notice");
-
-        titleEl.textContent = "🔍 " + (data.titolo || "Risposta Sport");
-        bodyEl.className = "";
-        bodyEl.style.whiteSpace = "pre-wrap";
+        document.getElementById("ask-res-title").textContent = "🔍 " + (data.titolo || "Risposta Sport");
 
         if (data.trovato === false) {
           bodyEl.textContent = "";
           listEl.innerHTML = renderNotFoundBox(data, domanda);
-          noticeEl.textContent = "🛡️ Nessun dato ufficiale confermato trovato: il tuo token NON è stato scalato.";
+          noticeEl.textContent = "🛡️ Nessun dato confermato: il token NON è stato scalato.";
           showToast("🛡️ 0 Token scalati");
         } else {
           bodyEl.textContent = data.riepilogo || "";
           listEl.innerHTML = renderEventsHtml(data.eventi);
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre i palinsesti ufficiali prima dell'inizio.");
+          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre i palinsesti ufficiali.");
         }
 
-        document.getElementById("res-ask").classList.add("show");
+        lastAskSnapshot = buildReportSnapshot("ask", data);
+        resetSaveButtonState("btn-save-ask", false);
         setStatus("status-ask", "");
-
-        lastAskRaw = buildSportShareText(data, false);
-        lastAskShare = buildSportShareText(data, true);
+        showAskView("result");
       } catch (err) {
         setStatus("status-ask", `⚠️ ${err.message}`, true);
       } finally {
@@ -1457,12 +2154,26 @@
       }
     });
 
-    document.getElementById("btn-copy-ask").addEventListener("click", () => copyText(lastAskRaw));
-    document.getElementById("btn-wa-ask").addEventListener("click", () => shareWhatsApp(lastAskShare));
+    document.getElementById("btn-copy-ask").addEventListener("click", () => {
+      if (lastAskSnapshot) copyText(lastAskSnapshot.rawText);
+    });
+    document.getElementById("btn-wa-ask").addEventListener("click", () => {
+      if (lastAskSnapshot) shareWhatsApp(lastAskSnapshot.waText);
+    });
 
-    // Avvio
+    // --- MODALE 5: PRONOSTICI (IN ARRIVO) ---
+    document.getElementById("btn-open-predictions").addEventListener("click", () => {
+      openModal("predictions-modal");
+    });
+
+    // --- INIT ---
     loadPrefs();
-    window.addEventListener("ciavia:cloud-synced", loadPrefs);
+    syncNotebookBadge();
+
+    window.addEventListener("ciavia:cloud-synced", () => {
+      loadPrefs();
+      syncNotebookBadge();
+    });
   </script>
 </body>
 </html>

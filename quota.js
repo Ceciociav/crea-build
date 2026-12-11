@@ -259,7 +259,11 @@
     applyServerQuota(quota) {
       if (quota) saveState({ quota });
     },
-
+    requireAccountForSave() {
+      if (getToken()) return true;
+      showGuestSaveModal();
+      return false;
+    },
     consumeSearch() {
       const q = getCachedQuota();
       const used = Math.min(q.limit, (q.used || 0) + 1);
@@ -865,6 +869,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_dieta_plan_v1",
     "ciavia_dieta_menu_v1",
     "ciavia_sport_prefs_v1",
+    "ciavia_sport_archive_v1",
     "ciavia_scrittura_history_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
@@ -1251,9 +1256,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       backdrop.className = "ciavia-guest-backdrop";
       backdrop.innerHTML = `
         <div class="ciavia-guest-box" role="dialog" aria-modal="true">
-          <h3>🔒 Registrati per salvare</h3>
-          <p>Per poter salvare i tuoi dati (Viaggi, Eventi, Build e Garage) e ritrovarli sempre nel Cloud, devi prima creare un account gratuito.</p>
-          <p style="font-size:13px; opacity:0.8;">⚡ Con l'account gratis passi subito da <strong>3 a 10 ricerche IA</strong> al giorno.</p>
+          <h3>🔒 Salvataggio nel Cloud</h3>
+          <p>Crea un account gratuito per salvare i tuoi dati nel Cloud e avere 10 token al giorno (invece di 3).</p>
+          
           <div class="ciavia-guest-actions">
             <a class="ciavia-guest-btn-primary" href="login.html">🚀 Registrati o Accedi gratis</a>
             <button type="button" class="ciavia-guest-btn-close" id="ciavia-guest-close-btn">Continua come ospite</button>
@@ -1279,7 +1284,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           return;
         }
         showGuestSaveModal();
-        return; // Blocca solo i nuovi salvataggi per gli ospiti
+        return; // Blocca i nuovi salvataggi per gli ospiti e apre l'avviso
       }
       origSetItem.call(this, key, value);
       schedulePush();
