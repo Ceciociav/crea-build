@@ -219,6 +219,10 @@
     });
 
     syncSupporterButtons(q);
+
+    if (typeof window.__ciaviaSyncTesterBtn === "function") {
+      window.__ciaviaSyncTesterBtn();
+    }
   }
 
   async function apiCall(path, { method = "GET", body = null } = {}) {
@@ -1416,6 +1420,17 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         justify-self: start;
         display: inline-flex;
         align-items: center;
+        gap: 6px;
+      }
+      .tool-btn.ciavia-tester-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
+        border-color: #10b981 !important;
+        background: rgba(16, 185, 129, 0.14) !important;
+        color: #10b981 !important;
+        font-size: 16px !important;
       }
       .ciavia-nav-center {
         justify-self: center;
@@ -1702,13 +1717,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         dropdown.appendChild(item);
       }
 
-      if (testerWrap && testerWrap.style.display !== "none") {
-        const item = document.createElement("a");
-        item.href = "tester.html";
-        item.className = "ciavia-menu-item is-tester";
-        item.innerHTML = "<span>🧪</span><span>Area Beta Tester</span>";
-        dropdown.appendChild(item);
-      }
+      
 
       if (installWrap && installBtn && installWrap.style.display && installWrap.style.display !== "none") {
         const item = document.createElement("button");
@@ -1748,6 +1757,25 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     menuWrap.append(menuBtn, dropdown);
     leftSlot.appendChild(menuWrap);
+    const testerHeaderLink = document.createElement("a");
+    testerHeaderLink.id = "ciavia-header-tester-btn";
+    testerHeaderLink.href = "tester.html";
+    testerHeaderLink.className = "tool-btn ciavia-tester-btn";
+    testerHeaderLink.title = "Area Beta Tester";
+    testerHeaderLink.setAttribute("aria-label", "Area Beta Tester");
+    testerHeaderLink.innerHTML = "<span>🧪</span>";
+    testerHeaderLink.style.display = "none";
+    leftSlot.appendChild(testerHeaderLink);
+
+    function syncTesterHeaderBtn() {
+      const u = window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function"
+        ? window.CreaBuildQuota.getUser()
+        : null;
+      const show = Boolean(u && u.is_tester === true) && pageFile !== "tester.html";
+      testerHeaderLink.style.display = show ? "inline-flex" : "none";
+    }
+    window.__ciaviaSyncTesterBtn = syncTesterHeaderBtn;
+    syncTesterHeaderBtn();
 
     // 6. Crea colonna CENTRALE: [🏠 Home] + sotto [☁️ Cloud]
     const centerSlot = document.createElement("div");

@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiavIA — Area Beta Tester</title>
+  <title>Area Beta Tester — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
       --bg: #f6f8fb;
       --card: #ffffff;
-      --surface: #ffffff;
       --surface-soft: #f8fafc;
       --surface-hover: #f1f5f9;
       --border: #e5e9f2;
@@ -28,14 +29,13 @@
       --star-off: #cbd5e1;
       --star-on: #f59e0b;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --radius: 16px;
     }
 
     body.dark-theme {
       --bg: #0f172a;
       --card: #1e293b;
-      --surface: #1e293b;
-      --surface-soft: #263349;
+      --surface-soft: #0f172a;
       --surface-hover: #273549;
       --border: #334155;
       --text: #f1f5f9;
@@ -44,8 +44,8 @@
       --primary-hover: #3b5bfd;
       --primary-soft: rgba(79, 107, 255, 0.18);
       --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.18);
-      --danger-soft: rgba(239, 68, 68, 0.2);
+      --accent-soft: rgba(16, 185, 129, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.22);
       --danger-text: #fca5a5;
       --star-off: #475569;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
@@ -69,10 +69,11 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       padding-bottom: 48px;
     }
 
+    /* TESTATA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
@@ -85,18 +86,21 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand-logo {
       height: 54px;
       width: auto;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
       margin: 0;
       font-size: 21px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
@@ -132,6 +136,7 @@
       border-color: var(--primary);
     }
 
+    /* CARD & SEZIONI */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -165,11 +170,49 @@
       margin-bottom: 10px;
     }
 
+    .form-section {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .form-section.first {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .section-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* STELLE */
     .ratings-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .rating-box {
@@ -179,12 +222,26 @@
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .rating-label {
       font-size: 13.5px;
       font-weight: 700;
+    }
+
+    .rating-value {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
     }
 
     .rating-hint {
@@ -206,14 +263,16 @@
       cursor: pointer;
       color: var(--star-off);
       padding: 2px;
+      touch-action: manipulation;
       transition: transform 0.12s ease, color 0.12s ease;
     }
     .star-btn:hover { transform: scale(1.12); }
     .star-btn.active { color: var(--star-on); }
 
+    /* CAMPI */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -221,15 +280,16 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
+    .field:last-child { margin-bottom: 0; }
 
     .field label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .field select,
@@ -242,18 +302,19 @@
       color: var(--text);
       font-size: 14px;
       font-family: inherit;
+      outline: none;
     }
 
     .field select:focus,
     .field textarea:focus {
-      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
     .checks-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .check-chip {
@@ -264,12 +325,12 @@
       border-radius: 10px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
     }
-
     .check-chip input {
       accent-color: var(--primary);
       width: 15px;
@@ -279,17 +340,20 @@
 
     .btn-primary {
       width: 100%;
+      margin-top: 16px;
       padding: 13px 16px;
       border: none;
       border-radius: 12px;
       background: var(--primary);
       color: #ffffff;
+      font-family: inherit;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.15s ease;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
@@ -329,7 +393,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 640px) {
-      body { padding: 14px 14px 32px; }
+      body { padding: 14px 12px 32px; }
       .ratings-grid, .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
@@ -341,7 +405,7 @@
         <img class="brand-logo" src="Assets/logo.webp" alt="CiavIA" />
         <div class="brand-text">
           <h1>🧪 Area Beta Tester</h1>
-          <p class="brand-tagline">Valuta CiavIA e aiutaci a renderla più semplice, veloce e utile.</p>
+          <p class="brand-tagline">Aiutaci a rendere CiavIA più chiara, veloce e utile.</p>
         </div>
       </div>
 
@@ -349,6 +413,10 @@
         <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
           <span id="theme-icon">🌙</span>
         </button>
+        <a class="tool-btn" href="login.html" aria-label="Profilo">
+          <span>👤</span>
+          <span data-profile-label style="display: none;">Accedi</span>
+        </a>
         <a class="tool-btn" href="index.html" aria-label="Home">🏠</a>
       </div>
     </header>
@@ -358,7 +426,7 @@
       <p style="margin:0; color:var(--muted);">⏳ Verifica accesso Beta Tester in corso...</p>
     </section>
 
-    <!-- ACCESSO NEGATO (NON TESTER O NON LOGGATO) -->
+    <!-- ACCESSO NEGATO -->
     <section class="card hidden" id="box-denied">
       <h2 class="card-title">🔒 Area riservata ai Beta Tester</h2>
       <p class="card-sub" id="denied-msg">
@@ -373,99 +441,133 @@
     <!-- FORM FEEDBACK TESTER -->
     <form class="card hidden" id="tester-form">
       <div class="badge-tester" id="tester-greeting">🧪 Beta Tester abilitato</div>
-      <h2 class="card-title">Come ti stai trovando con CiavIA?</h2>
-      <p class="card-sub">Ci vuole 1 minuto. Puoi inviare un nuovo feedback ogni volta che provi una sezione o hai un'idea.</p>
+      <h2 class="card-title">Scheda di valutazione rapida</h2>
+      <p class="card-sub">Richiede circa 1 minuto. Puoi inviare un nuovo report ogni volta che provi una sezione o trovi qualcosa da migliorare.</p>
 
-      <div class="ratings-grid">
-        <div class="rating-box" data-rating-field="voto_semplicita">
-          <div class="rating-label">🧭 Semplicità d'uso</div>
-          <div class="rating-hint">Si capisce subito cosa fare?</div>
-          <div class="stars" role="radiogroup" aria-label="Semplicità d'uso"></div>
+      <!-- SEZIONE 1 -->
+      <div class="form-section first">
+        <div class="section-head">
+          <span class="section-num">1</span>
+          <h3>Valutazione generale</h3>
         </div>
 
-        <div class="rating-box" data-rating-field="voto_velocita">
-          <div class="rating-label">⚡ Velocità</div>
-          <div class="rating-hint">Tempi di risposta accettabili?</div>
-          <div class="stars" role="radiogroup" aria-label="Velocità"></div>
-        </div>
+        <div class="ratings-grid">
+          <div class="rating-box" data-rating-field="voto_semplicita">
+            <div class="rating-top">
+              <span class="rating-label">🧭 Semplicità d'uso</span>
+              <span class="rating-value" data-rating-label></span>
+            </div>
+            <div class="rating-hint">Si capisce subito cosa fare?</div>
+            <div class="stars" role="radiogroup" aria-label="Semplicità d'uso"></div>
+          </div>
 
-        <div class="rating-box" data-rating-field="voto_utilita">
-          <div class="rating-label">🎯 Utilità reale</div>
-          <div class="rating-hint">La useresti nella vita di tutti i giorni?</div>
-          <div class="stars" role="radiogroup" aria-label="Utilità reale"></div>
-        </div>
+          <div class="rating-box" data-rating-field="voto_velocita">
+            <div class="rating-top">
+              <span class="rating-label">⚡ Velocità</span>
+              <span class="rating-value" data-rating-label></span>
+            </div>
+            <div class="rating-hint">Tempi di risposta soddisfacenti?</div>
+            <div class="stars" role="radiogroup" aria-label="Velocità"></div>
+          </div>
 
-        <div class="rating-box" data-rating-field="voto_grafica">
-          <div class="rating-label">🎨 Grafica e leggibilità</div>
-          <div class="rating-hint">Comoda soprattutto da smartphone?</div>
-          <div class="stars" role="radiogroup" aria-label="Grafica e leggibilità"></div>
+          <div class="rating-box" data-rating-field="voto_utilita">
+            <div class="rating-top">
+              <span class="rating-label">🎯 Utilità reale</span>
+              <span class="rating-value" data-rating-label></span>
+            </div>
+            <div class="rating-hint">La useresti nella vita quotidiana?</div>
+            <div class="stars" role="radiogroup" aria-label="Utilità reale"></div>
+          </div>
+
+          <div class="rating-box" data-rating-field="voto_grafica">
+            <div class="rating-top">
+              <span class="rating-label">🎨 Grafica e leggibilità</span>
+              <span class="rating-value" data-rating-label></span>
+            </div>
+            <div class="rating-hint">Comoda soprattutto da smartphone?</div>
+            <div class="stars" role="radiogroup" aria-label="Grafica e leggibilità"></div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2">
+      <!-- SEZIONE 2 -->
+      <div class="form-section">
+        <div class="section-head">
+          <span class="section-num">2</span>
+          <h3>Moduli e usabilità</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="modulo_preferito">Modulo più utile</label>
+            <select id="modulo_preferito">
+              <option value="">-- Seleziona --</option>
+              <option value="sport">⚽ Sport & Guida TV</option>
+              <option value="viaggi">✈️ Viaggi & Trasporti</option>
+              <option value="dieta">🥗 Alimentazione & Dieta</option>
+              <option value="ricambi">🏍️ Ricambi Auto & Moto</option>
+              <option value="eventi">🎭 Eventi & Locali</option>
+              <option value="scrittura">✍️ Scrittura Testi</option>
+              <option value="build">🛠️ Crea Build PC</option>
+              <option value="ia">🤖 IA Generica</option>
+              <option value="giochi">🎮 Cerca Giochi</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="modulo_meno_utile">Modulo da migliorare di più</label>
+            <select id="modulo_meno_utile">
+              <option value="">-- Seleziona --</option>
+              <option value="nessuno">Nessuno in particolare</option>
+              <option value="sport">⚽ Sport & Guida TV</option>
+              <option value="viaggi">✈️ Viaggi & Trasporti</option>
+              <option value="dieta">🥗 Alimentazione & Dieta</option>
+              <option value="ricambi">🏍️ Ricambi Auto & Moto</option>
+              <option value="eventi">🎭 Eventi & Locali</option>
+              <option value="scrittura">✍️ Scrittura Testi</option>
+              <option value="build">🛠️ Crea Build PC</option>
+              <option value="ia">🤖 IA Generica</option>
+              <option value="giochi">🎮 Cerca Giochi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label>Dove servirebbe più chiarezza o una mini-guida? (opzionale)</label>
+          <div class="checks-wrap" id="tutorial-checks">
+            <label class="check-chip"><input type="checkbox" value="home" /> Home</label>
+            <label class="check-chip"><input type="checkbox" value="sport" /> Sport</label>
+            <label class="check-chip"><input type="checkbox" value="viaggi" /> Viaggi</label>
+            <label class="check-chip"><input type="checkbox" value="dieta" /> Dieta</label>
+            <label class="check-chip"><input type="checkbox" value="ricambi" /> Ricambi</label>
+            <label class="check-chip"><input type="checkbox" value="eventi" /> Eventi</label>
+            <label class="check-chip"><input type="checkbox" value="scrittura" /> Scrittura</label>
+            <label class="check-chip"><input type="checkbox" value="build" /> Build PC</label>
+            <label class="check-chip"><input type="checkbox" value="cloud" /> Salvataggi Cloud</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEZIONE 3 -->
+      <div class="form-section">
+        <div class="section-head">
+          <span class="section-num">3</span>
+          <h3>Segnalazioni e proposte</h3>
+        </div>
+
         <div class="field">
-          <label for="modulo_preferito">Modulo che usi di più</label>
-          <select id="modulo_preferito">
-            <option value="">-- Seleziona --</option>
-            <option value="dieta">🥗 Dieta & Spesa</option>
-            <option value="ricambi">🔧 Ricambi Auto & Moto</option>
-            <option value="viaggi">✈️ Viaggi & Trasporti</option>
-            <option value="eventi">🎭 Eventi & Locali</option>
-            <option value="build">🖥️ Build & Upgrade PC</option>
-            <option value="scrittura">✍️ Assistente Scrittura</option>
-            <option value="ia">💬 Chat IA</option>
-            <option value="giochi">🎮 Catalogo Giochi</option>
-          </select>
+          <label for="cosa_ha_bloccato">Bug, errori o punti poco chiari (opzionale)</label>
+          <textarea id="cosa_ha_bloccato" rows="3" maxlength="1200" placeholder="Es. Un pulsante poco chiaro, un errore su un modulo specifico, un problema da smartphone..."></textarea>
         </div>
 
         <div class="field">
-          <label for="modulo_meno_utile">Modulo meno utile per te</label>
-          <select id="modulo_meno_utile">
-            <option value="">-- Seleziona --</option>
-            <option value="nessuno">Nessuno in particolare</option>
-            <option value="dieta">🥗 Dieta & Spesa</option>
-            <option value="ricambi">🔧 Ricambi Auto & Moto</option>
-            <option value="viaggi">✈️ Viaggi & Trasporti</option>
-            <option value="eventi">🎭 Eventi & Locali</option>
-            <option value="build">🖥️ Build & Upgrade PC</option>
-            <option value="scrittura">✍️ Assistente Scrittura</option>
-            <option value="ia">💬 Chat IA</option>
-            <option value="giochi">🎮 Catalogo Giochi</option>
-          </select>
+          <label for="idee_nuove">Nuove funzioni o miglioramenti che vorresti vedere (opzionale)</label>
+          <textarea id="idee_nuove" rows="3" maxlength="1200" placeholder="Suggerisci migliorie sui moduli esistenti o nuove funzioni utili..."></textarea>
         </div>
-      </div>
-
-      <div class="field">
-        <label>Dove servirebbe un mini-tutorial o un esempio guidato? (opzionale)</label>
-        <div class="checks-wrap" id="tutorial-checks">
-          <label class="check-chip"><input type="checkbox" value="home" /> Home / Personalizzazione</label>
-          <label class="check-chip"><input type="checkbox" value="dieta" /> Dieta</label>
-          <label class="check-chip"><input type="checkbox" value="ricambi" /> Ricambi</label>
-          <label class="check-chip"><input type="checkbox" value="viaggi" /> Viaggi</label>
-          <label class="check-chip"><input type="checkbox" value="eventi" /> Eventi</label>
-          <label class="check-chip"><input type="checkbox" value="build" /> Build PC</label>
-          <label class="check-chip"><input type="checkbox" value="scrittura" /> Scrittura</label>
-          <label class="check-chip"><input type="checkbox" value="cloud" /> Salvataggi Cloud</label>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="cosa_ha_bloccato">Cosa ti ha dato fastidio, rallentato o bloccato? (opzionale)</label>
-        <textarea id="cosa_ha_bloccato" rows="3" maxlength="1200" placeholder="Es. Un pulsante poco chiaro, una risposta lenta, un errore..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="idee_nuove">Che funzione nuova o miglioramento vorresti vedere? (opzionale)</label>
-        <textarea id="idee_nuove" rows="3" maxlength="1200" placeholder="Proponi pure nuove idee o migliorie sui moduli esistenti..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="motivo_supporter">Cosa ti farebbe venire voglia di supportare il progetto (es. 1-5 €)? (opzionale)</label>
-        <textarea id="motivo_supporter" rows="2" maxlength="800" placeholder="Es. Più funzioni in un modulo specifico, nessuna pubblicità, supporto al progetto..."></textarea>
       </div>
 
       <button type="submit" class="btn-primary" id="btn-submit">
-        🚀 Invia Feedback Beta Tester
+        🚀 Invia Feedback
       </button>
 
       <div class="status-box" id="status-box"></div>
@@ -476,6 +578,7 @@
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+    const RATING_TEXT = { 1: "1/5 • Da rivedere", 2: "2/5 • Migliorabile", 3: "3/5 • Discreta", 4: "4/5 • Buona", 5: "5/5 • Ottima" };
 
     // Tema
     const themeBtn = document.getElementById("btn-theme");
@@ -491,7 +594,7 @@
       applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
     });
 
-    // Gestione stelle 1-5
+    // Stelle 1-5 con etichetta dinamica
     const ratings = {
       voto_semplicita: 0,
       voto_velocita: 0,
@@ -502,6 +605,7 @@
     document.querySelectorAll("[data-rating-field]").forEach(box => {
       const field = box.dataset.ratingField;
       const starsWrap = box.querySelector(".stars");
+      const valLabel = box.querySelector("[data-rating-label]");
       for (let i = 1; i <= 5; i++) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -510,6 +614,7 @@
         btn.setAttribute("aria-label", `${i} su 5`);
         btn.addEventListener("click", () => {
           ratings[field] = i;
+          if (valLabel) valLabel.textContent = RATING_TEXT[i] || "";
           starsWrap.querySelectorAll(".star-btn").forEach((s, idx) => {
             s.classList.toggle("active", idx < i);
           });
@@ -599,7 +704,6 @@
             servono_tutorial: servonoTutorial,
             cosa_ha_bloccato: document.getElementById("cosa_ha_bloccato").value.trim(),
             idee_nuove: document.getElementById("idee_nuove").value.trim(),
-            motivo_supporter: document.getElementById("motivo_supporter").value.trim(),
             dispositivo
           })
         });
@@ -613,6 +717,7 @@
         e.target.reset();
         Object.keys(ratings).forEach(k => { ratings[k] = 0; });
         document.querySelectorAll(".star-btn").forEach(s => s.classList.remove("active"));
+        document.querySelectorAll("[data-rating-label]").forEach(el => { el.textContent = ""; });
       } catch (err) {
         showStatus("⚠️ " + err.message, true);
       } finally {

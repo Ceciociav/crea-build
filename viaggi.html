@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIAGGI & TRASPORTI — CiavIA</title>
+  <title>Viaggi & Trasporti — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -30,7 +30,10 @@
       --amber-text: #b45309;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     body.dark-theme {
@@ -53,63 +56,76 @@
       --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 18px 16px max(32px, env(safe-area-inset-bottom));
+      padding: 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      padding-bottom: 40px;
     }
 
-    /* TESTATA COMPATTA */
+    /* TESTATA COMPATTA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .brand-inline {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .brand-logo {
-      height: 50px;
+      height: 62px;
       width: auto;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
     .brand-text h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .brand-text p {
-      margin: 2px 0 0;
-      font-size: 12.5px;
+    .brand-tagline {
+      margin: 0;
       color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
     }
 
     .top-controls {
@@ -218,88 +234,165 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* TAB A PILLOLE */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    /* 1. RIQUADRO RETTANGOLARE IN ALTO: DIARIO VIAGGI */
+    .diary-tile {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
+      border-radius: 18px;
+      padding: 15px 18px;
       box-shadow: var(--shadow);
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    /* CARD & FORM */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
+    .diary-tile:hover,
+    .diary-tile:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
     }
 
-    .badge {
+    .diary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .tone-diary { background: var(--amber-soft); }
+    .tone-trips { background: var(--primary-soft); }
+    .tone-ferries { background: var(--sky-soft); }
+
+    .diary-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .diary-text strong {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .diary-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .diary-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .diary-pill.has-items {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    /* 2. DUE RIQUADRI QUADRATI: VIAGGI & TRASPORTI CITTÀ + TRAGHETTI */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .square-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 152px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .square-tile:hover,
+    .square-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+    .square-tile:active { transform: scale(0.985); }
+
+    .square-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .square-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--surface-hover);
       color: var(--muted);
       white-space: nowrap;
     }
+    .square-tag.mix {
+      background: var(--sky-soft);
+      color: var(--sky-text);
+    }
 
-    .badge.free { background: var(--green-soft); color: var(--green-text); }
-    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber-text); }
+    .square-body h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
 
+    .square-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* FORM & ELEMENTI INTERNI ALLE MODALI */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,14 +405,14 @@
       gap: 5px;
     }
 
-    .field.full {
-      grid-column: 1 / -1;
-    }
+    .field.full { grid-column: 1 / -1; }
 
     .field label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .field input,
@@ -338,34 +431,71 @@
     .field input:focus,
     .field select:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
       width: 100%;
-      padding: 11px 16px;
-      border-radius: 11px;
+      padding: 12px 16px;
       border: none;
+      border-radius: 11px;
       background: var(--primary);
       color: #ffffff;
       font-family: inherit;
       font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
     }
 
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      align-items: center;
     }
 
     .chip-btn {
@@ -379,55 +509,62 @@
       color: var(--text);
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
     }
-
     .chip-btn:hover {
       background: var(--surface-hover);
       border-color: var(--primary);
     }
-
-    .chip-btn.wa {
-      background: var(--green-soft);
-      color: var(--green-text);
-      border-color: transparent;
+    .chip-btn.save-note {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-text);
     }
-
+    .chip-btn.save-note.saved {
+      background: var(--green-soft);
+      border-color: transparent;
+      color: var(--green-text);
+      cursor: default;
+    }
+    .chip-btn.wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-bg);
+      color: #ffffff;
+    }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
     .chip-btn.danger {
       background: var(--danger-soft);
       color: var(--danger-text);
       border-color: transparent;
     }
 
-    /* COLLAPSIBLE FORM SUMMARY */
-    .collapsed-bar {
-      display: none;
+    .badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 13px;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
     }
+    .badge.free { background: var(--green-soft); color: var(--green-text); }
+    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
 
-    .collapsed-bar.show { display: flex; }
-
-    /* RISULTATI */
     .status-box {
       display: none;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
     }
-
     .status-box.show { display: block; }
     .status-box.error {
       background: var(--danger-soft);
@@ -435,27 +572,19 @@
       border-color: transparent;
     }
 
-    .result-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .option-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px;
+      border-radius: 12px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
-
     .option-card.best {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
-
     .option-top {
       display: flex;
       align-items: center;
@@ -463,43 +592,72 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .option-meta {
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.45;
     }
-
     .info-list {
-      margin: 6px 0 0;
+      margin: 0;
       padding-left: 18px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       line-height: 1.5;
     }
 
-    /* TRAGHETTI & CALCOLATORE */
     .ferry-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
     }
-
     .ferry-item {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
-
-    .ferry-item strong { font-size: 14px; }
+    .ferry-item strong { font-size: 13.5px; }
     .ferry-item span { font-size: 12px; color: var(--muted); }
 
+    /* TABELLA ORARI TRAGHETTI */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    th {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .disclaimer-note {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
     .calc-result {
-      margin-top: 12px;
       padding: 12px;
       border-radius: 12px;
       background: var(--primary-soft);
@@ -508,16 +666,123 @@
       gap: 10px;
       text-align: center;
     }
-
     .calc-result strong {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--primary);
     }
-
     .calc-result span {
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .section-divider {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-subhead {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* FINESTRE MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 430px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .toast {
@@ -527,27 +792,36 @@
       transform: translateX(-50%);
       background: var(--text);
       color: var(--card);
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 9999;
+      z-index: 10100;
     }
-
     .toast.show { opacity: 1; }
 
-    @media (max-width: 640px) {
-      .form-grid,
-      .ferry-grid {
-        grid-template-columns: 1fr;
-      }
-      .tab-btn {
-        font-size: 12px;
-        padding: 9px 4px;
-      }
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .diary-tile { padding: 14px; }
+      .squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+      .square-body h2 { font-size: 15px; }
+      .square-body p { font-size: 12px; }
+      .form-grid, .ferry-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -557,8 +831,8 @@
       <div class="brand-inline">
         <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="CiavIA Viaggi" />
         <div class="brand-text">
-          <h1>Viaggi & Trasporti</h1>
-          <p>Tratte, trasporti in città, traghetti e strumenti offline.</p>
+          <h1>✈️ Viaggi & Trasporti</h1>
+          <p class="brand-tagline">Tratte, trasporti in città, traghetti e Diario in Cloud.</p>
         </div>
       </div>
 
@@ -595,220 +869,372 @@
       </div>
     </header>
 
-    <nav class="tabs-bar" aria-label="Modalità Viaggi e Trasporti">
-      <button class="tab-btn active" type="button" data-tab="viaggio">✈️ Viaggi</button>
-      <button class="tab-btn" type="button" data-tab="trasporti">🚇 Trasporti Città</button>
-      <button class="tab-btn" type="button" data-tab="rapidi">⚡ Rapidi (0 Token)</button>
-    </nav>
+    <!-- 1. RIQUADRO RETTANGOLARE IN ALTO: DIARIO VIAGGI -->
+    <button type="button" class="diary-tile" id="btn-open-diary">
+      <span class="diary-left">
+        <span class="tile-icon tone-diary" aria-hidden="true">📒</span>
+        <span class="diary-text">
+          <strong>Diario Viaggi</strong>
+          <span>Report salvati, orari traghetti, link biglietti (0 tk) e calcolatore auto.</span>
+        </span>
+      </span>
+      <span class="diary-pill" id="diary-count-pill">0 salvati</span>
+    </button>
 
-    <!-- ===================== TAB 1: VIAGGI ===================== -->
-    <section class="tab-panel active" id="panel-viaggio">
-      <div class="collapsed-bar" id="viaggio-collapsed">
-        <span id="viaggio-collapsed-text">Ricerca completata</span>
-        <button class="chip-btn" type="button" id="btn-reopen-viaggio">✏️ Modifica</button>
+    <!-- 2. DUE RIQUADRI QUADRATI: VIAGGI & TRASPORTI CITTÀ + TRAGHETTI -->
+    <section class="squares-grid" aria-label="Strumenti di viaggio">
+      <button type="button" class="square-tile" id="btn-open-trips">
+        <div class="square-head">
+          <span class="tile-icon tone-trips" aria-hidden="true">✈️</span>
+          <span class="square-tag">1 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Viaggi</h2>
+          <p>Tratte, tempi, costi e alternative.</p>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-ferries-city">
+        <div class="square-head">
+          <span class="tile-icon tone-ferries" aria-hidden="true">⛴️</span>
+          <span class="square-tag mix">Città + Stretto</span>
+        </div>
+        <div class="square-body">
+          <h2>Trasporti Città & Traghetti</h2>
+          <p>Metro, bus, taxi e orari traghetti.</p>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <!-- MODALE 1: VIAGGI (RICERCA + RISULTATO) -->
+  <div class="modal-backdrop" id="trips-modal" role="dialog" aria-modal="true" aria-labelledby="trips-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="trips-modal-title">✈️ Pianifica Viaggio</h3>
+        <button type="button" class="btn-secondary" data-close-modal="trips-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div id="trips-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Confronta mezzi, tempi medi e fasce di prezzo per la tua tratta.</p>
+          <form id="form-viaggio" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="v-partenza">Partenza</label>
+                <input id="v-partenza" type="text" placeholder="Es. Reggio Calabria" required />
+              </div>
+              <div class="field">
+                <label for="v-destinazione">Destinazione</label>
+                <input id="v-destinazione" type="text" placeholder="Es. Roma, Milano, Palermo..." required />
+              </div>
+              <div class="field">
+                <label for="v-data">Data (opzionale)</label>
+                <input id="v-data" type="date" />
+              </div>
+              <div class="field">
+                <label for="v-mezzo">Mezzo preferito</label>
+                <select id="v-mezzo">
+                  <option value="Trova il migliore e confronta alternative">Trova il migliore</option>
+                  <option value="Treno">🚆 Treno</option>
+                  <option value="Aereo">✈️ Aereo</option>
+                  <option value="Bus">🚌 Bus</option>
+                  <option value="Auto">🚗 Auto</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative (1 token)</button>
+          </form>
+          <div id="status-viaggio" class="status-box"></div>
+        </div>
+
+        <div id="trips-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="trips-res-title" style="font-size:15px;">✈️ Risultati viaggio</strong>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="chip-btn save-note" id="btn-save-viaggio">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-viaggio">🧹 Pulisci</button>
+              <button type="button" class="chip-btn" id="btn-copy-viaggio">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-wa-viaggio">💬 WhatsApp</button>
+            </div>
+          </div>
+          <div id="result-viaggio" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: TRASPORTI CITTÀ & TRAGHETTI -->
+  <div class="modal-backdrop" id="city-ferry-modal" role="dialog" aria-modal="true" aria-labelledby="city-ferry-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="city-ferry-title">⛴️ Trasporti Città & Traghetti</h3>
+        <button type="button" class="btn-secondary" data-close-modal="city-ferry-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <!-- RICERCA TRASPORTI CITTÀ (1 TOKEN) -->
+        <div id="city-input-view" style="display:flex; flex-direction:column; gap:10px;">
+          <p class="modal-intro">Cerca metro, bus comunali, collegamenti aeroporto e taxi per una città.</p>
+          <form id="form-trasporti" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="t-citta">Città</label>
+                <input id="t-citta" type="text" placeholder="Es. Roma, Milano, Napoli..." required />
+              </div>
+              <div class="field">
+                <label for="t-focus">Cosa ti serve</label>
+                <select id="t-focus">
+                  <option value="tutto">Tutto (Metro/Bus, Aeroporto, Taxi)</option>
+                  <option value="metro_bus">Solo Metro & Bus comunali</option>
+                  <option value="aeroporto">Solo Aeroporto ↔ Centro</option>
+                  <option value="taxi">Solo Contatti Taxi & App</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="btn-submit-trasporti">🚇 Trova trasporti città (1 token)</button>
+          </form>
+          <div id="status-trasporti" class="status-box"></div>
+        </div>
+
+        <!-- RISULTATO TRASPORTI CITTÀ -->
+        <div id="city-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="city-res-title" style="font-size:15px;">🚇 Trasporti città</strong>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="chip-btn save-note" id="btn-save-tr">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-tr">🧹 Pulisci</button>
+              <button type="button" class="chip-btn" id="btn-copy-tr">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-wa-tr">💬 WhatsApp</button>
+            </div>
+          </div>
+          <div id="result-trasporti" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- REPORT ORARI TRAGHETTI (1 TOKEN) -->
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">🕒 Report Orari Traghetti</h4>
+            <span class="badge sky">1 token</span>
+          </div>
+
+          <div id="ferry-input-view" style="display:flex; flex-direction:column; gap:10px;">
+            <p class="modal-intro">Genera la tabella orari con data di aggiornamento da salvare nel Diario Viaggi.</p>
+            <form id="form-ferries" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-compagnia">Compagnia</label>
+                  <select id="f-compagnia">
+                    <option value="Liberty Lines">Liberty Lines (Aliscafi)</option>
+                    <option value="BluJet">BluJet (FS Passeggeri)</option>
+                    <option value="Caronte & Tourist">Caronte & Tourist (Auto/Moto)</option>
+                    <option value="Bluferries">Bluferries (FS Auto/Moto)</option>
+                    <option value="">Altra compagnia (scrivi sotto)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-giorno">Giorno / Fascia</label>
+                  <select id="f-giorno">
+                    <option value="Oggi / Feriali">Oggi / Feriali</option>
+                    <option value="Weekend / Festivi">Weekend / Festivi</option>
+                    <option value="Tutta la settimana">Tutta la settimana</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="f-tratta">Tratta (es. Reggio Calabria - Messina)</label>
+                  <input id="f-tratta" type="text" value="Reggio Calabria - Messina" placeholder="Es. Villa San Giovanni - Messina" />
+                </div>
+              </div>
+              <button class="btn-primary" type="submit" id="btn-submit-ferries">🕒 Genera tabella orari (1 token)</button>
+            </form>
+            <div id="status-ferries" class="status-box"></div>
+          </div>
+
+          <div id="ferry-result-view" style="display:none; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong id="ferry-res-title" style="font-size:14.5px; display:block;">🕒 Orari Traghetti</strong>
+                <span id="ferry-res-updated" style="font-size:11.5px; color:var(--muted);"></span>
+              </div>
+              <div class="btn-row" style="margin-top:0;">
+                <button type="button" class="chip-btn save-note" id="btn-save-ferries">⭐ Salva</button>
+                <button type="button" class="btn-secondary" id="btn-clear-ferries">🧹 Pulisci</button>
+                <button type="button" class="chip-btn" id="btn-copy-ferries">📋 Copia</button>
+                <button type="button" class="chip-btn wa" id="btn-wa-ferries">💬 WhatsApp</button>
+              </div>
+            </div>
+            <div id="result-ferries" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- RADAR INTORNO A ME (0 TOKEN) -->
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">📍 Radar intorno a me</h4>
+            <span class="badge free">0 token</span>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="chip-btn" href="https://www.google.com/maps/search/fermata+bus+metro+vicino+a+me" target="_blank" rel="noopener noreferrer">🚇 Bus / Metro</a>
+            <a class="chip-btn" href="https://www.google.com/maps/search/stazione+ferroviaria+vicino+a+me" target="_blank" rel="noopener noreferrer">🚆 Stazione</a>
+            <a class="chip-btn" href="https://www.google.com/maps/search/parcheggio+taxi+vicino+a+me" target="_blank" rel="noopener noreferrer">🚕 Taxi</a>
+          </div>
+        </div>
+
+        <!-- LINK DIRETTI TRAGHETTI STRETTO (0 TOKEN) -->
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">⛴️ Link ufficiali Stretto (Reggio ↔ Messina)</h4>
+            <span class="badge free">0 token</span>
+          </div>
+          <div class="ferry-grid">
+            <div class="ferry-item">
+              <strong>Liberty Lines</strong>
+              <span>Aliscafi passeggeri • RC ↔ ME</span>
+              <div class="btn-row" style="margin-top:4px;">
+                <a class="chip-btn" href="https://www.libertylines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                <a class="chip-btn" href="https://www.google.com/maps/search/Porto+di+Reggio+Calabria+Aliscafi" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+              </div>
+            </div>
+            <div class="ferry-item">
+              <strong>BluJet (FS)</strong>
+              <span>Navi veloci • Villa S.G. ↔ ME</span>
+              <div class="btn-row" style="margin-top:4px;">
+                <a class="chip-btn" href="https://www.blujetlines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+BluJet+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+              </div>
+            </div>
+            <div class="ferry-item">
+              <strong>Caronte & Tourist</strong>
+              <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
+              <div class="btn-row" style="margin-top:4px;">
+                <a class="chip-btn" href="https://carontetourist.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Caronte+Tourist+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+              </div>
+            </div>
+            <div class="ferry-item">
+              <strong>Bluferries (FS)</strong>
+              <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
+              <div class="btn-row" style="margin-top:4px;">
+                <a class="chip-btn" href="https://www.bluferries.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Bluferries+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:2px;">
+            <button class="chip-btn wa" type="button" id="btn-share-stretto">💬 Condividi link Stretto</button>
+            <a class="chip-btn" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener noreferrer">⚠️ Scioperi MIT</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: DIARIO VIAGGI (REPORT SALVATI + LINK RAPIDI + CALCOLATORE AUTO) -->
+  <div class="modal-backdrop" id="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="diary-modal-title">📒 Diario Viaggi</h3>
+        <button type="button" class="btn-secondary" data-close-modal="diary-modal">✕ Chiudi</button>
       </div>
 
-      <form class="card" id="form-viaggio">
-        <div class="card-header">
-          <h2 class="card-title">Pianifica tratta & alternative</h2>
-          <span class="badge sky">1 Token IA</span>
-        </div>
+      <div class="modal-body" id="diary-list-view">
+        <p class="modal-intro">I report salvati restano qui finché non decidi di eliminarli singolarmente.</p>
+        <div id="diary-list" style="display:flex; flex-direction:column; gap:8px;"></div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="v-partenza">Partenza</label>
-            <input id="v-partenza" type="text" placeholder="Es. Reggio Calabria" required />
+        <!-- LINK RAPIDI BIGLIETTI (0 TOKEN) -->
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">🎫 Portali biglietti rapidi</h4>
+            <span class="badge free">0 token</span>
           </div>
-          <div class="field">
-            <label for="v-destinazione">Destinazione</label>
-            <input id="v-destinazione" type="text" placeholder="Es. Roma, Milano, Palermo..." required />
-          </div>
-          <div class="field">
-            <label for="v-data">Data (opzionale)</label>
-            <input id="v-data" type="date" />
-          </div>
-          <div class="field">
-            <label for="v-mezzo">Mezzo preferito</label>
-            <select id="v-mezzo">
-              <option value="Trova il migliore e confronta alternative">Trova il migliore</option>
-              <option value="Treno">🚆 Treno</option>
-              <option value="Aereo">✈️ Aereo</option>
-              <option value="Bus">🚌 Bus</option>
-              <option value="Auto">🚗 Auto</option>
-            </select>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="chip-btn" href="https://www.trenitalia.com" target="_blank" rel="noopener noreferrer">🚆 Trenitalia</a>
+            <a class="chip-btn" href="https://www.italotreno.com" target="_blank" rel="noopener noreferrer">🚄 Italo</a>
+            <a class="chip-btn" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">✈️ Google Flights</a>
+            <a class="chip-btn" href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer">🚌 FlixBus</a>
           </div>
         </div>
 
-        <div style="margin-top: 12px;">
-          <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative</button>
+        <!-- CALCOLATORE COSTO AUTO (0 TOKEN) -->
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">🚗 Calcolatore costo viaggio in auto</h4>
+            <span class="badge free">0 token</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-km">Distanza totale (km)</label>
+              <input id="c-km" type="number" min="1" step="1" value="300" />
+            </div>
+            <div class="field">
+              <label for="c-kml">Consumo medio (km/l)</label>
+              <input id="c-kml" type="number" min="1" step="0.5" value="16" />
+            </div>
+            <div class="field">
+              <label for="c-prezzo">Prezzo carburante (€/l)</label>
+              <input id="c-prezzo" type="number" min="0.1" step="0.01" value="1.80" />
+            </div>
+            <div class="field">
+              <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
+              <input id="c-pedaggi" type="number" min="0" step="1" value="0" />
+            </div>
+            <div class="field full">
+              <label for="c-persone">Numero persone in auto</label>
+              <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
+            </div>
+          </div>
+          <div class="calc-result">
+            <div>
+              <strong id="calc-totale">33,75 €</strong>
+              <span>Costo totale stimato</span>
+            </div>
+            <div>
+              <strong id="calc-testa">33,75 €</strong>
+              <span>Quota a testa</span>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="btn-row" aria-label="Portali biglietti a 0 token">
-          <a class="chip-btn" href="https://www.trenitalia.com" target="_blank" rel="noopener noreferrer">🚆 Trenitalia</a>
-          <a class="chip-btn" href="https://www.italotreno.com" target="_blank" rel="noopener noreferrer">🚄 Italo</a>
-          <a class="chip-btn" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">✈️ Google Flights</a>
-          <a class="chip-btn" href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer">🚌 FlixBus</a>
+      <!-- DETTAGLIO REPORT SALVATO -->
+      <div class="modal-body" id="diary-detail-view" style="display:none;">
+        <div>
+          <button type="button" class="btn-secondary" id="btn-diary-back">← Torna al Diario</button>
         </div>
-      </form>
+        <strong id="diary-detail-title" style="font-size:15.5px;"></strong>
+        <div id="diary-detail-meta" style="font-size:12px; color:var(--muted);"></div>
+        <div id="diary-detail-rendered" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
 
-      <div class="status-box" id="status-viaggio"></div>
-      <div class="result-stack" id="result-viaggio"></div>
-    </section>
-
-    <!-- ===================== TAB 2: TRASPORTI CITTÀ ===================== -->
-    <section class="tab-panel" id="panel-trasporti">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📍 Radar intorno a me</h2>
-          <span class="badge free">0 Token • Maps</span>
-        </div>
+      <div class="modal-footer" id="diary-detail-footer" style="display:none;">
         <div class="btn-row" style="margin-top:0;">
-          <a class="chip-btn" href="https://www.google.com/maps/search/fermata+bus+metro+vicino+a+me" target="_blank" rel="noopener noreferrer">🚇 Fermate Bus / Metro</a>
-          <a class="chip-btn" href="https://www.google.com/maps/search/stazione+ferroviaria+vicino+a+me" target="_blank" rel="noopener noreferrer">🚆 Stazione vicina</a>
-          <a class="chip-btn" href="https://www.google.com/maps/search/parcheggio+taxi+vicino+a+me" target="_blank" rel="noopener noreferrer">🚕 Parcheggio Taxi</a>
+          <button type="button" class="chip-btn" id="btn-diary-copy">📋 Copia</button>
+          <button type="button" class="chip-btn wa" id="btn-diary-wa">💬 WhatsApp</button>
         </div>
+        <button type="button" class="chip-btn danger" id="btn-diary-delete">🗑️ Elimina</button>
       </div>
+    </div>
+  </div>
 
-      <div class="collapsed-bar" id="trasporti-collapsed">
-        <span id="trasporti-collapsed-text">Guida città pronta</span>
-        <button class="chip-btn" type="button" id="btn-reopen-trasporti">✏️ Cambia città</button>
+  <!-- MODALE CONFERMA PULIZIA (CON SPUNTA "NON MOSTRARE PIÙ") -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Pulisci risultati</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
       </div>
-
-      <form class="card" id="form-trasporti">
-        <div class="card-header">
-          <h2 class="card-title">Assistente trasporti in città</h2>
-          <span class="badge sky">1 Token IA</span>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="t-citta">Città</label>
-            <input id="t-citta" type="text" placeholder="Es. Roma, Milano, Napoli, Reggio Calabria" required />
-          </div>
-          <div class="field">
-            <label for="t-focus">Cosa ti serve</label>
-            <select id="t-focus">
-              <option value="tutto">Tutto (Metro/Bus, Aeroporto, Taxi)</option>
-              <option value="metro_bus">Solo Metro & Bus comunali</option>
-              <option value="aeroporto">Solo Aeroporto ↔ Centro</option>
-              <option value="taxi">Solo Contatti Taxi & App</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-top: 12px;">
-          <button class="btn-primary" type="submit" id="btn-submit-trasporti">🚇 Trova trasporti città</button>
-        </div>
-      </form>
-
-      <div class="status-box" id="status-trasporti"></div>
-      <div class="result-stack" id="result-trasporti"></div>
-    </section>
-
-    <!-- ===================== TAB 3: RAPIDI (0 TOKEN) ===================== -->
-    <section class="tab-panel" id="panel-rapidi">
-      <!-- TRAGHETTI STRETTO -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">⛴️ Traghetti Stretto (Reggio ↔ Messina)</h2>
-          <span class="badge free">0 Token • Live</span>
-        </div>
-
-        <div class="ferry-grid">
-          <div class="ferry-item">
-            <strong>Liberty Lines</strong>
-            <span>Aliscafi passeggeri • Reggio ↔ Messina</span>
-            <div class="btn-row">
-              <a class="chip-btn" href="https://www.libertylines.it" target="_blank" rel="noopener noreferrer">🎟️ Orari & Biglietti</a>
-              <a class="chip-btn" href="https://www.google.com/maps/search/Porto+di+Reggio+Calabria+Aliscafi" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-            </div>
-          </div>
-
-          <div class="ferry-item">
-            <strong>BluJet (FS)</strong>
-            <span>Navi veloci passeggeri • Villa S.G. ↔ Messina</span>
-            <div class="btn-row">
-              <a class="chip-btn" href="https://www.blujetlines.it" target="_blank" rel="noopener noreferrer">🎟️ Orari & Biglietti</a>
-              <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+BluJet+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-            </div>
-          </div>
-
-          <div class="ferry-item">
-            <strong>Caronte & Tourist</strong>
-            <span>Auto, Moto, Passeggeri • Villa S.G. ↔ Messina</span>
-            <div class="btn-row">
-              <a class="chip-btn" href="https://carontetourist.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti & Code</a>
-              <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Caronte+Tourist+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-            </div>
-          </div>
-
-          <div class="ferry-item">
-            <strong>Bluferries (FS)</strong>
-            <span>Auto, Moto, Passeggeri • Villa S.G. ↔ Messina</span>
-            <div class="btn-row">
-              <a class="chip-btn" href="https://www.bluferries.it" target="_blank" rel="noopener noreferrer">🎟️ Orari & Biglietti</a>
-              <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Bluferries+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="chip-btn wa" type="button" id="btn-share-stretto">💬 Condividi link Stretto su WhatsApp</button>
-          <a class="chip-btn" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener noreferrer">⚠️ Calendario Scioperi MIT</a>
-        </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Vuoi davvero ripulire i risultati mostrati? I report già salvati nel <strong>Diario Viaggi</strong> restano intatti.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
       </div>
-
-      <!-- CALCOLATORE VIAGGIO AUTO -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🚗 Calcolatore costo viaggio in auto</h2>
-          <span class="badge free">0 Token • Offline</span>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="c-km">Distanza totale (km)</label>
-            <input id="c-km" type="number" min="1" step="1" value="300" />
-          </div>
-          <div class="field">
-            <label for="c-kml">Consumo medio (km/l)</label>
-            <input id="c-kml" type="number" min="1" step="0.5" value="16" />
-          </div>
-          <div class="field">
-            <label for="c-prezzo">Prezzo carburante (€/l)</label>
-            <input id="c-prezzo" type="number" min="0.1" step="0.01" value="1.80" />
-          </div>
-          <div class="field">
-            <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
-            <input id="c-pedaggi" type="number" min="0" step="1" value="0" />
-          </div>
-          <div class="field full">
-            <label for="c-persone">Numero persone in auto</label>
-            <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
-          </div>
-        </div>
-
-        <div class="calc-result">
-          <div>
-            <strong id="calc-totale">33,75 €</strong>
-            <span>Costo totale stimato</span>
-          </div>
-          <div>
-            <strong id="calc-testa">33,75 €</strong>
-            <span>Quota a testa</span>
-          </div>
-        </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
       </div>
-
-      <!-- SCHEDE SALVATE OFFLINE -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">💾 Schede salvate offline</h2>
-          <span class="badge free" id="saved-count-badge">0 salvate</span>
-        </div>
-        <div class="result-stack" id="saved-list"></div>
-      </div>
-    </section>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -818,6 +1244,7 @@
     const THEME_KEY = "creabuild_theme_mode";
     const SAVED_KEY = "ciavia_viaggi_saved_v1";
     const LAST_FROM_KEY = "ciavia_viaggi_last_from_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_viaggi_skip_clear_warn_v1";
 
     function escapeHtml(str) {
       return String(str || "")
@@ -841,6 +1268,7 @@
     }
 
     async function copyText(text) {
+      if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
         showToast("✅ Testo copiato!");
@@ -850,7 +1278,48 @@
     }
 
     function openWhatsApp(text) {
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      if (!text) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const confirmM = document.getElementById("confirm-clear-modal");
+        if (confirmM.classList.contains("open")) { closeModal("confirm-clear-modal"); return; }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
+    });
+
+    function isUserRegistered() {
+      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
     }
 
     // --- TEMA & DATA/ORA ---
@@ -875,21 +1344,11 @@
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
         weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        hour: "2-digit", minute: "2-digit"
       });
     }
     updateDateTime();
-    setInterval(updateDateTime, 1000);
-
-    // --- TAB NAVIGATION ---
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
-        if (target === "rapidi") renderSavedList();
-      });
-    });
+    setInterval(updateDateTime, 30000);
 
     // --- MEMORIA PARTENZA ---
     const inputPartenza = document.getElementById("v-partenza");
@@ -898,24 +1357,24 @@
       if (lastFrom) inputPartenza.value = lastFrom;
     } catch {}
 
+    // --- AUTO-COMPILA TRATTA IN BASE ALLA COMPAGNIA TRAGHETTI ---
+    const selectCompagnia = document.getElementById("f-compagnia");
+    const inputTratta = document.getElementById("f-tratta");
+    selectCompagnia.addEventListener("change", () => {
+      const val = selectCompagnia.value;
+      if (val === "Liberty Lines") inputTratta.value = "Reggio Calabria - Messina";
+      else if (val === "BluJet" || val === "Caronte & Tourist" || val === "Bluferries") {
+        inputTratta.value = "Villa San Giovanni - Messina";
+      }
+    });
+
     // --- CHIAMATA API CON QUOTA ---
     async function callViaggiApi(payload) {
       const Q = window.CreaBuildQuota;
-      if (Q && typeof Q.fetchWithQuota === "function") {
-        return await Q.fetchWithQuota("/viaggi", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      }
-      const base = (Q && typeof Q.getApiBase === "function")
-        ? Q.getApiBase()
-        : "https://crea-build-server.onrender.com";
-      const headers = { "Content-Type": "application/json" };
-      const token = localStorage.getItem("creabuild_token_v1");
-      const guestId = localStorage.getItem("creabuild_guest_id_v1");
-      if (token) headers.Authorization = `Bearer ${token}`;
-      if (guestId) headers["x-guest-id"] = guestId;
+      const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (Q && typeof Q.getAuthHeaders === "function")
+        ? Q.getAuthHeaders()
+        : { "Content-Type": "application/json" };
 
       const res = await fetch(`${base}/viaggi`, {
         method: "POST",
@@ -923,14 +1382,37 @@
         body: JSON.stringify(payload)
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta.");
-      if (data._quota && Q && typeof Q.updateFromResponse === "function") {
-        Q.updateFromResponse(data._quota);
+      if (Q && data._quota && typeof Q.applyServerQuota === "function") {
+        Q.applyServerQuota(data._quota);
       }
+      if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta.");
       return data;
     }
 
-    // --- SALVATAGGIO OFFLINE ---
+    // --- CONFERMA PULIZIA CON SPUNTA "NON MOSTRARE PIÙ" ---
+    let pendingClearCallback = null;
+
+    function requestClearAction(onConfirm) {
+      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
+        onConfirm();
+        return;
+      }
+      pendingClearCallback = onConfirm;
+      document.getElementById("chk-skip-clear-warn").checked = false;
+      openModal("confirm-clear-modal");
+    }
+
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      const fn = pendingClearCallback;
+      pendingClearCallback = null;
+      closeModal("confirm-clear-modal");
+      if (typeof fn === "function") fn();
+    });
+
+    // --- DIARIO VIAGGI (SALVATAGGI IN CLOUD) ---
     function getSavedItems() {
       try {
         const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
@@ -940,33 +1422,111 @@
       }
     }
 
-    function saveItemOffline(item) {
+    function syncDiaryBadge() {
+      const n = getSavedItems().length;
+      const pill = document.getElementById("diary-count-pill");
+      if (!pill) return;
+      pill.textContent = n === 1 ? "1 salvato" : `${n} salvati`;
+      pill.className = "diary-pill" + (n > 0 ? " has-items" : "");
+    }
+
+    function saveItemToDiary(item, btnEl) {
+      if (!item) return;
       const list = getSavedItems();
-      list.unshift({
+      const record = {
         id: Date.now().toString(36),
-        savedAt: new Date().toLocaleDateString("it-IT"),
+        savedAt: item.updatedAt || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
         ...item
-      });
-      localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 20)));
-      renderSavedList();
-      showToast("💾 Salvato offline!");
+      };
+      if (!isUserRegistered()) {
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify([record, ...list])); } catch {}
+        return;
+      }
+      list.unshift(record);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 25)));
+      syncDiaryBadge();
+      if (btnEl) {
+        btnEl.classList.add("saved");
+        btnEl.textContent = "✅ Salvato";
+        btnEl.disabled = true;
+      }
+      showToast("📒 Salvato nel Diario Viaggi!");
     }
 
-    function deleteSavedItem(id) {
-      const list = getSavedItems().filter((x) => x.id !== id);
-      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
-      renderSavedList();
-      showToast("🗑️ Scheda rimossa");
+    function setSaveBtnState(btnId, saved) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (saved) {
+        btn.classList.add("saved");
+        btn.textContent = "✅ Salvato";
+        btn.disabled = true;
+      } else {
+        btn.classList.remove("saved");
+        btn.textContent = "⭐ Salva";
+        btn.disabled = false;
+      }
     }
 
-    function renderSavedList() {
-      const container = document.getElementById("saved-list");
-      const badge = document.getElementById("saved-count-badge");
+    function renderFerryTableHtml(orari) {
+      if (!Array.isArray(orari) || !orari.length) return "";
+      const rows = orari.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.partenza || "-")}</strong></td>
+          <td>${escapeHtml(r.arrivo || "-")}</td>
+          <td>${escapeHtml(r.mezzo_tratta || "-")}</td>
+          <td style="color:var(--muted);">${escapeHtml(r.note || "-")}</td>
+        </tr>
+      `).join("");
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Partenza</th>
+                <th>Arrivo</th>
+                <th>Mezzo / Tratta</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let openedDiaryId = null;
+
+    function showDiaryView(view) {
+      const isList = view === "list";
+      document.getElementById("diary-list-view").style.display = isList ? "flex" : "none";
+      document.getElementById("diary-detail-view").style.display = isList ? "none" : "flex";
+      document.getElementById("diary-detail-footer").style.display = isList ? "none" : "flex";
+      if (isList) openedDiaryId = null;
+    }
+
+    function deleteDiaryItem(id) {
+      const target = getSavedItems().find(x => x.id === id);
+      if (!target) return;
+      if (!window.confirm(`Eliminare "${target.title || "questo report"}" dal Diario Viaggi?`)) return;
+      const next = getSavedItems().filter(x => x.id !== id);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      syncDiaryBadge();
+      renderDiaryList();
+      showDiaryView("list");
+      showToast("🗑️ Report eliminato");
+    }
+
+    function renderDiaryList() {
+      const container = document.getElementById("diary-list");
       const list = getSavedItems();
-      badge.textContent = list.length === 1 ? "1 salvata" : `${list.length} salvate`;
+      syncDiaryBadge();
 
       if (!list.length) {
-        container.innerHTML = `<div class="option-meta">Nessuna scheda salvata. Salva un viaggio o una guida trasporti per rileggerla offline.</div>`;
+        container.innerHTML = `<div class="empty-state">${
+          isUserRegistered()
+            ? "Nessun report salvato.<br />Cerca una tratta, i trasporti città o gli orari traghetti e tocca <strong>⭐ Salva</strong>."
+            : "Accedi o registrati gratis per salvare i tuoi report nel Cloud."
+        }</div>`;
         return;
       }
 
@@ -974,43 +1534,108 @@
         <div class="option-card">
           <div class="option-top">
             <strong>${escapeHtml(item.title)}</strong>
-            <span class="badge">${escapeHtml(item.savedAt)}</span>
+            <span class="badge">${escapeHtml(item.savedAt || "")}</span>
           </div>
-          <div class="option-meta" style="white-space: pre-line;">${escapeHtml(item.summary)}</div>
-          <div class="btn-row">
-            <button class="chip-btn" type="button" data-copy-saved="${escapeHtml(item.id)}">📋 Copia</button>
-            <button class="chip-btn wa" type="button" data-wa-saved="${escapeHtml(item.id)}">💬 WhatsApp</button>
-            <button class="chip-btn danger" type="button" data-del-saved="${escapeHtml(item.id)}">🗑️ Elimina</button>
+          ${item.summary ? `<div class="option-meta" style="white-space:pre-line;">${escapeHtml(item.summary)}</div>` : ""}
+          <div class="btn-row" style="margin-top:4px;">
+            <button class="chip-btn" type="button" data-open-diary="${escapeHtml(item.id)}" style="background:var(--primary); color:#fff; border-color:var(--primary);">👁️ Apri</button>
+            <button class="chip-btn" type="button" data-copy-diary="${escapeHtml(item.id)}">📋 Copia</button>
+            <button class="chip-btn wa" type="button" data-wa-diary="${escapeHtml(item.id)}">💬 WhatsApp</button>
+            <button class="chip-btn danger" type="button" data-del-diary="${escapeHtml(item.id)}">🗑️</button>
           </div>
         </div>
       `).join("");
 
-      container.querySelectorAll("[data-copy-saved]").forEach((b) => {
+      container.querySelectorAll("[data-open-diary]").forEach((b) => {
         b.addEventListener("click", () => {
-          const it = getSavedItems().find((x) => x.id === b.getAttribute("data-copy-saved"));
+          const it = getSavedItems().find(x => x.id === b.getAttribute("data-open-diary"));
+          if (!it) return;
+          openedDiaryId = it.id;
+          document.getElementById("diary-detail-title").textContent = it.title || "Report";
+          document.getElementById("diary-detail-meta").textContent = it.savedAt ? `Aggiornato al ${it.savedAt}` : "";
+          const rendered = document.getElementById("diary-detail-rendered");
+          if (it.kind === "ferries" && Array.isArray(it.orari) && it.orari.length) {
+            rendered.innerHTML = `
+              ${it.summary ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(it.summary)}</p>` : ""}
+              ${renderFerryTableHtml(it.orari)}
+              ${it.avviso ? `<div class="disclaimer-note">ℹ️ ${escapeHtml(it.avviso)}</div>` : ""}
+            `;
+          } else {
+            rendered.innerHTML = `<div class="option-meta" style="white-space:pre-line; font-size:13.5px; color:var(--text);">${escapeHtml(it.shareText || it.summary || "")}</div>`;
+          }
+          showDiaryView("detail");
+        });
+      });
+
+      container.querySelectorAll("[data-copy-diary]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const it = getSavedItems().find((x) => x.id === b.getAttribute("data-copy-diary"));
           if (it) copyText(it.shareText);
         });
       });
-      container.querySelectorAll("[data-wa-saved]").forEach((b) => {
+      container.querySelectorAll("[data-wa-diary]").forEach((b) => {
         b.addEventListener("click", () => {
-          const it = getSavedItems().find((x) => x.id === b.getAttribute("data-wa-saved"));
+          const it = getSavedItems().find((x) => x.id === b.getAttribute("data-wa-diary"));
           if (it) openWhatsApp(it.shareText);
         });
       });
-      container.querySelectorAll("[data-del-saved]").forEach((b) => {
-        b.addEventListener("click", () => deleteSavedItem(b.getAttribute("data-del-saved")));
+      container.querySelectorAll("[data-del-diary]").forEach((b) => {
+        b.addEventListener("click", () => deleteDiaryItem(b.getAttribute("data-del-diary")));
       });
     }
 
-    // --- FORM 1: VIAGGI ---
+    document.getElementById("btn-open-diary").addEventListener("click", () => {
+      renderDiaryList();
+      showDiaryView("list");
+      openModal("diary-modal");
+    });
+    document.getElementById("btn-diary-back").addEventListener("click", () => showDiaryView("list"));
+    document.getElementById("btn-diary-copy").addEventListener("click", () => {
+      const it = getSavedItems().find(x => x.id === openedDiaryId);
+      if (it) copyText(it.shareText);
+    });
+    document.getElementById("btn-diary-wa").addEventListener("click", () => {
+      const it = getSavedItems().find(x => x.id === openedDiaryId);
+      if (it) openWhatsApp(it.shareText);
+    });
+    document.getElementById("btn-diary-delete").addEventListener("click", () => {
+      if (openedDiaryId) deleteDiaryItem(openedDiaryId);
+    });
+
+    // --- MODALE 1: VIAGGI ---
+    let lastTripSnapshot = null;
     const formViaggio = document.getElementById("form-viaggio");
     const statusViaggio = document.getElementById("status-viaggio");
     const resultViaggio = document.getElementById("result-viaggio");
-    const viaggioCollapsed = document.getElementById("viaggio-collapsed");
 
-    document.getElementById("btn-reopen-viaggio").addEventListener("click", () => {
-      formViaggio.style.display = "block";
-      viaggioCollapsed.classList.remove("show");
+    function showTripsView(view) {
+      document.getElementById("trips-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("trips-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-trips").addEventListener("click", () => {
+      statusViaggio.className = "status-box";
+      showTripsView(lastTripSnapshot ? "result" : "input");
+      openModal("trips-modal");
+    });
+
+    document.getElementById("btn-clear-viaggio").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastTripSnapshot = null;
+        resultViaggio.innerHTML = "";
+        statusViaggio.className = "status-box";
+        showTripsView("input");
+      });
+    });
+
+    document.getElementById("btn-save-viaggio").addEventListener("click", (e) => {
+      saveItemToDiary(lastTripSnapshot, e.currentTarget);
+    });
+    document.getElementById("btn-copy-viaggio").addEventListener("click", () => {
+      if (lastTripSnapshot) copyText(lastTripSnapshot.shareText);
+    });
+    document.getElementById("btn-wa-viaggio").addEventListener("click", () => {
+      if (lastTripSnapshot) openWhatsApp(lastTripSnapshot.shareText);
     });
 
     formViaggio.addEventListener("submit", async (e) => {
@@ -1019,23 +1644,65 @@
       const destinazione = document.getElementById("v-destinazione").value.trim();
       const data = document.getElementById("v-data").value.trim();
       const mezzo = document.getElementById("v-mezzo").value;
-
       if (!partenza || !destinazione) return;
+
       try { localStorage.setItem(LAST_FROM_KEY, partenza); } catch {}
 
       const btn = document.getElementById("btn-submit-viaggio");
       btn.disabled = true;
       statusViaggio.className = "status-box show";
       statusViaggio.textContent = "⏳ Cerco le migliori tratte e alternative...";
-      resultViaggio.innerHTML = "";
 
       try {
         const res = await callViaggiApi({ mode: "viaggio", partenza, destinazione, data, mezzo });
+        const titolo = res.titolo || `Da ${partenza} a ${destinazione}`;
+        const riepilogo = res.riepilogo || "";
+        const opzioni = Array.isArray(res.opzioni) ? res.opzioni : [];
+        const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
+
+        const shareLines = [
+          `✈️ ${titolo} (CiavIA)`,
+          riepilogo ? `\n${riepilogo}` : "",
+          ...opzioni.map((o) => `\n• ${o.mezzo} (${o.tempo_medio || "n.d."}) • ${o.fascia_prezzo || "n.d."}\n  ${o.dettagli || ""}${safeUrl(o.sito_ufficiale) ? `\n  Link: ${o.sito_ufficiale}` : ""}`)
+        ].filter(Boolean).join("\n");
+
+        const optionsHtml = opzioni.map((o) => {
+          const url = safeUrl(o.sito_ufficiale);
+          const comp = Array.isArray(o.compagnie) ? o.compagnie.join(", ") : (o.compagnie || "");
+          return `
+            <div class="option-card ${o.consigliata ? "best" : ""}">
+              <div class="option-top">
+                <strong>${escapeHtml(o.mezzo || "Opzione")} ${comp ? `• ${escapeHtml(comp)}` : ""}</strong>
+                ${o.consigliata ? `<span class="badge sky">⭐ Consigliata</span>` : ""}
+              </div>
+              <div class="option-meta">⏱️ <strong>${escapeHtml(o.tempo_medio || "Tempo n.d.")}</strong> • 💶 <strong>${escapeHtml(o.fascia_prezzo || "Prezzo indicativo")}</strong></div>
+              <div class="option-meta">${escapeHtml(o.dettagli || "")}</div>
+              ${url ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">🎟️ Sito ufficiale</a></div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const consigliHtml = consigli.length
+          ? `<ul class="info-list">${consigli.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
+          : "";
+
+        document.getElementById("trips-res-title").textContent = "✈️ " + titolo;
+        resultViaggio.innerHTML = `
+          ${riepilogo ? `<p class="option-meta" style="margin:0;">${escapeHtml(riepilogo)}</p>` : ""}
+          ${optionsHtml}
+          ${consigliHtml}
+        `;
+
+        lastTripSnapshot = {
+          kind: "viaggio",
+          title: `✈️ ${titolo}`,
+          summary: riepilogo || `${opzioni.length} opzioni salvate`,
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-viaggio", false);
         statusViaggio.className = "status-box";
-        formViaggio.style.display = "none";
-        document.getElementById("viaggio-collapsed-text").textContent = `✈️ ${partenza} → ${destinazione}`;
-        viaggioCollapsed.classList.add("show");
-        renderViaggioResult(res, partenza, destinazione);
+        showTripsView("result");
       } catch (err) {
         statusViaggio.className = "status-box show error";
         statusViaggio.textContent = err.message || "Errore nella ricerca.";
@@ -1044,79 +1711,52 @@
       }
     });
 
-    function renderViaggioResult(res, partenza, destinazione) {
-      const titolo = res.titolo || `Da ${partenza} a ${destinazione}`;
-      const riepilogo = res.riepilogo || "";
-      const opzioni = Array.isArray(res.opzioni) ? res.opzioni : [];
-      const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
-
-      const shareLines = [
-        `✈️ ${titolo} (CiavIA)`,
-        riepilogo ? `\n${riepilogo}` : "",
-        ...opzioni.map((o) => `\n• ${o.mezzo} (${o.tempo_medio || "n.d."}) • ${o.fascia_prezzo || "n.d."}\n  ${o.dettagli || ""}${safeUrl(o.sito_ufficiale) ? `\n  Link: ${o.sito_ufficiale}` : ""}`)
-      ].filter(Boolean).join("\n");
-
-      const optionsHtml = opzioni.map((o) => {
-        const url = safeUrl(o.sito_ufficiale);
-        const comp = Array.isArray(o.compagnie) ? o.compagnie.join(", ") : (o.compagnie || "");
-        return `
-          <div class="option-card ${o.consigliata ? "best" : ""}">
-            <div class="option-top">
-              <strong>${escapeHtml(o.mezzo || "Opzione")} ${comp ? `• ${escapeHtml(comp)}` : ""}</strong>
-              ${o.consigliata ? `<span class="badge sky">⭐ Consigliata</span>` : ""}
-            </div>
-            <div class="option-meta">
-              ⏱️ <strong>${escapeHtml(o.tempo_medio || "Tempo n.d.")}</strong>  •  💶 <strong>${escapeHtml(o.fascia_prezzo || "Prezzo indicativo")}</strong>
-            </div>
-            <div class="option-meta">${escapeHtml(o.dettagli || "")}</div>
-            <div class="btn-row">
-              ${url ? `<a class="chip-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">🎟️ Sito ufficiale</a>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const consigliHtml = consigli.length
-        ? `<ul class="info-list">${consigli.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
-        : "";
-
-      resultViaggio.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">${escapeHtml(titolo)}</h2>
-            <span class="badge">Orari/prezzi indicativi</span>
-          </div>
-          ${riepilogo ? `<p class="option-meta" style="margin:0 0 12px;">${escapeHtml(riepilogo)}</p>` : ""}
-          <div class="result-stack">${optionsHtml}</div>
-          ${consigliHtml}
-          <div class="btn-row" style="margin-top:14px;">
-            <button class="chip-btn" type="button" id="btn-copy-viaggio">📋 Copia tutto</button>
-            <button class="chip-btn wa" type="button" id="btn-wa-viaggio">💬 Invia su WhatsApp</button>
-            <button class="chip-btn" type="button" id="btn-save-viaggio">💾 Salva offline</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btn-copy-viaggio").addEventListener("click", () => copyText(shareLines));
-      document.getElementById("btn-wa-viaggio").addEventListener("click", () => openWhatsApp(shareLines));
-      document.getElementById("btn-save-viaggio").addEventListener("click", () => {
-        saveItemOffline({
-          title: `✈️ ${titolo}`,
-          summary: riepilogo || `${opzioni.length} opzioni salvate`,
-          shareText: shareLines
-        });
-      });
-    }
-
-    // --- FORM 2: TRASPORTI CITTÀ ---
+    // --- MODALE 2: TRASPORTI CITTÀ & TRAGHETTI ---
+    let lastCitySnapshot = null;
     const formTrasporti = document.getElementById("form-trasporti");
     const statusTrasporti = document.getElementById("status-trasporti");
     const resultTrasporti = document.getElementById("result-trasporti");
-    const trasportiCollapsed = document.getElementById("trasporti-collapsed");
 
-    document.getElementById("btn-reopen-trasporti").addEventListener("click", () => {
-      formTrasporti.style.display = "block";
-      trasportiCollapsed.classList.remove("show");
+    function showCityView(view) {
+      document.getElementById("city-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("city-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    let lastFerrySnapshot = null;
+    const formFerries = document.getElementById("form-ferries");
+    const statusFerries = document.getElementById("status-ferries");
+    const resultFerries = document.getElementById("result-ferries");
+
+    function showFerryView(view) {
+      document.getElementById("ferry-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("ferry-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-ferries-city").addEventListener("click", () => {
+      statusTrasporti.className = "status-box";
+      statusFerries.className = "status-box";
+      showCityView(lastCitySnapshot ? "result" : "input");
+      showFerryView(lastFerrySnapshot ? "result" : "input");
+      openModal("city-ferry-modal");
+    });
+
+    document.getElementById("btn-clear-tr").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastCitySnapshot = null;
+        resultTrasporti.innerHTML = "";
+        statusTrasporti.className = "status-box";
+        showCityView("input");
+      });
+    });
+
+    document.getElementById("btn-save-tr").addEventListener("click", (e) => {
+      saveItemToDiary(lastCitySnapshot, e.currentTarget);
+    });
+    document.getElementById("btn-copy-tr").addEventListener("click", () => {
+      if (lastCitySnapshot) copyText(lastCitySnapshot.shareText);
+    });
+    document.getElementById("btn-wa-tr").addEventListener("click", () => {
+      if (lastCitySnapshot) openWhatsApp(lastCitySnapshot.shareText);
     });
 
     formTrasporti.addEventListener("submit", async (e) => {
@@ -1129,15 +1769,70 @@
       btn.disabled = true;
       statusTrasporti.className = "status-box show";
       statusTrasporti.textContent = `⏳ Cerco metro, bus, aeroporto e taxi per ${citta}...`;
-      resultTrasporti.innerHTML = "";
 
       try {
         const res = await callViaggiApi({ mode: "trasporti", citta, focus });
+        const cityName = res.citta || citta;
+        const az = res.azienda_locale || {};
+        const aero = res.aeroporto || {};
+        const taxiList = Array.isArray(res.taxi) ? res.taxi : [];
+        const appUtili = Array.isArray(res.app_utili) ? res.app_utili : [];
+        const consigli = Array.isArray(res.consigli_locali) ? res.consigli_locali : [];
+        const mapsTaxiUrl = `https://www.google.com/maps/search/${encodeURIComponent(`taxi ${cityName}`)}`;
+
+        const shareLines = [
+          `🚇 Guida Trasporti ${cityName} (CiavIA)`,
+          az.nome ? `\n• Azienda locale: ${az.nome} (${az.mezzi || ""})\n  Biglietti: ${az.biglietti || ""}` : "",
+          aero.nome_aeroporto ? `\n• Aeroporto (${aero.nome_aeroporto}): ${aero.collegamenti || ""}` : "",
+          ...taxiList.map((t) => `\n• Taxi: ${t.nome}${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? ` (${t.note})` : ""}`)
+        ].filter(Boolean).join("\n");
+
+        const taxiHtml = taxiList.length
+          ? taxiList.map((t) => {
+              const tel = String(t.telefono || "").trim();
+              return `
+                <div class="option-card">
+                  <strong>🚕 ${escapeHtml(t.nome || "Radio Taxi")}</strong>
+                  ${t.note ? `<div class="option-meta">${escapeHtml(t.note)}</div>` : ""}
+                  <div class="btn-row" style="margin-top:4px;">
+                    ${tel ? `<a class="chip-btn wa" href="tel:${escapeHtml(tel.replace(/\s+/g, ""))}">📞 Chiama ${escapeHtml(tel)}</a>` : `<a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi su Maps</a>`}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="btn-row" style="margin-top:0;"><a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi a ${escapeHtml(cityName)} su Maps</a></div>`;
+
+        document.getElementById("city-res-title").textContent = "🚇 Trasporti a " + cityName;
+        resultTrasporti.innerHTML = `
+          ${az.nome ? `
+            <div class="option-card">
+              <strong>🚌 ${escapeHtml(az.nome)} ${az.mezzi ? `• ${escapeHtml(az.mezzi)}` : ""}</strong>
+              <div class="option-meta">${escapeHtml(az.biglietti || "")}</div>
+              ${safeUrl(az.sito_ufficiale) ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(safeUrl(az.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a></div>` : ""}
+            </div>
+          ` : ""}
+          ${aero.nome_aeroporto ? `
+            <div class="option-card">
+              <strong>✈️ ${escapeHtml(aero.nome_aeroporto)}</strong>
+              <div class="option-meta">${escapeHtml(aero.collegamenti || "")}</div>
+              ${safeUrl(aero.sito_ufficiale) ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(safeUrl(aero.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Info aeroporto</a></div>` : ""}
+            </div>
+          ` : ""}
+          ${taxiHtml}
+          ${appUtili.length ? `<div class="option-meta"><strong>📱 App utili:</strong> ${escapeHtml(appUtili.join(" • "))}</div>` : ""}
+          ${consigli.length ? `<ul class="info-list">${consigli.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
+        `;
+
+        lastCitySnapshot = {
+          kind: "trasporti",
+          title: `🚇 Trasporti ${cityName}`,
+          summary: [az.nome ? `Mezzi: ${az.nome}` : "", aero.nome_aeroporto ? `Aeroporto: ${aero.nome_aeroporto}` : ""].filter(Boolean).join(" • "),
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-tr", false);
         statusTrasporti.className = "status-box";
-        formTrasporti.style.display = "none";
-        document.getElementById("trasporti-collapsed-text").textContent = `🚇 Trasporti: ${citta}`;
-        trasportiCollapsed.classList.add("show");
-        renderTrasportiResult(res, citta);
+        showCityView("result");
       } catch (err) {
         statusTrasporti.className = "status-box show error";
         statusTrasporti.textContent = err.message || "Errore nella ricerca trasporti.";
@@ -1146,87 +1841,81 @@
       }
     });
 
-    function renderTrasportiResult(res, cittaInput) {
-      const citta = res.citta || cittaInput;
-      const az = res.azienda_locale || {};
-      const aero = res.aeroporto || {};
-      const taxiList = Array.isArray(res.taxi) ? res.taxi : [];
-      const appUtili = Array.isArray(res.app_utili) ? res.app_utili : [];
-      const consigli = Array.isArray(res.consigli_locali) ? res.consigli_locali : [];
-
-      const mapsTransitUrl = `https://www.google.com/maps/search/${encodeURIComponent(`trasporti pubblici ${citta}`)}`;
-      const mapsTaxiUrl = `https://www.google.com/maps/search/${encodeURIComponent(`taxi ${citta}`)}`;
-
-      const shareLines = [
-        `🚇 Guida Trasporti ${citta} (CiavIA)`,
-        az.nome ? `\n• Azienda locale: ${az.nome} (${az.mezzi || ""})\n  Biglietti: ${az.biglietti || ""}` : "",
-        aero.nome_aeroporto ? `\n• Aeroporto (${aero.nome_aeroporto}): ${aero.collegamenti || ""}` : "",
-        ...taxiList.map((t) => `\n• Taxi: ${t.nome}${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? ` (${t.note})` : ""}`)
-      ].filter(Boolean).join("\n");
-
-      const taxiHtml = taxiList.length
-        ? taxiList.map((t) => {
-            const tel = String(t.telefono || "").trim();
-            return `
-              <div class="option-card">
-                <strong>🚕 ${escapeHtml(t.nome || "Radio Taxi")}</strong>
-                ${t.note ? `<div class="option-meta">${escapeHtml(t.note)}</div>` : ""}
-                <div class="btn-row">
-                  ${tel ? `<a class="chip-btn wa" href="tel:${escapeHtml(tel.replace(/\s+/g, ""))}">📞 Chiama ${escapeHtml(tel)}</a>` : `<a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi su Maps</a>`}
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="btn-row"><a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi a ${escapeHtml(citta)} su Maps</a></div>`;
-
-      resultTrasporti.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">🚇 Trasporti a ${escapeHtml(citta)}</h2>
-            <a class="chip-btn" href="${mapsTransitUrl}" target="_blank" rel="noopener noreferrer">🗺️ Maps Trasporti</a>
-          </div>
-
-          <div class="result-stack">
-            ${az.nome ? `
-              <div class="option-card">
-                <strong>🚌 ${escapeHtml(az.nome)} ${az.mezzi ? `• ${escapeHtml(az.mezzi)}` : ""}</strong>
-                <div class="option-meta">${escapeHtml(az.biglietti || "")}</div>
-                ${safeUrl(az.sito_ufficiale) ? `<div class="btn-row"><a class="chip-btn" href="${escapeHtml(safeUrl(az.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a></div>` : ""}
-              </div>
-            ` : ""}
-
-            ${aero.nome_aeroporto ? `
-              <div class="option-card">
-                <strong>✈️ ${escapeHtml(aero.nome_aeroporto)}</strong>
-                <div class="option-meta">${escapeHtml(aero.collegamenti || "")}</div>
-                ${safeUrl(aero.sito_ufficiale) ? `<div class="btn-row"><a class="chip-btn" href="${escapeHtml(safeUrl(aero.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Info aeroporto</a></div>` : ""}
-              </div>
-            ` : ""}
-
-            ${taxiHtml}
-          </div>
-
-          ${appUtili.length ? `<div class="option-meta" style="margin-top:10px;"><strong>📱 App utili:</strong> ${escapeHtml(appUtili.join(" • "))}</div>` : ""}
-          ${consigli.length ? `<ul class="info-list">${consigli.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
-
-          <div class="btn-row" style="margin-top:14px;">
-            <button class="chip-btn" type="button" id="btn-copy-tr">📋 Copia guida</button>
-            <button class="chip-btn wa" type="button" id="btn-wa-tr">💬 Invia su WhatsApp</button>
-            <button class="chip-btn" type="button" id="btn-save-tr">💾 Salva offline</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btn-copy-tr").addEventListener("click", () => copyText(shareLines));
-      document.getElementById("btn-wa-tr").addEventListener("click", () => openWhatsApp(shareLines));
-      document.getElementById("btn-save-tr").addEventListener("click", () => {
-        saveItemOffline({
-          title: `🚇 Trasporti ${citta}`,
-          summary: [az.nome ? `Mezzi: ${az.nome}` : "", aero.nome_aeroporto ? `Aeroporto: ${aero.nome_aeroporto}` : ""].filter(Boolean).join(" • "),
-          shareText: shareLines
-        });
+    // --- REPORT ORARI TRAGHETTI (1 TOKEN) ---
+    document.getElementById("btn-clear-ferries").addEventListener("click", () => {
+      requestClearAction(() => {
+        lastFerrySnapshot = null;
+        resultFerries.innerHTML = "";
+        statusFerries.className = "status-box";
+        showFerryView("input");
       });
-    }
+    });
+
+    document.getElementById("btn-save-ferries").addEventListener("click", (e) => {
+      saveItemToDiary(lastFerrySnapshot, e.currentTarget);
+    });
+    document.getElementById("btn-copy-ferries").addEventListener("click", () => {
+      if (lastFerrySnapshot) copyText(lastFerrySnapshot.shareText);
+    });
+    document.getElementById("btn-wa-ferries").addEventListener("click", () => {
+      if (lastFerrySnapshot) openWhatsApp(lastFerrySnapshot.shareText);
+    });
+
+    formFerries.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const compagnia = selectCompagnia.value.trim();
+      const tratta = inputTratta.value.trim();
+      const giorno = document.getElementById("f-giorno").value;
+      if (!compagnia && !tratta) return;
+
+      const btn = document.getElementById("btn-submit-ferries");
+      btn.disabled = true;
+      statusFerries.className = "status-box show";
+      statusFerries.textContent = `⏳ Recupero orari ${compagnia || "traghetti"}...`;
+
+      try {
+        const res = await callViaggiApi({ mode: "ferries", compagnia, tratta, giorno });
+        const titolo = res.titolo || `Orari ${compagnia || "Traghetti"}${tratta ? " — " + tratta : ""}`;
+        const aggiornato = res.aggiornato_il || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        const riepilogo = res.riepilogo || "";
+        const orari = Array.isArray(res.orari) ? res.orari : [];
+        const avviso = res.avviso || "Verifica sempre eventuali variazioni meteo o operative sul sito ufficiale della compagnia.";
+
+        const shareLines = [
+          `⛴️ ${titolo}`,
+          `Aggiornato al: ${aggiornato}`,
+          riepilogo ? `\n${riepilogo}` : "",
+          ...orari.map(r => `• ${r.partenza || "-"} → ${r.arrivo || "-"} | ${r.mezzo_tratta || ""}${r.note ? ` (${r.note})` : ""}`),
+          `\nℹ️ ${avviso}\n_Creato con CiavIA_`
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("ferry-res-title").textContent = "⛴️ " + titolo;
+        document.getElementById("ferry-res-updated").textContent = `Aggiornato al ${aggiornato}`;
+        resultFerries.innerHTML = `
+          ${riepilogo ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(riepilogo)}</p>` : ""}
+          ${renderFerryTableHtml(orari)}
+          <div class="disclaimer-note">ℹ️ ${escapeHtml(avviso)}</div>
+        `;
+
+        lastFerrySnapshot = {
+          kind: "ferries",
+          title: `⛴️ ${titolo}`,
+          summary: riepilogo || `${orari.length} corse trovate`,
+          orari,
+          avviso,
+          updatedAt: aggiornato,
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-ferries", false);
+        statusFerries.className = "status-box";
+        showFerryView("result");
+      } catch (err) {
+        statusFerries.className = "status-box show error";
+        statusFerries.textContent = err.message || "Errore durante la ricerca degli orari.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // --- CONDIVISIONE STRETTO ---
     document.getElementById("btn-share-stretto").addEventListener("click", () => {
@@ -1259,7 +1948,9 @@
       document.getElementById(id).addEventListener("input", aggiornaCalcoloAuto);
     });
     aggiornaCalcoloAuto();
-    renderSavedList();
+    syncDiaryBadge();
+
+    window.addEventListener("ciavia:cloud-synced", syncDiaryBadge);
   </script>
 </body>
 </html>
