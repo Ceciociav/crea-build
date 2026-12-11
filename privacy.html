@@ -230,10 +230,10 @@
           <strong>Modalità Ospite (senza registrazione):</strong> non richiediamo email né dati anagrafici. Per contare i 3 token giornalieri e prevenire abusi viene utilizzato un identificativo tecnico anonimo del dispositivo e un'impronta crittografica anonimizzata dell'indirizzo IP (<em>IP hash</em>, mai salvato in chiaro).
         </li>
         <li>
-          <strong>Account Registrato (facoltativo):</strong> email, nickname/username, password (conservata esclusivamente in forma cifrata tramite autenticazione sicura), stato del piano (Registrato / Supporter / Beta Tester) e contatori dei token giornalieri. Base giuridica: esecuzione del servizio richiesto dall'utente (Art. 6.1.b GDPR).
+          <strong>Account Registrato (facoltativo):</strong> email, nickname/username, regione (facoltativa), password (conservata esclusivamente in forma cifrata tramite autenticazione sicura), stato del piano (Registrato / Supporter / Beta Tester), data di ultimo accesso e contatori dei token giornalieri. Base giuridica: esecuzione del servizio richiesto dall'utente (Art. 6.1.b GDPR).
         </li>
         <li>
-          <strong>Archivi personali sincronizzati nel Cloud (solo utenti registrati):</strong> i contenuti che scegli volontariamente di salvare — <em>Garage & Libretto veicoli, Le Mie Build PC, Eventi & Locali, Viaggi & Trasporti, Testi salvati in Scrittura, Preferiti Sport e Agenda Alimentazione & Dieta</em> — vengono salvati nel tuo spazio Cloud per renderli disponibili su tutti i tuoi dispositivi.
+          <strong>Archivi personali sincronizzati nel Cloud (solo utenti registrati):</strong> i contenuti che scegli volontariamente di salvare — <em>Garage & Libretto veicoli, Le Mie Build PC, Eventi & Locali, Diario Viaggi & Trasporti, Testi salvati in Scrittura, Preferiti e Taccuino Sport, Agenda Alimentazione & Dieta</em> — vengono salvati nel tuo spazio Cloud per renderli disponibili su tutti i tuoi dispositivi.
         </li>
         <li>
           <strong>Dati facoltativi del modulo Alimentazione & Dieta:</strong> se scegli di compilare il profilo (sesso, età, altezza, peso, livello di attività, preferenze/intolleranze) o di caricare una foto del frigorifero nello <em>Svuota-Frigo</em>, tali dati vengono usati unicamente per generare i suggerimenti richiesti. <strong>Le foto caricate vengono elaborate al volo e non vengono archiviate sui nostri server.</strong> Inserendo tali dati acconsenti al loro trattamento per la sola finalità richiesta (Art. 6.1.a / Art. 9.2.a GDPR).
@@ -243,6 +243,9 @@
         </li>
         <li>
           <strong>Richieste inviate ai moduli IA:</strong> i testi, le domande o le bozze inseriti nei moduli IA vengono elaborati per produrre la risposta. Ti invitiamo a <strong>non inserire dati personali sensibili, codici fiscali, dati bancari o informazioni riservate di terzi</strong> nei campi di testo libero.
+        </li>
+        <li>
+          <strong>Statistiche tecniche interne e sicurezza (telemetria proprietaria):</strong> per monitorare la stabilità del servizio, i costi delle API e capire quali moduli sono più utili, registriamo internamente (senza tracker di terze parti né profilazione pubblicitaria) eventi tecnici come pagine/moduli visitati, tipo di dispositivo (mobile/desktop/tablet), tema scelto, data di ultimo accesso, esito e tempi di risposta delle richieste IA. Base giuridica: legittimo interesse del Titolare alla sicurezza e al miglioramento del servizio (Art. 6.1.f GDPR).
         </li>
       </ul>
     </div>
@@ -254,8 +257,9 @@
         <strong>CiavIA non vende, non affitta e non cede mai i tuoi dati a fini pubblicitari o di marketing.</strong> Per garantire il funzionamento tecnico dell'app ci avvaliamo esclusivamente dei seguenti fornitori di infrastruttura:
       </p>
       <ul>
-        <li><strong>Supabase:</strong> gestione sicura dell'autenticazione, del database utenti e della sincronizzazione Cloud degli archivi personali.</li>
+        <li><strong>Supabase:</strong> gestione sicura dell'autenticazione, del database utenti, dei log tecnici interni e della sincronizzazione Cloud degli archivi personali.</li>
         <li><strong>Render:</strong> hosting del server backend che gestisce le richieste API, i token e la sicurezza.</li>
+        <li><strong>Brevo:</strong> invio di email transazionali strettamente necessarie (codici OTP di verifica registrazione, ripristino password e conferme/risposte alle segnalazioni di assistenza).</li>
         <li><strong>Google Gemini API:</strong> elaborazione delle richieste testuali e visive (foto Svuota-Frigo) per generare le risposte dei moduli IA.</li>
         <li><strong>API dati sportivi (es. football-data.org):</strong> recupero di calendari e classifiche pubbliche senza invio di alcun dato personale dell'utente.</li>
         <li><strong>PayPal (facoltativo):</strong> solo se decidi spontaneamente di cliccare sul link esterno di supporto. CiavIA non raccoglie, non vede e non memorizza mai carte di credito o dati bancari.</li>
