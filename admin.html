@@ -602,16 +602,12 @@
     <div class="modal wide">
       <div class="modal-head">
         <h3>📩 Segnalazioni Utenti</h3>
-        <div class="row-actions">
-          <select id="ticketFilter" style="width:auto;">
-            <option value="aperta" selected>Aperte</option>
-            <option value="chiusa">Chiuse</option>
-            <option value="tutte">Tutte</option>
-          </select>
-          <button type="button" data-close-modal="modalSegnalazioni">Chiudi</button>
-        </div>
+        <button type="button" data-close-modal="modalSegnalazioni">Chiudi</button>
       </div>
-      <div id="ticketsList" class="ticket-list"></div>
+      <div class="hub-title">📥 Ricevute (da gestire)</div>
+      <div id="ticketsOpenList" class="ticket-list"></div>
+      <div class="hub-title" style="margin-top:8px;">✅ Gestite / Chiuse</div>
+      <div id="ticketsClosedList" class="ticket-list"></div>
     </div>
   </div>
 
@@ -622,45 +618,10 @@
         <h3>🧪 Report Beta Tester</h3>
         <button type="button" data-close-modal="modalTester">Chiudi</button>
       </div>
-      <div id="testerList" class="ticket-list"></div>
-    </div>
-  </div>
-
-  <!-- MODALE MESSAGGIO & ANTEPRIMA SINGOLO UTENTE -->
-  <div id="userMsgModal" class="modal-backdrop top-layer">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="umTitle">💬 Messaggio personale</h3>
-        <button id="umCancelBtn" type="button">Chiudi</button>
-      </div>
-      <div id="umTargetInfo" class="meta-txt"></div>
-      <label class="field">
-        Testo del messaggio (lascia vuoto solo per rimuovere quello attivo)
-        <textarea id="umText" placeholder="Scrivi qui il tuo messaggio personalizzato per questo utente..."></textarea>
-      </label>
-      <div class="form-grid">
-        <label class="field">
-          Link opzionale (es. concorsi.html)
-          <input id="umLink" type="text" placeholder="concorsi.html" />
-        </label>
-        <label class="field">
-          Testo bottone link
-          <input id="umLinkLabel" type="text" placeholder="Apri Concorsi" />
-        </label>
-      </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
-        <input id="umPreviewConcorsi" type="checkbox" style="width:auto;" />
-        <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong></span>
-      </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
-        <input id="umAckRequired" type="checkbox" checked style="width:auto;" />
-        <span>Richiedi conferma di <strong>presa visione</strong></span>
-      </label>
-      <div id="umError" class="msg-err"></div>
-      <div class="row-actions" style="justify-content:space-between;">
-        <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
-        <button id="umSendBtn" class="primary" type="button">Salva & Invia</button>
-      </div>
+      <div class="hub-title">📥 Ricevuti (da gestire)</div>
+      <div id="testerOpenList" class="ticket-list"></div>
+      <div class="hub-title" style="margin-top:8px;">✅ Gestiti</div>
+      <div id="testerClosedList" class="ticket-list"></div>
     </div>
   </div>
 
@@ -673,7 +634,7 @@
       </div>
       <label class="field">
         Destinatario
-        <input id="rEmail" type="email" readonly />
+        <input id="rEmail" type="email" />
       </label>
       <label class="field">
         Oggetto email
@@ -685,11 +646,15 @@
       </label>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
         <input id="rCloseTicket" type="checkbox" checked style="width:auto;" />
-        Segna anche la segnalazione come <strong>chiusa</strong>
+        Segna come <strong>gestito / chiuso</strong>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="rSendBanner" type="checkbox" checked style="width:auto;" />
+        Mostra <strong>banner in-app con presa visione</strong> (avvisa l'utente della mail ricevuta)
       </label>
       <div id="replyError" class="msg-err"></div>
       <div class="row-actions" style="justify-content:flex-end;">
-        <button id="sendReplyBtn" class="primary" type="button">Invia email</button>
+        <button id="sendReplyBtn" class="primary" type="button">Invia risposta</button>
       </div>
     </div>
   </div>
@@ -1247,50 +1212,177 @@
     }
 
     // Segnalazioni (finestra dedicata)
-    function renderTickets() {
-      const filter = $("ticketFilter").value;
-      const tickets = (state.segnalazioni || []).filter(t => filter === "tutte" || t.stato === filter);
-      $("ticketsList").innerHTML = tickets.length
-        ? tickets.map(t => {
-            const isOpen = t.stato !== "chiusa";
-            return `
-              <div class="ticket">
-                <div class="ticket-top">
-                  <div><strong>#${escapeText(t.id)} — ${escapeText(t.oggetto || "Senza oggetto")}</strong> <span class="pill ${isOpen ? "warn" : "ok"}">${escapeText(t.stato || "aperta")}</span></div>
-                  <div class="meta-txt">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
-                </div>
-                <div class="ticket-msg">${escapeText(t.messaggio || "")}</div>
-                <div class="row-actions">
-                  <button type="button" class="primary" data-reply-id="${escapeText(t.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
-                  <button type="button" data-toggle-id="${escapeText(t.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Chiudi ticket" : "Riapri ticket"}</button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="meta-txt">Nessuna segnalazione in questo filtro.</div>`;
-
-      $("ticketsList").querySelectorAll("[data-reply-id]").forEach(btn => {
-        btn.onclick = () => {
-          const t = (state.segnalazioni || []).find(x => String(x.id) === String(btn.dataset.replyId));
-          if (!t) return;
-          state.replyTicketId = t.id;
-          $("rEmail").value = t.email || "";
-          $("rSubject").value = `Re: ${t.oggetto || "Assistenza CiavIA"}`;
-          $("rMessage").value = "";
-          $("replyError").textContent = "";
-          $("replyModal").classList.add("open");
-        };
+    function formatDateIT(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
       });
+    }
 
-      $("ticketsList").querySelectorAll("[data-toggle-id]").forEach(btn => {
-        btn.onclick = async () => {
-          const next = btn.dataset.nextStato;
-          if (!window.confirm(`Confermi di impostare la segnalazione #${btn.dataset.toggleId} come "${next}"?`)) return;
-          try {
-            await adminFetch("/admin/support/status", { method: "POST", body: { id: btn.dataset.toggleId, stato: next } });
-            await loadAllData();
-          } catch (e) { alert(e.message); }
-        };
+    function openReplyModal({ id, sourceType, userId, email, name, subject }) {
+      state.replyTicketId = id;
+      state.replySourceType = sourceType || "segnalazioni";
+      state.replyUserId = userId || null;
+      state.replyToName = name || "";
+      $("rEmail").value = email || "";
+      $("rSubject").value = subject || "Risposta Supporto CiavIA";
+      $("rMessage").value = "";
+      $("rCloseTicket").checked = true;
+      $("rSendBanner").checked = true;
+      $("replyError").textContent = "";
+      $("replyModal").classList.add("open");
+    }
+
+    // Segnalazioni (2 macro-aree: Ricevute / Gestite)
+    function renderTickets() {
+      const all = state.segnalazioni || [];
+      const openList = all.filter(t => t.stato !== "chiusa");
+      const closedList = all.filter(t => t.stato === "chiusa");
+
+      const buildCard = (t) => {
+        const isOpen = t.stato !== "chiusa";
+        const dataRic = formatDateIT(t.created_at || t.creato_il);
+        const dataRisp = t.risposto_il ? formatDateIT(t.risposto_il) : null;
+        return `
+          <div class="ticket">
+            <div class="ticket-top">
+              <div>
+                <strong>#${escapeText(t.id)} — ${escapeText(t.oggetto || "Senza oggetto")}</strong>
+                <span class="pill ${isOpen ? "warn" : "ok"}">${isOpen ? "RICEVUTA" : "GESTITA"}</span>
+              </div>
+              <div class="meta-txt">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
+            </div>
+            <div class="meta-txt" style="font-family:var(--mono);">
+              Ricevuta: ${escapeText(dataRic)}${dataRisp ? ` • Risposto il: ${escapeText(dataRisp)}` : ""}
+            </div>
+            <div class="ticket-msg">${escapeText(t.messaggio || "")}</div>
+            <div class="row-actions">
+              <button type="button" class="primary" data-reply-ticket="${escapeText(t.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
+              <button type="button" data-toggle-ticket="${escapeText(t.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Segna gestita" : "Riapri"}</button>
+            </div>
+          </div>
+        `;
+      };
+
+      $("ticketsOpenList").innerHTML = openList.length
+        ? openList.map(buildCard).join("")
+        : `<div class="meta-txt">Nessuna segnalazione in attesa.</div>`;
+
+      $("ticketsClosedList").innerHTML = closedList.length
+        ? closedList.map(buildCard).join("")
+        : `<div class="meta-txt">Nessuna segnalazione gestita.</div>`;
+
+      ["ticketsOpenList", "ticketsClosedList"].forEach(containerId => {
+        $(containerId).querySelectorAll("[data-reply-ticket]").forEach(btn => {
+          btn.onclick = () => {
+            const t = all.find(x => String(x.id) === String(btn.dataset.replyTicket));
+            if (!t) return;
+            openReplyModal({
+              id: t.id,
+              sourceType: "segnalazioni",
+              userId: t.utente_id || null,
+              email: t.email || "",
+              name: t.nickname || "",
+              subject: `Re: ${t.oggetto || "Assistenza CiavIA"}`
+            });
+          };
+        });
+
+        $(containerId).querySelectorAll("[data-toggle-ticket]").forEach(btn => {
+          btn.onclick = async () => {
+            const next = btn.dataset.nextStato;
+            if (!window.confirm(`Confermi di spostare la segnalazione #${btn.dataset.toggleTicket} in "${next === "chiusa" ? "Gestite" : "Ricevute"}"?`)) return;
+            try {
+              await adminFetch("/admin/support/status", {
+                method: "POST",
+                body: { id: btn.dataset.toggleTicket, stato: next, sourceType: "segnalazioni" }
+              });
+              await loadAllData();
+            } catch (e) { alert(e.message); }
+          };
+        });
+      });
+    }
+
+    // Report Tester (2 macro-aree: Ricevuti / Gestiti)
+    function renderTesterReports() {
+      const fb = state.feedback_tester || [];
+      const openList = fb.filter(item => item.stato !== "chiusa");
+      const closedList = fb.filter(item => item.stato === "chiusa");
+
+      const findUserEmail = (uid) => {
+        const u = (state.utenti || []).find(x => String(x.id) === String(uid));
+        return u?.email || "";
+      };
+
+      const buildCard = (item) => {
+        const isOpen = item.stato !== "chiusa";
+        const email = findUserEmail(item.utente_id);
+        const dataRic = formatDateIT(item.created_at || item.creato_il);
+        const dataRisp = item.risposto_il ? formatDateIT(item.risposto_il) : null;
+        return `
+          <div class="ticket">
+            <div class="ticket-top">
+              <div>
+                <strong>${escapeText(item.nickname || "Tester")} (${escapeText(item.dispositivo || "n/d")})</strong>
+                <span class="pill ${isOpen ? "warn" : "ok"}">${isOpen ? "RICEVUTO" : "GESTITO"}</span>
+              </div>
+              <span class="pill">Semplicità ${item.voto_semplicita}★ • Velocità ${item.voto_velocita}★ • Utilità ${item.voto_utilita}★ • Grafica ${item.voto_grafica}★</span>
+            </div>
+            <div class="meta-txt" style="font-family:var(--mono);">
+              Ricevuto: ${escapeText(dataRic)}${dataRisp ? ` • Risposto il: ${escapeText(dataRisp)}` : ""}${email ? ` • ${escapeText(email)}` : ""}
+            </div>
+            <div class="meta-txt">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
+            ${item.cosa_ha_bloccato ? `<div class="ticket-msg"><strong>Blocchi:</strong> ${escapeText(item.cosa_ha_bloccato)}</div>` : ""}
+            ${item.idee_nuove ? `<div class="ticket-msg"><strong>Idee:</strong> ${escapeText(item.idee_nuove)}</div>` : ""}
+            <div class="row-actions">
+              <button type="button" class="primary" data-reply-tester="${escapeText(item.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
+              <button type="button" data-toggle-tester="${escapeText(item.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Segna gestito" : "Riapri"}</button>
+            </div>
+          </div>
+        `;
+      };
+
+      $("testerOpenList").innerHTML = openList.length
+        ? openList.map(buildCard).join("")
+        : `<div class="meta-txt">Nessun report tester in attesa.</div>`;
+
+      $("testerClosedList").innerHTML = closedList.length
+        ? closedList.map(buildCard).join("")
+        : `<div class="meta-txt">Nessun report tester gestito.</div>`;
+
+      ["testerOpenList", "testerClosedList"].forEach(containerId => {
+        $(containerId).querySelectorAll("[data-reply-tester]").forEach(btn => {
+          btn.onclick = () => {
+            const item = fb.find(x => String(x.id) === String(btn.dataset.replyTester));
+            if (!item) return;
+            openReplyModal({
+              id: item.id,
+              sourceType: "feedback_tester",
+              userId: item.utente_id || null,
+              email: findUserEmail(item.utente_id),
+              name: item.nickname || "Tester",
+              subject: "Grazie per il tuo feedback Beta Tester — CiavIA"
+            });
+          };
+        });
+
+        $(containerId).querySelectorAll("[data-toggle-tester]").forEach(btn => {
+          btn.onclick = async () => {
+            const next = btn.dataset.nextStato;
+            if (!window.confirm(`Confermi di spostare questo report in "${next === "chiusa" ? "Gestiti" : "Ricevuti"}"?`)) return;
+            try {
+              await adminFetch("/admin/support/status", {
+                method: "POST",
+                body: { id: btn.dataset.toggleTester, stato: next, sourceType: "feedback_tester" }
+              });
+              await loadAllData();
+            } catch (e) { alert(e.message); }
+          };
+        });
       });
     }
 
@@ -1382,10 +1474,14 @@
           method: "POST",
           body: {
             id: state.replyTicketId,
+            sourceType: state.replySourceType || "segnalazioni",
+            userId: state.replyUserId || null,
             toEmail: $("rEmail").value,
+            toName: state.replyToName || "",
             subject: $("rSubject").value,
             message: $("rMessage").value,
-            closeTicket: $("rCloseTicket").checked
+            closeTicket: $("rCloseTicket").checked,
+            sendBanner: $("rSendBanner").checked
           }
         });
         $("replyModal").classList.remove("open");
@@ -1395,7 +1491,7 @@
 
     $("userSearch").oninput = renderUsers;
     $("userSort").onchange = renderUsers;
-    $("ticketFilter").onchange = renderTickets;
+    
     $("refreshBtn").onclick = () => loadAllData().catch(err => alert(err.message));
 
     $("lockBtn").onclick = () => {
