@@ -258,6 +258,71 @@
       color: var(--primary);
     }
 
+    /* LISTA CITTÀ SCROLLABILE MOBILE-FRIENDLY */
+    .city-scroll-box {
+      max-height: 176px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .city-pick-btn {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .city-pick-btn:hover,
+    .city-pick-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* CONTROLLI RAPIDI SENZA TASTIERA */
+    .quick-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .step-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .mini-chip {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .mini-chip:hover { border-color: var(--primary); color: var(--text); }
+
     /* GRIGLIA 2x2 */
     .squares-grid {
       display: grid;
@@ -554,7 +619,7 @@
         <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="CiavIA Viaggi" />
         <div class="brand-text">
           <h1>✈️ Viaggi & Trasporti</h1>
-          <p class="brand-tagline">Scegli prima la città: gli strumenti si adattano e si precompilano in automatico.</p>
+          <p class="brand-tagline">Scegli la città da lista o ricerca rapida: moduli e calcoli si preimpostano da soli.</p>
         </div>
       </div>
 
@@ -599,15 +664,16 @@
       <span class="diary-pill" id="diary-count-pill">0 salvati</span>
     </button>
 
-    <!-- STEP 1: SELETTORE CITTÀ -->
+    <!-- STEP 1: SELETTORE CITTÀ CON LISTA SCROLLABILE -->
     <section class="city-hub-card" id="city-hub-card">
       <div id="city-hub-input-box">
         <strong style="font-size:14.5px; display:block; margin-bottom:4px;">📍 Dove vuoi andare?</strong>
-        <p class="modal-intro" style="margin-bottom:8px;">Inserisci la città del tuo viaggio: tutti gli strumenti sotto si imposteranno su questa meta.</p>
-        <form id="form-set-city" class="city-hub-form">
-          <input id="hub-city-input" type="text" placeholder="Es. Berlino, Milano, Palermo, Roma..." autocomplete="off" required />
-          <button type="submit" class="btn-primary" style="width:auto; padding:11px 18px;">Conferma città</button>
+        <p class="modal-intro" style="margin-bottom:8px;">Tocca una città dalla lista scrollabile oppure filtra/scrivi qualsiasi altra meta.</p>
+        <form id="form-set-city" class="city-hub-form" style="margin-bottom:8px;">
+          <input id="hub-city-input" type="text" placeholder="Filtra lista o scrivi città (es. Berlino, Palermo...)" autocomplete="off" required />
+          <button type="submit" class="btn-primary" style="width:auto; padding:11px 18px;">Conferma</button>
         </form>
+        <div class="city-scroll-box" id="hub-city-list" aria-label="Lista città disponibili"></div>
       </div>
 
       <div id="city-hub-active-box" class="city-hub-active hidden">
@@ -621,7 +687,7 @@
       </div>
     </section>
 
-    <!-- GRIGLIA STRUMENTI (VISIBILE DOPO SCELTA CITTÀ) -->
+    <!-- GRIGLIA STRUMENTI -->
     <section class="squares-grid hidden" id="tools-grid" aria-label="Strumenti di viaggio">
       <button type="button" class="square-tile" id="btn-open-trips">
         <div class="square-head">
@@ -699,11 +765,11 @@
             <div class="form-grid">
               <div class="field">
                 <label for="v-partenza">Partenza</label>
-                <input id="v-partenza" type="text" placeholder="Es. Reggio Calabria" required />
+                <input id="v-partenza" type="text" placeholder="Tocca città sotto o scrivi" required />
               </div>
               <div class="field">
                 <label for="v-destinazione">Destinazione</label>
-                <input id="v-destinazione" type="text" placeholder="Es. Berlino" required />
+                <input id="v-destinazione" type="text" required />
               </div>
               <div class="field">
                 <label for="v-data">Data (opzionale)</label>
@@ -720,6 +786,7 @@
                 </select>
               </div>
             </div>
+            <div class="city-scroll-box" id="trips-origin-chips" style="max-height:110px;" aria-label="Selezione rapida partenza"></div>
             <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative (1 token)</button>
           </form>
           <div id="status-viaggio" class="status-box"></div>
@@ -809,7 +876,7 @@
     </div>
   </div>
 
-  <!-- MODALE 3: ESPLORA CITTÀ (B&B, MUSEI, CUCINA, BIRRERIE/LOCALI) -->
+  <!-- MODALE 3: ESPLORA CITTÀ -->
   <div class="modal-backdrop" id="explore-modal" role="dialog" aria-modal="true" aria-labelledby="explore-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -866,12 +933,12 @@
             <strong>🗺️ Percorso in auto verso <span id="auto-city-label">destinazione</span></strong>
             <span class="badge free">0 token</span>
           </div>
-          <div class="form-grid" style="margin-top:4px;">
-            <div class="field full">
-              <label for="a-partenza">Da dove parti in auto?</label>
-              <input id="a-partenza" type="text" placeholder="Es. Reggio Calabria" />
-            </div>
+          <div class="field" style="margin-top:4px;">
+            <label for="a-partenza">Città di partenza (stima km automatica)</label>
+            <input id="a-partenza" type="text" placeholder="Tocca una città sotto o scrivi" />
           </div>
+          <div class="city-scroll-box" id="auto-origin-chips" style="max-height:110px; margin-top:4px;" aria-label="Città partenza auto"></div>
+          <div id="auto-est-note" class="option-meta" style="margin-top:4px;"></div>
           <div class="btn-row" style="margin-top:6px;">
             <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Apri percorso su Google Maps</a>
             <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio auto in città</a>
@@ -881,29 +948,65 @@
 
         <div class="section-divider">
           <div class="option-top">
-            <h4 class="section-subhead">⛽ Calcolatore Costo Auto</h4>
+            <h4 class="section-subhead">⛽ Calcolatore Costo Auto (a tap o manuale)</h4>
             <span class="badge free">0 token</span>
           </div>
           <div class="form-grid">
             <div class="field">
-              <label for="c-km">Distanza totale (km)</label>
-              <input id="c-km" type="number" min="1" step="1" value="300" />
+              <label for="c-km">Distanza stimata (km)</label>
+              <input id="c-km" type="number" min="1" step="10" value="300" />
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" data-step="c-km" data-delta="-50">−</button>
+                <button type="button" class="step-btn" data-step="c-km" data-delta="50">+</button>
+                <button type="button" class="mini-chip" data-preset="c-km" data-val="150">150</button>
+                <button type="button" class="mini-chip" data-preset="c-km" data-val="500">500</button>
+                <button type="button" class="mini-chip" data-preset="c-km" data-val="1000">1000</button>
+              </div>
             </div>
             <div class="field">
               <label for="c-kml">Consumo medio (km/l)</label>
               <input id="c-kml" type="number" min="1" step="0.5" value="16" />
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" data-step="c-kml" data-delta="-1">−</button>
+                <button type="button" class="step-btn" data-step="c-kml" data-delta="1">+</button>
+                <button type="button" class="mini-chip" data-preset="c-kml" data-val="12">12</button>
+                <button type="button" class="mini-chip" data-preset="c-kml" data-val="16">16</button>
+                <button type="button" class="mini-chip" data-preset="c-kml" data-val="20">20</button>
+              </div>
             </div>
             <div class="field">
               <label for="c-prezzo">Prezzo carburante (€/l)</label>
-              <input id="c-prezzo" type="number" min="0.1" step="0.01" value="1.80" />
+              <input id="c-prezzo" type="number" min="0.1" step="0.05" value="1.80" />
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" data-step="c-prezzo" data-delta="-0.05">−</button>
+                <button type="button" class="step-btn" data-step="c-prezzo" data-delta="0.05">+</button>
+                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.75">1,75</button>
+                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.85">1,85</button>
+                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.95">1,95</button>
+              </div>
             </div>
             <div class="field">
               <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
-              <input id="c-pedaggi" type="number" min="0" step="1" value="0" />
+              <input id="c-pedaggi" type="number" min="0" step="5" value="0" />
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="-5">−</button>
+                <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="5">+</button>
+                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="0">0 €</button>
+                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="25">25 €</button>
+                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="60">60 €</button>
+              </div>
             </div>
             <div class="field full">
-              <label for="c-persone">Numero persone in auto</label>
+              <label for="c-persone">Persone in auto</label>
               <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
+              <div class="quick-stepper">
+                <button type="button" class="step-btn" data-step="c-persone" data-delta="-1">−</button>
+                <button type="button" class="step-btn" data-step="c-persone" data-delta="1">+</button>
+                <button type="button" class="mini-chip" data-preset="c-persone" data-val="1">1</button>
+                <button type="button" class="mini-chip" data-preset="c-persone" data-val="2">2</button>
+                <button type="button" class="mini-chip" data-preset="c-persone" data-val="3">3</button>
+                <button type="button" class="mini-chip" data-preset="c-persone" data-val="4">4</button>
+              </div>
             </div>
           </div>
           <div class="calc-result">
@@ -920,7 +1023,7 @@
 
         <div class="section-divider">
           <div class="option-top">
-            <h4 class="section-subhead">🤖 Guida Noleggio Auto, ZTL e Costi Medi</h4>
+            <h4 class="section-subhead">🤖 Noleggio Auto, ZTL e Costi Medi</h4>
             <span class="badge">1 token</span>
           </div>
           <button type="button" class="btn-primary" id="btn-submit-auto-ia">🔑 Cerca compagnie noleggio, costi medi e ZTL (1 token)</button>
@@ -1050,13 +1153,11 @@
         <button type="button" class="btn-secondary" data-close-modal="diary-modal">✕ Chiudi</button>
       </div>
 
-      <!-- VISTA CARTELLE -->
       <div class="modal-body" id="diary-folders-view">
         <p class="modal-intro">Ogni volta che salvi un report viene archiviato automaticamente nella cartella della sua città.</p>
         <div id="diary-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- VISTA REPORT DENTRO UNA CARTELLA -->
       <div class="modal-body" id="diary-list-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <button type="button" class="btn-secondary" id="btn-diary-folders-back">← Tutte le cartelle</button>
@@ -1065,7 +1166,6 @@
         <div id="diary-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- VISTA DETTAGLIO SINGOLO REPORT -->
       <div class="modal-body" id="diary-detail-view" style="display:none;">
         <div>
           <button type="button" class="btn-secondary" id="btn-diary-back">← Torna alla cartella</button>
@@ -1118,6 +1218,34 @@
     const ACTIVE_CITY_KEY = "ciavia_viaggi_active_city_v1";
     const SKIP_CLEAR_WARN_KEY = "ciavia_viaggi_skip_clear_warn_v1";
 
+    // Città scrollabili preimpostate con coordinate per stima km stradali a 0 token
+    const POPULAR_CITIES = [
+      { name: "Reggio Calabria", lat: 38.1113, lon: 15.6473, sea: true },
+      { name: "Messina", lat: 38.1938, lon: 15.5540, sea: true },
+      { name: "Palermo", lat: 38.1157, lon: 13.3615, sea: true },
+      { name: "Catania", lat: 37.5079, lon: 15.0830, sea: true },
+      { name: "Napoli", lat: 40.8518, lon: 14.2681, sea: true },
+      { name: "Roma", lat: 41.9028, lon: 12.4964, sea: false },
+      { name: "Firenze", lat: 43.7696, lon: 11.2558, sea: false },
+      { name: "Bologna", lat: 44.4949, lon: 11.3426, sea: false },
+      { name: "Milano", lat: 45.4642, lon: 9.1900, sea: false },
+      { name: "Torino", lat: 45.0703, lon: 7.6869, sea: false },
+      { name: "Venezia", lat: 45.4408, lon: 12.3155, sea: true },
+      { name: "Bari", lat: 41.1171, lon: 16.8719, sea: true },
+      { name: "Cagliari", lat: 39.2238, lon: 9.1217, sea: true },
+      { name: "Olbia", lat: 40.9236, lon: 9.5034, sea: true },
+      { name: "Genova", lat: 44.4056, lon: 8.9463, sea: true },
+      { name: "Berlino", lat: 52.5200, lon: 13.4050, sea: false },
+      { name: "Monaco di Baviera", lat: 48.1351, lon: 11.5820, sea: false },
+      { name: "Parigi", lat: 48.8566, lon: 2.3522, sea: false },
+      { name: "Londra", lat: 51.5072, lon: -0.1276, sea: false },
+      { name: "Madrid", lat: 40.4168, lon: -3.7038, sea: false },
+      { name: "Barcellona", lat: 41.3874, lon: 2.1686, sea: true },
+      { name: "Vienna", lat: 48.2082, lon: 16.3738, sea: false },
+      { name: "Amsterdam", lat: 52.3676, lon: 4.9041, sea: false },
+      { name: "Praga", lat: 50.0755, lon: 14.4378, sea: false }
+    ];
+
     const MARITIME_KEYWORDS = [
       "messina", "reggio", "villa san giovanni", "palermo", "catania", "sicilia", "sardegna",
       "olbia", "cagliari", "porto torres", "golfo aranci", "napoli", "ischia", "capri", "procida",
@@ -1145,7 +1273,31 @@
       return /^https?:\/\//i.test(s) ? s : "";
     }
 
+    function findKnownCity(name) {
+      const q = String(name || "").trim().toLowerCase();
+      if (!q) return null;
+      return POPULAR_CITIES.find(c => c.name.toLowerCase() === q || c.name.toLowerCase().includes(q)) || null;
+    }
+
+    function estimateRoadKm(fromName, toName) {
+      const a = findKnownCity(fromName);
+      const b = findKnownCity(toName);
+      if (!a || !b) return null;
+      if (a.name === b.name) return 0;
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(b.lat - a.lat);
+      const dLon = toRad(b.lon - a.lon);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+      const straight = 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+      return Math.round((straight * 1.25) / 5) * 5;
+    }
+
     function isMaritimeCity(city) {
+      const known = findKnownCity(city);
+      if (known && known.name.toLowerCase() === String(city || "").trim().toLowerCase()) {
+        return Boolean(known.sea);
+      }
       const c = String(city || "").trim().toLowerCase();
       return MARITIME_KEYWORDS.some(k => c.includes(k));
     }
@@ -1195,10 +1347,6 @@
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
 
-    function isUserRegistered() {
-      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-    }
-
     // --- TEMA & DATA/ORA ---
     const btnTheme = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
@@ -1224,14 +1372,76 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
-    // --- GESTIONE CITTÀ ATTIVA (CUORE DEL NUOVO FLUSSO) ---
+    // --- LISTE CITTÀ SCROLLABILI ---
+    const hubCityInput = document.getElementById("hub-city-input");
+    const hubCityList = document.getElementById("hub-city-list");
+    const inputPartenza = document.getElementById("v-partenza");
+    const autoPartenza = document.getElementById("a-partenza");
+
+    function renderHubCityScrollList(filterText = "") {
+      const q = String(filterText || "").trim().toLowerCase();
+      const filtered = q
+        ? POPULAR_CITIES.filter(c => c.name.toLowerCase().includes(q))
+        : POPULAR_CITIES;
+
+      hubCityList.innerHTML = filtered.length
+        ? filtered.map(c => `
+            <button type="button" class="city-pick-btn ${c.name.toLowerCase() === activeCity.toLowerCase() ? "selected" : ""}" data-pick-dest="${escapeHtml(c.name)}">
+              ${escapeHtml(c.name)}
+            </button>
+          `).join("")
+        : `<span class="option-meta">Nessuna corrispondenza in lista: premi <strong>Conferma</strong> per usare "${escapeHtml(filterText)}".</span>`;
+
+      hubCityList.querySelectorAll("[data-pick-dest]").forEach(btn => {
+        btn.addEventListener("click", () => applyActiveCity(btn.dataset.pickDest));
+      });
+    }
+
+    function renderOriginChips(containerId, targetInput, onPick) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = POPULAR_CITIES.map(c => `
+        <button type="button" class="city-pick-btn ${targetInput.value.trim().toLowerCase() === c.name.toLowerCase() ? "selected" : ""}" data-pick-orig="${escapeHtml(c.name)}">
+          ${escapeHtml(c.name)}
+        </button>
+      `).join("");
+
+      box.querySelectorAll("[data-pick-orig]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.pickOrig;
+          targetInput.value = val;
+          try { localStorage.setItem(LAST_FROM_KEY, val); } catch {}
+          inputPartenza.value = val;
+          autoPartenza.value = val;
+          renderOriginChips("trips-origin-chips", inputPartenza, syncEstimatedDistance);
+          renderOriginChips("auto-origin-chips", autoPartenza, syncEstimatedDistance);
+          if (typeof onPick === "function") onPick();
+        });
+      });
+    }
+
+    hubCityInput.addEventListener("input", () => renderHubCityScrollList(hubCityInput.value));
+
+    function syncEstimatedDistance() {
+      const from = (autoPartenza.value || inputPartenza.value || "").trim();
+      const est = estimateRoadKm(from, activeCity);
+      const noteEl = document.getElementById("auto-est-note");
+      if (est !== null && est > 0) {
+        document.getElementById("c-km").value = est;
+        noteEl.textContent = `📏 Distanza stradale stimata ${from} → ${activeCity}: ~${est} km (0 token). Puoi modificarla sotto.`;
+      } else {
+        noteEl.textContent = "💡 Tocca una città di partenza sopra per stimare i km o apri direttamente Google Maps.";
+      }
+      updateAutoMapsLinks();
+      aggiornaCalcoloAuto();
+    }
+
     function updateAutoMapsLinks() {
-      const from = (document.getElementById("a-partenza").value || "").trim();
+      const from = (autoPartenza.value || "").trim();
       const dest = activeCity || "";
-      const routeUrl = from
+      document.getElementById("btn-maps-route").href = from
         ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(dest)}&travelmode=driving`
         : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=driving`;
-      document.getElementById("btn-maps-route").href = routeUrl;
       document.getElementById("btn-maps-rental").href = `https://www.google.com/maps/search/${encodeURIComponent("noleggio auto " + dest)}`;
       document.getElementById("btn-maps-parking").href = `https://www.google.com/maps/search/${encodeURIComponent("parcheggio " + dest)}`;
     }
@@ -1243,6 +1453,7 @@
         document.getElementById("city-hub-active-box").classList.add("hidden");
         document.getElementById("tools-grid").classList.add("hidden");
         document.getElementById("ferry-fallback-wrap").classList.add("hidden");
+        renderHubCityScrollList("");
         return;
       }
 
@@ -1252,7 +1463,6 @@
       document.getElementById("city-hub-active-box").classList.remove("hidden");
       document.getElementById("tools-grid").classList.remove("hidden");
 
-      // Precompila testi e moduli
       document.getElementById("desc-trips").textContent = `Raggiungi ${activeCity} con treni, aerei, bus o auto.`;
       document.getElementById("desc-city").textContent = `Metro, bus, aeroporto e taxi a ${activeCity}.`;
       document.getElementById("desc-explore").textContent = `B&B, musei, cucina tipica e birrerie a ${activeCity}.`;
@@ -1263,19 +1473,16 @@
       document.getElementById("explore-city-name").textContent = activeCity;
       document.getElementById("auto-city-label").textContent = activeCity;
 
-      // Mostra o nasconde Traghetti in base alla città
       const maritime = isMaritimeCity(activeCity);
       document.getElementById("btn-open-ferries").classList.toggle("hidden", !maritime);
       document.getElementById("ferry-fallback-wrap").classList.toggle("hidden", maritime);
 
-      // Link rapidi Trasporti Maps
       document.getElementById("city-maps-links").innerHTML = `
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("metro bus " + activeCity)}" target="_blank" rel="noopener noreferrer">🚇 Metro / Bus</a>
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("stazione " + activeCity)}" target="_blank" rel="noopener noreferrer">🚆 Stazione</a>
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("taxi " + activeCity)}" target="_blank" rel="noopener noreferrer">🚕 Taxi</a>
       `;
 
-      // Link rapidi Esplora (0 token)
       document.getElementById("explore-quick-links").innerHTML = `
         <a class="chip-btn" href="https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🏨 Booking ${escapeHtml(activeCity)}</a>
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("hotel b&b " + activeCity)}" target="_blank" rel="noopener noreferrer">🛏️ B&B su Maps</a>
@@ -1284,25 +1491,23 @@
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("musei attrazioni " + activeCity)}" target="_blank" rel="noopener noreferrer">🏛️ Musei & Piazze</a>
       `;
 
-      updateAutoMapsLinks();
+      syncEstimatedDistance();
     }
 
     document.getElementById("form-set-city").addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = document.getElementById("hub-city-input").value.trim();
+      const val = hubCityInput.value.trim();
       if (val) applyActiveCity(val);
     });
 
     document.getElementById("btn-change-city").addEventListener("click", () => {
-      document.getElementById("hub-city-input").value = activeCity;
+      hubCityInput.value = "";
       document.getElementById("city-hub-input-box").classList.remove("hidden");
       document.getElementById("city-hub-active-box").classList.add("hidden");
-      document.getElementById("hub-city-input").focus();
+      renderHubCityScrollList("");
+      hubCityInput.focus();
     });
 
-    // Memoria partenza
-    const inputPartenza = document.getElementById("v-partenza");
-    const autoPartenza = document.getElementById("a-partenza");
     try {
       const lastFrom = localStorage.getItem(LAST_FROM_KEY);
       if (lastFrom) {
@@ -1311,11 +1516,13 @@
       }
       const savedCity = localStorage.getItem(ACTIVE_CITY_KEY);
       if (savedCity) applyActiveCity(savedCity);
-    } catch {}
+      else renderHubCityScrollList("");
+    } catch { renderHubCityScrollList(""); }
 
     autoPartenza.addEventListener("input", () => {
       try { localStorage.setItem(LAST_FROM_KEY, autoPartenza.value.trim()); } catch {}
-      updateAutoMapsLinks();
+      inputPartenza.value = autoPartenza.value;
+      syncEstimatedDistance();
     });
 
     // --- API ---
@@ -1563,6 +1770,7 @@
     }
     document.getElementById("btn-open-trips").addEventListener("click", () => {
       statusViaggio.className = "status-box";
+      renderOriginChips("trips-origin-chips", inputPartenza);
       showTripsView(lastTripSnapshot ? "result" : "input");
       openModal("trips-modal");
     });
@@ -1797,17 +2005,17 @@
       } finally { btn.disabled = false; }
     });
 
-    // --- MODALE 4: AUTO & NOLEGGIO ---
+    // --- MODALE 4: AUTO, STEPPER RAPIDI & NOLEGGIO ---
     let lastAutoSnapshot = null;
     document.getElementById("btn-open-auto").addEventListener("click", () => {
-      updateAutoMapsLinks();
-      aggiornaCalcoloAuto();
+      renderOriginChips("auto-origin-chips", autoPartenza, syncEstimatedDistance);
+      syncEstimatedDistance();
       openModal("auto-modal");
     });
 
     function aggiornaCalcoloAuto() {
       const km = Math.max(0, Number(document.getElementById("c-km").value) || 0);
-      const kml = Math.max(0.1, Number(document.getElementById("c-kml").value) || 15);
+      const kml = Math.max(0.5, Number(document.getElementById("c-kml").value) || 15);
       const prezzo = Math.max(0, Number(document.getElementById("c-prezzo").value) || 0);
       const pedaggi = Math.max(0, Number(document.getElementById("c-pedaggi").value) || 0);
       const persone = Math.max(1, Number(document.getElementById("c-persone").value) || 1);
@@ -1815,6 +2023,28 @@
       document.getElementById("calc-totale").textContent = `${totale.toFixed(2).replace(".", ",")} €`;
       document.getElementById("calc-testa").textContent = `${(totale / persone).toFixed(2).replace(".", ",")} €`;
     }
+
+    document.querySelectorAll("[data-step]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.step);
+        if (!input) return;
+        const delta = Number(btn.dataset.delta) || 0;
+        const minVal = Number(input.min) || 0;
+        const next = Math.max(minVal, Number((Number(input.value || 0) + delta).toFixed(2)));
+        input.value = next;
+        aggiornaCalcoloAuto();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.preset);
+        if (!input) return;
+        input.value = btn.dataset.val;
+        aggiornaCalcoloAuto();
+      });
+    });
+
     ["c-km", "c-kml", "c-prezzo", "c-pedaggi", "c-persone"].forEach(id => document.getElementById(id).addEventListener("input", aggiornaCalcoloAuto));
     aggiornaCalcoloAuto();
 

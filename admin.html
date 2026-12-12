@@ -989,7 +989,7 @@
           await loadAllData();
         }
       },
-      {
+      { 
         id: "gift_supporter",
         label: () => "🎁 Regala Supporter",
         cls: () => "primary",
@@ -999,6 +999,26 @@
           await adminFetch("/admin/users/update", {
             method: "POST",
             body: { id: u.id, ruolo: "supporter", supporter_gift_notice: true }
+          });
+          await loadAllData();
+        }
+
+      },
+      {
+        id: "toggle_developer",
+        label: (u) => u.ruolo === "developer" ? "↩️ Togli Dev (300 tok)" : "⚡ Dev (300 tok)",
+        cls: (u) => u.ruolo === "developer" ? "warn-btn" : "",
+        visible: () => true,
+        run: async (u) => {
+          const isDev = u.ruolo === "developer";
+          const nextRole = isDev ? "supporter" : "developer";
+          const msg = isDev
+            ? `Vuoi rimuovere il ruolo Sviluppatore (300 token) a ${u.nickname || u.email} e riportarlo a Supporter?`
+            : `Vuoi dare i superpoteri Sviluppatore (300 token/giorno) a ${u.nickname || u.email}?`;
+          if (!window.confirm(msg)) return;
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, ruolo: nextRole }
           });
           await loadAllData();
         }
