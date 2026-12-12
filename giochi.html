@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CERCA GIOCHI — CiavIA</title>
+  <title>Cerca Giochi — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
-
   <style>
     :root {
       --bg: #f6f8fb;
@@ -23,16 +22,18 @@
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --purple-bg: #f3e8ff;
+      --purple-soft: #f3e8ff;
       --purple-text: #7e22ce;
-      --blue-bg: #e0f2fe;
-      --blue-text: #0369a1;
-      --green-bg: #dcfce7;
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --sky-text: #0369a1;
+      --green-soft: #dcfce7;
       --green-text: #15803d;
-      --amber-bg: #fef3c7;
+      --amber-soft: #fef3c7;
       --amber-text: #b45309;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
       --star-on: #f59e0b;
       --star-off: #cbd5e1;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
@@ -49,16 +50,16 @@
       --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.16);
-      --purple-bg: rgba(126, 34, 206, 0.25);
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --purple-soft: rgba(168, 85, 247, 0.22);
       --purple-text: #d8b4fe;
-      --blue-bg: rgba(3, 105, 161, 0.25);
-      --blue-text: #7dd3fc;
-      --green-bg: rgba(21, 128, 61, 0.22);
+      --sky-soft: rgba(14, 165, 233, 0.2);
+      --sky-text: #38bdf8;
+      --green-soft: rgba(34, 197, 94, 0.2);
       --green-text: #4ade80;
-      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --star-off: #475569;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
@@ -66,25 +67,28 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       padding: 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      padding-bottom: 40px;
     }
 
-    /* TESTATA COMPATTA UNIFORME */
+    /* TESTATA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
@@ -112,15 +116,8 @@
     .brand-text {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .brand-text h1 {
@@ -136,19 +133,6 @@
       color: var(--muted);
       font-size: 13px;
       line-height: 1.35;
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
     .top-controls {
@@ -218,6 +202,7 @@
       font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
+      touch-action: manipulation;
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -256,461 +241,398 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* TAB PRINCIPALI */
-    .tabs-bar {
-      display: flex;
-      gap: 8px;
+    /* PLANCIA MINIMAL: 1 RETTANGOLARE IN ALTO + 2 QUADRATI SOTTO */
+    .hero-tile {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 14px;
+      border-radius: 18px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .tab-btn {
+    .hero-tile:hover,
+    .hero-tile:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
       flex: 1;
+    }
+
+    .tile-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      font-size: 23px;
+      flex-shrink: 0;
     }
+    .tone-search { background: var(--primary-soft); }
+    .tone-wish { background: var(--amber-soft); }
+    .tone-archive { background: var(--purple-soft); }
 
-    .tab-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .tab-btn .tab-count {
-      font-size: 11.5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08);
-      color: inherit;
-    }
-
-    .tab-btn.active .tab-count {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
-    .tab-panel.active { display: flex; }
-
-    /* CARD E BOTTONI */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .search-stack {
+    .hero-text {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 2px;
+      min-width: 0;
     }
 
-    .gemini-bar {
+    .hero-text strong {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .square-tile {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 148px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .gemini-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      font-size: 14.5px;
-      background: var(--surface-subtle);
-      color: var(--text);
+    .square-tile:hover,
+    .square-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
       outline: none;
     }
-    .gemini-input:focus {
+    .square-tile:active { transform: scale(0.985); }
+
+    .square-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .square-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .square-tag.has-items { background: var(--primary-soft); color: var(--primary); }
+    .square-tag.amber { background: var(--amber-soft); color: var(--amber-text); }
+
+    .square-body h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .square-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* ELEMENTI INTERNI MODALI */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      width: 100%;
+      padding: 12px 16px;
       border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
       font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
-      transition: 0.15s;
-      white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
-    .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s;
-      white-space: nowrap;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      text-decoration: none;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
     }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
-    .btn-secondary.is-active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
-    .btn-danger {
-      background: var(--danger-soft);
-      border: 1px solid transparent;
-      color: var(--danger-text);
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 8px 12px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .pre-filters-drawer {
-      display: none;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .pre-filters-drawer.open { display: grid; }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 13.5px;
       background: var(--surface-subtle);
       color: var(--text);
-      outline: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      text-decoration: none;
     }
-    .field input:focus, .field select:focus { border-color: var(--primary); }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
 
-    .quick-chips {
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
+
+    .btn-row {
       display: flex;
-      gap: 7px;
       flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
     .chip-btn {
-      background: var(--surface-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border);
+      background: var(--surface-subtle);
       color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
-      transition: 0.15s;
+      touch-action: manipulation;
     }
     .chip-btn:hover {
-      background: var(--primary-soft);
+      background: var(--surface-hover);
       border-color: var(--primary);
-      color: var(--primary);
     }
-
-    /* BARRA AZIONI RISULTATI */
-    .results-toolbar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-    }
-    .results-toolbar.show { display: flex; }
-
-    .results-toolbar-left,
-    .results-toolbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* GRIGLIA CARD GIOCHI */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .game-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-2px);
+    .chip-btn.primary {
+      background: var(--primary);
       border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
+      color: #ffffff;
+    }
+    .chip-btn.primary:hover { background: var(--primary-hover); }
+    .chip-btn.save-note {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-text);
+    }
+    .chip-btn.save-note.saved {
+      background: var(--green-soft);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+    .chip-btn.wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-bg);
+      color: #ffffff;
+    }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
+    .chip-btn.danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
     }
 
-    .game-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .game-title {
-      font-weight: 800;
-      font-size: 15.5px;
-      line-height: 1.25;
-      margin: 0;
-    }
-
-    .score-pill {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--amber-bg);
-      color: var(--amber-text);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .badges-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge-genre {
-      background: var(--purple-bg);
-      color: var(--purple-text);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .badge-platform {
-      background: var(--blue-bg);
-      color: var(--blue-text);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .badge-demo {
-      background: var(--green-bg);
-      color: var(--green-text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .game-meta-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      border-radius: 8px;
+      background: var(--surface-hover);
       color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.platform { background: var(--sky-soft); color: var(--sky-text); }
+    .badge.genre { background: var(--purple-soft); color: var(--purple-text); }
+    .badge.demo { background: var(--green-soft); color: var(--green-text); }
+    .badge.score { background: var(--amber-soft); color: var(--amber-text); border-radius: 999px; font-weight: 800; }
+
+    .status-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
     }
 
-    .price-strong {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .game-card-actions {
-      display: flex;
-      gap: 6px;
+    .section-divider {
       padding-top: 10px;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-
-    .game-card-actions .btn-secondary {
-      flex: 1;
-      justify-content: center;
-      padding: 7px 9px;
+    .section-subhead {
       font-size: 12.5px;
-    }
-
-    .btn-star {
-      flex: 0 0 auto !important;
-      width: 36px;
-      padding: 7px 0 !important;
-      font-size: 15px !important;
-    }
-    .btn-star.saved {
-      background: var(--amber-bg);
-      border-color: var(--star-on);
-      color: var(--amber-text);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
+      font-weight: 800;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    /* SOTTO-TAB SALVATI */
-    .subtabs-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .subtabs-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .saved-search-card {
-      background: var(--card);
+    /* SCHEDE GIOCO */
+    .game-row-card {
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .saved-search-info {
+      border-radius: 13px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      min-width: 200px;
-      flex: 1;
-    }
-
-    .saved-search-info strong { font-size: 15px; }
-    .saved-search-info span { font-size: 12.5px; color: var(--muted); }
-
-    .saved-search-actions {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .game-row-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
     }
 
-    /* MODALI */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      z-index: 9999;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 520px;
-      max-height: 85dvh;
-      overflow-y: auto;
-      padding: 20px 22px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-head {
+    .option-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .modal-head h3 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.25;
+    .option-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .price-strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
     }
 
     .score-box {
@@ -722,7 +644,6 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .score-row {
       display: flex;
       justify-content: space-between;
@@ -730,10 +651,8 @@
       font-size: 13px;
       color: var(--muted);
     }
-
     .stars { color: var(--star-on); letter-spacing: 1px; }
     .stars .off { color: var(--star-off); }
-
     .score-total {
       display: flex;
       justify-content: space-between;
@@ -745,38 +664,121 @@
     }
     .score-total span:last-child { color: var(--primary); font-size: 14px; }
 
-    .modal-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.55;
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
       color: var(--text);
-    }
-
-    .modal-actions {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85dvh;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 460px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
     }
 
-    .checkbox-label {
-      display: inline-flex;
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .confirm-check {
+      display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
+      color: var(--muted);
       cursor: pointer;
     }
-    .checkbox-label strong { color: var(--green-text); }
-
-    /* RESPONSIVE */
-    @media (max-width: 960px) {
-      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
+
     @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
+      body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
@@ -787,9 +789,13 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .card { padding: 14px 15px; }
-      .pre-filters-drawer { grid-template-columns: 1fr; }
-      .games-grid { grid-template-columns: 1fr; }
+      .hero-tile { padding: 14px; }
+      .squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .square-tile { min-height: 134px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 42px; height: 42px; font-size: 20px; border-radius: 12px; }
+      .square-body h2 { font-size: 14.5px; }
+      .square-body p { font-size: 11.5px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -799,11 +805,8 @@
       <div class="brand-inline">
         <img class="brand-logo" src="Assets/gamer_logo.webp" alt="Logo Cerca Giochi" />
         <div class="brand-text">
-          <div class="title-row">
-            <h1 id="page-title">🎮 Cerca Giochi</h1>
-            <span class="pill-badge" id="badge-count">0 titoli</span>
-          </div>
-          <p class="brand-tagline">Trova 10–12 titoli aggiornati (1 token), salva i preferiti o le ricerche e apri lo store.</p>
+          <h1>🎮 Cerca Giochi</h1>
+          <p class="brand-tagline">Trova titoli aggiornati, salva la Wishlist e riapri le ricerche a 0 token.</p>
         </div>
       </div>
 
@@ -840,231 +843,362 @@
       </div>
     </header>
 
-    <!-- 2 TAB PRINCIPALI -->
-    <nav class="tabs-bar" aria-label="Sezioni Cerca Giochi">
-      <button type="button" class="tab-btn active" data-tab="cerca">🔍 Cerca Giochi</button>
-      <button type="button" class="tab-btn" data-tab="salvati">
-        ⭐ Salvati <span class="tab-count" id="saved-total-count">0</span>
+    <!-- 1. RIQUADRO PRINCIPALE: CERCA GIOCHI -->
+    <button type="button" class="hero-tile" id="btn-open-search">
+      <span class="hero-left">
+        <span class="tile-icon tone-search" aria-hidden="true">🔍</span>
+        <span class="hero-text">
+          <strong>Cerca Giochi</strong>
+          <span id="hero-search-sub">Trova 10–12 titoli aggiornati per genere, piattaforma o stile.</span>
+        </span>
+      </span>
+      <span class="hero-pill" id="hero-search-pill">1 token</span>
+    </button>
+
+    <!-- 2. DUE RIQUADRI QUADRATI: WISHLIST & RICERCHE SALVATE -->
+    <section class="squares-grid" aria-label="Archivio Giochi">
+      <button type="button" class="square-tile" id="btn-open-wishlist">
+        <div class="square-head">
+          <span class="tile-icon tone-wish" aria-hidden="true">⭐</span>
+          <span class="square-tag" id="wishlist-count-badge">0 titoli</span>
+        </div>
+        <div class="square-body">
+          <h2>Wishlist Titoli</h2>
+          <p>I giochi salvati con scheda completa e link store.</p>
+        </div>
       </button>
-    </nav>
 
-    <div class="notice" id="notice-box" role="status" aria-live="polite"></div>
-
-    <!-- TAB 1: CERCA -->
-    <div class="tab-panel active" id="panel-cerca">
-      <section class="card search-stack">
-        <div class="gemini-bar">
-          <input
-            type="text"
-            id="gemini-query"
-            class="gemini-input"
-            placeholder="Es. calcio, simulatori di guida, RPG fantasy, gestionali..."
-          />
-          <button class="btn-secondary" id="btn-toggle-prefilters" type="button">🎛️ Pre-filtri</button>
-          <button class="btn-primary" id="btn-search" type="button">🔍 Cerca (1 token)</button>
+      <button type="button" class="square-tile" id="btn-open-searches">
+        <div class="square-head">
+          <span class="tile-icon tone-archive" aria-hidden="true">🗂️</span>
+          <span class="square-tag" id="searches-count-badge">0 ricerche</span>
         </div>
-
-        <div class="pre-filters-drawer" id="pre-filters-drawer">
-          <div class="field">
-            <label for="search-platform">🎮 Piattaforma da cercare</label>
-            <select id="search-platform">
-              <option value="Tutte" selected>Tutte le piattaforme</option>
-              <option value="PC / Steam">PC / Steam</option>
-              <option value="PlayStation 5">PlayStation 5</option>
-              <option value="Xbox Series X|S">Xbox Series X|S</option>
-              <option value="Nintendo Switch">Nintendo Switch</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="search-focus">🎯 Periodo / Stile</label>
-            <select id="search-focus">
-              <option value="recenti" selected>🔥 Più recenti (2025–2027)</option>
-              <option value="migliori">🏆 Migliori di sempre</option>
-              <option value="free">🆓 Free-to-Play / con Demo</option>
-              <option value="multiplayer">👥 Multiplayer / Co-op</option>
-            </select>
-          </div>
+        <div class="square-body">
+          <h2>Ricerche Salvate</h2>
+          <p>Riapri le tue ricerche precedenti a 0 token.</p>
         </div>
-
-        <div class="quick-chips" aria-label="Ricerche rapide">
-          <button class="chip-btn" type="button" data-q="giochi di calcio recenti" data-focus="recenti">⚽ Calcio</button>
-          <button class="chip-btn" type="button" data-q="simulatori di guida e corse" data-focus="recenti">🏎️ Corse & Sim</button>
-          <button class="chip-btn" type="button" data-q="migliori giochi indie e gestionali" data-focus="recenti">🏗️ Gestionali & Indie</button>
-          <button class="chip-btn" type="button" data-q="action RPG open world" data-focus="recenti">⚔️ Action RPG</button>
-          <button class="chip-btn" type="button" data-q="migliori giochi gratuiti" data-focus="free">🆓 Free-to-Play</button>
-        </div>
-      </section>
-
-      <!-- BARRA AZIONI RISULTATI -->
-      <section class="results-toolbar" id="results-toolbar">
-        <div class="results-toolbar-left">
-          <strong id="results-title" style="font-size:14px;">Risultati</strong>
-          <span class="pill-badge" id="filters-summary-badge">Ordine predefinito</span>
-        </div>
-        <div class="results-toolbar-right">
-          <button class="btn-secondary" id="btn-open-filters" type="button">🎛️ Filtra & Ordina</button>
-          <button class="btn-secondary" id="btn-save-search" type="button">💾 Salva ricerca</button>
-          <button class="btn-secondary" id="btn-copy-list" type="button">📋 Copia lista</button>
-        </div>
-      </section>
-
-      <!-- GRIGLIA RISULTATI -->
-      <section class="games-grid" id="games-grid">
-        <div class="empty-state">
-          Scrivi un genere o un titolo qui sopra e clicca su <strong>Cerca (1 token)</strong> per generare 10–12 proposte aggiornate.
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 2: SALVATI -->
-    <div class="tab-panel" id="panel-salvati">
-      <div class="subtabs-row">
-        <div class="subtabs-pills">
-          <button type="button" class="btn-secondary is-active" id="subtab-wishlist">🎮 Titoli salvati (<span id="wishlist-count">0</span>)</button>
-          <button type="button" class="btn-secondary" id="subtab-searches">🗂️ Ricerche salvate (<span id="searches-count">0</span>)</button>
-        </div>
-        <button type="button" class="btn-secondary" id="btn-copy-wishlist" style="display:none;">📋 Copia Wishlist</button>
-      </div>
-
-      <section class="games-grid" id="wishlist-grid"></section>
-      <section style="display:none; flex-direction:column; gap:10px;" id="saved-searches-list"></section>
-    </div>
+      </button>
+    </section>
   </div>
 
-  <!-- MODALE DETTAGLIO GIOCO -->
-  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <!-- MODALE 1: CERCA GIOCHI (INPUT -> RISULTATI) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
     <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <h3 id="detail-title">Titolo gioco</h3>
-          <div class="badges-row" id="detail-badges" style="margin-top:6px;"></div>
+      <div class="modal-header">
+        <h3 id="search-modal-title">🔍 Cerca Giochi</h3>
+        <button type="button" class="btn-secondary" data-close-modal="search-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <!-- VISTA INPUT -->
+        <div id="search-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Scrivi un genere, un tema o un titolo simile per ricevere 10–12 proposte aggiornate.</p>
+          <form id="form-search-games" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="gemini-query">Cosa vuoi giocare?</label>
+                <input type="text" id="gemini-query" placeholder="Es. calcio, simulatori di guida, RPG fantasy, gestionali..." required />
+              </div>
+              <div class="field">
+                <label for="search-platform">🎮 Piattaforma</label>
+                <select id="search-platform">
+                  <option value="Tutte" selected>Tutte le piattaforme</option>
+                  <option value="PC / Steam">PC / Steam</option>
+                  <option value="PlayStation 5">PlayStation 5</option>
+                  <option value="Xbox Series X|S">Xbox Series X|S</option>
+                  <option value="Nintendo Switch">Nintendo Switch</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="search-focus">🎯 Periodo / Stile</label>
+                <select id="search-focus">
+                  <option value="recenti" selected>🔥 Più recenti (2025–2027)</option>
+                  <option value="migliori">🏆 Migliori di sempre</option>
+                  <option value="free">🆓 Free-to-Play / con Demo</option>
+                  <option value="multiplayer">👥 Multiplayer / Co-op</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-run-search" type="submit">🔍 Cerca giochi (1 token)</button>
+          </form>
+          <div id="status-search" class="status-box"></div>
+
+          <div class="section-divider">
+            <h4 class="section-subhead">⚡ Ricerche rapide</h4>
+            <div class="btn-row">
+              <button class="chip-btn" type="button" data-q="giochi di calcio recenti" data-focus="recenti">⚽ Calcio</button>
+              <button class="chip-btn" type="button" data-q="simulatori di guida e corse" data-focus="recenti">🏎️ Corse & Sim</button>
+              <button class="chip-btn" type="button" data-q="migliori giochi indie e gestionali" data-focus="recenti">🏗️ Gestionali & Indie</button>
+              <button class="chip-btn" type="button" data-q="action RPG open world" data-focus="recenti">⚔️ Action RPG</button>
+              <button class="chip-btn" type="button" data-q="migliori giochi gratuiti" data-focus="free">🆓 Free-to-Play</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="btn-secondary" id="btn-close-detail">✕</button>
-      </div>
 
-      <div class="game-meta-line">
-        <span>📅 Uscita: <strong id="detail-release">N/D</strong></span>
-        <span class="price-strong" id="detail-price">N/D</span>
-      </div>
-      <div id="detail-price-note" style="font-size:12.5px; color:var(--muted); display:none;"></div>
+        <!-- VISTA RISULTATI -->
+        <div id="search-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="option-top" style="align-items:center;">
+            <div>
+              <strong id="results-title" style="font-size:15px;">Risultati</strong>
+              <div class="option-meta" id="results-subtitle">Tocca un gioco per vedere la scheda completa.</div>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-new-search">🧹 Nuova ricerca</button>
+          </div>
 
-      <div class="score-box" id="detail-score-box"></div>
+          <div class="btn-row">
+            <button type="button" class="chip-btn" id="btn-open-filters">🎛️ Filtra & Ordina</button>
+            <button type="button" class="chip-btn save-note" id="btn-save-search">💾 Salva ricerca</button>
+            <button type="button" class="chip-btn" id="btn-copy-list">📋 Copia</button>
+            <button type="button" class="chip-btn wa" id="btn-wa-list">💬 WhatsApp</button>
+          </div>
 
-      <p class="modal-desc" id="detail-desc"></p>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btn-detail-copy">📋 Copia scheda</button>
-        <button type="button" class="btn-secondary" id="btn-detail-save">⭐ Salva</button>
-        <a class="btn-primary" id="btn-detail-store" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🛒 Apri store</a>
+          <div id="games-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODALE FILTRI LOCALI (0 TOKEN) -->
-  <div class="modal-backdrop" id="filters-modal" role="dialog" aria-modal="true" aria-labelledby="filters-modal-title">
+  <!-- MODALE 2: WISHLIST TITOLI -->
+  <div class="modal-backdrop" id="wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="filters-modal-title">🎛️ Filtra & Ordina risultati (0 token)</h3>
-        <button type="button" class="btn-secondary" id="btn-close-filters">✕</button>
+      <div class="modal-header">
+        <h3 id="wishlist-modal-title">⭐ Wishlist Titoli</h3>
+        <button type="button" class="btn-secondary" data-close-modal="wishlist-modal">✕ Chiudi</button>
       </div>
-
-      <div class="field">
-        <label for="filter-text">Parola chiave</label>
-        <input type="text" id="filter-text" placeholder="Es. Steam, demo, manager..." />
+      <div class="modal-body">
+        <p class="modal-intro">Tocca un gioco salvato per rivedere la scheda completa, voti, descrizione e link store.</p>
+        <div id="wishlist-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
-
-      <div class="field">
-        <label for="filter-platform">Piattaforma</label>
-        <select id="filter-platform"><option value="">Tutte</option></select>
+      <div class="modal-footer" id="wishlist-footer" style="display:none;">
+        <span class="option-meta" id="wishlist-footer-count"></span>
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="btn-copy-wishlist">📋 Copia Wishlist</button>
+          <button type="button" class="chip-btn wa" id="btn-wa-wishlist">💬 WhatsApp</button>
+        </div>
       </div>
+    </div>
+  </div>
 
-      <div class="field">
-        <label for="filter-category">Genere</label>
-        <select id="filter-category"><option value="">Tutti</option></select>
+  <!-- MODALE 3: RICERCHE SALVATE -->
+  <div class="modal-backdrop" id="searches-modal" role="dialog" aria-modal="true" aria-labelledby="searches-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="searches-modal-title">🗂️ Ricerche Salvate</h3>
+        <button type="button" class="btn-secondary" data-close-modal="searches-modal">✕ Chiudi</button>
       </div>
-
-      <div class="field">
-        <label for="sort-select">Ordina per</label>
-        <select id="sort-select">
-          <option value="default">Ordine predefinito</option>
-          <option value="release-desc">Data di uscita: più recenti</option>
-          <option value="price-asc">Prezzo: dal più basso</option>
-          <option value="price-desc">Prezzo: dal più alto</option>
-          <option value="score-desc">Punteggio: dal più alto</option>
-          <option value="title-asc">Titolo: A → Z</option>
-        </select>
+      <div class="modal-body">
+        <p class="modal-intro">Riapri intere liste di giochi salvate in precedenza senza consumare token.</p>
+        <div id="saved-searches-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
+    </div>
+  </div>
 
-      <label class="checkbox-label">
-        <input type="checkbox" id="filter-demo" />
-        <span>Solo giochi con <strong>Demo gratuita</strong></span>
-      </label>
+  <!-- MODALE 4: DETTAGLIO GIOCO (TOP-LAYER, ACCESSIBILE DA RISULTATI E WISHLIST) -->
+  <div class="modal-backdrop top-layer" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="detail-title">Dettaglio gioco</h3>
+        <button type="button" class="btn-secondary" data-close-modal="detail-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" id="detail-badges"></div>
 
-      <div class="modal-actions">
+        <div class="option-top" style="align-items:center;">
+          <span class="option-meta">📅 Uscita: <strong id="detail-release" style="color:var(--text);">N/D</strong></span>
+          <span class="price-strong" id="detail-price">N/D</span>
+        </div>
+
+        <div id="detail-price-note" class="option-meta" style="display:none;"></div>
+
+        <div class="score-box" id="detail-score-box"></div>
+
+        <p id="detail-desc" style="margin:0; font-size:13.5px; line-height:1.55;"></p>
+
+        <a class="btn-primary" id="btn-detail-store" href="#" target="_blank" rel="noopener noreferrer">🛒 Apri sullo Store</a>
+      </div>
+      <div class="modal-footer">
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="btn-detail-copy">📋 Copia</button>
+          <button type="button" class="chip-btn wa" id="btn-detail-wa">💬 WhatsApp</button>
+        </div>
+        <button type="button" class="chip-btn save-note" id="btn-detail-save">☆ Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 5: FILTRI LOCALI (TOP-LAYER, 0 TOKEN) -->
+  <div class="modal-backdrop top-layer" id="filters-modal" role="dialog" aria-modal="true" aria-labelledby="filters-modal-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="filters-modal-title">🎛️ Filtra & Ordina (0 token)</h3>
+        <button type="button" class="btn-secondary" data-close-modal="filters-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="filter-text">Parola chiave</label>
+          <input type="text" id="filter-text" placeholder="Es. Steam, demo, manager..." />
+        </div>
+        <div class="field">
+          <label for="filter-platform">Piattaforma</label>
+          <select id="filter-platform"><option value="">Tutte</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-category">Genere</label>
+          <select id="filter-category"><option value="">Tutti</option></select>
+        </div>
+        <div class="field">
+          <label for="sort-select">Ordina per</label>
+          <select id="sort-select">
+            <option value="default">Ordine predefinito</option>
+            <option value="release-desc">Data di uscita: più recenti</option>
+            <option value="price-asc">Prezzo: dal più basso</option>
+            <option value="price-desc">Prezzo: dal più alto</option>
+            <option value="score-desc">Punteggio: dal più alto</option>
+            <option value="title-asc">Titolo: A → Z</option>
+          </select>
+        </div>
+        <label class="confirm-check">
+          <input type="checkbox" id="filter-demo" />
+          <span>Solo giochi con <strong style="color:var(--green-text);">Demo gratuita</strong></span>
+        </label>
+      </div>
+      <div class="modal-footer">
         <button type="button" class="btn-secondary" id="btn-reset-filters">↻ Azzera</button>
-        <button type="button" class="btn-primary" id="btn-apply-filters">Applica</button>
+        <button type="button" class="btn-primary" style="width:auto;" id="btn-apply-filters">Applica</button>
       </div>
     </div>
   </div>
 
+  <!-- MODALE 6: CONFERMA PULIZIA RICERCA -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Nuova ricerca</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Vuoi ripulire i risultati attuali per fare una nuova ricerca? I giochi salvati in <strong>Wishlist</strong> e le <strong>Ricerche Salvate</strong> restano intatti.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="quota.js"></script>
   <script>
     const THEME_KEY = "creabuild_theme_mode";
     const CACHE_KEY = "ciavia_giochi_cache_v1";
     const WISHLIST_KEY = "ciavia_giochi_wishlist_v1";
     const SAVED_SEARCHES_KEY = "ciavia_giochi_searches_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_giochi_skip_clear_warn_v1";
 
     let allGames = [];
-    let currentSearchTitle = "Cerca Giochi";
+    let currentSearchTitle = "";
     let currentSort = "default";
-    let activeSavedSubtab = "wishlist";
     let currentDetailGame = null;
 
-    const datetimeEl = document.getElementById("live-datetime");
-    const noticeBox = document.getElementById("notice-box");
-    const themeBtn = document.getElementById("btn-theme");
-    const themeIcon = document.getElementById("theme-icon");
-    const themeTooltip = document.getElementById("tip-theme");
-
-    const pageTitle = document.getElementById("page-title");
-    const badgeCount = document.getElementById("badge-count");
-    const geminiQueryInput = document.getElementById("gemini-query");
-    const searchPlatform = document.getElementById("search-platform");
-    const searchFocus = document.getElementById("search-focus");
-    const btnSearch = document.getElementById("btn-search");
-    const btnTogglePrefilters = document.getElementById("btn-toggle-prefilters");
-    const preFiltersDrawer = document.getElementById("pre-filters-drawer");
-
-    const resultsToolbar = document.getElementById("results-toolbar");
-    const resultsTitle = document.getElementById("results-title");
-    const filtersSummaryBadge = document.getElementById("filters-summary-badge");
-    const gamesGrid = document.getElementById("games-grid");
-
-    const filterText = document.getElementById("filter-text");
-    const filterPlatform = document.getElementById("filter-platform");
-    const filterCategory = document.getElementById("filter-category");
-    const filterDemo = document.getElementById("filter-demo");
-    const sortSelect = document.getElementById("sort-select");
-
-    const detailModal = document.getElementById("detail-modal");
-    const filtersModal = document.getElementById("filters-modal");
-
+    // --- HELPERS ---
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str ?? "")
         .replace(/&/g, "&" + "amp;")
         .replace(/</g, "&" + "lt;")
         .replace(/>/g, "&" + "gt;")
-        .replace(/"/g, "&" + "quot;");
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
     }
 
-    function showNotice(msg) {
-      noticeBox.textContent = msg;
-      noticeBox.style.display = "block";
-      clearTimeout(window.__giochiNoticeTimer);
-      window.__giochiNoticeTimer = setTimeout(() => {
-        noticeBox.style.display = "none";
-      }, 3200);
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
     }
+
+    async function copyText(text, okMsg) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg || "✅ Copiato!");
+      } catch {
+        showToast("⚠️ Copia non riuscita");
+      }
+    }
+
+    function openWhatsApp(text) {
+      if (!text) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const topOpen = document.querySelector(".modal-backdrop.top-layer.open");
+        if (topOpen) { closeModal(topOpen.id); return; }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
+    });
+
+    // --- TEMA & DATA/ORA ---
+    const btnTheme = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeTooltip = document.getElementById("tip-theme");
+    const datetimeEl = document.getElementById("live-datetime");
+
+    function applyTheme(mode) {
+      const dark = mode === "dark";
+      document.body.classList.toggle("dark-theme", dark);
+      if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = dark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    }
+    btnTheme.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -1073,20 +1207,10 @@
         hour: "2-digit", minute: "2-digit"
       });
     }
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
 
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-    }
-
-    themeBtn.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-    });
-
-    // --- STORAGE HELPERS ---
+    // --- STORAGE ---
     function loadJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1094,8 +1218,13 @@
       } catch { return fallback; }
     }
 
-    function saveJson(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    function saveJson(key, val, notifyCloud = false) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+        if (notifyCloud) {
+          window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key } }));
+        }
+      } catch {}
     }
 
     function gameKey(g) {
@@ -1110,73 +1239,49 @@
       return getWishlist().some(item => gameKey(item) === k);
     }
 
+    function syncDashboard() {
+      const w = getWishlist().length;
+      const s = getSavedSearches().length;
+
+      const wBadge = document.getElementById("wishlist-count-badge");
+      wBadge.textContent = w === 1 ? "1 titolo" : `${w} titoli`;
+      wBadge.className = "square-tag" + (w > 0 ? " amber" : "");
+
+      const sBadge = document.getElementById("searches-count-badge");
+      sBadge.textContent = s === 1 ? "1 ricerca" : `${s} ricerche`;
+      sBadge.className = "square-tag" + (s > 0 ? " has-items" : "");
+
+      const heroSub = document.getElementById("hero-search-sub");
+      const heroPill = document.getElementById("hero-search-pill");
+      if (allGames.length > 0 && currentSearchTitle) {
+        heroSub.textContent = `Ultima ricerca aperta: "${currentSearchTitle}" (${allGames.length} titoli)`;
+        heroPill.textContent = "Apri risultati";
+      } else {
+        heroSub.textContent = "Trova 10–12 titoli aggiornati per genere, piattaforma o stile.";
+        heroPill.textContent = "1 token";
+      }
+    }
+
     function toggleSaveGame(g) {
       const list = getWishlist();
       const k = gameKey(g);
       const idx = list.findIndex(item => gameKey(item) === k);
       if (idx >= 0) {
         list.splice(idx, 1);
-        saveJson(WISHLIST_KEY, list);
-        showNotice(`🗑️ "${g.titolo}" rimosso dai salvati.`);
+        saveJson(WISHLIST_KEY, list, true);
+        showToast("🗑️ Rimosso dalla Wishlist");
       } else {
         list.unshift({ ...g, savedAt: new Date().toISOString() });
-        saveJson(WISHLIST_KEY, list);
-        showNotice(`⭐ "${g.titolo}" salvato nella tua Wishlist!`);
+        saveJson(WISHLIST_KEY, list, true);
+        showToast("⭐ Salvato nella Wishlist!");
       }
-      updateSavedCounters();
-      renderGamesGrid();
-      renderSavedArea();
-      if (currentDetailGame && gameKey(currentDetailGame) === k) {
-        updateDetailSaveButton(currentDetailGame);
-      }
+      syncDashboard();
+      if (document.getElementById("search-modal").classList.contains("open")) renderGamesList();
+      if (document.getElementById("wishlist-modal").classList.contains("open")) renderWishlistModal();
+      if (currentDetailGame && gameKey(currentDetailGame) === k) updateDetailSaveButton(currentDetailGame);
     }
 
-    function updateSavedCounters() {
-      const w = getWishlist().length;
-      const s = getSavedSearches().length;
-      document.getElementById("wishlist-count").textContent = String(w);
-      document.getElementById("searches-count").textContent = String(s);
-      document.getElementById("saved-total-count").textContent = String(w + s);
-      document.getElementById("btn-copy-wishlist").style.display = (activeSavedSubtab === "wishlist" && w > 0) ? "inline-flex" : "none";
-    }
-
-    // --- TAB NAVIGATION ---
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("panel-cerca").classList.toggle("active", target === "cerca");
-        document.getElementById("panel-salvati").classList.toggle("active", target === "salvati");
-        if (target === "salvati") renderSavedArea();
-      });
-    });
-
-    document.getElementById("subtab-wishlist").addEventListener("click", () => {
-      activeSavedSubtab = "wishlist";
-      renderSavedArea();
-    });
-
-    document.getElementById("subtab-searches").addEventListener("click", () => {
-      activeSavedSubtab = "searches";
-      renderSavedArea();
-    });
-
-    // --- PRE-FILTRI & CHIP ---
-    btnTogglePrefilters.addEventListener("click", () => {
-      const open = preFiltersDrawer.classList.toggle("open");
-      btnTogglePrefilters.classList.toggle("is-active", open);
-    });
-
-    document.querySelectorAll(".chip-btn").forEach(chip => {
-      chip.addEventListener("click", () => {
-        geminiQueryInput.value = chip.getAttribute("data-q") || "";
-        const f = chip.getAttribute("data-focus");
-        if (f) searchFocus.value = f;
-        geminiQueryInput.focus();
-      });
-    });
-
-    // --- STORE & STELLE & COPIA ---
+    // --- STORE, STELLE & TESTO ---
     function buildStoreUrl(titolo, piattaforma) {
       const q = encodeURIComponent(titolo || "");
       const plat = (piattaforma || "").toLowerCase();
@@ -1199,7 +1304,7 @@
     function formatGameText(g) {
       const tot = (Number(g.voto_grafica) || 0) + (Number(g.voto_community) || 0);
       return [
-        `🎮 ${g.titolo} (${g.piattaforma || "N/D"})`,
+        `🎮 *${g.titolo}* (${g.piattaforma || "N/D"})`,
         `Genere: ${g.genere || "N/D"} | Uscita: ${g.data_uscita || g.anno_uscita || "N/D"}`,
         `Prezzo: ${g.prezzo_previsto_testo || "N/D"}${g.demo_gratuita ? " (Demo gratuita)" : ""}`,
         `Voto: ${tot}/10 ★ (Grafica ${g.voto_grafica || 0}/5, Community ${g.voto_community || 0}/5)`,
@@ -1208,16 +1313,13 @@
       ].filter(Boolean).join("\n");
     }
 
-    async function copyToClipboard(text, okMsg) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showNotice(okMsg || "📋 Copiato negli appunti!");
-      } catch {
-        showNotice("⚠️ Impossibile copiare automaticamente su questo browser.");
-      }
-    }
+    // --- FILTRI LOCALI ---
+    const filterText = document.getElementById("filter-text");
+    const filterPlatform = document.getElementById("filter-platform");
+    const filterCategory = document.getElementById("filter-category");
+    const filterDemo = document.getElementById("filter-demo");
+    const sortSelect = document.getElementById("sort-select");
 
-    // --- FILTRI & ORDINAMENTO ---
     function populateDropdowns(games) {
       const platforms = [...new Set(games.map(g => g.piattaforma).filter(Boolean))];
       const categories = [...new Set(games.map(g => g.genere).filter(Boolean))];
@@ -1260,289 +1362,167 @@
       return list;
     }
 
-    function updateFilterBadge() {
-      const activeCount =
-        (filterText.value.trim() ? 1 : 0) +
-        (filterPlatform.value ? 1 : 0) +
-        (filterCategory.value ? 1 : 0) +
-        (filterDemo.checked ? 1 : 0) +
-        (currentSort !== "default" ? 1 : 0);
-
-      const sortLabel = sortSelect.options[sortSelect.selectedIndex]?.text || "Ordine predefinito";
-      filtersSummaryBadge.textContent = activeCount > 0 ? `${activeCount} filtri attivi` : sortLabel;
-    }
-
-    // --- RENDER CARD ---
-    function createGameCard(g, index, sourceType) {
+    function createGameRowCard(g) {
       const tot = (Number(g.voto_grafica) || 0) + (Number(g.voto_community) || 0);
       const saved = isGameSaved(g);
-      const storeUrl = buildStoreUrl(g.titolo, g.piattaforma);
       const release = g.data_uscita || g.anno_uscita || "N/D";
 
       const card = document.createElement("article");
-      card.className = "game-card";
+      card.className = "game-row-card";
       card.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div class="game-card-top">
-            <h3 class="game-title">${escapeHtml(g.titolo)}</h3>
-            <span class="score-pill">★ ${tot}/10</span>
-          </div>
-          <div class="badges-row">
-            <span class="badge-platform">${escapeHtml(g.piattaforma || "N/D")}</span>
-            <span class="badge-genre">${escapeHtml(g.genere || "Gioco")}</span>
-            ${g.demo_gratuita ? '<span class="badge-demo">Demo gratis</span>' : ""}
-          </div>
-          <div class="game-meta-line">
-            <span>📅 ${escapeHtml(release)}</span>
-            <span class="price-strong">${escapeHtml(g.prezzo_previsto_testo || "N/D")}</span>
-          </div>
-          ${g.descrizione ? `<p style="margin:0; font-size:12.5px; line-height:1.45; color:var(--muted);">${escapeHtml(g.descrizione)}</p>` : ""}
+        <div class="option-top">
+          <strong style="font-size:14.5px; line-height:1.25;">${escapeHtml(g.titolo)}</strong>
+          <span class="badge score">★ ${tot}/10</span>
         </div>
-        <div class="game-card-actions">
-          <button type="button" class="btn-secondary" data-action="detail">ℹ️ Dettagli</button>
-          <a class="btn-secondary" href="${storeUrl}" target="_blank" rel="noopener noreferrer">🛒 Store</a>
-          <button type="button" class="btn-secondary btn-star ${saved ? "saved" : ""}" data-action="save" title="${saved ? "Rimuovi dai salvati" : "Salva in Wishlist"}">${saved ? "★" : "☆"}</button>
+        <div class="btn-row">
+          <span class="badge platform">${escapeHtml(g.piattaforma || "N/D")}</span>
+          <span class="badge genre">${escapeHtml(g.genere || "Gioco")}</span>
+          ${g.demo_gratuita ? '<span class="badge demo">Demo gratis</span>' : ""}
+        </div>
+        <div class="option-top" style="align-items:center;">
+          <span class="option-meta">📅 ${escapeHtml(release)} • <strong class="price-strong">${escapeHtml(g.prezzo_previsto_testo || "N/D")}</strong></span>
+          <button type="button" class="chip-btn save-note ${saved ? "saved" : ""}" data-star="1">${saved ? "★ Salvato" : "☆ Salva"}</button>
         </div>
       `;
 
-      card.querySelector('[data-action="detail"]').addEventListener("click", () => openDetailModal(g));
-      card.querySelector('[data-action="save"]').addEventListener("click", () => toggleSaveGame(g));
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-star]")) return;
+        openDetailModal(g);
+      });
+      card.querySelector("[data-star]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSaveGame(g);
+      });
       return card;
     }
 
-    function renderGamesGrid() {
-      updateFilterBadge();
+    // --- MODALE 1: CERCA GIOCHI ---
+    const geminiQueryInput = document.getElementById("gemini-query");
+    const searchPlatform = document.getElementById("search-platform");
+    const searchFocus = document.getElementById("search-focus");
+
+    function showSearchView(view) {
+      document.getElementById("search-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("search-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    function renderGamesList() {
       const filtered = getFilteredGames();
-      badgeCount.textContent = filtered.length === 1 ? "1 titolo" : `${filtered.length} titoli`;
-      resultsToolbar.classList.toggle("show", allGames.length > 0);
-      resultsTitle.textContent = currentSearchTitle;
+      document.getElementById("results-title").textContent = currentSearchTitle || "Risultati";
+      document.getElementById("results-subtitle").textContent =
+        `${filtered.length} di ${allGames.length} titoli • Tocca un gioco per la scheda completa.`;
 
-      gamesGrid.innerHTML = "";
-      if (!allGames.length) {
-        gamesGrid.innerHTML = '<div class="empty-state">Scrivi un genere o un titolo qui sopra e clicca su <strong>Cerca (1 token)</strong> per generare 10–12 proposte aggiornate.</div>';
-        return;
-      }
+      const listEl = document.getElementById("games-list");
+      listEl.innerHTML = "";
       if (!filtered.length) {
-        gamesGrid.innerHTML = '<div class="empty-state">Nessun titolo corrisponde ai filtri selezionati. Apri <strong>Filtra & Ordina</strong> per azzerarli.</div>';
+        listEl.innerHTML = '<div class="empty-state">Nessun titolo corrisponde ai filtri selezionati.</div>';
         return;
       }
-      filtered.forEach((g, i) => gamesGrid.appendChild(createGameCard(g, i, "search")));
+      filtered.forEach(g => listEl.appendChild(createGameRowCard(g)));
     }
 
-    // --- RENDER TAB SALVATI ---
-    function renderSavedArea() {
-      updateSavedCounters();
-      const btnW = document.getElementById("subtab-wishlist");
-      const btnS = document.getElementById("subtab-searches");
-      const wGrid = document.getElementById("wishlist-grid");
-      const sList = document.getElementById("saved-searches-list");
-
-      btnW.classList.toggle("is-active", activeSavedSubtab === "wishlist");
-      btnS.classList.toggle("is-active", activeSavedSubtab === "searches");
-
-      if (activeSavedSubtab === "wishlist") {
-        wGrid.style.display = "grid";
-        sList.style.display = "none";
-        const wish = getWishlist();
-        wGrid.innerHTML = "";
-        if (!wish.length) {
-          wGrid.innerHTML = '<div class="empty-state">Non hai ancora salvato nessun gioco. Tocca la stellina <strong>☆</strong> su qualsiasi scheda per aggiungerlo qui.</div>';
-        } else {
-          wish.forEach((g, i) => wGrid.appendChild(createGameCard(g, i, "wishlist")));
-        }
+    document.getElementById("btn-open-search").addEventListener("click", () => {
+      setStatus("status-search", "");
+      if (allGames.length > 0) {
+        renderGamesList();
+        showSearchView("result");
       } else {
-        wGrid.style.display = "none";
-        sList.style.display = "flex";
-        const searches = getSavedSearches();
-        sList.innerHTML = "";
-        if (!searches.length) {
-          sList.innerHTML = '<div class="empty-state">Nessuna ricerca salvata. Dopo una ricerca IA clicca <strong>💾 Salva ricerca</strong> per riaprirla quando vuoi a 0 token.</div>';
-        } else {
-          searches.forEach((item, idx) => {
-            const row = document.createElement("div");
-            row.className = "saved-search-card";
-            const dateStr = item.savedAt ? new Date(item.savedAt).toLocaleDateString("it-IT") : "";
-            row.innerHTML = `
-              <div class="saved-search-info">
-                <strong>🎮 ${escapeHtml(item.title || item.query)}</strong>
-                <span>${item.games?.length || 0} titoli • ${escapeHtml(item.platform || "Tutte")} • Salvata il ${escapeHtml(dateStr)}</span>
-              </div>
-              <div class="saved-search-actions">
-                <button type="button" class="btn-primary" data-open="${idx}">📂 Apri (0 token)</button>
-                <button type="button" class="btn-secondary" data-copy="${idx}">📋 Copia</button>
-                <button type="button" class="btn-danger" data-del="${idx}">🗑️</button>
-              </div>
-            `;
-            row.querySelector("[data-open]").addEventListener("click", () => {
-              allGames = Array.isArray(item.games) ? item.games : [];
-              currentSearchTitle = item.title || item.query || "Ricerca salvata";
-              geminiQueryInput.value = item.query || "";
-              if (item.platform) searchPlatform.value = item.platform;
-              if (item.focus) searchFocus.value = item.focus;
-              
-              populateDropdowns(allGames);
-              renderGamesGrid();
-              document.querySelector('.tab-btn[data-tab="cerca"]').click();
-              showNotice(`📂 Ricerca "${currentSearchTitle}" caricata (0 token).`);
-            });
-            row.querySelector("[data-copy]").addEventListener("click", () => {
-              const txt = (item.games || []).map(formatGameText).join("\n\n---\n\n");
-              copyToClipboard(`🎮 ${item.title}\n\n${txt}`, "📋 Lista ricerca copiata!");
-            });
-            row.querySelector("[data-del]").addEventListener("click", () => {
-              const list = getSavedSearches();
-              list.splice(idx, 1);
-              saveJson(SAVED_SEARCHES_KEY, list);
-              renderSavedArea();
-              showNotice("🗑️ Ricerca salvata eliminata.");
-            });
-            sList.appendChild(row);
-          });
-        }
+        showSearchView("input");
       }
+      openModal("search-modal");
+    });
+
+    document.querySelectorAll("[data-q]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        geminiQueryInput.value = chip.getAttribute("data-q") || "";
+        const f = chip.getAttribute("data-focus");
+        if (f) searchFocus.value = f;
+        geminiQueryInput.focus();
+      });
+    });
+
+    function clearCurrentSearch() {
+      allGames = [];
+      currentSearchTitle = "";
+      try { localStorage.removeItem(CACHE_KEY); } catch {}
+      syncDashboard();
+      setStatus("status-search", "");
+      showSearchView("input");
+      geminiQueryInput.focus();
     }
 
-    // --- MODALE DETTAGLIO ---
-    function updateDetailSaveButton(g) {
-      const btn = document.getElementById("btn-detail-save");
-      const saved = isGameSaved(g);
-      btn.textContent = saved ? "★ Salvato" : "☆ Salva";
-      btn.classList.toggle("is-active", saved);
-    }
-
-    function openDetailModal(g) {
-      currentDetailGame = g;
-      const tot = (Number(g.voto_grafica) || 0) + (Number(g.voto_community) || 0);
-      document.getElementById("detail-title").textContent = g.titolo || "Gioco";
-      document.getElementById("detail-badges").innerHTML = `
-        <span class="badge-platform">${escapeHtml(g.piattaforma || "N/D")}</span>
-        <span class="badge-genre">${escapeHtml(g.genere || "Gioco")}</span>
-        ${g.demo_gratuita ? '<span class="badge-demo">Demo gratuita</span>' : ""}
-      `;
-      document.getElementById("detail-release").textContent = g.data_uscita || g.anno_uscita || "N/D";
-      document.getElementById("detail-price").textContent = g.prezzo_previsto_testo || "N/D";
-      const noteEl = document.getElementById("detail-price-note");
-      if (g.nota_prezzo) {
-        noteEl.textContent = "💡 " + g.nota_prezzo;
-        noteEl.style.display = "block";
+    document.getElementById("btn-new-search").addEventListener("click", () => {
+      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
+        clearCurrentSearch();
       } else {
-        noteEl.style.display = "none";
+        document.getElementById("chk-skip-clear-warn").checked = false;
+        openModal("confirm-clear-modal");
       }
-      document.getElementById("detail-score-box").innerHTML = `
-        <div class="score-row"><span>Grafica:</span><span>${renderStars(g.voto_grafica)} (${Number(g.voto_grafica) || 0}/5)</span></div>
-        <div class="score-row"><span>Community:</span><span>${renderStars(g.voto_community)} (${Number(g.voto_community) || 0}/5)</span></div>
-        <div class="score-total"><span>PUNTEGGIO TOTALE</span><span>${tot} / 10 ★</span></div>
-      `;
-      document.getElementById("detail-desc").textContent = g.descrizione || "Nessuna descrizione disponibile.";
-      document.getElementById("btn-detail-store").href = buildStoreUrl(g.titolo, g.piattaforma);
-      updateDetailSaveButton(g);
-      detailModal.classList.add("open");
-    }
-
-    document.getElementById("btn-close-detail").addEventListener("click", () => detailModal.classList.remove("open"));
-    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
-    document.getElementById("btn-detail-copy").addEventListener("click", () => {
-      if (currentDetailGame) copyToClipboard(formatGameText(currentDetailGame), "📋 Scheda gioco copiata!");
-    });
-    document.getElementById("btn-detail-save").addEventListener("click", () => {
-      if (currentDetailGame) toggleSaveGame(currentDetailGame);
     });
 
-    // --- MODALE FILTRI ---
-    document.getElementById("btn-open-filters").addEventListener("click", () => filtersModal.classList.add("open"));
-    document.getElementById("btn-close-filters").addEventListener("click", () => filtersModal.classList.remove("open"));
-    document.getElementById("btn-apply-filters").addEventListener("click", () => {
-      currentSort = sortSelect.value;
-      renderGamesGrid();
-      filtersModal.classList.remove("open");
-    });
-    filtersModal.addEventListener("click", (e) => { if (e.target === filtersModal) filtersModal.classList.remove("open"); });
-    document.getElementById("btn-reset-filters").addEventListener("click", () => {
-      filterText.value = "";
-      filterPlatform.value = "";
-      filterCategory.value = "";
-      filterDemo.checked = false;
-      currentSort = "default";
-      sortSelect.value = "default";
-      renderGamesGrid();
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      closeModal("confirm-clear-modal");
+      clearCurrentSearch();
     });
 
-    // --- SALVA RICERCA & COPIA LISTA ---
     document.getElementById("btn-save-search").addEventListener("click", () => {
       if (!allGames.length) return;
       const list = getSavedSearches();
       list.unshift({
-        title: currentSearchTitle,
+        id: "sr_" + Date.now().toString(36),
+        title: currentSearchTitle || geminiQueryInput.value.trim() || "Ricerca Giochi",
         query: geminiQueryInput.value.trim(),
         platform: searchPlatform.value,
         focus: searchFocus.value,
         games: allGames,
         savedAt: new Date().toISOString()
       });
-      saveJson(SAVED_SEARCHES_KEY, list.slice(0, 25));
-      updateSavedCounters();
-      showNotice(`💾 Ricerca "${currentSearchTitle}" salvata! La trovi nella tab Salvati.`);
+      saveJson(SAVED_SEARCHES_KEY, list.slice(0, 25), true);
+      syncDashboard();
+      showToast("💾 Ricerca salvata!");
     });
 
     document.getElementById("btn-copy-list").addEventListener("click", () => {
       const list = getFilteredGames();
       if (!list.length) return;
-      const txt = list.map(formatGameText).join("\n\n---\n\n");
-      copyToClipboard(`🎮 ${currentSearchTitle}\n\n${txt}`, "📋 Lista giochi copiata!");
+      const txt = list.map(formatGameText).join("\n\n---\n\n").replace(/\*/g, "");
+      copyText(`🎮 ${currentSearchTitle}\n\n${txt}`, "📋 Lista copiata!");
     });
 
-    document.getElementById("btn-copy-wishlist").addEventListener("click", () => {
-      const wish = getWishlist();
-      if (!wish.length) return;
-      const txt = wish.map(formatGameText).join("\n\n---\n\n");
-      copyToClipboard(`⭐ La mia Wishlist CiavIA\n\n${txt}`, "📋 Wishlist copiata!");
+    document.getElementById("btn-wa-list").addEventListener("click", () => {
+      const list = getFilteredGames();
+      if (!list.length) return;
+      const txt = `🎮 *${currentSearchTitle}*\n\n` + list.map(formatGameText).join("\n\n") + "\n\n_Creato con CiavIA_";
+      openWhatsApp(txt);
     });
 
-    // --- CACHE & RICERCA IA ---
-    function saveCache(title) {
-      saveJson(CACHE_KEY, {
-        title,
-        query: geminiQueryInput.value.trim(),
-        platform: searchPlatform.value,
-        focus: searchFocus.value,
-        games: allGames
-      });
-    }
-
-    function loadCache() {
-      const parsed = loadJson(CACHE_KEY, null);
-      if (parsed && Array.isArray(parsed.games) && parsed.games.length) {
-        allGames = parsed.games;
-        currentSearchTitle = parsed.title || parsed.query || "Risultati";
-        if (parsed.query) geminiQueryInput.value = parsed.query;
-        if (parsed.platform) searchPlatform.value = parsed.platform;
-        if (parsed.focus) searchFocus.value = parsed.focus;
-        
-        populateDropdowns(allGames);
-        renderGamesGrid();
-      }
-    }
-
-    async function searchWithGemini() {
+    document.getElementById("form-search-games").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const query = geminiQueryInput.value.trim();
-      if (!query) { geminiQueryInput.focus(); return; }
+      if (!query) return;
 
-      if (window.CreaBuildQuota) {
-        const status = window.CreaBuildQuota.getStatus();
-        if (status.remaining <= 0) {
-          gamesGrid.innerHTML = `<div class="empty-state" style="color:var(--danger-text);">Hai esaurito i ${status.limit} token IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altri!</div>`;
-          return;
-        }
+      const Q = window.CreaBuildQuota;
+      if (Q && typeof Q.getStatus === "function" && Q.getStatus().remaining <= 0) {
+        setStatus("status-search", "⚠️ Hai esaurito i token IA di oggi.", true);
+        return;
       }
 
-      btnSearch.disabled = true;
-      btnSearch.textContent = "⏳ Ricerca...";
-      gamesGrid.innerHTML = `<div class="empty-state">Sto cercando 10–12 titoli aggiornati per "<strong>${escapeHtml(query)}</strong>"...</div>`;
+      const btn = document.getElementById("btn-run-search");
+      btn.disabled = true;
+      setStatus("status-search", `⏳ Cerco 10–12 titoli aggiornati per "${query}"...`);
 
       try {
-        const res = await fetch(window.CreaBuildQuota.API_BASE + "/cerca", {
+        const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+        const headers = (Q && typeof Q.getAuthHeaders === "function")
+          ? Q.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+
+        const res = await fetch(base + "/cerca", {
           method: "POST",
-          headers: window.CreaBuildQuota.getAuthHeaders(),
+          headers,
           body: JSON.stringify({
             query,
             piattaforma: searchPlatform.value,
@@ -1551,17 +1531,15 @@
         });
 
         const data = await res.json().catch(() => ({}));
-        if (window.CreaBuildQuota && data._quota) {
-          window.CreaBuildQuota.applyServerQuota(data._quota);
+        if (Q && data._quota && typeof Q.applyServerQuota === "function") {
+          Q.applyServerQuota(data._quota);
         }
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
-          gamesGrid.innerHTML = `<div class="empty-state" style="color:var(--amber-text); font-weight:600;">${escapeHtml(msg)}</div>`;
+          setStatus("status-search", data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", true);
           return;
         }
-
-        if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca. Riprova.");
+        if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca.");
 
         const rawList = Array.isArray(data.giochi)
           ? data.giochi
@@ -1570,40 +1548,237 @@
         allGames = rawList;
         currentSearchTitle = data.titolo_ricerca || query;
 
-        // Azzera eventuali filtri locali precedenti
+        // Azzera filtri locali
         filterText.value = "";
         filterDemo.checked = false;
         currentSort = "default";
         sortSelect.value = "default";
-
         populateDropdowns(allGames);
 
         if (!allGames.length) {
-          badgeCount.textContent = "0 titoli";
-          resultsToolbar.classList.remove("show");
-          gamesGrid.innerHTML = `<div class="empty-state">Nessun gioco trovato per "<strong>${escapeHtml(query)}</strong>". Prova con un genere o un titolo più generico.</div>`;
+          setStatus("status-search", `Nessun gioco trovato per "${query}". Prova con un termine più generico.`, true);
           return;
         }
 
-        renderGamesGrid();
-        saveCache(currentSearchTitle);
+        saveJson(CACHE_KEY, {
+          title: currentSearchTitle,
+          query,
+          platform: searchPlatform.value,
+          focus: searchFocus.value,
+          games: allGames
+        });
+        syncDashboard();
+        setStatus("status-search", "");
+        renderGamesList();
+        showSearchView("result");
       } catch (err) {
-        gamesGrid.innerHTML = `<div class="empty-state" style="color:var(--danger-text);">Errore: ${escapeHtml(err.message)}</div>`;
+        setStatus("status-search", "⚠️ " + err.message, true);
       } finally {
-        btnSearch.disabled = false;
-        btnSearch.textContent = "🔍 Cerca (1 token)";
+        btn.disabled = false;
       }
+    });
+
+    // --- MODALE 2: WISHLIST ---
+    function renderWishlistModal() {
+      const wish = getWishlist();
+      const container = document.getElementById("wishlist-list");
+      const footer = document.getElementById("wishlist-footer");
+      container.innerHTML = "";
+
+      if (!wish.length) {
+        footer.style.display = "none";
+        container.innerHTML = '<div class="empty-state">Nessun gioco nella Wishlist.<br />Cerca un titolo e tocca <strong>☆ Salva</strong> per tenerlo qui.</div>';
+        return;
+      }
+
+      footer.style.display = "flex";
+      document.getElementById("wishlist-footer-count").textContent = wish.length === 1 ? "1 titolo salvato" : `${wish.length} titoli salvati`;
+      wish.forEach(g => container.appendChild(createGameRowCard(g)));
     }
 
-    btnSearch.addEventListener("click", searchWithGemini);
-    geminiQueryInput.addEventListener("keydown", e => { if (e.key === "Enter") searchWithGemini(); });
+    document.getElementById("btn-open-wishlist").addEventListener("click", () => {
+      renderWishlistModal();
+      openModal("wishlist-modal");
+    });
 
-    updateDateTime();
-    setInterval(updateDateTime, 30000);
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    updateSavedCounters();
-    loadCache();
+    document.getElementById("btn-copy-wishlist").addEventListener("click", () => {
+      const wish = getWishlist();
+      if (!wish.length) return;
+      const txt = wish.map(formatGameText).join("\n\n---\n\n").replace(/\*/g, "");
+      copyText(`⭐ La mia Wishlist CiavIA\n\n${txt}`, "📋 Wishlist copiata!");
+    });
+
+    document.getElementById("btn-wa-wishlist").addEventListener("click", () => {
+      const wish = getWishlist();
+      if (!wish.length) return;
+      const txt = "⭐ *La mia Wishlist CiavIA*\n\n" + wish.map(formatGameText).join("\n\n") + "\n\n_Creato con CiavIA_";
+      openWhatsApp(txt);
+    });
+
+    // --- MODALE 3: RICERCHE SALVATE ---
+    function renderSavedSearchesModal() {
+      const searches = getSavedSearches();
+      const container = document.getElementById("saved-searches-list");
+      container.innerHTML = "";
+
+      if (!searches.length) {
+        container.innerHTML = '<div class="empty-state">Nessuna ricerca salvata.<br />Dopo una ricerca IA tocca <strong>💾 Salva ricerca</strong> per riaprirla quando vuoi a 0 token.</div>';
+        return;
+      }
+
+      searches.forEach((item, idx) => {
+        const dateStr = item.savedAt ? new Date(item.savedAt).toLocaleDateString("it-IT") : "";
+        const card = document.createElement("div");
+        card.className = "game-row-card";
+        card.style.cursor = "default";
+        card.innerHTML = `
+          <div class="option-top">
+            <div>
+              <strong style="font-size:14.5px;">🎮 ${escapeHtml(item.title || item.query)}</strong>
+              <div class="option-meta">${item.games?.length || 0} titoli • ${escapeHtml(item.platform || "Tutte")}${dateStr ? ` • ${escapeHtml(dateStr)}` : ""}</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="chip-btn primary" data-open="1">📂 Apri (0 token)</button>
+            <button type="button" class="chip-btn" data-copy="1">📋 Copia</button>
+            <button type="button" class="chip-btn wa" data-wa="1">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" data-del="1">🗑️</button>
+          </div>
+        `;
+
+        card.querySelector("[data-open]").addEventListener("click", () => {
+          allGames = Array.isArray(item.games) ? item.games : [];
+          currentSearchTitle = item.title || item.query || "Ricerca salvata";
+          geminiQueryInput.value = item.query || "";
+          if (item.platform) searchPlatform.value = item.platform;
+          if (item.focus) searchFocus.value = item.focus;
+          filterText.value = "";
+          filterDemo.checked = false;
+          currentSort = "default";
+          sortSelect.value = "default";
+          populateDropdowns(allGames);
+          syncDashboard();
+          closeModal("searches-modal");
+          renderGamesList();
+          showSearchView("result");
+          openModal("search-modal");
+          showToast("📂 Ricerca caricata (0 token)");
+        });
+
+        card.querySelector("[data-copy]").addEventListener("click", () => {
+          const txt = (item.games || []).map(formatGameText).join("\n\n---\n\n").replace(/\*/g, "");
+          copyText(`🎮 ${item.title}\n\n${txt}`, "📋 Lista copiata!");
+        });
+
+        card.querySelector("[data-wa]").addEventListener("click", () => {
+          const txt = `🎮 *${item.title}*\n\n` + (item.games || []).map(formatGameText).join("\n\n") + "\n\n_Creato con CiavIA_";
+          openWhatsApp(txt);
+        });
+
+        card.querySelector("[data-del]").addEventListener("click", () => {
+          if (!window.confirm(`Eliminare la ricerca "${item.title || "salvata"}"?`)) return;
+          const list = getSavedSearches();
+          list.splice(idx, 1);
+          saveJson(SAVED_SEARCHES_KEY, list, true);
+          syncDashboard();
+          renderSavedSearchesModal();
+          showToast("🗑️ Ricerca eliminata");
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-open-searches").addEventListener("click", () => {
+      renderSavedSearchesModal();
+      openModal("searches-modal");
+    });
+
+    // --- MODALE 4: DETTAGLIO GIOCO ---
+    function updateDetailSaveButton(g) {
+      const btn = document.getElementById("btn-detail-save");
+      const saved = isGameSaved(g);
+      btn.textContent = saved ? "★ Salvato" : "☆ Salva";
+      btn.classList.toggle("saved", saved);
+    }
+
+    function openDetailModal(g) {
+      currentDetailGame = g;
+      const tot = (Number(g.voto_grafica) || 0) + (Number(g.voto_community) || 0);
+      document.getElementById("detail-title").textContent = g.titolo || "Gioco";
+      document.getElementById("detail-badges").innerHTML = `
+        <span class="badge platform">${escapeHtml(g.piattaforma || "N/D")}</span>
+        <span class="badge genre">${escapeHtml(g.genere || "Gioco")}</span>
+        ${g.demo_gratuita ? '<span class="badge demo">Demo gratuita</span>' : ""}
+      `;
+      document.getElementById("detail-release").textContent = g.data_uscita || g.anno_uscita || "N/D";
+      document.getElementById("detail-price").textContent = g.prezzo_previsto_testo || "N/D";
+
+      const noteEl = document.getElementById("detail-price-note");
+      if (g.nota_prezzo) {
+        noteEl.textContent = "💡 " + g.nota_prezzo;
+        noteEl.style.display = "block";
+      } else {
+        noteEl.style.display = "none";
+      }
+
+      document.getElementById("detail-score-box").innerHTML = `
+        <div class="score-row"><span>Grafica:</span><span>${renderStars(g.voto_grafica)} (${Number(g.voto_grafica) || 0}/5)</span></div>
+        <div class="score-row"><span>Community:</span><span>${renderStars(g.voto_community)} (${Number(g.voto_community) || 0}/5)</span></div>
+        <div class="score-total"><span>PUNTEGGIO TOTALE</span><span>${tot} / 10 ★</span></div>
+      `;
+      document.getElementById("detail-desc").textContent = g.descrizione || "Nessuna descrizione disponibile.";
+      document.getElementById("btn-detail-store").href = buildStoreUrl(g.titolo, g.piattaforma);
+      updateDetailSaveButton(g);
+      openModal("detail-modal");
+    }
+
+    document.getElementById("btn-detail-copy").addEventListener("click", () => {
+      if (currentDetailGame) copyText(formatGameText(currentDetailGame).replace(/\*/g, ""), "📋 Scheda copiata!");
+    });
+    document.getElementById("btn-detail-wa").addEventListener("click", () => {
+      if (currentDetailGame) openWhatsApp(formatGameText(currentDetailGame) + "\n_Trovato con CiavIA_");
+    });
+    document.getElementById("btn-detail-save").addEventListener("click", () => {
+      if (currentDetailGame) toggleSaveGame(currentDetailGame);
+    });
+
+    // --- MODALE 5: FILTRI LOCALI ---
+    document.getElementById("btn-open-filters").addEventListener("click", () => openModal("filters-modal"));
+    document.getElementById("btn-apply-filters").addEventListener("click", () => {
+      currentSort = sortSelect.value;
+      renderGamesList();
+      closeModal("filters-modal");
+    });
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      filterText.value = "";
+      filterPlatform.value = "";
+      filterCategory.value = "";
+      filterDemo.checked = false;
+      currentSort = "default";
+      sortSelect.value = "default";
+      renderGamesList();
+    });
+
+    // --- INIT CACHE ---
+    (function init() {
+      const parsed = loadJson(CACHE_KEY, null);
+      if (parsed && Array.isArray(parsed.games) && parsed.games.length) {
+        allGames = parsed.games;
+        currentSearchTitle = parsed.title || parsed.query || "Risultati";
+        if (parsed.query) geminiQueryInput.value = parsed.query;
+        if (parsed.platform) searchPlatform.value = parsed.platform;
+        if (parsed.focus) searchFocus.value = parsed.focus;
+        populateDropdowns(allGames);
+      }
+      syncDashboard();
+    })();
+
+    window.addEventListener("ciavia:cloud-synced", () => {
+      syncDashboard();
+      if (document.getElementById("wishlist-modal").classList.contains("open")) renderWishlistModal();
+      if (document.getElementById("searches-modal").classList.contains("open")) renderSavedSearchesModal();
+    });
   </script>
-  <script src="quota.js"></script>
 </body>
 </html>

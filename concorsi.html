@@ -481,6 +481,34 @@
       border-color: transparent;
     }
 
+    /* SEGMENTED SWITCH (APERTI / SCADUTI IN SALVATI) */
+    .segment-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 12px;
+    }
+    .segment-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .segment-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -556,6 +584,10 @@
       border: 1px solid var(--border);
       font-size: 12.5px;
       line-height: 1.45;
+    }
+    .verify-box.highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     .notice-box {
@@ -912,7 +944,7 @@
       </div>
     </header>
 
-    <!-- 4 SEZIONI PRINCIPALI (OGNUNA APRE LA SUA FINESTRA DEDICATA) -->
+    <!-- 4 SEZIONI PRINCIPALI -->
     <section class="squares-grid" id="concorsi-tabs" data-tutorial="tabs" aria-label="Strumenti Concorsi">
       <button type="button" class="square-tile" id="btn-open-search">
         <div class="square-head">
@@ -921,7 +953,7 @@
         </div>
         <div class="square-body">
           <h2>Cerca Concorsi</h2>
-          <p>Trova bandi, scadenze, sedi e link ufficiali.</p>
+          <p>Scegli profilo e regione: trova bandi, sedi e link ufficiali.</p>
         </div>
       </button>
 
@@ -932,7 +964,7 @@
         </div>
         <div class="square-body">
           <h2>Simulatore Quiz</h2>
-          <p>Genera quiz, scala i 5 livelli e sblocca premi.</p>
+          <p>Scegli la materia, scala i 5 livelli e sblocca premi.</p>
         </div>
       </button>
 
@@ -954,7 +986,7 @@
         </div>
         <div class="square-body">
           <h2>Concorsi Salvati</h2>
-          <p>Agenda bandi con date, luoghi, orari e link.</p>
+          <p>Agenda divisa in Aperti e Scaduti con link graduatorie.</p>
         </div>
       </button>
     </section>
@@ -970,17 +1002,92 @@
       <div class="modal-body">
         <!-- VISTA INPUT -->
         <div id="search-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Cerca bandi pubblici aperti o recenti per profilo, ente o regione.</p>
+          <p class="modal-intro">Seleziona profilo, regione e filtri dai menu qui sotto: nessun testo da scrivere.</p>
           <form id="search-form" style="display:flex; flex-direction:column; gap:12px;">
             <div class="form-grid">
-              <div class="field">
-                <label for="q-input">Profilo, ente o parola chiave</label>
-                <input id="q-input" type="text" placeholder="Es. Istruttore amministrativo, infermiere..." required />
+              <div class="field full">
+                <label for="q-select">Profilo, Ente o Settore</label>
+                <select id="q-select">
+                  <optgroup label="🏛️ Amministrativi & Enti Locali">
+                    <option value="Istruttore amministrativo contabile Comuni ed Enti Locali">Istruttore Amministrativo / Contabile (Comuni / Enti Locali)</option>
+                    <option value="Funzionario amministrativo giuridico Enti Locali e Regioni">Funzionario Amministrativo / Giuridico</option>
+                    <option value="Collaboratore amministrativo professionale">Collaboratore Amministrativo</option>
+                    <option value="Agente di Polizia Locale Municipale">Agente di Polizia Locale / Municipale</option>
+                    <option value="Ufficiale Polizia Locale">Ufficiale di Polizia Locale</option>
+                  </optgroup>
+                  <optgroup label="🏥 Sanità & Socio-Sanitario">
+                    <option value="Infermiere professionale ASL Aziende Ospedaliere">Infermiere (ASL / Ospedali)</option>
+                    <option value="OSS Operatore Socio Sanitario">OSS — Operatore Socio Sanitario</option>
+                    <option value="Assistente sociale">Assistente Sociale</option>
+                    <option value="Tecnico sanitario radiologia laboratorio fisioterapista">Tecnico Sanitario / Fisioterapista / Ostetrica</option>
+                    <option value="Dirigente medico farmacista psicologo ASL">Medico / Farmacista / Psicologo ASL</option>
+                  </optgroup>
+                  <optgroup label="🏫 Scuola, Università & Ricerca">
+                    <option value="Personale ATA collaboratore scolastico assistente amministrativo scuola">Personale ATA (Collaboratore / Assistente Scuola)</option>
+                    <option value="Docenti insegnanti scuola infanzia primaria secondaria">Docenti / Insegnanti Scuola</option>
+                    <option value="Educatore asilo nido e servizi infanzia">Educatore Asilo Nido / Infanzia</option>
+                    <option value="Personale tecnico amministrativo Università e CNR">Università / Enti di Ricerca (CNR)</option>
+                  </optgroup>
+                  <optgroup label="⚖️ Ministeri, Giustizia & Agenzie">
+                    <option value="Ministero della Giustizia cancelliere assistente giudiziario">Ministero Giustizia (Cancelliere / Assistente Giudiziario)</option>
+                    <option value="Agenzia delle Entrate funzionario tributario">Agenzia delle Entrate</option>
+                    <option value="INPS INAIL funzionario assistente">INPS / INAIL</option>
+                    <option value="Agenzia delle Dogane e dei Monopoli ADM">Agenzia delle Dogane e Monopoli (ADM)</option>
+                    <option value="Ministeri vari Difesa Interno Cultura Salute RIPAM">Ministeri & Concorsi RIPAM</option>
+                  </optgroup>
+                  <optgroup label="🛡️ Forze dell'Ordine & Difesa">
+                    <option value="Polizia di Stato allievo agente ispettore">Polizia di Stato</option>
+                    <option value="Arma dei Carabinieri allievo maresciallo">Arma dei Carabinieri</option>
+                    <option value="Guardia di Finanza">Guardia di Finanza</option>
+                    <option value="Polizia Penitenziaria">Polizia Penitenziaria</option>
+                    <option value="Vigili del Fuoco">Vigili del Fuoco</option>
+                    <option value="Esercito Marina Aeronautica VFI Accademia">Forze Armate (Esercito / Marina / Aeronautica)</option>
+                  </optgroup>
+                  <optgroup label="💻 Tecnici, Ingegneri & Operativi">
+                    <option value="Istruttore tecnico geometra ingegnere architetto">Istruttore / Funzionario Tecnico (Geometra / Ingegnere)</option>
+                    <option value="Informatico sistemista sviluppatore pubblica amministrazione">Informatico / Sistemista / ICT PA</option>
+                    <option value="Operaio manutentore autista patente C D enti pubblici">Operaio / Manutentore / Autista Enti Pubblici</option>
+                    <option value="Poste Italiane Ferrovie dello Stato aziende partecipate">Poste Italiane / Ferrovie / Partecipate</option>
+                  </optgroup>
+                  <optgroup label="🔎 Ricerca Generale o Specifica">
+                    <option value="Tutti i concorsi pubblici più importanti in scadenza">Tutti i concorsi pubblici principali</option>
+                    <option value="__custom__">✏️ Altro (scrivi manualmente...)</option>
+                  </optgroup>
+                </select>
               </div>
-              <div class="field">
-                <label for="area-input">Area / Regione</label>
-                <input id="area-input" type="text" placeholder="Es. Calabria, Lombardia, Nazionale..." />
+
+              <div class="field full" id="q-custom-wrap" style="display:none;">
+                <label for="q-custom">Specifica profilo o ente</label>
+                <input id="q-custom" type="text" placeholder="Es. Bibliotecario, Comune di Reggio Calabria..." />
               </div>
+
+              <div class="field">
+                <label for="area-select">Area / Regione</label>
+                <select id="area-select">
+                  <option value="Tutta Italia / Nazionale" selected>🇮🇹 Tutta Italia / Nazionale</option>
+                  <option value="Abruzzo">Abruzzo</option>
+                  <option value="Basilicata">Basilicata</option>
+                  <option value="Calabria">Calabria</option>
+                  <option value="Campania">Campania</option>
+                  <option value="Emilia-Romagna">Emilia-Romagna</option>
+                  <option value="Friuli-Venezia Giulia">Friuli-Venezia Giulia</option>
+                  <option value="Lazio">Lazio</option>
+                  <option value="Liguria">Liguria</option>
+                  <option value="Lombardia">Lombardia</option>
+                  <option value="Marche">Marche</option>
+                  <option value="Molise">Molise</option>
+                  <option value="Piemonte">Piemonte</option>
+                  <option value="Puglia">Puglia</option>
+                  <option value="Sardegna">Sardegna</option>
+                  <option value="Sicilia">Sicilia</option>
+                  <option value="Toscana">Toscana</option>
+                  <option value="Trentino-Alto Adige">Trentino-Alto Adige</option>
+                  <option value="Umbria">Umbria</option>
+                  <option value="Valle d'Aosta">Valle d'Aosta</option>
+                  <option value="Veneto">Veneto</option>
+                </select>
+              </div>
+
               <div class="field">
                 <label for="stato-select">Stato bando</label>
                 <select id="stato-select">
@@ -989,13 +1096,14 @@
                   <option value="scaduti">Scaduti / verifica esiti</option>
                 </select>
               </div>
-              <div class="field">
+
+              <div class="field full">
                 <label for="titolo-select">Titolo di studio</label>
                 <select id="titolo-select">
-                  <option value="qualsiasi">Qualsiasi</option>
-                  <option value="Diploma">Diploma</option>
-                  <option value="Laurea">Laurea</option>
-                  <option value="Licenza media / Operativo">Licenza / Operativo</option>
+                  <option value="qualsiasi">Qualsiasi titolo di studio</option>
+                  <option value="Licenza media / Operativo">Licenza media / Operativo</option>
+                  <option value="Diploma">Diploma di maturità</option>
+                  <option value="Laurea">Laurea (Triennale / Magistrale)</option>
                 </select>
               </div>
             </div>
@@ -1052,9 +1160,50 @@
           <form id="quiz-form" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field full">
-                <label for="quiz-topic">Materia o profilo concorsuale</label>
-                <input id="quiz-topic" type="text" placeholder="Es. Diritto amministrativo, Enti locali, Logica..." required />
+                <label for="quiz-topic-select">Materia o Profilo Concorsuale</label>
+                <select id="quiz-topic-select">
+                  <optgroup label="⚖️ Diritto & Pubblica Amministrazione">
+                    <option value="Diritto Amministrativo e Procedimento (L. 241/1990)">Diritto Amministrativo (L. 241/90, Atti, Accesso)</option>
+                    <option value="Diritto Costituzionale e Ordinamento della Repubblica">Diritto Costituzionale</option>
+                    <option value="Ordinamento degli Enti Locali (TUEL D.Lgs. 267/2000)">Ordinamento Enti Locali (TUEL)</option>
+                    <option value="Pubblico Impiego (D.Lgs. 165/2001), Anticorruzione e Trasparenza">Pubblico Impiego, Privacy (GDPR) & Anticorruzione</option>
+                    <option value="Codice dei Contratti Pubblici e Appalti (D.Lgs. 36/2023)">Contratti Pubblici & Appalti</option>
+                    <option value="Contabilità Pubblica, Bilancio Enti Locali e Ragioneria">Contabilità Pubblica & Bilancio</option>
+                    <option value="Diritto Civile e Obbligazioni">Diritto Civile</option>
+                    <option value="Diritto Penale e Reati contro la Pubblica Amministrazione">Diritto Penale (Reati contro la PA)</option>
+                    <option value="Diritto Tributario e Fiscale (Agenzia Entrate)">Diritto Tributario & Fiscale</option>
+                    <option value="Diritto del Lavoro e Previdenza Sociale (INPS/INAIL)">Diritto del Lavoro & Previdenza (INPS)</option>
+                  </optgroup>
+                  <optgroup label="🧠 Prove Preselettive & Trasversali">
+                    <option value="Logica verbale, numerica, deduttiva e ragionamento critico">Logica & Ragionamento (Preselettiva)</option>
+                    <option value="Cultura Generale, Storia, Geografia ed Educazione Civica">Cultura Generale & Attualità</option>
+                    <option value="Informatica di base, Office, PEC, SPID e Sicurezza Informatica">Informatica PA, Office & Sicurezza</option>
+                    <option value="Lingua Inglese livello B1/B2 per concorsi pubblici">Lingua Inglese (Concorsi)</option>
+                    <option value="Quiz Situazionali (valutazione competenze comportamentali PA)">Quiz Situazionali PA</option>
+                  </optgroup>
+                  <optgroup label="🏥 Sanità & Socio-Sanitario">
+                    <option value="Infermieristica clinica, legislazione sanitaria e procedure">Infermieristica & Legislazione Sanitaria</option>
+                    <option value="OSS Operatore Socio Sanitario: igiene, assistenza e primo soccorso">OSS — Assistenza, Igiene & Primo Soccorso</option>
+                    <option value="Servizio Sociale, legislazione socio-assistenziale e minori">Assistente Sociale & Legislazione Sociale</option>
+                  </optgroup>
+                  <optgroup label="🚓 Polizia Locale, Difesa & Scuola">
+                    <option value="Codice della Strada, Polizia Locale e Depenalizzazione (L. 689/81)">Polizia Locale & Codice della Strada</option>
+                    <option value="Forze Armate e Forze dell'Ordine: banca dati generale">Forze dell'Ordine & Difesa (Misto)</option>
+                    <option value="Legislazione scolastica, pedagogia e didattica (Docenti e ATA)">Scuola: Legislazione, Pedagogia & ATA</option>
+                  </optgroup>
+                  <optgroup label="🏗️ Area Tecnica & Sicurezza">
+                    <option value="Edilizia, Urbanistica (DPR 380/2001) ed Espropri">Edilizia, Urbanistica & Catasto</option>
+                    <option value="Sicurezza sul lavoro (D.Lgs. 81/2008)">Sicurezza sul Lavoro (D.Lgs. 81/08)</option>
+                    <option value="__custom__">✏️ Altro argomento (scrivi manualmente...)</option>
+                  </optgroup>
+                </select>
               </div>
+
+              <div class="field full" id="quiz-topic-custom-wrap" style="display:none;">
+                <label for="quiz-topic-custom">Specifica materia o argomento</label>
+                <input id="quiz-topic-custom" type="text" placeholder="Es. Archivistica, Biblioteconomia, Diritto UE..." />
+              </div>
+
               <div class="field">
                 <label for="quiz-level-select">Livello di difficoltà</label>
                 <select id="quiz-level-select"></select>
@@ -1091,7 +1240,6 @@
 
       <!-- VISTA 1: NAVIGAZIONE CARTELLE + QUIZ -->
       <div class="modal-body" id="history-browse-view">
-        <!-- QUIZ DA CORREGGERE (SEMPRE IN EVIDENZA IN ALTO SE PRESENTI) -->
         <div id="pending-section" style="display:none; flex-direction:column; gap:8px;">
           <div class="option-top">
             <h4 class="section-subhead">⏳ Da completare / correggere</h4>
@@ -1101,7 +1249,6 @@
           <div class="section-divider" style="padding-top:4px;"></div>
         </div>
 
-        <!-- INTESTAZIONE ARCHIVIO & AZIONI CARTELLE -->
         <div class="option-top" style="align-items:center;">
           <div class="breadcrumb-bar" id="folder-breadcrumb"></div>
           <div class="btn-row">
@@ -1117,10 +1264,7 @@
           Tieni premuto su una cartella (o tocca <strong>⋮</strong>) per rinominarla, creare sottocartelle o eliminarla.
         </p>
 
-        <!-- GRIGLIA CARTELLE / SOTTOCARTELLE -->
         <div id="folders-grid" class="folders-grid"></div>
-
-        <!-- LISTA QUIZ CORRETTI NELLA CARTELLA CORRENTE -->
         <div id="corrected-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
@@ -1156,7 +1300,7 @@
     </div>
   </div>
 
-  <!-- MODALE 4: CONCORSI SALVATI (AGENDA CONCORSI) -->
+  <!-- MODALE 4: CONCORSI SALVATI (DIVISI IN APERTI / SCADUTI) -->
   <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1164,17 +1308,23 @@
         <button type="button" class="btn-secondary" data-close-modal="saved-modal">✕ Chiudi</button>
       </div>
 
-      <!-- VISTA LISTA AGENDA -->
+      <!-- VISTA LISTA AGENDA (2 MACROAREE) -->
       <div class="modal-body" id="saved-list-view">
-        <p class="modal-intro">La tua agenda concorsi in Cloud: tocca un bando per vedere date, sedi, orari, link ufficiale e note.</p>
+        <div class="segment-bar" role="tablist" aria-label="Macroaree concorsi salvati">
+          <button type="button" class="segment-btn active" id="seg-saved-aperti">🟢 Aperti (<span id="count-saved-aperti">0</span>)</button>
+          <button type="button" class="segment-btn" id="seg-saved-scaduti">🔴 Scaduti / Graduatorie (<span id="count-saved-scaduti">0</span>)</button>
+        </div>
+        <p class="modal-intro" id="saved-area-hint">Tocca un bando aperto per vedere scadenza, sedi, orari, link ufficiale e appunti.</p>
         <div id="saved-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
       <!-- VISTA DETTAGLIO CONCORSO SALVATO -->
       <div class="modal-body" id="saved-detail-view" style="display:none;">
-        <div>
+        <div class="option-top" style="align-items:center;">
           <button type="button" class="btn-secondary" id="btn-saved-back">← Torna ai Salvati</button>
+          <button type="button" class="chip-btn" id="btn-toggle-saved-bucket"></button>
         </div>
+
         <div class="option-card">
           <div class="option-top">
             <div>
@@ -1326,15 +1476,16 @@
 
     let lastSearchItems = [];
     let lastSearchMeta = { query: "", disclaimer: "" };
-    let currentQuiz = null;         // Oggetto quiz in corso
-    let currentQuizRecordId = null; // Se aperto da "Da correggere", sovrascrive questo ID
+    let currentQuiz = null;
+    let currentQuizRecordId = null;
     let quizAnswers = {};
     let currentQuizIsReplay = false;
     let currentQuizCorrected = false;
 
-    let currentFolderId = null;     // null = radice Archivio
+    let currentFolderId = null;
     let openedReviewId = null;
     let openedSavedId = null;
+    let activeSavedBucket = "aperti"; // "aperti" | "scaduti"
     let editingFolderId = null;
     let pendingClearCallback = null;
 
@@ -1387,7 +1538,7 @@
       if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
         window.CiavIAShare.openWhatsApp(text);
       } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       }
     }
 
@@ -1459,6 +1610,25 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
+    // --- TOGGLE CAMPI "ALTRO" SUI MENU A TENDINA ---
+    const qSelect = document.getElementById("q-select");
+    const qCustomWrap = document.getElementById("q-custom-wrap");
+    const qCustomInput = document.getElementById("q-custom");
+    qSelect.addEventListener("change", () => {
+      const isCustom = qSelect.value === "__custom__";
+      qCustomWrap.style.display = isCustom ? "flex" : "none";
+      if (isCustom) qCustomInput.focus();
+    });
+
+    const quizTopicSelect = document.getElementById("quiz-topic-select");
+    const quizTopicCustomWrap = document.getElementById("quiz-topic-custom-wrap");
+    const quizTopicCustomInput = document.getElementById("quiz-topic-custom");
+    quizTopicSelect.addEventListener("change", () => {
+      const isCustom = quizTopicSelect.value === "__custom__";
+      quizTopicCustomWrap.style.display = isCustom ? "flex" : "none";
+      if (isCustom) quizTopicCustomInput.focus();
+    });
+
     // --- AUTH & QUOTA ---
     function getHeaders() {
       const Q = window.CreaBuildQuota;
@@ -1516,7 +1686,6 @@
       if (!prog.dailyBonusDate) prog.dailyBonusDate = todayISO();
       prog.dailyBonusUsed = Number(prog.dailyBonusUsed || 0);
 
-      // Normalizza record legacy in history (tutti i vecchi tentativi sono già corretti)
       prog.history.forEach(rec => {
         if (!rec.status) rec.status = "corrected";
         if (!rec.correctedAt && rec.status === "corrected") rec.correctedAt = rec.date || new Date().toISOString();
@@ -1545,12 +1714,19 @@
       return Math.max(0, DAILY_BONUS_CAP - Number(prog.dailyBonusUsed || 0));
     }
 
-    // --- STORAGE: CONCORSI SALVATI (SOLO CONCORSI) ---
+    // --- STORAGE: CONCORSI SALVATI (APERTI vs SCADUTI) ---
+    function isConcorsoExpired(entry) {
+      if (entry && (entry.bucket === "scaduti" || entry.bucket === "aperti")) {
+        return entry.bucket === "scaduti";
+      }
+      const stato = String(entry?.item?.stato || "").toLowerCase();
+      return /scadut|chius|conclus|esit|graduator/.test(stato);
+    }
+
     function loadSavedConcorsi() {
       try {
         const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
         if (!Array.isArray(raw)) return [];
-        // Filtra solo concorsi (ignora eventuali vecchi quiz salvati lì)
         return raw.filter(x => x && x.kind !== "quiz");
       } catch {
         return [];
@@ -1565,26 +1741,28 @@
       syncDashboardBadges();
     }
 
-    function getConcorsoOfficialUrl(c) {
+    function getConcorsoOfficialUrl(c, forGraduatoria = false) {
       const direct = safeUrl(c.link_ufficiale || c.url || c.sito_ufficiale || c.link_bando);
-      if (direct) return direct;
-      const q = encodeURIComponent(c.query_ricerca_ufficiale || `${c.ente || ""} ${c.profilo || ""} concorso inpa`);
+      if (direct && !forGraduatoria) return direct;
+      const suffix = forGraduatoria ? " graduatoria esiti ufficiali inpa" : " concorso bando inpa";
+      const q = encodeURIComponent(c.query_ricerca_ufficiale || `${c.ente || ""} ${c.profilo || ""}${suffix}`);
       return `https://www.google.com/search?q=${q}`;
     }
 
     function buildConcorsoShareText(entry) {
       const c = entry.item || {};
+      const expired = isConcorsoExpired(entry);
       const lines = [
         `🏛️ *${c.profilo || "Concorso Pubblico"}*`,
         c.ente ? `🏢 Ente: ${c.ente}` : "",
-        c.stato ? `📌 Stato: ${c.stato}` : "",
+        `📌 Stato: ${expired ? "Scaduto / Verifica Graduatoria" : (c.stato || "Aperto")}`,
         c.scadenza ? `📅 Scadenza: ${c.scadenza}` : "",
         c.luogo_sede ? `📍 Sede/Area: ${c.luogo_sede}` : "",
         c.orari_prove ? `🕒 Orari/Prove: ${c.orari_prove}` : "",
         c.posti ? `👥 Posti: ${c.posti}` : "",
         c.requisiti_sintesi ? `🎓 Requisiti: ${c.requisiti_sintesi}` : "",
         entry.notes ? `📝 Appunti: ${entry.notes}` : "",
-        `🌐 Link: ${getConcorsoOfficialUrl(c)}`,
+        `🌐 Link: ${getConcorsoOfficialUrl(c, expired)}`,
         `_Salvato con CiavIA_`
       ].filter(Boolean);
       return lines.join("\n");
@@ -1682,9 +1860,12 @@
       const list = loadSavedConcorsi();
       const id = `c_${item.ente || ""}_${item.profilo || ""}`.toLowerCase().slice(0, 80);
       if (list.some(x => x.id === id)) return false;
+      const statoLow = String(item.stato || "").toLowerCase();
+      const bucket = /scadut|chius|conclus|esit|graduator/.test(statoLow) ? "scaduti" : "aperti";
       list.unshift({
         id,
         kind: "concorso",
+        bucket,
         savedAt: new Date().toISOString(),
         notes: "",
         item
@@ -1701,7 +1882,7 @@
       lastSearchMeta.disclaimer = data?.avviso_affidabilita || "";
 
       document.getElementById("search-res-title").textContent =
-        lastSearchMeta.query ? `🔍 Risultati per "${lastSearchMeta.query}"` : "🔍 Risultati ricerca";
+        lastSearchMeta.query ? `🔍 ${lastSearchMeta.query}` : "🔍 Risultati ricerca";
 
       if (lastSearchMeta.disclaimer) {
         disc.textContent = `ℹ️ ${lastSearchMeta.disclaimer}`;
@@ -1711,7 +1892,7 @@
       }
 
       if (!items.length) {
-        container.innerHTML = `<div class="empty-state">Nessun concorso trovato con questi filtri. Prova a controllare anche sul portale inPA.</div>`;
+        container.innerHTML = `<div class="empty-state">Nessun concorso trovato con questi filtri. Controlla anche sul portale inPA.</div>`;
         showSearchView("result");
         return;
       }
@@ -1767,13 +1948,20 @@
     document.getElementById("search-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("status-search", "");
-      const query = document.getElementById("q-input").value.trim();
-      if (!query) return;
-      lastSearchMeta.query = query;
+
+      const isCustom = qSelect.value === "__custom__";
+      const query = isCustom ? qCustomInput.value.trim() : qSelect.value;
+      const label = isCustom ? query : (qSelect.options[qSelect.selectedIndex]?.text || query);
+
+      if (!query) {
+        setStatus("status-search", "⚠️ Specifica il profilo o l'ente da cercare.", true);
+        qCustomInput.focus();
+        return;
+      }
+      lastSearchMeta.query = label;
 
       const btn = document.getElementById("btn-search");
       btn.disabled = true;
-      setStatus("status-search", "⏳ Ricerca bandi in corso...");
 
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
@@ -1782,7 +1970,7 @@
           body: JSON.stringify({
             action: "search",
             query,
-            area: document.getElementById("area-input").value.trim() || "Tutta Italia",
+            area: document.getElementById("area-select").value || "Tutta Italia",
             stato: document.getElementById("stato-select").value,
             titoloStudio: document.getElementById("titolo-select").value
           })
@@ -1790,7 +1978,6 @@
         const data = await res.json().catch(() => ({}));
         if (data._quota) syncQuotaFromResponse(data);
         if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca.");
-        setStatus("status-search", "");
         renderSearchResults(data);
       } catch (err) {
         setStatus("status-search", "⚠️ " + err.message, true);
@@ -1941,7 +2128,6 @@
         showQuizView("setup");
       });
 
-      // SALVA PER DOPO (STATO PENDING, SOVRASCRIVE SE GIÀ ESISTENTE)
       document.getElementById("btn-save-quiz-pending").addEventListener("click", () => {
         const prog = loadProgress();
         const nowIso = new Date().toISOString();
@@ -1981,7 +2167,6 @@
         showToast("💾 Quiz salvato in Storico (Da correggere)!");
       });
 
-      // CORREGGI QUIZ (SOVRASCRIVE EVENTUALE PENDING E BLOCCA IN SOLA LETTURA)
       document.getElementById("btn-check-quiz").addEventListener("click", () => {
         if (currentQuizCorrected) return;
         currentQuizCorrected = true;
@@ -2060,7 +2245,6 @@
           }
         }
 
-        // SOVRASCRIVE IL RECORD PENDING SE PRESENTE, ALTRIMENTI NE CREA UNO NUOVO
         const existingIdx = currentQuizRecordId ? prog.history.findIndex(h => h.id === currentQuizRecordId) : -1;
         const prevRecord = existingIdx >= 0 ? prog.history[existingIdx] : null;
         const finalId = prevRecord ? prevRecord.id : `qz_${Date.now().toString(36)}`;
@@ -2082,15 +2266,12 @@
           items: reviewItems
         };
 
-        if (existingIdx >= 0) {
-          prog.history.splice(existingIdx, 1);
-        }
+        if (existingIdx >= 0) prog.history.splice(existingIdx, 1);
         prog.history.unshift(finalRecord);
         prog.history = prog.history.slice(0, 100);
         saveProgress(prog, true);
         renderLevelsUI();
 
-        // Nascondi pulsanti live (non più ripetibile) e mostra archiviazione rapida
         const liveActions = document.getElementById("quiz-live-actions");
         if (liveActions) liveActions.style.display = "none";
 
@@ -2136,14 +2317,19 @@
     document.getElementById("quiz-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("status-quiz", "");
-      const materia = document.getElementById("quiz-topic").value.trim();
-      if (!materia) return;
+
+      const isCustom = quizTopicSelect.value === "__custom__";
+      const materia = isCustom ? quizTopicCustomInput.value.trim() : quizTopicSelect.value;
+      if (!materia) {
+        setStatus("status-quiz", "⚠️ Specifica la materia o l'argomento del quiz.", true);
+        quizTopicCustomInput.focus();
+        return;
+      }
 
       const pickedLvlId = Number(document.getElementById("quiz-level-select").value) || 1;
       const lvlCfg = LEVELS.find(l => l.id === pickedLvlId) || LEVELS[0];
       const btn = document.getElementById("btn-gen-quiz");
       btn.disabled = true;
-      setStatus("status-quiz", "⏳ Generazione quiz in corso...");
 
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
@@ -2159,7 +2345,6 @@
         const data = await res.json().catch(() => ({}));
         if (data._quota) syncQuotaFromResponse(data);
         if (!res.ok) throw new Error(data.errore || "Errore durante la generazione del quiz.");
-        setStatus("status-quiz", "");
         renderQuizArena({ ...data, levelId: lvlCfg.id, levelName: lvlCfg.name }, { recordId: null, savedAnswers: {}, isReplay: false });
       } catch (err) {
         setStatus("status-quiz", "⚠️ " + err.message, true);
@@ -2252,7 +2437,6 @@
       if (!f) return;
       if (!window.confirm(`Eliminare la cartella "${f.name}"? I quiz al suo interno verranno spostati nell'Archivio principale.`)) return;
 
-      // Raccoglie la cartella e tutte le sue sottocartelle
       const toRemove = new Set([editingFolderId]);
       let added = true;
       while (added) {
@@ -2326,7 +2510,6 @@
     function renderHistoryBrowse() {
       const prog = loadProgress();
 
-      // 1. QUIZ DA CORREGGERE (PENDING)
       const pending = prog.history.filter(h => h.status === "pending");
       const pendingSec = document.getElementById("pending-section");
       const pendingList = document.getElementById("pending-list");
@@ -2371,7 +2554,6 @@
         pendingSec.style.display = "none";
       }
 
-      // 2. BREADCRUMB CARTELLE
       const path = getFolderPath(prog.folders, currentFolderId);
       const bc = document.getElementById("folder-breadcrumb");
       bc.innerHTML = [
@@ -2385,7 +2567,6 @@
         });
       });
 
-      // 3. SOTTOCARTELLE DEL LIVELLO CORRENTE
       const subFolders = prog.folders
         .filter(f => (f.parentId || null) === currentFolderId)
         .sort((a, b) => a.name.localeCompare(b.name));
@@ -2447,7 +2628,6 @@
         });
       });
 
-      // 4. QUIZ CORRETTI NELLA CARTELLA CORRENTE
       const sortBy = document.getElementById("history-sort").value;
       const corrected = prog.history
         .filter(h => h.status === "corrected" && (h.folderId || null) === currentFolderId);
@@ -2522,7 +2702,7 @@
     });
 
     // =========================================================
-    // MODALE 4: CONCORSI SALVATI (AGENDA CONCORSI)
+    // MODALE 4: CONCORSI SALVATI (2 MACROAREE: APERTI / SCADUTI)
     // =========================================================
     function showSavedView(view) {
       const isList = view === "list";
@@ -2537,13 +2717,17 @@
       if (!entry) return;
       openedSavedId = entry.id;
       const c = entry.item || {};
-      const isOpen = /aperto/i.test(String(c.stato || ""));
+      const expired = isConcorsoExpired(entry);
 
       document.getElementById("saved-det-title").textContent = c.profilo || "Concorso Pubblico";
       document.getElementById("saved-det-ente").textContent = `${c.ente || "Ente non indicato"}${c.posti ? ` • Posti: ${c.posti}` : ""}`;
+
       const stBadge = document.getElementById("saved-det-stato");
-      stBadge.textContent = c.stato || "Salvato";
-      stBadge.className = `badge ${isOpen ? "ok" : "warn"}`;
+      stBadge.textContent = expired ? "Scaduto / Graduatoria" : (c.stato || "Aperto");
+      stBadge.className = `badge ${expired ? "warn" : "ok"}`;
+
+      const toggleBtn = document.getElementById("btn-toggle-saved-bucket");
+      toggleBtn.textContent = expired ? "🟢 Sposta in Aperti" : "🔴 Segna come Scaduto";
 
       document.getElementById("saved-det-info").innerHTML = `
         <strong>📅 Scadenza:</strong> ${escapeHtml(c.scadenza || "Verifica su bando")}<br />
@@ -2553,34 +2737,61 @@
         <span style="font-size:11.5px;">Salvato il ${escapeHtml(formatDateTime(entry.savedAt))}</span>
       `;
 
-      document.getElementById("saved-det-verify").innerHTML = `
-        <strong>📋 Come verificare esiti / graduatorie:</strong><br />
+      const verifyBox = document.getElementById("saved-det-verify");
+      verifyBox.className = "verify-box" + (expired ? " highlight" : "");
+      verifyBox.innerHTML = `
+        <strong>${expired ? "🔎 Verifica Graduatoria & Esiti Ufficiali:" : "📋 Come verificare esiti / graduatorie:"}</strong><br />
         ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o la sezione Amministrazione Trasparente dell'ente.")}
       `;
 
-      const officialUrl = getConcorsoOfficialUrl(c);
-      document.getElementById("saved-det-links").innerHTML = `
-        <a class="chip-btn primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Vai alla pagina ufficiale / Bando</a>
-        <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
-      `;
+      const officialUrl = getConcorsoOfficialUrl(c, false);
+      const gradUrl = getConcorsoOfficialUrl(c, true);
+      document.getElementById("saved-det-links").innerHTML = expired
+        ? `
+          <a class="chip-btn primary" href="${escapeHtml(gradUrl)}" target="_blank" rel="noopener noreferrer">🔎 Cerca Graduatoria Ufficiale</a>
+          <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
+          ${safeUrl(c.link_ufficiale || c.url || c.sito_ufficiale) ? `<a class="chip-btn" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
+        `
+        : `
+          <a class="chip-btn primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Vai alla pagina ufficiale / Bando</a>
+          <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
+        `;
 
       document.getElementById("saved-det-notes").value = entry.notes || "";
       showSavedView("detail");
     }
 
     function renderSavedList() {
-      const list = loadSavedConcorsi();
+      const all = loadSavedConcorsi();
+      const aperti = all.filter(x => !isConcorsoExpired(x));
+      const scaduti = all.filter(x => isConcorsoExpired(x));
+
+      document.getElementById("count-saved-aperti").textContent = String(aperti.length);
+      document.getElementById("count-saved-scaduti").textContent = String(scaduti.length);
+      document.getElementById("seg-saved-aperti").classList.toggle("active", activeSavedBucket === "aperti");
+      document.getElementById("seg-saved-scaduti").classList.toggle("active", activeSavedBucket === "scaduti");
+
+      const hint = document.getElementById("saved-area-hint");
+      hint.textContent = activeSavedBucket === "aperti"
+        ? "Tocca un bando aperto per vedere scadenza, sedi, orari, link ufficiale e appunti."
+        : "Tocca un concorso scaduto per accedere subito alle istruzioni e ai link ufficiali delle graduatorie.";
+
+      const list = activeSavedBucket === "aperti" ? aperti : scaduti;
       const container = document.getElementById("saved-list");
       syncDashboardBadges();
 
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">Nessun concorso salvato.<br />Usa <strong>🔍 Cerca Concorsi</strong> e tocca <strong>⭐ Salva</strong> per aggiungerlo alla tua agenda.</div>`;
+        container.innerHTML = `<div class="empty-state">${
+          activeSavedBucket === "aperti"
+            ? "Nessun concorso aperto salvato.<br />Usa <strong>🔍 Cerca Concorsi</strong> e tocca <strong>⭐ Salva</strong>."
+            : "Nessun concorso scaduto salvato.<br />Puoi salvare concorsi scaduti dalla ricerca o spostarli qui dalla scheda dettaglio."
+        }</div>`;
         return;
       }
 
       container.innerHTML = list.map(entry => {
         const c = entry.item || {};
-        const isOpen = /aperto/i.test(String(c.stato || ""));
+        const expired = isConcorsoExpired(entry);
         return `
           <div class="option-card clickable" data-open-saved="${escapeHtml(entry.id)}">
             <div class="option-top">
@@ -2588,7 +2799,7 @@
                 <strong style="font-size:14.5px;">🏛️ ${escapeHtml(c.profilo || "Concorso salvato")}</strong>
                 <div class="option-meta">${escapeHtml(c.ente || "")}</div>
               </div>
-              <span class="badge ${isOpen ? "ok" : "warn"}">${escapeHtml(c.stato || "Salvato")}</span>
+              <span class="badge ${expired ? "warn" : "ok"}">${expired ? "Graduatoria / Esiti" : escapeHtml(c.stato || "Aperto")}</span>
             </div>
             <div class="option-meta">
               📅 Scadenza: <strong>${escapeHtml(c.scadenza || "Verifica su bando")}</strong> • 📍 ${escapeHtml(c.luogo_sede || "Sede su bando")}
@@ -2602,6 +2813,15 @@
       });
     }
 
+    document.getElementById("seg-saved-aperti").addEventListener("click", () => {
+      activeSavedBucket = "aperti";
+      renderSavedList();
+    });
+    document.getElementById("seg-saved-scaduti").addEventListener("click", () => {
+      activeSavedBucket = "scaduti";
+      renderSavedList();
+    });
+
     document.getElementById("btn-open-saved").addEventListener("click", () => {
       showSavedView("list");
       renderSavedList();
@@ -2611,6 +2831,19 @@
     document.getElementById("btn-saved-back").addEventListener("click", () => {
       showSavedView("list");
       renderSavedList();
+    });
+
+    document.getElementById("btn-toggle-saved-bucket").addEventListener("click", () => {
+      if (!openedSavedId) return;
+      const list = loadSavedConcorsi();
+      const target = list.find(x => x.id === openedSavedId);
+      if (!target) return;
+      const nextExpired = !isConcorsoExpired(target);
+      target.bucket = nextExpired ? "scaduti" : "aperti";
+      saveSavedConcorsi(list);
+      activeSavedBucket = target.bucket;
+      openSavedDetail(target.id);
+      showToast(nextExpired ? "🔴 Spostato in Scaduti / Graduatorie" : "🟢 Spostato in Aperti");
     });
 
     document.getElementById("btn-save-concorso-notes").addEventListener("click", () => {
@@ -2646,7 +2879,7 @@
       showToast("🗑️ Concorso rimosso");
     });
 
-    // Gancio predisposto per tutorial.js
+    // Gancio per tutorial.js
     window.CiavIAConcorsiTour = {
       goToTab: (name) => {
         document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));

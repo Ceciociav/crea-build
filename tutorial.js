@@ -3,6 +3,12 @@
 
   const PREFS_KEY = "ciavia_tutorial_prefs_v1";
 
+  /* =========================================================
+     REGISTRO TUTORIAL PER PAGINA
+     Per aggiungere un nuovo tutorial in futuro, aggiungi una
+     chiave col nome file (es. "concorsi.html") seguendo lo
+     stesso schema di "index.html".
+     ========================================================= */
   const TUTORIALS = {
     "index.html": {
       title: "Guida rapida a CiavIA",
@@ -11,13 +17,13 @@
           icon: "🏠",
           badge: "1 di 4 • La tua Suite",
           heading: "Tutti gli strumenti CiavIA in un unico posto",
-          text: "Ogni scheda apre un modulo dedicato: IA, Eventi, Ricambi, Scrittura, Build PC, Giochi, Viaggi, Dieta, Sport e nuove funzioni in arrivo.",
+          text: "Ogni scheda apre un modulo dedicato (IA, Eventi, Ricambi, Scrittura, Build PC, Giochi, Viaggi, Dieta, Sport, Concorsi) con schermate pulite e finestre dedicate per ogni funzione.",
           visual: `
             <div class="ct-mini-grid">
               <div class="ct-mini-tile ct-anim-pop">🤖<span>IA</span></div>
               <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🏍️<span>Ricambi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">🛠️<span>Build PC</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">⚽<span>Sport</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">✈️<span>Viaggi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">🏛️<span>Concorsi</span></div>
             </div>
           `
         },
@@ -29,23 +35,24 @@
           visual: `
             <div class="ct-mini-bar" style="flex-wrap:wrap; justify-content:center;">
               <span class="ct-pill-demo">👤 Ospite: 3</span>
-              <span class="ct-pill-demo ct-pulse">✅ Gratis: 10 + Cloud</span>
+              <span class="ct-pill-demo ct-pulse">✅ Gratis: 10 + ☁️</span>
               <span class="ct-pill-demo">⭐ Supporter: 30</span>
             </div>
           `
         },
         {
-          icon: "🎛️",
-          badge: "3 di 4 • Menu & Home",
-          heading: "Personalizza la Home e naviga col Menu",
-          text: "Tocca 🎛️ in alto per ordinare o nascondere le schede che non usi. In ogni pagina trovi anche il tasto ☰ Menu in alto a sinistra per passare subito da un modulo all'altro.",
+          icon: "☰",
+          badge: "3 di 4 • Barra Unificata",
+          heading: "Menu a sinistra, Home al centro, Profilo a destra",
+          text: "A sinistra trovi ☰ Menu (con Token, Personalizza Home e Tema chiaro/scuro). Al centro 🏠 Home e lo stato ☁️ Cloud. A destra 👤 Profilo per accedere o gestire l'account.",
           visual: `
-            <div class="ct-mini-bar">
-              <span class="ct-btn-demo ct-pulse">☰</span>
-              <span class="ct-pill-demo">⚡ Token</span>
-              <span class="ct-btn-demo ct-pulse">🎛️</span>
-              <span class="ct-btn-demo">🌙</span>
-              <span class="ct-btn-demo">👤</span>
+            <div class="ct-mini-nav">
+              <span class="ct-btn-demo ct-pulse" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">☰ Menu</span>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
+                <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">🏠 Home</span>
+                <span style="font-size:11px; opacity:0.85;">☁️</span>
+              </div>
+              <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">👤 Profilo</span>
             </div>
           `
         },
@@ -63,6 +70,21 @@
         }
       ]
     }
+
+    /* --- MODELLO PER FUTURE PAGINE ---
+    "concorsi.html": {
+      title: "Guida rapida — Concorsi",
+      scenes: [
+        {
+          icon: "🏛️",
+          badge: "1 di 2 • Cerca & Agenda",
+          heading: "Titolo slide",
+          text: "Descrizione breve...",
+          visual: `<div class="ct-mini-bar"><span class="ct-pill-demo">🔍 Cerca</span></div>`
+        }
+      ]
+    }
+    */
   };
 
   function getCurrentPage() {
@@ -259,6 +281,13 @@
         align-items: center;
         gap: 8px;
       }
+      .ct-mini-nav {
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+      }
       .ct-pill-demo {
         font-size: 12px;
         font-weight: 700;
@@ -268,8 +297,8 @@
       }
       body.dark-theme .ct-pill-demo { background: #1e293b; }
       .ct-btn-demo {
-        width: 36px;
-        height: 36px;
+        height: 34px;
+        min-width: 34px;
         border-radius: 10px;
         display: inline-flex;
         align-items: center;
@@ -326,8 +355,9 @@
   }
 
   function openTutorial(pageKey = getCurrentPage()) {
-    const config = TUTORIALS[pageKey];
-    if (!config || !config.scenes.length) return;
+    const key = String(pageKey || "index.html").toLowerCase();
+    const config = TUTORIALS[key];
+    if (!config || !Array.isArray(config.scenes) || !config.scenes.length) return;
     if (document.getElementById("ciavia-tutorial-backdrop")) return;
 
     injectStyles();
@@ -365,8 +395,8 @@
 
     function dismissPageForever() {
       const prefs = loadPrefs();
-      if (!prefs.dismissedPages.includes(pageKey)) {
-        prefs.dismissedPages.push(pageKey);
+      if (!prefs.dismissedPages.includes(key)) {
+        prefs.dismissedPages.push(key);
       }
       savePrefs(prefs);
       close();
@@ -374,10 +404,10 @@
 
     function render() {
       const sc = config.scenes[idx];
-      backdrop.querySelector("#ct-badge").textContent = sc.badge;
-      backdrop.querySelector("#ct-stage").innerHTML = sc.visual;
-      backdrop.querySelector("#ct-heading").textContent = `${sc.icon} ${sc.heading}`;
-      backdrop.querySelector("#ct-text").textContent = sc.text;
+      backdrop.querySelector("#ct-badge").textContent = sc.badge || `${idx + 1} di ${config.scenes.length}`;
+      backdrop.querySelector("#ct-stage").innerHTML = sc.visual || "";
+      backdrop.querySelector("#ct-heading").textContent = `${sc.icon ? sc.icon + " " : ""}${sc.heading || ""}`;
+      backdrop.querySelector("#ct-text").textContent = sc.text || "";
 
       const dotsWrap = backdrop.querySelector("#ct-dots");
       dotsWrap.innerHTML = config.scenes
@@ -412,6 +442,12 @@
     requestAnimationFrame(() => backdrop.classList.add("open"));
   }
 
+  function hasBlockingModalOpen() {
+    return Boolean(document.querySelector(
+      ".install-modal-backdrop.open, .ciavia-sup-backdrop.open, .modal-backdrop.open"
+    ));
+  }
+
   function maybeAutoShow() {
     const pageKey = getCurrentPage();
     if (!TUTORIALS[pageKey]) return;
@@ -419,13 +455,20 @@
     if (!prefs.enabled) return;
     if (prefs.dismissedPages.includes(pageKey)) return;
     setTimeout(() => {
-      if (document.querySelector(".install-modal-backdrop.open, .ciavia-sup-backdrop.open")) return;
+      if (hasBlockingModalOpen()) return;
       openTutorial(pageKey);
     }, 650);
   }
 
   window.CiavIATutorial = {
     open: openTutorial,
+    hasTutorial(pageKey = getCurrentPage()) {
+      return Boolean(TUTORIALS[String(pageKey || "").toLowerCase()]);
+    },
+    register(pageKey, config) {
+      if (!pageKey || !config || !Array.isArray(config.scenes)) return;
+      TUTORIALS[String(pageKey).toLowerCase()] = config;
+    },
     isEnabled() {
       return loadPrefs().enabled;
     },

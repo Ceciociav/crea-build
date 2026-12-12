@@ -645,9 +645,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   if (window.__ciaviaAiLoaderInstalled) return;
   window.__ciaviaAiLoaderInstalled = true;
 
-  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta","/sport"];
+  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta", "/sport", "/concorsi"];
 
   const MESSAGES_BY_PATH = {
+    "/concorsi": [
+      "Cerco bandi, scadenze e link ufficiali...",
+      "Preparo quesiti e spiegazioni per il quiz...",
+      "Quasi pronto, impagino i risultati..."
+    ],
+
     "/dieta": [
       "Calcolo fabbisogno e strategia nutrizionale...",
       "Bilancio pasti, porzioni e ingredienti...",
@@ -905,7 +911,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_dieta_menu_v1",
     "ciavia_sport_prefs_v1",
     "ciavia_sport_archive_v1",
-    "ciavia_scrittura_history_v1"
+    "ciavia_scrittura_history_v1",
+    "ciavia_concorsi_saved_v1",
+    "ciavia_concorsi_progress_v1",
+    "ciavia_giochi_wishlist_v1",
+    "ciavia_giochi_searches_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
@@ -1748,19 +1758,54 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         dropdown.appendChild(item);
       }
 
-      const installNoticeItem = document.createElement("button");
-      installNoticeItem.type = "button";
-      installNoticeItem.className = "ciavia-menu-item is-install";
-      installNoticeItem.innerHTML = "<span>📲</span><span>Avviso & Guida icona</span>";
-      installNoticeItem.addEventListener("click", () => {
-        closeMenu();
-        if (typeof window.__ciaviaOpenInstallNotice === "function") {
-          window.__ciaviaOpenInstallNotice();
-        } else if (installBtn) {
-          installBtn.click();
-        }
-      });
-      dropdown.appendChild(installNoticeItem);
+      const isAppInstalled =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true;
+
+      if (!isAppInstalled) {
+        const installNoticeItem = document.createElement("button");
+        installNoticeItem.type = "button";
+        installNoticeItem.className = "ciavia-menu-item is-install";
+        installNoticeItem.innerHTML = "<span>📲</span><span>Avviso & Guida icona</span>";
+        installNoticeItem.addEventListener("click", () => {
+          closeMenu();
+          if (typeof window.__ciaviaOpenInstallNotice === "function") {
+            window.__ciaviaOpenInstallNotice();
+          } else if (installBtn) {
+            installBtn.click();
+          } else {
+            let m = document.getElementById("ciavia-global-install-modal");
+            if (!m) {
+              m = document.createElement("div");
+              m.id = "ciavia-global-install-modal";
+              m.className = "ciavia-sup-backdrop";
+              m.innerHTML = `
+                <div class="ciavia-sup-box" role="dialog" aria-modal="true">
+                  <div class="ciavia-sup-head">
+                    <h3>📲 Aggiungi CiavIA alla Home</h3>
+                    <button type="button" class="ciavia-sup-close" id="ciavia-ginst-close">✕ Chiudi</button>
+                  </div>
+                  <p class="ciavia-sup-info">Salva CiavIA come icona sul tuo dispositivo per aprirla a schermo intero come un'app:</p>
+                  <div class="ciavia-sup-card">
+                    <div><strong>🍎 iPhone / iPad (Safari):</strong> tocca <strong>Condividi</strong> (quadrato con freccia in su) → <strong>Aggiungi alla schermata Home</strong>.</div>
+                    <div style="margin-top:8px;"><strong>🤖 Android (Chrome):</strong> tocca i <strong>3 puntini ⋮</strong> in alto → <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</div>
+                    <div style="margin-top:8px;"><strong>💻 PC (Chrome / Edge):</strong> clicca l'icona <strong>Installa</strong> nella barra dell'indirizzo in alto a destra.</div>
+                  </div>
+                  <button type="button" class="ciavia-sup-btn-primary" id="ciavia-ginst-ok">Ho capito</button>
+                </div>
+              `;
+              const closeM = () => m.classList.remove("open");
+              m.addEventListener("click", (e) => { if (e.target === m) closeM(); });
+              m.querySelector("#ciavia-ginst-close").addEventListener("click", closeM);
+              m.querySelector("#ciavia-ginst-ok").addEventListener("click", closeM);
+              document.body.appendChild(m);
+            }
+            m.classList.add("open");
+          }
+        });
+        dropdown.appendChild(installNoticeItem);
+      }
       const supportItem = document.createElement("button");
       supportItem.type = "button";
       supportItem.className = "ciavia-menu-item";
