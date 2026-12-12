@@ -85,7 +85,7 @@
       padding-bottom: 40px;
     }
 
-    /* TESTATA UNIFORME (COMPATIBILE CON quota.js) */
+    /* TESTATA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
@@ -93,77 +93,15 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-
-    .brand-inline {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      height: 62px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .brand-tagline {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin-left: auto;
-    }
-
-    .top-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .datetime-ghost {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      opacity: 0.55;
-      white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-    .datetime-ghost:hover { opacity: 1; }
-
-    .utility-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 62px; width: auto; object-fit: contain; display: block; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14)); }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-text h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-tagline { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
     .quota-pill {
       font-size: 12.5px;
@@ -177,13 +115,7 @@
       white-space: nowrap;
     }
 
-    .tool-action {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
     .tool-btn {
       display: inline-flex;
       align-items: center;
@@ -199,18 +131,9 @@
       font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
-      touch-action: manipulation;
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-
-    .tool-btn:hover,
-    .tool-btn:focus-visible {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      outline: none;
-    }
-
+    .tool-btn:hover { transform: translateY(-1px); background: var(--surface-hover); border-color: var(--primary); }
     .tool-tooltip {
       position: absolute;
       top: calc(100% + 7px);
@@ -226,62 +149,31 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      transition: 0.15s ease;
       z-index: 30;
     }
+    .tool-action:hover .tool-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* GRIGLIA 2x2 PRINCIPALE */
-    .squares-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .square-tile {
+    /* BARRA AGENDA UNICA (STILE DIARIO VIAGGI) */
+    .agenda-tile {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 14px;
-      min-height: 152px;
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
       color: var(--text);
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      touch-action: manipulation;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
-    .square-tile:hover,
-    .square-tile:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
-      outline: none;
-    }
-    .square-tile:active { transform: scale(0.985); }
-
-    .square-head {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .agenda-tile:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .agenda-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .tile-icon {
       width: 46px;
       height: 46px;
@@ -292,11 +184,58 @@
       font-size: 22px;
       flex-shrink: 0;
     }
+    .agenda-icon-big {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 26px;
+    }
+    .tone-agenda { background: var(--amber-soft); }
     .tone-search { background: var(--primary-soft); }
     .tone-quiz { background: var(--purple-soft); }
-    .tone-history { background: var(--sky-soft); }
-    .tone-saved { background: var(--amber-soft); }
 
+    .agenda-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .agenda-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+    .agenda-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .agenda-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .agenda-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+
+    /* 2 TASTI PRINCIPALI */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .square-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 156px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .square-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .square-tag {
       font-size: 11px;
       font-weight: 700;
@@ -306,182 +245,56 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .square-tag.has-items { background: var(--primary-soft); color: var(--primary); }
     .square-tag.purple { background: var(--purple-soft); color: var(--purple-text); }
-    .square-tag.amber { background: var(--amber-soft); color: var(--amber-text); }
+    .square-body h2 { margin: 0 0 3px; font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+    .square-body p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 
-    .square-body h2 {
-      margin: 0 0 3px;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .square-body p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* ELEMENTI INTERNI MODALI */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    /* FORM & BOTTONI */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
     }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12); }
 
     .btn-primary {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 11px;
-      background: var(--primary);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background 0.15s ease;
+      width: 100%; padding: 12px 16px; border: none; border-radius: 11px;
+      background: var(--primary); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
     }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
     .btn-danger-solid {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #dc2626;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .btn-danger-solid:hover { background: #b91c1c; }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      padding: 9px 14px; border-radius: 10px; border: none;
+      background: #dc2626; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
-    .chip-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-    .chip-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
+    .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+    .chip-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     .chip-btn.primary:hover { background: var(--primary-hover); }
-    .chip-btn.save-note {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: var(--amber-text);
-    }
-    .chip-btn.save-note.saved {
-      background: var(--green-soft);
-      border-color: transparent;
-      color: var(--green-text);
-      cursor: default;
-    }
-    .chip-btn.wa {
-      background: var(--wa-bg);
-      border-color: var(--wa-bg);
-      color: #ffffff;
-    }
+    .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
+    .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
+    .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
     .chip-btn.wa:hover { background: var(--wa-hover); }
-    .chip-btn.danger {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: transparent;
-    }
+    .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
-    /* SEGMENTED SWITCH (APERTI / SCADUTI IN SALVATI) */
     .segment-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -492,188 +305,80 @@
       border-radius: 12px;
     }
     .segment-btn {
-      padding: 9px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      padding: 9px 10px; border: none; border-radius: 9px; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .segment-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .segment-btn.active { background: var(--primary); color: #ffffff; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-hover);
-      color: var(--muted);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
     }
     .badge.ok { background: var(--green-soft); color: var(--green-text); }
     .badge.warn { background: var(--amber-soft); color: var(--amber-text); }
-    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
     .badge.danger { background: var(--danger-soft); color: var(--danger-text); }
 
     .status-box {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      display: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-subtle);
     }
     .status-box.show { display: block; }
-    .status-box.error {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: transparent;
-    }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
     .option-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
     }
-    .option-card.clickable {
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .option-card.clickable:hover {
-      border-color: var(--primary);
-      background: var(--surface-hover);
-    }
-    .option-card.pending {
-      border-left: 3px solid #f59e0b;
-    }
-
-    .option-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .option-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .option-card.clickable { cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .option-card.clickable:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .option-card.pending { border-left: 3px solid #f59e0b; }
+    .option-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
     .verify-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.45;
+      padding: 10px 12px; border-radius: 10px; background: var(--card);
+      border: 1px solid var(--border); font-size: 12.5px; line-height: 1.45;
     }
-    .verify-box.highlight {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .verify-box.highlight { border-color: var(--primary); background: var(--primary-soft); }
+    .notice-box { padding: 11px 13px; border-radius: 11px; background: var(--primary-soft); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.45; }
+    .section-divider { padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .section-subhead { font-size: 13px; font-weight: 800; color: var(--text); margin: 0; }
+    .empty-state { text-align: center; padding: 22px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
 
-    .notice-box {
-      padding: 11px 13px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.45;
-    }
-
-    .section-divider {
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .section-subhead {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 22px 12px;
-      color: var(--muted);
-      font-size: 13px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-    }
-
-    /* LIVELLI QUIZ */
-    .levels-strip {
+    /* STEP LIVELLI LINEARE */
+    .steps-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
     }
-    .level-chip {
+    .step-pill {
       border: 1px solid var(--border);
       background: var(--card);
       border-radius: 10px;
-      padding: 8px 9px;
+      padding: 7px 6px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      cursor: pointer;
-      text-align: left;
-      color: var(--text);
-      font-family: inherit;
     }
-    .level-chip:disabled { opacity: 0.45; cursor: not-allowed; }
-    .level-chip.active { border-color: var(--primary); background: var(--primary-soft); }
-    .level-chip.done { border-color: #16a34a; background: var(--green-soft); }
-    .level-chip-title { font-size: 12px; font-weight: 800; }
-    .level-chip-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .step-pill:disabled { opacity: 0.4; cursor: not-allowed; }
+    .step-pill.active { border-color: var(--primary); background: var(--primary-soft); }
+    .step-pill.done { border-color: #16a34a; background: var(--green-soft); }
+    .step-pill strong { font-size: 11.5px; }
+    .step-pill span { font-size: 10px; color: var(--muted); font-weight: 700; }
 
     /* DOMANDE QUIZ */
     .quiz-q-card {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      border-radius: 12px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+      border: 1px solid var(--border); background: var(--surface-subtle);
+      border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 9px;
     }
-    .opt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .opt-list { display: flex; flex-direction: column; gap: 6px; }
     .opt-btn {
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      text-align: left; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); }
     .opt-btn:disabled { cursor: default; }
@@ -682,218 +387,72 @@
     .opt-btn.wrong { border-color: #dc2626; background: var(--danger-soft); color: var(--danger-text); }
 
     /* CARTELLE STORICO QUIZ */
-    .breadcrumb-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .breadcrumb-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
     .crumb-btn {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text);
+      padding: 4px 9px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .crumb-btn:hover { border-color: var(--primary); }
-    .crumb-btn.current {
-      background: var(--primary-soft);
-      border-color: transparent;
-      color: var(--primary);
-      cursor: default;
-    }
-
-    .folders-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .crumb-btn.current { background: var(--primary-soft); border-color: transparent; color: var(--primary); cursor: default; }
+    .folders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .folder-tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); cursor: pointer; user-select: none;
     }
-    .folder-tile:hover {
-      border-color: var(--primary);
-      background: var(--surface-hover);
-    }
-    .folder-tile-main {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-    .folder-tile-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .folder-tile-count {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .folder-tile:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .folder-tile-main { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .folder-tile-name { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .folder-tile-count { font-size: 11px; color: var(--muted); font-weight: 600; }
     .folder-more-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .folder-more-btn:hover {
-      border-color: var(--primary);
-      color: var(--text);
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 14px; display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
     /* MODALI */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); display: none;
+      align-items: center; justify-content: center;
       padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
       z-index: 9999;
     }
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.top-layer { z-index: 10050; }
-
     .modal-box {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 660px;
-      max-height: 85dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 18px; width: 100%; max-width: 660px; max-height: 85dvh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
     }
-    .modal-box.compact { max-width: 430px; }
-
-    .modal-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-    }
-
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-intro {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .confirm-check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .confirm-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .modal-box.compact { max-width: 460px; }
+    .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
+    .modal-intro { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .confirm-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .confirm-check input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      background: var(--text);
-      color: var(--card);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 10100;
+      position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: var(--text); color: var(--card);
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 10100;
     }
     .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
       body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-      .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
       .brand-text h1 { font-size: 19px; }
-      .brand-tagline { font-size: 12px; }
       .top-controls { align-items: stretch; margin-left: 0; }
       .datetime-ghost, .tool-tooltip { display: none; }
       .utility-toolbar { justify-content: space-between; gap: 6px; }
-      .quota-pill { padding: 7px 10px; font-size: 12px; }
-      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .square-tile { min-height: 134px; padding: 14px; border-radius: 16px; }
+      .agenda-tile { padding: 16px; border-radius: 22px; }
+      .squares-grid { gap: 10px; }
+      .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
       .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
-      .square-body h2 { font-size: 14.5px; }
+      .square-body h2 { font-size: 15px; }
       .square-body p { font-size: 11.5px; }
       .form-grid, .folders-grid { grid-template-columns: 1fr; }
     }
@@ -907,7 +466,7 @@
         <img class="brand-logo" src="Assets/doctor_bike.webp" alt="CiavIA Concorsi" />
         <div class="brand-text">
           <h1>🏛️ Concorsi Pubblici</h1>
-          <p class="brand-tagline">Bandi, simulatore quiz 5 livelli, archivio a cartelle e agenda in Cloud.</p>
+          <p class="brand-tagline">Bandi ufficiali inPA, simulatore quiz a step e agenda salvata in Cloud.</p>
         </div>
       </div>
 
@@ -915,17 +474,14 @@
         <div class="top-meta-row">
           <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
         </div>
-
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge id="concorsi-quota" data-tutorial="quota" title="Token rimasti">⚡ Token...</div>
-
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
               <span id="theme-icon">🌙</span>
             </button>
             <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
           </div>
-
           <div class="tool-action">
             <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
               <span>👤</span>
@@ -933,7 +489,6 @@
             </a>
             <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
-
           <div class="tool-action">
             <a class="tool-btn" id="link-home" href="index.html" aria-label="Home" aria-describedby="tip-home">
               <span>🏠</span>
@@ -944,16 +499,28 @@
       </div>
     </header>
 
-    <!-- 4 SEZIONI PRINCIPALI -->
+    <!-- AGENDA UNICA (CONCORSI SALVATI + STORICO QUIZ) -->
+    <button type="button" class="agenda-tile" id="btn-open-agenda">
+      <span class="agenda-left">
+        <span class="tile-icon agenda-icon-big tone-agenda" aria-hidden="true">🗂️</span>
+        <span class="agenda-text">
+          <strong>Agenda Concorsi & Quiz</strong>
+          <span>Bandi salvati (Aperti / Scaduti) e Storico Quiz a cartelle.</span>
+        </span>
+      </span>
+      <span class="agenda-pill" id="agenda-count-pill">0 salvati</span>
+    </button>
+
+    <!-- 2 TASTI PRINCIPALI -->
     <section class="squares-grid" id="concorsi-tabs" data-tutorial="tabs" aria-label="Strumenti Concorsi">
       <button type="button" class="square-tile" id="btn-open-search">
         <div class="square-head">
           <span class="tile-icon tone-search" aria-hidden="true">🔍</span>
-          <span class="square-tag">1 token</span>
+          <span class="square-tag">1 token • inPA</span>
         </div>
         <div class="square-body">
           <h2>Cerca Concorsi</h2>
-          <p>Scegli profilo e regione: trova bandi, sedi e link ufficiali.</p>
+          <p>Bandi reali su portale inPA con link diretto alla scheda.</p>
         </div>
       </button>
 
@@ -964,45 +531,22 @@
         </div>
         <div class="square-body">
           <h2>Simulatore Quiz</h2>
-          <p>Scegli la materia, scala i 5 livelli e sblocca premi.</p>
-        </div>
-      </button>
-
-      <button type="button" class="square-tile" id="btn-open-history">
-        <div class="square-head">
-          <span class="tile-icon tone-history" aria-hidden="true">🏆</span>
-          <span class="square-tag" id="badge-history-count">0 quiz</span>
-        </div>
-        <div class="square-body">
-          <h2>Storico Quiz</h2>
-          <p>Quiz da completare e archivio ordinato a cartelle.</p>
-        </div>
-      </button>
-
-      <button type="button" class="square-tile" id="btn-open-saved">
-        <div class="square-head">
-          <span class="tile-icon tone-saved" aria-hidden="true">⭐</span>
-          <span class="square-tag" id="badge-saved-count">0 salvati</span>
-        </div>
-        <div class="square-body">
-          <h2>Concorsi Salvati</h2>
-          <p>Agenda divisa in Aperti e Scaduti con link graduatorie.</p>
+          <p>Allenati per livelli, riprova gli errori e vinci +1 token a livello.</p>
         </div>
       </button>
     </section>
   </div>
 
-  <!-- MODALE 1: CERCA CONCORSI -->
+  <!-- MODALE 1: CERCA CONCORSI (FOCALIZZATA SU inPA) -->
   <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="search-modal-title">🔍 Cerca Concorsi</h3>
+        <h3 id="search-modal-title">🔍 Cerca Concorsi (inPA)</h3>
         <button type="button" class="btn-secondary" data-close-modal="search-modal">✕ Chiudi</button>
       </div>
       <div class="modal-body">
-        <!-- VISTA INPUT -->
         <div id="search-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Seleziona profilo, regione e filtri dai menu qui sotto: nessun testo da scrivere.</p>
+          <p class="modal-intro">Ricerca focalizzata sul portale ufficiale <strong>inPA</strong>: scegli profilo e regione.</p>
           <form id="search-form" style="display:flex; flex-direction:column; gap:12px;">
             <div class="form-grid">
               <div class="field full">
@@ -1032,7 +576,7 @@
                     <option value="Ministero della Giustizia cancelliere assistente giudiziario">Ministero Giustizia (Cancelliere / Assistente Giudiziario)</option>
                     <option value="Agenzia delle Entrate funzionario tributario">Agenzia delle Entrate</option>
                     <option value="INPS INAIL funzionario assistente">INPS / INAIL</option>
-                    <option value="Agenzia delle Dogane e dei Monopoli ADM">Agenzia delle Dogane e Monopoli (ADM)</option>
+                    <option value="Agenzia delle Dogane e dei Monopoli ADM">Agenzia delle Dogane e dei Monopoli (ADM)</option>
                     <option value="Ministeri vari Difesa Interno Cultura Salute RIPAM">Ministeri & Concorsi RIPAM</option>
                   </optgroup>
                   <optgroup label="🛡️ Forze dell'Ordine & Difesa">
@@ -1091,8 +635,8 @@
               <div class="field">
                 <label for="stato-select">Stato bando</label>
                 <select id="stato-select">
+                  <option value="aperti" selected>Solo aperti</option>
                   <option value="tutti">Tutti (aperti e recenti/scaduti)</option>
-                  <option value="aperti">Solo aperti</option>
                   <option value="scaduti">Scaduti / verifica esiti</option>
                 </select>
               </div>
@@ -1107,13 +651,13 @@
                 </select>
               </div>
             </div>
-            <button class="btn-primary" id="btn-search" type="submit">🔍 Cerca concorsi (1 Token)</button>
+            <button class="btn-primary" id="btn-search" type="submit">🔍 Cerca su inPA (1 Token)</button>
           </form>
           <div id="status-search" class="status-box"></div>
 
           <div class="section-divider">
             <div class="option-top">
-              <h4 class="section-subhead">🌐 Portali ufficiali & Guida</h4>
+              <h4 class="section-subhead">🌐 Accesso rapido</h4>
               <span class="badge ok">0 token</span>
             </div>
             <div class="btn-row">
@@ -1123,7 +667,6 @@
           </div>
         </div>
 
-        <!-- VISTA RISULTATI -->
         <div id="search-result-view" style="display:none; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="search-res-title" style="font-size:14.5px;">🔍 Risultati ricerca</strong>
@@ -1136,31 +679,33 @@
     </div>
   </div>
 
-  <!-- MODALE 2: SIMULATORE QUIZ -->
+  <!-- MODALE 2: SIMULATORE QUIZ LINEARE -->
   <div class="modal-backdrop" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="quiz-modal-title">📝 Simulatore Quiz</h3>
-        <button type="button" class="btn-secondary" data-close-modal="quiz-modal">✕ Chiudi</button>
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="btn-open-rules">ℹ️ Regolamento</button>
+          <button type="button" class="btn-secondary" data-close-modal="quiz-modal">✕ Chiudi</button>
+        </div>
       </div>
       <div class="modal-body">
-        <!-- VISTA SETUP QUIZ -->
+        <!-- VISTA SETUP -->
         <div id="quiz-setup-view" style="display:flex; flex-direction:column; gap:12px;">
           <div class="option-card">
             <div class="option-top">
               <div>
-                <strong id="active-level-summary" style="font-size:14px;">Livello 1 • Base: 0/2 quiz completati</strong>
-                <div id="bonus-daily-summary" class="option-meta">Premi quiz oggi: 0/2 token bonus</div>
+                <strong id="active-level-summary" style="font-size:14px;">Livello 1 • Base (0/2 quiz)</strong>
+                <div id="bonus-daily-summary" class="option-meta">Premi oggi: 0/2 token • +1 token omaggio a fine livello</div>
               </div>
-              <button type="button" class="chip-btn" id="btn-open-rules">ℹ️ Livelli & Premi</button>
             </div>
-            <div class="levels-strip" id="levels-strip"></div>
+            <div class="steps-bar" id="levels-strip"></div>
           </div>
 
           <form id="quiz-form" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field full">
-                <label for="quiz-topic-select">Materia o Profilo Concorsuale</label>
+                <label for="quiz-topic-select">1. Scegli la materia</label>
                 <select id="quiz-topic-select">
                   <optgroup label="⚖️ Diritto & Pubblica Amministrazione">
                     <option value="Diritto Amministrativo e Procedimento (L. 241/1990)">Diritto Amministrativo (L. 241/90, Atti, Accesso)</option>
@@ -1205,11 +750,11 @@
               </div>
 
               <div class="field">
-                <label for="quiz-level-select">Livello di difficoltà</label>
+                <label for="quiz-level-select">2. Livello</label>
                 <select id="quiz-level-select"></select>
               </div>
               <div class="field">
-                <label for="quiz-num">Numero domande</label>
+                <label for="quiz-num">3. Domande</label>
                 <select id="quiz-num">
                   <option value="5">5 domande</option>
                   <option value="10" selected>10 domande</option>
@@ -1230,95 +775,32 @@
     </div>
   </div>
 
-  <!-- MODALE 3: STORICO QUIZ (CON CARTELLE & SOTTOCARTELLE) -->
-  <div class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+  <!-- MODALE 3: AGENDA UNICA (CONCORSI SALVATI + STORICO QUIZ) -->
+  <div class="modal-backdrop" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="history-modal-title">🏆 Storico Quiz</h3>
-        <button type="button" class="btn-secondary" data-close-modal="history-modal">✕ Chiudi</button>
+        <h3 id="agenda-modal-title">🗂️ Agenda Concorsi & Quiz</h3>
+        <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕ Chiudi</button>
       </div>
 
-      <!-- VISTA 1: NAVIGAZIONE CARTELLE + QUIZ -->
-      <div class="modal-body" id="history-browse-view">
-        <div id="pending-section" style="display:none; flex-direction:column; gap:8px;">
-          <div class="option-top">
-            <h4 class="section-subhead">⏳ Da completare / correggere</h4>
-            <span class="badge warn" id="pending-count-badge">0</span>
-          </div>
-          <div id="pending-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-          <div class="section-divider" style="padding-top:4px;"></div>
+      <!-- SWITCH PRINCIPALE AGENDA -->
+      <div style="padding:12px 16px 0; flex-shrink:0;">
+        <div class="segment-bar" role="tablist">
+          <button type="button" class="segment-btn active" id="tab-agenda-saved">⭐ Concorsi Salvati (<span id="agenda-saved-num">0</span>)</button>
+          <button type="button" class="segment-btn" id="tab-agenda-history">🏆 Storico Quiz (<span id="agenda-quiz-num">0</span>)</button>
         </div>
-
-        <div class="option-top" style="align-items:center;">
-          <div class="breadcrumb-bar" id="folder-breadcrumb"></div>
-          <div class="btn-row">
-            <button type="button" class="chip-btn" id="btn-new-folder">➕ Nuova cartella</button>
-            <select id="history-sort" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;">
-              <option value="date">Più recenti</option>
-              <option value="score">Punteggio migliore</option>
-            </select>
-          </div>
-        </div>
-
-        <p class="option-meta" id="folder-hint" style="margin:0;">
-          Tieni premuto su una cartella (o tocca <strong>⋮</strong>) per rinominarla, creare sottocartelle o eliminarla.
-        </p>
-
-        <div id="folders-grid" class="folders-grid"></div>
-        <div id="corrected-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- VISTA 2: CONSULTAZIONE QUIZ CORRETTO (SOLA LETTURA) -->
-      <div class="modal-body" id="history-detail-view" style="display:none;">
-        <div class="option-top" style="align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-history-back">← Torna allo Storico</button>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <label for="detail-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁</label>
-            <select id="detail-folder-select" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;"></select>
-          </div>
-        </div>
-
-        <div class="option-card">
-          <div class="option-top">
-            <strong id="review-title" style="font-size:15.5px;"></strong>
-            <span class="badge ok" id="review-score-badge"></span>
-          </div>
-          <div id="review-sub" class="option-meta"></div>
-          <div id="review-dates" class="option-meta"></div>
-        </div>
-
-        <div id="review-body" style="display:flex; flex-direction:column; gap:9px;"></div>
-      </div>
-
-      <div class="modal-footer" id="history-detail-footer" style="display:none;">
-        <div class="btn-row">
-          <button type="button" class="chip-btn" id="btn-review-copy">📋 Copia</button>
-          <button type="button" class="chip-btn wa" id="btn-review-wa">💬 WhatsApp</button>
-        </div>
-        <button type="button" class="chip-btn danger" id="btn-review-delete">🗑️ Elimina</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 4: CONCORSI SALVATI (DIVISI IN APERTI / SCADUTI) -->
-  <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="saved-modal-title">⭐ Concorsi Salvati</h3>
-        <button type="button" class="btn-secondary" data-close-modal="saved-modal">✕ Chiudi</button>
-      </div>
-
-      <!-- VISTA LISTA AGENDA (2 MACROAREE) -->
+      <!-- SEZIONE A: CONCORSI SALVATI (APERTI / SCADUTI) -->
       <div class="modal-body" id="saved-list-view">
-        <div class="segment-bar" role="tablist" aria-label="Macroaree concorsi salvati">
+        <div class="segment-bar">
           <button type="button" class="segment-btn active" id="seg-saved-aperti">🟢 Aperti (<span id="count-saved-aperti">0</span>)</button>
-          <button type="button" class="segment-btn" id="seg-saved-scaduti">🔴 Scaduti / Graduatorie (<span id="count-saved-scaduti">0</span>)</button>
+          <button type="button" class="segment-btn" id="seg-saved-scaduti">🔴 Scaduti / Esiti (<span id="count-saved-scaduti">0</span>)</button>
         </div>
-        <p class="modal-intro" id="saved-area-hint">Tocca un bando aperto per vedere scadenza, sedi, orari, link ufficiale e appunti.</p>
+        <p class="modal-intro" id="saved-area-hint">Tocca un bando per aprire link diretto inPA, scadenza e appunti.</p>
         <div id="saved-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- VISTA DETTAGLIO CONCORSO SALVATO -->
       <div class="modal-body" id="saved-detail-view" style="display:none;">
         <div class="option-top" style="align-items:center;">
           <button type="button" class="btn-secondary" id="btn-saved-back">← Torna ai Salvati</button>
@@ -1337,7 +819,6 @@
         </div>
 
         <div class="verify-box" id="saved-det-verify"></div>
-
         <div class="btn-row" id="saved-det-links"></div>
 
         <div class="section-divider">
@@ -1358,10 +839,70 @@
         </div>
         <button type="button" class="chip-btn danger" id="btn-saved-delete">🗑️ Elimina</button>
       </div>
+
+      <!-- SEZIONE B: STORICO QUIZ & CARTELLE -->
+      <div class="modal-body" id="history-browse-view" style="display:none;">
+        <div id="pending-section" style="display:none; flex-direction:column; gap:8px;">
+          <div class="option-top">
+            <h4 class="section-subhead">⏳ Da completare / correggere</h4>
+            <span class="badge warn" id="pending-count-badge">0</span>
+          </div>
+          <div id="pending-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div class="section-divider" style="padding-top:4px;"></div>
+        </div>
+
+        <div class="option-top" style="align-items:center;">
+          <div class="breadcrumb-bar" id="folder-breadcrumb"></div>
+          <div class="btn-row">
+            <button type="button" class="chip-btn" id="btn-new-folder">➕ Cartella</button>
+            <select id="history-sort" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;">
+              <option value="date">Più recenti</option>
+              <option value="score">Punteggio</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="option-meta" id="folder-hint" style="margin:0;">
+          Tieni premuto su una cartella (o tocca <strong>⋮</strong>) per rinominarla, creare sottocartelle o eliminarla.
+        </p>
+
+        <div id="folders-grid" class="folders-grid"></div>
+        <div id="corrected-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="modal-body" id="history-detail-view" style="display:none;">
+        <div class="option-top" style="align-items:center;">
+          <button type="button" class="btn-secondary" id="btn-history-back">← Torna allo Storico</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label for="detail-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁</label>
+            <select id="detail-folder-select" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;"></select>
+          </div>
+        </div>
+
+        <div class="option-card">
+          <div class="option-top">
+            <strong id="review-title" style="font-size:15.5px;"></strong>
+            <span class="badge ok" id="review-score-badge"></span>
+          </div>
+          <div id="review-sub" class="option-meta"></div>
+          <div id="review-dates" class="option-meta"></div>
+          <div class="btn-row" id="review-retry-bar" style="margin-top:4px;"></div>
+        </div>
+
+        <div id="review-body" style="display:flex; flex-direction:column; gap:9px;"></div>
+      </div>
+
+      <div class="modal-footer" id="history-detail-footer" style="display:none;">
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="btn-review-copy">📋 Copia</button>
+          <button type="button" class="chip-btn wa" id="btn-review-wa">💬 WhatsApp</button>
+        </div>
+        <button type="button" class="chip-btn danger" id="btn-review-delete">🗑️ Elimina</button>
+      </div>
     </div>
   </div>
 
-  <!-- MODALE AZIONI CARTELLA (LONG-PRESS / ⋮) -->
+  <!-- MODALE AZIONI CARTELLA -->
   <div class="modal-backdrop top-layer" id="folder-action-modal" role="dialog" aria-modal="true" aria-labelledby="folder-action-title">
     <div class="modal-box compact">
       <div class="modal-header">
@@ -1375,38 +916,44 @@
         </div>
         <div class="btn-row">
           <button type="button" class="chip-btn primary" id="btn-folder-save-name">💾 Salva nome</button>
-          <button type="button" class="chip-btn" id="btn-folder-add-sub">➕ Crea sottocartella qui</button>
+          <button type="button" class="chip-btn" id="btn-folder-add-sub">➕ Sottocartella</button>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-secondary" data-close-modal="folder-action-modal">Annulla</button>
-        <button type="button" class="chip-btn danger" id="btn-folder-delete">🗑️ Elimina cartella</button>
+        <button type="button" class="chip-btn danger" id="btn-folder-delete">🗑️ Elimina</button>
       </div>
     </div>
   </div>
 
-  <!-- MODALE REGOLE 5 LIVELLI & PREMI -->
+  <!-- MODALE REGOLAMENTO QUIZ -->
   <div class="modal-backdrop top-layer" id="rules-modal" role="dialog" aria-modal="true">
     <div class="modal-box compact">
       <div class="modal-header">
-        <h3>🎯 Percorso 5 Livelli & Premi</h3>
+        <h3>ℹ️ Regolamento Simulatore Quiz</h3>
         <button type="button" class="btn-secondary" data-close-modal="rules-modal">✕</button>
       </div>
       <div class="modal-body">
         <div class="verify-box">
-          <strong>1. Base:</strong> 2 quiz<br />
-          <strong>2. Intermedio:</strong> 3 quiz (difficoltà leggermente superiore)<br />
-          <strong>3. Avanzato:</strong> 3 quiz (difficoltà superiore)<br />
-          <strong>4. Esperto:</strong> 5 quiz (quesiti più articolati)<br />
-          <strong>5. Impossibile:</strong> 10 quiz → <strong>3 token</strong> se chiudi senza errori nel livello, oppure <strong>1 token garantito</strong> anche con almeno una risposta sbagliata.
+          <strong>Come si generano i quiz:</strong><br />
+          Scegli materia, livello e numero di domande (5, 10 o 15). L'IA crea una simulazione inedita con spiegazione per ogni risposta (1 token).
         </div>
-        <div class="option-meta">
-          • Tetto massimo premi: <strong>2 token al giorno</strong>.<br />
-          • I quiz extra oltre il traguardo non danno altri token ma restano sempre salvabili nello storico.
+        <div class="verify-box">
+          <strong>Livelli a step & Premi (+1 token a livello):</strong><br />
+          • <strong>Liv. 1 Base:</strong> 2 quiz → +1 token omaggio<br />
+          • <strong>Liv. 2 Intermedio:</strong> 3 quiz → +1 token omaggio<br />
+          • <strong>Liv. 3 Avanzato:</strong> 3 quiz → +1 token omaggio<br />
+          • <strong>Liv. 4 Esperto:</strong> 5 quiz → +1 token omaggio<br />
+          • <strong>Liv. 5 Impossibile:</strong> 10 quiz → +1 token omaggio<br />
+          <span class="option-meta">Tetto massimo premi: <strong>2 token omaggio al giorno</strong>.</span>
+        </div>
+        <div class="verify-box">
+          <strong>Rileggi errori & Riprova gratis (0 token):</strong><br />
+          Dopo la correzione (o dallo Storico nell'Agenda) puoi leggere tutte le spiegazioni, <strong>riprovare solo le domande sbagliate</strong> o rifare l'intero quiz a <strong>0 token</strong> finché non lo padroneggi.
         </div>
       </div>
       <div class="modal-footer" style="justify-content:flex-end;">
-        <button type="button" class="btn-primary" style="width:auto;" data-close-modal="rules-modal">Capito</button>
+        <button type="button" class="btn-primary" style="width:auto;" data-close-modal="rules-modal">Ho capito</button>
       </div>
     </div>
   </div>
@@ -1420,13 +967,13 @@
       </div>
       <div class="modal-body">
         <div class="verify-box">
-          1. Accedi al portale ufficiale <strong>inPA</strong> con SPID o CIE e cerca il bando.<br /><br />
+          1. Accedi al portale ufficiale <strong>inPA</strong> con SPID o CIE e apri la scheda del bando.<br /><br />
           2. Controlla il sito dell'ente in <strong>Amministrazione Trasparente → Bandi di concorso</strong> o <strong>Albo Pretorio</strong>.<br /><br />
           3. Verifica sempre sedi, orari e avvisi ufficiali prima delle prove.
         </div>
       </div>
       <div class="modal-footer">
-        <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🌐 Apri inPA</a>
+        <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Apri inPA</a>
         <button type="button" class="btn-primary" style="width:auto;" data-close-modal="info-modal">Ho capito</button>
       </div>
     </div>
@@ -1441,7 +988,7 @@
       </div>
       <div class="modal-body">
         <p class="modal-intro" style="color:var(--text);">
-          Vuoi ripulire i risultati attuali per fare una nuova ricerca? I bandi già salvati in <strong>Concorsi Salvati</strong> restano intatti.
+          Vuoi ripulire i risultati attuali per fare una nuova ricerca? I bandi già salvati in <strong>Agenda</strong> restano intatti.
         </p>
         <label class="confirm-check">
           <input type="checkbox" id="chk-skip-clear-warn" />
@@ -1482,14 +1029,14 @@
     let currentQuizIsReplay = false;
     let currentQuizCorrected = false;
 
+    let activeAgendaTab = "saved"; // "saved" | "history"
     let currentFolderId = null;
     let openedReviewId = null;
     let openedSavedId = null;
-    let activeSavedBucket = "aperti"; // "aperti" | "scaduti"
+    let activeSavedBucket = "aperti";
     let editingFolderId = null;
     let pendingClearCallback = null;
 
-    // --- HELPERS ---
     function todayISO() { return new Date().toISOString().slice(0, 10); }
 
     function formatDateTime(iso) {
@@ -1528,9 +1075,7 @@
       try {
         await navigator.clipboard.writeText(text);
         showToast("✅ Testo copiato!");
-      } catch {
-        showToast("⚠️ Copia non riuscita");
-      }
+      } catch { showToast("⚠️ Copia non riuscita"); }
     }
 
     function openWhatsApp(text) {
@@ -1561,25 +1106,14 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("open");
-      if (!document.querySelector(".modal-backdrop.open")) {
-        document.body.style.overflow = "";
-      }
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
     }
 
     document.querySelectorAll("[data-close-modal]").forEach(btn => {
       btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
     });
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) closeModal(backdrop.id);
-      });
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        const topOpen = document.querySelector(".modal-backdrop.top-layer.open");
-        if (topOpen) { closeModal(topOpen.id); return; }
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
-      }
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
 
     // --- TEMA & DATA/ORA ---
@@ -1595,22 +1129,19 @@
       if (themeTooltip) themeTooltip.textContent = dark ? "Modalità Chiara" : "Modalità Scura";
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
     }
-    btnTheme.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-    });
+    btnTheme.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
     function updateDateTime() {
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
     }
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
-    // --- TOGGLE CAMPI "ALTRO" SUI MENU A TENDINA ---
+    // --- TOGGLE CAMPI "ALTRO" ---
     const qSelect = document.getElementById("q-select");
     const qCustomWrap = document.getElementById("q-custom-wrap");
     const qCustomInput = document.getElementById("q-custom");
@@ -1633,18 +1164,7 @@
     function getHeaders() {
       const Q = window.CreaBuildQuota;
       if (Q && typeof Q.getAuthHeaders === "function") return Q.getAuthHeaders();
-      const h = { "Content-Type": "application/json" };
-      try {
-        const token = localStorage.getItem("creabuild_auth_token_v1");
-        if (token) h["Authorization"] = `Bearer ${token}`;
-        let gid = localStorage.getItem("creabuild_guest_id_v1");
-        if (!gid) {
-          gid = "g_" + Math.random().toString(36).slice(2, 12);
-          localStorage.setItem("creabuild_guest_id_v1", gid);
-        }
-        h["x-guest-id"] = gid;
-      } catch {}
-      return h;
+      return { "Content-Type": "application/json" };
     }
 
     function syncQuotaFromResponse(data) {
@@ -1656,14 +1176,13 @@
       } catch {}
     }
 
-    // --- STORAGE: PROGRESS, STORICO & CARTELLE ---
+    // --- STORAGE: PROGRESS & STORICO ---
     function loadProgress() {
       let prog = null;
       try {
         const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
         if (raw && typeof raw === "object") prog = raw;
       } catch {}
-
       if (!prog) {
         prog = {
           currentLevel: 1,
@@ -1676,7 +1195,6 @@
           dailyBonusUsed: 0
         };
       }
-
       prog.currentLevel = Math.max(1, Math.min(5, Number(prog.currentLevel) || 1));
       if (!prog.levelRuns || typeof prog.levelRuns !== "object") prog.levelRuns = { 1: [], 2: [], 3: [], 4: [], 5: [] };
       if (!Array.isArray(prog.completedLevels)) prog.completedLevels = [];
@@ -1685,23 +1203,19 @@
       if (!prog.bonusAwarded || typeof prog.bonusAwarded !== "object") prog.bonusAwarded = {};
       if (!prog.dailyBonusDate) prog.dailyBonusDate = todayISO();
       prog.dailyBonusUsed = Number(prog.dailyBonusUsed || 0);
-
       prog.history.forEach(rec => {
         if (!rec.status) rec.status = "corrected";
         if (!rec.correctedAt && rec.status === "corrected") rec.correctedAt = rec.date || new Date().toISOString();
         if (!rec.savedAt) rec.savedAt = rec.date || rec.correctedAt || new Date().toISOString();
         if (rec.folderId === undefined) rec.folderId = null;
       });
-
       return prog;
     }
 
     function saveProgress(prog, notifyCloud = true) {
       try {
         localStorage.setItem(PROGRESS_KEY, JSON.stringify(prog));
-        if (notifyCloud) {
-          window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key: PROGRESS_KEY } }));
-        }
+        if (notifyCloud) window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key: PROGRESS_KEY } }));
       } catch {}
       syncDashboardBadges();
     }
@@ -1714,11 +1228,9 @@
       return Math.max(0, DAILY_BONUS_CAP - Number(prog.dailyBonusUsed || 0));
     }
 
-    // --- STORAGE: CONCORSI SALVATI (APERTI vs SCADUTI) ---
+    // --- STORAGE: CONCORSI SALVATI + LINK DIRETTO inPA ---
     function isConcorsoExpired(entry) {
-      if (entry && (entry.bucket === "scaduti" || entry.bucket === "aperti")) {
-        return entry.bucket === "scaduti";
-      }
+      if (entry && (entry.bucket === "scaduti" || entry.bucket === "aperti")) return entry.bucket === "scaduti";
       const stato = String(entry?.item?.stato || "").toLowerCase();
       return /scadut|chius|conclus|esit|graduator/.test(stato);
     }
@@ -1726,11 +1238,8 @@
     function loadSavedConcorsi() {
       try {
         const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
-        if (!Array.isArray(raw)) return [];
-        return raw.filter(x => x && x.kind !== "quiz");
-      } catch {
-        return [];
-      }
+        return Array.isArray(raw) ? raw.filter(x => x && x.kind !== "quiz") : [];
+      } catch { return []; }
     }
 
     function saveSavedConcorsi(list) {
@@ -1739,6 +1248,13 @@
         window.dispatchEvent(new CustomEvent("ciavia:cloud-local-updated", { detail: { key: SAVED_KEY } }));
       } catch {}
       syncDashboardBadges();
+    }
+
+    function getConcorsoInpaUrl(c) {
+      const directInpa = safeUrl(c.link_inpa);
+      if (directInpa && /inpa\.gov\.it/i.test(directInpa)) return directInpa;
+      const q = encodeURIComponent(`site:inpa.gov.it ${c.ente || ""} ${c.profilo || ""}`.trim());
+      return `https://www.google.com/search?q=${q}`;
     }
 
     function getConcorsoOfficialUrl(c, forGraduatoria = false) {
@@ -1752,20 +1268,18 @@
     function buildConcorsoShareText(entry) {
       const c = entry.item || {};
       const expired = isConcorsoExpired(entry);
-      const lines = [
+      return [
         `🏛️ *${c.profilo || "Concorso Pubblico"}*`,
         c.ente ? `🏢 Ente: ${c.ente}` : "",
-        `📌 Stato: ${expired ? "Scaduto / Verifica Graduatoria" : (c.stato || "Aperto")}`,
+        `📌 Stato: ${expired ? "Scaduto / Graduatoria" : (c.stato || "Aperto")}`,
         c.scadenza ? `📅 Scadenza: ${c.scadenza}` : "",
         c.luogo_sede ? `📍 Sede/Area: ${c.luogo_sede}` : "",
-        c.orari_prove ? `🕒 Orari/Prove: ${c.orari_prove}` : "",
         c.posti ? `👥 Posti: ${c.posti}` : "",
         c.requisiti_sintesi ? `🎓 Requisiti: ${c.requisiti_sintesi}` : "",
         entry.notes ? `📝 Appunti: ${entry.notes}` : "",
-        `🌐 Link: ${getConcorsoOfficialUrl(c, expired)}`,
+        `🏛️ inPA: ${getConcorsoInpaUrl(c)}`,
         `_Salvato con CiavIA_`
-      ].filter(Boolean);
-      return lines.join("\n");
+      ].filter(Boolean).join("\n");
     }
 
     function buildQuizShareText(rec) {
@@ -1777,7 +1291,7 @@
       ];
       (rec.items || []).forEach(it => {
         lines.push(`${it.num}. ${it.domanda}`);
-        lines.push(`   Tua risposta: ${it.chosen} | Corretta: ${it.right} ${it.isOk ? "✅" : "❌"}`);
+        lines.push(`   Tua: ${it.chosen} | Corretta: ${it.right} ${it.isOk ? "✅" : "❌"}`);
         if (it.spiegazione) lines.push(`   Spiegazione: ${it.spiegazione}`);
       });
       lines.push("\n_Creato con CiavIA_");
@@ -1787,35 +1301,25 @@
     function syncDashboardBadges() {
       const prog = loadProgress();
       const lvl = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
-      const lvlBadge = document.getElementById("badge-active-level");
-      if (lvlBadge) lvlBadge.textContent = `Liv. ${lvl.id} ${lvl.name}`;
-
-      const hCount = prog.history.length;
-      const hBadge = document.getElementById("badge-history-count");
-      if (hBadge) {
-        hBadge.textContent = hCount === 1 ? "1 quiz" : `${hCount} quiz`;
-        hBadge.className = "square-tag" + (hCount > 0 ? " has-items" : "");
-      }
+      document.getElementById("badge-active-level").textContent = `Liv. ${lvl.id} ${lvl.name}`;
 
       const sCount = loadSavedConcorsi().length;
-      const sBadge = document.getElementById("badge-saved-count");
-      if (sBadge) {
-        sBadge.textContent = sCount === 1 ? "1 salvato" : `${sCount} salvati`;
-        sBadge.className = "square-tag" + (sCount > 0 ? " amber" : "");
-      }
+      const hCount = prog.history.length;
+      document.getElementById("agenda-saved-num").textContent = String(sCount);
+      document.getElementById("agenda-quiz-num").textContent = String(hCount);
+
+      const pill = document.getElementById("agenda-count-pill");
+      pill.textContent = `${sCount} bandi • ${hCount} quiz`;
+      pill.className = "agenda-pill" + ((sCount + hCount) > 0 ? " has-items" : "");
     }
 
     // --- CONFERMA PULIZIA ---
     function requestClearAction(onConfirm) {
-      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
-        onConfirm();
-        return;
-      }
+      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") { onConfirm(); return; }
       pendingClearCallback = onConfirm;
       document.getElementById("chk-skip-clear-warn").checked = false;
       openModal("confirm-clear-modal");
     }
-
     document.getElementById("btn-confirm-clear").addEventListener("click", () => {
       if (document.getElementById("chk-skip-clear-warn").checked) {
         try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
@@ -1833,13 +1337,11 @@
       document.getElementById("search-input-view").style.display = view === "input" ? "flex" : "none";
       document.getElementById("search-result-view").style.display = view === "result" ? "flex" : "none";
     }
-
     document.getElementById("btn-open-search").addEventListener("click", () => {
       setStatus("status-search", "");
       showSearchView(lastSearchItems.length ? "result" : "input");
       openModal("search-modal");
     });
-
     document.getElementById("btn-clear-search").addEventListener("click", () => {
       requestClearAction(() => {
         lastSearchItems = [];
@@ -1848,7 +1350,6 @@
         showSearchView("input");
       });
     });
-
     document.getElementById("btn-open-info-modal").addEventListener("click", () => openModal("info-modal"));
 
     function isConcorsoSaved(item) {
@@ -1862,14 +1363,7 @@
       if (list.some(x => x.id === id)) return false;
       const statoLow = String(item.stato || "").toLowerCase();
       const bucket = /scadut|chius|conclus|esit|graduator/.test(statoLow) ? "scaduti" : "aperti";
-      list.unshift({
-        id,
-        kind: "concorso",
-        bucket,
-        savedAt: new Date().toISOString(),
-        notes: "",
-        item
-      });
+      list.unshift({ id, kind: "concorso", bucket, savedAt: new Date().toISOString(), notes: "", item });
       saveSavedConcorsi(list.slice(0, 60));
       return true;
     }
@@ -1882,23 +1376,23 @@
       lastSearchMeta.disclaimer = data?.avviso_affidabilita || "";
 
       document.getElementById("search-res-title").textContent =
-        lastSearchMeta.query ? `🔍 ${lastSearchMeta.query}` : "🔍 Risultati ricerca";
+        lastSearchMeta.query ? `🔍 ${lastSearchMeta.query}` : "🔍 Risultati inPA";
 
       if (lastSearchMeta.disclaimer) {
         disc.textContent = `ℹ️ ${lastSearchMeta.disclaimer}`;
         disc.style.display = "block";
-      } else {
-        disc.style.display = "none";
-      }
+      } else disc.style.display = "none";
 
       if (!items.length) {
-        container.innerHTML = `<div class="empty-state">Nessun concorso trovato con questi filtri. Controlla anche sul portale inPA.</div>`;
+        container.innerHTML = `<div class="empty-state">Nessun concorso trovato su inPA con questi filtri.</div>`;
         showSearchView("result");
         return;
       }
 
       container.innerHTML = items.map((c, idx) => {
-        const officialUrl = getConcorsoOfficialUrl(c);
+        const inpaUrl = getConcorsoInpaUrl(c);
+        const hasDirectInpa = Boolean(safeUrl(c.link_inpa) && /inpa\.gov\.it/i.test(c.link_inpa));
+        const extraUrl = safeUrl(c.link_ufficiale);
         const isOpen = /aperto/i.test(String(c.stato || ""));
         const alreadySaved = isConcorsoSaved(c);
         return `
@@ -1906,25 +1400,23 @@
             <div class="option-top">
               <div>
                 <strong style="font-size:14.5px;">${escapeHtml(c.profilo || "Bando pubblico")}</strong>
-                <div class="option-meta">${escapeHtml(c.ente || "Ente non indicato")} • Posti: ${escapeHtml(c.posti || "Da verificare")}</div>
+                <div class="option-meta">${escapeHtml(c.ente || "Ente non indicato")} • Posti: ${escapeHtml(c.posti || "Verifica su bando")}</div>
               </div>
-              <span class="badge ${isOpen ? "ok" : "warn"}">${escapeHtml(c.stato || "Da verificare")}</span>
+              <span class="badge ${isOpen ? "ok" : "warn"}">${escapeHtml(c.stato || "Verifica su bando")}</span>
             </div>
             <div class="option-meta">
               <strong>📅 Scadenza:</strong> ${escapeHtml(c.scadenza || "Verifica su bando")}<br />
               <strong>📍 Sede/Area:</strong> ${escapeHtml(c.luogo_sede || "Verifica su bando")}<br />
-              ${c.orari_prove ? `<strong>🕒 Orari/Prove:</strong> ${escapeHtml(c.orari_prove)}<br />` : ""}
               <strong>🎓 Requisiti:</strong> ${escapeHtml(c.requisiti_sintesi || "Verifica su bando")}
             </div>
-            <div class="verify-box">
-              <strong>📋 Verifica esiti / graduatorie:</strong><br />
-              ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o Amministrazione Trasparente dell'ente.")}
-            </div>
             <div class="btn-row" style="margin-top:4px;">
+              <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">
+                🏛️ ${hasDirectInpa ? "Apri scheda inPA" : "Cerca su inPA"}
+              </a>
+              ${extraUrl ? `<a class="chip-btn" href="${escapeHtml(extraUrl)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
               <button type="button" class="chip-btn save-note ${alreadySaved ? "saved" : ""}" data-save-c="${idx}" ${alreadySaved ? "disabled" : ""}>
                 ${alreadySaved ? "✅ Salvato" : "⭐ Salva (0 token)"}
               </button>
-              <a class="chip-btn" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Sito / Bando ufficiale</a>
             </div>
           </article>
         `;
@@ -1934,11 +1426,11 @@
         btn.addEventListener("click", () => {
           const item = lastSearchItems[Number(btn.dataset.saveC)];
           if (!item) return;
-          saveConcorsoToAgenda(item);
+          const ok = saveConcorsoToAgenda(item);
           btn.classList.add("saved");
           btn.textContent = "✅ Salvato";
           btn.disabled = true;
-          showToast("⭐ Concorso salvato in Agenda!");
+          showToast(ok ? "⭐ Concorso salvato in Agenda!" : "ℹ️ Già presente in Agenda");
         });
       });
 
@@ -1948,21 +1440,14 @@
     document.getElementById("search-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("status-search", "");
-
       const isCustom = qSelect.value === "__custom__";
       const query = isCustom ? qCustomInput.value.trim() : qSelect.value;
       const label = isCustom ? query : (qSelect.options[qSelect.selectedIndex]?.text || query);
-
-      if (!query) {
-        setStatus("status-search", "⚠️ Specifica il profilo o l'ente da cercare.", true);
-        qCustomInput.focus();
-        return;
-      }
+      if (!query) { setStatus("status-search", "⚠️ Specifica il profilo o l'ente da cercare.", true); return; }
       lastSearchMeta.query = label;
 
       const btn = document.getElementById("btn-search");
       btn.disabled = true;
-
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
           method: "POST",
@@ -1981,13 +1466,11 @@
         renderSearchResults(data);
       } catch (err) {
         setStatus("status-search", "⚠️ " + err.message, true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     // =========================================================
-    // MODALE 2: SIMULATORE QUIZ
+    // MODALE 2: SIMULATORE QUIZ LINEARE (+ RIPROVA ERRORI A 0 TOKEN)
     // =========================================================
     function showQuizView(view) {
       document.getElementById("quiz-setup-view").style.display = view === "setup" ? "flex" : "none";
@@ -2002,14 +1485,14 @@
       const counted = Math.min(lvlObj.required, runsInLvl.length);
 
       document.getElementById("active-level-summary").textContent =
-        `Livello ${lvlObj.id} • ${lvlObj.name}: ${counted}/${lvlObj.required} quiz completati`;
+        `Livello ${lvlObj.id} • ${lvlObj.name} (${counted}/${lvlObj.required} quiz)`;
       document.getElementById("bonus-daily-summary").textContent =
-        `Premi quiz oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token bonus`;
+        `Premi oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token • +1 token omaggio a fine livello`;
 
       const selectEl = document.getElementById("quiz-level-select");
       selectEl.innerHTML = LEVELS.map(l => {
         const unlocked = l.id === 1 || prog.completedLevels.includes(l.id - 1) || prog.currentLevel >= l.id;
-        return `<option value="${l.id}" ${l.id === prog.currentLevel ? "selected" : ""} ${!unlocked ? "disabled" : ""}>Livello ${l.id} — ${l.name} (${l.required} quiz)${!unlocked ? " [Bloccato]" : ""}</option>`;
+        return `<option value="${l.id}" ${l.id === prog.currentLevel ? "selected" : ""} ${!unlocked ? "disabled" : ""}>Liv. ${l.id} — ${l.name}${!unlocked ? " [Bloccato]" : ""}</option>`;
       }).join("");
 
       const strip = document.getElementById("levels-strip");
@@ -2018,11 +1501,11 @@
         const isDone = prog.completedLevels.includes(l.id);
         const isActive = prog.currentLevel === l.id;
         const unlocked = l.id === 1 || prog.completedLevels.includes(l.id - 1) || prog.currentLevel >= l.id;
-        const cls = ["level-chip", isActive ? "active" : "", isDone ? "done" : ""].filter(Boolean).join(" ");
+        const cls = ["step-pill", isActive ? "active" : "", isDone ? "done" : ""].filter(Boolean).join(" ");
         return `
           <button type="button" class="${cls}" data-pick-level="${l.id}" ${!unlocked ? "disabled" : ""}>
-            <span class="level-chip-title">${isDone ? "✓ " : ""}Liv. ${l.id} ${escapeHtml(l.name)}</span>
-            <span class="level-chip-sub">${doneCount}/${l.required} quiz${l.id === 5 ? " • 3/1 tok" : ""}</span>
+            <strong>${isDone ? "✓ " : ""}Liv.${l.id}</strong>
+            <span>${doneCount}/${l.required}</span>
           </button>
         `;
       }).join("");
@@ -2043,22 +1526,34 @@
       showQuizView(currentQuiz && !currentQuizCorrected ? "arena" : "setup");
       openModal("quiz-modal");
     });
-
     document.getElementById("btn-open-rules").addEventListener("click", () => openModal("rules-modal"));
 
     function buildFolderOptionsHtml(folders, selectedId = null) {
       const opts = [`<option value="" ${!selectedId ? "selected" : ""}>📁 Archivio (Principale)</option>`];
       function walk(parentId, prefix) {
-        folders
-          .filter(f => (f.parentId || null) === parentId)
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .forEach(f => {
-            opts.push(`<option value="${escapeHtml(f.id)}" ${selectedId === f.id ? "selected" : ""}>${prefix}📁 ${escapeHtml(f.name)}</option>`);
-            walk(f.id, prefix + "↳ ");
-          });
+        folders.filter(f => (f.parentId || null) === parentId).sort((a, b) => a.name.localeCompare(b.name)).forEach(f => {
+          opts.push(`<option value="${escapeHtml(f.id)}" ${selectedId === f.id ? "selected" : ""}>${prefix}📁 ${escapeHtml(f.name)}</option>`);
+          walk(f.id, prefix + "↳ ");
+        });
       }
       walk(null, "");
       return opts.join("");
+    }
+
+    function launchPracticeRetry(baseQuiz, onlyWrongIndices = null) {
+      if (!baseQuiz || !Array.isArray(baseQuiz.domande) || !baseQuiz.domande.length) return;
+      const domande = Array.isArray(onlyWrongIndices) && onlyWrongIndices.length
+        ? baseQuiz.domande.filter((_, idx) => onlyWrongIndices.includes(idx))
+        : baseQuiz.domande;
+      const cloneQuiz = {
+        ...baseQuiz,
+        titolo_quiz: onlyWrongIndices
+          ? `Ripasso errori: ${baseQuiz.materia || baseQuiz.titolo_quiz || "Quiz"}`
+          : `Ripasso: ${baseQuiz.titolo_quiz || baseQuiz.materia || "Quiz"}`,
+        domande
+      };
+      renderQuizArena(cloneQuiz, { recordId: null, savedAnswers: {}, isReplay: true });
+      openModal("quiz-modal");
     }
 
     function renderQuizArena(quizObj, { recordId = null, savedAnswers = {}, isReplay = false } = {}) {
@@ -2079,7 +1574,6 @@
         const opts = ["A", "B", "C", "D"].map(k =>
           `<button type="button" class="opt-btn ${chosen === k ? "selected" : ""}" data-q-idx="${i}" data-opt="${k}"><strong>${k})</strong> ${escapeHtml(d.opzioni?.[k] || "")}</button>`
         ).join("");
-
         return `
           <div class="quiz-q-card" id="q-card-${i}">
             <div><strong>Domanda ${i + 1} di ${quizObj.domande.length}:</strong> ${escapeHtml(d.domanda)}</div>
@@ -2094,7 +1588,7 @@
           <div class="option-top">
             <div>
               <strong style="font-size:15px;">${escapeHtml(quizObj.titolo_quiz || "Simulazione Quiz")}</strong>
-              <div class="option-meta">Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")}) • ${escapeHtml(quizObj.materia || "")}</div>
+              <div class="option-meta">Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")})${isReplay ? " • Modalità Ripasso (0 token)" : ""}</div>
             </div>
             <button type="button" class="btn-secondary" id="btn-back-quiz-setup">← Nuovo quiz</button>
           </div>
@@ -2112,8 +1606,7 @@
         btn.addEventListener("click", () => {
           if (currentQuizCorrected) return;
           const qIdx = Number(btn.dataset.qIdx);
-          const opt = btn.dataset.opt;
-          quizAnswers[qIdx] = opt;
+          quizAnswers[qIdx] = btn.dataset.opt;
           const card = document.getElementById(`q-card-${qIdx}`);
           card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
           btn.classList.add("selected");
@@ -2121,11 +1614,8 @@
       });
 
       document.getElementById("btn-back-quiz-setup").addEventListener("click", () => {
-        currentQuiz = null;
-        currentQuizRecordId = null;
-        currentQuizCorrected = false;
-        renderLevelsUI();
-        showQuizView("setup");
+        currentQuiz = null; currentQuizRecordId = null; currentQuizCorrected = false;
+        renderLevelsUI(); showQuizView("setup");
       });
 
       document.getElementById("btn-save-quiz-pending").addEventListener("click", () => {
@@ -2133,38 +1623,21 @@
         const nowIso = new Date().toISOString();
         const lvlId = Number(currentQuiz.levelId || prog.currentLevel || 1);
         const lvlCfg = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
-
         if (currentQuizRecordId) {
           const idx = prog.history.findIndex(h => h.id === currentQuizRecordId);
-          if (idx >= 0) {
-            prog.history[idx] = {
-              ...prog.history[idx],
-              savedAt: nowIso,
-              answers: { ...quizAnswers },
-              quizData: currentQuiz
-            };
-          }
+          if (idx >= 0) prog.history[idx] = { ...prog.history[idx], savedAt: nowIso, answers: { ...quizAnswers }, quizData: currentQuiz };
         } else {
           currentQuizRecordId = `qz_${Date.now().toString(36)}`;
           prog.history.unshift({
-            id: currentQuizRecordId,
-            status: "pending",
-            savedAt: nowIso,
-            correctedAt: null,
-            folderId: null,
-            title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
-            materia: currentQuiz.materia || "",
-            levelId: lvlId,
-            levelName: lvlCfg.name,
-            total: currentQuiz.domande.length,
-            answers: { ...quizAnswers },
-            quizData: currentQuiz
+            id: currentQuizRecordId, status: "pending", savedAt: nowIso, correctedAt: null, folderId: null,
+            title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz", materia: currentQuiz.materia || "",
+            levelId: lvlId, levelName: lvlCfg.name, total: currentQuiz.domande.length,
+            answers: { ...quizAnswers }, quizData: currentQuiz
           });
         }
-
         prog.history = prog.history.slice(0, 100);
         saveProgress(prog, true);
-        showToast("💾 Quiz salvato in Storico (Da correggere)!");
+        showToast("💾 Quiz salvato in Agenda (Da correggere)!");
       });
 
       document.getElementById("btn-check-quiz").addEventListener("click", () => {
@@ -2172,6 +1645,7 @@
         currentQuizCorrected = true;
 
         let correctCount = 0;
+        const wrongIndices = [];
         const reviewItems = [];
 
         currentQuiz.domande.forEach((d, i) => {
@@ -2179,28 +1653,20 @@
           const right = String(d.risposta_corretta || "A").toUpperCase();
           const isOk = chosen === right;
           if (isOk) correctCount++;
+          else wrongIndices.push(i);
 
           const card = document.getElementById(`q-card-${i}`);
           const exp = document.getElementById(`q-exp-${i}`);
-
           card.querySelectorAll(".opt-btn").forEach(b => {
             b.disabled = true;
             b.classList.remove("selected", "correct", "wrong");
             if (b.dataset.opt === right) b.classList.add("correct");
             else if (b.dataset.opt === chosen) b.classList.add("wrong");
           });
-
           exp.style.display = "block";
           exp.innerHTML = `<strong>Risposta corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "Nessuna spiegazione aggiuntiva.")}`;
 
-          reviewItems.push({
-            num: i + 1,
-            domanda: d.domanda,
-            chosen: chosen || "Nessuna",
-            right,
-            isOk,
-            spiegazione: d.spiegazione || ""
-          });
+          reviewItems.push({ num: i + 1, domanda: d.domanda, chosen: chosen || "Nessuna", right, isOk, spiegazione: d.spiegazione || "" });
         });
 
         const totalQ = currentQuiz.domande.length;
@@ -2213,34 +1679,33 @@
         const countsForLevel = !currentQuizIsReplay && prevRuns.length < lvlCfg.required;
 
         let extraNote = "";
+        let unlockedNextLevel = false;
         if (countsForLevel) {
           prevRuns.push({ date: nowIso, score: correctCount, total: totalQ, perfect: correctCount === totalQ });
           prog.levelRuns[lvlId] = prevRuns;
 
           if (prevRuns.length >= lvlCfg.required && !prog.completedLevels.includes(lvlId)) {
             prog.completedLevels.push(lvlId);
-            if (lvlId < 5 && prog.currentLevel < lvlId + 1) prog.currentLevel = lvlId + 1;
-
-            if (lvlId === 5 && !prog.bonusAwarded[5]) {
-              const allPerfect = prevRuns.every(r => r.perfect);
-              const rawReward = allPerfect ? 3 : 1;
+            if (lvlId < 5 && prog.currentLevel < lvlId + 1) {
+              prog.currentLevel = lvlId + 1;
+              unlockedNextLevel = true;
+            }
+            if (!prog.bonusAwarded[lvlId]) {
               const remCap = getDailyBonusRemaining(prog);
-              const granted = Math.min(rawReward, remCap);
+              const granted = Math.min(1, remCap);
               const alreadyUsedBefore = Number(prog.dailyBonusUsed || 0);
-              prog.bonusAwarded[5] = { reward: granted, date: todayISO() };
+              prog.bonusAwarded[lvlId] = { reward: granted, date: todayISO() };
               prog.dailyBonusUsed = alreadyUsedBefore + granted;
 
               extraNote = granted > 0
-                ? `<br />🏆 <strong>Livello 5 completato!</strong> Premio: <strong>+${granted} Token</strong>.`
-                : `<br />🏆 <strong>Livello 5 completato!</strong> Tetto giornaliero premi (2 token) già raggiunto.`;
+                ? `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> Hai vinto <strong>+1 Token omaggio</strong>.`
+                : `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> (Tetto premi giornaliero raggiunto).`;
 
               fetch(`${API_BASE}/concorsi/claim-reward`, {
                 method: "POST",
                 headers: getHeaders(),
-                body: JSON.stringify({ levelId: 5, allPerfect, alreadyAwarded: false, dailyBonusUsed: alreadyUsedBefore })
+                body: JSON.stringify({ levelId: lvlId, allPerfect: false, alreadyAwarded: false, dailyBonusUsed: alreadyUsedBefore })
               }).then(r => r.json().catch(() => ({}))).then(d => { if (d && d._quota) syncQuotaFromResponse(d); }).catch(() => {});
-            } else {
-              extraNote = `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong>`;
             }
           }
         }
@@ -2250,64 +1715,62 @@
         const finalId = prevRecord ? prevRecord.id : `qz_${Date.now().toString(36)}`;
 
         const finalRecord = {
-          id: finalId,
-          status: "corrected",
-          savedAt: prevRecord?.savedAt || nowIso,
-          correctedAt: nowIso,
-          date: nowIso,
-          folderId: prevRecord?.folderId || null,
-          title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
-          materia: currentQuiz.materia || "",
-          levelId: lvlId,
-          levelName: lvlCfg.name,
-          score: correctCount,
-          total: totalQ,
-          pct,
-          items: reviewItems
+          id: finalId, status: "corrected", savedAt: prevRecord?.savedAt || nowIso, correctedAt: nowIso, date: nowIso,
+          folderId: prevRecord?.folderId || null, title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
+          materia: currentQuiz.materia || "", levelId: lvlId, levelName: lvlCfg.name,
+          score: correctCount, total: totalQ, pct, items: reviewItems, quizData: currentQuiz
         };
 
-        if (existingIdx >= 0) prog.history.splice(existingIdx, 1);
-        prog.history.unshift(finalRecord);
-        prog.history = prog.history.slice(0, 100);
-        saveProgress(prog, true);
+        if (!currentQuizIsReplay) {
+          if (existingIdx >= 0) prog.history.splice(existingIdx, 1);
+          prog.history.unshift(finalRecord);
+          prog.history = prog.history.slice(0, 100);
+          saveProgress(prog, true);
+        }
         renderLevelsUI();
 
-        const liveActions = document.getElementById("quiz-live-actions");
-        if (liveActions) liveActions.style.display = "none";
-
+        document.getElementById("quiz-live-actions").style.display = "none";
         const scoreBox = document.getElementById("quiz-score-box");
         scoreBox.style.display = "block";
-        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong> — Salvato nello Storico (sola consultazione).${extraNote}`;
+        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}`;
 
         const postActions = document.getElementById("quiz-post-actions");
         postActions.style.display = "flex";
         postActions.innerHTML = `
-          <div class="btn-row" style="justify-content:space-between;">
-            <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
-              <label for="post-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁 Archivia in:</label>
-              <select id="post-folder-select" style="flex:1; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:12px; font-weight:700;">
-                ${buildFolderOptionsHtml(prog.folders, finalRecord.folderId)}
-              </select>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
-              <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
-            </div>
+          <div class="btn-row">
+            ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Riprova solo gli errori (${wrongIndices.length}) — 0 token</button>` : ""}
+            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai tutto (0 token)</button>
+            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Vai al Livello ${lvlId + 1}</button>` : ""}
           </div>
+          ${!currentQuizIsReplay ? `
+            <div class="btn-row" style="justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
+                <label for="post-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁 Archivia:</label>
+                <select id="post-folder-select" style="flex:1; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:12px; font-weight:700;">
+                  ${buildFolderOptionsHtml(prog.folders, finalRecord.folderId)}
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
+                <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
+              </div>
+            </div>
+          ` : ""}
         `;
 
-        document.getElementById("post-folder-select").addEventListener("change", (ev) => {
+        document.getElementById("btn-retry-wrong")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, wrongIndices));
+        document.getElementById("btn-retry-all")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, null));
+        document.getElementById("btn-go-next-lvl")?.addEventListener("click", () => {
+          currentQuiz = null; currentQuizCorrected = false;
+          renderLevelsUI(); showQuizView("setup");
+        });
+        document.getElementById("post-folder-select")?.addEventListener("change", (ev) => {
           const p = loadProgress();
           const target = p.history.find(h => h.id === finalId);
-          if (target) {
-            target.folderId = ev.target.value || null;
-            saveProgress(p, true);
-            showToast("📁 Quiz spostato nella cartella!");
-          }
+          if (target) { target.folderId = ev.target.value || null; saveProgress(p, true); showToast("📁 Quiz spostato!"); }
         });
-        document.getElementById("btn-post-copy").addEventListener("click", () => copyText(buildQuizShareText(finalRecord)));
-        document.getElementById("btn-post-wa").addEventListener("click", () => openWhatsApp(buildQuizShareText(finalRecord)));
-
+        document.getElementById("btn-post-copy")?.addEventListener("click", () => copyText(buildQuizShareText(finalRecord)));
+        document.getElementById("btn-post-wa")?.addEventListener("click", () => openWhatsApp(buildQuizShareText(finalRecord)));
         scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
@@ -2317,30 +1780,19 @@
     document.getElementById("quiz-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("status-quiz", "");
-
       const isCustom = quizTopicSelect.value === "__custom__";
       const materia = isCustom ? quizTopicCustomInput.value.trim() : quizTopicSelect.value;
-      if (!materia) {
-        setStatus("status-quiz", "⚠️ Specifica la materia o l'argomento del quiz.", true);
-        quizTopicCustomInput.focus();
-        return;
-      }
+      if (!materia) { setStatus("status-quiz", "⚠️ Specifica la materia del quiz.", true); return; }
 
       const pickedLvlId = Number(document.getElementById("quiz-level-select").value) || 1;
       const lvlCfg = LEVELS.find(l => l.id === pickedLvlId) || LEVELS[0];
       const btn = document.getElementById("btn-gen-quiz");
       btn.disabled = true;
-
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
           method: "POST",
           headers: getHeaders(),
-          body: JSON.stringify({
-            action: "quiz",
-            materia,
-            difficolta: lvlCfg.apiDifficulty,
-            numDomande: Number(document.getElementById("quiz-num").value) || 10
-          })
+          body: JSON.stringify({ action: "quiz", materia, difficolta: lvlCfg.apiDifficulty, numDomande: Number(document.getElementById("quiz-num").value) || 10 })
         });
         const data = await res.json().catch(() => ({}));
         if (data._quota) syncQuotaFromResponse(data);
@@ -2348,362 +1800,39 @@
         renderQuizArena({ ...data, levelId: lvlCfg.id, levelName: lvlCfg.name }, { recordId: null, savedAnswers: {}, isReplay: false });
       } catch (err) {
         setStatus("status-quiz", "⚠️ " + err.message, true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     // =========================================================
-    // MODALE 3: STORICO QUIZ & CARTELLE
+    // MODALE 3: AGENDA UNICA (SALVATI + STORICO QUIZ)
     // =========================================================
-    function showHistoryView(view) {
-      const isBrowse = view === "browse";
-      document.getElementById("history-browse-view").style.display = isBrowse ? "flex" : "none";
-      document.getElementById("history-detail-view").style.display = isBrowse ? "none" : "flex";
-      document.getElementById("history-detail-footer").style.display = isBrowse ? "none" : "flex";
-      if (isBrowse) openedReviewId = null;
-    }
+    function switchAgendaTab(tab) {
+      activeAgendaTab = tab;
+      document.getElementById("tab-agenda-saved").classList.toggle("active", tab === "saved");
+      document.getElementById("tab-agenda-history").classList.toggle("active", tab === "history");
 
-    function countQuizzesInFolderRecursive(prog, folderId) {
-      const direct = prog.history.filter(h => h.status === "corrected" && (h.folderId || null) === folderId).length;
-      const children = prog.folders.filter(f => (f.parentId || null) === folderId);
-      return direct + children.reduce((sum, ch) => sum + countQuizzesInFolderRecursive(prog, ch.id), 0);
-    }
+      // Nascondi tutte le sub-view
+      ["saved-list-view", "saved-detail-view", "saved-detail-footer", "history-browse-view", "history-detail-view", "history-detail-footer"]
+        .forEach(id => { document.getElementById(id).style.display = "none"; });
 
-    function getFolderPath(folders, folderId) {
-      const path = [];
-      let cur = folderId;
-      let guard = 0;
-      while (cur && guard < 10) {
-        const f = folders.find(x => x.id === cur);
-        if (!f) break;
-        path.unshift(f);
-        cur = f.parentId || null;
-        guard++;
-      }
-      return path;
-    }
-
-    function openFolderActionModal(folderId) {
-      const prog = loadProgress();
-      const folder = prog.folders.find(f => f.id === folderId);
-      if (!folder) return;
-      editingFolderId = folder.id;
-      document.getElementById("folder-action-title").textContent = `📁 ${folder.name}`;
-      document.getElementById("folder-rename-input").value = folder.name;
-      openModal("folder-action-modal");
-    }
-
-    function createFolder(parentId) {
-      const name = window.prompt(parentId ? "Nome della nuova sottocartella:" : "Nome della nuova cartella (es. Diritto, Infermiere, Logica):");
-      if (!name || !name.trim()) return;
-      const prog = loadProgress();
-      prog.folders.push({
-        id: `fld_${Date.now().toString(36)}`,
-        name: name.trim().slice(0, 40),
-        parentId: parentId || null
-      });
-      saveProgress(prog, true);
-      renderHistoryBrowse();
-      showToast("📁 Cartella creata!");
-    }
-
-    document.getElementById("btn-new-folder").addEventListener("click", () => createFolder(currentFolderId));
-
-    document.getElementById("btn-folder-save-name").addEventListener("click", () => {
-      const newName = document.getElementById("folder-rename-input").value.trim();
-      if (!newName || !editingFolderId) return;
-      const prog = loadProgress();
-      const f = prog.folders.find(x => x.id === editingFolderId);
-      if (f) {
-        f.name = newName.slice(0, 40);
-        saveProgress(prog, true);
+      if (tab === "saved") {
+        document.getElementById("saved-list-view").style.display = "flex";
+        renderSavedList();
+      } else {
+        currentFolderId = null;
+        document.getElementById("history-browse-view").style.display = "flex";
         renderHistoryBrowse();
-        showToast("✅ Cartella rinominata!");
       }
-      closeModal("folder-action-modal");
-    });
-
-    document.getElementById("btn-folder-add-sub").addEventListener("click", () => {
-      const targetParent = editingFolderId;
-      closeModal("folder-action-modal");
-      createFolder(targetParent);
-    });
-
-    document.getElementById("btn-folder-delete").addEventListener("click", () => {
-      if (!editingFolderId) return;
-      const prog = loadProgress();
-      const f = prog.folders.find(x => x.id === editingFolderId);
-      if (!f) return;
-      if (!window.confirm(`Eliminare la cartella "${f.name}"? I quiz al suo interno verranno spostati nell'Archivio principale.`)) return;
-
-      const toRemove = new Set([editingFolderId]);
-      let added = true;
-      while (added) {
-        added = false;
-        prog.folders.forEach(x => {
-          if (x.parentId && toRemove.has(x.parentId) && !toRemove.has(x.id)) {
-            toRemove.add(x.id);
-            added = true;
-          }
-        });
-      }
-
-      prog.folders = prog.folders.filter(x => !toRemove.has(x.id));
-      prog.history.forEach(h => {
-        if (h.folderId && toRemove.has(h.folderId)) h.folderId = null;
-      });
-      if (currentFolderId && toRemove.has(currentFolderId)) currentFolderId = null;
-
-      saveProgress(prog, true);
-      closeModal("folder-action-modal");
-      renderHistoryBrowse();
-      showToast("🗑️ Cartella eliminata");
-    });
-
-    function openQuizReviewDetail(recId) {
-      const prog = loadProgress();
-      const rec = prog.history.find(h => h.id === recId);
-      if (!rec) return;
-      openedReviewId = rec.id;
-
-      document.getElementById("review-title").textContent = rec.title || "Quiz";
-      const badge = document.getElementById("review-score-badge");
-      badge.textContent = `${rec.score}/${rec.total} (${rec.pct}%)`;
-      badge.className = `badge ${rec.pct >= 70 ? "ok" : "warn"}`;
-
-      document.getElementById("review-sub").textContent =
-        `Livello ${rec.levelId} • ${rec.levelName}${rec.materia ? ` • ${rec.materia}` : ""}`;
-      document.getElementById("review-dates").textContent =
-        `Salvato: ${formatDateTime(rec.savedAt)} • Corretto: ${formatDateTime(rec.correctedAt)}`;
-
-      const folderSel = document.getElementById("detail-folder-select");
-      folderSel.innerHTML = buildFolderOptionsHtml(prog.folders, rec.folderId);
-      folderSel.onchange = () => {
-        const p = loadProgress();
-        const target = p.history.find(h => h.id === openedReviewId);
-        if (target) {
-          target.folderId = folderSel.value || null;
-          saveProgress(p, true);
-          showToast("📁 Quiz spostato!");
-        }
-      };
-
-      const body = document.getElementById("review-body");
-      const items = Array.isArray(rec.items) ? rec.items : [];
-      body.innerHTML = items.map(it => `
-        <div class="quiz-q-card">
-          <div class="option-top">
-            <strong>Domanda ${it.num}: ${escapeHtml(it.domanda)}</strong>
-            <span class="badge ${it.isOk ? "ok" : "danger"}">${it.isOk ? "Corretta" : "Errata"}</span>
-          </div>
-          <div class="option-meta">
-            Tua risposta: <strong>${escapeHtml(it.chosen)}</strong> • Corretta: <strong>${escapeHtml(it.right)}</strong>
-          </div>
-          ${it.spiegazione ? `<div class="verify-box"><strong>Spiegazione:</strong> ${escapeHtml(it.spiegazione)}</div>` : ""}
-        </div>
-      `).join("");
-
-      showHistoryView("detail");
     }
 
-    function renderHistoryBrowse() {
-      const prog = loadProgress();
-
-      const pending = prog.history.filter(h => h.status === "pending");
-      const pendingSec = document.getElementById("pending-section");
-      const pendingList = document.getElementById("pending-list");
-
-      if (pending.length && currentFolderId === null) {
-        pendingSec.style.display = "flex";
-        document.getElementById("pending-count-badge").textContent = String(pending.length);
-        pendingList.innerHTML = pending.map(p => `
-          <div class="option-card pending">
-            <div class="option-top">
-              <div>
-                <strong style="font-size:14px;">📝 ${escapeHtml(p.title)}</strong>
-                <div class="option-meta">Liv. ${p.levelId} ${escapeHtml(p.levelName)} • Salvato il ${escapeHtml(formatDateTime(p.savedAt))}</div>
-              </div>
-              <span class="badge warn">Da correggere</span>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(p.id)}">▶ Riprendi e correggi</button>
-              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(p.id)}">🗑️</button>
-            </div>
-          </div>
-        `).join("");
-
-        pendingList.querySelectorAll("[data-resume-quiz]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = loadProgress().history.find(h => h.id === btn.dataset.resumeQuiz);
-            if (!target || !target.quizData) return;
-            closeModal("history-modal");
-            renderLevelsUI();
-            renderQuizArena(target.quizData, {
-              recordId: target.id,
-              savedAnswers: target.answers || {},
-              isReplay: false
-            });
-            openModal("quiz-modal");
-          });
-        });
-        pendingList.querySelectorAll("[data-del-quiz]").forEach(btn => {
-          btn.addEventListener("click", () => deleteHistoryQuiz(btn.dataset.delQuiz));
-        });
-      } else {
-        pendingSec.style.display = "none";
-      }
-
-      const path = getFolderPath(prog.folders, currentFolderId);
-      const bc = document.getElementById("folder-breadcrumb");
-      bc.innerHTML = [
-        `<button type="button" class="crumb-btn ${currentFolderId === null ? "current" : ""}" data-nav-folder="">📁 Archivio</button>`,
-        ...path.map((f, i) => `<span>›</span><button type="button" class="crumb-btn ${i === path.length - 1 ? "current" : ""}" data-nav-folder="${escapeHtml(f.id)}">${escapeHtml(f.name)}</button>`)
-      ].join("");
-      bc.querySelectorAll("[data-nav-folder]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentFolderId = btn.dataset.navFolder || null;
-          renderHistoryBrowse();
-        });
-      });
-
-      const subFolders = prog.folders
-        .filter(f => (f.parentId || null) === currentFolderId)
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-      const fGrid = document.getElementById("folders-grid");
-      const fHint = document.getElementById("folder-hint");
-      fHint.style.display = subFolders.length ? "block" : "none";
-
-      fGrid.innerHTML = subFolders.map(f => {
-        const cnt = countQuizzesInFolderRecursive(prog, f.id);
-        return `
-          <div class="folder-tile" data-folder-id="${escapeHtml(f.id)}">
-            <div class="folder-tile-main">
-              <span style="font-size:20px;">📁</span>
-              <div style="min-width:0;">
-                <div class="folder-tile-name">${escapeHtml(f.name)}</div>
-                <div class="folder-tile-count">${cnt === 1 ? "1 quiz" : `${cnt} quiz`}</div>
-              </div>
-            </div>
-            <button type="button" class="folder-more-btn" data-edit-folder="${escapeHtml(f.id)}" title="Rinomina o gestisci">⋮</button>
-          </div>
-        `;
-      }).join("");
-
-      fGrid.querySelectorAll(".folder-tile").forEach(tile => {
-        const fid = tile.dataset.folderId;
-        let pressTimer = null;
-        let longPressed = false;
-
-        const startPress = (e) => {
-          if (e.target.closest(".folder-more-btn")) return;
-          longPressed = false;
-          pressTimer = setTimeout(() => {
-            longPressed = true;
-            openFolderActionModal(fid);
-          }, 550);
-        };
-        const cancelPress = () => {
-          if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-        };
-
-        tile.addEventListener("pointerdown", startPress);
-        tile.addEventListener("pointerup", cancelPress);
-        tile.addEventListener("pointerleave", cancelPress);
-        tile.addEventListener("pointercancel", cancelPress);
-
-        tile.addEventListener("click", (e) => {
-          if (e.target.closest(".folder-more-btn")) return;
-          if (longPressed) { longPressed = false; return; }
-          currentFolderId = fid;
-          renderHistoryBrowse();
-        });
-      });
-
-      fGrid.querySelectorAll("[data-edit-folder]").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openFolderActionModal(btn.dataset.editFolder);
-        });
-      });
-
-      const sortBy = document.getElementById("history-sort").value;
-      const corrected = prog.history
-        .filter(h => h.status === "corrected" && (h.folderId || null) === currentFolderId);
-
-      if (sortBy === "score") {
-        corrected.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || new Date(b.correctedAt) - new Date(a.correctedAt));
-      } else {
-        corrected.sort((a, b) => new Date(b.correctedAt).getTime() - new Date(a.correctedAt).getTime());
-      }
-
-      const cList = document.getElementById("corrected-list");
-      if (!corrected.length && !subFolders.length) {
-        cList.innerHTML = `<div class="empty-state">${
-          currentFolderId
-            ? "Questa cartella è vuota.<br />Apri un quiz corretto e spostalo qui dal menu <strong>📁</strong>."
-            : "Nessun quiz corretto finora.<br />Avvia una simulazione o crea una cartella per organizzare il tuo archivio."
-        }</div>`;
-        return;
-      }
-
-      cList.innerHTML = corrected.map(att => `
-        <div class="option-card clickable" data-open-review="${escapeHtml(att.id)}">
-          <div class="option-top">
-            <div>
-              <strong style="font-size:14px;">${escapeHtml(att.title)} — ${att.score}/${att.total}</strong>
-              <div class="option-meta">Liv. ${att.levelId} ${escapeHtml(att.levelName)} • Corretto il ${escapeHtml(formatDateTime(att.correctedAt))}</div>
-            </div>
-            <span class="badge ${att.pct >= 70 ? "ok" : "warn"}">${att.pct}%</span>
-          </div>
-        </div>
-      `).join("");
-
-      cList.querySelectorAll("[data-open-review]").forEach(card => {
-        card.addEventListener("click", () => openQuizReviewDetail(card.dataset.openReview));
-      });
-    }
-
-    function deleteHistoryQuiz(id) {
-      const prog = loadProgress();
-      const target = prog.history.find(h => h.id === id);
-      if (!target) return;
-      if (!window.confirm(`Eliminare il quiz "${target.title || "Quiz"}" dallo storico?`)) return;
-      prog.history = prog.history.filter(h => h.id !== id);
-      saveProgress(prog, true);
-      showHistoryView("browse");
-      renderHistoryBrowse();
-      showToast("🗑️ Quiz eliminato");
-    }
-
-    document.getElementById("btn-open-history").addEventListener("click", () => {
-      currentFolderId = null;
-      showHistoryView("browse");
-      renderHistoryBrowse();
-      openModal("history-modal");
+    document.getElementById("btn-open-agenda").addEventListener("click", () => {
+      switchAgendaTab(activeAgendaTab);
+      openModal("agenda-modal");
     });
+    document.getElementById("tab-agenda-saved").addEventListener("click", () => switchAgendaTab("saved"));
+    document.getElementById("tab-agenda-history").addEventListener("click", () => switchAgendaTab("history"));
 
-    document.getElementById("history-sort").addEventListener("change", renderHistoryBrowse);
-    document.getElementById("btn-history-back").addEventListener("click", () => {
-      showHistoryView("browse");
-      renderHistoryBrowse();
-    });
-    document.getElementById("btn-review-copy").addEventListener("click", () => {
-      const rec = loadProgress().history.find(h => h.id === openedReviewId);
-      if (rec) copyText(buildQuizShareText(rec));
-    });
-    document.getElementById("btn-review-wa").addEventListener("click", () => {
-      const rec = loadProgress().history.find(h => h.id === openedReviewId);
-      if (rec) openWhatsApp(buildQuizShareText(rec));
-    });
-    document.getElementById("btn-review-delete").addEventListener("click", () => {
-      if (openedReviewId) deleteHistoryQuiz(openedReviewId);
-    });
-
-    // =========================================================
-    // MODALE 4: CONCORSI SALVATI (2 MACROAREE: APERTI / SCADUTI)
-    // =========================================================
+    // --- CONCORSI SALVATI ---
     function showSavedView(view) {
       const isList = view === "list";
       document.getElementById("saved-list-view").style.display = isList ? "flex" : "none";
@@ -2723,16 +1852,13 @@
       document.getElementById("saved-det-ente").textContent = `${c.ente || "Ente non indicato"}${c.posti ? ` • Posti: ${c.posti}` : ""}`;
 
       const stBadge = document.getElementById("saved-det-stato");
-      stBadge.textContent = expired ? "Scaduto / Graduatoria" : (c.stato || "Aperto");
+      stBadge.textContent = expired ? "Scaduto / Esiti" : (c.stato || "Aperto");
       stBadge.className = `badge ${expired ? "warn" : "ok"}`;
 
-      const toggleBtn = document.getElementById("btn-toggle-saved-bucket");
-      toggleBtn.textContent = expired ? "🟢 Sposta in Aperti" : "🔴 Segna come Scaduto";
-
+      document.getElementById("btn-toggle-saved-bucket").textContent = expired ? "🟢 Sposta in Aperti" : "🔴 Segna Scaduto";
       document.getElementById("saved-det-info").innerHTML = `
         <strong>📅 Scadenza:</strong> ${escapeHtml(c.scadenza || "Verifica su bando")}<br />
-        <strong>📍 Luogo / Sede:</strong> ${escapeHtml(c.luogo_sede || "Verifica su bando")}<br />
-        ${c.orari_prove ? `<strong>🕒 Orari / Prove:</strong> ${escapeHtml(c.orari_prove)}<br />` : ""}
+        <strong>📍 Sede/Area:</strong> ${escapeHtml(c.luogo_sede || "Verifica su bando")}<br />
         <strong>🎓 Requisiti:</strong> ${escapeHtml(c.requisiti_sintesi || "Verifica su bando")}<br />
         <span style="font-size:11.5px;">Salvato il ${escapeHtml(formatDateTime(entry.savedAt))}</span>
       `;
@@ -2740,22 +1866,22 @@
       const verifyBox = document.getElementById("saved-det-verify");
       verifyBox.className = "verify-box" + (expired ? " highlight" : "");
       verifyBox.innerHTML = `
-        <strong>${expired ? "🔎 Verifica Graduatoria & Esiti Ufficiali:" : "📋 Come verificare esiti / graduatorie:"}</strong><br />
-        ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o la sezione Amministrazione Trasparente dell'ente.")}
+        <strong>${expired ? "🔎 Verifica Graduatoria & Esiti:" : "📋 Come verificare esiti / graduatorie:"}</strong><br />
+        ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o Amministrazione Trasparente dell'ente.")}
       `;
 
-      const officialUrl = getConcorsoOfficialUrl(c, false);
+      const inpaUrl = getConcorsoInpaUrl(c);
+      const hasDirectInpa = Boolean(safeUrl(c.link_inpa) && /inpa\.gov\.it/i.test(c.link_inpa));
+      const extraOfficial = safeUrl(c.link_ufficiale || c.url || c.sito_ufficiale);
       const gradUrl = getConcorsoOfficialUrl(c, true);
-      document.getElementById("saved-det-links").innerHTML = expired
-        ? `
-          <a class="chip-btn primary" href="${escapeHtml(gradUrl)}" target="_blank" rel="noopener noreferrer">🔎 Cerca Graduatoria Ufficiale</a>
-          <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
-          ${safeUrl(c.link_ufficiale || c.url || c.sito_ufficiale) ? `<a class="chip-btn" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
-        `
-        : `
-          <a class="chip-btn primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Vai alla pagina ufficiale / Bando</a>
-          <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
-        `;
+
+      document.getElementById("saved-det-links").innerHTML = `
+        <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">
+          🏛️ ${hasDirectInpa ? "Apri concorso su inPA" : "Cerca questo bando su inPA"}
+        </a>
+        ${expired ? `<a class="chip-btn" href="${escapeHtml(gradUrl)}" target="_blank" rel="noopener noreferrer">🔎 Cerca Graduatoria</a>` : ""}
+        ${extraOfficial ? `<a class="chip-btn" href="${escapeHtml(extraOfficial)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
+      `;
 
       document.getElementById("saved-det-notes").value = entry.notes || "";
       showSavedView("detail");
@@ -2771,11 +1897,6 @@
       document.getElementById("seg-saved-aperti").classList.toggle("active", activeSavedBucket === "aperti");
       document.getElementById("seg-saved-scaduti").classList.toggle("active", activeSavedBucket === "scaduti");
 
-      const hint = document.getElementById("saved-area-hint");
-      hint.textContent = activeSavedBucket === "aperti"
-        ? "Tocca un bando aperto per vedere scadenza, sedi, orari, link ufficiale e appunti."
-        : "Tocca un concorso scaduto per accedere subito alle istruzioni e ai link ufficiali delle graduatorie.";
-
       const list = activeSavedBucket === "aperti" ? aperti : scaduti;
       const container = document.getElementById("saved-list");
       syncDashboardBadges();
@@ -2784,7 +1905,7 @@
         container.innerHTML = `<div class="empty-state">${
           activeSavedBucket === "aperti"
             ? "Nessun concorso aperto salvato.<br />Usa <strong>🔍 Cerca Concorsi</strong> e tocca <strong>⭐ Salva</strong>."
-            : "Nessun concorso scaduto salvato.<br />Puoi salvare concorsi scaduti dalla ricerca o spostarli qui dalla scheda dettaglio."
+            : "Nessun concorso scaduto salvato."
         }</div>`;
         return;
       }
@@ -2799,11 +1920,9 @@
                 <strong style="font-size:14.5px;">🏛️ ${escapeHtml(c.profilo || "Concorso salvato")}</strong>
                 <div class="option-meta">${escapeHtml(c.ente || "")}</div>
               </div>
-              <span class="badge ${expired ? "warn" : "ok"}">${expired ? "Graduatoria / Esiti" : escapeHtml(c.stato || "Aperto")}</span>
+              <span class="badge ${expired ? "warn" : "ok"}">${expired ? "Scaduto / Esiti" : escapeHtml(c.stato || "Aperto")}</span>
             </div>
-            <div class="option-meta">
-              📅 Scadenza: <strong>${escapeHtml(c.scadenza || "Verifica su bando")}</strong> • 📍 ${escapeHtml(c.luogo_sede || "Sede su bando")}
-            </div>
+            <div class="option-meta">📅 ${escapeHtml(c.scadenza || "Verifica su bando")} • 📍 ${escapeHtml(c.luogo_sede || "Sede su bando")}</div>
           </div>
         `;
       }).join("");
@@ -2813,91 +1932,302 @@
       });
     }
 
-    document.getElementById("seg-saved-aperti").addEventListener("click", () => {
-      activeSavedBucket = "aperti";
-      renderSavedList();
-    });
-    document.getElementById("seg-saved-scaduti").addEventListener("click", () => {
-      activeSavedBucket = "scaduti";
-      renderSavedList();
-    });
-
-    document.getElementById("btn-open-saved").addEventListener("click", () => {
-      showSavedView("list");
-      renderSavedList();
-      openModal("saved-modal");
-    });
-
-    document.getElementById("btn-saved-back").addEventListener("click", () => {
-      showSavedView("list");
-      renderSavedList();
-    });
-
+    document.getElementById("seg-saved-aperti").addEventListener("click", () => { activeSavedBucket = "aperti"; renderSavedList(); });
+    document.getElementById("seg-saved-scaduti").addEventListener("click", () => { activeSavedBucket = "scaduti"; renderSavedList(); });
+    document.getElementById("btn-saved-back").addEventListener("click", () => { showSavedView("list"); renderSavedList(); });
     document.getElementById("btn-toggle-saved-bucket").addEventListener("click", () => {
       if (!openedSavedId) return;
       const list = loadSavedConcorsi();
       const target = list.find(x => x.id === openedSavedId);
       if (!target) return;
-      const nextExpired = !isConcorsoExpired(target);
-      target.bucket = nextExpired ? "scaduti" : "aperti";
+      target.bucket = isConcorsoExpired(target) ? "aperti" : "scaduti";
       saveSavedConcorsi(list);
       activeSavedBucket = target.bucket;
       openSavedDetail(target.id);
-      showToast(nextExpired ? "🔴 Spostato in Scaduti / Graduatorie" : "🟢 Spostato in Aperti");
+      showToast(target.bucket === "scaduti" ? "🔴 Spostato in Scaduti" : "🟢 Spostato in Aperti");
     });
-
     document.getElementById("btn-save-concorso-notes").addEventListener("click", () => {
       if (!openedSavedId) return;
       const list = loadSavedConcorsi();
       const target = list.find(x => x.id === openedSavedId);
-      if (target) {
-        target.notes = document.getElementById("saved-det-notes").value.trim();
-        saveSavedConcorsi(list);
-        showToast("💾 Appunti salvati in Cloud!");
-      }
+      if (target) { target.notes = document.getElementById("saved-det-notes").value.trim(); saveSavedConcorsi(list); showToast("💾 Appunti salvati!"); }
     });
-
     document.getElementById("btn-saved-copy").addEventListener("click", () => {
       const entry = loadSavedConcorsi().find(x => x.id === openedSavedId);
       if (entry) copyText(buildConcorsoShareText(entry).replace(/\*/g, "").replace(/_/g, ""));
     });
-
     document.getElementById("btn-saved-wa").addEventListener("click", () => {
       const entry = loadSavedConcorsi().find(x => x.id === openedSavedId);
       if (entry) openWhatsApp(buildConcorsoShareText(entry));
     });
-
     document.getElementById("btn-saved-delete").addEventListener("click", () => {
       if (!openedSavedId) return;
       const list = loadSavedConcorsi();
       const target = list.find(x => x.id === openedSavedId);
-      if (!target) return;
-      if (!window.confirm(`Eliminare "${target.item?.profilo || "questo concorso"}" dai Salvati?`)) return;
+      if (!target || !window.confirm(`Eliminare "${target.item?.profilo || "questo concorso"}"?`)) return;
       saveSavedConcorsi(list.filter(x => x.id !== openedSavedId));
-      showSavedView("list");
-      renderSavedList();
-      showToast("🗑️ Concorso rimosso");
+      showSavedView("list"); renderSavedList(); showToast("🗑️ Concorso rimosso");
     });
 
-    // Gancio per tutorial.js
+    // --- STORICO QUIZ & CARTELLE ---
+    function showHistoryView(view) {
+      const isBrowse = view === "browse";
+      document.getElementById("history-browse-view").style.display = isBrowse ? "flex" : "none";
+      document.getElementById("history-detail-view").style.display = isBrowse ? "none" : "flex";
+      document.getElementById("history-detail-footer").style.display = isBrowse ? "none" : "flex";
+      if (isBrowse) openedReviewId = null;
+    }
+
+    function countQuizzesInFolderRecursive(prog, folderId) {
+      const direct = prog.history.filter(h => h.status === "corrected" && (h.folderId || null) === folderId).length;
+      const children = prog.folders.filter(f => (f.parentId || null) === folderId);
+      return direct + children.reduce((sum, ch) => sum + countQuizzesInFolderRecursive(prog, ch.id), 0);
+    }
+
+    function getFolderPath(folders, folderId) {
+      const path = []; let cur = folderId; let guard = 0;
+      while (cur && guard < 10) {
+        const f = folders.find(x => x.id === cur);
+        if (!f) break;
+        path.unshift(f); cur = f.parentId || null; guard++;
+      }
+      return path;
+    }
+
+    function openFolderActionModal(folderId) {
+      const folder = loadProgress().folders.find(f => f.id === folderId);
+      if (!folder) return;
+      editingFolderId = folder.id;
+      document.getElementById("folder-action-title").textContent = `📁 ${folder.name}`;
+      document.getElementById("folder-rename-input").value = folder.name;
+      openModal("folder-action-modal");
+    }
+
+    function createFolder(parentId) {
+      const name = window.prompt(parentId ? "Nome sottocartella:" : "Nome nuova cartella (es. Diritto, Logica):");
+      if (!name || !name.trim()) return;
+      const prog = loadProgress();
+      prog.folders.push({ id: `fld_${Date.now().toString(36)}`, name: name.trim().slice(0, 40), parentId: parentId || null });
+      saveProgress(prog, true); renderHistoryBrowse(); showToast("📁 Cartella creata!");
+    }
+
+    document.getElementById("btn-new-folder").addEventListener("click", () => createFolder(currentFolderId));
+    document.getElementById("btn-folder-save-name").addEventListener("click", () => {
+      const newName = document.getElementById("folder-rename-input").value.trim();
+      if (!newName || !editingFolderId) return;
+      const prog = loadProgress();
+      const f = prog.folders.find(x => x.id === editingFolderId);
+      if (f) { f.name = newName.slice(0, 40); saveProgress(prog, true); renderHistoryBrowse(); showToast("✅ Cartella rinominata!"); }
+      closeModal("folder-action-modal");
+    });
+    document.getElementById("btn-folder-add-sub").addEventListener("click", () => {
+      const p = editingFolderId; closeModal("folder-action-modal"); createFolder(p);
+    });
+    document.getElementById("btn-folder-delete").addEventListener("click", () => {
+      if (!editingFolderId) return;
+      const prog = loadProgress();
+      const f = prog.folders.find(x => x.id === editingFolderId);
+      if (!f || !window.confirm(`Eliminare la cartella "${f.name}"?`)) return;
+      const toRemove = new Set([editingFolderId]);
+      let added = true;
+      while (added) {
+        added = false;
+        prog.folders.forEach(x => { if (x.parentId && toRemove.has(x.parentId) && !toRemove.has(x.id)) { toRemove.add(x.id); added = true; } });
+      }
+      prog.folders = prog.folders.filter(x => !toRemove.has(x.id));
+      prog.history.forEach(h => { if (h.folderId && toRemove.has(h.folderId)) h.folderId = null; });
+      if (currentFolderId && toRemove.has(currentFolderId)) currentFolderId = null;
+      saveProgress(prog, true); closeModal("folder-action-modal"); renderHistoryBrowse(); showToast("🗑️ Cartella eliminata");
+    });
+
+    function openQuizReviewDetail(recId) {
+      const prog = loadProgress();
+      const rec = prog.history.find(h => h.id === recId);
+      if (!rec) return;
+      openedReviewId = rec.id;
+
+      document.getElementById("review-title").textContent = rec.title || "Quiz";
+      const badge = document.getElementById("review-score-badge");
+      badge.textContent = `${rec.score}/${rec.total} (${rec.pct}%)`;
+      badge.className = `badge ${rec.pct >= 70 ? "ok" : "warn"}`;
+
+      document.getElementById("review-sub").textContent = `Livello ${rec.levelId} • ${rec.levelName}${rec.materia ? ` • ${rec.materia}` : ""}`;
+      document.getElementById("review-dates").textContent = `Corretto il ${formatDateTime(rec.correctedAt)}`;
+
+      const folderSel = document.getElementById("detail-folder-select");
+      folderSel.innerHTML = buildFolderOptionsHtml(prog.folders, rec.folderId);
+      folderSel.onchange = () => {
+        const p = loadProgress();
+        const target = p.history.find(h => h.id === openedReviewId);
+        if (target) { target.folderId = folderSel.value || null; saveProgress(p, true); showToast("📁 Quiz spostato!"); }
+      };
+
+      const retryBar = document.getElementById("review-retry-bar");
+      const wrongIdx = (rec.items || []).map((it, idx) => (!it.isOk ? idx : -1)).filter(x => x >= 0);
+      if (rec.quizData && Array.isArray(rec.quizData.domande)) {
+        retryBar.innerHTML = `
+          ${wrongIdx.length ? `<button type="button" class="chip-btn primary" id="btn-hist-retry-wrong">🔁 Riprova errori (${wrongIdx.length}) — 0 token</button>` : ""}
+          <button type="button" class="chip-btn" id="btn-hist-retry-all">🔄 Rifai quiz (0 token)</button>
+        `;
+        document.getElementById("btn-hist-retry-wrong")?.addEventListener("click", () => {
+          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, wrongIdx);
+        });
+        document.getElementById("btn-hist-retry-all")?.addEventListener("click", () => {
+          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, null);
+        });
+      } else {
+        retryBar.innerHTML = "";
+      }
+
+      document.getElementById("review-body").innerHTML = (rec.items || []).map(it => `
+        <div class="quiz-q-card">
+          <div class="option-top">
+            <strong>Domanda ${it.num}: ${escapeHtml(it.domanda)}</strong>
+            <span class="badge ${it.isOk ? "ok" : "danger"}">${it.isOk ? "Corretta" : "Errata"}</span>
+          </div>
+          <div class="option-meta">Tua risposta: <strong>${escapeHtml(it.chosen)}</strong> • Corretta: <strong>${escapeHtml(it.right)}</strong></div>
+          ${it.spiegazione ? `<div class="verify-box"><strong>Spiegazione:</strong> ${escapeHtml(it.spiegazione)}</div>` : ""}
+        </div>
+      `).join("");
+
+      showHistoryView("detail");
+    }
+
+    function renderHistoryBrowse() {
+      const prog = loadProgress();
+      const pending = prog.history.filter(h => h.status === "pending");
+      const pendingSec = document.getElementById("pending-section");
+      const pendingList = document.getElementById("pending-list");
+
+      if (pending.length && currentFolderId === null) {
+        pendingSec.style.display = "flex";
+        document.getElementById("pending-count-badge").textContent = String(pending.length);
+        pendingList.innerHTML = pending.map(p => `
+          <div class="option-card pending">
+            <div class="option-top">
+              <div>
+                <strong style="font-size:14px;">📝 ${escapeHtml(p.title)}</strong>
+                <div class="option-meta">Liv. ${p.levelId} ${escapeHtml(p.levelName)} • Salvato il ${escapeHtml(formatDateTime(p.savedAt))}</div>
+              </div>
+              <span class="badge warn">Da correggere</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(p.id)}">▶ Riprendi</button>
+              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(p.id)}">🗑️</button>
+            </div>
+          </div>
+        `).join("");
+
+        pendingList.querySelectorAll("[data-resume-quiz]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const target = loadProgress().history.find(h => h.id === btn.dataset.resumeQuiz);
+            if (!target || !target.quizData) return;
+            closeModal("agenda-modal");
+            renderLevelsUI();
+            renderQuizArena(target.quizData, { recordId: target.id, savedAnswers: target.answers || {}, isReplay: false });
+            openModal("quiz-modal");
+          });
+        });
+        pendingList.querySelectorAll("[data-del-quiz]").forEach(btn => btn.addEventListener("click", () => deleteHistoryQuiz(btn.dataset.delQuiz)));
+      } else pendingSec.style.display = "none";
+
+      const path = getFolderPath(prog.folders, currentFolderId);
+      const bc = document.getElementById("folder-breadcrumb");
+      bc.innerHTML = [
+        `<button type="button" class="crumb-btn ${currentFolderId === null ? "current" : ""}" data-nav-folder="">📁 Archivio</button>`,
+        ...path.map((f, i) => `<span>›</span><button type="button" class="crumb-btn ${i === path.length - 1 ? "current" : ""}" data-nav-folder="${escapeHtml(f.id)}">${escapeHtml(f.name)}</button>`)
+      ].join("");
+      bc.querySelectorAll("[data-nav-folder]").forEach(btn => btn.addEventListener("click", () => { currentFolderId = btn.dataset.navFolder || null; renderHistoryBrowse(); }));
+
+      const subFolders = prog.folders.filter(f => (f.parentId || null) === currentFolderId).sort((a, b) => a.name.localeCompare(b.name));
+      const fGrid = document.getElementById("folders-grid");
+      document.getElementById("folder-hint").style.display = subFolders.length ? "block" : "none";
+
+      fGrid.innerHTML = subFolders.map(f => {
+        const cnt = countQuizzesInFolderRecursive(prog, f.id);
+        return `
+          <div class="folder-tile" data-folder-id="${escapeHtml(f.id)}">
+            <div class="folder-tile-main">
+              <span style="font-size:20px;">📁</span>
+              <div style="min-width:0;">
+                <div class="folder-tile-name">${escapeHtml(f.name)}</div>
+                <div class="folder-tile-count">${cnt === 1 ? "1 quiz" : `${cnt} quiz`}</div>
+              </div>
+            </div>
+            <button type="button" class="folder-more-btn" data-edit-folder="${escapeHtml(f.id)}" title="Gestisci">⋮</button>
+          </div>
+        `;
+      }).join("");
+
+      fGrid.querySelectorAll(".folder-tile").forEach(tile => {
+        const fid = tile.dataset.folderId;
+        let pressTimer = null; let longPressed = false;
+        tile.addEventListener("pointerdown", e => { if (!e.target.closest(".folder-more-btn")) { longPressed = false; pressTimer = setTimeout(() => { longPressed = true; openFolderActionModal(fid); }, 550); } });
+        const cancel = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+        tile.addEventListener("pointerup", cancel); tile.addEventListener("pointerleave", cancel); tile.addEventListener("pointercancel", cancel);
+        tile.addEventListener("click", e => { if (e.target.closest(".folder-more-btn")) return; if (longPressed) { longPressed = false; return; } currentFolderId = fid; renderHistoryBrowse(); });
+      });
+      fGrid.querySelectorAll("[data-edit-folder]").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); openFolderActionModal(btn.dataset.editFolder); }));
+
+      const sortBy = document.getElementById("history-sort").value;
+      const corrected = prog.history.filter(h => h.status === "corrected" && (h.folderId || null) === currentFolderId);
+      if (sortBy === "score") corrected.sort((a, b) => (b.pct - a.pct) || (b.score - a.score));
+      else corrected.sort((a, b) => new Date(b.correctedAt).getTime() - new Date(a.correctedAt).getTime());
+
+      const cList = document.getElementById("corrected-list");
+      if (!corrected.length && !subFolders.length) {
+        cList.innerHTML = `<div class="empty-state">${currentFolderId ? "Cartella vuota." : "Nessun quiz corretto finora."}</div>`;
+        return;
+      }
+
+      cList.innerHTML = corrected.map(att => `
+        <div class="option-card clickable" data-open-review="${escapeHtml(att.id)}">
+          <div class="option-top">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(att.title)} — ${att.score}/${att.total}</strong>
+              <div class="option-meta">Liv. ${att.levelId} ${escapeHtml(att.levelName)} • ${escapeHtml(formatDateTime(att.correctedAt))}</div>
+            </div>
+            <span class="badge ${att.pct >= 70 ? "ok" : "warn"}">${att.pct}%</span>
+          </div>
+        </div>
+      `).join("");
+      cList.querySelectorAll("[data-open-review]").forEach(card => card.addEventListener("click", () => openQuizReviewDetail(card.dataset.openReview)));
+    }
+
+    function deleteHistoryQuiz(id) {
+      const prog = loadProgress();
+      const target = prog.history.find(h => h.id === id);
+      if (!target || !window.confirm(`Eliminare "${target.title || "Quiz"}" dallo storico?`)) return;
+      prog.history = prog.history.filter(h => h.id !== id);
+      saveProgress(prog, true); showHistoryView("browse"); renderHistoryBrowse(); showToast("🗑️ Quiz eliminato");
+    }
+
+    document.getElementById("history-sort").addEventListener("change", renderHistoryBrowse);
+    document.getElementById("btn-history-back").addEventListener("click", () => { showHistoryView("browse"); renderHistoryBrowse(); });
+    document.getElementById("btn-review-copy").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) copyText(buildQuizShareText(rec)); });
+    document.getElementById("btn-review-wa").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) openWhatsApp(buildQuizShareText(rec)); });
+    document.getElementById("btn-review-delete").addEventListener("click", () => { if (openedReviewId) deleteHistoryQuiz(openedReviewId); });
+
+    // Gancio tutorial.js
     window.CiavIAConcorsiTour = {
       goToTab: (name) => {
         document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
         if (name === "search") document.getElementById("btn-open-search").click();
         else if (name === "quiz") document.getElementById("btn-open-quiz").click();
-        else if (name === "history") document.getElementById("btn-open-history").click();
-        else if (name === "saved") document.getElementById("btn-open-saved").click();
+        else if (name === "history") { switchAgendaTab("history"); openModal("agenda-modal"); }
+        else if (name === "saved") { switchAgendaTab("saved"); openModal("agenda-modal"); }
       },
       openRules: () => openModal("rules-modal"),
       closeAllModals: () => document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id))
     };
 
-    // INIT
     syncDashboardBadges();
     window.addEventListener("ciavia:cloud-synced", () => {
       syncDashboardBadges();
-      if (document.getElementById("history-modal").classList.contains("open")) renderHistoryBrowse();
-      if (document.getElementById("saved-modal").classList.contains("open")) renderSavedList();
+      if (document.getElementById("agenda-modal").classList.contains("open")) {
+        if (activeAgendaTab === "saved") renderSavedList();
+        else renderHistoryBrowse();
+      }
       if (document.getElementById("quiz-modal").classList.contains("open")) renderLevelsUI();
     });
   </script>
