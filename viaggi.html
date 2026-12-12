@@ -28,6 +28,8 @@
       --green-text: #15803d;
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --wa-bg: #25d366;
@@ -53,6 +55,8 @@
       --green-text: #4ade80;
       --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --purple-text: #d8b4fe;
       --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
@@ -81,7 +85,7 @@
       padding-bottom: 40px;
     }
 
-    /* TESTATA COMPATTA UNIFORME */
+    /* TESTATA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
@@ -234,7 +238,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* 1. RIQUADRO RETTANGOLARE IN ALTO: DIARIO VIAGGI */
+    /* DIARIO VIAGGI IN ALTO */
     .diary-tile {
       width: 100%;
       background: var(--card);
@@ -282,7 +286,9 @@
     }
     .tone-diary { background: var(--amber-soft); }
     .tone-trips { background: var(--primary-soft); }
+    .tone-city { background: var(--purple-soft); }
     .tone-ferries { background: var(--sky-soft); }
+    .tone-auto { background: var(--green-soft); }
 
     .diary-text {
       display: flex;
@@ -320,7 +326,7 @@
       color: var(--primary);
     }
 
-    /* 2. DUE RIQUADRI QUADRATI: VIAGGI & TRASPORTI CITTÀ + TRAGHETTI */
+    /* GRIGLIA 2x2 PULITA */
     .squares-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -333,7 +339,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      min-height: 152px;
+      min-height: 148px;
       padding: 18px;
       border-radius: 18px;
       background: var(--card);
@@ -373,10 +379,8 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .square-tag.mix {
-      background: var(--sky-soft);
-      color: var(--sky-text);
-    }
+    .square-tag.free { background: var(--green-soft); color: var(--green-text); }
+    .square-tag.sky { background: var(--sky-soft); color: var(--sky-text); }
 
     .square-body h2 {
       margin: 0 0 3px;
@@ -392,7 +396,7 @@
       line-height: 1.35;
     }
 
-    /* FORM & ELEMENTI INTERNI ALLE MODALI */
+    /* ELEMENTI INTERNI MODALI */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -622,7 +626,6 @@
     .ferry-item strong { font-size: 13.5px; }
     .ferry-item span { font-size: 12px; color: var(--muted); }
 
-    /* TABELLA ORARI TRAGHETTI */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -658,7 +661,7 @@
     }
 
     .calc-result {
-      padding: 12px;
+      padding: 14px;
       border-radius: 12px;
       background: var(--primary-soft);
       display: grid;
@@ -668,7 +671,7 @@
     }
     .calc-result strong {
       display: block;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--primary);
     }
     .calc-result span {
@@ -699,7 +702,7 @@
       border-radius: 12px;
     }
 
-    /* FINESTRE MODALI */
+    /* MODALI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -719,7 +722,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 700px;
+      max-width: 640px;
       max-height: 84dvh;
       display: flex;
       flex-direction: column;
@@ -817,10 +820,10 @@
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
       .diary-tile { padding: 14px; }
       .squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
+      .square-tile { min-height: 132px; padding: 14px; border-radius: 16px; }
       .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
-      .square-body h2 { font-size: 15px; }
-      .square-body p { font-size: 12px; }
+      .square-body h2 { font-size: 14.5px; }
+      .square-body p { font-size: 11.5px; }
       .form-grid, .ferry-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -832,7 +835,7 @@
         <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="CiavIA Viaggi" />
         <div class="brand-text">
           <h1>✈️ Viaggi & Trasporti</h1>
-          <p class="brand-tagline">Tratte, trasporti in città, traghetti e Diario in Cloud.</p>
+          <p class="brand-tagline">Scegli uno strumento: ogni scheda apre la sua finestra dedicata.</p>
         </div>
       </div>
 
@@ -869,19 +872,19 @@
       </div>
     </header>
 
-    <!-- 1. RIQUADRO RETTANGOLARE IN ALTO: DIARIO VIAGGI -->
+    <!-- DIARIO VIAGGI -->
     <button type="button" class="diary-tile" id="btn-open-diary">
       <span class="diary-left">
         <span class="tile-icon tone-diary" aria-hidden="true">📒</span>
         <span class="diary-text">
           <strong>Diario Viaggi</strong>
-          <span>Report salvati, orari traghetti, link biglietti (0 tk) e calcolatore auto.</span>
+          <span>I tuoi report salvati in Cloud (tratte, trasporti città e orari traghetti).</span>
         </span>
       </span>
       <span class="diary-pill" id="diary-count-pill">0 salvati</span>
     </button>
 
-    <!-- 2. DUE RIQUADRI QUADRATI: VIAGGI & TRASPORTI CITTÀ + TRAGHETTI -->
+    <!-- 4 RIQUADRI SEPARATI (OGNUNO APRE LA SUA FINESTRA DEDICATA) -->
     <section class="squares-grid" aria-label="Strumenti di viaggio">
       <button type="button" class="square-tile" id="btn-open-trips">
         <div class="square-head">
@@ -889,25 +892,47 @@
           <span class="square-tag">1 token</span>
         </div>
         <div class="square-body">
-          <h2>Viaggi</h2>
-          <p>Tratte, tempi, costi e alternative.</p>
+          <h2>Pianifica Viaggio</h2>
+          <p>Confronta treni, aerei, bus e link biglietti.</p>
         </div>
       </button>
 
-      <button type="button" class="square-tile" id="btn-open-ferries-city">
+      <button type="button" class="square-tile" id="btn-open-city">
         <div class="square-head">
-          <span class="tile-icon tone-ferries" aria-hidden="true">⛴️</span>
-          <span class="square-tag mix">Città + Stretto</span>
+          <span class="tile-icon tone-city" aria-hidden="true">🚇</span>
+          <span class="square-tag">1 token</span>
         </div>
         <div class="square-body">
-          <h2>Trasporti Città & Traghetti</h2>
-          <p>Metro, bus, taxi e orari traghetti.</p>
+          <h2>Trasporti Città</h2>
+          <p>Metro, bus, aeroporto, taxi e Radar Maps.</p>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-ferries">
+        <div class="square-head">
+          <span class="tile-icon tone-ferries" aria-hidden="true">⛴️</span>
+          <span class="square-tag sky">Stretto & Mare</span>
+        </div>
+        <div class="square-body">
+          <h2>Traghetti & Stretto</h2>
+          <p>Orari traghetti, link ufficiali e scioperi.</p>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-auto">
+        <div class="square-head">
+          <span class="tile-icon tone-auto" aria-hidden="true">🚗</span>
+          <span class="square-tag free">0 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Costo Auto</h2>
+          <p>Calcola benzina, pedaggi e quota a testa.</p>
         </div>
       </button>
     </section>
   </div>
 
-  <!-- MODALE 1: VIAGGI (RICERCA + RISULTATO) -->
+  <!-- MODALE 1: PIANIFICA VIAGGIO -->
   <div class="modal-backdrop" id="trips-modal" role="dialog" aria-modal="true" aria-labelledby="trips-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -945,12 +970,25 @@
             <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative (1 token)</button>
           </form>
           <div id="status-viaggio" class="status-box"></div>
+
+          <div class="section-divider">
+            <div class="option-top">
+              <h4 class="section-subhead">🎫 Portali biglietti rapidi</h4>
+              <span class="badge free">0 token</span>
+            </div>
+            <div class="btn-row">
+              <a class="chip-btn" href="https://www.trenitalia.com" target="_blank" rel="noopener noreferrer">🚆 Trenitalia</a>
+              <a class="chip-btn" href="https://www.italotreno.com" target="_blank" rel="noopener noreferrer">🚄 Italo</a>
+              <a class="chip-btn" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">✈️ Google Flights</a>
+              <a class="chip-btn" href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer">🚌 FlixBus</a>
+            </div>
+          </div>
         </div>
 
         <div id="trips-result-view" style="display:none; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="trips-res-title" style="font-size:15px;">✈️ Risultati viaggio</strong>
-            <div class="btn-row" style="margin-top:0;">
+            <div class="btn-row">
               <button type="button" class="chip-btn save-note" id="btn-save-viaggio">⭐ Salva</button>
               <button type="button" class="btn-secondary" id="btn-clear-viaggio">🧹 Pulisci</button>
               <button type="button" class="chip-btn" id="btn-copy-viaggio">📋 Copia</button>
@@ -963,17 +1001,16 @@
     </div>
   </div>
 
-  <!-- MODALE 2: TRASPORTI CITTÀ & TRAGHETTI -->
-  <div class="modal-backdrop" id="city-ferry-modal" role="dialog" aria-modal="true" aria-labelledby="city-ferry-title">
+  <!-- MODALE 2: TRASPORTI CITTÀ -->
+  <div class="modal-backdrop" id="city-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="city-ferry-title">⛴️ Trasporti Città & Traghetti</h3>
-        <button type="button" class="btn-secondary" data-close-modal="city-ferry-modal">✕ Chiudi</button>
+        <h3 id="city-modal-title">🚇 Trasporti Città</h3>
+        <button type="button" class="btn-secondary" data-close-modal="city-modal">✕ Chiudi</button>
       </div>
       <div class="modal-body">
-        <!-- RICERCA TRASPORTI CITTÀ (1 TOKEN) -->
         <div id="city-input-view" style="display:flex; flex-direction:column; gap:10px;">
-          <p class="modal-intro">Cerca metro, bus comunali, collegamenti aeroporto e taxi per una città.</p>
+          <p class="modal-intro">Cerca metro, bus comunali, collegamenti aeroporto e contatti taxi per una città.</p>
           <form id="form-trasporti" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field">
@@ -993,13 +1030,24 @@
             <button class="btn-primary" type="submit" id="btn-submit-trasporti">🚇 Trova trasporti città (1 token)</button>
           </form>
           <div id="status-trasporti" class="status-box"></div>
+
+          <div class="section-divider">
+            <div class="option-top">
+              <h4 class="section-subhead">📍 Radar intorno a me</h4>
+              <span class="badge free">0 token</span>
+            </div>
+            <div class="btn-row">
+              <a class="chip-btn" href="https://www.google.com/maps/search/fermata+bus+metro+vicino+a+me" target="_blank" rel="noopener noreferrer">🚇 Bus / Metro</a>
+              <a class="chip-btn" href="https://www.google.com/maps/search/stazione+ferroviaria+vicino+a+me" target="_blank" rel="noopener noreferrer">🚆 Stazione</a>
+              <a class="chip-btn" href="https://www.google.com/maps/search/parcheggio+taxi+vicino+a+me" target="_blank" rel="noopener noreferrer">🚕 Taxi</a>
+            </div>
+          </div>
         </div>
 
-        <!-- RISULTATO TRASPORTI CITTÀ -->
         <div id="city-result-view" style="display:none; flex-direction:column; gap:10px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="city-res-title" style="font-size:15px;">🚇 Trasporti città</strong>
-            <div class="btn-row" style="margin-top:0;">
+            <div class="btn-row">
               <button type="button" class="chip-btn save-note" id="btn-save-tr">⭐ Salva</button>
               <button type="button" class="btn-secondary" id="btn-clear-tr">🧹 Pulisci</button>
               <button type="button" class="chip-btn" id="btn-copy-tr">📋 Copia</button>
@@ -1008,126 +1056,160 @@
           </div>
           <div id="result-trasporti" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- REPORT ORARI TRAGHETTI (1 TOKEN) -->
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">🕒 Report Orari Traghetti</h4>
-            <span class="badge sky">1 token</span>
-          </div>
-
-          <div id="ferry-input-view" style="display:flex; flex-direction:column; gap:10px;">
-            <p class="modal-intro">Genera la tabella orari con data di aggiornamento da salvare nel Diario Viaggi.</p>
-            <form id="form-ferries" style="display:flex; flex-direction:column; gap:10px;">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="f-compagnia">Compagnia</label>
-                  <select id="f-compagnia">
-                    <option value="Liberty Lines">Liberty Lines (Aliscafi)</option>
-                    <option value="BluJet">BluJet (FS Passeggeri)</option>
-                    <option value="Caronte & Tourist">Caronte & Tourist (Auto/Moto)</option>
-                    <option value="Bluferries">Bluferries (FS Auto/Moto)</option>
-                    <option value="">Altra compagnia (scrivi sotto)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="f-giorno">Giorno / Fascia</label>
-                  <select id="f-giorno">
-                    <option value="Oggi / Feriali">Oggi / Feriali</option>
-                    <option value="Weekend / Festivi">Weekend / Festivi</option>
-                    <option value="Tutta la settimana">Tutta la settimana</option>
-                  </select>
-                </div>
-                <div class="field full">
-                  <label for="f-tratta">Tratta (es. Reggio Calabria - Messina)</label>
-                  <input id="f-tratta" type="text" value="Reggio Calabria - Messina" placeholder="Es. Villa San Giovanni - Messina" />
-                </div>
+  <!-- MODALE 3: TRAGHETTI & STRETTO -->
+  <div class="modal-backdrop" id="ferry-modal" role="dialog" aria-modal="true" aria-labelledby="ferry-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="ferry-modal-title">⛴️ Traghetti & Stretto</h3>
+        <button type="button" class="btn-secondary" data-close-modal="ferry-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div id="ferry-input-view" style="display:flex; flex-direction:column; gap:10px;">
+          <p class="modal-intro">Genera la tabella orari con data di aggiornamento da salvare nel Diario Viaggi.</p>
+          <form id="form-ferries" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-compagnia">Compagnia</label>
+                <select id="f-compagnia">
+                  <option value="Liberty Lines">Liberty Lines (Aliscafi)</option>
+                  <option value="BluJet">BluJet (FS Passeggeri)</option>
+                  <option value="Caronte & Tourist">Caronte & Tourist (Auto/Moto)</option>
+                  <option value="Bluferries">Bluferries (FS Auto/Moto)</option>
+                  <option value="">Altra compagnia (scrivi sotto)</option>
+                </select>
               </div>
-              <button class="btn-primary" type="submit" id="btn-submit-ferries">🕒 Genera tabella orari (1 token)</button>
-            </form>
-            <div id="status-ferries" class="status-box"></div>
-          </div>
-
-          <div id="ferry-result-view" style="display:none; flex-direction:column; gap:10px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <div>
-                <strong id="ferry-res-title" style="font-size:14.5px; display:block;">🕒 Orari Traghetti</strong>
-                <span id="ferry-res-updated" style="font-size:11.5px; color:var(--muted);"></span>
+              <div class="field">
+                <label for="f-giorno">Giorno / Fascia</label>
+                <select id="f-giorno">
+                  <option value="Oggi / Feriali">Oggi / Feriali</option>
+                  <option value="Weekend / Festivi">Weekend / Festivi</option>
+                  <option value="Tutta la settimana">Tutta la settimana</option>
+                </select>
               </div>
-              <div class="btn-row" style="margin-top:0;">
-                <button type="button" class="chip-btn save-note" id="btn-save-ferries">⭐ Salva</button>
-                <button type="button" class="btn-secondary" id="btn-clear-ferries">🧹 Pulisci</button>
-                <button type="button" class="chip-btn" id="btn-copy-ferries">📋 Copia</button>
-                <button type="button" class="chip-btn wa" id="btn-wa-ferries">💬 WhatsApp</button>
+              <div class="field full">
+                <label for="f-tratta">Tratta (es. Reggio Calabria - Messina)</label>
+                <input id="f-tratta" type="text" value="Reggio Calabria - Messina" placeholder="Es. Villa San Giovanni - Messina" />
               </div>
             </div>
-            <div id="result-ferries" style="display:flex; flex-direction:column; gap:10px;"></div>
+            <button class="btn-primary" type="submit" id="btn-submit-ferries">🕒 Genera tabella orari (1 token)</button>
+          </form>
+          <div id="status-ferries" class="status-box"></div>
+
+          <div class="section-divider">
+            <div class="option-top">
+              <h4 class="section-subhead">⛴️ Link ufficiali Stretto (Reggio ↔ Messina)</h4>
+              <span class="badge free">0 token</span>
+            </div>
+            <div class="ferry-grid">
+              <div class="ferry-item">
+                <strong>Liberty Lines</strong>
+                <span>Aliscafi passeggeri • RC ↔ ME</span>
+                <div class="btn-row" style="margin-top:4px;">
+                  <a class="chip-btn" href="https://www.libertylines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Porto+di+Reggio+Calabria+Aliscafi" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>BluJet (FS)</strong>
+                <span>Navi veloci • Villa S.G. ↔ ME</span>
+                <div class="btn-row" style="margin-top:4px;">
+                  <a class="chip-btn" href="https://www.blujetlines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+BluJet+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>Caronte & Tourist</strong>
+                <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
+                <div class="btn-row" style="margin-top:4px;">
+                  <a class="chip-btn" href="https://carontetourist.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Caronte+Tourist+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>Bluferries (FS)</strong>
+                <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
+                <div class="btn-row" style="margin-top:4px;">
+                  <a class="chip-btn" href="https://www.bluferries.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Bluferries+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="chip-btn wa" type="button" id="btn-share-stretto">💬 Condividi link Stretto</button>
+              <a class="chip-btn" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener noreferrer">⚠️ Scioperi MIT</a>
+            </div>
           </div>
         </div>
 
-        <!-- RADAR INTORNO A ME (0 TOKEN) -->
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">📍 Radar intorno a me</h4>
-            <span class="badge free">0 token</span>
+        <div id="ferry-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong id="ferry-res-title" style="font-size:14.5px; display:block;">🕒 Orari Traghetti</strong>
+              <span id="ferry-res-updated" style="font-size:11.5px; color:var(--muted);"></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="chip-btn save-note" id="btn-save-ferries">⭐ Salva</button>
+              <button type="button" class="btn-secondary" id="btn-clear-ferries">🧹 Pulisci</button>
+              <button type="button" class="chip-btn" id="btn-copy-ferries">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-wa-ferries">💬 WhatsApp</button>
+            </div>
           </div>
-          <div class="btn-row" style="margin-top:0;">
-            <a class="chip-btn" href="https://www.google.com/maps/search/fermata+bus+metro+vicino+a+me" target="_blank" rel="noopener noreferrer">🚇 Bus / Metro</a>
-            <a class="chip-btn" href="https://www.google.com/maps/search/stazione+ferroviaria+vicino+a+me" target="_blank" rel="noopener noreferrer">🚆 Stazione</a>
-            <a class="chip-btn" href="https://www.google.com/maps/search/parcheggio+taxi+vicino+a+me" target="_blank" rel="noopener noreferrer">🚕 Taxi</a>
+          <div id="result-ferries" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: CALCOLATORE COSTO AUTO -->
+  <div class="modal-backdrop" id="auto-modal" role="dialog" aria-modal="true" aria-labelledby="auto-modal-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="auto-modal-title">🚗 Costo Viaggio in Auto</h3>
+        <button type="button" class="btn-secondary" data-close-modal="auto-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Stima veloce di carburante, pedaggi e quota a testa (0 token).</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-km">Distanza totale (km)</label>
+            <input id="c-km" type="number" min="1" step="1" value="300" />
+          </div>
+          <div class="field">
+            <label for="c-kml">Consumo medio (km/l)</label>
+            <input id="c-kml" type="number" min="1" step="0.5" value="16" />
+          </div>
+          <div class="field">
+            <label for="c-prezzo">Prezzo carburante (€/l)</label>
+            <input id="c-prezzo" type="number" min="0.1" step="0.01" value="1.80" />
+          </div>
+          <div class="field">
+            <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
+            <input id="c-pedaggi" type="number" min="0" step="1" value="0" />
+          </div>
+          <div class="field full">
+            <label for="c-persone">Numero persone in auto</label>
+            <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
           </div>
         </div>
-
-        <!-- LINK DIRETTI TRAGHETTI STRETTO (0 TOKEN) -->
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">⛴️ Link ufficiali Stretto (Reggio ↔ Messina)</h4>
-            <span class="badge free">0 token</span>
+        <div class="calc-result">
+          <div>
+            <strong id="calc-totale">33,75 €</strong>
+            <span>Costo totale stimato</span>
           </div>
-          <div class="ferry-grid">
-            <div class="ferry-item">
-              <strong>Liberty Lines</strong>
-              <span>Aliscafi passeggeri • RC ↔ ME</span>
-              <div class="btn-row" style="margin-top:4px;">
-                <a class="chip-btn" href="https://www.libertylines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
-                <a class="chip-btn" href="https://www.google.com/maps/search/Porto+di+Reggio+Calabria+Aliscafi" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-              </div>
-            </div>
-            <div class="ferry-item">
-              <strong>BluJet (FS)</strong>
-              <span>Navi veloci • Villa S.G. ↔ ME</span>
-              <div class="btn-row" style="margin-top:4px;">
-                <a class="chip-btn" href="https://www.blujetlines.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
-                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+BluJet+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-              </div>
-            </div>
-            <div class="ferry-item">
-              <strong>Caronte & Tourist</strong>
-              <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
-              <div class="btn-row" style="margin-top:4px;">
-                <a class="chip-btn" href="https://carontetourist.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
-                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Caronte+Tourist+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-              </div>
-            </div>
-            <div class="ferry-item">
-              <strong>Bluferries (FS)</strong>
-              <span>Auto, Moto, Passeggeri • Villa S.G. ↔ ME</span>
-              <div class="btn-row" style="margin-top:4px;">
-                <a class="chip-btn" href="https://www.bluferries.it" target="_blank" rel="noopener noreferrer">🎟️ Biglietti</a>
-                <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Bluferries+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍 Maps</a>
-              </div>
-            </div>
-          </div>
-          <div class="btn-row" style="margin-top:2px;">
-            <button class="chip-btn wa" type="button" id="btn-share-stretto">💬 Condividi link Stretto</button>
-            <a class="chip-btn" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener noreferrer">⚠️ Scioperi MIT</a>
+          <div>
+            <strong id="calc-testa">33,75 €</strong>
+            <span>Quota a testa</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODALE 3: DIARIO VIAGGI (REPORT SALVATI + LINK RAPIDI + CALCOLATORE AUTO) -->
+  <!-- MODALE 5: DIARIO VIAGGI (SOLO REPORT SALVATI) -->
   <div class="modal-backdrop" id="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1136,65 +1218,10 @@
       </div>
 
       <div class="modal-body" id="diary-list-view">
-        <p class="modal-intro">I report salvati restano qui finché non decidi di eliminarli singolarmente.</p>
+        <p class="modal-intro">I report salvati restano qui in Cloud finché non decidi di eliminarli.</p>
         <div id="diary-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-
-        <!-- LINK RAPIDI BIGLIETTI (0 TOKEN) -->
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">🎫 Portali biglietti rapidi</h4>
-            <span class="badge free">0 token</span>
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            <a class="chip-btn" href="https://www.trenitalia.com" target="_blank" rel="noopener noreferrer">🚆 Trenitalia</a>
-            <a class="chip-btn" href="https://www.italotreno.com" target="_blank" rel="noopener noreferrer">🚄 Italo</a>
-            <a class="chip-btn" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">✈️ Google Flights</a>
-            <a class="chip-btn" href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer">🚌 FlixBus</a>
-          </div>
-        </div>
-
-        <!-- CALCOLATORE COSTO AUTO (0 TOKEN) -->
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">🚗 Calcolatore costo viaggio in auto</h4>
-            <span class="badge free">0 token</span>
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="c-km">Distanza totale (km)</label>
-              <input id="c-km" type="number" min="1" step="1" value="300" />
-            </div>
-            <div class="field">
-              <label for="c-kml">Consumo medio (km/l)</label>
-              <input id="c-kml" type="number" min="1" step="0.5" value="16" />
-            </div>
-            <div class="field">
-              <label for="c-prezzo">Prezzo carburante (€/l)</label>
-              <input id="c-prezzo" type="number" min="0.1" step="0.01" value="1.80" />
-            </div>
-            <div class="field">
-              <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
-              <input id="c-pedaggi" type="number" min="0" step="1" value="0" />
-            </div>
-            <div class="field full">
-              <label for="c-persone">Numero persone in auto</label>
-              <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
-            </div>
-          </div>
-          <div class="calc-result">
-            <div>
-              <strong id="calc-totale">33,75 €</strong>
-              <span>Costo totale stimato</span>
-            </div>
-            <div>
-              <strong id="calc-testa">33,75 €</strong>
-              <span>Quota a testa</span>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <!-- DETTAGLIO REPORT SALVATO -->
       <div class="modal-body" id="diary-detail-view" style="display:none;">
         <div>
           <button type="button" class="btn-secondary" id="btn-diary-back">← Torna al Diario</button>
@@ -1205,7 +1232,7 @@
       </div>
 
       <div class="modal-footer" id="diary-detail-footer" style="display:none;">
-        <div class="btn-row" style="margin-top:0;">
+        <div class="btn-row">
           <button type="button" class="chip-btn" id="btn-diary-copy">📋 Copia</button>
           <button type="button" class="chip-btn wa" id="btn-diary-wa">💬 WhatsApp</button>
         </div>
@@ -1214,7 +1241,7 @@
     </div>
   </div>
 
-  <!-- MODALE CONFERMA PULIZIA (CON SPUNTA "NON MOSTRARE PIÙ") -->
+  <!-- MODALE CONFERMA PULIZIA -->
   <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
     <div class="modal-box compact">
       <div class="modal-header">
@@ -1357,7 +1384,7 @@
       if (lastFrom) inputPartenza.value = lastFrom;
     } catch {}
 
-    // --- AUTO-COMPILA TRATTA IN BASE ALLA COMPAGNIA TRAGHETTI ---
+    // --- AUTO-COMPILA TRATTA TRAGHETTI ---
     const selectCompagnia = document.getElementById("f-compagnia");
     const inputTratta = document.getElementById("f-tratta");
     selectCompagnia.addEventListener("change", () => {
@@ -1368,7 +1395,7 @@
       }
     });
 
-    // --- CHIAMATA API CON QUOTA ---
+    // --- API ---
     async function callViaggiApi(payload) {
       const Q = window.CreaBuildQuota;
       const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
@@ -1389,7 +1416,7 @@
       return data;
     }
 
-    // --- CONFERMA PULIZIA CON SPUNTA "NON MOSTRARE PIÙ" ---
+    // --- CONFERMA PULIZIA ---
     let pendingClearCallback = null;
 
     function requestClearAction(onConfirm) {
@@ -1412,7 +1439,7 @@
       if (typeof fn === "function") fn();
     });
 
-    // --- DIARIO VIAGGI (SALVATAGGI IN CLOUD) ---
+    // --- DIARIO VIAGGI ---
     function getSavedItems() {
       try {
         const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
@@ -1602,7 +1629,7 @@
       if (openedDiaryId) deleteDiaryItem(openedDiaryId);
     });
 
-    // --- MODALE 1: VIAGGI ---
+    // --- MODALE 1: PIANIFICA VIAGGIO ---
     let lastTripSnapshot = null;
     const formViaggio = document.getElementById("form-viaggio");
     const statusViaggio = document.getElementById("status-viaggio");
@@ -1711,7 +1738,7 @@
       }
     });
 
-    // --- MODALE 2: TRASPORTI CITTÀ & TRAGHETTI ---
+    // --- MODALE 2: TRASPORTI CITTÀ ---
     let lastCitySnapshot = null;
     const formTrasporti = document.getElementById("form-trasporti");
     const statusTrasporti = document.getElementById("status-trasporti");
@@ -1722,22 +1749,10 @@
       document.getElementById("city-result-view").style.display = view === "result" ? "flex" : "none";
     }
 
-    let lastFerrySnapshot = null;
-    const formFerries = document.getElementById("form-ferries");
-    const statusFerries = document.getElementById("status-ferries");
-    const resultFerries = document.getElementById("result-ferries");
-
-    function showFerryView(view) {
-      document.getElementById("ferry-input-view").style.display = view === "input" ? "flex" : "none";
-      document.getElementById("ferry-result-view").style.display = view === "result" ? "flex" : "none";
-    }
-
-    document.getElementById("btn-open-ferries-city").addEventListener("click", () => {
+    document.getElementById("btn-open-city").addEventListener("click", () => {
       statusTrasporti.className = "status-box";
-      statusFerries.className = "status-box";
       showCityView(lastCitySnapshot ? "result" : "input");
-      showFerryView(lastFerrySnapshot ? "result" : "input");
-      openModal("city-ferry-modal");
+      openModal("city-modal");
     });
 
     document.getElementById("btn-clear-tr").addEventListener("click", () => {
@@ -1800,7 +1815,7 @@
                 </div>
               `;
             }).join("")
-          : `<div class="btn-row" style="margin-top:0;"><a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi a ${escapeHtml(cityName)} su Maps</a></div>`;
+          : `<div class="btn-row"><a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi a ${escapeHtml(cityName)} su Maps</a></div>`;
 
         document.getElementById("city-res-title").textContent = "🚇 Trasporti a " + cityName;
         resultTrasporti.innerHTML = `
@@ -1841,7 +1856,23 @@
       }
     });
 
-    // --- REPORT ORARI TRAGHETTI (1 TOKEN) ---
+    // --- MODALE 3: TRAGHETTI & STRETTO ---
+    let lastFerrySnapshot = null;
+    const formFerries = document.getElementById("form-ferries");
+    const statusFerries = document.getElementById("status-ferries");
+    const resultFerries = document.getElementById("result-ferries");
+
+    function showFerryView(view) {
+      document.getElementById("ferry-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("ferry-result-view").style.display = view === "result" ? "flex" : "none";
+    }
+
+    document.getElementById("btn-open-ferries").addEventListener("click", () => {
+      statusFerries.className = "status-box";
+      showFerryView(lastFerrySnapshot ? "result" : "input");
+      openModal("ferry-modal");
+    });
+
     document.getElementById("btn-clear-ferries").addEventListener("click", () => {
       requestClearAction(() => {
         lastFerrySnapshot = null;
@@ -1917,7 +1948,6 @@
       }
     });
 
-    // --- CONDIVISIONE STRETTO ---
     document.getElementById("btn-share-stretto").addEventListener("click", () => {
       const text = [
         "⛴️ Link ufficiali Traghetti Stretto (Reggio ↔ Messina):",
@@ -1929,7 +1959,12 @@
       openWhatsApp(text);
     });
 
-    // --- CALCOLATORE AUTO ---
+    // --- MODALE 4: CALCOLATORE AUTO ---
+    document.getElementById("btn-open-auto").addEventListener("click", () => {
+      aggiornaCalcoloAuto();
+      openModal("auto-modal");
+    });
+
     function aggiornaCalcoloAuto() {
       const km = Math.max(0, Number(document.getElementById("c-km").value) || 0);
       const kml = Math.max(0.1, Number(document.getElementById("c-kml").value) || 15);
