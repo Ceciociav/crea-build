@@ -547,6 +547,14 @@
             <div class="hub-btn-desc">Feedback, voti, blocchi riscontrati e idee raccolte dai Beta Tester.</div>
           </div>
         </button>
+        <button type="button" class="hub-btn" data-open-modal="modalModelliIA">
+          <span id="badgeModelliIA" class="hub-badge ok">4 PROFILI</span>
+          <span class="hub-btn-icon">🤖</span>
+          <div>
+            <div class="hub-btn-title">Modelli IA</div>
+            <div class="hub-btn-desc">Scegli con un click il profilo IA per ogni scheda (Alta Qualità, Bilanciato, Standard, Risparmio).</div>
+          </div>
+        </button>
       </div>
     </section>
   </div>
@@ -626,6 +634,19 @@
       <div id="testerOpenList" class="ticket-list"></div>
       <div class="hub-title" style="margin-top:8px;">✅ Gestiti</div>
       <div id="testerClosedList" class="ticket-list"></div>
+    </div>
+  </div>
+  <!-- FINESTRA 6: MODELLI IA -->
+  <div id="modalModelliIA" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>🤖 Gestione Profili Modelli IA per Scheda</h3>
+        <button type="button" data-close-modal="modalModelliIA">Chiudi</button>
+      </div>
+      <p class="meta-txt" style="margin:0;">
+        Le modifiche hanno effetto <strong>immediato</strong> sul server e vengono salvate su Supabase. Il fallback automatico resta sempre attivo in caso di esaurimento quota.
+      </p>
+      <div id="modelsConfigContainer" class="table-wrap"></div>
     </div>
   </div>
   <!-- MODALE MESSAGGIO & ANTEPRIMA SINGOLO UTENTE -->
@@ -742,6 +763,8 @@
       segnalazioni: [],
       feedback_tester: [],
       supporter_requests: [],
+      models_config: {},
+      models_profili: {},
       replyTicketId: null,
       msgTargetUserId: null,
       pendingConfirmAction: null
@@ -1447,7 +1470,102 @@
     }
 
     
+    // Gestione profili Modelli IA (finestra dedicata)
+    const MODULE_LABELS = {
+      concorsi: { name: "Concorsi inPA (Ricerca bandi)", web: true },
+      concorsi_quiz: { name: "Concorsi (Generazione Quiz)", web: false },
+      scrittura_pro: { name: "Scrittura Pro (Supporter/Dev)", web: false },
+      ia_pro: { name: "Chat IA Pro (Supporter/Dev)", web: false },
+      scrittura: { name: "Scrittura Base", web: false },
+      ia: { name: "Chat IA Standard", web: false },
+      viaggi: { name: "Viaggi & Esplora", web: true },
+      eventi: { name: "Eventi & Locali", web: true },
+      dieta: { name: "Alimentazione & Dieta", web: false },
+      sport: { name: "Sport (Extra AI)", web: true },
+      ricambi: { name: "Ricambi Auto/Moto", web: false },
+      build: { name: "PC Build & Upgrade", web: false },
+      cerca: { name: "Catalogo Giochi & Prezzi", web: true }
+    };
 
+    const PROFILE_BUTTONS = [
+      { id: "alta_qualita", label: "🚀 Alta Qualità", title: "4 Hydrogen → 3.8 → 3.6 → 3 → Flash Lite" },
+      { id: "bilanciato", label: "⚖️ Bilanciato", title: "3.8 → 3.6 → 3 → Flash Lite (risparmia Hydrogen)" },
+      { id: "standard", label: "⚡ Standard", title: "3.5 Flash Lite → 3.1 Flash Lite (1.000/giorno)" },
+      { id: "risparmio", label: "🛡️ Risparmio", title: "Gemma 4 31B (14.400/giorno, solo testo)" }
+    ];
+
+    function renderModelsConfig() {
+      const cfg = state.models_config || {};
+      const keys = Object.keys(MODULE_LABELS);
+      if (!Object.keys(cfg).length) {
+        $("modelsConfigContainer").innerHTML = `<div style="padding:14px;" class="meta-txt">Configurazione modelli non ancora caricata dal server.</div>`;
+        return;
+      }
+
+      const rowsHtml = keys.map(modKey => {
+        const meta = MODULE_LABELS[modKey];
+        const currentProf = cfg[modKey] || "standard";
+
+        const btnsHtml = PROFILE_BUTTONS.map(p => {
+          const isActive = currentProf === p.id;
+          const isDisabled = !state.canWrite || (p.id === "risparmio" && meta.web);
+          const title = (p.id === "risparmio" && meta.web)
+            ? "Non disponibile: questa scheda usa la ricerca web (Gemma non la supporta)"
+            : p.title;
+          return `
+            <button
+              type="button"
+              class="${isActive ? "primary active-mode" : ""}"
+              title="${escapeText(title)}"
+              data-mod-key="${escapeText(modKey)}"
+              data-prof-id="${escapeText(p.id)}"
+              ${isDisabled ? "disabled" : ""}
+            >${p.label}</button>
+          `;
+        }).join("");
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeText(meta.name)}</strong><br>
+              <span class="meta-txt" style="font-family:var(--mono);">${escapeText(modKey)}${meta.web ? " • 🌐 Web Search" : " • 📝 Testo"}</span>
+            </td>
+            <td><div class="row-actions">${btnsHtml}</div></td>
+          </tr>
+        `;
+      }).join("");
+
+      $("modelsConfigContainer").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Scheda / Modulo</th>
+              <th>Profilo Attivo (click per cambiare)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      $("modelsConfigContainer").querySelectorAll("[data-mod-key]").forEach(btn => {
+        btn.onclick = async () => {
+          const modulo = btn.dataset.modKey;
+          const profilo = btn.dataset.profId;
+          btn.disabled = true;
+          try {
+            const res = await adminFetch("/admin/models-config", {
+              method: "POST",
+              body: { modulo, profilo }
+            });
+            state.models_config = res.config || { ...state.models_config, [modulo]: profilo };
+            renderModelsConfig();
+          } catch (e) {
+            alert(e.message);
+            renderModelsConfig();
+          }
+        };
+      });
+    }
     async function loadAllData() {
       const ping = await adminFetch("/admin/ping");
       state.role = ping.role || "admin";
@@ -1469,10 +1587,11 @@
         setBanner("", "ok");
       }
 
-      const [ov, sup, supReq] = await Promise.all([
+      const [ov, sup, supReq, modCfg] = await Promise.all([
         adminFetch("/admin/overview"),
         adminFetch("/admin/support"),
-        adminFetch("/admin/supporter-requests").catch(() => ({ requests: [] }))
+        adminFetch("/admin/supporter-requests").catch(() => ({ requests: [] })),
+        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} }))
       ]);
 
       state.utenti = ov.utenti || [];
@@ -1480,12 +1599,15 @@
       state.segnalazioni = sup.segnalazioni || [];
       state.feedback_tester = sup.feedback_tester || [];
       state.supporter_requests = supReq.requests || [];
+      state.models_config = modCfg.config || {};
+      state.models_profili = modCfg.profili || {};
 
       renderKpisAndBadges();
       renderUsers();
       renderSupporterRequests();
       renderTickets();
       renderTesterReports();
+      renderModelsConfig();
     }
 
     // Emergenze con doppia conferma
