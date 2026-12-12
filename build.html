@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiavIA — Crea Build PC</title>
+  <title>Configura PC — CiavIA</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
   <meta name="theme-color" content="#3b5bfd" />
   <style>
     :root {
@@ -20,20 +22,23 @@
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --build-btn: #0d9488;
-      --build-btn-hover: #0f766e;
-      --amazon-bg: #f59e0b;
-      --amazon-hover: #d97706;
-      --purple-bg: #f3e8ff;
-      --purple-text: #7e22ce;
-      --blue-bg: #e0f2fe;
-      --blue-text: #0369a1;
-      --green-bg: #dcfce7;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --teal-soft: rgba(13, 148, 136, 0.14);
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --sky-text: #0369a1;
+      --green-soft: #dcfce7;
       --green-text: #15803d;
-      --amber-bg: #fef3c7;
+      --amber-soft: #fef3c7;
       --amber-text: #b45309;
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
+      --amazon-bg: #f59e0b;
+      --amazon-hover: #d97706;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
@@ -48,45 +53,47 @@
       --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.16);
-      --build-btn: #14b8a6;
-      --build-btn-hover: #0d9488;
-      --amazon-bg: #f59e0b;
-      --amazon-hover: #d97706;
-      --purple-bg: rgba(126, 34, 206, 0.25);
-      --purple-text: #d8b4fe;
-      --blue-bg: rgba(3, 105, 161, 0.25);
-      --blue-text: #7dd3fc;
-      --green-bg: rgba(21, 128, 61, 0.22);
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --teal: #14b8a6;
+      --teal-hover: #0d9488;
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --sky-soft: rgba(14, 165, 233, 0.2);
+      --sky-text: #38bdf8;
+      --green-soft: rgba(34, 197, 94, 0.2);
       --green-text: #4ade80;
-      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(185, 28, 28, 0.22);
+      --purple-soft: rgba(168, 85, 247, 0.22);
+      --purple-text: #d8b4fe;
+      --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
       --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       padding: 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      padding-bottom: 40px;
     }
 
-    /* TESTATA COMPATTA UNIFORME */
+    /* TESTATA UNIFORME (COMPATIBILE CON quota.js) */
     .top-bar {
       display: flex;
       align-items: center;
@@ -200,6 +207,7 @@
       font-size: 17px;
       cursor: pointer;
       box-shadow: var(--shadow);
+      touch-action: manipulation;
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -238,618 +246,508 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
+    /* GRIGLIA 2x2 PRINCIPALE */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
-
-    /* 4 TAB PRINCIPALI */
-    .mode-switcher {
-      display: flex;
-      align-items: stretch;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-    }
-
-    .mode-tab {
-      flex: 1;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 10px 10px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.16s ease;
+    .square-tile {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-      touch-action: manipulation;
-    }
-
-    .mode-tab:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .mode-tab.active {
-      flex: 1.35;
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
-    }
-
-    .mode-tab-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .mode-tab-sub {
-      font-size: 11px;
-      opacity: 0.9;
-      display: none;
-    }
-
-    .mode-tab.active .mode-tab-sub { display: block; }
-
-    .tab-count {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.08);
-      color: inherit;
-    }
-    .mode-tab.active .tab-count { background: rgba(255, 255, 255, 0.24); }
-
-    .macro-section { display: none; flex-direction: column; gap: 14px; }
-    .macro-section.active { display: flex; }
-
-    /* FORM RICHIUDIBILE (GUIDATA & UPGRADE) */
-    .collapsible-strip {
-      display: none;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .collapsible-strip.visible { display: flex; }
-    .collapsible-strip-text { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .collapsible-body.collapsed { display: none; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 160px 230px 1fr;
-      gap: 12px;
-      align-items: end;
-    }
-
-    .form-grid-upgrade {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 12px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .form-grid, .form-grid-upgrade { grid-template-columns: 1fr; }
-    }
-
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
+      gap: 14px;
+      min-height: 152px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface-subtle);
       color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .square-tile:hover,
+    .square-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
       outline: none;
     }
-    .field textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
-    .field input:focus, .field select:focus, .field textarea:focus {
+    .square-tile:active { transform: scale(0.985); }
+
+    .square-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .tone-guided { background: var(--primary-soft); }
+    .tone-manual { background: var(--teal-soft); }
+    .tone-upgrade { background: var(--purple-soft); }
+    .tone-saved { background: var(--amber-soft); }
+
+    .square-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .square-tag.has-items { background: var(--primary-soft); color: var(--primary); }
+    .square-tag.free { background: var(--green-soft); color: var(--green-text); }
+    .square-tag.amber { background: var(--amber-soft); color: var(--amber-text); }
+    .square-tag.purple { background: var(--purple-soft); color: var(--purple-text); }
+
+    .square-body h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .square-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* FORM & PULSANTI NELLE MODALI */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 74px; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      width: 100%;
+      padding: 12px 16px;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      touch-action: manipulation;
+      transition: background 0.15s ease;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
     .btn-build {
-      background: var(--build-btn);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      padding: 8px 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
       touch-action: manipulation;
+      white-space: nowrap;
     }
-    .btn-build:hover { background: var(--build-btn-hover); }
+    .btn-build:hover { background: var(--teal-hover); }
 
     .btn-amazon {
-      background: var(--amazon-bg);
-      color: #182032;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      padding: 8px 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--amazon-bg);
+      color: #182032;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
       touch-action: manipulation;
+      white-space: nowrap;
+      text-decoration: none;
     }
     .btn-amazon:hover { background: var(--amazon-hover); }
 
     .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      touch-action: manipulation;
-      text-decoration: none;
-    }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      border: 1px solid transparent;
-      color: var(--danger-text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    /* RIEPILOGO CARD COMPATTE */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .summary-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 15px;
-      box-shadow: var(--shadow);
-    }
-    .summary-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .summary-value { font-size: 21px; font-weight: 800; }
-    .summary-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-
-    .badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-    }
-    .badge-cat { background: var(--purple-bg); color: var(--purple-text); }
-    .badge-plat { background: var(--blue-bg); color: var(--blue-text); }
-    .badge-ok { background: var(--green-bg); color: var(--green-text); }
-    .badge-warn { background: var(--amber-bg); color: var(--amber-text); }
-
-    /* GRIGLIA CARD COMPONENTI (AL POSTO DELLE TABELLE) */
-    .components-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .comp-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 15px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .comp-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .comp-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .comp-price {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .comp-name {
-      font-size: 14.5px;
-      font-weight: 800;
-      line-height: 1.3;
-      margin: 0;
-    }
-
-    .comp-spec {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .comp-card-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-    }
-
-    .btn-store {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .btn-store:hover { background: var(--surface-hover); border-color: var(--primary); }
-
-    .btn-store.amazon-direct {
-      background: rgba(245, 158, 11, 0.16);
-      color: #b45309;
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-    body.dark-theme .btn-store.amazon-direct { color: #fbbf24; }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 26px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    /* CONSIGLIO TECNICO UPGRADE */
-    .advice-card {
-      background: var(--primary-soft);
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 15px 17px;
-      display: none;
-    }
-    .advice-card-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      margin-bottom: 5px;
-    }
-    .advice-card-body {
-      font-size: 13.5px;
-      line-height: 1.55;
+      background: var(--surface-subtle);
       color: var(--text);
-      white-space: pre-line;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
     }
 
-    /* BARRA UNIFICATA COMPATTA PER BUILD MANUALE */
-    .manual-unified-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
+    .btn-danger-solid {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
+
+    .btn-row {
+      display: flex;
       flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
-    .manual-unified-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .manual-total-pill { font-size: 20px; font-weight: 800; color: var(--primary); white-space: nowrap; }
-    .manual-unified-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .budget-inline-input {
-      width: 92px;
-      padding: 8px 10px;
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 13.5px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .chip-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+    .chip-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .chip-btn.primary:hover { background: var(--primary-hover); }
+    .chip-btn.amazon-direct {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #b45309;
+    }
+    body.dark-theme .chip-btn.amazon-direct { color: #fbbf24; }
+    .chip-btn.save-note {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-text);
+    }
+    .chip-btn.wa {
+      background: var(--wa-bg);
+      border-color: var(--wa-bg);
+      color: #ffffff;
+    }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
+    .chip-btn.danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
     }
 
-    /* BOTTOM ACTION BAR */
-    .bottom-action-bar {
-      background: var(--card);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge-cat { background: var(--purple-soft); color: var(--purple-text); }
+    .badge-plat { background: var(--sky-soft); color: var(--sky-text); }
+    .badge-ok { background: var(--green-soft); color: var(--green-text); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber-text); }
+
+    .status-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 16px;
-      box-shadow: var(--shadow);
+      background: var(--surface-subtle);
+    }
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    .option-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .option-card.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-card.clickable:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .option-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .option-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .summary-mini {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .summary-mini-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .summary-mini-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .advice-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-line;
+      display: none;
+    }
+
+    /* WIZARD MANUALE A FISARMONICA */
+    .manual-bar {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .bottom-action-label { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .bottom-action-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .budget-inline-input {
+      width: 88px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+    }
 
-    /* WIZARD A FISARMONICA */
-    .wizard-list { display: flex; flex-direction: column; gap: 10px; }
+    .wizard-list { display: flex; flex-direction: column; gap: 8px; }
     .wizard-step {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      box-shadow: var(--shadow);
+      border-radius: 13px;
       overflow: hidden;
     }
-    .wizard-step.active { border: 2px solid var(--build-btn); }
-    .wizard-step.completed { border-left: 5px solid var(--green-text); }
-    .wizard-step.locked { opacity: 0.6; }
+    .wizard-step.active { border: 2px solid var(--teal); }
+    .wizard-step.completed { border-left: 4px solid var(--green-text); }
+    .wizard-step.locked { opacity: 0.58; }
 
     .step-header {
-      padding: 14px 18px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .wizard-step:not(.locked) .step-header { cursor: pointer; }
     .wizard-step:not(.locked) .step-header:hover { background: var(--surface-subtle); }
 
-    .step-header-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 210px; }
+    .step-header-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; }
     .step-num {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       background: var(--surface-hover);
       color: var(--muted);
       flex-shrink: 0;
     }
-    .wizard-step.active .step-num { background: var(--build-btn); color: #fff; }
+    .wizard-step.active .step-num { background: var(--teal); color: #fff; }
     .wizard-step.completed .step-num { background: var(--green-text); color: #fff; }
-    .step-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-    .step-chosen-summary { font-size: 13px; font-weight: 700; color: var(--primary); }
-    .step-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .step-chevron { font-size: 15px; color: var(--muted); }
+    .step-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; }
+    .step-chosen-summary { font-size: 12px; font-weight: 700; color: var(--primary); }
 
     .step-body {
-      padding: 16px 18px 18px;
+      padding: 12px 13px;
       border-top: 1px solid var(--border);
       background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .search-picker-grid { display: grid; grid-template-columns: 1fr 130px; gap: 10px; margin-bottom: 10px; }
-    @media (max-width: 720px) { .search-picker-grid { grid-template-columns: 1fr; } }
+    .search-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 8px;
+    }
 
     .catalog-results {
-      max-height: 230px;
+      max-height: 200px;
       overflow-y: auto;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--card);
-      margin-bottom: 12px;
     }
     .catalog-item {
-      padding: 10px 13px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
     }
     .catalog-item:last-child { border-bottom: none; }
     .catalog-item:hover { background: var(--surface-hover); }
-    .catalog-item.selected { background: var(--primary-soft); border-left: 4px solid var(--primary); }
-    .catalog-item-name { font-weight: 700; font-size: 13.5px; }
-    .catalog-item-spec { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .catalog-item-price { font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+    .catalog-item.selected { background: var(--primary-soft); border-left: 3px solid var(--primary); }
+    .catalog-item-name { font-weight: 700; font-size: 13px; }
+    .catalog-item-spec { font-size: 11.5px; color: var(--muted); }
+    .catalog-item-price { font-weight: 800; font-size: 13px; white-space: nowrap; }
 
-    .step-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* TAB 4: BUILD SALVATE */
-    .saved-builds-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .saved-build-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .saved-build-row.active { border-left: 4px solid var(--primary); }
-
-    .saved-build-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
-    .saved-build-info strong { font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .saved-build-info span { font-size: 12.5px; color: var(--muted); }
-    .saved-build-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* MODALI */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: max(36px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) 14px;
-      z-index: 99999;
-      cursor: pointer;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 760px;
-      max-height: 82dvh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      cursor: default;
-      overflow: hidden;
-    }
-    .modal-box.compact { max-width: 480px; }
-
-    .modal-header {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .modal-header h2 { margin: 0; font-size: 17px; line-height: 1.3; }
-
+    /* CHECKLIST SUMMARY ROWS (COMPATIBILE CON quota.js WhatsApp) */
     .modal-subbar {
-      padding: 10px 18px;
+      padding: 9px 16px;
       background: var(--primary-soft);
       border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .summary-row {
@@ -857,37 +755,133 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--surface-subtle);
       flex-wrap: wrap;
     }
-    .summary-row.checked { opacity: 0.62; background: var(--green-bg); }
+    .summary-row.checked { opacity: 0.62; background: var(--green-soft); }
     .summary-row.checked .summary-item-title { text-decoration: line-through; }
-
-    .summary-check-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
-    .summary-check-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--build-btn); cursor: pointer; flex-shrink: 0; }
+    .summary-check-label { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+    .summary-check-label input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
     .summary-row-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 440px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .modal-footer {
-      padding: 13px 18px;
+      padding: 12px 16px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
       flex-shrink: 0;
     }
-    .modal-footer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    @media (max-width: 960px) {
-      .components-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
+
     @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
+      body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
@@ -898,20 +892,24 @@
       .utility-toolbar { justify-content: space-between; gap: 6px; }
       .quota-pill { padding: 7px 10px; font-size: 12px; }
       .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .mode-tab { padding: 9px 6px; }
-      .mode-tab-title { font-size: 12px; }
-      .components-grid { grid-template-columns: 1fr; }
+      .squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .square-tile { min-height: 134px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+      .square-body h2 { font-size: 14.5px; }
+      .square-body p { font-size: 11.5px; }
+      .form-grid, .search-picker-grid, .summary-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="top-bar">
+    <!-- TESTATA UNIFORME -->
+    <header class="top-bar" id="build-header" data-tutorial="header">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CiavIA" />
+        <img class="brand-logo" src="Assets/logo.webp" alt="Logo CiavIA Build PC" />
         <div class="brand-text">
           <h1>🛠️ Configura il tuo PC</h1>
-          <p class="brand-tagline">Build guidata IA, assemblaggio manuale con compatibilità, upgrade mirato e salvataggi.</p>
+          <p class="brand-tagline">Build guidata IA, assemblaggio manuale compatibile, upgrade e salvataggi in Cloud.</p>
         </div>
       </div>
 
@@ -921,7 +919,7 @@
         </div>
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
-          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+          <div class="quota-pill" data-quota-badge id="build-quota" data-tutorial="quota" title="Token rimasti">⚡ Token...</div>
 
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
@@ -948,288 +946,345 @@
       </div>
     </header>
 
-    <!-- 4 TAB PRINCIPALI -->
-    <div class="mode-switcher" role="tablist" aria-label="Modalità configuratore PC">
-      <button class="mode-tab active" id="tab-guided" type="button" role="tab" aria-selected="true">
-        <span class="mode-tab-title">🤖 Guidata</span>
-        <span class="mode-tab-sub">Build IA (1 Token)</span>
+    <!-- 4 SEZIONI PRINCIPALI (GRIGLIA 2x2 PULITA) -->
+    <section class="squares-grid" id="build-tabs" data-tutorial="tabs" aria-label="Strumenti Configuratore PC">
+      <button type="button" class="square-tile" id="btn-open-guided">
+        <div class="square-head">
+          <span class="tile-icon tone-guided" aria-hidden="true">🤖</span>
+          <span class="square-tag" id="badge-guided">1 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Build Guidata IA</h2>
+          <p>Imposta budget e obiettivo: l'IA genera il PC completo.</p>
+        </div>
       </button>
 
-      <button class="mode-tab" id="tab-manual" type="button" role="tab" aria-selected="false">
-        <span class="mode-tab-title">🛠️ Manuale</span>
-        <span class="mode-tab-sub">Wizard 9 step (0 Token)</span>
+      <button type="button" class="square-tile" id="btn-open-manual">
+        <div class="square-head">
+          <span class="tile-icon tone-manual" aria-hidden="true">🛠️</span>
+          <span class="square-tag free" id="badge-manual">0 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Build Manuale</h2>
+          <p>Wizard 9 step con filtro automatico Socket e RAM.</p>
+        </div>
       </button>
 
-      <button class="mode-tab" id="tab-upgrade" type="button" role="tab" aria-selected="false">
-        <span class="mode-tab-title">🔧 Upgrade</span>
-        <span class="mode-tab-sub">1–3 pezzi (1 Token)</span>
+      <button type="button" class="square-tile" id="btn-open-upgrade">
+        <div class="square-head">
+          <span class="tile-icon tone-upgrade" aria-hidden="true">🔧</span>
+          <span class="square-tag purple" id="badge-upgrade">1 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Upgrade PC</h2>
+          <p>Aggiorna 1–3 componenti mantenendo il tuo PC.</p>
+        </div>
       </button>
 
-      <button class="mode-tab" id="tab-saved" type="button" role="tab" aria-selected="false">
-        <span class="mode-tab-title">💻 Salvate <span class="tab-count" id="saved-builds-count">0</span></span>
-        <span class="mode-tab-sub">Le tue configurazioni</span>
+      <button type="button" class="square-tile" id="btn-open-saved">
+        <div class="square-head">
+          <span class="tile-icon tone-saved" aria-hidden="true">💻</span>
+          <span class="square-tag" id="badge-saved">0 salvate</span>
+        </div>
+        <div class="square-body">
+          <h2>Build Salvate</h2>
+          <p>Riapri le tue configurazioni in Cloud a 0 token.</p>
+        </div>
       </button>
-    </div>
-
-    <div class="notice" id="notice-box" role="status" aria-live="polite"></div>
-
-    <!-- TAB 1: BUILD GUIDATA -->
-    <section class="macro-section active" id="section-guided">
-      <div class="card">
-        <div class="collapsible-strip" id="guided-form-strip">
-          <span class="collapsible-strip-text" id="guided-strip-text">🎯 1440p • Budget 1.200 €</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-secondary" id="btn-expand-guided-form" type="button">✏️ Modifica parametri ▾</button>
-            <button class="btn-secondary" id="btn-reset-guided-strip" type="button">↻ Nuova</button>
-          </div>
-        </div>
-
-        <div class="collapsible-body" id="guided-form-body">
-          <div class="form-grid">
-            <div class="field">
-              <label for="guided-budget">Budget Massimo (€)</label>
-              <input type="number" id="guided-budget" value="1200" min="300" max="10000" step="50" />
-            </div>
-            <div class="field">
-              <label for="guided-goal">Obiettivo / Risoluzione</label>
-              <select id="guided-goal">
-                <option value="1080p Fluidità e alto framerate">1080p Fluidità</option>
-                <option value="1440p Alto dettaglio e longevità" selected>1440p Alto dettaglio</option>
-                <option value="4K Gaming e massimo dettaglio">4K Gaming</option>
-                <option value="Simulatori PC, gestionali e multitasking">Simulatori & Gestionali</option>
-                <option value="Ufficio, studio e produttività silenziosa">Ufficio & Produttività</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="guided-prefs">Preferenze o giochi di riferimento</label>
-              <input type="text" id="guided-prefs" value="Build equilibrata, silenziosa, piattaforma aggiornata" />
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-primary" id="btn-generate-build" type="button">⚡ Genera Build (1 Token)</button>
-            <button class="btn-secondary" id="btn-copy-guided" type="button">📋 Copia lista</button>
-            <button class="btn-secondary" id="btn-reset-guided" type="button">↻ Azzera</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="summary-grid" id="guided-summary" style="display: none;">
-        <div class="summary-card">
-          <div class="summary-label">Totale Stimato</div>
-          <div class="summary-value" id="guided-total">0,00 €</div>
-          <div class="summary-sub" id="guided-title-display">Configurazione generata</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Confronto Budget</div>
-          <div class="summary-value" id="guided-budget-diff">—</div>
-          <div class="summary-sub" id="guided-budget-badge"></div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Compatibilità & Alimentazione</div>
-          <div class="summary-sub" id="guided-compat" style="margin-top:0; font-size:13px; color:var(--text);">—</div>
-        </div>
-      </div>
-
-      <div class="components-grid" id="guided-grid">
-        <div class="empty-state">Imposta budget e preferenze qui sopra e clicca su <strong>Genera Build (1 Token)</strong>.</div>
-      </div>
-
-      <div class="bottom-action-bar" id="guided-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Configurazione pronta</span>
-        <div class="bottom-action-buttons">
-          <button class="btn-secondary" id="btn-save-guided" type="button">💾 Salva</button>
-          <button class="btn-build" id="btn-transfer-to-manual" type="button">🛠️ Modifica in Manuale (0 Token)</button>
-          <button class="btn-amazon" id="btn-amazon-guided" type="button">🛒 Riepilogo & Checklist</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BUILD MANUALE A FISARMONICA (9 STEP) -->
-    <section class="macro-section" id="section-manual">
-      <div class="manual-unified-bar">
-        <div class="manual-unified-stats">
-          <div>
-            <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted);">Totale Manuale</div>
-            <div class="manual-total-pill" id="manual-total">0,00 €</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <span class="badge badge-plat" id="platform-socket-badge">Socket: —</span>
-            <span class="badge badge-cat" id="platform-ram-badge">RAM: —</span>
-            <span id="manual-progress" style="font-size:12.5px; font-weight:700; color:var(--muted);">0 / 8 base</span>
-            <span id="manual-budget-status"></span>
-          </div>
-        </div>
-
-        <div class="manual-unified-controls">
-          <label for="manual-budget" style="font-size:12px; font-weight:700; color:var(--muted);">Budget €</label>
-          <input type="number" id="manual-budget" class="budget-inline-input" value="1200" min="200" step="50" />
-          <button class="btn-secondary" id="btn-save-manual" type="button">💾 Salva</button>
-          <button class="btn-secondary" id="btn-copy-manual" type="button">📋 Copia</button>
-          <button class="btn-secondary" id="btn-reset-manual" type="button">↻ Azzera</button>
-        </div>
-      </div>
-
-      <div class="wizard-list" id="wizard-list"></div>
-
-      <div class="bottom-action-bar" id="manual-bottom-bar">
-        <span class="bottom-action-label" id="manual-bottom-status">Controlla la tua configurazione completa o aprila su Amazon:</span>
-        <div class="bottom-action-buttons">
-          <button class="btn-amazon" id="btn-amazon-manual" type="button">🛒 Riepilogo & Checklist</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: UPGRADE / PEZZO SINGOLO (1 TOKEN) -->
-    <section class="macro-section" id="section-upgrade">
-      <div class="card">
-        <div class="collapsible-strip" id="upgrade-form-strip">
-          <span class="collapsible-strip-text" id="upgrade-strip-text">🔧 Upgrade mirato</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-secondary" id="btn-expand-upgrade-form" type="button">✏️ Modifica richiesta ▾</button>
-            <button class="btn-secondary" id="btn-reset-upgrade-strip" type="button">↻ Nuova</button>
-          </div>
-        </div>
-
-        <div class="collapsible-body" id="upgrade-form-body">
-          <div class="field" style="margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
-              <label for="upgrade-current-pc" style="margin:0;">Componenti attuali del tuo PC</label>
-              <button class="btn-store" id="btn-import-pc-to-upgrade" type="button" style="display:none;">📥 Importa da build attiva</button>
-            </div>
-            <input type="text" id="upgrade-current-pc" placeholder="Es. Ryzen 5 3600, scheda madre B450 AM4, 16GB DDR4, GTX 1060, alimentatore 650W..." />
-          </div>
-
-          <div class="form-grid-upgrade">
-            <div class="field">
-              <label for="upgrade-request">Cosa vuoi migliorare o cambiare?</label>
-              <textarea id="upgrade-request" placeholder="Es. Voglio passare al 1440p cambiando solo scheda video e aggiungendo un SSD NVMe da 2TB..."></textarea>
-            </div>
-            <div class="field">
-              <label for="upgrade-budget">Budget (€)</label>
-              <input type="number" id="upgrade-budget" value="450" min="30" max="5000" step="20" />
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-primary" id="btn-generate-upgrade" type="button">🔧 Consiglia Upgrade (1 Token)</button>
-            <button class="btn-secondary" id="btn-copy-upgrade" type="button">📋 Copia consigli</button>
-            <button class="btn-secondary" id="btn-reset-upgrade" type="button">↻ Azzera</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="advice-card" id="upgrade-advice-box">
-        <div class="advice-card-title">💡 Valutazione & Consiglio Tecnico</div>
-        <div class="advice-card-body" id="upgrade-advice-text"></div>
-      </div>
-
-      <div class="summary-grid" id="upgrade-summary" style="display: none;">
-        <div class="summary-card">
-          <div class="summary-label">Totale Stimato Upgrade</div>
-          <div class="summary-value" id="upgrade-total">0,00 €</div>
-          <div class="summary-sub" id="upgrade-title-display">Upgrade consigliato</div>
-        </div>
-        <div class="summary-card">
-          <div class="summary-label">Controlli & Compatibilità</div>
-          <div class="summary-sub" id="upgrade-compat" style="margin-top:0; font-size:13px; color:var(--text);">—</div>
-        </div>
-      </div>
-
-      <div class="components-grid" id="upgrade-grid">
-        <div class="empty-state">Indica il tuo PC attuale e cosa vuoi migliorare, poi clicca su <strong>Consiglia Upgrade (1 Token)</strong>.</div>
-      </div>
-
-      <div class="bottom-action-bar" id="upgrade-bottom-bar" style="display: none;">
-        <span class="bottom-action-label">✅ Proposte upgrade pronte</span>
-        <div class="bottom-action-buttons">
-          <button class="btn-secondary" id="btn-save-upgrade" type="button">💾 Salva</button>
-          <button class="btn-amazon" id="btn-amazon-upgrade" type="button">🛒 Riepilogo & Checklist</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: LE MIE BUILD SALVATE -->
-    <section class="macro-section" id="section-saved">
-      <div class="saved-builds-list" id="saved-builds-list"></div>
     </section>
   </div>
 
-  <!-- MODALE SALVA BUILD -->
-  <div class="modal-backdrop" id="save-build-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
-    <div class="modal-box compact">
+  <!-- MODALE 1: BUILD GUIDATA IA -->
+  <div class="modal-backdrop" id="guided-modal" role="dialog" aria-modal="true" aria-labelledby="guided-modal-title">
+    <div class="modal-box">
       <div class="modal-header">
-        <h2 id="save-modal-title">💾 Salva configurazione</h2>
-        <button class="btn-secondary" id="btn-close-save-modal" type="button">✕</button>
+        <h3 id="guided-modal-title">🤖 Build Guidata IA</h3>
+        <button type="button" class="btn-secondary" data-close-modal="guided-modal">✕ Chiudi</button>
       </div>
       <div class="modal-body">
-        <div class="field">
-          <label for="save-build-name-input">Nome configurazione</label>
-          <input type="text" id="save-build-name-input" placeholder="Es. PC Gaming 1440p, Il mio PC AM4, PC Ufficio..." />
+        <!-- VISTA INPUT -->
+        <div id="guided-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Scegli budget, risoluzione e preferenze per generare una build equilibrata e compatibile.</p>
+          <form id="form-guided" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="guided-budget">Budget Massimo (€)</label>
+                <input type="number" id="guided-budget" value="1200" min="300" max="10000" step="50" required />
+              </div>
+              <div class="field">
+                <label for="guided-goal">Obiettivo / Risoluzione</label>
+                <select id="guided-goal">
+                  <option value="1080p Fluidità e alto framerate">1080p Fluidità</option>
+                  <option value="1440p Alto dettaglio e longevità" selected>1440p Alto dettaglio</option>
+                  <option value="4K Gaming e massimo dettaglio">4K Gaming</option>
+                  <option value="Simulatori PC, gestionali e multitasking">Simulatori & Gestionali</option>
+                  <option value="Ufficio, studio e produttività silenziosa">Ufficio & Produttività</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="guided-prefs">Preferenze o giochi di riferimento</label>
+                <input type="text" id="guided-prefs" value="Build equilibrata, silenziosa, piattaforma aggiornata" />
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-generate-build" type="submit">⚡ Genera Build (1 Token)</button>
+          </form>
+          <div id="status-guided" class="status-box"></div>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-secondary" id="btn-cancel-save-build" type="button">Annulla</button>
-        <button class="btn-primary" id="btn-confirm-save-build" type="button">✅ Salva in Le Mie Build</button>
+
+        <!-- VISTA RISULTATO -->
+        <div id="guided-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="option-top" style="align-items:center;">
+            <strong id="guided-title-display" style="font-size:15px;">Build PC Consigliata</strong>
+            <button type="button" class="btn-secondary" id="btn-clear-guided">🧹 Nuova build</button>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-mini">
+              <div class="summary-mini-lbl">Totale Stimato</div>
+              <div class="summary-mini-val" id="guided-total">0,00 €</div>
+              <div id="guided-budget-badge" style="margin-top:3px;"></div>
+            </div>
+            <div class="summary-mini">
+              <div class="summary-mini-lbl">Compatibilità & PSU</div>
+              <div id="guided-compat" class="option-meta" style="color:var(--text); margin-top:2px;">—</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="chip-btn save-note" id="btn-save-guided">💾 Salva</button>
+            <button type="button" class="btn-build" id="btn-transfer-to-manual">🛠️ Modifica in Manuale</button>
+            <button type="button" class="btn-amazon" id="btn-amazon-guided">🛒 Checklist Amazon</button>
+            <button type="button" class="chip-btn" id="btn-copy-guided">📋 Copia</button>
+            <button type="button" class="chip-btn wa" id="btn-wa-guided">💬 WhatsApp</button>
+          </div>
+
+          <div id="guided-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODALE DETTAGLIO COMPONENTE -->
-  <div class="modal-backdrop" id="comp-detail-modal" role="dialog" aria-modal="true" aria-labelledby="comp-detail-title">
+  <!-- MODALE 2: BUILD MANUALE (WIZARD 9 STEP) -->
+  <div class="modal-backdrop" id="manual-modal" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 id="manual-modal-title">🛠️ Build Manuale (9 Step)</h3>
+        <button type="button" class="btn-secondary" data-close-modal="manual-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="manual-bar">
+          <div>
+            <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; color:var(--muted);">Totale Manuale</div>
+            <div id="manual-total" style="font-size:19px; font-weight:800; color:var(--primary);">0,00 €</div>
+            <div class="btn-row" style="margin-top:4px;">
+              <span class="badge badge-plat" id="platform-socket-badge">Socket: —</span>
+              <span class="badge badge-cat" id="platform-ram-badge">RAM: —</span>
+              <span id="manual-progress" class="option-meta" style="font-weight:700;">0 / 8 base</span>
+              <span id="manual-budget-status"></span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <label for="manual-budget" style="font-size:11.5px; font-weight:700; color:var(--muted);">Budget €</label>
+            <input type="number" id="manual-budget" class="budget-inline-input" value="1200" min="200" step="50" />
+            <button type="button" class="chip-btn save-note" id="btn-save-manual">💾 Salva</button>
+            <button type="button" class="chip-btn danger" id="btn-reset-manual">↻ Azzera</button>
+          </div>
+        </div>
+
+        <div class="wizard-list" id="wizard-list"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="btn-copy-manual">📋 Copia</button>
+          <button type="button" class="chip-btn wa" id="btn-wa-manual">💬 WhatsApp</button>
+        </div>
+        <button type="button" class="btn-amazon" id="btn-amazon-manual">🛒 Riepilogo & Checklist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: UPGRADE PC -->
+  <div class="modal-backdrop" id="upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="upgrade-modal-title">🔧 Upgrade PC</h3>
+        <button type="button" class="btn-secondary" data-close-modal="upgrade-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <!-- VISTA INPUT -->
+        <div id="upgrade-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro">Descrivi i componenti del tuo PC attuale e cosa vuoi migliorare (es. GPU, SSD, RAM).</p>
+          <form id="form-upgrade" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="field">
+              <div class="option-top" style="align-items:center;">
+                <label for="upgrade-current-pc" style="margin:0;">Componenti attuali del tuo PC</label>
+                <button type="button" class="chip-btn" id="btn-import-pc-to-upgrade" style="display:none; padding:4px 9px; font-size:11.5px;">📥 Importa da build attiva</button>
+              </div>
+              <input type="text" id="upgrade-current-pc" placeholder="Es. Ryzen 5 3600, B450 AM4, 16GB DDR4, GTX 1060, PSU 650W..." />
+            </div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="upgrade-request">Cosa vuoi migliorare o cambiare?</label>
+                <textarea id="upgrade-request" placeholder="Es. Voglio giocare in 1440p cambiando scheda video e aggiungendo SSD NVMe 2TB..."></textarea>
+              </div>
+              <div class="field full">
+                <label for="upgrade-budget">Budget massimo (€)</label>
+                <input type="number" id="upgrade-budget" value="450" min="30" max="5000" step="20" />
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-generate-upgrade" type="submit">🔧 Consiglia Upgrade (1 Token)</button>
+          </form>
+          <div id="status-upgrade" class="status-box"></div>
+        </div>
+
+        <!-- VISTA RISULTATO -->
+        <div id="upgrade-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="option-top" style="align-items:center;">
+            <strong id="upgrade-title-display" style="font-size:15px;">Upgrade Consigliato</strong>
+            <button type="button" class="btn-secondary" id="btn-clear-upgrade">🧹 Nuova richiesta</button>
+          </div>
+
+          <div class="advice-box" id="upgrade-advice-box"></div>
+
+          <div class="summary-strip" id="upgrade-summary">
+            <div class="summary-mini">
+              <div class="summary-mini-lbl">Totale Stimato</div>
+              <div class="summary-mini-val" id="upgrade-total">0,00 €</div>
+            </div>
+            <div class="summary-mini">
+              <div class="summary-mini-lbl">Controlli & Compatibilità</div>
+              <div id="upgrade-compat" class="option-meta" style="color:var(--text); margin-top:2px;">—</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="chip-btn save-note" id="btn-save-upgrade">💾 Salva</button>
+            <button type="button" class="btn-amazon" id="btn-amazon-upgrade">🛒 Checklist Amazon</button>
+            <button type="button" class="chip-btn" id="btn-copy-upgrade">📋 Copia</button>
+            <button type="button" class="chip-btn wa" id="btn-wa-upgrade">💬 WhatsApp</button>
+          </div>
+
+          <div id="upgrade-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: BUILD SALVATE -->
+  <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="saved-modal-title">💻 Build Salvate</h3>
+        <button type="button" class="btn-secondary" data-close-modal="saved-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Le tue configurazioni salvate in Cloud: caricale quando vuoi a 0 token.</p>
+        <div id="saved-builds-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE TOP-LAYER: DETTAGLIO COMPONENTE -->
+  <div class="modal-backdrop top-layer" id="comp-detail-modal" role="dialog" aria-modal="true" aria-labelledby="comp-detail-title">
     <div class="modal-box compact">
       <div class="modal-header">
         <div>
-          <span class="badge badge-cat" id="comp-detail-cat" style="margin-bottom:4px;">Componente</span>
-          <h2 id="comp-detail-title">Modello</h2>
+          <span class="badge badge-cat" id="comp-detail-cat" style="margin-bottom:3px;">Componente</span>
+          <h3 id="comp-detail-title">Modello</h3>
         </div>
-        <button class="btn-secondary" id="btn-close-comp-detail" type="button">✕</button>
+        <button type="button" class="btn-secondary" data-close-modal="comp-detail-modal">✕</button>
       </div>
       <div class="modal-body">
         <div style="font-size:18px; font-weight:800; color:var(--primary);" id="comp-detail-price">0,00 €</div>
         <div>
-          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:3px;">Specifiche</div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted);">Specifiche</div>
           <div style="font-size:13.5px; line-height:1.45;" id="comp-detail-spec">—</div>
         </div>
         <div>
-          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:3px;">Motivo della scelta</div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--muted);">Motivo della scelta</div>
           <div style="font-size:13.5px; line-height:1.5;" id="comp-detail-reason">—</div>
         </div>
       </div>
       <div class="modal-footer">
-        <div class="modal-footer-actions" id="comp-detail-links"></div>
-        <button class="btn-secondary" id="btn-close-comp-detail-footer" type="button">Chiudi</button>
+        <div class="btn-row" id="comp-detail-links"></div>
+        <button type="button" class="btn-secondary" data-close-modal="comp-detail-modal">Chiudi</button>
       </div>
     </div>
   </div>
 
-  <!-- FINESTRA RIEPILOGO CON CHECKLIST -->
-  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+  <!-- MODALE TOP-LAYER: SALVA CONFIGURAZIONE -->
+  <div class="modal-backdrop top-layer" id="save-build-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="save-modal-title">💾 Salva configurazione</h3>
+        <button type="button" class="btn-secondary" data-close-modal="save-build-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="save-build-name-input">Nome configurazione</label>
+          <input type="text" id="save-build-name-input" placeholder="Es. PC Gaming 1440p, Il mio PC AM4..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="save-build-modal">Annulla</button>
+        <button type="button" class="btn-primary" style="width:auto;" id="btn-confirm-save-build">✅ Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE TOP-LAYER: RIEPILOGO & CHECKLIST AMAZON (COMPATIBILE CON quota.js WhatsApp) -->
+  <div class="modal-backdrop top-layer" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="summary-modal-title">📋 Riepilogo Build & Checklist Amazon</h2>
-        <button class="btn-secondary" id="btn-close-summary" type="button">✕ Chiudi</button>
+        <h3 id="summary-modal-title">📋 Riepilogo Build & Checklist Amazon</h3>
+        <button type="button" class="btn-secondary" data-close-modal="summary-modal">✕ Chiudi</button>
       </div>
       <div class="modal-subbar">
-        <span id="summary-checklist-counter">Spunta ogni componente man mano che lo aggiungi al carrello su Amazon (0 / 0)</span>
-        <button class="btn-store" id="btn-clear-checks" type="button">↺ Azzera spunte</button>
+        <span id="summary-checklist-counter">Spunta i componenti aggiunti su Amazon (0 / 0)</span>
+        <button type="button" class="chip-btn" id="btn-clear-checks">↺ Azzera spunte</button>
       </div>
       <div class="modal-body" id="summary-modal-body"></div>
       <div class="modal-footer">
         <div>
-          <span style="font-size:12.5px; color:var(--muted); font-weight:700;">TOTALE: </span>
-          <span id="summary-modal-total" style="font-size:19px; font-weight:800; color:var(--primary);">0,00 €</span>
+          <span style="font-size:12px; color:var(--muted); font-weight:700;">TOTALE: </span>
+          <span id="summary-modal-total" style="font-size:18px; font-weight:800; color:var(--primary);">0,00 €</span>
         </div>
-        <div class="modal-footer-actions">
-          <button class="btn-amazon" id="btn-open-next-amazon" type="button">🛒 Prossimo Amazon</button>
-          <button class="btn-build" id="btn-copy-from-modal" type="button">📋 Copia lista</button>
-          <button class="btn-secondary" id="btn-close-summary-footer" type="button">Chiudi</button>
+        <div class="btn-row">
+          <button type="button" class="btn-amazon" id="btn-open-next-amazon">🛒 Prossimo Amazon</button>
+          <button type="button" class="btn-build" id="btn-copy-from-modal">📋 Copia</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- MODALE TOP-LAYER: CONFERMA PULIZIA -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3>🧹 Nuova configurazione</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Vuoi ripulire i risultati attuali? Le configurazioni già salvate in <strong>Build Salvate</strong> restano intatte.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script src="catalogo.js"></script>
+  <script src="quota.js"></script>
+  <script src="tutorial.js"></script>
   <script>
     const APP_CONFIG = {
       themeStorageKey: "creabuild_theme_mode",
@@ -1237,11 +1292,7 @@
       savedBuildsKey: "ciavia_saved_builds_v1",
       guidedCacheKey: "ciavia_build_guided_cache_v1",
       upgradeCacheKey: "ciavia_build_upgrade_cache_v1",
-      guidedDefaults: {
-        budget: 1200,
-        goal: "1440p Alto dettaglio e longevità",
-        prefs: "Build equilibrata, silenziosa, piattaforma aggiornata"
-      }
+      skipClearWarnKey: "ciavia_build_skip_clear_warn_v1"
     };
 
     const SAFE_CATALOG = window.HARDWARE_CATALOG || {};
@@ -1257,30 +1308,113 @@
     ];
 
     const WIZARD_STEPS = [
-      { key: "CPU", title: "Processore (CPU)", placeholder: "Digita es. Ryzen, Intel, 5600, 7800X3D, i5..." },
-      { key: "MOBO", title: "Scheda Madre", placeholder: "Filtra per modello (es. B650, B550, B760, MSI, ASUS)..." },
-      { key: "RAM", title: "Memoria RAM", placeholder: "Filtra per capacità o brand (es. 32GB, Corsair, 6000MHz)..." },
-      { key: "GPU", title: "Scheda Video (GPU)", placeholder: "Digita es. RTX 4070, RX 7800 XT, RTX 5070..." },
-      { key: "SSD", title: "Archiviazione (SSD NVMe)", placeholder: "Digita es. 1TB, 2TB, Samsung, WD..." },
-      { key: "PSU", title: "Alimentatore (PSU)", placeholder: "Digita es. 650W, 750W, 850W, Corsair..." },
-      { key: "CASE", title: "Case PC", placeholder: "Digita es. NZXT, Corsair, Mesh, Lian Li..." },
-      { key: "COOLER", title: "Dissipatore CPU", placeholder: "Digita es. Thermalright, Arctic, Aria, Liquido..." },
-      { key: "EXTRA", title: "Periferiche & Extra (Facoltativo)", placeholder: "Es. Monitor 1440p, pasta termica, ventole, tastiera, UPS...", optional: true }
+      { key: "CPU", title: "Processore (CPU)", placeholder: "Es. Ryzen, Intel, 5600, 7800X3D, i5..." },
+      { key: "MOBO", title: "Scheda Madre", placeholder: "Es. B650, B550, B760, MSI, ASUS..." },
+      { key: "RAM", title: "Memoria RAM", placeholder: "Es. 32GB, Corsair, 6000MHz..." },
+      { key: "GPU", title: "Scheda Video (GPU)", placeholder: "Es. RTX 4070, RX 7800 XT, RTX 5070..." },
+      { key: "SSD", title: "Archiviazione (SSD NVMe)", placeholder: "Es. 1TB, 2TB, Samsung, WD..." },
+      { key: "PSU", title: "Alimentatore (PSU)", placeholder: "Es. 650W, 750W, 850W, Corsair..." },
+      { key: "CASE", title: "Case PC", placeholder: "Es. NZXT, Corsair, Mesh, Lian Li..." },
+      { key: "COOLER", title: "Dissipatore CPU", placeholder: "Es. Thermalright, Arctic, Aria, Liquido..." },
+      { key: "EXTRA", title: "Periferiche & Extra (Facoltativo)", placeholder: "Es. Monitor 1440p, pasta termica, ventole, UPS...", optional: true }
     ];
 
-    const datetimeEl = document.getElementById("live-datetime");
-    const noticeBox = document.getElementById("notice-box");
-    const themeBtn = document.getElementById("btn-theme");
+    // --- HELPERS ---
+    function formatEuro(num) {
+      return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    async function copyText(text, okMsg) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg || "✅ Copiato negli appunti!");
+      } catch {
+        showToast("⚠️ Copia non riuscita");
+      }
+    }
+
+    function openWhatsApp(text) {
+      if (!text) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const topOpen = document.querySelector(".modal-backdrop.top-layer.open");
+        if (topOpen) { closeModal(topOpen.id); return; }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
+    });
+
+    // --- TEMA & DATA/ORA ---
+    const btnTheme = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
+    const datetimeEl = document.getElementById("live-datetime");
 
     function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      localStorage.setItem(APP_CONFIG.themeStorageKey, isDark ? "dark" : "light");
+      const dark = mode === "dark";
+      document.body.classList.toggle("dark-theme", dark);
+      if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = dark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(APP_CONFIG.themeStorageKey, dark ? "dark" : "light");
     }
+    btnTheme.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
     applyTheme(localStorage.getItem(APP_CONFIG.themeStorageKey) || "light");
 
     function updateDateTime() {
@@ -1293,32 +1427,27 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
-    function showNotice(text) {
-      if (!noticeBox) return;
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-      clearTimeout(window.__buildNoticeTimer);
-      window.__buildNoticeTimer = setTimeout(() => { noticeBox.style.display = "none"; }, 3500);
+    // --- CONFERMA PULIZIA ---
+    let pendingClearCallback = null;
+    function requestClearAction(onConfirm) {
+      if (localStorage.getItem(APP_CONFIG.skipClearWarnKey) === "1") {
+        onConfirm();
+        return;
+      }
+      pendingClearCallback = onConfirm;
+      document.getElementById("chk-skip-clear-warn").checked = false;
+      openModal("confirm-clear-modal");
     }
 
-    themeBtn?.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(APP_CONFIG.skipClearWarnKey, "1"); } catch {}
+      }
+      const fn = pendingClearCallback;
+      pendingClearCallback = null;
+      closeModal("confirm-clear-modal");
+      if (typeof fn === "function") fn();
     });
-
-    function formatEuro(num) {
-      return Number(num || 0).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&" + "amp;")
-        .replace(/</g, "&" + "lt;")
-        .replace(/>/g, "&" + "gt;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/"/g, "&" + "quot;");
-    }
 
     // --- MATCHING CATALOGO & AMAZON ---
     const MATCH_STOP_WORDS = new Set([
@@ -1392,11 +1521,11 @@
       if (!clean) return "";
       const q = encodeURIComponent(clean);
       const amz = buildAmazonProductUrl(clean, explicitAsin);
-      const amzClass = amz.isDirect ? "btn-store amazon-direct" : "btn-store";
+      const amzClass = amz.isDirect ? "chip-btn amazon-direct" : "chip-btn";
       const amzLabel = amz.isDirect ? "🛒 Amazon" : "🛒 Cerca Amazon";
       return (
-        '<a class="' + amzClass + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + amzLabel + '</a>' +
-        '<a class="btn-store" href="https://www.trovaprezzi.it/prezzo_' + q + '.aspx" target="_blank" rel="noopener noreferrer">🏷️ Trovaprezzi</a>'
+        `<a class="${amzClass}" href="${amz.url}" target="_blank" rel="noopener noreferrer">${amzLabel}</a>` +
+        `<a class="chip-btn" href="https://www.trovaprezzi.it/prezzo_${q}.aspx" target="_blank" rel="noopener noreferrer">🏷️ Trovaprezzi</a>`
       );
     }
 
@@ -1413,8 +1542,58 @@
       return "EXTRA";
     }
 
-    // --- MODALE DETTAGLIO COMPONENTE ---
-    const compDetailModal = document.getElementById("comp-detail-modal");
+    // --- STATO GLOBALE ---
+    let guidedComponents = [];
+    let guidedTitle = "";
+    let guidedCompat = "";
+
+    let activeStepIndex = 0;
+    let selectedBuild = {};
+    let draftInputs = {};
+
+    let upgradeComponents = [];
+    let upgradeTitle = "";
+    let upgradeAdvice = "";
+    let upgradeCompat = "";
+
+    let savedBuildsState = { builds: [], activeId: null };
+    let activeSummaryMode = "guided";
+    let saveTargetMode = "guided";
+    let checkedItemsMap = {};
+    let currentSummaryQueue = [];
+
+    function syncDashboardBadges() {
+      const bGuided = document.getElementById("badge-guided");
+      if (guidedComponents.length) {
+        bGuided.textContent = "Apri build";
+        bGuided.className = "square-tag has-items";
+      } else {
+        bGuided.textContent = "1 token";
+        bGuided.className = "square-tag";
+      }
+
+      const coreSteps = WIZARD_STEPS.filter(s => !s.optional);
+      const chosenCore = coreSteps.filter(s => selectedBuild[s.key]).length;
+      const bManual = document.getElementById("badge-manual");
+      bManual.textContent = chosenCore > 0 ? `${chosenCore}/8 base` : "0 token";
+      bManual.className = "square-tag free";
+
+      const bUpgrade = document.getElementById("badge-upgrade");
+      if (upgradeComponents.length || upgradeAdvice) {
+        bUpgrade.textContent = "Apri consigli";
+        bUpgrade.className = "square-tag has-items";
+      } else {
+        bUpgrade.textContent = "1 token";
+        bUpgrade.className = "square-tag purple";
+      }
+
+      const sCount = savedBuildsState.builds.length;
+      const bSaved = document.getElementById("badge-saved");
+      bSaved.textContent = sCount === 1 ? "1 salvata" : `${sCount} salvate`;
+      bSaved.className = "square-tag" + (sCount > 0 ? " amber" : "");
+    }
+
+    // --- DETTAGLIO COMPONENTE ---
     function openCompDetailModal(c) {
       document.getElementById("comp-detail-cat").textContent = c.categoria || "Componente";
       document.getElementById("comp-detail-title").textContent = c.modello || "N/D";
@@ -1422,92 +1601,51 @@
       document.getElementById("comp-detail-spec").textContent = c.specifiche || "Nessuna specifica aggiuntiva.";
       document.getElementById("comp-detail-reason").textContent = c.motivo || "Scelta bilanciata per la configurazione.";
       document.getElementById("comp-detail-links").innerHTML = buildHardwareLinks(c.modello, c.asin || "");
-      compDetailModal.classList.add("open");
+      openModal("comp-detail-modal");
     }
-    document.getElementById("btn-close-comp-detail").addEventListener("click", () => compDetailModal.classList.remove("open"));
-    document.getElementById("btn-close-comp-detail-footer").addEventListener("click", () => compDetailModal.classList.remove("open"));
-    compDetailModal.addEventListener("click", (e) => { if (e.target === compDetailModal) compDetailModal.classList.remove("open"); });
 
-    function renderComponentsGrid(containerEl, list, emptyMsg) {
+    function renderComponentsList(containerEl, list) {
       containerEl.innerHTML = "";
       if (!list.length) {
-        containerEl.innerHTML = '<div class="empty-state">' + emptyMsg + '</div>';
+        containerEl.innerHTML = '<div class="empty-state">Nessun componente presente.</div>';
         return;
       }
       list.forEach(c => {
         const card = document.createElement("article");
-        card.className = "comp-card";
-        card.innerHTML =
-          '<div style="display:flex; flex-direction:column; gap:7px;">' +
-            '<div class="comp-card-head">' +
-              '<span class="badge badge-cat">' + escapeHtml(c.categoria || "Componente") + '</span>' +
-              '<span class="comp-price">' + escapeHtml(c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</span>' +
-            '</div>' +
-            '<h3 class="comp-name">' + escapeHtml(c.modello || "N/D") + '</h3>' +
-            '<div class="comp-spec">' + escapeHtml(c.specifiche || c.motivo || "—") + '</div>' +
-          '</div>' +
-          '<div class="comp-card-actions">' +
-            '<button type="button" class="btn-store" data-detail="1">ℹ️ Dettagli</button>' +
-            buildHardwareLinks(c.modello, c.asin || "") +
-          '</div>';
-        card.querySelector('[data-detail="1"]').addEventListener("click", () => openCompDetailModal(c));
+        card.className = "option-card clickable";
+        card.innerHTML = `
+          <div class="option-top">
+            <div>
+              <span class="badge badge-cat">${escapeHtml(c.categoria || "Componente")}</span>
+              <div style="font-size:14px; font-weight:800; margin-top:4px;">${escapeHtml(c.modello || "N/D")}</div>
+            </div>
+            <strong style="font-size:14.5px; color:var(--primary); white-space:nowrap;">${escapeHtml(c.prezzo_testo || formatEuro(c.prezzo_numero))}</strong>
+          </div>
+          ${c.specifiche ? `<div class="option-meta">${escapeHtml(c.specifiche)}</div>` : ""}
+          <div class="btn-row" style="margin-top:2px;">
+            <button type="button" class="chip-btn" data-detail="1">ℹ️ Dettagli</button>
+            ${buildHardwareLinks(c.modello, c.asin || "")}
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          openCompDetailModal(c);
+        });
         containerEl.appendChild(card);
       });
     }
 
-    // --- STATO GLOBALE & 4 TAB ---
-    let activeMode = "guided"; // guided | manual | upgrade | saved
-    let lastWorkMode = "guided";
-
-    const tabsMap = {
-      guided: { tab: document.getElementById("tab-guided"), sec: document.getElementById("section-guided") },
-      manual: { tab: document.getElementById("tab-manual"), sec: document.getElementById("section-manual") },
-      upgrade: { tab: document.getElementById("tab-upgrade"), sec: document.getElementById("section-upgrade") },
-      saved: { tab: document.getElementById("tab-saved"), sec: document.getElementById("section-saved") }
-    };
-
-    function switchMode(mode) {
-      activeMode = tabsMap[mode] ? mode : "guided";
-      if (activeMode !== "saved") lastWorkMode = activeMode;
-      Object.keys(tabsMap).forEach(k => {
-        const isOn = k === activeMode;
-        tabsMap[k].tab.classList.toggle("active", isOn);
-        tabsMap[k].tab.setAttribute("aria-selected", String(isOn));
-        tabsMap[k].sec.classList.toggle("active", isOn);
-      });
-      if (activeMode === "saved") renderSavedBuilds();
-      syncImportToUpgradeButton();
-    }
-
-    Object.keys(tabsMap).forEach(k => {
-      tabsMap[k].tab.addEventListener("click", () => switchMode(k));
-    });
-
-    // --- TAB 1: BUILD GUIDATA ---
-    let guidedComponents = [];
-    let guidedTitle = "";
-    let guidedCompat = "";
+    // =========================================================
+    // MODALE 1: BUILD GUIDATA IA
+    // =========================================================
     const guidedBudgetInput = document.getElementById("guided-budget");
     const guidedGoalSelect = document.getElementById("guided-goal");
     const guidedPrefsInput = document.getElementById("guided-prefs");
-    const btnGenerateBuild = document.getElementById("btn-generate-build");
-    const guidedGrid = document.getElementById("guided-grid");
-    const guidedSummary = document.getElementById("guided-summary");
-    const guidedBottomBar = document.getElementById("guided-bottom-bar");
-    const guidedFormStrip = document.getElementById("guided-form-strip");
-    const guidedStripText = document.getElementById("guided-strip-text");
-    const guidedFormBody = document.getElementById("guided-form-body");
 
-    function setGuidedFormCollapsed(collapsed) {
-      if (!guidedComponents.length) collapsed = false;
-      guidedFormBody.classList.toggle("collapsed", collapsed);
-      guidedFormStrip.classList.toggle("visible", collapsed);
-      if (collapsed) {
-        const goalShort = (guidedGoalSelect.options[guidedGoalSelect.selectedIndex]?.text || guidedGoalSelect.value || "").trim();
-        guidedStripText.textContent = "🎯 " + goalShort + " • Budget " + formatEuro(Number(guidedBudgetInput.value) || 0);
-      }
+    function showGuidedView(view) {
+      document.getElementById("guided-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("guided-result-view").style.display = view === "result" ? "flex" : "none";
     }
-    document.getElementById("btn-expand-guided-form").addEventListener("click", () => setGuidedFormCollapsed(false));
 
     function saveGuidedCache() {
       try {
@@ -1522,49 +1660,72 @@
       } catch {}
     }
 
-    function renderGuidedBuild() {
-      if (!guidedComponents.length) {
-        guidedSummary.style.display = "none";
-        guidedBottomBar.style.display = "none";
-        setGuidedFormCollapsed(false);
-        renderComponentsGrid(guidedGrid, [], "Imposta budget e preferenze qui sopra e clicca su <strong>Genera Build (1 Token)</strong>.");
-        return;
-      }
+    function buildGuidedText() {
+      const total = guidedComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
+      return [
+        `🛠️ *${guidedTitle || "Build PC"}*`,
+        ...guidedComponents.map(c => `• *${c.categoria}:* ${c.modello} (${c.prezzo_testo || formatEuro(c.prezzo_numero)})`),
+        `\n*Totale stimato:* ${formatEuro(total)}`,
+        "_Creato con CiavIA_"
+      ].join("\n");
+    }
+
+    function renderGuidedResult() {
       const budget = Number(guidedBudgetInput.value) || 0;
       const total = guidedComponents.reduce((acc, item) => acc + (Number(item.prezzo_numero) || 0), 0);
       const diff = budget - total;
 
-      guidedSummary.style.display = "grid";
-      guidedBottomBar.style.display = "flex";
+      document.getElementById("guided-title-display").textContent = guidedTitle || "Build PC Consigliata";
       document.getElementById("guided-total").textContent = formatEuro(total);
-      document.getElementById("guided-title-display").textContent = guidedTitle;
       document.getElementById("guided-compat").textContent = guidedCompat || "Verifica socket e wattaggio.";
-      document.getElementById("guided-budget-diff").textContent = diff >= 0 ? ("-" + formatEuro(diff)) : ("+" + formatEuro(Math.abs(diff)));
       document.getElementById("guided-budget-badge").innerHTML = diff >= 0
-        ? '<span class="badge badge-ok">Dentro il budget di ' + formatEuro(budget) + '</span>'
-        : '<span class="badge badge-warn">Sopra il budget di ' + formatEuro(budget) + '</span>';
+        ? `<span class="badge badge-ok">Entro budget (-${formatEuro(diff)})</span>`
+        : `<span class="badge badge-warn">+${formatEuro(Math.abs(diff))} sopra budget</span>`;
 
-      renderComponentsGrid(guidedGrid, guidedComponents, "");
-      syncImportToUpgradeButton();
+      renderComponentsList(document.getElementById("guided-list"), guidedComponents);
+      syncDashboardBadges();
     }
 
-    btnGenerateBuild.addEventListener("click", async () => {
-      if (window.CreaBuildQuota) {
-        const status = window.CreaBuildQuota.getStatus();
-        if (status.remaining <= 0) {
-          guidedGrid.innerHTML = '<div class="empty-state" style="color:var(--danger-text);">Hai esaurito i ' + status.limit + ' token IA di oggi. <a href="login.html">Accedi o passa a Supporter</a> per sbloccarne altri!</div>';
-          return;
-        }
+    document.getElementById("btn-open-guided").addEventListener("click", () => {
+      setStatus("status-guided", "");
+      if (guidedComponents.length) {
+        renderGuidedResult();
+        showGuidedView("result");
+      } else {
+        showGuidedView("input");
+      }
+      openModal("guided-modal");
+    });
+
+    document.getElementById("btn-clear-guided").addEventListener("click", () => {
+      requestClearAction(() => {
+        guidedComponents = [];
+        guidedTitle = "";
+        guidedCompat = "";
+        checkedItemsMap = {};
+        try { localStorage.removeItem(APP_CONFIG.guidedCacheKey); } catch {}
+        syncDashboardBadges();
+        showGuidedView("input");
+      });
+    });
+
+    document.getElementById("form-guided").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus("status-guided", "");
+
+      const Q = window.CreaBuildQuota;
+      if (Q && typeof Q.getStatus === "function" && Q.getStatus().remaining <= 0) {
+        setStatus("status-guided", "⚠️ Hai esaurito i token IA di oggi.", true);
+        return;
       }
 
-      btnGenerateBuild.disabled = true;
-      btnGenerateBuild.textContent = "⏳ Generazione...";
-      guidedGrid.innerHTML = '<div class="empty-state">Sto preparando i componenti compatibili con Gemini...</div>';
+      const btn = document.getElementById("btn-generate-build");
+      btn.disabled = true;
 
       try {
-        const res = await fetch(window.CreaBuildQuota.API_BASE + "/build", {
+        const res = await fetch(((Q && Q.API_BASE) || "https://crea-build-server.onrender.com") + "/build", {
           method: "POST",
-          headers: window.CreaBuildQuota.getAuthHeaders(),
+          headers: (Q && typeof Q.getAuthHeaders === "function") ? Q.getAuthHeaders() : { "Content-Type": "application/json" },
           body: JSON.stringify({
             modalita: "full",
             budget: Number(guidedBudgetInput.value) || 1200,
@@ -1574,65 +1735,40 @@
         });
 
         const data = await res.json().catch(() => ({}));
-        if (window.CreaBuildQuota && data._quota) window.CreaBuildQuota.applyServerQuota(data._quota);
+        if (Q && data._quota && typeof Q.applyServerQuota === "function") Q.applyServerQuota(data._quota);
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato: riprova tra un paio di minuti!";
-          guidedSummary.style.display = "none";
-          guidedBottomBar.style.display = "none";
-          guidedGrid.innerHTML = '<div class="empty-state" style="color:var(--amber-text);font-weight:600;">' + escapeHtml(msg) + '</div>';
+          setStatus("status-guided", data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", true);
           return;
         }
-
-        if (!res.ok) throw new Error(data.errore || "Errore durante la generazione della build. Riprova.");
+        if (!res.ok) throw new Error(data.errore || "Errore durante la generazione della build.");
 
         guidedTitle = data.titolo_build || "Build PC Consigliata";
         guidedCompat = data.compatibilita || "Verifica socket e wattaggio.";
         guidedComponents = Array.isArray(data.componenti) ? data.componenti : [];
         checkedItemsMap = {};
         saveGuidedCache();
-        renderGuidedBuild();
-        setGuidedFormCollapsed(true);
+        renderGuidedResult();
+        showGuidedView("result");
       } catch (err) {
-        guidedSummary.style.display = "none";
-        guidedBottomBar.style.display = "none";
-        guidedGrid.innerHTML = '<div class="empty-state" style="color:var(--danger-text);">Errore: ' + escapeHtml(err.message) + '</div>';
+        setStatus("status-guided", "⚠️ " + err.message, true);
       } finally {
-        btnGenerateBuild.disabled = false;
-        btnGenerateBuild.textContent = "⚡ Genera Build (1 Token)";
+        btn.disabled = false;
       }
     });
 
-    function resetGuidedBuild() {
-      guidedBudgetInput.value = APP_CONFIG.guidedDefaults.budget;
-      guidedGoalSelect.value = APP_CONFIG.guidedDefaults.goal;
-      guidedPrefsInput.value = APP_CONFIG.guidedDefaults.prefs;
-      guidedComponents = [];
-      guidedTitle = "";
-      guidedCompat = "";
-      checkedItemsMap = {};
-      localStorage.removeItem(APP_CONFIG.guidedCacheKey);
-      renderGuidedBuild();
-      syncImportToUpgradeButton();
-    }
-    document.getElementById("btn-reset-guided").addEventListener("click", resetGuidedBuild);
-    document.getElementById("btn-reset-guided-strip").addEventListener("click", resetGuidedBuild);
-
     document.getElementById("btn-copy-guided").addEventListener("click", () => {
-      if (!guidedComponents.length) return showNotice("Genera prima una build guidata.");
-      const total = guidedComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
-      const lines = [
-        "BUILD PC: " + guidedTitle,
-        ...guidedComponents.map(c => "- " + c.categoria + ": " + c.modello + " (" + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + ")"),
-        "TOTALE: " + formatEuro(total)
-      ];
-      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
-      showNotice("📋 Lista build guidata copiata negli appunti!");
+      if (guidedComponents.length) copyText(buildGuidedText().replace(/\*/g, "").replace(/_/g, ""), "📋 Build copiata!");
     });
+    document.getElementById("btn-wa-guided").addEventListener("click", () => {
+      if (guidedComponents.length) openWhatsApp(buildGuidedText());
+    });
+    document.getElementById("btn-save-guided").addEventListener("click", () => openSaveBuildModal("guided"));
+    document.getElementById("btn-amazon-guided").addEventListener("click", () => openSummaryModal("guided"));
 
     // PONTE GUIDATA -> MANUALE (0 TOKEN)
     document.getElementById("btn-transfer-to-manual").addEventListener("click", () => {
-      if (!guidedComponents.length) return showNotice("Genera prima una build guidata.");
+      if (!guidedComponents.length) return;
       selectedBuild = {};
       draftInputs = {};
       guidedComponents.forEach(c => {
@@ -1659,19 +1795,19 @@
           asin: resolveComponentAsin(c.modello, c.asin || (catMatch ? catMatch.asin : ""))
         };
       });
-      manualBudgetInput.value = Number(guidedBudgetInput.value) || 1200;
+      document.getElementById("manual-budget").value = Number(guidedBudgetInput.value) || 1200;
       activeStepIndex = -1;
       checkedItemsMap = {};
       autoPersistManualDraft();
       renderWizard();
-      switchMode("manual");
-      showNotice("🛠️ Build trasferita in Manuale (0 token)! Tocca uno step per modificarlo.");
+      closeModal("guided-modal");
+      openModal("manual-modal");
+      showToast("🛠️ Build trasferita in Manuale (0 token)!");
     });
 
-    // --- TAB 2: WIZARD MANUALE (9 STEP) ---
-    let activeStepIndex = 0;
-    let selectedBuild = {};
-    let draftInputs = {};
+    // =========================================================
+    // MODALE 2: BUILD MANUALE (WIZARD 9 STEP)
+    // =========================================================
     const wizardListEl = document.getElementById("wizard-list");
     const manualBudgetInput = document.getElementById("manual-budget");
 
@@ -1695,6 +1831,15 @@
       return items;
     }
 
+    function autoPersistManualDraft() {
+      try {
+        localStorage.setItem(APP_CONFIG.legacyManualKey, JSON.stringify({
+          budget: Number(manualBudgetInput.value) || 1200,
+          selectedBuild
+        }));
+      } catch {}
+    }
+
     function updateManualSummary() {
       const coreSteps = WIZARD_STEPS.filter(s => !s.optional);
       const chosenCore = coreSteps.filter(s => selectedBuild[s.key]).length;
@@ -1705,14 +1850,7 @@
       }, 0);
 
       document.getElementById("manual-total").textContent = formatEuro(total);
-      document.getElementById("manual-progress").textContent = chosenCore + " / " + coreSteps.length + " base" + (hasExtra ? " + Extra" : "");
-      const bottomStatus = document.getElementById("manual-bottom-status");
-      if (bottomStatus) {
-        bottomStatus.textContent = chosenCore === coreSteps.length
-          ? "🎉 Tutti gli 8 componenti base completati!"
-          : "Scelti " + chosenCore + " / " + coreSteps.length + " componenti base";
-      }
-
+      document.getElementById("manual-progress").textContent = `${chosenCore} / ${coreSteps.length} base${hasExtra ? " + Extra" : ""}`;
       document.getElementById("platform-socket-badge").textContent = "Socket: " + (getActiveSocket() || "—");
       document.getElementById("platform-ram-badge").textContent = "RAM: " + (getActiveRamType() || (selectedBuild.CPU ? selectedBuild.CPU.ram : "") || "—");
 
@@ -1723,59 +1861,65 @@
       } else if (budget > 0) {
         const diff = budget - total;
         statusEl.innerHTML = diff >= 0
-          ? '<span class="badge badge-ok">Restano ' + formatEuro(diff) + '</span>'
-          : '<span class="badge badge-warn">+' + formatEuro(Math.abs(diff)) + ' sopra budget</span>';
+          ? `<span class="badge badge-ok">Restano ${formatEuro(diff)}</span>`
+          : `<span class="badge badge-warn">+${formatEuro(Math.abs(diff))} sopra</span>`;
       }
-      syncImportToUpgradeButton();
+      syncDashboardBadges();
     }
 
     function renderCatalogItemsHtml(key, items, selectedName) {
       if (!items.length) {
-        return '<div style="padding:14px; font-size:13px; color:var(--muted);">Nessun modello trovato nel catalogo. Puoi comunque scrivere e confermare il modello sopra.</div>';
+        return '<div style="padding:12px; font-size:12.5px; color:var(--muted);">Nessun modello nel catalogo. Puoi comunque scrivere e confermare il modello sopra.</div>';
       }
-      return items.map(it => (
-        '<div class="catalog-item ' + (selectedName === it.name ? "selected" : "") + '" ' +
-          'data-key="' + key + '" data-name="' + escapeAttr(it.name) + '" data-price="' + (it.price || 0) + '" ' +
-          'data-socket="' + escapeAttr(it.socket || "") + '" data-ram="' + escapeAttr(it.ram || "") + '" ' +
-          'data-spec="' + escapeAttr(it.spec || "") + '" data-asin="' + escapeAttr(it.asin || "") + '">' +
-          '<div><div class="catalog-item-name">' + escapeHtml(it.name) + '</div>' +
-          '<div class="catalog-item-spec">' + escapeHtml(it.spec || "") + '</div></div>' +
-          '<div class="catalog-item-price">~' + formatEuro(it.price) + '</div>' +
-        '</div>'
-      )).join("");
+      return items.map(it => `
+        <div class="catalog-item ${selectedName === it.name ? "selected" : ""}"
+          data-key="${key}" data-name="${escapeHtml(it.name)}" data-price="${it.price || 0}"
+          data-socket="${escapeHtml(it.socket || "")}" data-ram="${escapeHtml(it.ram || "")}"
+          data-spec="${escapeHtml(it.spec || "")}" data-asin="${escapeHtml(it.asin || "")}">
+          <div>
+            <div class="catalog-item-name">${escapeHtml(it.name)}</div>
+            <div class="catalog-item-spec">${escapeHtml(it.spec || "")}</div>
+          </div>
+          <div class="catalog-item-price">~${formatEuro(it.price)}</div>
+        </div>
+      `).join("");
     }
 
     function renderStepBodyHtml(step, idx, draft, filteredItems) {
       let filterBadge = "";
       if (step.key === "MOBO" && getActiveSocket()) {
-        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-plat">Filtro attivo: solo schede madri ' + escapeHtml(getActiveSocket()) + '</span></div>';
+        filterBadge = `<div><span class="badge badge-plat">Filtro attivo: solo schede madri ${escapeHtml(getActiveSocket())}</span></div>`;
       } else if (step.key === "RAM" && getActiveRamType()) {
-        filterBadge = '<div style="margin-bottom:10px;"><span class="badge badge-cat">Filtro attivo: solo memorie ' + escapeHtml(getActiveRamType()) + '</span></div>';
+        filterBadge = `<div><span class="badge badge-cat">Filtro attivo: solo memorie ${escapeHtml(getActiveRamType())}</span></div>`;
       }
-      const prevBtn = idx > 0 ? '<button class="btn-secondary btn-prev-step" data-idx="' + idx + '" type="button">← Indietro</button>' : "";
-      const confirmLabel = idx < WIZARD_STEPS.length - 1 ? "✅ Conferma & Step " + (idx + 2) : "✅ Completa Build";
+      const prevBtn = idx > 0 ? `<button class="btn-secondary btn-prev-step" data-idx="${idx}" type="button">← Indietro</button>` : "";
+      const confirmLabel = idx < WIZARD_STEPS.length - 1 ? `✅ Conferma & Step ${idx + 2}` : "✅ Completa";
 
-      return (
-        '<div class="step-body">' +
-          filterBadge +
-          '<div class="search-picker-grid">' +
-            '<div class="field"><label>Cerca o scrivi modello ' + escapeHtml(step.title) + '</label>' +
-            '<input type="text" class="wizard-search-input" data-key="' + step.key + '" value="' + escapeAttr(draft.query) + '" placeholder="' + escapeAttr(step.placeholder) + '" /></div>' +
-            '<div class="field"><label>Prezzo (€)</label>' +
-            '<input type="number" class="wizard-price-input" data-key="' + step.key + '" value="' + (draft.price || 0) + '" min="0" step="1" /></div>' +
-          '</div>' +
-          '<div class="catalog-results" id="results-' + step.key + '">' + renderCatalogItemsHtml(step.key, filteredItems, draft.name) + '</div>' +
-          '<div class="step-footer">' +
-            '<div style="display:flex; gap:6px; flex-wrap:wrap;" id="step-store-' + step.key + '">' + buildHardwareLinks(draft.name || draft.query, draft.asin || "") + '</div>' +
-            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-              prevBtn +
-              '<button class="btn-secondary btn-reset-single-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">🗑️ Resetta</button>' +
-              '<button class="btn-secondary btn-skip-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">⏭️ Già in possesso</button>' +
-              '<button class="btn-build btn-confirm-step" data-idx="' + idx + '" data-key="' + step.key + '" type="button">' + confirmLabel + '</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
+      return `
+        <div class="step-body">
+          ${filterBadge}
+          <div class="search-picker-grid">
+            <div class="field">
+              <label>Cerca o scrivi ${escapeHtml(step.title)}</label>
+              <input type="text" class="wizard-search-input" data-key="${step.key}" value="${escapeHtml(draft.query)}" placeholder="${escapeHtml(step.placeholder)}" />
+            </div>
+            <div class="field">
+              <label>Prezzo (€)</label>
+              <input type="number" class="wizard-price-input" data-key="${step.key}" value="${draft.price || 0}" min="0" step="1" />
+            </div>
+          </div>
+          <div class="catalog-results" id="results-${step.key}">${renderCatalogItemsHtml(step.key, filteredItems, draft.name)}</div>
+          <div class="option-top" style="align-items:center;">
+            <div class="btn-row" id="step-store-${step.key}">${buildHardwareLinks(draft.name || draft.query, draft.asin || "")}</div>
+            <div class="btn-row">
+              ${prevBtn}
+              <button class="chip-btn btn-reset-single-step" data-idx="${idx}" data-key="${step.key}" type="button">🗑️</button>
+              <button class="chip-btn btn-skip-step" data-idx="${idx}" data-key="${step.key}" type="button">⏭️ Già ho</button>
+              <button class="btn-build btn-confirm-step" data-idx="${idx}" data-key="${step.key}" type="button">${confirmLabel}</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderWizard() {
@@ -1796,23 +1940,25 @@
         };
         const filteredItems = isActive ? getFilteredItemsForStep(step.key, draft.query) : [];
         const summaryHtml = chosen
-          ? '<div class="step-chosen-summary">' + (chosen.skipped ? '⏭️ Già in possesso (saltato)' : (escapeHtml(chosen.name) + ' • ' + formatEuro(chosen.price))) + '</div>'
-          : '<div style="font-size:12.5px; color:var(--muted);">' + (isLocked ? "Completa prima lo Step 1 (CPU)" : (step.optional ? "Opzionale — monitor, ventole o periferiche" : "Clicca per scegliere")) + '</div>';
-        const storeHtml = (chosen && !chosen.skipped) ? '<div style="display:flex; gap:6px; flex-wrap:wrap;">' + buildHardwareLinks(chosen.name, chosen.asin || "") + '</div>' : "";
+          ? `<div class="step-chosen-summary">${chosen.skipped ? "⏭️ Già in possesso" : `${escapeHtml(chosen.name)} • ${formatEuro(chosen.price)}`}</div>`
+          : `<div class="option-meta">${isLocked ? "Completa prima Step 1 (CPU)" : (step.optional ? "Opzionale" : "Tocca per scegliere")}</div>`;
         const chevron = isLocked ? "🔒" : (isActive ? "▾" : "▸");
 
-        return (
-          '<div class="wizard-step ' + stateClass + '" data-step-idx="' + idx + '">' +
-            '<div class="step-header" data-toggle-idx="' + idx + '" data-locked="' + isLocked + '">' +
-              '<div class="step-header-left">' +
-                '<span class="step-num">' + (isCompleted ? "✓" : (idx + 1)) + '</span>' +
-                '<div><div class="step-title">Step ' + (idx + 1) + ' — ' + step.title + '</div>' + summaryHtml + '</div>' +
-              '</div>' +
-              '<div class="step-header-right">' + storeHtml + '<span class="step-chevron">' + chevron + '</span></div>' +
-            '</div>' +
-            (isActive ? renderStepBodyHtml(step, idx, draft, filteredItems) : "") +
-          '</div>'
-        );
+        return `
+          <div class="wizard-step ${stateClass}" data-step-idx="${idx}">
+            <div class="step-header" data-toggle-idx="${idx}" data-locked="${isLocked}">
+              <div class="step-header-left">
+                <span class="step-num">${isCompleted ? "✓" : (idx + 1)}</span>
+                <div>
+                  <div class="step-title">${idx + 1}. ${step.title}</div>
+                  ${summaryHtml}
+                </div>
+              </div>
+              <span style="color:var(--muted);">${chevron}</span>
+            </div>
+            ${isActive ? renderStepBodyHtml(step, idx, draft, filteredItems) : ""}
+          </div>
+        `;
       }).join("");
       bindWizardEvents();
       updateManualSummary();
@@ -1826,7 +1972,7 @@
     }
 
     function attachCatalogItemClicks() {
-      document.querySelectorAll(".catalog-item").forEach(el => {
+      wizardListEl.querySelectorAll(".catalog-item").forEach(el => {
         el.addEventListener("click", () => {
           const key = el.dataset.key;
           draftInputs[key] = {
@@ -1838,8 +1984,8 @@
             spec: el.dataset.spec || "",
             asin: el.dataset.asin || ""
           };
-          const searchInp = document.querySelector('.wizard-search-input[data-key="' + key + '"]');
-          const priceInp = document.querySelector('.wizard-price-input[data-key="' + key + '"]');
+          const searchInp = wizardListEl.querySelector(`.wizard-search-input[data-key="${key}"]`);
+          const priceInp = wizardListEl.querySelector(`.wizard-price-input[data-key="${key}"]`);
           if (searchInp) searchInp.value = el.dataset.name;
           if (priceInp) priceInp.value = Number(el.dataset.price) || 0;
           updateResultsListOnly(key);
@@ -1856,17 +2002,8 @@
       attachCatalogItemClicks();
     }
 
-    function autoPersistManualDraft() {
-      try {
-        localStorage.setItem(APP_CONFIG.legacyManualKey, JSON.stringify({
-          budget: Number(manualBudgetInput.value) || 1200,
-          selectedBuild
-        }));
-      } catch {}
-    }
-
     function bindWizardEvents() {
-      document.querySelectorAll(".step-header").forEach(hdr => {
+      wizardListEl.querySelectorAll(".step-header").forEach(hdr => {
         hdr.addEventListener("click", (e) => {
           if (e.target.closest("a") || e.target.closest("button") || hdr.dataset.locked === "true") return;
           const idx = Number(hdr.dataset.toggleIdx);
@@ -1875,11 +2012,11 @@
         });
       });
 
-      document.querySelectorAll(".btn-prev-step").forEach(btn => {
+      wizardListEl.querySelectorAll(".btn-prev-step").forEach(btn => {
         btn.addEventListener("click", () => { activeStepIndex = Math.max(0, Number(btn.dataset.idx) - 1); renderWizard(); });
       });
 
-      document.querySelectorAll(".wizard-search-input").forEach(inp => {
+      wizardListEl.querySelectorAll(".wizard-search-input").forEach(inp => {
         inp.addEventListener("input", () => {
           const key = inp.dataset.key;
           draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { query: inp.value, name: inp.value, asin: "" });
@@ -1888,7 +2025,7 @@
         });
       });
 
-      document.querySelectorAll(".wizard-price-input").forEach(inp => {
+      wizardListEl.querySelectorAll(".wizard-price-input").forEach(inp => {
         inp.addEventListener("input", () => {
           const key = inp.dataset.key;
           draftInputs[key] = Object.assign({}, draftInputs[key] || {}, { price: Number(inp.value) || 0 });
@@ -1897,7 +2034,7 @@
 
       attachCatalogItemClicks();
 
-      document.querySelectorAll(".btn-reset-single-step").forEach(btn => {
+      wizardListEl.querySelectorAll(".btn-reset-single-step").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.idx), key = btn.dataset.key;
           delete selectedBuild[key]; delete draftInputs[key];
@@ -1906,7 +2043,7 @@
         });
       });
 
-      document.querySelectorAll(".btn-skip-step").forEach(btn => {
+      wizardListEl.querySelectorAll(".btn-skip-step").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.idx), key = btn.dataset.key;
           selectedBuild[key] = { name: "Già in possesso", price: 0, skipped: true, socket: "", ram: "", spec: "" };
@@ -1915,15 +2052,15 @@
         });
       });
 
-      document.querySelectorAll(".btn-confirm-step").forEach(btn => {
+      wizardListEl.querySelectorAll(".btn-confirm-step").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.idx), key = btn.dataset.key;
-          const searchInp = document.querySelector('.wizard-search-input[data-key="' + key + '"]');
-          const priceInp = document.querySelector('.wizard-price-input[data-key="' + key + '"]');
+          const searchInp = wizardListEl.querySelector(`.wizard-search-input[data-key="${key}"]`);
+          const priceInp = wizardListEl.querySelector(`.wizard-price-input[data-key="${key}"]`);
           const draft = draftInputs[key] || {};
           const finalName = ((searchInp ? searchInp.value : "") || draft.name || "").trim();
           if (!finalName) {
-            showNotice("Seleziona o scrivi un componente per " + WIZARD_STEPS[idx].title + ".");
+            showToast("⚠️ Scegli o scrivi un componente");
             searchInp?.focus();
             return;
           }
@@ -1940,58 +2077,68 @@
             asin: draft.asin || findCatalogAsin(finalName)
           };
           activeStepIndex = idx < WIZARD_STEPS.length - 1 ? idx + 1 : -1;
-          if (activeStepIndex === -1) showNotice("✅ Build manuale completata! Salvala o apri la checklist Amazon.");
+          if (activeStepIndex === -1) showToast("✅ Build manuale completata!");
           autoPersistManualDraft(); renderWizard();
         });
       });
     }
 
-    manualBudgetInput.addEventListener("input", () => { autoPersistManualDraft(); updateManualSummary(); });
-
-    document.getElementById("btn-copy-manual").addEventListener("click", () => {
+    function buildManualText() {
       const rows = WIZARD_STEPS.filter(s => selectedBuild[s.key]).map(s => {
         const it = selectedBuild[s.key];
-        return "- " + s.title + ": " + it.name + (it.skipped ? " (Già in possesso)" : " (" + formatEuro(it.price) + ")");
+        return `• *${s.title}:* ${it.name}${it.skipped ? " (Già in possesso)" : ` (${formatEuro(it.price)})`}`;
       });
-      if (!rows.length) return showNotice("Scegli almeno un componente prima di copiare.");
+      if (!rows.length) return "";
       const total = WIZARD_STEPS.reduce((a, s) => a + (selectedBuild[s.key] && !selectedBuild[s.key].skipped ? (Number(selectedBuild[s.key].price) || 0) : 0), 0);
-      if (navigator.clipboard) navigator.clipboard.writeText("BUILD PC MANUALE\n" + rows.join("\n") + "\nTOTALE: " + formatEuro(total));
-      showNotice("📋 Build manuale copiata negli appunti!");
-    });
+      return `*🛠️ Build PC Manuale*\n${rows.join("\n")}\n\n*Totale stimato:* ${formatEuro(total)}\n_Creato con CiavIA_`;
+    }
 
-    document.getElementById("btn-reset-manual").addEventListener("click", () => {
-      selectedBuild = {}; draftInputs = {}; checkedItemsMap = {}; activeStepIndex = 0;
-      localStorage.removeItem(APP_CONFIG.legacyManualKey);
+    document.getElementById("btn-open-manual").addEventListener("click", () => {
       renderWizard();
-      showNotice("↻ Build manuale azzerata.");
+      openModal("manual-modal");
     });
 
-    // --- TAB 3: UPGRADE ---
-    let upgradeComponents = [];
-    let upgradeTitle = "";
-    let upgradeAdvice = "";
-    let upgradeCompat = "";
+    manualBudgetInput.addEventListener("input", () => { autoPersistManualDraft(); updateManualSummary(); });
+    document.getElementById("btn-save-manual").addEventListener("click", () => openSaveBuildModal("manual"));
+    document.getElementById("btn-amazon-manual").addEventListener("click", () => openSummaryModal("manual"));
+    document.getElementById("btn-copy-manual").addEventListener("click", () => {
+      const t = buildManualText();
+      if (!t) return showToast("⚠️ Scegli almeno un componente");
+      copyText(t.replace(/\*/g, "").replace(/_/g, ""), "📋 Build manuale copiata!");
+    });
+    document.getElementById("btn-wa-manual").addEventListener("click", () => {
+      const t = buildManualText();
+      if (!t) return showToast("⚠️ Scegli almeno un componente");
+      openWhatsApp(t);
+    });
+    document.getElementById("btn-reset-manual").addEventListener("click", () => {
+      if (!window.confirm("Azzerare la build manuale corrente?")) return;
+      selectedBuild = {}; draftInputs = {}; checkedItemsMap = {}; activeStepIndex = 0;
+      try { localStorage.removeItem(APP_CONFIG.legacyManualKey); } catch {}
+      renderWizard();
+      showToast("↻ Build manuale azzerata");
+    });
+
+    // =========================================================
+    // MODALE 3: UPGRADE PC
+    // =========================================================
     const upgradeCurrentPcInput = document.getElementById("upgrade-current-pc");
     const upgradeRequestInput = document.getElementById("upgrade-request");
     const upgradeBudgetInput = document.getElementById("upgrade-budget");
-    const btnGenerateUpgrade = document.getElementById("btn-generate-upgrade");
-    const upgradeGrid = document.getElementById("upgrade-grid");
-    const upgradeSummary = document.getElementById("upgrade-summary");
-    const upgradeAdviceBox = document.getElementById("upgrade-advice-box");
-    const upgradeAdviceText = document.getElementById("upgrade-advice-text");
-    const upgradeBottomBar = document.getElementById("upgrade-bottom-bar");
-    const upgradeFormStrip = document.getElementById("upgrade-form-strip");
-    const upgradeStripText = document.getElementById("upgrade-strip-text");
-    const upgradeFormBody = document.getElementById("upgrade-form-body");
     const btnImportPcToUpgrade = document.getElementById("btn-import-pc-to-upgrade");
 
-    function setUpgradeFormCollapsed(collapsed) {
-      if (!upgradeComponents.length && !upgradeAdvice) collapsed = false;
-      upgradeFormBody.classList.toggle("collapsed", collapsed);
-      upgradeFormStrip.classList.toggle("visible", collapsed);
-      if (collapsed) upgradeStripText.textContent = "🔧 " + (upgradeTitle || "Upgrade") + " • Budget " + formatEuro(Number(upgradeBudgetInput.value) || 0);
+    function showUpgradeView(view) {
+      document.getElementById("upgrade-input-view").style.display = view === "input" ? "flex" : "none";
+      document.getElementById("upgrade-result-view").style.display = view === "result" ? "flex" : "none";
     }
-    document.getElementById("btn-expand-upgrade-form").addEventListener("click", () => setUpgradeFormCollapsed(false));
+
+    function getCompactPcSummaryForUpgrade() {
+      const manualParts = WIZARD_STEPS.filter(s => !s.optional && selectedBuild[s.key] && !selectedBuild[s.key].skipped)
+        .map(s => s.key + ": " + selectedBuild[s.key].name);
+      if (manualParts.length) return manualParts.join(", ");
+      if (guidedComponents.length) return guidedComponents.map(c => c.categoria + ": " + c.modello).join(", ");
+      return "";
+    }
 
     function saveUpgradeCache() {
       try {
@@ -2003,138 +2150,133 @@
       } catch {}
     }
 
-    function renderUpgradeResults() {
-      if (!upgradeComponents.length && !upgradeAdvice) {
-        upgradeSummary.style.display = "none";
-        upgradeAdviceBox.style.display = "none";
-        upgradeBottomBar.style.display = "none";
-        setUpgradeFormCollapsed(false);
-        renderComponentsGrid(upgradeGrid, [], "Indica il tuo PC attuale e cosa vuoi migliorare, poi clicca su <strong>Consiglia Upgrade (1 Token)</strong>.");
-        return;
+    function buildUpgradeText() {
+      const total = upgradeComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
+      const lines = [`🔧 *${upgradeTitle || "Upgrade PC"}*`];
+      if (upgradeAdvice) lines.push(`\n${upgradeAdvice}`);
+      if (upgradeComponents.length) {
+        lines.push("");
+        upgradeComponents.forEach(c => lines.push(`• *${c.categoria}:* ${c.modello} (${c.prezzo_testo || formatEuro(c.prezzo_numero)})`));
+        lines.push(`\n*Totale stimato:* ${formatEuro(total)}`);
       }
-      upgradeAdviceBox.style.display = upgradeAdvice ? "block" : "none";
-      if (upgradeAdvice) upgradeAdviceText.textContent = upgradeAdvice;
+      lines.push("_Creato con CiavIA_");
+      return lines.join("\n");
+    }
 
-      if (!upgradeComponents.length) {
-        upgradeSummary.style.display = "none";
-        upgradeBottomBar.style.display = "none";
-        renderComponentsGrid(upgradeGrid, [], "Consulta la valutazione tecnica qui sopra.");
-        return;
+    function renderUpgradeResult() {
+      document.getElementById("upgrade-title-display").textContent = upgradeTitle || "Upgrade Consigliato";
+      const advBox = document.getElementById("upgrade-advice-box");
+      if (upgradeAdvice) {
+        advBox.textContent = "💡 " + upgradeAdvice;
+        advBox.style.display = "block";
+      } else {
+        advBox.style.display = "none";
       }
 
-      const total = upgradeComponents.reduce((acc, item) => acc + (Number(item.prezzo_numero) || 0), 0);
-      upgradeSummary.style.display = "grid";
-      upgradeBottomBar.style.display = "flex";
-      document.getElementById("upgrade-total").textContent = formatEuro(total);
-      document.getElementById("upgrade-title-display").textContent = upgradeTitle;
-      document.getElementById("upgrade-compat").textContent = upgradeCompat || "Verifica compatibilità socket, dimensioni case e alimentatore.";
-      renderComponentsGrid(upgradeGrid, upgradeComponents, "");
+      const sumEl = document.getElementById("upgrade-summary");
+      if (upgradeComponents.length) {
+        const total = upgradeComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
+        sumEl.style.display = "grid";
+        document.getElementById("upgrade-total").textContent = formatEuro(total);
+        document.getElementById("upgrade-compat").textContent = upgradeCompat || "Verifica BIOS, PSU e spazio case.";
+      } else {
+        sumEl.style.display = "none";
+      }
+
+      renderComponentsList(document.getElementById("upgrade-list"), upgradeComponents);
+      syncDashboardBadges();
     }
 
-    function getCompactPcSummaryForUpgrade() {
-      const manualParts = WIZARD_STEPS.filter(s => !s.optional && selectedBuild[s.key] && !selectedBuild[s.key].skipped)
-        .map(s => s.key + ": " + selectedBuild[s.key].name);
-      if (manualParts.length) return manualParts.join(", ");
-      if (guidedComponents.length) return guidedComponents.map(c => c.categoria + ": " + c.modello).join(", ");
-      return "";
-    }
-
-    function syncImportToUpgradeButton() {
-      if (btnImportPcToUpgrade) btnImportPcToUpgrade.style.display = getCompactPcSummaryForUpgrade() ? "inline-flex" : "none";
-    }
+    document.getElementById("btn-open-upgrade").addEventListener("click", () => {
+      setStatus("status-upgrade", "");
+      btnImportPcToUpgrade.style.display = getCompactPcSummaryForUpgrade() ? "inline-flex" : "none";
+      if (upgradeComponents.length || upgradeAdvice) {
+        renderUpgradeResult();
+        showUpgradeView("result");
+      } else {
+        showUpgradeView("input");
+      }
+      openModal("upgrade-modal");
+    });
 
     btnImportPcToUpgrade.addEventListener("click", () => {
       const summary = getCompactPcSummaryForUpgrade();
-      if (!summary) return showNotice("Nessuna build attiva da importare.");
+      if (!summary) return;
       upgradeCurrentPcInput.value = summary;
-      showNotice("📥 Componenti importati! Ora scrivi cosa vuoi migliorare.");
+      showToast("📥 Componenti importati!");
     });
 
-    btnGenerateUpgrade.addEventListener("click", async () => {
+    document.getElementById("btn-clear-upgrade").addEventListener("click", () => {
+      requestClearAction(() => {
+        upgradeComponents = []; upgradeTitle = ""; upgradeAdvice = ""; upgradeCompat = ""; checkedItemsMap = {};
+        try { localStorage.removeItem(APP_CONFIG.upgradeCacheKey); } catch {}
+        syncDashboardBadges();
+        btnImportPcToUpgrade.style.display = getCompactPcSummaryForUpgrade() ? "inline-flex" : "none";
+        showUpgradeView("input");
+      });
+    });
+
+    document.getElementById("form-upgrade").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus("status-upgrade", "");
       const pcAttuale = upgradeCurrentPcInput.value.trim();
       const richiesta = upgradeRequestInput.value.trim();
       if (!pcAttuale && !richiesta) {
-        showNotice("Descrivi almeno il tuo PC attuale oppure cosa vuoi aggiornare.");
-        upgradeCurrentPcInput.focus();
+        setStatus("status-upgrade", "⚠️ Descrivi almeno il tuo PC attuale o cosa vuoi migliorare.", true);
         return;
       }
-      if (window.CreaBuildQuota) {
-        const status = window.CreaBuildQuota.getStatus();
-        if (status.remaining <= 0) {
-          upgradeGrid.innerHTML = '<div class="empty-state" style="color:var(--danger-text);">Hai esaurito i ' + status.limit + ' token IA di oggi. <a href="login.html">Accedi o passa a Supporter</a>!</div>';
-          return;
-        }
+
+      const Q = window.CreaBuildQuota;
+      if (Q && typeof Q.getStatus === "function" && Q.getStatus().remaining <= 0) {
+        setStatus("status-upgrade", "⚠️ Hai esaurito i token IA di oggi.", true);
+        return;
       }
 
-      btnGenerateUpgrade.disabled = true;
-      btnGenerateUpgrade.textContent = "⏳ Analisi...";
-      upgradeGrid.innerHTML = '<div class="empty-state">Sto valutando l\'upgrade più conveniente e compatibile...</div>';
+      const btn = document.getElementById("btn-generate-upgrade");
+      btn.disabled = true;
 
       try {
-        const res = await fetch(window.CreaBuildQuota.API_BASE + "/build", {
+        const res = await fetch(((Q && Q.API_BASE) || "https://crea-build-server.onrender.com") + "/build", {
           method: "POST",
-          headers: window.CreaBuildQuota.getAuthHeaders(),
+          headers: (Q && typeof Q.getAuthHeaders === "function") ? Q.getAuthHeaders() : { "Content-Type": "application/json" },
           body: JSON.stringify({ modalita: "upgrade", pc_attuale: pcAttuale, richiesta, budget: Number(upgradeBudgetInput.value) || 450 })
         });
         const data = await res.json().catch(() => ({}));
-        if (window.CreaBuildQuota && data._quota) window.CreaBuildQuota.applyServerQuota(data._quota);
+        if (Q && data._quota && typeof Q.applyServerQuota === "function") Q.applyServerQuota(data._quota);
 
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          const msg = data.errore || "⏳ Il servizio IA è momentaneamente saturo. Il tuo token NON è stato scalato!";
-          upgradeSummary.style.display = "none"; upgradeAdviceBox.style.display = "none"; upgradeBottomBar.style.display = "none";
-          upgradeGrid.innerHTML = '<div class="empty-state" style="color:var(--amber-text);font-weight:600;">' + escapeHtml(msg) + '</div>';
+          setStatus("status-upgrade", data.errore || "⏳ Servizio IA saturo. Token NON scalato!", true);
           return;
         }
-        if (!res.ok) throw new Error(data.errore || "Errore durante l'elaborazione dell'upgrade.");
+        if (!res.ok) throw new Error(data.errore || "Errore durante l'analisi upgrade.");
 
         upgradeTitle = data.titolo_build || "Upgrade Consigliato";
         upgradeAdvice = String(data.consiglio_tecnico || "").trim();
-        upgradeCompat = data.compatibilita || "Verifica BIOS, wattaggio PSU e spazio nel case.";
+        upgradeCompat = data.compatibilita || "Verifica BIOS, wattaggio PSU e spazio case.";
         upgradeComponents = Array.isArray(data.componenti) ? data.componenti : [];
         checkedItemsMap = {};
         saveUpgradeCache();
-        renderUpgradeResults();
-        setUpgradeFormCollapsed(true);
+        renderUpgradeResult();
+        showUpgradeView("result");
       } catch (err) {
-        upgradeSummary.style.display = "none"; upgradeAdviceBox.style.display = "none"; upgradeBottomBar.style.display = "none";
-        upgradeGrid.innerHTML = '<div class="empty-state" style="color:var(--danger-text);">Errore: ' + escapeHtml(err.message) + '</div>';
+        setStatus("status-upgrade", "⚠️ " + err.message, true);
       } finally {
-        btnGenerateUpgrade.disabled = false;
-        btnGenerateUpgrade.textContent = "🔧 Consiglia Upgrade (1 Token)";
+        btn.disabled = false;
       }
     });
-
-    function resetUpgrade() {
-      upgradeCurrentPcInput.value = ""; upgradeRequestInput.value = "";
-      upgradeComponents = []; upgradeTitle = ""; upgradeAdvice = ""; upgradeCompat = ""; checkedItemsMap = {};
-      localStorage.removeItem(APP_CONFIG.upgradeCacheKey);
-      renderUpgradeResults();
-    }
-    document.getElementById("btn-reset-upgrade").addEventListener("click", resetUpgrade);
-    document.getElementById("btn-reset-upgrade-strip").addEventListener("click", resetUpgrade);
 
     document.getElementById("btn-copy-upgrade").addEventListener("click", () => {
-      if (!upgradeComponents.length && !upgradeAdvice) return showNotice("Genera prima un consiglio di upgrade.");
-      const total = upgradeComponents.reduce((a, b) => a + (Number(b.prezzo_numero) || 0), 0);
-      const lines = ["UPGRADE PC: " + upgradeTitle];
-      if (upgradeAdvice) lines.push("\nCONSIGLIO:\n" + upgradeAdvice);
-      if (upgradeComponents.length) {
-        lines.push("\nCOMPONENTI:");
-        upgradeComponents.forEach(c => lines.push("- " + c.categoria + ": " + c.modello + " (" + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + ")"));
-        lines.push("TOTALE: " + formatEuro(total));
-      }
-      if (navigator.clipboard) navigator.clipboard.writeText(lines.join("\n"));
-      showNotice("📋 Consigli upgrade copiati negli appunti!");
+      if (upgradeComponents.length || upgradeAdvice) copyText(buildUpgradeText().replace(/\*/g, "").replace(/_/g, ""), "📋 Consigli copiati!");
     });
+    document.getElementById("btn-wa-upgrade").addEventListener("click", () => {
+      if (upgradeComponents.length || upgradeAdvice) openWhatsApp(buildUpgradeText());
+    });
+    document.getElementById("btn-save-upgrade").addEventListener("click", () => openSaveBuildModal("upgrade"));
+    document.getElementById("btn-amazon-upgrade").addEventListener("click", () => openSummaryModal("upgrade"));
 
-    // --- TAB 4: LE MIE BUILD SALVATE & MODALE SALVATAGGIO ---
-    let savedBuildsState = { builds: [], activeId: null };
-    const savedBuildsListEl = document.getElementById("saved-builds-list");
-    const savedBuildsCountEl = document.getElementById("saved-builds-count");
-    const saveBuildModal = document.getElementById("save-build-modal");
-    const saveBuildNameInput = document.getElementById("save-build-name-input");
-    let saveTargetMode = "guided";
-
+    // =========================================================
+    // MODALE 4: BUILD SALVATE
+    // =========================================================
     function loadSavedBuilds() {
       try {
         const raw = localStorage.getItem(APP_CONFIG.savedBuildsKey);
@@ -2144,9 +2286,10 @@
         }
       } catch {}
     }
+
     function persistSavedBuilds() {
-      localStorage.setItem(APP_CONFIG.savedBuildsKey, JSON.stringify(savedBuildsState));
-      savedBuildsCountEl.textContent = String(savedBuildsState.builds.length);
+      try { localStorage.setItem(APP_CONFIG.savedBuildsKey, JSON.stringify(savedBuildsState)); } catch {}
+      syncDashboardBadges();
     }
 
     function openSaveBuildModal(mode) {
@@ -2155,25 +2298,20 @@
         (mode === "guided" && guidedComponents.length > 0) ||
         (mode === "manual" && Object.keys(selectedBuild).length > 0) ||
         (mode === "upgrade" && upgradeComponents.length > 0);
-      if (!hasData) return showNotice("Crea o seleziona prima almeno un componente per poter salvare.");
+      if (!hasData) return showToast("⚠️ Nessun componente da salvare");
 
-      saveBuildNameInput.value = mode === "guided"
+      const inp = document.getElementById("save-build-name-input");
+      inp.value = mode === "guided"
         ? (guidedTitle || "Build Guidata")
         : (mode === "upgrade" ? (upgradeTitle || "Upgrade PC") : ("Build Manuale " + (getActiveSocket() || "")).trim());
-      saveBuildModal.classList.add("open");
-      saveBuildNameInput.focus();
+      openModal("save-build-modal");
+      inp.focus();
     }
 
-    document.getElementById("btn-save-guided").addEventListener("click", () => openSaveBuildModal("guided"));
-    document.getElementById("btn-save-manual").addEventListener("click", () => openSaveBuildModal("manual"));
-    document.getElementById("btn-save-upgrade").addEventListener("click", () => openSaveBuildModal("upgrade"));
-    document.getElementById("btn-close-save-modal").addEventListener("click", () => saveBuildModal.classList.remove("open"));
-    document.getElementById("btn-cancel-save-build").addEventListener("click", () => saveBuildModal.classList.remove("open"));
-    saveBuildModal.addEventListener("click", (e) => { if (e.target === saveBuildModal) saveBuildModal.classList.remove("open"); });
-
     document.getElementById("btn-confirm-save-build").addEventListener("click", () => {
-      const name = saveBuildNameInput.value.trim();
-      if (!name) { saveBuildNameInput.focus(); return; }
+      const inp = document.getElementById("save-build-name-input");
+      const name = inp.value.trim();
+      if (!name) { inp.focus(); return; }
 
       let entry = null;
       if (saveTargetMode === "manual") {
@@ -2190,103 +2328,110 @@
       savedBuildsState.builds.unshift(entry);
       savedBuildsState.activeId = entry.id;
       persistSavedBuilds();
-      saveBuildModal.classList.remove("open");
-      renderSavedBuilds();
-      showNotice("✅ \"" + name + "\" salvata nella tab Salvate!");
+      closeModal("save-build-modal");
+      showToast(`💾 "${name}" salvata in Cloud!`);
     });
 
-    function formatSavedBuildForCopy(b) {
+    function formatSavedBuildText(b) {
       if (b.mode === "manual" && b.selectedBuild) {
         const rows = WIZARD_STEPS.filter(s => b.selectedBuild[s.key]).map(s => {
           const it = b.selectedBuild[s.key];
-          return "- " + s.title + ": " + it.name + (it.skipped ? " (Già in possesso)" : " (" + formatEuro(it.price) + ")");
+          return `• *${s.title}:* ${it.name}${it.skipped ? " (Già in possesso)" : ` (${formatEuro(it.price)})`}`;
         });
-        return b.name + "\n" + rows.join("\n") + "\nTOTALE: " + formatEuro(b.total);
+        return `*💻 ${b.name}*\n${rows.join("\n")}\n\n*Totale:* ${formatEuro(b.total)}\n_Creato con CiavIA_`;
       }
-      const rows = (b.components || []).map(c => "- " + c.categoria + ": " + c.modello + " (" + (c.prezzo_testo || formatEuro(c.prezzo_numero)) + ")");
-      return b.name + "\n" + rows.join("\n") + "\nTOTALE: " + formatEuro(b.total);
+      const rows = (b.components || []).map(c => `• *${c.categoria}:* ${c.modello} (${c.prezzo_testo || formatEuro(c.prezzo_numero)})`);
+      return `*💻 ${b.name}*\n${rows.join("\n")}\n\n*Totale:* ${formatEuro(b.total)}\n_Creato con CiavIA_`;
     }
 
-    function renderSavedBuilds() {
-      const count = savedBuildsState.builds.length;
-      savedBuildsCountEl.textContent = String(count);
-
-      if (!count) {
-        savedBuildsListEl.innerHTML = '<div class="empty-state">Nessuna configurazione salvata. Crea una build in <strong>Guidata</strong>, <strong>Manuale</strong> o <strong>Upgrade</strong> e clicca <strong>💾 Salva</strong>.</div>';
+    function renderSavedBuildsModal() {
+      const container = document.getElementById("saved-builds-list");
+      container.innerHTML = "";
+      if (!savedBuildsState.builds.length) {
+        container.innerHTML = '<div class="empty-state">Nessuna configurazione salvata.<br />Crea una build e tocca <strong>💾 Salva</strong> per tenerla in Cloud.</div>';
         return;
       }
 
-      savedBuildsListEl.innerHTML = "";
       savedBuildsState.builds.forEach(b => {
-        const isAct = b.id === savedBuildsState.activeId;
         const typeLabel = b.mode === "manual" ? "🛠️ Manuale" : (b.mode === "upgrade" ? "🔧 Upgrade" : "🤖 Guidata");
-        const row = document.createElement("div");
-        row.className = "saved-build-row" + (isAct ? " active" : "");
-        row.innerHTML =
-          '<div class="saved-build-info">' +
-            '<strong>💻 ' + escapeHtml(b.name) + (isAct ? ' <span class="badge badge-ok">Attiva</span>' : '') + '</strong>' +
-            '<span>' + typeLabel + ' • Totale stimato: <strong>' + formatEuro(b.total) + '</strong></span>' +
-          '</div>' +
-          '<div class="saved-build-actions">' +
-            '<button type="button" class="btn-primary" data-load="1">📂 Carica (0 token)</button>' +
-            '<button type="button" class="btn-secondary" data-copy="1">📋 Copia</button>' +
-            '<button type="button" class="btn-danger" data-del="1">🗑️</button>' +
-          '</div>';
+        const card = document.createElement("div");
+        card.className = "option-card";
+        card.innerHTML = `
+          <div class="option-top">
+            <div>
+              <strong style="font-size:14.5px;">💻 ${escapeHtml(b.name)}</strong>
+              <div class="option-meta">${typeLabel} • Totale stimato: <strong>${formatEuro(b.total)}</strong></div>
+            </div>
+            ${b.id === savedBuildsState.activeId ? '<span class="badge badge-ok">Attiva</span>' : ""}
+          </div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="chip-btn primary" data-load="1">📂 Carica (0 token)</button>
+            <button type="button" class="chip-btn" data-copy="1">📋 Copia</button>
+            <button type="button" class="chip-btn wa" data-wa="1">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" data-del="1">🗑️</button>
+          </div>
+        `;
 
-        row.querySelector('[data-load="1"]').addEventListener("click", () => {
+        card.querySelector('[data-load="1"]').addEventListener("click", () => {
           savedBuildsState.activeId = b.id;
           persistSavedBuilds();
+          checkedItemsMap = {};
+          closeModal("saved-modal");
+
           if (b.mode === "manual" && b.selectedBuild) {
             selectedBuild = JSON.parse(JSON.stringify(b.selectedBuild));
             draftInputs = {}; manualBudgetInput.value = b.budget || 1200; activeStepIndex = -1;
-            autoPersistManualDraft(); renderWizard(); switchMode("manual");
+            autoPersistManualDraft(); renderWizard(); openModal("manual-modal");
           } else if (b.mode === "upgrade" && Array.isArray(b.components)) {
             upgradeTitle = b.title || b.name; upgradeAdvice = b.advice || ""; upgradeCompat = b.compat || "";
             upgradeCurrentPcInput.value = b.currentPc || ""; upgradeRequestInput.value = b.request || "";
             upgradeBudgetInput.value = b.budget || 450; upgradeComponents = JSON.parse(JSON.stringify(b.components));
-            saveUpgradeCache(); renderUpgradeResults(); setUpgradeFormCollapsed(true); switchMode("upgrade");
+            saveUpgradeCache(); renderUpgradeResult(); showUpgradeView("result"); openModal("upgrade-modal");
           } else if (Array.isArray(b.components)) {
             guidedTitle = b.title || b.name; guidedCompat = b.compat || ""; guidedBudgetInput.value = b.budget || 1200;
             guidedComponents = JSON.parse(JSON.stringify(b.components));
-            saveGuidedCache(); renderGuidedBuild(); setGuidedFormCollapsed(true); switchMode("guided");
+            saveGuidedCache(); renderGuidedResult(); showGuidedView("result"); openModal("guided-modal");
           }
-          checkedItemsMap = {};
-          showNotice("📂 \"" + b.name + "\" caricata (0 token)!");
+          showToast(`📂 "${b.name}" caricata (0 token)!`);
         });
 
-        row.querySelector('[data-copy="1"]').addEventListener("click", () => {
-          if (navigator.clipboard) navigator.clipboard.writeText(formatSavedBuildForCopy(b));
-          showNotice("📋 Configurazione copiata negli appunti!");
+        card.querySelector('[data-copy="1"]').addEventListener("click", () => {
+          copyText(formatSavedBuildText(b).replace(/\*/g, "").replace(/_/g, ""), "📋 Configurazione copiata!");
         });
-
-        row.querySelector('[data-del="1"]').addEventListener("click", () => {
-          if (!window.confirm("Vuoi rimuovere questa build salvata?")) return;
+        card.querySelector('[data-wa="1"]').addEventListener("click", () => openWhatsApp(formatSavedBuildText(b)));
+        card.querySelector('[data-del="1"]').addEventListener("click", () => {
+          if (!window.confirm(`Eliminare "${b.name}" dalle Build Salvate?`)) return;
           savedBuildsState.builds = savedBuildsState.builds.filter(x => x.id !== b.id);
           if (savedBuildsState.activeId === b.id) savedBuildsState.activeId = null;
           persistSavedBuilds();
-          renderSavedBuilds();
+          renderSavedBuildsModal();
+          showToast("🗑️ Configurazione rimossa");
         });
 
-        savedBuildsListEl.appendChild(row);
+        container.appendChild(card);
       });
     }
 
-    // --- MODALE RIEPILOGO & CHECKLIST AMAZON ---
-    const summaryModal = document.getElementById("summary-modal");
+    document.getElementById("btn-open-saved").addEventListener("click", () => {
+      renderSavedBuildsModal();
+      openModal("saved-modal");
+    });
+
+    // =========================================================
+    // MODALE CHECKLIST AMAZON (COMPATIBILE CON quota.js)
+    // =========================================================
     const summaryModalBody = document.getElementById("summary-modal-body");
     const summaryModalTotal = document.getElementById("summary-modal-total");
     const checklistCounter = document.getElementById("summary-checklist-counter");
-    let checkedItemsMap = {};
-    let currentSummaryQueue = [];
 
     function updateChecklistCounter(totalActive) {
       const checkedCount = currentSummaryQueue.filter(it => checkedItemsMap[it.rowId]).length;
-      checklistCounter.textContent = "Spunta ogni componente man mano che lo aggiungi su Amazon (" + checkedCount + " / " + totalActive + ")";
+      checklistCounter.textContent = `Spunta i componenti aggiunti su Amazon (${checkedCount} / ${totalActive})`;
     }
 
     function renderAiComponentsToModal(list, prefix, emptyHtml) {
       if (!list.length) {
-        summaryModalBody.innerHTML = '<div class="empty-state">' + emptyHtml + '</div>';
+        summaryModalBody.innerHTML = `<div class="empty-state">${emptyHtml}</div>`;
         summaryModalTotal.textContent = formatEuro(0);
         updateChecklistCounter(0);
         return;
@@ -2299,34 +2444,39 @@
         const amz = c.modello ? buildAmazonProductUrl(c.modello, c.asin || "") : { url: "", isDirect: false };
         if (amz.url) currentSummaryQueue.push({ rowId, url: amz.url, name: c.modello });
         const amazonSingle = amz.url
-          ? '<a class="' + (amz.isDirect ? "btn-store amazon-direct" : "btn-store") + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + (amz.isDirect ? "🛒 Apri Amazon" : "🛒 Cerca Amazon") + '</a>'
+          ? `<a class="${amz.isDirect ? "chip-btn amazon-direct" : "chip-btn"}" href="${amz.url}" target="_blank" rel="noopener noreferrer">${amz.isDirect ? "🛒 Apri Amazon" : "🛒 Cerca Amazon"}</a>`
           : "";
-        return (
-          '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
-            '<div style="flex:1; min-width:200px;">' +
-              '<label class="summary-check-label">' +
-                '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
-                '<div><span class="badge badge-cat" style="margin-bottom:3px;">' + escapeHtml(c.categoria || "Componente") + '</span>' +
-                '<div class="summary-item-title" style="font-weight:700; font-size:14.5px;">' + escapeHtml(c.modello || "N/D") + '</div></div>' +
-              '</label>' +
-            '</div>' +
-            '<div class="summary-row-right">' + amazonSingle + '<div style="font-weight:800; font-size:14.5px; white-space:nowrap;">' + escapeHtml(c.prezzo_testo || formatEuro(c.prezzo_numero)) + '</div></div>' +
-          '</div>'
-        );
+        return `
+          <div class="summary-row ${isChecked ? "checked" : ""}" data-row-id="${rowId}">
+            <div style="flex:1; min-width:180px;">
+              <label class="summary-check-label">
+                <input type="checkbox" class="summary-item-check" data-row-id="${rowId}" ${isChecked ? "checked" : ""} />
+                <div>
+                  <span class="badge badge-cat" style="margin-bottom:3px;">${escapeHtml(c.categoria || "Componente")}</span>
+                  <div class="summary-item-title" style="font-weight:700; font-size:14px;">${escapeHtml(c.modello || "N/D")}</div>
+                </div>
+              </label>
+            </div>
+            <div class="summary-row-right">
+              ${amazonSingle}
+              <div style="font-weight:800; font-size:14px; white-space:nowrap;">${escapeHtml(c.prezzo_testo || formatEuro(c.prezzo_numero))}</div>
+            </div>
+          </div>
+        `;
       }).join("");
       summaryModalTotal.textContent = formatEuro(total);
       updateChecklistCounter(currentSummaryQueue.length);
     }
 
-    function openSummaryModal() {
-      const mode = activeMode === "saved" ? lastWorkMode : activeMode;
+    function openSummaryModal(mode) {
+      activeSummaryMode = mode || activeSummaryMode;
       const modalTitleEl = document.getElementById("summary-modal-title");
       currentSummaryQueue = [];
 
-      if (mode === "guided") {
+      if (activeSummaryMode === "guided") {
         modalTitleEl.textContent = "📋 Riepilogo Build Guidata & Checklist";
         renderAiComponentsToModal(guidedComponents, "bg", "Nessuna build generata.");
-      } else if (mode === "upgrade") {
+      } else if (activeSummaryMode === "upgrade") {
         modalTitleEl.textContent = "📋 Riepilogo Upgrade & Checklist";
         renderAiComponentsToModal(upgradeComponents, "bu", "Nessun upgrade generato.");
       } else {
@@ -2346,20 +2496,25 @@
             const amz = (!it.skipped && it.name) ? buildAmazonProductUrl(it.name, it.asin || "") : { url: "", isDirect: false };
             if (amz.url) currentSummaryQueue.push({ rowId, url: amz.url, name: it.name });
             const amazonSingle = amz.url
-              ? '<a class="' + (amz.isDirect ? "btn-store amazon-direct" : "btn-store") + '" href="' + amz.url + '" target="_blank" rel="noopener noreferrer">' + (amz.isDirect ? "🛒 Apri Amazon" : "🛒 Cerca Amazon") + '</a>'
+              ? `<a class="${amz.isDirect ? "chip-btn amazon-direct" : "chip-btn"}" href="${amz.url}" target="_blank" rel="noopener noreferrer">${amz.isDirect ? "🛒 Apri Amazon" : "🛒 Cerca Amazon"}</a>`
               : "";
-            return (
-              '<div class="summary-row ' + (isChecked ? "checked" : "") + '" data-row-id="' + rowId + '">' +
-                '<div style="flex:1; min-width:200px;">' +
-                  '<label class="summary-check-label">' +
-                    '<input type="checkbox" class="summary-item-check" data-row-id="' + rowId + '" ' + (isChecked ? "checked" : "") + ' />' +
-                    '<div><span class="badge badge-cat" style="margin-bottom:3px;">' + s.title + '</span>' +
-                    '<div class="summary-item-title" style="font-weight:700; font-size:14.5px;">' + escapeHtml(it.name) + '</div></div>' +
-                  '</label>' +
-                '</div>' +
-                '<div class="summary-row-right">' + amazonSingle + '<div style="font-weight:800; font-size:14.5px; white-space:nowrap;">' + (it.skipped ? "0,00 €" : formatEuro(it.price)) + '</div></div>' +
-              '</div>'
-            );
+            return `
+              <div class="summary-row ${isChecked ? "checked" : ""}" data-row-id="${rowId}">
+                <div style="flex:1; min-width:180px;">
+                  <label class="summary-check-label">
+                    <input type="checkbox" class="summary-item-check" data-row-id="${rowId}" ${isChecked ? "checked" : ""} />
+                    <div>
+                      <span class="badge badge-cat" style="margin-bottom:3px;">${s.title}</span>
+                      <div class="summary-item-title" style="font-weight:700; font-size:14px;">${escapeHtml(it.name)}</div>
+                    </div>
+                  </label>
+                </div>
+                <div class="summary-row-right">
+                  ${amazonSingle}
+                  <div style="font-weight:800; font-size:14px; white-space:nowrap;">${it.skipped ? "0,00 €" : formatEuro(it.price)}</div>
+                </div>
+              </div>
+            `;
           }).join("");
           summaryModalTotal.textContent = formatEuro(total);
           updateChecklistCounter(currentSummaryQueue.length);
@@ -2370,47 +2525,46 @@
         chk.addEventListener("change", () => {
           const rid = chk.dataset.rowId;
           checkedItemsMap[rid] = chk.checked;
-          summaryModalBody.querySelector('.summary-row[data-row-id="' + rid + '"]')?.classList.toggle("checked", chk.checked);
+          summaryModalBody.querySelector(`.summary-row[data-row-id="${rid}"]`)?.classList.toggle("checked", chk.checked);
           updateChecklistCounter(currentSummaryQueue.length);
         });
       });
 
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      summaryModal.classList.add("open");
+      openModal("summary-modal");
     }
 
-    function closeSummaryModal() {
-      summaryModal.classList.remove("open");
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-
-    ["btn-amazon-guided", "btn-amazon-manual", "btn-amazon-upgrade"].forEach(id => {
-      document.getElementById(id)?.addEventListener("click", openSummaryModal);
+    document.getElementById("btn-clear-checks").addEventListener("click", () => {
+      checkedItemsMap = {};
+      openSummaryModal(activeSummaryMode);
     });
-    ["btn-close-summary", "btn-close-summary-footer"].forEach(id => {
-      document.getElementById(id)?.addEventListener("click", closeSummaryModal);
-    });
-    summaryModal.addEventListener("click", e => { if (e.target === summaryModal) closeSummaryModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && summaryModal.classList.contains("open")) closeSummaryModal(); });
 
-    document.getElementById("btn-clear-checks").addEventListener("click", () => { checkedItemsMap = {}; openSummaryModal(); });
     document.getElementById("btn-open-next-amazon").addEventListener("click", () => {
-      if (!currentSummaryQueue.length) return showNotice("Nessun componente disponibile.");
+      if (!currentSummaryQueue.length) return showToast("Nessun componente disponibile");
       const nextItem = currentSummaryQueue.find(it => !checkedItemsMap[it.rowId]);
-      if (!nextItem) return showNotice("Hai già aperto e spuntato tutti i componenti!");
+      if (!nextItem) return showToast("✅ Tutti i componenti già spuntati!");
       checkedItemsMap[nextItem.rowId] = true;
       window.open(nextItem.url, "_blank", "noopener,noreferrer");
-      openSummaryModal();
-    });
-    document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
-      const mode = activeMode === "saved" ? lastWorkMode : activeMode;
-      const mapBtn = { guided: "btn-copy-guided", manual: "btn-copy-manual", upgrade: "btn-copy-upgrade" };
-      document.getElementById(mapBtn[mode] || "btn-copy-guided")?.click();
+      openSummaryModal(activeSummaryMode);
     });
 
-    // --- INIZIALIZZAZIONE ---
+    document.getElementById("btn-copy-from-modal").addEventListener("click", () => {
+      const mapBtn = { guided: "btn-copy-guided", manual: "btn-copy-manual", upgrade: "btn-copy-upgrade" };
+      document.getElementById(mapBtn[activeSummaryMode] || "btn-copy-guided")?.click();
+    });
+
+    // Gancio predisposto per futuro tutorial.js
+    window.CiavIABuildTour = {
+      openSection: (name) => {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+        if (name === "guided") document.getElementById("btn-open-guided").click();
+        else if (name === "manual") document.getElementById("btn-open-manual").click();
+        else if (name === "upgrade") document.getElementById("btn-open-upgrade").click();
+        else if (name === "saved") document.getElementById("btn-open-saved").click();
+      },
+      closeAllModals: () => document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id))
+    };
+
+    // --- INIT ---
     loadSavedBuilds();
 
     try {
@@ -2424,8 +2578,6 @@
           guidedTitle = pg.title || "Build PC Consigliata";
           guidedCompat = pg.compat || "";
           guidedComponents = pg.components;
-          renderGuidedBuild();
-          setGuidedFormCollapsed(true);
         }
       }
     } catch {}
@@ -2442,8 +2594,6 @@
           upgradeAdvice = pu.advice || "";
           upgradeCompat = pu.compat || "";
           upgradeComponents = Array.isArray(pu.components) ? pu.components : [];
-          renderUpgradeResults();
-          setUpgradeFormCollapsed(true);
         }
       }
     } catch {}
@@ -2459,10 +2609,13 @@
       }
     } catch {}
 
-    renderSavedBuilds();
-    renderWizard();
-    syncImportToUpgradeButton();
+    syncDashboardBadges();
+
+    window.addEventListener("ciavia:cloud-synced", () => {
+      loadSavedBuilds();
+      syncDashboardBadges();
+      if (document.getElementById("saved-modal").classList.contains("open")) renderSavedBuildsModal();
+    });
   </script>
-  <script src="quota.js"></script>
 </body>
 </html>
