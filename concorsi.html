@@ -72,50 +72,60 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .top-left {
+    .brand-inline {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 14px;
+      min-width: 0;
     }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow);
+    .brand-logo {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
-    .back-link:hover { border-color: var(--primary); background: var(--hover); }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
 
-    h1 {
+    .brand-text h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .subtitle {
-      margin: 2px 0 0;
+    .brand-tagline {
+      margin: 0;
       font-size: 12.5px;
       color: var(--muted);
+      line-height: 1.35;
     }
 
-    .top-right {
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .utility-toolbar {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -126,28 +136,44 @@
       color: var(--muted);
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 6px 11px;
       border-radius: 11px;
       box-shadow: var(--shadow);
       white-space: nowrap;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 16px;
+      font-size: 17px;
+      text-decoration: none;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .icon-btn:hover { border-color: var(--primary); background: var(--hover); }
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-1px);
+      background: var(--hover);
+      border-color: var(--primary);
+      outline: none;
+    }
 
     .tabs {
       display: flex;
@@ -453,17 +479,34 @@
 <body>
   <div class="container">
     <header class="top-bar" id="concorsi-header" data-tutorial="header">
-      <div class="top-left">
-        <a class="back-link" href="index.html">← Home</a>
-        <div>
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
+        <div class="brand-text">
           <h1>🏛️ Concorsi Pubblici</h1>
-          <p class="subtitle">Bandi, verifica esiti, 5 livelli quiz e storico in Cloud</p>
+          <p class="brand-tagline">Bandi, verifica esiti, 5 livelli quiz e storico in Cloud.</p>
         </div>
       </div>
 
-      <div class="top-right">
-        <div class="quota-pill" data-quota-badge id="concorsi-quota" data-tutorial="quota">⚡ Token...</div>
-        <button class="icon-btn" id="btn-theme" type="button" title="Cambia tema">🌙</button>
+      <div class="top-controls">
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge id="concorsi-quota" data-tutorial="quota" title="Token rimasti">⚡ Token...</div>
+          <div class="tool-action">
+            <a class="tool-btn" href="index.html" aria-label="Home">
+              <span>🏠</span>
+            </a>
+          </div>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">🌙</span>
+            </button>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Profilo e accesso">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 

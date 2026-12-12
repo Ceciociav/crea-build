@@ -1296,6 +1296,7 @@
             <span>📅 ${escapeHtml(release)}</span>
             <span class="price-strong">${escapeHtml(g.prezzo_previsto_testo || "N/D")}</span>
           </div>
+          ${g.descrizione ? `<p style="margin:0; font-size:12.5px; line-height:1.45; color:var(--muted);">${escapeHtml(g.descrizione)}</p>` : ""}
         </div>
         <div class="game-card-actions">
           <button type="button" class="btn-secondary" data-action="detail">ℹ️ Dettagli</button>
@@ -1378,7 +1379,7 @@
               geminiQueryInput.value = item.query || "";
               if (item.platform) searchPlatform.value = item.platform;
               if (item.focus) searchFocus.value = item.focus;
-              pageTitle.textContent = "🎮 " + currentSearchTitle;
+              
               populateDropdowns(allGames);
               renderGamesGrid();
               document.querySelector('.tab-btn[data-tab="cerca"]').click();
@@ -1516,7 +1517,7 @@
         if (parsed.query) geminiQueryInput.value = parsed.query;
         if (parsed.platform) searchPlatform.value = parsed.platform;
         if (parsed.focus) searchFocus.value = parsed.focus;
-        pageTitle.textContent = "🎮 " + currentSearchTitle;
+        
         populateDropdowns(allGames);
         renderGamesGrid();
       }
@@ -1562,10 +1563,28 @@
 
         if (!res.ok) throw new Error(data.errore || "Errore durante la ricerca. Riprova.");
 
-        allGames = Array.isArray(data.giochi) ? data.giochi : [];
+        const rawList = Array.isArray(data.giochi)
+          ? data.giochi
+          : (Array.isArray(data.games) ? data.games : (Array.isArray(data.risultati) ? data.risultati : []));
+
+        allGames = rawList;
         currentSearchTitle = data.titolo_ricerca || query;
-        pageTitle.textContent = "🎮 " + currentSearchTitle;
+
+        // Azzera eventuali filtri locali precedenti
+        filterText.value = "";
+        filterDemo.checked = false;
+        currentSort = "default";
+        sortSelect.value = "default";
+
         populateDropdowns(allGames);
+
+        if (!allGames.length) {
+          badgeCount.textContent = "0 titoli";
+          resultsToolbar.classList.remove("show");
+          gamesGrid.innerHTML = `<div class="empty-state">Nessun gioco trovato per "<strong>${escapeHtml(query)}</strong>". Prova con un genere o un titolo più generico.</div>`;
+          return;
+        }
+
         renderGamesGrid();
         saveCache(currentSearchTitle);
       } catch (err) {
