@@ -1422,23 +1422,7 @@
       });
     }
 
-    // Report Tester (finestra dedicata)
-    function renderTesterReports() {
-      const fb = state.feedback_tester || [];
-      $("testerList").innerHTML = fb.length
-        ? fb.map(item => `
-            <div class="ticket">
-              <div class="ticket-top">
-                <strong>${escapeText(item.nickname || "Tester")} (${escapeText(item.dispositivo || "n/d")})</strong>
-                <span class="pill">Semplicità ${item.voto_semplicita}★ • Velocità ${item.voto_velocita}★ • Utilità ${item.voto_utilita}★ • Grafica ${item.voto_grafica}★</span>
-              </div>
-              <div class="meta-txt">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
-              ${item.cosa_ha_bloccato ? `<div class="ticket-msg"><strong>Blocchi:</strong> ${escapeText(item.cosa_ha_bloccato)}</div>` : ""}
-              ${item.idee_nuove ? `<div class="ticket-msg"><strong>Idee:</strong> ${escapeText(item.idee_nuove)}</div>` : ""}
-            </div>
-          `).join("")
-        : `<div class="meta-txt">Nessun feedback tester presente.</div>`;
-    }
+    
 
     async function loadAllData() {
       const ping = await adminFetch("/admin/ping");
