@@ -1413,8 +1413,9 @@
     window.addEventListener("load", () => setTimeout(syncConcorsiPreviewTile, 600));
     document.querySelectorAll("[data-soon]").forEach((el) => {
       el.addEventListener("click", (e) => {
-        e.preventDefault();
         const name = el.getAttribute("data-soon");
+        if (!name) return;
+        e.preventDefault();
         showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
       });
     });
