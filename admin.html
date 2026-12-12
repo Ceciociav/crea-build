@@ -624,7 +624,43 @@
       <div id="testerClosedList" class="ticket-list"></div>
     </div>
   </div>
-
+  <!-- MODALE MESSAGGIO & ANTEPRIMA SINGOLO UTENTE -->
+  <div id="userMsgModal" class="modal-backdrop top-layer">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="umTitle">💬 Messaggio personale</h3>
+        <button id="umCancelBtn" type="button">Chiudi</button>
+      </div>
+      <div id="umTargetInfo" class="meta-txt"></div>
+      <label class="field">
+        Testo del messaggio (lascia vuoto solo per rimuovere quello attivo)
+        <textarea id="umText" placeholder="Scrivi qui il tuo messaggio personalizzato per questo utente..."></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          Link opzionale (es. concorsi.html)
+          <input id="umLink" type="text" placeholder="concorsi.html" />
+        </label>
+        <label class="field">
+          Testo bottone link
+          <input id="umLinkLabel" type="text" placeholder="Apri Concorsi" />
+        </label>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="umPreviewConcorsi" type="checkbox" style="width:auto;" />
+        <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong></span>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="umAckRequired" type="checkbox" checked style="width:auto;" />
+        <span>Richiedi conferma di <strong>presa visione</strong></span>
+      </label>
+      <div id="umError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:space-between;">
+        <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
+        <button id="umSendBtn" class="primary" type="button">Salva & Invia</button>
+      </div>
+    </div>
+  </div>
   <!-- MODALE RISPOSTA BREVO -->
   <div id="replyModal" class="modal-backdrop top-layer">
     <div class="modal">
