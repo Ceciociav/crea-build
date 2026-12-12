@@ -38,6 +38,7 @@
       --wa-hover: #1ebe5d;
       --fb-bg: #1877f2;
       --ig-bg: #c13584;
+      --yt-bg: #dc2626;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
@@ -160,7 +161,7 @@
     }
     .tool-action:hover .tool-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    /* DIARIO VIAGGI SPESSO E ARROTONDATO CON ZAINO */
+    /* DIARIO VIAGGI SPESSO CON ZAINO */
     .diary-tile {
       width: 100%;
       background: var(--card);
@@ -355,7 +356,6 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .square-tag.free { background: var(--green-soft); color: var(--green-text); }
     .square-tag.sky { background: var(--sky-soft); color: var(--sky-text); }
     .square-body h2 { margin: 0 0 3px; font-size: 16px; font-weight: 800; line-height: 1.2; }
     .square-body p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
@@ -407,6 +407,7 @@
     .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .chip-btn.fb { background: var(--fb-bg); border-color: var(--fb-bg); color: #fff; }
     .chip-btn.ig { background: var(--ig-bg); border-color: var(--ig-bg); color: #fff; }
+    .chip-btn.yt { background: var(--yt-bg); border-color: var(--yt-bg); color: #fff; }
     .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
     .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
     .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
@@ -471,14 +472,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .detail-visual-box img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
+      gap: 6px;
     }
 
     /* MODALI */
@@ -493,7 +487,8 @@
       z-index: 9999;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-backdrop.top-layer { z-index: 10050; }
+    .modal-backdrop.sub-layer { z-index: 10020; }
+    .modal-backdrop.top-layer { z-index: 10060; }
     .modal-box {
       background: var(--card);
       color: var(--text);
@@ -560,7 +555,7 @@
         <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="CiavIA Viaggi" />
         <div class="brand-text">
           <h1>✈️ Viaggi & Trasporti</h1>
-          <p class="brand-tagline">Scegli la città: i moduli si preimpostano e ogni elemento ha azioni rapide e dettaglio.</p>
+          <p class="brand-tagline">Scegli la città e apri i moduli: ogni risultato ha dettaglio, social e salvataggio per città.</p>
         </div>
       </div>
 
@@ -605,13 +600,13 @@
       <span class="diary-pill" id="diary-count-pill">0 salvati</span>
     </button>
 
-    <!-- SELETTORE CITTÀ (CARD INIZIALE -> DIVISORE SOTTILE DOPO CONFERMA) -->
+    <!-- SELETTORE CITTÀ (CARD INIZIALE -> DIVISORE SOTTILE DOPO SCELTA) -->
     <section class="city-hub-card" id="city-hub-card">
       <div id="city-hub-input-box">
         <strong style="font-size:14.5px; display:block; margin-bottom:4px;">📍 Scegli la città del viaggio</strong>
-        <p class="modal-intro" style="margin-bottom:8px;">Tocca una città dalla lista o inizia a digitare (la lista scompare appena scrivi).</p>
+        <p class="modal-intro" style="margin-bottom:8px;">Tocca una città o inizia a digitare (la lista scompare appena scrivi).</p>
         <form id="form-set-city" class="city-hub-form">
-          <input id="hub-city-input" type="text" placeholder="Scrivi o filtra città..." autocomplete="off" required />
+          <input id="hub-city-input" type="text" placeholder="Scrivi città..." autocomplete="off" required />
           <button type="submit" class="btn-primary" style="width:auto; padding:11px 18px;">Conferma</button>
         </form>
         <div class="city-scroll-box" id="hub-city-list" style="margin-top:8px;" aria-label="Lista città disponibili"></div>
@@ -619,7 +614,7 @@
 
       <div id="city-hub-active-box" class="city-hub-active hidden">
         <div class="city-pill-slim">
-          <span>📍 Città attiva:</span>
+          <span>📍 Città:</span>
           <span class="accent" id="active-city-label">Città</span>
         </div>
         <button type="button" class="btn-secondary" id="btn-change-city">✏️ Cambia</button>
@@ -646,29 +641,29 @@
         </div>
         <div class="square-body">
           <h2>Trasporti Città</h2>
-          <p id="desc-city">Metro, bus, aeroporto, taxi e Radar Maps.</p>
+          <p id="desc-city">Metro, bus, aeroporto e taxi.</p>
         </div>
       </button>
 
       <button type="button" class="square-tile" id="btn-open-explore">
         <div class="square-head">
           <span class="tile-icon tone-explore" aria-hidden="true">🧭</span>
-          <span class="square-tag">Esplora</span>
+          <span class="square-tag">Guida IA</span>
         </div>
         <div class="square-body">
           <h2>Cosa Visitare & Locali</h2>
-          <p id="desc-explore">B&B, musei, cucina tipica, birrerie e club 18+.</p>
+          <p id="desc-explore">Da vedere, dormire, cucina, locali e privé.</p>
         </div>
       </button>
 
       <button type="button" class="square-tile" id="btn-open-auto">
         <div class="square-head">
           <span class="tile-icon tone-auto" aria-hidden="true">🚗</span>
-          <span class="square-tag free">0 token + IA</span>
+          <span class="square-tag">0 / 1 token</span>
         </div>
         <div class="square-body">
           <h2>Auto & Noleggio</h2>
-          <p id="desc-auto">Percorso Maps, calcolo costi, ZTL e autonoleggi.</p>
+          <p id="desc-auto">Percorso Maps, ZTL, noleggio e costi auto.</p>
         </div>
       </button>
 
@@ -704,7 +699,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="v-partenza">Partenza</label>
-                <input id="v-partenza" type="text" placeholder="Scrivi o tocca 'Lista città'" required />
+                <input id="v-partenza" type="text" placeholder="Scrivi o apri lista" required />
               </div>
               <div class="field">
                 <label for="v-destinazione">Destinazione</label>
@@ -726,7 +721,7 @@
               </div>
             </div>
             <div>
-              <button type="button" class="btn-secondary" id="btn-toggle-trips-list">📋 Mostra lista città partenza</button>
+              <button type="button" class="btn-secondary" id="btn-toggle-trips-list">📋 Lista città partenza</button>
               <div class="city-scroll-box hidden" id="trips-origin-chips" style="max-height:110px; margin-top:6px;"></div>
             </div>
             <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative (1 token)</button>
@@ -792,14 +787,6 @@
             <button class="btn-primary" type="submit" id="btn-submit-trasporti">🚇 Trova trasporti città (1 token)</button>
           </form>
           <div id="status-trasporti" class="status-box"></div>
-
-          <div class="section-divider">
-            <div class="option-top">
-              <h4 class="section-subhead">📍 Radar Maps rapido</h4>
-              <span class="badge free">0 token</span>
-            </div>
-            <div class="btn-row" id="city-maps-links"></div>
-          </div>
         </div>
 
         <div id="city-result-view" style="display:none; flex-direction:column; gap:10px;">
@@ -818,7 +805,7 @@
     </div>
   </div>
 
-  <!-- MODALE 3: ESPLORA CITTÀ -->
+  <!-- MODALE 3: ESPLORA CITTÀ (FOCALIZZATA SU GENERA GUIDA IA) -->
   <div class="modal-backdrop" id="explore-modal" role="dialog" aria-modal="true" aria-labelledby="explore-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -827,49 +814,21 @@
       </div>
       <div class="modal-body">
         <div id="explore-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Scegli cosa scoprire a <strong id="explore-city-name">questa città</strong>. Su ogni risultato hai F, I, Copia, Salva e cliccando la scheda apri il dettaglio.</p>
+          <div class="option-top">
+            <p class="modal-intro" style="margin:0;">Scegli la categoria per <strong id="explore-city-name">questa città</strong>:</p>
+            <button type="button" class="btn-secondary" id="btn-open-manual-search">🔎 Cerca per nome</button>
+          </div>
+
           <div class="btn-row" id="explore-cat-chips">
-            <button type="button" class="chip-btn active" data-exp-cat="visitare">🏛️ Musei & Piazze</button>
-            <button type="button" class="chip-btn" data-exp-cat="alloggi">🏨 B&B e Alberghi</button>
-            <button type="button" class="chip-btn" data-exp-cat="cucina">🍝 Cucina & Cibi tipici</button>
-            <button type="button" class="chip-btn" data-exp-cat="locali">🍺 Birrerie & Movida</button>
-            <button type="button" class="chip-btn" data-exp-cat="nightlife_prive">✨ Nightlife & Club Privé</button>
+            <button type="button" class="chip-btn active" data-exp-cat="visitare">🏛️ Da Vedere</button>
+            <button type="button" class="chip-btn" data-exp-cat="alloggi">🏨 Dormire</button>
+            <button type="button" class="chip-btn" data-exp-cat="cucina">🍝 Cucina Tipica</button>
+            <button type="button" class="chip-btn" data-exp-cat="locali">🍺 Locali & Movida</button>
+            <button type="button" class="chip-btn" data-exp-cat="nightlife_prive">✨ Nightlife & Privé</button>
           </div>
-          <button type="button" class="btn-primary" id="btn-submit-explore">🧭 Genera guida IA selezionata (1 token)</button>
 
-          <div class="section-divider">
-            <div class="option-top">
-              <h4 class="section-subhead">🔎 Cerca locale per nome o indizio</h4>
-              <span class="badge">1 token • max 80 car.</span>
-            </div>
-            <div class="city-hub-form">
-              <input id="exp-manual-input" type="text" maxlength="80" placeholder="Es. KitKat, birreria storica, club..." autocomplete="off" />
-              <button type="button" class="btn-secondary" id="btn-exp-manual-search">Cerca</button>
-            </div>
-            <div id="exp-manual-msg" class="option-meta">Inserisci 2–80 caratteri per cercare corrispondenze reali sulla città attiva.</div>
-            <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
-          </div>
-          <div class="section-divider">
-            <div class="option-top">
-              <h4 class="section-subhead">🔎 Ricerca manuale locale o luogo</h4>
-              <span class="badge free">0 token</span>
-            </div>
-            <div class="city-hub-form">
-              <input id="exp-manual-input" type="text" maxlength="80" placeholder="Nome locale, piazza o club (max 80 car.)..." autocomplete="off" />
-              <button type="button" class="btn-secondary" id="btn-exp-manual-search">Cerca</button>
-            </div>
-            <div id="exp-manual-msg" class="option-meta">Inserisci almeno 2 caratteri (max 80) per cercare senza usare token.</div>
-            <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
-          </div>
+          <button type="button" class="btn-primary" id="btn-submit-explore">🧭 Genera guida IA (1 token)</button>
           <div id="status-explore" class="status-box"></div>
-
-          <div class="section-divider">
-            <div class="option-top">
-              <h4 class="section-subhead">⚡ Ricerche dirette su Maps & Booking</h4>
-              <span class="badge free">0 token</span>
-            </div>
-            <div class="btn-row" id="explore-quick-links"></div>
-          </div>
         </div>
 
         <div id="explore-result-view" style="display:none; flex-direction:column; gap:10px;">
@@ -888,107 +847,59 @@
     </div>
   </div>
 
-  <!-- MODALE 4: AUTO, PERCORSO & NOLEGGIO -->
+  <!-- MODALE SEPARATA: RICERCA MANUALE LOCALE + LINK MAPS & BOOKING -->
+  <div class="modal-backdrop sub-layer" id="manual-search-modal" role="dialog" aria-modal="true" aria-labelledby="manual-search-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="manual-search-title">🔎 Cerca Locale o Luogo</h3>
+        <button type="button" class="btn-secondary" data-close-modal="manual-search-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Cerca un locale o luogo di cui ricordi il nome o un indizio su <strong id="manual-city-label">questa città</strong> (2–80 caratteri).</p>
+        <div class="city-hub-form">
+          <input id="exp-manual-input" type="text" maxlength="80" placeholder="Es. KitKat, birreria, club..." autocomplete="off" />
+          <button type="button" class="btn-primary" id="btn-exp-manual-search" style="width:auto; padding:10px 16px;">Cerca (1 token)</button>
+        </div>
+        <div id="exp-manual-msg" class="option-meta">Inserisci almeno 2 caratteri (max 80).</div>
+        <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="section-divider">
+          <div class="option-top">
+            <h4 class="section-subhead">⚡ Ricerche dirette su Maps & Booking</h4>
+            <span class="badge free">0 token</span>
+          </div>
+          <div class="btn-row" id="manual-direct-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: AUTO & NOLEGGIO -->
   <div class="modal-backdrop" id="auto-modal" role="dialog" aria-modal="true" aria-labelledby="auto-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="auto-modal-title">🚗 Auto, Percorso & Noleggio</h3>
+        <h3 id="auto-modal-title">🚗 Auto & Noleggio</h3>
         <button type="button" class="btn-secondary" data-close-modal="auto-modal">✕ Chiudi</button>
       </div>
       <div class="modal-body">
         <div class="option-card">
           <div class="option-top">
-            <strong>🗺️ Percorso in auto verso <span id="auto-city-label">destinazione</span></strong>
-            <span class="badge free">0 token</span>
+            <strong>🗺️ Percorso verso <span id="auto-city-label">destinazione</span></strong>
+            <button type="button" class="btn-secondary" id="btn-open-auto-calc">⛽ Calcolatrice Costo Auto</button>
           </div>
           <div class="field" style="margin-top:4px;">
-            <label for="a-partenza">Città di partenza (stima km automatica)</label>
-            <input id="a-partenza" type="text" placeholder="Scrivi o apri la lista città" />
+            <label for="a-partenza">Città di partenza</label>
+            <input id="a-partenza" type="text" placeholder="Scrivi o apri lista" />
           </div>
           <div>
-            <button type="button" class="btn-secondary" id="btn-toggle-auto-list" style="margin-top:4px;">📋 Mostra lista città partenza</button>
+            <button type="button" class="btn-secondary" id="btn-toggle-auto-list" style="margin-top:4px;">📋 Lista città partenza</button>
             <div class="city-scroll-box hidden" id="auto-origin-chips" style="max-height:110px; margin-top:6px;"></div>
           </div>
           <div id="auto-est-note" class="option-meta" style="margin-top:4px;"></div>
           <div class="btn-row" style="margin-top:6px;">
-            <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Percorso su Maps</a>
-            <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio su Maps</a>
+            <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Percorso Maps</a>
+            <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio Maps</a>
             <a class="chip-btn" id="btn-maps-parking" href="#" target="_blank" rel="noopener noreferrer">🅿️ Parcheggi</a>
-          </div>
-        </div>
-
-        <div class="section-divider">
-          <div class="option-top">
-            <h4 class="section-subhead">⛽ Calcolatore Costo Auto</h4>
-            <span class="badge free">0 token</span>
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="c-km">Distanza stimata (km)</label>
-              <input id="c-km" type="number" min="1" step="10" value="300" />
-              <div class="quick-stepper">
-                <button type="button" class="step-btn" data-step="c-km" data-delta="-50">−</button>
-                <button type="button" class="step-btn" data-step="c-km" data-delta="50">+</button>
-                <button type="button" class="mini-chip" data-preset="c-km" data-val="150">150</button>
-                <button type="button" class="mini-chip" data-preset="c-km" data-val="500">500</button>
-                <button type="button" class="mini-chip" data-preset="c-km" data-val="1000">1000</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="c-kml">Consumo medio (km/l)</label>
-              <input id="c-kml" type="number" min="1" step="0.5" value="16" />
-              <div class="quick-stepper">
-                <button type="button" class="step-btn" data-step="c-kml" data-delta="-1">−</button>
-                <button type="button" class="step-btn" data-step="c-kml" data-delta="1">+</button>
-                <button type="button" class="mini-chip" data-preset="c-kml" data-val="12">12</button>
-                <button type="button" class="mini-chip" data-preset="c-kml" data-val="16">16</button>
-                <button type="button" class="mini-chip" data-preset="c-kml" data-val="20">20</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="c-prezzo">Prezzo carburante (€/l)</label>
-              <input id="c-prezzo" type="number" min="0.1" step="0.05" value="1.80" />
-              <div class="quick-stepper">
-                <button type="button" class="step-btn" data-step="c-prezzo" data-delta="-0.05">−</button>
-                <button type="button" class="step-btn" data-step="c-prezzo" data-delta="0.05">+</button>
-                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.75">1,75</button>
-                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.85">1,85</button>
-                <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.95">1,95</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
-              <input id="c-pedaggi" type="number" min="0" step="5" value="0" />
-              <div class="quick-stepper">
-                <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="-5">−</button>
-                <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="5">+</button>
-                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="0">0 €</button>
-                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="25">25 €</button>
-                <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="60">60 €</button>
-              </div>
-            </div>
-            <div class="field full">
-              <label for="c-persone">Persone in auto</label>
-              <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
-              <div class="quick-stepper">
-                <button type="button" class="step-btn" data-step="c-persone" data-delta="-1">−</button>
-                <button type="button" class="step-btn" data-step="c-persone" data-delta="1">+</button>
-                <button type="button" class="mini-chip" data-preset="c-persone" data-val="1">1</button>
-                <button type="button" class="mini-chip" data-preset="c-persone" data-val="2">2</button>
-                <button type="button" class="mini-chip" data-preset="c-persone" data-val="3">3</button>
-                <button type="button" class="mini-chip" data-preset="c-persone" data-val="4">4</button>
-              </div>
-            </div>
-          </div>
-          <div class="calc-result">
-            <div>
-              <strong id="calc-totale">33,75 €</strong>
-              <span>Costo totale stimato</span>
-            </div>
-            <div>
-              <strong id="calc-testa">33,75 €</strong>
-              <span>Quota a testa</span>
-            </div>
           </div>
         </div>
 
@@ -1006,6 +917,90 @@
               <button type="button" class="chip-btn wa" id="btn-wa-auto-ia">💬 WhatsApp</button>
             </div>
             <div id="result-auto-ia" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SEPARATA: CALCOLATRICE COSTO AUTO -->
+  <div class="modal-backdrop sub-layer" id="auto-calc-modal" role="dialog" aria-modal="true" aria-labelledby="auto-calc-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="auto-calc-title">⛽ Calcolatrice Costo Auto</h3>
+        <button type="button" class="btn-secondary" data-close-modal="auto-calc-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="option-top">
+          <span class="modal-intro" style="margin:0;">Stima carburante + pedaggi e quota a testa.</span>
+          <span class="badge free">0 token</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-km">Distanza (km)</label>
+            <input id="c-km" type="number" min="1" step="10" value="300" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-km" data-delta="-50">−</button>
+              <button type="button" class="step-btn" data-step="c-km" data-delta="50">+</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="150">150</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="500">500</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="1000">1000</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-kml">Consumo medio (km/l)</label>
+            <input id="c-kml" type="number" min="1" step="0.5" value="16" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-kml" data-delta="-1">−</button>
+              <button type="button" class="step-btn" data-step="c-kml" data-delta="1">+</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="12">12</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="16">16</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="20">20</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-prezzo">Prezzo carburante (€/l)</label>
+            <input id="c-prezzo" type="number" min="0.1" step="0.05" value="1.80" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-prezzo" data-delta="-0.05">−</button>
+              <button type="button" class="step-btn" data-step="c-prezzo" data-delta="0.05">+</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.75">1,75</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.85">1,85</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.95">1,95</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-pedaggi">Pedaggi / Traghetto (€)</label>
+            <input id="c-pedaggi" type="number" min="0" step="5" value="0" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="-5">−</button>
+              <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="5">+</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="0">0 €</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="25">25 €</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="60">60 €</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="c-persone">Persone in auto</label>
+            <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-persone" data-delta="-1">−</button>
+              <button type="button" class="step-btn" data-step="c-persone" data-delta="1">+</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="1">1</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="2">2</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="3">3</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="4">4</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <strong id="calc-totale">33,75 €</strong>
+            <span>Costo totale stimato</span>
+          </div>
+          <div>
+            <strong id="calc-testa">33,75 €</strong>
+            <span>Quota a testa</span>
           </div>
         </div>
       </div>
@@ -1156,7 +1151,7 @@
     </div>
   </div>
 
-  <!-- MODALE 7: DETTAGLIO SINGOLO ELEMENTO (CLIC SU QUALSIASI SCHEDA RISULTATO) -->
+  <!-- MODALE 7: DETTAGLIO SINGOLO ELEMENTO -->
   <div class="modal-backdrop top-layer" id="item-detail-modal" role="dialog" aria-modal="true" aria-labelledby="item-detail-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1256,12 +1251,21 @@
       return /^https?:\/\//i.test(s) ? s : "";
     }
 
+    function extractFirstUrl(text) {
+      const m = String(text || "").match(/https?:\/\/[^\s)]+/i);
+      return m ? safeUrl(m[0]) : "";
+    }
+
     function fbSearchUrl(name, city) {
       return `https://www.facebook.com/search/top/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
     }
 
     function igSearchUrl(name, city) {
       return `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
+    }
+
+    function ytSearchUrl(name, city) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
     }
 
     function findKnownCity(name) {
@@ -1442,7 +1446,7 @@
       const noteEl = document.getElementById("auto-est-note");
       if (est !== null && est > 0) {
         document.getElementById("c-km").value = est;
-        noteEl.textContent = `📏 Distanza stradale stimata ${from} → ${activeCity}: ~${est} km (0 token).`;
+        noteEl.textContent = `📏 Distanza stimata ${from} → ${activeCity}: ~${est} km (0 token).`;
       } else {
         noteEl.textContent = "💡 Inserisci la partenza per stimare i km o apri subito Google Maps.";
       }
@@ -1481,30 +1485,24 @@
 
       document.getElementById("desc-trips").textContent = `Raggiungi ${activeCity} con treni, aerei, bus o auto.`;
       document.getElementById("desc-city").textContent = `Metro, bus, aeroporto e taxi a ${activeCity}.`;
-      document.getElementById("desc-explore").textContent = `B&B, musei, cucina tipica, birrerie e club 18+.`;
-      document.getElementById("desc-auto").textContent = `Percorso verso ${activeCity}, costi, ZTL e noleggio.`;
+      document.getElementById("desc-explore").textContent = `Guida IA per ${activeCity} e ricerca locale.`;
+      document.getElementById("desc-auto").textContent = `Percorso verso ${activeCity}, ZTL, noleggio e costi.`;
 
       document.getElementById("v-destinazione").value = activeCity;
       document.getElementById("t-citta").value = activeCity;
       document.getElementById("explore-city-name").textContent = activeCity;
+      document.getElementById("manual-city-label").textContent = activeCity;
       document.getElementById("auto-city-label").textContent = activeCity;
 
       const maritime = isMaritimeCity(activeCity);
       document.getElementById("btn-open-ferries").classList.toggle("hidden", !maritime);
       document.getElementById("ferry-fallback-wrap").classList.toggle("hidden", maritime);
 
-      document.getElementById("city-maps-links").innerHTML = `
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("metro bus " + activeCity)}" target="_blank" rel="noopener noreferrer">🚇 Metro / Bus</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("stazione " + activeCity)}" target="_blank" rel="noopener noreferrer">🚆 Stazione</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("taxi " + activeCity)}" target="_blank" rel="noopener noreferrer">🚕 Taxi</a>
-      `;
-
-      document.getElementById("explore-quick-links").innerHTML = `
+      document.getElementById("manual-direct-links").innerHTML = `
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🗺️ Maps ${escapeHtml(activeCity)}</a>
         <a class="chip-btn" href="https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🏨 Booking ${escapeHtml(activeCity)}</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("hotel b&b " + activeCity)}" target="_blank" rel="noopener noreferrer">🛏️ B&B Maps</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("birrerie locali notturni " + activeCity)}" target="_blank" rel="noopener noreferrer">🍺 Birrerie & Locali</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("ristoranti tipici " + activeCity)}" target="_blank" rel="noopener noreferrer">🍝 Cucina tipica</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("musei attrazioni " + activeCity)}" target="_blank" rel="noopener noreferrer">🏛️ Musei & Piazze</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("birrerie locali notturni " + activeCity)}" target="_blank" rel="noopener noreferrer">🍺 Locali Maps</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("ristoranti tipici " + activeCity)}" target="_blank" rel="noopener noreferrer">🍝 Cucina Maps</a>
       `;
 
       syncEstimatedDistance();
@@ -1589,10 +1587,40 @@
       pill.className = "diary-pill" + (n > 0 ? " has-items" : "");
     }
 
+    function normalizeDiaryKeyPart(val) {
+      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function findExistingDiaryItem(item, list = getSavedItems()) {
+      const targetFolder = normalizeDiaryKeyPart(item?.cityFolder || activeCity || "Altri / Generali");
+      const targetTitle = normalizeDiaryKeyPart(item?.title);
+      if (!targetTitle) return null;
+
+      return list.find(existing =>
+        normalizeDiaryKeyPart(existing.cityFolder || "Altri / Generali") === targetFolder &&
+        normalizeDiaryKeyPart(existing.title) === targetTitle
+      ) || null;
+    }
+
+    function markButtonAsSaved(btnEl) {
+      if (!btnEl) return;
+      btnEl.classList.add("saved");
+      btnEl.textContent = "✅ Salvato";
+      btnEl.disabled = true;
+    }
+
     function saveItemToDiary(item, btnEl) {
-      if (!item) return;
+      if (!item) return null;
       const list = getSavedItems();
       const folderName = String(item.cityFolder || activeCity || "Altri / Generali").trim();
+      const existing = findExistingDiaryItem(item, list);
+
+      if (existing) {
+        markButtonAsSaved(btnEl);
+        showToast(`ℹ️ Già salvato nella cartella "${folderName}"`);
+        return existing.id;
+      }
+
       const record = {
         id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         cityFolder: folderName,
@@ -1602,11 +1630,7 @@
       list.unshift(record);
       try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 60))); } catch {}
       syncDiaryBadge();
-      if (btnEl) {
-        btnEl.classList.add("saved");
-        btnEl.textContent = "✅ Salvato";
-        btnEl.disabled = true;
-      }
+      markButtonAsSaved(btnEl);
       showToast(`🎒 Salvato nella cartella "${folderName}"!`);
       return record.id;
     }
@@ -1715,11 +1739,29 @@
           document.getElementById("diary-detail-title").textContent = it.title || "Report";
           document.getElementById("diary-detail-meta").textContent = it.savedAt ? `Aggiornato al ${it.savedAt}` : "";
           const rendered = document.getElementById("diary-detail-rendered");
+
           if (it.kind === "ferries" && Array.isArray(it.orari) && it.orari.length) {
             rendered.innerHTML = `${it.summary ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(it.summary)}</p>` : ""}${renderFerryTableHtml(it.orari)}${it.avviso ? `<div class="disclaimer-note">ℹ️ ${escapeHtml(it.avviso)}</div>` : ""}`;
-          } else {
-            rendered.innerHTML = `<div class="option-meta" style="white-space:pre-line; font-size:13.5px; color:var(--text);">${escapeHtml(it.shareText || it.summary || "")}</div>`;
+            showDiaryView("detail");
+            return;
           }
+
+          const cityForItem = it.cityFolder || folder || activeCity || "";
+          const official = safeUrl(it.officialUrl) || extractFirstUrl(it.shareText);
+          const social = safeUrl(it.socialUrl);
+          const mapsUrl = it.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(`${it.title || ""} ${cityForItem}`.trim())}`;
+
+          rendered.innerHTML = `
+            <div class="option-meta" style="white-space:pre-line; font-size:13.5px; color:var(--text);">${escapeHtml(it.shareText || it.summary || "")}</div>
+            <div class="btn-row">
+              <a class="chip-btn fb" href="${escapeHtml(fbSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">f Facebook</a>
+              <a class="chip-btn ig" href="${escapeHtml(igSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+              <a class="chip-btn yt" href="${escapeHtml(ytSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+              ${social ? `<a class="chip-btn" href="${escapeHtml(social)}" target="_blank" rel="noopener noreferrer">🔗 Social</a>` : ""}
+              ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a>` : ""}
+              <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+            </div>
+          `;
           showDiaryView("detail");
         });
       });
@@ -1821,6 +1863,9 @@
             cityFolder: ent.city || activeCity || "Altri / Generali",
             title: ent.title,
             summary: ent.subtitle || ent.description || "",
+            officialUrl: safeUrl(ent.officialUrl),
+            socialUrl: safeUrl(ent.socialUrl),
+            mapsUrl: ent.mapsUrl || "",
             shareText: ent.shareText
           }, btn);
         });
@@ -1837,12 +1882,11 @@
     function openItemDetailModal(ent, sourceCardEl) {
       document.getElementById("item-detail-title").textContent = ent.title || "Dettaglio";
       const official = safeUrl(ent.officialUrl);
+      const social = safeUrl(ent.socialUrl);
       const mapsUrl = ent.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(`${ent.title || ""} ${ent.city || activeCity || ""}`.trim())}`;
-      const photo = safeUrl(ent.imageUrl);
 
       document.getElementById("item-detail-body").innerHTML = `
         <div class="detail-visual-box">
-          ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(ent.title)}" onerror="this.style.display='none'" />` : ""}
           ${ent.subtitle ? `<div style="font-size:12.5px; font-weight:700; color:var(--primary);">${escapeHtml(ent.subtitle)}</div>` : ""}
           ${ent.meta ? `<div class="option-meta">${escapeHtml(ent.meta)}</div>` : ""}
         </div>
@@ -1850,14 +1894,16 @@
         <div class="btn-row">
           <a class="chip-btn fb" href="${escapeHtml(fbSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">f Facebook</a>
           <a class="chip-btn ig" href="${escapeHtml(igSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
-          ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐 Pagina ufficiale</a>` : `<span class="badge">Solo canali social disponibili</span>`}
-          <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+          <a class="chip-btn yt" href="${escapeHtml(ytSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+          ${social ? `<a class="chip-btn" href="${escapeHtml(social)}" target="_blank" rel="noopener noreferrer">🔗 Social</a>` : ""}
+          ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a>` : `<span class="badge">Sito ufficiale non presente</span>`}
+          <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
         </div>
       `;
 
       document.getElementById("item-detail-footer").innerHTML = `
         <div class="btn-row">
-          <button type="button" class="chip-btn save-note" id="detail-btn-save">⭐ Salva nel Diario</button>
+          <button type="button" class="chip-btn save-note" id="detail-btn-save">⭐ Salva</button>
           <button type="button" class="chip-btn" id="detail-btn-copy">📋 Copia</button>
         </div>
         <button type="button" class="chip-btn danger" id="detail-btn-remove">🗑️ Elimina</button>
@@ -1869,6 +1915,9 @@
           cityFolder: ent.city || activeCity || "Altri / Generali",
           title: ent.title,
           summary: ent.subtitle || ent.description || "",
+          officialUrl: official,
+          socialUrl: social,
+          mapsUrl,
           shareText: ent.shareText
         }, e.currentTarget);
       });
@@ -1881,7 +1930,10 @@
         closeModal("item-detail-modal");
         showToast("🗑️ Elemento rimosso dalla vista");
       });
-
+      const detailSaveBtn = document.getElementById("detail-btn-save");
+      if (findExistingDiaryItem({ cityFolder: ent.city || activeCity || "Altri / Generali", title: ent.title })) {
+        markButtonAsSaved(detailSaveBtn);
+      }
       openModal("item-detail-modal");
     }
 
@@ -2115,7 +2167,7 @@
       } finally { btn.disabled = false; }
     });
 
-    // --- MODALE 3: ESPLORA CITTÀ ---
+    // --- MODALE 3: ESPLORA CITTÀ (GUIDA IA) ---
     let lastExploreSnapshot = null;
     const statusExplore = document.getElementById("status-explore");
     const resultExplore = document.getElementById("result-explore");
@@ -2151,7 +2203,7 @@
       try {
         const res = await callViaggiApi({ mode: "esplora", citta: activeCity, categoria: selectedExploreCat });
         const titolo = selectedExploreCat === "nightlife_prive"
-          ? (res.titolo || `Nightlife & Club Privé a ${activeCity}`)
+          ? (res.titolo || `Nightlife & Privé a ${activeCity}`)
           : (res.titolo || `Guida ${activeCity}`);
         const riepilogo = res.riepilogo || "";
         const elementi = Array.isArray(res.elementi) ? res.elementi : [];
@@ -2216,10 +2268,16 @@
       } finally { btn.disabled = false; }
     });
 
-    // --- RICERCA REALE LOCALE PER NOME / INDIZIO (MODE: cerca_locale) ---
+    // --- FINESTRA SEPARATA: RICERCA MANUALE LOCALE ---
     const expManualInput = document.getElementById("exp-manual-input");
     const expManualMsg = document.getElementById("exp-manual-msg");
     const expManualResults = document.getElementById("exp-manual-results");
+
+    document.getElementById("btn-open-manual-search").addEventListener("click", () => {
+      document.getElementById("manual-city-label").textContent = activeCity || "questa città";
+      openModal("manual-search-modal");
+      setTimeout(() => expManualInput.focus(), 60);
+    });
 
     function sanitizeManualQuery(raw) {
       return String(raw || "")
@@ -2250,7 +2308,7 @@
         const elementi = Array.isArray(res.elementi) ? res.elementi : [];
 
         if (!elementi.length) {
-          expManualMsg.textContent = res.riepilogo || `Nessuna corrispondenza reale trovata per "${cleanQ}" a ${activeCity}. Prova con un nome o indizio diverso.`;
+          expManualMsg.textContent = res.riepilogo || `Nessuna corrispondenza reale trovata per "${cleanQ}" a ${activeCity}.`;
           expManualResults.innerHTML = `<div class="empty-state">Nessun locale reale verificato per "${escapeHtml(cleanQ)}".</div>`;
           return;
         }
@@ -2304,12 +2362,16 @@
       }
     });
 
-    // --- MODALE 4: AUTO & NOLEGGIO ---
+    // --- MODALE 4: AUTO & NOLEGGIO + FINESTRA CALCOLATRICE ---
     let lastAutoSnapshot = null;
     document.getElementById("btn-open-auto").addEventListener("click", () => {
       autoOriginChips.classList.add("hidden");
       syncEstimatedDistance();
       openModal("auto-modal");
+    });
+    document.getElementById("btn-open-auto-calc").addEventListener("click", () => {
+      aggiornaCalcoloAuto();
+      openModal("auto-calc-modal");
     });
 
     function aggiornaCalcoloAuto() {
