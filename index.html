@@ -1854,34 +1854,114 @@
 
     async function syncTesterAccess() {
       const wrap = document.getElementById("tester-action-wrap");
-      if (!wrap) return;
+      const token = localStorage.getItem("creabuild_auth_token_v1");
+      if (!token) {
+        if (wrap) wrap.style.display = "none";
+        return;
+      }
+
       try {
         const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
         const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
           ? window.CreaBuildQuota.getAuthHeaders()
-          : { "Content-Type": "application/json" };
+          : {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            };
         const res = await fetch(`${apiBase}/quota`, { headers });
         const data = await res.json().catch(() => ({}));
-        const isTester = data?.user?.is_tester === true;
-        wrap.style.display = isTester ? "inline-flex" : "none";
+        const user = data?.user;
+        if (!user) return;
 
+        // 1. Aggiorna pulsante Tester e modale benvenuto tester
+        const isTester = user.is_tester === true;
+        if (wrap) wrap.style.display = isTester ? "inline-flex" : "none";
         if (isTester && localStorage.getItem(TESTER_NOTICE_HIDE_KEY) !== "1") {
           setTimeout(openTesterWelcomeModal, 500);
         }
+
+        // 2. Aggiorna moduli in anteprima (es. Concorsi Pubblici)
+        if (Array.isArray(user.preview_modules)) {
+          try {
+            localStorage.setItem("ciavia_preview_modules_v1", JSON.stringify(user.preview_modules));
+          } catch {}
+          syncConcorsiPreviewTile();
+        }
+
+        // 3. Mostra messaggio personale dell'Admin con spunta di presa visione
+        const msg = (user.admin_message && typeof user.admin_message === "object" && String(user.admin_message.text || "").trim())
+          ? user.admin_message
+          : null;
+        if (msg) {
+          const modal = document.getElementById("admin-message-modal");
+          const titleEl = document.getElementById("admin-msg-modal-title");
+          const textEl = document.getElementById("admin-msg-modal-text");
+          const linkWrap = document.getElementById("admin-msg-modal-link-wrap");
+          const linkEl = document.getElementById("admin-msg-modal-link");
+          const ackWrap = document.getElementById("admin-msg-ack-wrap");
+          const chkAck = document.getElementById("chk-admin-msg-ack");
+          const btnConfirm = document.getElementById("btn-confirm-admin-msg");
+
+          if (modal && textEl && chkAck && btnConfirm) {
+            const requireAck = msg.ack_required !== false;
+            if (titleEl) titleEl.textContent = "💬 Messaggio da CiavIA";
+            textEl.textContent = String(msg.text || "").trim();
+
+            if (linkWrap && linkEl && msg.link) {
+              linkEl.href = String(msg.link).trim();
+              linkEl.textContent = String(msg.link_label || "Apri link").trim();
+              linkWrap.style.display = "block";
+            } else if (linkWrap) {
+              linkWrap.style.display = "none";
+            }
+
+            chkAck.checked = false;
+            if (ackWrap) ackWrap.style.display = requireAck ? "flex" : "none";
+
+            const setAckBtnState = () => {
+              const allowed = !requireAck || chkAck.checked;
+              btnConfirm.disabled = !allowed;
+              btnConfirm.style.opacity = allowed ? "1" : "0.45";
+              btnConfirm.style.cursor = allowed ? "pointer" : "not-allowed";
+            };
+            setAckBtnState();
+            chkAck.onchange = setAckBtnState;
+
+            btnConfirm.onclick = async () => {
+              if (requireAck && !chkAck.checked) return;
+              btnConfirm.disabled = true;
+              try {
+                await fetch(`${apiBase}/user/dismiss-admin-message`, {
+                  method: "POST",
+                  headers
+                });
+              } catch {}
+              modal.classList.remove("open");
+              document.documentElement.style.overflow = "";
+              document.body.style.overflow = "";
+            };
+
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            modal.classList.add("open");
+          }
+        }
       } catch {}
     }
-    themeBtn.addEventListener("click", () => {
-      const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
-      applyTheme(nextMode);
-    });
 
-    
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
+        applyTheme(nextMode);
+      });
+    }
 
     updateDateTime();
     setInterval(updateDateTime, 30000);
     updateLocalBadges();
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     window.addEventListener("load", syncSupporterBanner);
+
     // --- ACCETTAZIONE OBBLIGATORIA PRIVACY AGGIORNATA (UTENTI GIÀ REGISTRATI) ---
     const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
@@ -2005,92 +2085,6 @@
 
     window.addEventListener("load", checkPrivacyUpdateModal);
     window.addEventListener("load", syncTesterAccess);
-  </script>
-  <script>
-    async function syncAdminMessageAndPreview() {
-      const token = localStorage.getItem("creabuild_auth_token_v1");
-      if (!token) return;
-
-      const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
-      const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
-        ? window.CreaBuildQuota.getAuthHeaders()
-        : { "Content-Type": "application/json" };
-
-      try {
-        const res = await fetch(`${apiBase}/quota`, { headers });
-        const data = await res.json().catch(() => ({}));
-        const user = data?.user;
-        if (!user) return;
-
-        if (Array.isArray(user.preview_modules)) {
-          try {
-            localStorage.setItem("ciavia_preview_modules_v1", JSON.stringify(user.preview_modules));
-          } catch {}
-          syncConcorsiPreviewTile();
-        }
-
-        const msg = (user.admin_message && typeof user.admin_message === "object" && String(user.admin_message.text || "").trim())
-          ? user.admin_message
-          : null;
-        if (!msg) return;
-
-        const modal = document.getElementById("admin-message-modal");
-        const titleEl = document.getElementById("admin-msg-modal-title");
-        const textEl = document.getElementById("admin-msg-modal-text");
-        const linkWrap = document.getElementById("admin-msg-modal-link-wrap");
-        const linkEl = document.getElementById("admin-msg-modal-link");
-        const ackWrap = document.getElementById("admin-msg-ack-wrap");
-        const chkAck = document.getElementById("chk-admin-msg-ack");
-        const btnConfirm = document.getElementById("btn-confirm-admin-msg");
-        if (!modal || !textEl || !chkAck || !btnConfirm) return;
-
-        const requireAck = msg.ack_required !== false;
-        if (titleEl) titleEl.textContent = "💬 Messaggio da CiavIA";
-        textEl.textContent = String(msg.text || "").trim();
-
-        if (linkWrap && linkEl && msg.link) {
-          linkEl.href = String(msg.link).trim();
-          linkEl.textContent = String(msg.link_label || "Apri link").trim();
-          linkWrap.style.display = "block";
-        } else if (linkWrap) {
-          linkWrap.style.display = "none";
-        }
-
-        chkAck.checked = false;
-        if (ackWrap) ackWrap.style.display = requireAck ? "flex" : "none";
-
-        function setAckBtnState() {
-          const allowed = !requireAck || chkAck.checked;
-          btnConfirm.disabled = !allowed;
-          btnConfirm.style.opacity = allowed ? "1" : "0.45";
-          btnConfirm.style.cursor = allowed ? "pointer" : "not-allowed";
-        }
-        setAckBtnState();
-        chkAck.onchange = setAckBtnState;
-
-        btnConfirm.onclick = async () => {
-          if (requireAck && !chkAck.checked) return;
-          btnConfirm.disabled = true;
-          try {
-            await fetch(`${apiBase}/user/dismiss-admin-message`, {
-              method: "POST",
-              headers
-            });
-          } catch {}
-          modal.classList.remove("open");
-          document.documentElement.style.overflow = "";
-          document.body.style.overflow = "";
-        };
-
-        document.documentElement.style.overflow = "hidden";
-        document.body.style.overflow = "hidden";
-        modal.classList.add("open");
-      } catch {}
-    }
-
-    window.addEventListener("load", () => {
-      setTimeout(syncAdminMessageAndPreview, 700);
-    });
   </script>
   <script src="quota.js"></script>
   <script src="tutorial.js"></script>
