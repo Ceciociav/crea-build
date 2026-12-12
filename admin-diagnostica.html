@@ -59,7 +59,7 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -99,7 +99,7 @@
       color: var(--muted);
     }
 
-    .top-actions {
+    .top-actions, .filters-row {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -166,14 +166,7 @@
       color: var(--danger-text);
     }
 
-    .auth-row, .filters-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    input[type="password"], input[type="text"], select, input[type="date"] {
+    select {
       padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -206,6 +199,30 @@
       font-weight: 800;
       margin-top: 2px;
       color: var(--primary);
+    }
+
+    /* Area dedicata ai grafici modulari (nuovi grafici si aggiungono qui) */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .chart-panel {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .chart-panel-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .chart-list {
@@ -336,6 +353,20 @@
       border-color: transparent;
     }
 
+    .locked-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .locked-card h2 {
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .locked-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
     .empty {
       padding: 20px;
       text-align: center;
@@ -344,6 +375,8 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -353,7 +386,7 @@
         <img src="Assets/logo.webp" alt="CiavIA" />
         <div>
           <h1>📊 Diagnostica Modelli & Cache</h1>
-          <p>Monitoraggio modelli per pagina, tempi medi e pulizia cache su Supabase</p>
+          <p>Accesso riservato da sessione Admin • Monitoraggio modelli, tempi e cache Supabase</p>
         </div>
       </div>
       <div class="top-actions">
@@ -363,84 +396,97 @@
       </div>
     </header>
 
-    <div class="card">
-      <div class="auth-row">
-        <input type="password" id="admin-key-input" placeholder="Inserisci chiave Admin (x-admin-key)" style="min-width:240px;" />
-        <button type="button" class="btn btn-primary" id="btn-load">🔄 Carica dati</button>
-        <span id="auth-role-badge" class="badge" style="display:none;"></span>
+    <!-- Blocco mostrato se l'utente apre la pagina senza sessione Admin valida -->
+    <section id="locked-view" class="card locked-card hidden">
+      <h2>🔒 Accesso consentito solo da Admin</h2>
+      <p id="locked-reason">Per visualizzare la diagnostica e gestire la cache devi prima effettuare il login dal Pannello Admin.</p>
+      <a href="admin.html" class="btn btn-primary">Vai al login di Admin</a>
+    </section>
+
+    <!-- Contenuto protetto (visibile solo dopo verifica /admin/ping) -->
+    <div id="protected-view" class="hidden">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="filters-row" style="justify-content:space-between;">
+          <div class="filters-row">
+            <span id="auth-role-badge" class="badge">Sessione verificata</span>
+            <span id="last-sync-label" class="cache-sub"></span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-load">🔄 Aggiorna dati</button>
+        </div>
       </div>
+
+      <div id="msg-banner" class="msg-banner" style="margin-bottom:14px;"></div>
+
+      <section class="kpi-grid" id="kpi-grid" style="margin-bottom:14px;">
+        <div class="kpi-box">
+          <div class="kpi-label">Chiamate Loggate</div>
+          <div class="kpi-val" id="kpi-calls">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Da Cache</div>
+          <div class="kpi-val" id="kpi-cache-hits">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Latenza Media</div>
+          <div class="kpi-val" id="kpi-avg-ms">—</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Voci in Cache DB</div>
+          <div class="kpi-val" id="kpi-cache-rows">0</div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:14px;">
+        <h2>
+          <span>📈 Grafici & Analisi Modelli</span>
+          <div class="filters-row">
+            <select id="filter-day">
+              <option value="">Tutti i giorni</option>
+            </select>
+            <select id="filter-module">
+              <option value="tutti">Tutti i moduli</option>
+              <option value="concorsi">concorsi</option>
+              <option value="cerca">cerca (giochi)</option>
+              <option value="build">build</option>
+              <option value="viaggi">viaggi</option>
+              <option value="eventi">eventi</option>
+              <option value="ricambi">ricambi</option>
+              <option value="ia">ia</option>
+              <option value="scrittura">scrittura</option>
+              <option value="dieta">dieta</option>
+            </select>
+          </div>
+        </h2>
+
+        <!-- Griglia modulare per grafici: basta registrare nuovi widget in CHART_REGISTRY -->
+        <div id="charts-grid" class="charts-grid"></div>
+
+        <div id="modules-breakdown" class="module-matrix"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>🗄️ Cache Ricerche su Supabase</span>
+          <div class="filters-row">
+            <button type="button" class="btn btn-warn" id="btn-clear-day" disabled>🗑️ Elimina giorno selezionato</button>
+            <button type="button" class="btn btn-danger" id="btn-clear-all" disabled>💥 Svuota tutta la cache</button>
+          </div>
+        </h2>
+
+        <div id="cache-list" class="cache-list">
+          <div class="empty">Nessun dato caricato.</div>
+        </div>
+      </section>
     </div>
-
-    <div id="msg-banner" class="msg-banner"></div>
-
-    <section class="kpi-grid" id="kpi-grid">
-      <div class="kpi-box">
-        <div class="kpi-label">Chiamate Loggate</div>
-        <div class="kpi-val" id="kpi-calls">0</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Da Cache</div>
-        <div class="kpi-val" id="kpi-cache-hits">0</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Latenza Media</div>
-        <div class="kpi-val" id="kpi-avg-ms">—</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Voci in Cache DB</div>
-        <div class="kpi-val" id="kpi-cache-rows">0</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span>🤖 Modelli usati per pagina / modulo</span>
-        <div class="filters-row">
-          <select id="filter-day">
-            <option value="">Tutti i giorni</option>
-          </select>
-          <select id="filter-module">
-            <option value="tutti">Tutti i moduli</option>
-            <option value="concorsi">concorsi</option>
-            <option value="cerca">cerca (giochi)</option>
-            <option value="build">build</option>
-            <option value="viaggi">viaggi</option>
-            <option value="eventi">eventi</option>
-            <option value="ricambi">ricambi</option>
-            <option value="ia">ia</option>
-            <option value="scrittura">scrittura</option>
-            <option value="dieta">dieta</option>
-          </select>
-        </div>
-      </h2>
-
-      <div id="models-chart" class="chart-list">
-        <div class="empty">Inserisci la chiave Admin e clicca <strong>Carica dati</strong>.</div>
-      </div>
-
-      <div id="modules-breakdown" class="module-matrix"></div>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span>🗄️ Cache Ricerche su Supabase</span>
-        <div class="filters-row">
-          <button type="button" class="btn btn-warn" id="btn-clear-day" disabled>🗑️ Elimina giorno selezionato</button>
-          <button type="button" class="btn btn-danger" id="btn-clear-all" disabled>💥 Svuota tutta la cache</button>
-        </div>
-      </h2>
-
-      <div id="cache-list" class="cache-list">
-        <div class="empty">Nessun dato caricato.</div>
-      </div>
-    </section>
   </div>
 
   <script>
     const API_BASE = "https://crea-build-server.onrender.com";
-    const KEY_STORAGE = "ciavia_admin_diag_key_v1";
+    // Chiave condivisa con admin.html dopo il login riuscito
+    const ADMIN_SESSION_KEY = "ciavia_admin_session_key_v1";
     const THEME_STORAGE = "creabuild_theme_mode";
 
+    let activeAdminKey = "";
     let state = {
       logs: [],
       cacheItems: [],
@@ -448,7 +494,8 @@
       canWrite: false
     };
 
-    const keyInput = document.getElementById("admin-key-input");
+    const lockedView = document.getElementById("locked-view");
+    const protectedView = document.getElementById("protected-view");
     const filterDay = document.getElementById("filter-day");
     const filterModule = document.getElementById("filter-module");
     const banner = document.getElementById("msg-banner");
@@ -476,25 +523,114 @@
     .replace(/"/g, "&quot;");
 }
 
-    function getAdminKey() {
-      return (keyInput.value || sessionStorage.getItem(KEY_STORAGE) || "").trim();
+    function showLocked(reason) {
+      activeAdminKey = "";
+      protectedView.classList.add("hidden");
+      lockedView.classList.remove("hidden");
+      if (reason) {
+        document.getElementById("locked-reason").textContent = reason;
+      }
+    }
+
+    function showUnlocked() {
+      lockedView.classList.add("hidden");
+      protectedView.classList.remove("hidden");
     }
 
     async function adminFetch(path, options = {}) {
-      const k = getAdminKey();
-      if (!k) throw new Error("Inserisci prima la chiave Admin.");
-      sessionStorage.setItem(KEY_STORAGE, k);
+      if (!activeAdminKey) {
+        throw new Error("Sessione Admin non attiva.");
+      }
       const res = await fetch(API_BASE + path, {
         ...options,
         headers: {
           "Content-Type": "application/json",
-          "x-admin-key": k,
+          "x-admin-key": activeAdminKey,
           ...(options.headers || {})
         }
       });
       const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        showLocked("La sessione Admin non è valida o è scaduta. Accedi nuovamente da Admin.");
+        throw new Error(json.errore || "Accesso negato.");
+      }
       if (!res.ok) throw new Error(json.errore || `Errore HTTP ${res.status}`);
       return json;
+    }
+
+    // Helper riutilizzabile per disegnare grafici a barre orizzontali
+    function renderHorizontalBars(items) {
+      if (!items.length) {
+        return '<div class="empty">Nessun dato per il filtro selezionato.</div>';
+      }
+      const maxVal = Math.max(...items.map(i => i.value), 1);
+      return `<div class="chart-list">` + items.map(item => {
+        const pct = Math.max(4, Math.round((item.value / maxVal) * 100));
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${escapeHtml(item.label)}</span>
+              <span>${escapeHtml(item.rightText)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    // Registro estensibile per futuri grafici: aggiungi un oggetto qui per avere un nuovo pannello grafico
+    const CHART_REGISTRY = [
+      {
+        id: "modelli-utilizzo",
+        title: "🤖 Chiamate per modello",
+        render: ({ logsFiltered }) => {
+          const map = new Map();
+          for (const l of logsFiltered) {
+            const m = l.modello || "sconosciuto";
+            map.set(m, (map.get(m) || 0) + 1);
+          }
+          const rows = [...map.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, value]) => ({
+              label,
+              value,
+              rightText: `${value} ${value === 1 ? "volta" : "volte"}`
+            }));
+          return renderHorizontalBars(rows);
+        }
+      },
+      {
+        id: "moduli-utilizzo",
+        title: "📄 Chiamate per pagina / modulo",
+        render: ({ logsFiltered }) => {
+          const map = new Map();
+          for (const l of logsFiltered) {
+            const mod = l.modulo || "generico";
+            map.set(mod, (map.get(mod) || 0) + 1);
+          }
+          const rows = [...map.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, value]) => ({
+              label,
+              value,
+              rightText: `${value} ${value === 1 ? "ricerca" : "ricerche"}`
+            }));
+          return renderHorizontalBars(rows);
+        }
+      }
+    ];
+
+    function renderChartsGrid(ctx) {
+      const grid = document.getElementById("charts-grid");
+      grid.innerHTML = CHART_REGISTRY.map(chart => `
+        <div class="chart-panel" data-chart-id="${escapeHtml(chart.id)}">
+          <div class="chart-panel-title"><span>${escapeHtml(chart.title)}</span></div>
+          <div>${chart.render(ctx)}</div>
+        </div>
+      `).join("");
     }
 
     function renderStatsAndChart() {
@@ -512,36 +648,9 @@
       document.getElementById("kpi-avg-ms").textContent = avgMs !== null ? `${(avgMs / 1000).toFixed(1)}s` : "—";
       document.getElementById("kpi-cache-rows").textContent = String(cacheFiltered.length);
 
-      // Aggregazione per modello
-      const modelMap = new Map();
-      for (const l of logsFiltered) {
-        const m = l.modello || "sconosciuto";
-        modelMap.set(m, (modelMap.get(m) || 0) + 1);
-      }
+      renderChartsGrid({ logsFiltered, cacheFiltered, allLogs: state.logs, allCache: state.cacheItems });
 
-      const chartEl = document.getElementById("models-chart");
-      if (!modelMap.size) {
-        chartEl.innerHTML = '<div class="empty">Nessun log modello per il filtro selezionato.</div>';
-      } else {
-        const sorted = [...modelMap.entries()].sort((a, b) => b[1] - a[1]);
-        const maxVal = sorted[0][1] || 1;
-        chartEl.innerHTML = sorted.map(([modName, count]) => {
-          const pct = Math.max(4, Math.round((count / maxVal) * 100));
-          return `
-            <div class="bar-row">
-              <div class="bar-meta">
-                <span>${escapeHtml(modName)}</span>
-                <span>${count} ${count === 1 ? "volta" : "volte"}</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${pct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // Dettaglio per modulo / pagina
+      // Dettaglio modelli per singolo modulo / pagina
       const byMod = new Map();
       for (const l of logsFiltered) {
         const mod = l.modulo || "generico";
@@ -564,7 +673,7 @@
         }).join("");
       }
 
-      // Lista voci cache
+      // Lista voci cache su Supabase
       const cacheEl = document.getElementById("cache-list");
       if (!cacheFiltered.length) {
         cacheEl.innerHTML = '<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>';
@@ -621,11 +730,11 @@
       state.cacheItems = data.cacheItems || [];
       state.canWrite = Boolean(data.canWrite);
 
-      const badge = document.getElementById("auth-role-badge");
-      badge.style.display = "inline-block";
-      badge.textContent = `Ruolo: ${data.role}${state.canWrite ? " (scrittura attiva)" : " (sola lettura)"}`;
+      document.getElementById("auth-role-badge").textContent =
+        `Ruolo: ${data.role}${state.canWrite ? " (gestione cache attiva)" : " (sola lettura)"}`;
+      document.getElementById("last-sync-label").textContent =
+        `Aggiornato alle ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
 
-      // Aggiorna select giorni mantenendo selezione corrente
       const currentDay = filterDay.value;
       const days = data.giorniDisponibili || [];
       filterDay.innerHTML = `<option value="">Tutti i giorni</option>` +
@@ -634,9 +743,27 @@
       renderStatsAndChart();
     }
 
+    async function initFromAdminSession() {
+      const savedKey = (sessionStorage.getItem(ADMIN_SESSION_KEY) || "").trim();
+      if (!savedKey) {
+        showLocked("Nessuna sessione Admin attiva. Entra prima da admin.html per accedere alla diagnostica.");
+        return;
+      }
+
+      activeAdminKey = savedKey;
+      try {
+        await adminFetch("/admin/ping");
+        showUnlocked();
+        await caricaDiagnostica();
+      } catch (e) {
+        if (activeAdminKey) {
+          showMsg(e.message, "err");
+        }
+      }
+    }
+
     document.getElementById("btn-load").addEventListener("click", async () => {
       try {
-        showMsg("Caricamento diagnostica...", "ok");
         await caricaDiagnostica();
         showMsg("Dati aggiornati da Supabase.", "ok");
       } catch (e) {
@@ -676,11 +803,7 @@
       }
     });
 
-    const savedK = sessionStorage.getItem(KEY_STORAGE);
-    if (savedK) {
-      keyInput.value = savedK;
-      caricaDiagnostica().catch(() => {});
-    }
+    initFromAdminSession();
   </script>
 </body>
 </html>
