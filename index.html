@@ -1177,6 +1177,22 @@
       </div>
     </div>
   </div>
+  <!-- MODALE SCELTA SCHEDE PRIMO ACCESSO -->
+  <div class="install-modal-backdrop" id="first-home-modal" role="dialog" aria-modal="true" aria-labelledby="first-home-title" style="cursor:default;">
+    <div class="install-modal-box">
+      <div class="install-modal-header">
+        <h3 id="first-home-title">✨ Scegli le schede della tua Home</h3>
+      </div>
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.45;">
+        Per iniziare senza confusione abbiamo pre-selezionato <strong>Alimentazione & Dieta</strong> ed <strong>Eventi & Locali</strong>. Aggiungi pure gli altri moduli che ti interessano: potrai sempre modificare questa scelta dal menu <strong>🎛️ Personalizza Home</strong>.
+      </p>
+      <div class="custom-list" id="first-home-list"></div>
+      <div class="install-modal-actions">
+        <button class="btn-modal-sec" id="btn-first-home-all" type="button">Mostra tutte</button>
+        <button class="btn-modal-sec" id="btn-first-home-save" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Conferma la mia Home</button>
+      </div>
+    </div>
+  </div>
   <div class="install-modal-backdrop" id="tester-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="tester-modal-title">
     <div class="install-modal-box">
       <div class="install-modal-header">
@@ -1571,8 +1587,14 @@
       const validIds = defaultTiles.map((t) => t.id);
 
       // Se l'utente non ha mai personalizzato la Home, mostra tutto normalmente
+      const DEFAULT_VISIBLE = ["dieta.html", "eventi.html"];
       if (!saved) {
-        return { order: [...validIds], hidden: [], known: [...validIds], isCustom: false };
+        return {
+          order: [...validIds],
+          hidden: validIds.filter((id) => !DEFAULT_VISIBLE.includes(id)),
+          known: [...validIds],
+          isCustom: false
+        };
       }
 
       const order = Array.isArray(saved.order)
@@ -1765,7 +1787,8 @@
       if (e.target === customizeModal) closeCustomizeModal();
     });
     document.getElementById("btn-reset-customize")?.addEventListener("click", () => {
-      localStorage.removeItem(HOME_LAYOUT_KEY);
+      const validIds = defaultTiles.map((t) => t.id);
+      saveHomeLayout({ order: [...validIds], hidden: [], known: [...validIds] });
       applyHomeLayout();
       renderCustomizeList();
     });
@@ -2084,7 +2107,81 @@
       setTimeout(() => syncInstallNoticeBanner(false), 350);
     });
 
-    window.addEventListener("load", checkPrivacyUpdateModal);
+    // --- ONBOARDING SCELTA SCHEDE PRIMO ACCESSO ---
+    function openFirstHomeModalIfNeeded() {
+      if (safeJsonParse(HOME_LAYOUT_KEY)) return;
+      if (document.querySelector(".install-modal-backdrop.open")) return;
+
+      const modal = document.getElementById("first-home-modal");
+      const listEl = document.getElementById("first-home-list");
+      const btnSave = document.getElementById("btn-first-home-save");
+      const btnAll = document.getElementById("btn-first-home-all");
+      if (!modal || !listEl || !btnSave) return;
+
+      const defaultChecked = new Set(["dieta.html", "eventi.html"]);
+      listEl.innerHTML = "";
+
+      defaultTiles.forEach((item) => {
+        if (item.el.hasAttribute("data-soon")) return;
+        const desc = (item.el.querySelector("p")?.textContent || "").trim();
+
+        const row = document.createElement("div");
+        row.className = "custom-row";
+
+        const label = document.createElement("label");
+        label.className = "custom-row-label";
+        label.style.alignItems = "flex-start";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = item.id;
+        cb.checked = defaultChecked.has(item.id);
+        cb.style.marginTop = "2px";
+
+        const txtWrap = document.createElement("span");
+        txtWrap.innerHTML = `${item.icon} ${item.title}<br><small style="font-weight:500;color:var(--muted);">${desc}</small>`;
+
+        label.append(cb, txtWrap);
+        row.appendChild(label);
+        listEl.appendChild(row);
+      });
+
+      const closeAndApply = (hiddenIds) => {
+        const validIds = defaultTiles.map((t) => t.id);
+        saveHomeLayout({ order: [...validIds], hidden: hiddenIds, known: [...validIds] });
+        applyHomeLayout();
+        modal.classList.remove("open");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+      };
+
+      btnSave.onclick = () => {
+        const checkedIds = Array.from(listEl.querySelectorAll('input[type="checkbox"]:checked')).map((c) => c.value);
+        if (!checkedIds.length) {
+          alert("Seleziona almeno una scheda per la tua Home.");
+          return;
+        }
+        const hiddenIds = defaultTiles.map((t) => t.id).filter((id) => !checkedIds.includes(id));
+        closeAndApply(hiddenIds);
+      };
+
+      if (btnAll) {
+        btnAll.onclick = () => closeAndApply([]);
+      }
+
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("btn-accept-privacy-update")?.addEventListener("click", () => {
+      setTimeout(openFirstHomeModalIfNeeded, 150);
+    });
+
+    window.addEventListener("load", () => {
+      checkPrivacyUpdateModal();
+      setTimeout(openFirstHomeModalIfNeeded, 250);
+    });
     window.addEventListener("load", syncTesterAccess);
   </script>
   <script src="quota.js"></script>
