@@ -457,6 +457,10 @@
       Chiave Admin / Collaboratore
       <input id="adminKeyInput" type="password" placeholder="Incolla qui la chiave segreta" autocomplete="off" />
     </label>
+    <label class="field">
+      Codice Google Authenticator (6 cifre)
+      <input id="totpCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="Es. 123456" autocomplete="one-time-code" />
+    </label>
     <div id="loginError" class="msg-err"></div>
     <button id="loginBtn" class="primary" type="button">Entra nel Centro di Controllo</button>
   </div>
@@ -1541,23 +1545,46 @@
       $("appScreen").classList.add("hidden");
       $("loginScreen").classList.remove("hidden");
       $("adminKeyInput").value = "";
+      if ($("totpCodeInput")) $("totpCodeInput").value = "";
     };
 
     $("loginBtn").onclick = async () => {
       $("loginError").textContent = "";
       const baseUrl = $("apiUrlInput").value.trim();
       const key = $("adminKeyInput").value.trim();
-      if (!baseUrl || !key) { $("loginError").textContent = "Inserisci URL del server e chiave."; return; }
-      state.baseUrl = baseUrl;
-      state.key = key;
+      const totpCode = ($("totpCodeInput")?.value || "").replace(/\s+/g, "").trim();
+
+      if (!baseUrl || !key) {
+        $("loginError").textContent = "Inserisci URL del server e chiave.";
+        return;
+      }
+
+      $("loginBtn").disabled = true;
       try {
+        const res = await fetch(`${baseUrl.replace(/\/+$/, "")}/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key, totpCode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.errore || `Errore HTTP ${res.status}`);
+
+        const sessionToken = data.sessionToken || key;
+        state.baseUrl = baseUrl;
+        state.key = sessionToken;
+
         await loadAllData();
         sessionStorage.setItem(SESSION_URL_STORE, baseUrl);
-        sessionStorage.setItem(SESSION_KEY_STORE, key);
+        sessionStorage.setItem(SESSION_KEY_STORE, sessionToken);
+        if ($("totpCodeInput")) $("totpCodeInput").value = "";
         $("btn-apri-diagnostica")?.classList.remove("hidden");
         $("loginScreen").classList.add("hidden");
         $("appScreen").classList.remove("hidden");
-      } catch (e) { $("loginError").textContent = e.message; }
+      } catch (e) {
+        $("loginError").textContent = e.message;
+      } finally {
+        $("loginBtn").disabled = false;
+      }
     };
 
     (async function autoRestoreSession() {

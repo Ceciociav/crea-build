@@ -26,6 +26,7 @@
       --accent-hover: #059669;
       --accent-soft: rgba(16, 185, 129, 0.14);
       --blue-soft: rgba(14, 165, 233, 0.14);
+      --blue-text: #0369a1;
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
       --danger-soft: #fee2e2;
@@ -46,20 +47,22 @@
       --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.16);
+      --primary-soft: rgba(79, 107, 255, 0.18);
       --accent: #10b981;
       --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-soft: rgba(16, 185, 129, 0.2);
       --blue-soft: rgba(14, 165, 233, 0.2);
+      --blue-text: #38bdf8;
       --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-soft: rgba(185, 28, 28, 0.24);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
       --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       padding: 24px;
@@ -80,7 +83,7 @@
       padding-bottom: 40px;
     }
 
-    /* TESTATA COMPATTA UNIFORME */
+    /* TESTATA UNIFORME */
     .top-bar {
       display: flex;
       align-items: center;
@@ -88,77 +91,15 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-
-    .brand-inline {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      height: 62px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .brand-tagline {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin-left: auto;
-    }
-
-    .top-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .datetime-ghost {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      opacity: 0.55;
-      white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-    .datetime-ghost:hover { opacity: 1; }
-
-    .utility-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 62px; width: auto; object-fit: contain; display: block; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14)); }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-text h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-tagline { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
     .quota-pill {
       font-size: 12.5px;
@@ -172,13 +113,7 @@
       white-space: nowrap;
     }
 
-    .tool-action {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
     .tool-btn {
       display: inline-flex;
       align-items: center;
@@ -196,14 +131,7 @@
       box-shadow: var(--shadow);
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-
-    .tool-btn:hover, .tool-btn:focus-visible {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      outline: none;
-    }
-
+    .tool-btn:hover { transform: translateY(-1px); background: var(--surface-hover); border-color: var(--primary); }
     .tool-tooltip {
       position: absolute;
       top: calc(100% + 7px);
@@ -219,128 +147,118 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      transition: 0.15s ease;
       z-index: 30;
     }
+    .tool-action:hover .tool-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* PLANCIA MINIMAL: 1 RETTANGOLARE + 2 QUADRATI */
-    .profile-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .profile-tile-trigger {
+    /* BARRA AGENDA UNICA (STILE DIARIO VIAGGI / CONCORSI) */
+    .agenda-tile {
       width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: transparent;
-      border: none;
-      padding: 0;
+      gap: 14px;
       color: var(--text);
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
-    .profile-tile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
+    .agenda-tile:hover { transform: translateY(-1px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+    .agenda-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .tile-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       flex-shrink: 0;
     }
-    .tile-icon.tone-profile { background: var(--accent-soft); }
-    .tile-icon.tone-frigo { background: var(--blue-soft); }
-    .tile-icon.tone-agenda { background: var(--amber-soft); }
-
-    .profile-tile-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+    .agenda-icon-big {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 26px;
     }
+    .tone-agenda { background: var(--amber-soft); }
+    .tone-menu { background: var(--accent-soft); }
+    .tone-frigo { background: var(--blue-soft); }
 
-    .profile-tile-text strong {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .profile-tile-text span {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .profile-edit-pill {
+    .agenda-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .agenda-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+    .agenda-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .agenda-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .agenda-pill.has-items { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 
-    .profile-tile-trigger:hover .profile-edit-pill {
-      border-color: var(--primary);
-      background: var(--surface-hover);
+    /* BARRA SOTTILE PROFILO */
+    .profile-bar {
+      width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .profile-bar:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .profile-bar.empty-highlight {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .profile-bar-info { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13.5px; font-weight: 700; }
+    .profile-bar-info span.muted { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    .profile-bar-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .profile-actions {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* 2 QUADRATI AFFIANCATI */
+    /* 2 TASTI PRINCIPALI */
     .squares-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-
     .square-tile {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      min-height: 152px;
+      min-height: 156px;
       padding: 18px;
       border-radius: 18px;
       background: var(--card);
@@ -350,54 +268,23 @@
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow);
-      touch-action: manipulation;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
-    .square-tile:hover,
-    .square-tile:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
-      outline: none;
-    }
-    .square-tile:active { transform: scale(0.985); }
-
-    .square-head {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .square-badge {
-      font-size: 11.5px;
+    .square-tile:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+    .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .square-tag {
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--surface-hover);
       color: var(--muted);
       white-space: nowrap;
     }
-    .square-badge.has-items {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .square-body h2 {
-      margin: 0 0 3px;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .square-body p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .square-tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .square-tag.blue { background: var(--blue-soft); color: var(--blue-text); }
+    .square-body h2 { margin: 0 0 3px; font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+    .square-body p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 
     .disclaimer {
       padding: 9px 13px;
@@ -409,7 +296,7 @@
       border-radius: 11px;
     }
 
-    /* PULSANTI */
+    /* PULSANTI & CONTROLLI */
     .btn-primary {
       width: 100%;
       padding: 12px 16px;
@@ -421,63 +308,29 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s ease;
     }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      color: #ffffff;
-    }
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); color: #ffffff; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 13px;
-      border-radius: 11px;
+      padding: 8px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
       white-space: nowrap;
-      transition: 0.15s ease;
     }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-    .btn-accent-soft {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s ease;
-    }
-    .btn-accent-soft:hover {
-      background: var(--accent);
-      color: #052e16;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .act-btn {
       display: inline-flex;
       align-items: center;
@@ -492,52 +345,42 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
     }
     .act-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
-    .act-btn.save {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #052e16;
-    }
-    .act-btn.wa {
-      background: var(--wa-bg);
-      border-color: var(--wa-bg);
-      color: #ffffff;
-    }
-    .act-btn.danger {
-      background: var(--danger-soft);
-      border-color: transparent;
-      color: var(--danger-text);
-    }
+    .act-btn.save { background: var(--accent); border-color: var(--accent); color: #052e16; }
+    .act-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .act-btn.amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
+    .act-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
+    .act-btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger-text); }
 
-    /* FORM & MODALI */
-    .grid-2 {
+    .segment-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 12px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .segment-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
       color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .field input,
-    .field select,
-    .field textarea {
+    .segment-btn.active { background: var(--accent); color: #052e16; }
+
+    /* FORM */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -548,130 +391,88 @@
       font-size: 14px;
       outline: none;
     }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
-      z-index: 9999;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: var(--card);
-      color: var(--text);
+    /* CARD & CARTELLE */
+    .folder-card {
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 700px;
-      max-height: 84dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
-    }
-
-    .modal-header {
+      border-radius: 14px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-    }
+    .folder-card:hover { border-color: var(--accent); background: var(--surface-hover); }
 
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    .agenda-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-intro {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
-      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
+    .agenda-item:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .agenda-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .agenda-item-title { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .agenda-item-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .agenda-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .agenda-badge.star { background: var(--amber-soft); color: var(--amber-text); }
 
-    /* SVUOTA-FRIGO DENTRO MODALE */
-    .mode-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-    }
-    .mode-pill {
+    /* STELLE & CHIP CHECK-IN */
+    .stars-row { display: flex; gap: 8px; justify-content: center; padding: 4px 0; }
+    .star-btn {
+      font-size: 28px;
+      background: none;
       border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 10px;
-      border-radius: 9px;
+      cursor: pointer;
+      opacity: 0.3;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      padding: 2px 4px;
+    }
+    .star-btn.lit { opacity: 1; transform: scale(1.08); }
+
+    .feel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .feel-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
     }
-    .mode-pill.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: var(--shadow);
-    }
+    .feel-chip.active { background: var(--accent); border-color: var(--accent); color: #052e16; }
 
-    .upload-zone {
-      border: 2px dashed var(--border);
+    .adapt-banner {
+      padding: 11px 13px;
       border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      background: var(--surface-subtle);
-      cursor: pointer;
-      font-size: 13.5px;
-    }
-    .upload-zone:hover { border-color: var(--accent); }
-
-    .preview-wrap {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 12.5px;
+      line-height: 1.45;
       display: none;
-      margin-top: 10px;
-      text-align: center;
+      flex-direction: column;
+      gap: 6px;
     }
-    .preview-wrap img {
-      max-width: 100%;
-      max-height: 190px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
+    .adapt-banner.show { display: flex; }
 
     .status-box {
       display: none;
@@ -683,98 +484,28 @@
       border: 1px solid var(--border);
     }
     .status-box.show { display: block; }
-    .status-box.error {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: transparent;
-    }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
-    .save-meta-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
+    .upload-zone {
+      border: 2px dashed var(--border);
       border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* AGENDA DENTRO MODALE */
-    .agenda-filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .filter-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      padding: 18px;
+      text-align: center;
       background: var(--surface-subtle);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
+      font-size: 13.5px;
     }
-    .filter-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #052e16;
-    }
+    .upload-zone:hover { border-color: var(--accent); }
+    .preview-wrap { display: none; margin-top: 10px; text-align: center; }
+    .preview-wrap img { max-width: 100%; max-height: 190px; border-radius: 10px; border: 1px solid var(--border); }
 
-    .agenda-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .agenda-item {
+    .verify-box {
+      padding: 10px 12px;
+      border-radius: 10px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .agenda-item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .agenda-item-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-    }
-
-    .agenda-item-desc {
-      margin: 2px 0 0;
       font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .agenda-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      line-height: 1.5;
     }
 
     .empty-state {
@@ -786,28 +517,46 @@
       border-radius: 12px;
     }
 
-    .formatted-report {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text);
-    }
-    .formatted-report h3 {
-      margin: 14px 0 6px;
-      font-size: 15.5px;
-      font-weight: 800;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
-    }
+    .formatted-report { font-size: 14px; line-height: 1.6; color: var(--text); }
+    .formatted-report h3 { margin: 14px 0 6px; font-size: 15.5px; font-weight: 800; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
     .formatted-report h3:first-child { margin-top: 0; }
-    .formatted-report h4 {
-      margin: 10px 0 4px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .formatted-report h4 { margin: 10px 0 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
     .formatted-report p { margin: 0 0 8px; }
     .formatted-report ul { margin: 0 0 10px; padding-left: 20px; }
     .formatted-report li { margin-bottom: 4px; }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 460px; }
+    .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
+    .modal-intro { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 
     .toast {
       position: fixed;
@@ -823,40 +572,37 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 10000;
+      z-index: 10100;
     }
     .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
       body { padding: 14px 12px 28px; }
       .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-      .brand-inline { gap: 10px; }
       .brand-logo { height: 48px; }
       .brand-text h1 { font-size: 19px; }
-      .brand-tagline { font-size: 12px; }
       .top-controls { align-items: stretch; margin-left: 0; }
       .datetime-ghost, .tool-tooltip { display: none; }
       .utility-toolbar { justify-content: space-between; gap: 6px; }
-      .quota-pill { padding: 7px 10px; font-size: 12px; }
-      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .profile-tile { padding: 14px; }
-      .profile-actions { grid-template-columns: 1fr; }
+      .agenda-tile { padding: 16px; border-radius: 22px; }
+      .squares-grid { gap: 10px; }
       .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
-      .tile-icon { width: 42px; height: 42px; font-size: 21px; border-radius: 12px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
       .square-body h2 { font-size: 15px; }
-      .square-body p { font-size: 12px; }
+      .square-body p { font-size: 11.5px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- TESTATA UNIFORME CON TASTO INFO -->
     <header class="top-bar">
       <div class="brand-inline">
         <img class="brand-logo" src="Assets/chef_logo.webp" alt="Mascotte Alimentazione CiavIA" />
         <div class="brand-text">
           <h1>🥗 Alimentazione & Dieta</h1>
-          <p class="brand-tagline">Profilo, menu settimanale con spesa, Svuota-Frigo e Agenda in Cloud.</p>
+          <p class="brand-tagline">Menu settimanali adattivi, Svuota-Frigo e Agenda a cartelle in Cloud.</p>
         </div>
       </div>
 
@@ -864,9 +610,15 @@
         <div class="top-meta-row">
           <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
         </div>
-
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-open-guide" type="button" aria-label="Come funziona" aria-describedby="tip-guide">
+              <span>ℹ️</span>
+            </button>
+            <span class="tool-tooltip" id="tip-guide" role="tooltip">Come funziona</span>
+          </div>
 
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
@@ -893,52 +645,85 @@
       </div>
     </header>
 
-    <!-- 1. RIQUADRO RETTANGOLARE: PROFILO + MENU & PIANO -->
-    <section class="profile-tile" aria-label="Il tuo Profilo">
-      <button type="button" class="profile-tile-trigger" id="btn-open-profile">
-        <span class="profile-tile-left">
-          <span class="tile-icon tone-profile" aria-hidden="true">👤</span>
-          <span class="profile-tile-text">
-            <strong id="profile-summary-title">Imposta il tuo Profilo</strong>
-            <span id="profile-summary-sub">Tocca qui per inserire i tuoi dati e sbloccare Menu & Spesa.</span>
-          </span>
+    <!-- 1. AGENDA ALIMENTAZIONE (CARTELLE AUTOMATICHE + VOTI SETTIMANALI) -->
+    <button type="button" class="agenda-tile" id="btn-open-agenda">
+      <span class="agenda-left">
+        <span class="tile-icon agenda-icon-big tone-agenda" aria-hidden="true">📒</span>
+        <span class="agenda-text">
+          <strong>Agenda Alimentazione</strong>
+          <span>Settimane votate, Ricette e Piani ordinati in cartelle automatiche.</span>
         </span>
-        <span class="profile-edit-pill" id="profile-edit-pill">➕ Crea</span>
+      </span>
+      <span class="agenda-pill" id="agenda-count-pill">0 salvati</span>
+    </button>
+
+    <!-- 2. BARRA SOTTILE PROFILO -->
+    <button type="button" class="profile-bar empty-highlight" id="btn-open-profile">
+      <span class="profile-bar-info" id="profile-bar-text">
+        <span>👤</span>
+        <span>Imposta il tuo Profilo per sbloccare Menu e Piano</span>
+      </span>
+      <span class="profile-bar-pill" id="profile-bar-pill">➕ Crea</span>
+    </button>
+
+    <!-- 3. DUE TASTI PRINCIPALI -->
+    <section class="squares-grid" aria-label="Strumenti principali">
+      <button type="button" class="square-tile" id="btn-open-planmenu">
+        <div class="square-head">
+          <span class="tile-icon tone-menu" aria-hidden="true">🗓️</span>
+          <span class="square-tag accent">1 token</span>
+        </div>
+        <div class="square-body">
+          <h2>Piano & Menu</h2>
+          <p>Menu 7 giorni + spesa, Piano calorie e adattamento settimanale IA.</p>
+        </div>
       </button>
 
-      <div class="profile-actions" id="profile-actions" style="display:none;">
-        <button type="button" class="btn-accent-soft" id="btn-open-menu-modal">🗓️ Menu 7 Giorni & Spesa</button>
-        <button type="button" class="btn-secondary" id="btn-open-plan-modal">📊 Piano & Calorie</button>
-      </div>
-    </section>
-
-    <!-- 2. DUE RIQUADRI QUADRATI: SVUOTA-FRIGO & LA MIA AGENDA -->
-    <section class="squares-grid" aria-label="Strumenti rapidi">
-      <button type="button" class="square-tile" id="btn-open-frigo-modal">
+      <button type="button" class="square-tile" id="btn-open-frigo">
         <div class="square-head">
           <span class="tile-icon tone-frigo" aria-hidden="true">🧊</span>
-          <span class="square-badge">Testo / Foto</span>
+          <span class="square-tag blue">Testo / Foto</span>
         </div>
         <div class="square-body">
           <h2>Svuota-Frigo</h2>
-          <p>Crea ricette con ciò che hai in casa.</p>
-        </div>
-      </button>
-
-      <button type="button" class="square-tile" id="btn-open-agenda-modal">
-        <div class="square-head">
-          <span class="tile-icon tone-agenda" aria-hidden="true">📒</span>
-          <span class="square-badge" id="agenda-count-badge">0 salvati</span>
-        </div>
-        <div class="square-body">
-          <h2>La mia Agenda</h2>
-          <p>Ricette, menu, spesa e piani in Cloud.</p>
+          <p>Crea ricette veloci con quello che hai in casa.</p>
         </div>
       </button>
     </section>
 
     <div class="disclaimer">
       ℹ️ Scopo informativo e organizzativo: per esigenze cliniche o patologie consulta un medico o nutrizionista.
+    </div>
+  </div>
+
+  <!-- MODALE INFO: COME FUNZIONA -->
+  <div class="modal-backdrop top-layer" id="guide-modal" role="dialog" aria-modal="true">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3>ℹ️ Come usare Alimentazione & Dieta</h3>
+        <button type="button" class="btn-secondary" data-close-modal="guide-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body">
+        <div class="verify-box">
+          <strong>1. Crea il tuo Profilo (una sola volta):</strong><br />
+          Inserisci età, peso, altezza e obiettivo. Resta salvato nella barra sottile e calibra tutte le risposte.
+        </div>
+        <div class="verify-box">
+          <strong>2. Genera Piano o Menu 7 Giorni:</strong><br />
+          Tocca <strong>🗓️ Piano & Menu</strong> per creare il menu settimanale con lista spesa o il piano calorie, poi salvalo nell'<strong>Agenda</strong>.
+        </div>
+        <div class="verify-box">
+          <strong>3. Valuta la settimana & Adatta con l'IA:</strong><br />
+          A fine settimana apri il menu dall'Agenda e tocca <strong>⭐ Valuta settimana</strong>: dai un voto (1–5 stelle) e indica come ti sei sentito. Puoi tenere lo schema o farlo <strong>adattare automaticamente dall'IA</strong> per la settimana dopo.
+        </div>
+        <div class="verify-box">
+          <strong>4. Svuota-Frigo sempre pronto:</strong><br />
+          Scrivi cosa hai in casa (1 token) o carica una foto del frigo (2 token) per ricette istantanee da salvare.
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button type="button" class="btn-primary" style="width:auto;" data-close-modal="guide-modal">Ho capito</button>
+      </div>
     </div>
   </div>
 
@@ -950,7 +735,7 @@
         <button type="button" class="btn-secondary" data-close-modal="profile-modal">✕ Chiudi</button>
       </div>
       <form id="form-profilo" class="modal-body">
-        <p class="modal-intro">Salva i tuoi dati una volta sola: verranno usati per calibrare Menu 7 Giorni, Lista Spesa e ricette.</p>
+        <p class="modal-intro">Dati usati per calibrare Menu 7 Giorni, Piano Calorie e ricette Svuota-Frigo.</p>
         <div class="grid-3">
           <div class="field">
             <label for="sesso">Sesso</label>
@@ -968,7 +753,6 @@
             <input type="number" id="altezza" min="130" max="225" placeholder="176" required />
           </div>
         </div>
-
         <div class="grid-3">
           <div class="field">
             <label for="peso">Peso (kg)</label>
@@ -993,7 +777,6 @@
             </select>
           </div>
         </div>
-
         <div class="grid-2">
           <div class="field">
             <label for="obiettivo">Obiettivo</label>
@@ -1013,56 +796,62 @@
             </select>
           </div>
         </div>
-
         <div class="field">
           <label for="preferenze">Preferenze o intolleranze (opzionale)</label>
           <input type="text" id="preferenze" placeholder="Es. senza lattosio, no pesce azzurro..." />
         </div>
-
         <button type="submit" class="btn-primary">💾 Salva Profilo</button>
       </form>
     </div>
   </div>
 
-  <!-- MODALE 2: MENU 7 GIORNI & SPESA -->
-  <div class="modal-backdrop" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+  <!-- MODALE 2: PIANO & MENU (CON ADATTAMENTO SETTIMANALE IA) -->
+  <div class="modal-backdrop" id="planmenu-modal" role="dialog" aria-modal="true" aria-labelledby="planmenu-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="menu-modal-title">🗓️ Menu 7 Giorni & Spesa</h3>
-        <button type="button" class="btn-secondary" data-close-modal="menu-modal">✕ Chiudi</button>
+        <h3 id="planmenu-modal-title">🗓️ Piano & Menu</h3>
+        <button type="button" class="btn-secondary" data-close-modal="planmenu-modal">✕ Chiudi</button>
       </div>
-      <div class="modal-body">
-        <p class="modal-intro">Genera il menu settimanale calibrato sul tuo profilo con lista della spesa pronta. Puoi salvarlo come Menu o tra le Ricette in Agenda.</p>
+
+      <div style="padding:12px 16px 0; flex-shrink:0;">
+        <div class="segment-bar">
+          <button type="button" class="segment-btn active" id="tab-pm-menu">🗓️ Menu 7 Giorni & Spesa</button>
+          <button type="button" class="segment-btn" id="tab-pm-plan">📊 Piano & Calorie</button>
+        </div>
+      </div>
+
+      <!-- TAB A: MENU 7 GIORNI -->
+      <div class="modal-body" id="pm-menu-view">
+        <div class="adapt-banner" id="adapt-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>🔄 Adattamento attivo dalla settimana precedente</strong>
+            <button type="button" class="act-btn" id="btn-clear-adapt" style="padding:3px 8px; font-size:11px;">✕ Rimuovi</button>
+          </div>
+          <span id="adapt-banner-text"></span>
+        </div>
+
         <div class="field">
-          <label for="note-menu">Note per la settimana (opzionale)</label>
+          <label for="note-menu">Note per questa settimana (opzionale)</label>
           <input type="text" id="note-menu" placeholder="Es. pranzi veloci al lavoro, cucina semplice..." />
         </div>
-        <button type="button" class="btn-primary" id="btn-gen-menu">✨ Genera Menu + Lista Spesa (1 token)</button>
+
+        <button type="button" class="btn-primary" id="btn-gen-menu">✨ Genera Menu 7 Giorni + Spesa (1 token)</button>
         <div id="status-menu" class="status-box"></div>
 
         <div id="menu-result-wrap" style="display:none; flex-direction:column; gap:12px;">
           <div class="btn-row">
-            <button type="button" class="act-btn save" id="btn-save-menu">💾 Salva Menu</button>
-            <button type="button" class="act-btn" id="btn-save-menu-as-recipe">🍳 Salva come Ricetta</button>
+            <button type="button" class="act-btn save" id="btn-save-menu">💾 Salva in Agenda</button>
             <button type="button" class="act-btn" id="btn-copy-menu">📋 Copia</button>
             <button type="button" class="act-btn wa" id="btn-wa-menu">💬 WhatsApp</button>
           </div>
           <div id="out-menu" class="formatted-report"></div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- MODALE 3: PIANO & CALORIE -->
-  <div class="modal-backdrop" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="plan-modal-title">📊 Piano & Calorie</h3>
-        <button type="button" class="btn-secondary" data-close-modal="plan-modal">✕ Chiudi</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-intro">Calcola il tuo fabbisogno giornaliero, i macro consigliati e la strategia alimentare su misura.</p>
-        <button type="button" class="btn-primary" id="btn-gen-plan">✨ Calcola Piano Personalizzato (1 token)</button>
+      <!-- TAB B: PIANO & CALORIE -->
+      <div class="modal-body" id="pm-plan-view" style="display:none;">
+        <p class="modal-intro">Calcola fabbisogno calorico, ripartizione macro e strategia personalizzata sul tuo profilo.</p>
+        <button type="button" class="btn-primary" id="btn-gen-plan">✨ Calcola Piano & Calorie (1 token)</button>
         <div id="status-plan" class="status-box"></div>
 
         <div id="plan-result-wrap" style="display:none; flex-direction:column; gap:12px;">
@@ -1077,7 +866,7 @@
     </div>
   </div>
 
-  <!-- MODALE 4: SVUOTA-FRIGO (INPUT + RISULTATO NELLA STESSA FINESTRA) -->
+  <!-- MODALE 3: SVUOTA-FRIGO -->
   <div class="modal-backdrop" id="frigo-modal" role="dialog" aria-modal="true" aria-labelledby="frigo-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -1085,13 +874,11 @@
         <button type="button" class="btn-secondary" data-close-modal="frigo-modal">✕ Chiudi</button>
       </div>
       <div class="modal-body">
-        <!-- VISTA 1: INPUT ALIMENTI / FOTO -->
         <div id="frigo-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Scrivi cosa hai in frigo o scatta una foto: CiavIA crea subito una ricetta bilanciata pronta da salvare nella tua Agenda.</p>
-
-          <div class="mode-pills">
-            <button type="button" class="mode-pill active" id="mode-frigo-text">📝 Scrivi alimenti (1 tk)</button>
-            <button type="button" class="mode-pill" id="mode-frigo-photo">📸 Foto frigo (2 tk)</button>
+          <p class="modal-intro">Scrivi cosa hai in frigo o carica una foto: CiavIA crea subito una ricetta bilanciata.</p>
+          <div class="segment-bar">
+            <button type="button" class="segment-btn active" id="mode-frigo-text">📝 Scrivi alimenti (1 tk)</button>
+            <button type="button" class="segment-btn" id="mode-frigo-photo">📸 Foto frigo (2 tk)</button>
           </div>
 
           <div id="box-frigo-text">
@@ -1133,12 +920,11 @@
           <div id="status-frigo" class="status-box"></div>
         </div>
 
-        <!-- VISTA 2: RISULTATO RICETTA + SALVATAGGIO -->
         <div id="frigo-result-view" style="display:none; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
             <button type="button" class="btn-secondary" id="btn-frigo-back">← Nuova ricetta</button>
           </div>
-          <div class="save-meta-box">
+          <div class="verify-box" style="display:flex; flex-direction:column; gap:10px;">
             <div class="grid-2">
               <div class="field">
                 <label for="recipe-save-title">Nome ricetta</label>
@@ -1161,34 +947,44 @@
     </div>
   </div>
 
-  <!-- MODALE 5: LA MIA AGENDA (LISTA + DETTAGLIO + MODIFICA NELLA STESSA FINESTRA) -->
+  <!-- MODALE 4: AGENDA ALIMENTAZIONE A CARTELLE AUTOMATICHE -->
   <div class="modal-backdrop" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="agenda-modal-title">📒 La mia Agenda</h3>
+        <h3 id="agenda-modal-title">📒 Agenda Alimentazione</h3>
         <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕ Chiudi</button>
       </div>
 
-      <!-- VISTA LISTA -->
-      <div class="modal-body" id="agenda-list-view">
-        <div class="agenda-filters" role="group" aria-label="Filtra salvati">
-          <button type="button" class="filter-pill active" data-filter="all">Tutto</button>
-          <button type="button" class="filter-pill" data-filter="recipe">🍳 Ricette</button>
-          <button type="button" class="filter-pill" data-filter="menu">🗓️ Menu & Spesa</button>
-          <button type="button" class="filter-pill" data-filter="plan">📊 Piani</button>
-        </div>
-        <div id="agenda-list" class="agenda-list"></div>
+      <!-- VISTA 1: CARTELLE AUTOMATICHE -->
+      <div class="modal-body" id="agenda-folders-view">
+        <p class="modal-intro">Tutti i tuoi salvataggi divisi in automatico per categoria.</p>
+        <div id="agenda-folders-list" style="display:flex; flex-direction:column; gap:9px;"></div>
       </div>
 
-      <!-- VISTA DETTAGLIO / MODIFICA -->
+      <!-- VISTA 2: ELEMENTI DELLA CARTELLA -->
+      <div class="modal-body" id="agenda-list-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btn-agenda-folders-back">← Cartelle</button>
+          <strong id="agenda-folder-title" style="font-size:15px;">📁 Cartella</strong>
+          <select id="agenda-menu-sort" style="display:none; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;">
+            <option value="date">Più recenti</option>
+            <option value="rating">Punteggio migliore ⭐</option>
+          </select>
+        </div>
+        <div id="agenda-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- VISTA 3: DETTAGLIO / MODIFICA -->
       <div class="modal-body" id="agenda-detail-view" style="display:none;">
-        <div>
-          <button type="button" class="btn-secondary" id="btn-agenda-back">← Torna all'Agenda</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btn-agenda-back">← Torna alla cartella</button>
+          <button type="button" class="act-btn amber" id="btn-open-checkin" style="display:none;">⭐ Valuta settimana</button>
         </div>
 
         <div id="modal-view-mode">
-          <h4 id="modal-item-title" style="margin:6px 0 4px; font-size:16px;"></h4>
-          <p id="modal-item-desc" style="margin:0 0 10px; color:var(--muted); font-size:13px;"></p>
+          <h4 id="modal-item-title" style="margin:4px 0 4px; font-size:16px;"></h4>
+          <p id="modal-item-desc" style="margin:0 0 8px; color:var(--muted); font-size:13px;"></p>
+          <div id="modal-item-checkin-box" class="verify-box" style="display:none; margin-bottom:10px;"></div>
           <div id="modal-item-content" class="formatted-report"></div>
         </div>
 
@@ -1223,6 +1019,57 @@
     </div>
   </div>
 
+  <!-- MODALE 5: CHECK-IN FINE SETTIMANA -->
+  <div class="modal-backdrop top-layer" id="checkin-modal" role="dialog" aria-modal="true">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3>⭐ Valuta la settimana</h3>
+        <button type="button" class="btn-secondary" data-close-modal="checkin-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Dai un punteggio a questo menu e indica come ti sei sentito: l'IA userà questi dati per migliorare la settimana successiva.</p>
+
+        <div>
+          <label style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">Voto settimana</label>
+          <div class="stars-row" id="checkin-stars">
+            <button type="button" class="star-btn" data-star="1">⭐</button>
+            <button type="button" class="star-btn" data-star="2">⭐</button>
+            <button type="button" class="star-btn" data-star="3">⭐</button>
+            <button type="button" class="star-btn" data-star="4">⭐</button>
+            <button type="button" class="star-btn" data-star="5">⭐</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:6px;">Come ti sei sentito?</label>
+          <div class="feel-chips" id="checkin-feels">
+            <button type="button" class="feel-chip" data-feel="Troppa fame">🍽️ Troppa fame</button>
+            <button type="button" class="feel-chip" data-feel="Perfetto e sazio">✅ Perfetto / Sazio</button>
+            <button type="button" class="feel-chip" data-feel="Troppo pesante">😮‍💨 Troppo pesante</button>
+            <button type="button" class="feel-chip" data-feel="Poca energia">🔋 Poca energia</button>
+            <button type="button" class="feel-chip" data-feel="Ottima energia">⚡ Ottima energia</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="checkin-weight">Peso attuale (kg, opz.)</label>
+            <input type="number" id="checkin-weight" step="0.1" min="35" max="250" placeholder="Es. 77.5" />
+          </div>
+          <div class="field">
+            <label for="checkin-note">Nota rapida (opz.)</label>
+            <input type="text" id="checkin-note" maxlength="120" placeholder="Es. meno riso, più pesce..." />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <button type="button" class="btn-primary" id="btn-checkin-adapt">🔄 Salva voto e adatta prossima settimana (IA)</button>
+          <button type="button" class="btn-secondary" id="btn-checkin-keep" style="width:100%;">✅ Salva voto e mantieni questo schema</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script src="quota.js"></script>
@@ -1245,7 +1092,6 @@
 
     // --- TEMA & DATA/ORA ---
     const datetimeEl = document.getElementById("live-datetime");
-    const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const themeTooltip = document.getElementById("tip-theme");
 
@@ -1257,15 +1103,14 @@
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
-    themeBtn?.addEventListener("click", () => {
+    document.getElementById("btn-theme").addEventListener("click", () => {
       applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
     });
 
     function updateDateTime() {
       if (!datetimeEl) return;
       datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
     }
     updateDateTime();
@@ -1326,12 +1171,8 @@
     async function copyClean(text) {
       const clean = cleanPlainText(text);
       if (!clean) return;
-      try {
-        await navigator.clipboard.writeText(clean);
-        showToast("✅ Copiato!");
-      } catch {
-        showToast("⚠️ Impossibile copiare");
-      }
+      try { await navigator.clipboard.writeText(clean); showToast("✅ Copiato!"); }
+      catch { showToast("⚠️ Impossibile copiare"); }
     }
 
     function shareWhatsApp(title, text) {
@@ -1362,38 +1203,23 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove("open");
-      if (!document.querySelector(".modal-backdrop.open")) {
-        document.body.style.overflow = "";
-      }
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
     }
 
     document.querySelectorAll("[data-close-modal]").forEach(btn => {
       btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
     });
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) closeModal(backdrop.id);
-      });
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
-      }
-    });
+    document.getElementById("btn-open-guide").addEventListener("click", () => openModal("guide-modal"));
 
     function suggestRecipeMeta(rawText, ingredientsHint) {
       const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n").map(l => l.trim()).filter(l => l && !/^[-*_]{3,}$/.test(l));
-      let title = "";
-      let desc = "";
+      let title = "", desc = "";
       for (const line of lines) {
-        const cleaned = line
-          .replace(/^#{1,6}\s*/, "")
-          .replace(/^\*+|\*+$/g, "")
-          .replace(/^[-•]\s*/, "")
-          .replace(/^(Titolo|Ricetta|Piatto|Proposta|Opzione\s*1|Pranzo|Cena)\s*:\s*/i, "")
-          .trim();
-        if (!cleaned || cleaned.length < 4) continue;
-        if (/^(ecco|perfetto|ottimo|ciao|certamente|di seguito)/i.test(cleaned)) continue;
+        const cleaned = line.replace(/^#{1,6}\s*/, "").replace(/^\*+|\*+$/g, "").replace(/^[-•]\s*/, "").replace(/^(Titolo|Ricetta|Piatto|Proposta|Opzione\s*1|Pranzo|Cena)\s*:\s*/i, "").trim();
+        if (!cleaned || cleaned.length < 4 || /^(ecco|perfetto|ottimo|ciao|certamente|di seguito)/i.test(cleaned)) continue;
         if (!title) title = cleaned.slice(0, 75);
         else if (!desc && cleaned.length >= 12) { desc = cleaned.slice(0, 130); break; }
       }
@@ -1402,17 +1228,19 @@
       return { title, desc };
     }
 
-    // --- ARCHIVIO CLOUD ---
+    // --- STORAGE CLOUD ---
     function isLoggedInUser() {
       return Boolean(window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function" && window.CreaBuildQuota.getUser());
     }
 
     function getSavedProfile() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || sessionStorage.getItem(STORAGE_KEYS.profile) || "null");
-      } catch {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || sessionStorage.getItem(STORAGE_KEYS.profile) || "null"); }
+      catch { return null; }
+    }
+
+    function saveProfileObj(profile) {
+      if (isLoggedInUser()) localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+      else { try { sessionStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile)); } catch {} }
     }
 
     function loadPlansArchive() {
@@ -1429,6 +1257,7 @@
 
     function savePlansArchive(list) {
       localStorage.setItem(STORAGE_KEYS.plans, JSON.stringify(list.slice(0, 20)));
+      syncAgendaPill();
     }
 
     function loadMenuBundle() {
@@ -1437,10 +1266,7 @@
       try {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          return {
-            menus: Array.isArray(parsed.menus) ? parsed.menus : [],
-            recipes: Array.isArray(parsed.recipes) ? parsed.recipes : []
-          };
+          return { menus: Array.isArray(parsed.menus) ? parsed.menus : [], recipes: Array.isArray(parsed.recipes) ? parsed.recipes : [] };
         }
         if (Array.isArray(parsed)) return { menus: parsed, recipes: [] };
       } catch {
@@ -1451,23 +1277,17 @@
 
     function saveMenuBundle(bundle) {
       localStorage.setItem(STORAGE_KEYS.menuBundle, JSON.stringify({
-        menus: (bundle.menus || []).slice(0, 20),
+        menus: (bundle.menus || []).slice(0, 25),
         recipes: (bundle.recipes || []).slice(0, 40)
       }));
+      syncAgendaPill();
     }
 
-    // --- API /dieta ---
     async function callDietaEndpoint(action, payload) {
       const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
         ? window.CreaBuildQuota.getAuthHeaders()
         : { "Content-Type": "application/json" };
-
-      const res = await fetch(`${API_BASE}/dieta`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ action, ...payload })
-      });
-
+      const res = await fetch(`${API_BASE}/dieta`, { method: "POST", headers, body: JSON.stringify({ action, ...payload }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (data.quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data.quota);
@@ -1483,22 +1303,31 @@
     let currentFrigoText = "";
     let compressedFrigoBase64 = null;
     let frigoMode = "text";
-    let activeAgendaFilter = "all";
-    let openModalItem = null;
+    let openedFolder = null; // "menu" | "recipe" | "plan"
+    let openModalItem = null; // { type, id }
+    let activeAdaptContext = null; // { rating, feeling, weight, note, sourceTitle }
+    let checkinRating = 0;
+    let checkinFeeling = "";
+
+    function syncAgendaPill() {
+      const bundle = loadMenuBundle();
+      const total = bundle.menus.length + bundle.recipes.length + loadPlansArchive().length;
+      const pill = document.getElementById("agenda-count-pill");
+      pill.textContent = total === 1 ? "1 salvato" : `${total} salvati`;
+      pill.className = "agenda-pill" + (total > 0 ? " has-items" : "");
+    }
 
     // --- 1. PROFILO ---
-    function renderProfileTile() {
+    function renderProfileBar() {
       const p = getSavedProfile();
-      const titleEl = document.getElementById("profile-summary-title");
-      const subEl = document.getElementById("profile-summary-sub");
-      const pillEl = document.getElementById("profile-edit-pill");
-      const actionsEl = document.getElementById("profile-actions");
+      const bar = document.getElementById("btn-open-profile");
+      const textEl = document.getElementById("profile-bar-text");
+      const pillEl = document.getElementById("profile-bar-pill");
 
       if (p && p.peso && p.altezza) {
-        titleEl.textContent = `${OB_LABELS[p.obiettivo] || p.obiettivo} • ${p.peso} kg`;
-        subEl.textContent = `${p.eta} anni • ${p.altezza} cm • ${p.pasti} pasti/giorno`;
+        bar.classList.remove("empty-highlight");
+        textEl.innerHTML = `<span>👤</span><span>${escapeHtml(OB_LABELS[p.obiettivo] || p.obiettivo)} • ${escapeHtml(p.peso)} kg</span><span class="muted">(${escapeHtml(p.pasti || 4)} pasti/g)</span>`;
         pillEl.textContent = "✏️ Modifica";
-        actionsEl.style.display = "grid";
 
         if (p.sesso) document.getElementById("sesso").value = p.sesso;
         if (p.eta) document.getElementById("eta").value = p.eta;
@@ -1510,18 +1339,16 @@
         if (p.pasti) document.getElementById("pasti").value = p.pasti;
         if (p.preferenze) document.getElementById("preferenze").value = p.preferenze;
       } else {
-        titleEl.textContent = "Imposta il tuo Profilo";
-        subEl.textContent = "Tocca qui per inserire i dati e sbloccare Menu & Spesa.";
+        bar.classList.add("empty-highlight");
+        textEl.innerHTML = `<span>👤</span><span>Imposta il tuo Profilo per sbloccare Menu e Piano</span>`;
         pillEl.textContent = "➕ Crea";
-        actionsEl.style.display = "none";
       }
     }
 
     document.getElementById("btn-open-profile").addEventListener("click", () => openModal("profile-modal"));
-
     document.getElementById("form-profilo").addEventListener("submit", (e) => {
       e.preventDefault();
-      const profile = {
+      saveProfileObj({
         sesso: document.getElementById("sesso").value,
         eta: Number(document.getElementById("eta").value),
         altezza: Number(document.getElementById("altezza").value),
@@ -1531,44 +1358,82 @@
         obiettivo: document.getElementById("obiettivo").value,
         pasti: document.getElementById("pasti").value,
         preferenze: document.getElementById("preferenze").value.trim()
-      };
-      if (isLoggedInUser()) {
-        localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
-      } else {
-        try { sessionStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile)); } catch {}
-      }
-      renderProfileTile();
+      });
+      renderProfileBar();
       closeModal("profile-modal");
       showToast("✅ Profilo salvato!");
     });
 
-    // --- 2. MENU 7 GIORNI & SPESA ---
-    document.getElementById("btn-open-menu-modal").addEventListener("click", () => {
-      setStatus("status-menu", "");
-      openModal("menu-modal");
+    // --- 2. PIANO & MENU ---
+    function switchPlanMenuTab(tab) {
+      const isMenu = tab === "menu";
+      document.getElementById("tab-pm-menu").classList.toggle("active", isMenu);
+      document.getElementById("tab-pm-plan").classList.toggle("active", !isMenu);
+      document.getElementById("pm-menu-view").style.display = isMenu ? "flex" : "none";
+      document.getElementById("pm-plan-view").style.display = isMenu ? "none" : "flex";
+    }
+
+    function renderAdaptBanner() {
+      const banner = document.getElementById("adapt-banner");
+      const txt = document.getElementById("adapt-banner-text");
+      if (!activeAdaptContext) {
+        banner.classList.remove("show");
+        return;
+      }
+      const parts = [
+        `Voto: ${activeAdaptContext.rating}/5 ⭐`,
+        activeAdaptContext.feeling ? `Sensazione: ${activeAdaptContext.feeling}` : "",
+        activeAdaptContext.weight ? `Peso: ${activeAdaptContext.weight} kg` : "",
+        activeAdaptContext.note ? `Nota: ${activeAdaptContext.note}` : ""
+      ].filter(Boolean);
+      txt.textContent = parts.join(" • ");
+      banner.classList.add("show");
+    }
+
+    document.getElementById("btn-clear-adapt").addEventListener("click", () => {
+      activeAdaptContext = null;
+      renderAdaptBanner();
     });
+
+    document.getElementById("btn-open-planmenu").addEventListener("click", () => {
+      const p = getSavedProfile();
+      if (!p || !p.peso) {
+        showToast("👤 Prima crea il tuo Profilo!");
+        openModal("profile-modal");
+        return;
+      }
+      setStatus("status-menu", "");
+      setStatus("status-plan", "");
+      renderAdaptBanner();
+      switchPlanMenuTab("menu");
+      openModal("planmenu-modal");
+    });
+
+    document.getElementById("tab-pm-menu").addEventListener("click", () => switchPlanMenuTab("menu"));
+    document.getElementById("tab-pm-plan").addEventListener("click", () => switchPlanMenuTab("plan"));
 
     document.getElementById("btn-gen-menu").addEventListener("click", async () => {
       const profile = getSavedProfile();
-      if (!profile || !profile.peso) {
-        setStatus("status-menu", "⚠️ Imposta prima il profilo.", true);
-        return;
-      }
+      if (!profile || !profile.peso) { setStatus("status-menu", "⚠️ Imposta prima il profilo.", true); return; }
       const note = document.getElementById("note-menu").value.trim();
       const btn = document.getElementById("btn-gen-menu");
       btn.disabled = true;
-      setStatus("status-menu", "⏳ Creo menu 7 giorni e lista della spesa...");
+      setStatus("status-menu", activeAdaptContext ? "⏳ Adatto il menu per la nuova settimana..." : "⏳ Creo menu 7 giorni e lista della spesa...");
+
+      const payload = { profile, note };
+      if (activeAdaptContext) {
+        payload.feedbackSettimana = `Settimana precedente (${activeAdaptContext.sourceTitle || "Menu"}): voto ${activeAdaptContext.rating}/5, sensazione: ${activeAdaptContext.feeling || "n.d."}${activeAdaptContext.weight ? `, peso attuale: ${activeAdaptContext.weight} kg` : ""}${activeAdaptContext.note ? `, richiesta: ${activeAdaptContext.note}` : ""}. Adatta porzioni, calorie e varietà di conseguenza.`;
+      }
+
       try {
-        const data = await callDietaEndpoint("weekly_menu", { profile, note });
+        const data = await callDietaEndpoint("weekly_menu", payload);
         currentMenuText = data.risposta || data.result || "";
         document.getElementById("out-menu").innerHTML = formatReportHtml(currentMenuText);
         document.getElementById("menu-result-wrap").style.display = "flex";
         setStatus("status-menu", "");
       } catch (err) {
         setStatus("status-menu", "⚠️ " + err.message, true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     document.getElementById("btn-save-menu").addEventListener("click", () => {
@@ -1578,51 +1443,28 @@
       bundle.menus.unshift({
         id: "menu_" + Date.now().toString(36),
         type: "menu",
-        title: `Menu 7 Giorni & Spesa — ${new Date().toLocaleDateString("it-IT")}`,
-        desc: note ? `Note: ${note.slice(0, 100)}` : "Menu settimanale con lista della spesa",
+        title: `Settimana del ${new Date().toLocaleDateString("it-IT")}`,
+        desc: activeAdaptContext
+          ? `Adattato da check-in (${activeAdaptContext.rating}/5 ⭐)`
+          : (note ? `Note: ${note.slice(0, 100)}` : "Menu 7 giorni + Lista spesa"),
         content: cleanPlainText(currentMenuText),
-        date: new Date().toLocaleDateString("it-IT")
+        date: new Date().toLocaleDateString("it-IT"),
+        createdAt: Date.now(),
+        rating: 0,
+        checkin: null
       });
       saveMenuBundle(bundle);
-      if (!isLoggedInUser()) return;
-      renderAgenda();
-      showToast("💾 Menu & Spesa salvati in Agenda!");
-    });
-
-    document.getElementById("btn-save-menu-as-recipe").addEventListener("click", () => {
-      if (!currentMenuText) return;
-      const customTitle = window.prompt("Nome per salvare queste ricette in Agenda:", `Ricette del Menu — ${new Date().toLocaleDateString("it-IT")}`);
-      if (!customTitle) return;
-      const bundle = loadMenuBundle();
-      bundle.recipes.unshift({
-        id: "rec_" + Date.now().toString(36),
-        type: "recipe",
-        title: customTitle.trim().slice(0, 90),
-        desc: "Salvata dal Menu Settimanale",
-        content: cleanPlainText(currentMenuText),
-        date: new Date().toLocaleDateString("it-IT")
-      });
-      saveMenuBundle(bundle);
-      if (!isLoggedInUser()) return;
-      renderAgenda();
-      showToast("🍳 Salvata tra le Ricette in Agenda!");
+      activeAdaptContext = null;
+      renderAdaptBanner();
+      showToast("💾 Menu salvato nella cartella Settimane!");
     });
 
     document.getElementById("btn-copy-menu").addEventListener("click", () => copyClean(currentMenuText));
-    document.getElementById("btn-wa-menu").addEventListener("click", () => shareWhatsApp("Menu Settimanale & Lista Spesa", currentMenuText));
-
-    // --- 3. PIANO & CALORIE ---
-    document.getElementById("btn-open-plan-modal").addEventListener("click", () => {
-      setStatus("status-plan", "");
-      openModal("plan-modal");
-    });
+    document.getElementById("btn-wa-menu").addEventListener("click", () => shareWhatsApp("Menu 7 Giorni & Spesa", currentMenuText));
 
     document.getElementById("btn-gen-plan").addEventListener("click", async () => {
       const profile = getSavedProfile();
-      if (!profile || !profile.peso) {
-        setStatus("status-plan", "⚠️ Imposta prima il profilo.", true);
-        return;
-      }
+      if (!profile || !profile.peso) { setStatus("status-plan", "⚠️ Imposta prima il profilo.", true); return; }
       const btn = document.getElementById("btn-gen-plan");
       btn.disabled = true;
       setStatus("status-plan", "⏳ Calcolo fabbisogno e strategia...");
@@ -1634,9 +1476,7 @@
         setStatus("status-plan", "");
       } catch (err) {
         setStatus("status-plan", "⚠️ " + err.message, true);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     });
 
     document.getElementById("btn-save-plan").addEventListener("click", () => {
@@ -1647,64 +1487,51 @@
         id: "plan_" + Date.now().toString(36),
         type: "plan",
         title: `Piano ${OB_LABELS[p.obiettivo] || "Alimentare"} (${p.peso || "-"} kg)`,
-        desc: `${p.sesso || ""}, ${p.eta || "-"} anni • ${p.pasti || 4} pasti/giorno`,
+        desc: `${p.eta || "-"} anni • ${p.pasti || 4} pasti/giorno`,
         content: cleanPlainText(currentPlanText),
-        date: new Date().toLocaleDateString("it-IT")
+        date: new Date().toLocaleDateString("it-IT"),
+        createdAt: Date.now()
       });
       savePlansArchive(list);
-      if (!isLoggedInUser()) return;
-      renderAgenda();
-      showToast("💾 Piano salvato in Agenda!");
+      showToast("💾 Piano salvato nella cartella Piani!");
     });
 
     document.getElementById("btn-copy-plan").addEventListener("click", () => copyClean(currentPlanText));
     document.getElementById("btn-wa-plan").addEventListener("click", () => shareWhatsApp("Piano Nutrizionale CiavIA", currentPlanText));
 
-    // --- 4. SVUOTA-FRIGO (MODALE UNICA) ---
-    const frigoInputView = document.getElementById("frigo-input-view");
-    const frigoResultView = document.getElementById("frigo-result-view");
-    const btnModeText = document.getElementById("mode-frigo-text");
-    const btnModePhoto = document.getElementById("mode-frigo-photo");
-    const boxFrigoText = document.getElementById("box-frigo-text");
-    const boxFrigoPhoto = document.getElementById("box-frigo-photo");
+    // --- 3. SVUOTA-FRIGO ---
     const btnFrigo = document.getElementById("btn-frigo");
     const testoAlimenti = document.getElementById("testo-alimenti");
 
-    function showFrigoView(view) {
-      frigoInputView.style.display = view === "input" ? "flex" : "none";
-      frigoResultView.style.display = view === "result" ? "flex" : "none";
+    function showFrigoView(v) {
+      document.getElementById("frigo-input-view").style.display = v === "input" ? "flex" : "none";
+      document.getElementById("frigo-result-view").style.display = v === "result" ? "flex" : "none";
     }
 
-    document.getElementById("btn-open-frigo-modal").addEventListener("click", () => {
+    document.getElementById("btn-open-frigo").addEventListener("click", () => {
       setStatus("status-frigo", "");
       showFrigoView("input");
       openModal("frigo-modal");
     });
-
     document.getElementById("btn-frigo-back").addEventListener("click", () => showFrigoView("input"));
 
     function setFrigoMode(mode) {
       frigoMode = mode;
       const isText = mode === "text";
-      btnModeText.classList.toggle("active", isText);
-      btnModePhoto.classList.toggle("active", !isText);
-      boxFrigoText.style.display = isText ? "block" : "none";
-      boxFrigoPhoto.style.display = isText ? "none" : "block";
+      document.getElementById("mode-frigo-text").classList.toggle("active", isText);
+      document.getElementById("mode-frigo-photo").classList.toggle("active", !isText);
+      document.getElementById("box-frigo-text").style.display = isText ? "block" : "none";
+      document.getElementById("box-frigo-photo").style.display = isText ? "none" : "block";
       btnFrigo.textContent = isText ? "🍳 Crea ricetta (1 token)" : "📸 Analizza foto e crea ricetta (2 token)";
       btnFrigo.disabled = isText ? testoAlimenti.value.trim().length < 3 : !compressedFrigoBase64;
-      setStatus("status-frigo", "");
     }
 
-    btnModeText.addEventListener("click", () => setFrigoMode("text"));
-    btnModePhoto.addEventListener("click", () => setFrigoMode("photo"));
-    testoAlimenti.addEventListener("input", () => {
-      if (frigoMode === "text") btnFrigo.disabled = testoAlimenti.value.trim().length < 3;
-    });
+    document.getElementById("mode-frigo-text").addEventListener("click", () => setFrigoMode("text"));
+    document.getElementById("mode-frigo-photo").addEventListener("click", () => setFrigoMode("photo"));
+    testoAlimenti.addEventListener("input", () => { if (frigoMode === "text") btnFrigo.disabled = testoAlimenti.value.trim().length < 3; });
 
-    const uploadZone = document.getElementById("upload-zone");
     const fileInput = document.getElementById("foto-frigo");
-    uploadZone.addEventListener("click", () => fileInput.click());
-
+    document.getElementById("upload-zone").addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1719,14 +1546,12 @@
             else { width = Math.round((width * MAX_SIDE) / height); height = MAX_SIDE; }
           }
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
+          canvas.width = width; canvas.height = height;
           canvas.getContext("2d").drawImage(img, 0, 0, width, height);
           const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
           compressedFrigoBase64 = dataUrl.split(",")[1];
-          const kb = Math.round((compressedFrigoBase64.length * 3) / 4 / 1024);
           document.getElementById("preview-img").src = dataUrl;
-          document.getElementById("img-info").textContent = `Foto pronta (${width}×${height}px, ~${kb} KB)`;
+          document.getElementById("img-info").textContent = `Foto pronta (${width}×${height}px)`;
           document.getElementById("preview-wrap").style.display = "block";
           if (frigoMode === "photo") btnFrigo.disabled = false;
         };
@@ -1740,29 +1565,12 @@
       const ingredientsText = testoAlimenti.value.trim();
       if (isText && ingredientsText.length < 3) return;
       if (!isText && !compressedFrigoBase64) return;
-
-      const profile = getSavedProfile();
       btnFrigo.disabled = true;
-      setStatus("status-frigo", isText ? "⏳ Preparo la ricetta..." : "⏳ Analizzo la foto del frigo...");
-
+      setStatus("status-frigo", isText ? "⏳ Preparo la ricetta..." : "⏳ Analizzo la foto...");
       try {
         const payload = isText
-          ? {
-              mode: "text",
-              ingredientsText,
-              profile,
-              tipoPasto: document.getElementById("tipo-pasto-frigo").value,
-              dispensaBase: document.getElementById("dispensa-base").value
-            }
-          : {
-              mode: "photo",
-              imageBase64: compressedFrigoBase64,
-              mimeType: "image/jpeg",
-              profile,
-              tipoPasto: document.getElementById("tipo-pasto-frigo").value,
-              dispensaBase: document.getElementById("dispensa-base").value
-            };
-
+          ? { mode: "text", ingredientsText, profile: getSavedProfile(), tipoPasto: document.getElementById("tipo-pasto-frigo").value, dispensaBase: document.getElementById("dispensa-base").value }
+          : { mode: "photo", imageBase64: compressedFrigoBase64, mimeType: "image/jpeg", profile: getSavedProfile(), tipoPasto: document.getElementById("tipo-pasto-frigo").value, dispensaBase: document.getElementById("dispensa-base").value };
         const data = await callDietaEndpoint("fridge", payload);
         currentFrigoText = data.risposta || data.result || "";
         const suggested = suggestRecipeMeta(currentFrigoText, isText ? ingredientsText : "");
@@ -1773,142 +1581,124 @@
         showFrigoView("result");
       } catch (err) {
         setStatus("status-frigo", "⚠️ " + err.message, true);
-      } finally {
-        btnFrigo.disabled = false;
-      }
+      } finally { btnFrigo.disabled = false; }
     });
 
     document.getElementById("btn-save-recipe").addEventListener("click", () => {
       if (!currentFrigoText) return;
-      const title = document.getElementById("recipe-save-title").value.trim() || "Ricetta Svuota-Frigo";
-      const desc = document.getElementById("recipe-save-desc").value.trim() || "Salvata dallo Svuota-Frigo";
       const bundle = loadMenuBundle();
       bundle.recipes.unshift({
         id: "rec_" + Date.now().toString(36),
         type: "recipe",
-        title,
-        desc,
+        title: document.getElementById("recipe-save-title").value.trim() || "Ricetta Svuota-Frigo",
+        desc: document.getElementById("recipe-save-desc").value.trim() || "Salvata dallo Svuota-Frigo",
         content: cleanPlainText(currentFrigoText),
-        date: new Date().toLocaleDateString("it-IT")
+        date: new Date().toLocaleDateString("it-IT"),
+        createdAt: Date.now()
       });
       saveMenuBundle(bundle);
-      if (!isLoggedInUser()) return;
-      renderAgenda();
       closeModal("frigo-modal");
-      showToast("💾 Ricetta salvata in Agenda!");
+      showToast("💾 Ricetta salvata nella cartella Ricette!");
     });
-
     document.getElementById("btn-copy-frigo").addEventListener("click", () => copyClean(currentFrigoText));
-    document.getElementById("btn-wa-frigo").addEventListener("click", () => {
-      shareWhatsApp(document.getElementById("recipe-save-title").value.trim() || "Ricetta CiavIA", currentFrigoText);
-    });
+    document.getElementById("btn-wa-frigo").addEventListener("click", () => shareWhatsApp(document.getElementById("recipe-save-title").value.trim() || "Ricetta CiavIA", currentFrigoText));
 
-    // --- 5. LA MIA AGENDA (MODALE UNICA LISTA + DETTAGLIO/MODIFICA) ---
-    const agendaListView = document.getElementById("agenda-list-view");
-    const agendaDetailView = document.getElementById("agenda-detail-view");
-    const agendaDetailFooter = document.getElementById("agenda-detail-footer");
-
-    function showAgendaView(view) {
-      const isList = view === "list";
-      agendaListView.style.display = isList ? "flex" : "none";
-      agendaDetailView.style.display = isList ? "none" : "flex";
-      agendaDetailFooter.style.display = isList ? "none" : "flex";
-      if (isList) openModalItem = null;
+    // --- 4. AGENDA A CARTELLE AUTOMATICHE ---
+    function showAgendaView(v) {
+      document.getElementById("agenda-folders-view").style.display = v === "folders" ? "flex" : "none";
+      document.getElementById("agenda-list-view").style.display = v === "list" ? "flex" : "none";
+      document.getElementById("agenda-detail-view").style.display = v === "detail" ? "flex" : "none";
+      document.getElementById("agenda-detail-footer").style.display = v === "detail" ? "flex" : "none";
+      if (v === "folders") { openedFolder = null; openModalItem = null; }
+      if (v === "list") openModalItem = null;
     }
 
-    document.getElementById("btn-open-agenda-modal").addEventListener("click", () => {
-      renderAgenda();
-      showAgendaView("list");
-      openModal("agenda-modal");
-    });
-
-    document.getElementById("btn-agenda-back").addEventListener("click", () => showAgendaView("list"));
-
-    function getAllAgendaItems() {
-      const plans = loadPlansArchive().map(x => ({ ...x, type: "plan" }));
+    function renderAgendaFolders() {
       const bundle = loadMenuBundle();
-      const menus = bundle.menus.map(x => ({ ...x, type: "menu" }));
-      const recipes = bundle.recipes.map(x => ({ ...x, type: "recipe" }));
-      return [...recipes, ...menus, ...plans];
-    }
-
-    function findAgendaItem(type, id) {
-      if (type === "plan") return loadPlansArchive().find(x => x.id === id) || null;
-      const bundle = loadMenuBundle();
-      if (type === "menu") return bundle.menus.find(x => x.id === id) || null;
-      if (type === "recipe") return bundle.recipes.find(x => x.id === id) || null;
-      return null;
-    }
-
-    function deleteAgendaItem(type, id) {
-      if (!window.confirm("Eliminare questo elemento dall'Agenda?")) return;
-      if (type === "plan") {
-        savePlansArchive(loadPlansArchive().filter(x => x.id !== id));
-      } else {
-        const bundle = loadMenuBundle();
-        if (type === "menu") bundle.menus = bundle.menus.filter(x => x.id !== id);
-        if (type === "recipe") bundle.recipes = bundle.recipes.filter(x => x.id !== id);
-        saveMenuBundle(bundle);
-      }
-      renderAgenda();
-      showAgendaView("list");
-      showToast("🗑️ Eliminato");
-    }
-
-    function renderAgenda() {
-      const all = getAllAgendaItems();
-      const badge = document.getElementById("agenda-count-badge");
-      if (badge) {
-        badge.textContent = all.length === 1 ? "1 salvato" : `${all.length} salvati`;
-        badge.classList.toggle("has-items", all.length > 0);
-      }
-
-      const listEl = document.getElementById("agenda-list");
-      const filtered = activeAgendaFilter === "all" ? all : all.filter(it => it.type === activeAgendaFilter);
-
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="empty-state">Nessun elemento salvato qui. Genera una ricetta o un menu e salvalo in Agenda.</div>';
-        return;
-      }
-
-      const typeLabel = { plan: "📊 Piano", menu: "🗓️ Menu & Spesa", recipe: "🍳 Ricetta" };
-      listEl.innerHTML = filtered.map(item => `
-        <div class="agenda-item">
-          <div class="agenda-item-top">
-            <div>
-              <h3 class="agenda-item-title">${escapeHtml(item.title)}</h3>
-              ${item.desc ? `<p class="agenda-item-desc">${escapeHtml(item.desc)}</p>` : ""}
-            </div>
-            <span class="agenda-badge">${typeLabel[item.type] || "Salvato"}${item.date ? " • " + escapeHtml(item.date) : ""}</span>
+      const plans = loadPlansArchive();
+      const folders = [
+        { key: "menu", icon: "🗓️", name: "Settimane & Menu", count: bundle.menus.length, sub: "Menu 7 giorni, lista spesa e voti settimanali" },
+        { key: "recipe", icon: "🍳", name: "Ricette Svuota-Frigo", count: bundle.recipes.length, sub: "Ricette salvate da testo o foto" },
+        { key: "plan", icon: "📊", name: "Piani & Calorie", count: plans.length, sub: "Fabbisogno, macro e strategie nutrizionali" }
+      ];
+      const container = document.getElementById("agenda-folders-list");
+      container.innerHTML = folders.map(f => `
+        <div class="folder-card" data-open-folder="${f.key}">
+          <div>
+            <strong style="font-size:15px;">${f.icon} ${f.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${f.sub}</div>
           </div>
-          <div class="btn-row">
-            <button type="button" class="act-btn save" data-open-id="${escapeHtml(item.id)}" data-open-type="${escapeHtml(item.type)}">👁️ Apri</button>
-            <button type="button" class="act-btn" data-copy-id="${escapeHtml(item.id)}" data-copy-type="${escapeHtml(item.type)}">📋 Copia</button>
-            <button type="button" class="act-btn wa" data-wa-id="${escapeHtml(item.id)}" data-wa-type="${escapeHtml(item.type)}">💬 WhatsApp</button>
-            <button type="button" class="act-btn danger" data-del-id="${escapeHtml(item.id)}" data-del-type="${escapeHtml(item.type)}">🗑️</button>
-          </div>
+          <span class="agenda-badge">${f.count} ${f.count === 1 ? "salvato" : "salvati"} →</span>
         </div>
       `).join("");
 
-      listEl.querySelectorAll("[data-open-id]").forEach(b => b.addEventListener("click", () => openAgendaDetail(b.dataset.openType, b.dataset.openId)));
-      listEl.querySelectorAll("[data-copy-id]").forEach(b => b.addEventListener("click", () => {
-        const it = findAgendaItem(b.dataset.copyType, b.dataset.copyId);
-        if (it) copyClean(`${it.title}\n\n${it.content}`);
-      }));
-      listEl.querySelectorAll("[data-wa-id]").forEach(b => b.addEventListener("click", () => {
-        const it = findAgendaItem(b.dataset.waType, b.dataset.waId);
-        if (it) shareWhatsApp(it.title, it.content);
-      }));
-      listEl.querySelectorAll("[data-del-id]").forEach(b => b.addEventListener("click", () => deleteAgendaItem(b.dataset.delType, b.dataset.delId)));
+      container.querySelectorAll("[data-open-folder]").forEach(card => {
+        card.addEventListener("click", () => {
+          openedFolder = card.dataset.openFolder;
+          renderAgendaFolderList();
+          showAgendaView("list");
+        });
+      });
     }
 
-    document.querySelectorAll(".filter-pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        activeAgendaFilter = pill.dataset.filter;
-        document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
-        renderAgenda();
+    function renderAgendaFolderList() {
+      const titles = { menu: "🗓️ Settimane & Menu", recipe: "🍳 Ricette Svuota-Frigo", plan: "📊 Piani & Calorie" };
+      document.getElementById("agenda-folder-title").textContent = titles[openedFolder] || "📁 Cartella";
+
+      const sortSel = document.getElementById("agenda-menu-sort");
+      sortSel.style.display = openedFolder === "menu" ? "inline-block" : "none";
+
+      let items = [];
+      if (openedFolder === "plan") items = loadPlansArchive().map(x => ({ ...x, type: "plan" }));
+      else if (openedFolder === "menu") items = loadMenuBundle().menus.map(x => ({ ...x, type: "menu" }));
+      else if (openedFolder === "recipe") items = loadMenuBundle().recipes.map(x => ({ ...x, type: "recipe" }));
+
+      if (openedFolder === "menu" && sortSel.value === "rating") {
+        items.sort((a, b) => (Number(b.rating || 0) - Number(a.rating || 0)) || (Number(b.createdAt || 0) - Number(a.createdAt || 0)));
+      }
+
+      const listEl = document.getElementById("agenda-list");
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state">Questa cartella è ancora vuota.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(it => {
+        const starBadge = it.type === "menu" && it.rating
+          ? `<span class="agenda-badge star">${"⭐".repeat(it.rating)} (${it.rating}/5)</span>`
+          : (it.date ? `<span class="agenda-badge">${escapeHtml(it.date)}</span>` : "");
+        return `
+          <div class="agenda-item" data-open-id="${escapeHtml(it.id)}" data-open-type="${escapeHtml(it.type)}">
+            <div class="agenda-item-top">
+              <div>
+                <h4 class="agenda-item-title">${escapeHtml(it.title)}</h4>
+                ${it.desc ? `<p class="agenda-item-desc">${escapeHtml(it.desc)}</p>` : ""}
+              </div>
+              ${starBadge}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-open-id]").forEach(el => {
+        el.addEventListener("click", () => openAgendaDetail(el.dataset.openType, el.dataset.openId));
       });
+    }
+
+    document.getElementById("agenda-menu-sort").addEventListener("change", renderAgendaFolderList);
+    document.getElementById("btn-open-agenda").addEventListener("click", () => {
+      renderAgendaFolders();
+      showAgendaView("folders");
+      openModal("agenda-modal");
     });
+    document.getElementById("btn-agenda-folders-back").addEventListener("click", () => { renderAgendaFolders(); showAgendaView("folders"); });
+    document.getElementById("btn-agenda-back").addEventListener("click", () => { renderAgendaFolderList(); showAgendaView("list"); });
+
+    function findAgendaItem(type, id) {
+      if (type === "plan") return loadPlansArchive().find(x => x.id === id) || null;
+      const b = loadMenuBundle();
+      return (type === "menu" ? b.menus : b.recipes).find(x => x.id === id) || null;
+    }
 
     function setModalEditState(editing) {
       document.getElementById("modal-view-mode").style.display = editing ? "none" : "block";
@@ -1921,42 +1711,52 @@
       const item = findAgendaItem(type, id);
       if (!item) return;
       openModalItem = { type, id };
+
       document.getElementById("modal-item-title").textContent = item.title;
       document.getElementById("modal-item-desc").textContent = item.desc || "";
       document.getElementById("modal-item-content").innerHTML = formatReportHtml(item.content);
       document.getElementById("edit-item-title").value = item.title || "";
       document.getElementById("edit-item-desc").value = item.desc || "";
       document.getElementById("edit-item-content").value = item.content || "";
+
+      const checkinBtn = document.getElementById("btn-open-checkin");
+      const checkinBox = document.getElementById("modal-item-checkin-box");
+      if (type === "menu") {
+        checkinBtn.style.display = "inline-flex";
+        checkinBtn.textContent = item.rating ? `⭐ Aggiorna voto (${item.rating}/5)` : "⭐ Valuta settimana";
+        if (item.checkin) {
+          checkinBox.style.display = "block";
+          checkinBox.innerHTML = `<strong>Check-in settimana:</strong> ${"⭐".repeat(item.rating || 0)} (${item.rating}/5)${item.checkin.feeling ? ` • ${escapeHtml(item.checkin.feeling)}` : ""}${item.checkin.weight ? ` • Peso: ${escapeHtml(item.checkin.weight)} kg` : ""}${item.checkin.note ? `<br /><em>${escapeHtml(item.checkin.note)}</em>` : ""}`;
+        } else {
+          checkinBox.style.display = "none";
+        }
+      } else {
+        checkinBtn.style.display = "none";
+        checkinBox.style.display = "none";
+      }
+
       setModalEditState(false);
       showAgendaView("detail");
     }
 
     document.getElementById("btn-modal-edit").addEventListener("click", () => setModalEditState(true));
     document.getElementById("btn-modal-cancel-edit").addEventListener("click", () => setModalEditState(false));
-
     document.getElementById("btn-modal-save-edit").addEventListener("click", () => {
       if (!openModalItem) return;
-      const newTitle = document.getElementById("edit-item-title").value.trim() || "Senza titolo";
-      const newDesc = document.getElementById("edit-item-desc").value.trim();
-      const newContent = document.getElementById("edit-item-content").value.trim();
-
+      const t = document.getElementById("edit-item-title").value.trim() || "Senza titolo";
+      const d = document.getElementById("edit-item-desc").value.trim();
+      const c = document.getElementById("edit-item-content").value.trim();
       if (openModalItem.type === "plan") {
-        savePlansArchive(loadPlansArchive().map(x => x.id === openModalItem.id ? { ...x, title: newTitle, desc: newDesc, content: newContent } : x));
+        savePlansArchive(loadPlansArchive().map(x => x.id === openModalItem.id ? { ...x, title: t, desc: d, content: c } : x));
       } else {
-        const bundle = loadMenuBundle();
-        const key = openModalItem.type === "menu" ? "menus" : "recipes";
-        bundle[key] = bundle[key].map(x => x.id === openModalItem.id ? { ...x, title: newTitle, desc: newDesc, content: newContent } : x);
-        saveMenuBundle(bundle);
+        const b = loadMenuBundle();
+        const k = openModalItem.type === "menu" ? "menus" : "recipes";
+        b[k] = b[k].map(x => x.id === openModalItem.id ? { ...x, title: t, desc: d, content: c } : x);
+        saveMenuBundle(b);
       }
-
-      document.getElementById("modal-item-title").textContent = newTitle;
-      document.getElementById("modal-item-desc").textContent = newDesc;
-      document.getElementById("modal-item-content").innerHTML = formatReportHtml(newContent);
-      setModalEditState(false);
-      renderAgenda();
+      openAgendaDetail(openModalItem.type, openModalItem.id);
       showToast("💾 Modifiche salvate!");
     });
-
     document.getElementById("btn-modal-copy").addEventListener("click", () => {
       if (!openModalItem) return;
       const it = findAgendaItem(openModalItem.type, openModalItem.id);
@@ -1968,16 +1768,103 @@
       if (it) shareWhatsApp(it.title, it.content);
     });
     document.getElementById("btn-modal-delete").addEventListener("click", () => {
-      if (!openModalItem) return;
-      deleteAgendaItem(openModalItem.type, openModalItem.id);
+      if (!openModalItem || !window.confirm("Eliminare questo elemento dall'Agenda?")) return;
+      if (openModalItem.type === "plan") savePlansArchive(loadPlansArchive().filter(x => x.id !== openModalItem.id));
+      else {
+        const b = loadMenuBundle();
+        const k = openModalItem.type === "menu" ? "menus" : "recipes";
+        b[k] = b[k].filter(x => x.id !== openModalItem.id);
+        saveMenuBundle(b);
+      }
+      renderAgendaFolderList();
+      showAgendaView("list");
+      showToast("🗑️ Eliminato");
     });
 
+    // --- 5. CHECK-IN SETTIMANALE & ADATTAMENTO IA ---
+    function updateStarUI(val) {
+      checkinRating = val;
+      document.querySelectorAll("#checkin-stars .star-btn").forEach(btn => {
+        btn.classList.toggle("lit", Number(btn.dataset.star) <= val);
+      });
+    }
+
+    document.querySelectorAll("#checkin-stars .star-btn").forEach(btn => {
+      btn.addEventListener("click", () => updateStarUI(Number(btn.dataset.star)));
+    });
+
+    document.querySelectorAll("#checkin-feels .feel-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        checkinFeeling = chip.dataset.feel;
+        document.querySelectorAll("#checkin-feels .feel-chip").forEach(c => c.classList.toggle("active", c === chip));
+      });
+    });
+
+    document.getElementById("btn-open-checkin").addEventListener("click", () => {
+      if (!openModalItem || openModalItem.type !== "menu") return;
+      const item = findAgendaItem("menu", openModalItem.id);
+      if (!item) return;
+      updateStarUI(item.rating || 4);
+      checkinFeeling = item.checkin?.feeling || "";
+      document.querySelectorAll("#checkin-feels .feel-chip").forEach(c => c.classList.toggle("active", c.dataset.feel === checkinFeeling));
+      const prof = getSavedProfile();
+      document.getElementById("checkin-weight").value = item.checkin?.weight || prof?.peso || "";
+      document.getElementById("checkin-note").value = item.checkin?.note || "";
+      openModal("checkin-modal");
+    });
+
+    function saveCheckinData(andAdapt) {
+      if (!openModalItem || openModalItem.type !== "menu") return;
+      const rating = Math.max(1, Math.min(5, checkinRating || 4));
+      const weightVal = document.getElementById("checkin-weight").value.trim();
+      const noteVal = document.getElementById("checkin-note").value.trim();
+
+      const bundle = loadMenuBundle();
+      let sourceTitle = "Menu settimanale";
+      bundle.menus = bundle.menus.map(m => {
+        if (m.id !== openModalItem.id) return m;
+        sourceTitle = m.title;
+        return {
+          ...m,
+          rating,
+          checkin: { feeling: checkinFeeling, weight: weightVal, note: noteVal, date: new Date().toLocaleDateString("it-IT") }
+        };
+      });
+      saveMenuBundle(bundle);
+
+      if (weightVal) {
+        const p = getSavedProfile();
+        if (p) {
+          p.peso = Number(weightVal);
+          saveProfileObj(p);
+          renderProfileBar();
+        }
+      }
+
+      closeModal("checkin-modal");
+
+      if (andAdapt) {
+        activeAdaptContext = { rating, feeling: checkinFeeling, weight: weightVal, note: noteVal, sourceTitle };
+        closeModal("agenda-modal");
+        renderAdaptBanner();
+        switchPlanMenuTab("menu");
+        openModal("planmenu-modal");
+        showToast("🔄 Feedback caricato! Tocca Genera per adattare.");
+      } else {
+        openAgendaDetail("menu", openModalItem.id);
+        showToast("⭐ Voto settimanale salvato!");
+      }
+    }
+
+    document.getElementById("btn-checkin-keep").addEventListener("click", () => saveCheckinData(false));
+    document.getElementById("btn-checkin-adapt").addEventListener("click", () => saveCheckinData(true));
+
     // --- INIT ---
-    renderProfileTile();
-    renderAgenda();
+    renderProfileBar();
+    syncAgendaPill();
     window.addEventListener("ciavia:cloud-synced", () => {
-      renderProfileTile();
-      renderAgenda();
+      renderProfileBar();
+      syncAgendaPill();
     });
   </script>
 </body>
