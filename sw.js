@@ -1,4 +1,4 @@
-const CACHE_NAME = "ciavia-shell-v4";
+const CACHE_NAME = "ciavia-shell-v5";
 
 const CORE_ASSETS = [
   "./",
@@ -11,6 +11,8 @@ const CORE_ASSETS = [
   "./scrittura.html",
   "./viaggi.html",
   "./dieta.html",
+  "./sport.html",
+  "./concorsi.html",
   "./assistenza.html",
   "./login.html",
   "./quota.js",
@@ -19,12 +21,16 @@ const CORE_ASSETS = [
   "./manifest.json"
 ];
 
-// Pre-carica i file principali senza bloccare l'installazione se uno fallisce
+// Pre-carica i file principali forzando il controllo dalla rete
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       Promise.allSettled(
-        CORE_ASSETS.map((url) => cache.add(url).catch(() => {}))
+        CORE_ASSETS.map((url) =>
+          fetch(new Request(url, { cache: "reload" }))
+            .then((res) => (res.ok ? cache.put(url, res) : null))
+            .catch(() => {})
+        )
       )
     )
   );
@@ -45,7 +51,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-First solo per GET dello stesso dominio (mai API Render o link esterni)
+// Network-First con bypass della cache HTTP per HTML/JS/CSS (mai API Render o link esterni)
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -53,8 +59,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isCodeOrPage =
+    req.mode === "navigate" ||
+    /\.(html|js|css|json)$/i.test(url.pathname) ||
+    url.pathname.endsWith("/");
+
+  const fetchReq = isCodeOrPage
+    ? new Request(req, { cache: "no-cache" })
+    : req;
+
   event.respondWith(
-    fetch(req)
+    fetch(fetchReq)
       .then((networkRes) => {
         if (networkRes && networkRes.status === 200 && networkRes.type === "basic") {
           const copy = networkRes.clone();
