@@ -36,6 +36,8 @@
       --danger-text: #b91c1c;
       --wa-bg: #25d366;
       --wa-hover: #1ebe5d;
+      --fb-bg: #1877f2;
+      --ig-bg: #c13584;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
@@ -158,18 +160,18 @@
     }
     .tool-action:hover .tool-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    /* DIARIO VIAGGI */
+    /* DIARIO VIAGGI SPESSO E ARROTONDATO CON ZAINO */
     .diary-tile {
       width: 100%;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 22px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       color: var(--text);
       font-family: inherit;
       text-align: left;
@@ -177,7 +179,7 @@
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .diary-tile:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
-    .diary-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .diary-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .tile-icon {
       width: 46px;
       height: 46px;
@@ -188,6 +190,12 @@
       font-size: 22px;
       flex-shrink: 0;
     }
+    .diary-icon-big {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 26px;
+    }
     .tone-diary { background: var(--amber-soft); }
     .tone-trips { background: var(--primary-soft); }
     .tone-city { background: var(--purple-soft); }
@@ -195,14 +203,14 @@
     .tone-ferries { background: var(--sky-soft); }
     .tone-auto { background: var(--green-soft); }
 
-    .diary-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .diary-text strong { font-size: 15.5px; font-weight: 800; line-height: 1.2; }
+    .diary-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .diary-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
     .diary-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .diary-pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
@@ -211,7 +219,7 @@
     }
     .diary-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
 
-    /* SELETTORE CITTÀ HUB */
+    /* SELETTORE CITTÀ (CARD INIZIALE + DIVISORE SOTTILE DOPO SCELTA) */
     .city-hub-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -223,6 +231,13 @@
       flex-direction: column;
       gap: 10px;
     }
+    .city-hub-card.compact-divider {
+      border-left-width: 1px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: var(--surface-subtle);
+      box-shadow: none;
+    }
     .city-hub-form {
       display: flex;
       gap: 8px;
@@ -230,7 +245,7 @@
     }
     .city-hub-form input {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
       padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -247,20 +262,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      width: 100%;
     }
-    .city-pill-big {
+    .city-pill-slim {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 16px;
+      gap: 6px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
     }
+    .city-pill-slim span.accent { color: var(--primary); }
 
-    /* LISTA CITTÀ SCROLLABILE MOBILE-FRIENDLY */
+    /* LISTA CITTÀ SCROLLABILE A SCOMPARSA */
     .city-scroll-box {
-      max-height: 176px;
+      max-height: 156px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
@@ -290,36 +306,16 @@
       color: #ffffff;
     }
 
-    /* CONTROLLI RAPIDI SENZA TASTIERA */
-    .quick-stepper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    /* STEPPER RAPIDI */
+    .quick-stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .step-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      touch-action: manipulation;
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer;
     }
     .step-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
     .mini-chip {
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .mini-chip:hover { border-color: var(--primary); color: var(--text); }
 
@@ -364,20 +360,10 @@
     .square-body h2 { margin: 0 0 3px; font-size: 16px; font-weight: 800; line-height: 1.2; }
     .square-body p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 
-    .ferry-fallback-link {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .ferry-fallback-link { text-align: center; font-size: 12.5px; color: var(--muted); }
     .ferry-fallback-link button {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 2px 4px;
+      background: none; border: none; color: var(--primary); font-weight: 700;
+      font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 2px 4px;
     }
 
     /* FORM E BOTTONI */
@@ -386,81 +372,41 @@
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
     }
     .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12); }
 
     .btn-primary {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 11px;
-      background: var(--primary);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%; padding: 12px 16px; border: none; border-radius: 11px;
+      background: var(--primary); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
     .btn-danger-solid {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #dc2626;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 9px 14px; border-radius: 10px; border: none;
+      background: #dc2626; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
     .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
     .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip-btn.fb { background: var(--fb-bg); border-color: var(--fb-bg); color: #fff; }
+    .chip-btn.ig { background: var(--ig-bg); border-color: var(--ig-bg); color: #fff; }
     .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
     .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
     .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
@@ -468,57 +414,34 @@
     .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-hover);
-      color: var(--muted);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
     }
     .badge.free { background: var(--green-soft); color: var(--green-text); }
     .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
 
     .status-box {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      display: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-subtle);
     }
     .status-box.show { display: block; }
     .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
     .option-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
     }
+    .option-card.clickable { cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .option-card.clickable:hover { border-color: var(--primary); background: var(--surface-hover); }
     .option-card.best { border-color: var(--primary); background: var(--primary-soft); }
     .option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
     .info-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
     .folder-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
     }
     .folder-card:hover { border-color: var(--primary); background: var(--surface-hover); }
 
@@ -540,6 +463,23 @@
     .section-divider { padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .section-subhead { font-size: 13px; font-weight: 800; color: var(--text); margin: 0; }
     .empty-state { text-align: center; padding: 22px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
+
+    .detail-visual-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .detail-visual-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
 
     /* MODALI */
     .modal-backdrop {
@@ -603,6 +543,7 @@
       .top-controls { align-items: stretch; margin-left: 0; }
       .datetime-ghost, .tool-tooltip { display: none; }
       .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .diary-tile { padding: 16px; border-radius: 22px; }
       .squares-grid { gap: 10px; }
       .square-tile { min-height: 132px; padding: 14px; border-radius: 16px; }
       .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
@@ -619,7 +560,7 @@
         <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="CiavIA Viaggi" />
         <div class="brand-text">
           <h1>✈️ Viaggi & Trasporti</h1>
-          <p class="brand-tagline">Scegli la città da lista o ricerca rapida: moduli e calcoli si preimpostano da soli.</p>
+          <p class="brand-tagline">Scegli la città: i moduli si preimpostano e ogni elemento ha azioni rapide e dettaglio.</p>
         </div>
       </div>
 
@@ -652,38 +593,36 @@
       </div>
     </header>
 
-    <!-- DIARIO VIAGGI A CARTELLE -->
+    <!-- DIARIO VIAGGI SPESSO CON ZAINO -->
     <button type="button" class="diary-tile" id="btn-open-diary">
       <span class="diary-left">
-        <span class="tile-icon tone-diary" aria-hidden="true">📒</span>
+        <span class="tile-icon diary-icon-big tone-diary" aria-hidden="true">🎒</span>
         <span class="diary-text">
-          <strong>Diario Viaggi (per Città)</strong>
-          <span>I tuoi report salvati ordinati automaticamente in cartelle per città.</span>
+          <strong>Diario Viaggi</strong>
+          <span>Report salvati in automatico nelle cartelle delle città.</span>
         </span>
       </span>
       <span class="diary-pill" id="diary-count-pill">0 salvati</span>
     </button>
 
-    <!-- STEP 1: SELETTORE CITTÀ CON LISTA SCROLLABILE -->
+    <!-- SELETTORE CITTÀ (CARD INIZIALE -> DIVISORE SOTTILE DOPO CONFERMA) -->
     <section class="city-hub-card" id="city-hub-card">
       <div id="city-hub-input-box">
-        <strong style="font-size:14.5px; display:block; margin-bottom:4px;">📍 Dove vuoi andare?</strong>
-        <p class="modal-intro" style="margin-bottom:8px;">Tocca una città dalla lista scrollabile oppure filtra/scrivi qualsiasi altra meta.</p>
-        <form id="form-set-city" class="city-hub-form" style="margin-bottom:8px;">
-          <input id="hub-city-input" type="text" placeholder="Filtra lista o scrivi città (es. Berlino, Palermo...)" autocomplete="off" required />
+        <strong style="font-size:14.5px; display:block; margin-bottom:4px;">📍 Scegli la città del viaggio</strong>
+        <p class="modal-intro" style="margin-bottom:8px;">Tocca una città dalla lista o inizia a digitare (la lista scompare appena scrivi).</p>
+        <form id="form-set-city" class="city-hub-form">
+          <input id="hub-city-input" type="text" placeholder="Scrivi o filtra città..." autocomplete="off" required />
           <button type="submit" class="btn-primary" style="width:auto; padding:11px 18px;">Conferma</button>
         </form>
-        <div class="city-scroll-box" id="hub-city-list" aria-label="Lista città disponibili"></div>
+        <div class="city-scroll-box" id="hub-city-list" style="margin-top:8px;" aria-label="Lista città disponibili"></div>
       </div>
 
       <div id="city-hub-active-box" class="city-hub-active hidden">
-        <div class="city-pill-big">
-          <span>📍</span>
-          <span id="active-city-label">Città</span>
+        <div class="city-pill-slim">
+          <span>📍 Città attiva:</span>
+          <span class="accent" id="active-city-label">Città</span>
         </div>
-        <div class="btn-row">
-          <button type="button" class="btn-secondary" id="btn-change-city">✏️ Cambia città</button>
-        </div>
+        <button type="button" class="btn-secondary" id="btn-change-city">✏️ Cambia</button>
       </div>
     </section>
 
@@ -718,7 +657,7 @@
         </div>
         <div class="square-body">
           <h2>Cosa Visitare & Locali</h2>
-          <p id="desc-explore">B&B, musei, cucina tipica, birrerie e movida.</p>
+          <p id="desc-explore">B&B, musei, cucina tipica, birrerie e club 18+.</p>
         </div>
       </button>
 
@@ -765,7 +704,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="v-partenza">Partenza</label>
-                <input id="v-partenza" type="text" placeholder="Tocca città sotto o scrivi" required />
+                <input id="v-partenza" type="text" placeholder="Scrivi o tocca 'Lista città'" required />
               </div>
               <div class="field">
                 <label for="v-destinazione">Destinazione</label>
@@ -786,7 +725,10 @@
                 </select>
               </div>
             </div>
-            <div class="city-scroll-box" id="trips-origin-chips" style="max-height:110px;" aria-label="Selezione rapida partenza"></div>
+            <div>
+              <button type="button" class="btn-secondary" id="btn-toggle-trips-list">📋 Mostra lista città partenza</button>
+              <div class="city-scroll-box hidden" id="trips-origin-chips" style="max-height:110px; margin-top:6px;"></div>
+            </div>
             <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte e alternative (1 token)</button>
           </form>
           <div id="status-viaggio" class="status-box"></div>
@@ -809,7 +751,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="trips-res-title" style="font-size:15px;">✈️ Risultati viaggio</strong>
             <div class="btn-row">
-              <button type="button" class="chip-btn save-note" id="btn-save-viaggio">⭐ Salva</button>
+              <button type="button" class="chip-btn save-note" id="btn-save-viaggio">⭐ Salva tutto</button>
               <button type="button" class="btn-secondary" id="btn-clear-viaggio">🧹 Pulisci</button>
               <button type="button" class="chip-btn" id="btn-copy-viaggio">📋 Copia</button>
               <button type="button" class="chip-btn wa" id="btn-wa-viaggio">💬 WhatsApp</button>
@@ -830,7 +772,7 @@
       </div>
       <div class="modal-body">
         <div id="city-input-view" style="display:flex; flex-direction:column; gap:10px;">
-          <p class="modal-intro">Metro, bus comunali, collegamenti aeroporto e contatti taxi.</p>
+          <p class="modal-intro">Metro, bus comunali, collegamenti aeroporto e contatti taxi. Tocca una scheda risultato per aprirne il dettaglio.</p>
           <form id="form-trasporti" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field">
@@ -864,7 +806,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="city-res-title" style="font-size:15px;">🚇 Trasporti città</strong>
             <div class="btn-row">
-              <button type="button" class="chip-btn save-note" id="btn-save-tr">⭐ Salva</button>
+              <button type="button" class="chip-btn save-note" id="btn-save-tr">⭐ Salva tutto</button>
               <button type="button" class="btn-secondary" id="btn-clear-tr">🧹 Pulisci</button>
               <button type="button" class="chip-btn" id="btn-copy-tr">📋 Copia</button>
               <button type="button" class="chip-btn wa" id="btn-wa-tr">💬 WhatsApp</button>
@@ -885,14 +827,40 @@
       </div>
       <div class="modal-body">
         <div id="explore-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Scegli cosa scoprire a <strong id="explore-city-name">questa città</strong> oppure apri subito i link rapidi a 0 token.</p>
+          <p class="modal-intro">Scegli cosa scoprire a <strong id="explore-city-name">questa città</strong>. Su ogni risultato hai F, I, Copia, Salva e cliccando la scheda apri il dettaglio.</p>
           <div class="btn-row" id="explore-cat-chips">
             <button type="button" class="chip-btn active" data-exp-cat="visitare">🏛️ Musei & Piazze</button>
             <button type="button" class="chip-btn" data-exp-cat="alloggi">🏨 B&B e Alberghi</button>
             <button type="button" class="chip-btn" data-exp-cat="cucina">🍝 Cucina & Cibi tipici</button>
-            <button type="button" class="chip-btn" data-exp-cat="locali">🍺 Birrerie & Locali notturni</button>
+            <button type="button" class="chip-btn" data-exp-cat="locali">🍺 Birrerie & Movida</button>
+            <button type="button" class="chip-btn" data-exp-cat="nightlife_prive">✨ Nightlife & Club Privé</button>
           </div>
           <button type="button" class="btn-primary" id="btn-submit-explore">🧭 Genera guida IA selezionata (1 token)</button>
+
+          <div class="section-divider">
+            <div class="option-top">
+              <h4 class="section-subhead">🔎 Cerca locale per nome o indizio</h4>
+              <span class="badge">1 token • max 80 car.</span>
+            </div>
+            <div class="city-hub-form">
+              <input id="exp-manual-input" type="text" maxlength="80" placeholder="Es. KitKat, birreria storica, club..." autocomplete="off" />
+              <button type="button" class="btn-secondary" id="btn-exp-manual-search">Cerca</button>
+            </div>
+            <div id="exp-manual-msg" class="option-meta">Inserisci 2–80 caratteri per cercare corrispondenze reali sulla città attiva.</div>
+            <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div class="section-divider">
+            <div class="option-top">
+              <h4 class="section-subhead">🔎 Ricerca manuale locale o luogo</h4>
+              <span class="badge free">0 token</span>
+            </div>
+            <div class="city-hub-form">
+              <input id="exp-manual-input" type="text" maxlength="80" placeholder="Nome locale, piazza o club (max 80 car.)..." autocomplete="off" />
+              <button type="button" class="btn-secondary" id="btn-exp-manual-search">Cerca</button>
+            </div>
+            <div id="exp-manual-msg" class="option-meta">Inserisci almeno 2 caratteri (max 80) per cercare senza usare token.</div>
+            <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
           <div id="status-explore" class="status-box"></div>
 
           <div class="section-divider">
@@ -908,7 +876,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong id="explore-res-title" style="font-size:15px;">🧭 Guida città</strong>
             <div class="btn-row">
-              <button type="button" class="chip-btn save-note" id="btn-save-explore">⭐ Salva</button>
+              <button type="button" class="chip-btn save-note" id="btn-save-explore">⭐ Salva tutto</button>
               <button type="button" class="btn-secondary" id="btn-clear-explore">🧹 Pulisci</button>
               <button type="button" class="chip-btn" id="btn-copy-explore">📋 Copia</button>
               <button type="button" class="chip-btn wa" id="btn-wa-explore">💬 WhatsApp</button>
@@ -935,20 +903,23 @@
           </div>
           <div class="field" style="margin-top:4px;">
             <label for="a-partenza">Città di partenza (stima km automatica)</label>
-            <input id="a-partenza" type="text" placeholder="Tocca una città sotto o scrivi" />
+            <input id="a-partenza" type="text" placeholder="Scrivi o apri la lista città" />
           </div>
-          <div class="city-scroll-box" id="auto-origin-chips" style="max-height:110px; margin-top:4px;" aria-label="Città partenza auto"></div>
+          <div>
+            <button type="button" class="btn-secondary" id="btn-toggle-auto-list" style="margin-top:4px;">📋 Mostra lista città partenza</button>
+            <div class="city-scroll-box hidden" id="auto-origin-chips" style="max-height:110px; margin-top:6px;"></div>
+          </div>
           <div id="auto-est-note" class="option-meta" style="margin-top:4px;"></div>
           <div class="btn-row" style="margin-top:6px;">
-            <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Apri percorso su Google Maps</a>
-            <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio auto in città</a>
+            <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Percorso su Maps</a>
+            <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio su Maps</a>
             <a class="chip-btn" id="btn-maps-parking" href="#" target="_blank" rel="noopener noreferrer">🅿️ Parcheggi</a>
           </div>
         </div>
 
         <div class="section-divider">
           <div class="option-top">
-            <h4 class="section-subhead">⛽ Calcolatore Costo Auto (a tap o manuale)</h4>
+            <h4 class="section-subhead">⛽ Calcolatore Costo Auto</h4>
             <span class="badge free">0 token</span>
           </div>
           <div class="form-grid">
@@ -1030,7 +1001,7 @@
           <div id="status-auto-ia" class="status-box"></div>
           <div id="auto-ia-result-wrap" style="display:none; flex-direction:column; gap:10px;">
             <div class="btn-row" style="justify-content:flex-end;">
-              <button type="button" class="chip-btn save-note" id="btn-save-auto-ia">⭐ Salva</button>
+              <button type="button" class="chip-btn save-note" id="btn-save-auto-ia">⭐ Salva tutto</button>
               <button type="button" class="chip-btn" id="btn-copy-auto-ia">📋 Copia</button>
               <button type="button" class="chip-btn wa" id="btn-wa-auto-ia">💬 WhatsApp</button>
             </div>
@@ -1149,18 +1120,18 @@
   <div class="modal-backdrop" id="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="diary-modal-title">📒 Diario Viaggi</h3>
+        <h3 id="diary-modal-title">🎒 Diario Viaggi</h3>
         <button type="button" class="btn-secondary" data-close-modal="diary-modal">✕ Chiudi</button>
       </div>
 
       <div class="modal-body" id="diary-folders-view">
-        <p class="modal-intro">Ogni volta che salvi un report viene archiviato automaticamente nella cartella della sua città.</p>
+        <p class="modal-intro">Report salvati ordinati in automatico per città.</p>
         <div id="diary-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
       <div class="modal-body" id="diary-list-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <button type="button" class="btn-secondary" id="btn-diary-folders-back">← Tutte le cartelle</button>
+          <button type="button" class="btn-secondary" id="btn-diary-folders-back">← Cartelle</button>
           <strong id="diary-folder-name" style="font-size:15px;">📁 Cartella</strong>
         </div>
         <div id="diary-list" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -1182,6 +1153,18 @@
         </div>
         <button type="button" class="chip-btn danger" id="btn-diary-delete">🗑️ Elimina</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODALE 7: DETTAGLIO SINGOLO ELEMENTO (CLIC SU QUALSIASI SCHEDA RISULTATO) -->
+  <div class="modal-backdrop top-layer" id="item-detail-modal" role="dialog" aria-modal="true" aria-labelledby="item-detail-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="item-detail-title">Dettaglio</h3>
+        <button type="button" class="btn-secondary" data-close-modal="item-detail-modal">✕ Chiudi</button>
+      </div>
+      <div class="modal-body" id="item-detail-body"></div>
+      <div class="modal-footer" id="item-detail-footer"></div>
     </div>
   </div>
 
@@ -1218,7 +1201,6 @@
     const ACTIVE_CITY_KEY = "ciavia_viaggi_active_city_v1";
     const SKIP_CLEAR_WARN_KEY = "ciavia_viaggi_skip_clear_warn_v1";
 
-    // Città scrollabili preimpostate con coordinate per stima km stradali a 0 token
     const POPULAR_CITIES = [
       { name: "Reggio Calabria", lat: 38.1113, lon: 15.6473, sea: true },
       { name: "Messina", lat: 38.1938, lon: 15.5540, sea: true },
@@ -1258,6 +1240,7 @@
 
     let activeCity = "";
     let selectedExploreCat = "visitare";
+    const elementRegistry = new Map();
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1271,6 +1254,14 @@
     function safeUrl(url) {
       const s = String(url || "").trim();
       return /^https?:\/\//i.test(s) ? s : "";
+    }
+
+    function fbSearchUrl(name, city) {
+      return `https://www.facebook.com/search/top/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
+    }
+
+    function igSearchUrl(name, city) {
+      return `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
     }
 
     function findKnownCity(name) {
@@ -1372,55 +1363,78 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
-    // --- LISTE CITTÀ SCROLLABILI ---
+    // --- LISTE CITTÀ A SCOMPARSA APPENA SI DIGITA ---
+    const hubCard = document.getElementById("city-hub-card");
     const hubCityInput = document.getElementById("hub-city-input");
     const hubCityList = document.getElementById("hub-city-list");
     const inputPartenza = document.getElementById("v-partenza");
     const autoPartenza = document.getElementById("a-partenza");
+    const tripsOriginChips = document.getElementById("trips-origin-chips");
+    const autoOriginChips = document.getElementById("auto-origin-chips");
 
     function renderHubCityScrollList(filterText = "") {
       const q = String(filterText || "").trim().toLowerCase();
-      const filtered = q
-        ? POPULAR_CITIES.filter(c => c.name.toLowerCase().includes(q))
-        : POPULAR_CITIES;
-
-      hubCityList.innerHTML = filtered.length
-        ? filtered.map(c => `
-            <button type="button" class="city-pick-btn ${c.name.toLowerCase() === activeCity.toLowerCase() ? "selected" : ""}" data-pick-dest="${escapeHtml(c.name)}">
-              ${escapeHtml(c.name)}
-            </button>
-          `).join("")
-        : `<span class="option-meta">Nessuna corrispondenza in lista: premi <strong>Conferma</strong> per usare "${escapeHtml(filterText)}".</span>`;
+      if (q) {
+        hubCityList.classList.add("hidden");
+        return;
+      }
+      hubCityList.classList.remove("hidden");
+      hubCityList.innerHTML = POPULAR_CITIES.map(c => `
+        <button type="button" class="city-pick-btn ${c.name.toLowerCase() === activeCity.toLowerCase() ? "selected" : ""}" data-pick-dest="${escapeHtml(c.name)}">
+          ${escapeHtml(c.name)}
+        </button>
+      `).join("");
 
       hubCityList.querySelectorAll("[data-pick-dest]").forEach(btn => {
         btn.addEventListener("click", () => applyActiveCity(btn.dataset.pickDest));
       });
     }
 
-    function renderOriginChips(containerId, targetInput, onPick) {
-      const box = document.getElementById(containerId);
-      if (!box) return;
-      box.innerHTML = POPULAR_CITIES.map(c => `
+    function renderOriginChips(containerEl, targetInput) {
+      if (!containerEl) return;
+      containerEl.innerHTML = POPULAR_CITIES.map(c => `
         <button type="button" class="city-pick-btn ${targetInput.value.trim().toLowerCase() === c.name.toLowerCase() ? "selected" : ""}" data-pick-orig="${escapeHtml(c.name)}">
           ${escapeHtml(c.name)}
         </button>
       `).join("");
 
-      box.querySelectorAll("[data-pick-orig]").forEach(btn => {
+      containerEl.querySelectorAll("[data-pick-orig]").forEach(btn => {
         btn.addEventListener("click", () => {
           const val = btn.dataset.pickOrig;
-          targetInput.value = val;
-          try { localStorage.setItem(LAST_FROM_KEY, val); } catch {}
           inputPartenza.value = val;
           autoPartenza.value = val;
-          renderOriginChips("trips-origin-chips", inputPartenza, syncEstimatedDistance);
-          renderOriginChips("auto-origin-chips", autoPartenza, syncEstimatedDistance);
-          if (typeof onPick === "function") onPick();
+          try { localStorage.setItem(LAST_FROM_KEY, val); } catch {}
+          tripsOriginChips.classList.add("hidden");
+          autoOriginChips.classList.add("hidden");
+          syncEstimatedDistance();
         });
       });
     }
 
     hubCityInput.addEventListener("input", () => renderHubCityScrollList(hubCityInput.value));
+
+    inputPartenza.addEventListener("input", () => {
+      tripsOriginChips.classList.add("hidden");
+      autoPartenza.value = inputPartenza.value;
+      try { localStorage.setItem(LAST_FROM_KEY, inputPartenza.value.trim()); } catch {}
+    });
+
+    autoPartenza.addEventListener("input", () => {
+      autoOriginChips.classList.add("hidden");
+      inputPartenza.value = autoPartenza.value;
+      try { localStorage.setItem(LAST_FROM_KEY, autoPartenza.value.trim()); } catch {}
+      syncEstimatedDistance();
+    });
+
+    document.getElementById("btn-toggle-trips-list").addEventListener("click", () => {
+      renderOriginChips(tripsOriginChips, inputPartenza);
+      tripsOriginChips.classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-toggle-auto-list").addEventListener("click", () => {
+      renderOriginChips(autoOriginChips, autoPartenza);
+      autoOriginChips.classList.toggle("hidden");
+    });
 
     function syncEstimatedDistance() {
       const from = (autoPartenza.value || inputPartenza.value || "").trim();
@@ -1428,9 +1442,9 @@
       const noteEl = document.getElementById("auto-est-note");
       if (est !== null && est > 0) {
         document.getElementById("c-km").value = est;
-        noteEl.textContent = `📏 Distanza stradale stimata ${from} → ${activeCity}: ~${est} km (0 token). Puoi modificarla sotto.`;
+        noteEl.textContent = `📏 Distanza stradale stimata ${from} → ${activeCity}: ~${est} km (0 token).`;
       } else {
-        noteEl.textContent = "💡 Tocca una città di partenza sopra per stimare i km o apri direttamente Google Maps.";
+        noteEl.textContent = "💡 Inserisci la partenza per stimare i km o apri subito Google Maps.";
       }
       updateAutoMapsLinks();
       aggiornaCalcoloAuto();
@@ -1449,6 +1463,7 @@
     function applyActiveCity(city) {
       activeCity = String(city || "").trim();
       if (!activeCity) {
+        hubCard.classList.remove("compact-divider");
         document.getElementById("city-hub-input-box").classList.remove("hidden");
         document.getElementById("city-hub-active-box").classList.add("hidden");
         document.getElementById("tools-grid").classList.add("hidden");
@@ -1458,6 +1473,7 @@
       }
 
       try { localStorage.setItem(ACTIVE_CITY_KEY, activeCity); } catch {}
+      hubCard.classList.add("compact-divider");
       document.getElementById("active-city-label").textContent = activeCity;
       document.getElementById("city-hub-input-box").classList.add("hidden");
       document.getElementById("city-hub-active-box").classList.remove("hidden");
@@ -1465,7 +1481,7 @@
 
       document.getElementById("desc-trips").textContent = `Raggiungi ${activeCity} con treni, aerei, bus o auto.`;
       document.getElementById("desc-city").textContent = `Metro, bus, aeroporto e taxi a ${activeCity}.`;
-      document.getElementById("desc-explore").textContent = `B&B, musei, cucina tipica e birrerie a ${activeCity}.`;
+      document.getElementById("desc-explore").textContent = `B&B, musei, cucina tipica, birrerie e club 18+.`;
       document.getElementById("desc-auto").textContent = `Percorso verso ${activeCity}, costi, ZTL e noleggio.`;
 
       document.getElementById("v-destinazione").value = activeCity;
@@ -1485,9 +1501,9 @@
 
       document.getElementById("explore-quick-links").innerHTML = `
         <a class="chip-btn" href="https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🏨 Booking ${escapeHtml(activeCity)}</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("hotel b&b " + activeCity)}" target="_blank" rel="noopener noreferrer">🛏️ B&B su Maps</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("hotel b&b " + activeCity)}" target="_blank" rel="noopener noreferrer">🛏️ B&B Maps</a>
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("birrerie locali notturni " + activeCity)}" target="_blank" rel="noopener noreferrer">🍺 Birrerie & Locali</a>
-        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("ristoranti tipici " + activeCity)}" target="_blank" rel="noopener noreferrer">🍝 Ristoranti tipici</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("ristoranti tipici " + activeCity)}" target="_blank" rel="noopener noreferrer">🍝 Cucina tipica</a>
         <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("musei attrazioni " + activeCity)}" target="_blank" rel="noopener noreferrer">🏛️ Musei & Piazze</a>
       `;
 
@@ -1502,6 +1518,7 @@
 
     document.getElementById("btn-change-city").addEventListener("click", () => {
       hubCityInput.value = "";
+      hubCard.classList.remove("compact-divider");
       document.getElementById("city-hub-input-box").classList.remove("hidden");
       document.getElementById("city-hub-active-box").classList.add("hidden");
       renderHubCityScrollList("");
@@ -1518,12 +1535,6 @@
       if (savedCity) applyActiveCity(savedCity);
       else renderHubCityScrollList("");
     } catch { renderHubCityScrollList(""); }
-
-    autoPartenza.addEventListener("input", () => {
-      try { localStorage.setItem(LAST_FROM_KEY, autoPartenza.value.trim()); } catch {}
-      inputPartenza.value = autoPartenza.value;
-      syncEstimatedDistance();
-    });
 
     // --- API ---
     async function callViaggiApi(payload) {
@@ -1583,27 +1594,28 @@
       const list = getSavedItems();
       const folderName = String(item.cityFolder || activeCity || "Altri / Generali").trim();
       const record = {
-        id: Date.now().toString(36),
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         cityFolder: folderName,
         savedAt: item.updatedAt || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
         ...item
       };
       list.unshift(record);
-      try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 40))); } catch {}
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 60))); } catch {}
       syncDiaryBadge();
       if (btnEl) {
         btnEl.classList.add("saved");
         btnEl.textContent = "✅ Salvato";
         btnEl.disabled = true;
       }
-      showToast(`📁 Salvato nella cartella "${folderName}"!`);
+      showToast(`🎒 Salvato nella cartella "${folderName}"!`);
+      return record.id;
     }
 
     function setSaveBtnState(btnId, saved) {
       const btn = document.getElementById(btnId);
       if (!btn) return;
       btn.classList.toggle("saved", saved);
-      btn.textContent = saved ? "✅ Salvato" : "⭐ Salva";
+      btn.textContent = saved ? "✅ Salvato" : "⭐ Salva tutto";
       btn.disabled = saved;
     }
 
@@ -1638,7 +1650,7 @@
       syncDiaryBadge();
 
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">Nessun report salvato.<br />Cerca tratte, trasporti, luoghi o noleggio e tocca <strong>⭐ Salva</strong>: creeremo la cartella della città in automatico.</div>`;
+        container.innerHTML = `<div class="empty-state">Nessun report salvato.<br />Usa <strong>⭐ Salva</strong> su un risultato o su una scheda: la cartella città si crea in automatico.</div>`;
         return;
       }
 
@@ -1760,6 +1772,119 @@
     });
     document.getElementById("btn-diary-delete").addEventListener("click", () => { if (openedDiaryId) deleteDiaryItem(openedDiaryId); });
 
+    // --- FINESTRA DETTAGLIO SINGOLO ELEMENTO + AZIONI RAPIDE ---
+    function registerElement(entry) {
+      const id = "el_" + Math.random().toString(36).slice(2, 9);
+      elementRegistry.set(id, entry);
+      return id;
+    }
+
+    function buildSingleActionRowHtml(entryId) {
+      return `
+        <div class="btn-row" style="margin-top:6px;" data-stop-detail>
+          <a class="chip-btn fb" data-act-fb="${escapeHtml(entryId)}" target="_blank" rel="noopener noreferrer">f Facebook</a>
+          <a class="chip-btn ig" data-act-ig="${escapeHtml(entryId)}" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+          <button type="button" class="chip-btn" data-act-copy="${escapeHtml(entryId)}">📋 Copia</button>
+          <button type="button" class="chip-btn save-note" data-act-save="${escapeHtml(entryId)}">⭐ Salva</button>
+        </div>
+      `;
+    }
+
+    function wireSingleActionButtons(containerEl) {
+      containerEl.querySelectorAll("[data-stop-detail]").forEach(el => {
+        el.addEventListener("click", e => e.stopPropagation());
+      });
+
+      containerEl.querySelectorAll("[data-act-fb]").forEach(a => {
+        const ent = elementRegistry.get(a.dataset.actFb);
+        if (ent) a.href = fbSearchUrl(ent.title, ent.city);
+      });
+
+      containerEl.querySelectorAll("[data-act-ig]").forEach(a => {
+        const ent = elementRegistry.get(a.dataset.actIg);
+        if (ent) a.href = igSearchUrl(ent.title, ent.city);
+      });
+
+      containerEl.querySelectorAll("[data-act-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ent = elementRegistry.get(btn.dataset.actCopy);
+          if (ent) copyText(ent.shareText);
+        });
+      });
+
+      containerEl.querySelectorAll("[data-act-save]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ent = elementRegistry.get(btn.dataset.actSave);
+          if (!ent) return;
+          saveItemToDiary({
+            kind: "singolo",
+            cityFolder: ent.city || activeCity || "Altri / Generali",
+            title: ent.title,
+            summary: ent.subtitle || ent.description || "",
+            shareText: ent.shareText
+          }, btn);
+        });
+      });
+
+      containerEl.querySelectorAll("[data-open-detail]").forEach(card => {
+        card.addEventListener("click", () => {
+          const ent = elementRegistry.get(card.dataset.openDetail);
+          if (ent) openItemDetailModal(ent, card);
+        });
+      });
+    }
+
+    function openItemDetailModal(ent, sourceCardEl) {
+      document.getElementById("item-detail-title").textContent = ent.title || "Dettaglio";
+      const official = safeUrl(ent.officialUrl);
+      const mapsUrl = ent.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(`${ent.title || ""} ${ent.city || activeCity || ""}`.trim())}`;
+      const photo = safeUrl(ent.imageUrl);
+
+      document.getElementById("item-detail-body").innerHTML = `
+        <div class="detail-visual-box">
+          ${photo ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(ent.title)}" onerror="this.style.display='none'" />` : ""}
+          ${ent.subtitle ? `<div style="font-size:12.5px; font-weight:700; color:var(--primary);">${escapeHtml(ent.subtitle)}</div>` : ""}
+          ${ent.meta ? `<div class="option-meta">${escapeHtml(ent.meta)}</div>` : ""}
+        </div>
+        <div style="font-size:14px; line-height:1.58; white-space:pre-line;">${escapeHtml(ent.fullDescription || ent.description || "Nessuna descrizione aggiuntiva disponibile.")}</div>
+        <div class="btn-row">
+          <a class="chip-btn fb" href="${escapeHtml(fbSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">f Facebook</a>
+          <a class="chip-btn ig" href="${escapeHtml(igSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+          ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐 Pagina ufficiale</a>` : `<span class="badge">Solo canali social disponibili</span>`}
+          <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+        </div>
+      `;
+
+      document.getElementById("item-detail-footer").innerHTML = `
+        <div class="btn-row">
+          <button type="button" class="chip-btn save-note" id="detail-btn-save">⭐ Salva nel Diario</button>
+          <button type="button" class="chip-btn" id="detail-btn-copy">📋 Copia</button>
+        </div>
+        <button type="button" class="chip-btn danger" id="detail-btn-remove">🗑️ Elimina</button>
+      `;
+
+      document.getElementById("detail-btn-save").addEventListener("click", (e) => {
+        saveItemToDiary({
+          kind: "singolo",
+          cityFolder: ent.city || activeCity || "Altri / Generali",
+          title: ent.title,
+          summary: ent.subtitle || ent.description || "",
+          shareText: ent.shareText
+        }, e.currentTarget);
+      });
+
+      document.getElementById("detail-btn-copy").addEventListener("click", () => copyText(ent.shareText));
+
+      document.getElementById("detail-btn-remove").addEventListener("click", () => {
+        if (!window.confirm(`Rimuovere "${ent.title || "questo elemento"}" dai risultati mostrati?`)) return;
+        if (sourceCardEl && sourceCardEl.parentNode) sourceCardEl.remove();
+        closeModal("item-detail-modal");
+        showToast("🗑️ Elemento rimosso dalla vista");
+      });
+
+      openModal("item-detail-modal");
+    }
+
     // --- MODALE 1: PIANIFICA VIAGGIO ---
     let lastTripSnapshot = null;
     const statusViaggio = document.getElementById("status-viaggio");
@@ -1770,7 +1895,7 @@
     }
     document.getElementById("btn-open-trips").addEventListener("click", () => {
       statusViaggio.className = "status-box";
-      renderOriginChips("trips-origin-chips", inputPartenza);
+      tripsOriginChips.classList.add("hidden");
       showTripsView(lastTripSnapshot ? "result" : "input");
       openModal("trips-modal");
     });
@@ -1814,20 +1939,31 @@
           ${opzioni.map(o => {
             const url = safeUrl(o.sito_ufficiale);
             const comp = Array.isArray(o.compagnie) ? o.compagnie.join(", ") : (o.compagnie || "");
+            const label = `${o.mezzo || "Opzione"}${comp ? " • " + comp : ""}`;
+            const eid = registerElement({
+              title: label,
+              city: destinazione,
+              subtitle: `${o.tempo_medio || "Tempo n.d."} • ${o.fascia_prezzo || "Prezzo indicativo"}`,
+              description: o.dettagli || "",
+              fullDescription: `${o.dettagli || ""}\n\nTratta: ${partenza} → ${destinazione}\nTempo stimato: ${o.tempo_medio || "n.d."}\nFascia prezzo: ${o.fascia_prezzo || "n.d."}`,
+              officialUrl: url,
+              shareText: `${label} (${destinazione}) — ${o.tempo_medio || ""} • ${o.fascia_prezzo || ""}\n${o.dettagli || ""}`
+            });
             return `
-              <div class="option-card ${o.consigliata ? "best" : ""}">
+              <div class="option-card clickable ${o.consigliata ? "best" : ""}" data-open-detail="${eid}">
                 <div class="option-top">
-                  <strong>${escapeHtml(o.mezzo || "Opzione")} ${comp ? `• ${escapeHtml(comp)}` : ""}</strong>
+                  <strong>${escapeHtml(label)}</strong>
                   ${o.consigliata ? `<span class="badge sky">⭐ Consigliata</span>` : ""}
                 </div>
                 <div class="option-meta">⏱️ <strong>${escapeHtml(o.tempo_medio || "Tempo n.d.")}</strong> • 💶 <strong>${escapeHtml(o.fascia_prezzo || "Prezzo indicativo")}</strong></div>
                 <div class="option-meta">${escapeHtml(o.dettagli || "")}</div>
-                ${url ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">🎟️ Sito ufficiale</a></div>` : ""}
+                ${buildSingleActionRowHtml(eid)}
               </div>
             `;
           }).join("")}
           ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
         `;
+        wireSingleActionButtons(resultViaggio);
 
         lastTripSnapshot = {
           kind: "viaggio",
@@ -1885,7 +2021,6 @@
         const taxiList = Array.isArray(res.taxi) ? res.taxi : [];
         const appUtili = Array.isArray(res.app_utili) ? res.app_utili : [];
         const consigli = Array.isArray(res.consigli_locali) ? res.consigli_locali : [];
-        const mapsTaxiUrl = `https://www.google.com/maps/search/${encodeURIComponent("taxi " + cityName)}`;
 
         const shareLines = [
           `🚇 Guida Trasporti ${cityName} (CiavIA)`,
@@ -1894,17 +2029,74 @@
           ...taxiList.map(t => `\n• Taxi: ${t.nome}${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? ` (${t.note})` : ""}`)
         ].filter(Boolean).join("\n");
 
+        const cardsHtml = [];
+        if (az.nome) {
+          const title = `🚌 ${az.nome}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subtitle: az.mezzi || "Trasporto urbano",
+            description: az.biglietti || "",
+            fullDescription: `${az.mezzi ? "Mezzi: " + az.mezzi + "\n" : ""}${az.biglietti || ""}`,
+            officialUrl: safeUrl(az.sito_ufficiale),
+            shareText: `${title} (${cityName}) — ${az.mezzi || ""}\n${az.biglietti || ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)} ${az.mezzi ? `• ${escapeHtml(az.mezzi)}` : ""}</strong>
+              <div class="option-meta">${escapeHtml(az.biglietti || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
+        if (aero.nome_aeroporto) {
+          const title = `✈️ ${aero.nome_aeroporto}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subtitle: `Collegamenti ${cityName}`,
+            description: aero.collegamenti || "",
+            fullDescription: aero.collegamenti || "",
+            officialUrl: safeUrl(aero.sito_ufficiale),
+            shareText: `${title} (${cityName})\n${aero.collegamenti || ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)}</strong>
+              <div class="option-meta">${escapeHtml(aero.collegamenti || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
+        for (const t of taxiList) {
+          const title = `🚕 ${t.nome || "Radio Taxi"}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subtitle: t.telefono ? `Tel: ${t.telefono}` : "Servizio Taxi",
+            description: t.note || "",
+            fullDescription: `${t.telefono ? "Telefono: " + t.telefono + "\n" : ""}${t.note || ""}`,
+            officialUrl: "",
+            shareText: `${title} (${cityName})${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? `\n${t.note}` : ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)}</strong>
+              ${t.note ? `<div class="option-meta">${escapeHtml(t.note)}</div>` : ""}
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
         document.getElementById("city-res-title").textContent = "🚇 Trasporti a " + cityName;
         resultTrasporti.innerHTML = `
-          ${az.nome ? `<div class="option-card"><strong>🚌 ${escapeHtml(az.nome)} ${az.mezzi ? `• ${escapeHtml(az.mezzi)}` : ""}</strong><div class="option-meta">${escapeHtml(az.biglietti || "")}</div>${safeUrl(az.sito_ufficiale) ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(safeUrl(az.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a></div>` : ""}</div>` : ""}
-          ${aero.nome_aeroporto ? `<div class="option-card"><strong>✈️ ${escapeHtml(aero.nome_aeroporto)}</strong><div class="option-meta">${escapeHtml(aero.collegamenti || "")}</div>${safeUrl(aero.sito_ufficiale) ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(safeUrl(aero.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Info aeroporto</a></div>` : ""}</div>` : ""}
-          ${taxiList.length ? taxiList.map(t => {
-            const tel = String(t.telefono || "").trim();
-            return `<div class="option-card"><strong>🚕 ${escapeHtml(t.nome || "Radio Taxi")}</strong>${t.note ? `<div class="option-meta">${escapeHtml(t.note)}</div>` : ""}<div class="btn-row" style="margin-top:4px;">${tel ? `<a class="chip-btn wa" href="tel:${escapeHtml(tel.replace(/\s+/g, ""))}">📞 Chiama ${escapeHtml(tel)}</a>` : `<a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi su Maps</a>`}</div></div>`;
-          }).join("") : `<div class="btn-row"><a class="chip-btn" href="${mapsTaxiUrl}" target="_blank" rel="noopener noreferrer">📍 Cerca Taxi su Maps</a></div>`}
+          ${cardsHtml.join("")}
           ${appUtili.length ? `<div class="option-meta"><strong>📱 App utili:</strong> ${escapeHtml(appUtili.join(" • "))}</div>` : ""}
           ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
         `;
+        wireSingleActionButtons(resultTrasporti);
 
         lastCitySnapshot = {
           kind: "trasporti",
@@ -1958,7 +2150,9 @@
 
       try {
         const res = await callViaggiApi({ mode: "esplora", citta: activeCity, categoria: selectedExploreCat });
-        const titolo = res.titolo || `Guida ${activeCity}`;
+        const titolo = selectedExploreCat === "nightlife_prive"
+          ? (res.titolo || `Nightlife & Club Privé a ${activeCity}`)
+          : (res.titolo || `Guida ${activeCity}`);
         const riepilogo = res.riepilogo || "";
         const elementi = Array.isArray(res.elementi) ? res.elementi : [];
         const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
@@ -1972,21 +2166,38 @@
         document.getElementById("explore-res-title").textContent = "🧭 " + titolo;
         resultExplore.innerHTML = `
           ${riepilogo ? `<p class="option-meta" style="margin:0;">${escapeHtml(riepilogo)}</p>` : ""}
-          ${elementi.map(el => `
-            <div class="option-card">
-              <div class="option-top">
-                <strong>${escapeHtml(el.nome || "")}</strong>
-                ${el.fascia_prezzo ? `<span class="badge">${escapeHtml(el.fascia_prezzo)}</span>` : ""}
+          ${elementi.map(el => {
+            const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + activeCity))}`;
+            const official = safeUrl(el.sito_ufficiale);
+            const social = safeUrl(el.social_url);
+            const fullDesc = el.dettaglio_esteso || el.descrizione || "";
+            const eid = registerElement({
+              title: el.nome || "",
+              city: activeCity,
+              subtitle: el.zona_tipo || "",
+              meta: el.fascia_prezzo ? `Fascia indicativa: ${el.fascia_prezzo}` : "",
+              description: el.descrizione || "",
+              fullDescription: `${fullDesc}${selectedExploreCat === "nightlife_prive" ? "\n\nNota: struttura/serata per soli maggiorenni (18+); verifica sempre regole d'ingresso e dress code sul canale ufficiale." : ""}`,
+              officialUrl: official,
+              socialUrl: social,
+              mapsUrl,
+              shareText: `${el.nome || ""} (${activeCity})${el.zona_tipo ? " — " + el.zona_tipo : ""}\n${fullDesc}${official ? "\nSito: " + official : ""}${social ? "\nSocial: " + social : ""}`
+            });
+            return `
+              <div class="option-card clickable" data-open-detail="${eid}">
+                <div class="option-top">
+                  <strong>${escapeHtml(el.nome || "")}</strong>
+                  ${el.fascia_prezzo ? `<span class="badge">${escapeHtml(el.fascia_prezzo)}</span>` : ""}
+                </div>
+                ${el.zona_tipo ? `<div class="option-meta" style="color:var(--primary); font-weight:700;">${escapeHtml(el.zona_tipo)}</div>` : ""}
+                <div class="option-meta">${escapeHtml(el.descrizione || "")}</div>
+                ${buildSingleActionRowHtml(eid)}
               </div>
-              ${el.zona_tipo ? `<div class="option-meta" style="color:var(--primary); font-weight:700;">${escapeHtml(el.zona_tipo)}</div>` : ""}
-              <div class="option-meta">${escapeHtml(el.descrizione || "")}</div>
-              <div class="btn-row" style="margin-top:4px;">
-                <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + activeCity))}" target="_blank" rel="noopener noreferrer">📍 Apri su Maps</a>
-              </div>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
           ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
         `;
+        wireSingleActionButtons(resultExplore);
 
         lastExploreSnapshot = {
           kind: "esplora",
@@ -2005,10 +2216,98 @@
       } finally { btn.disabled = false; }
     });
 
-    // --- MODALE 4: AUTO, STEPPER RAPIDI & NOLEGGIO ---
+    // --- RICERCA REALE LOCALE PER NOME / INDIZIO (MODE: cerca_locale) ---
+    const expManualInput = document.getElementById("exp-manual-input");
+    const expManualMsg = document.getElementById("exp-manual-msg");
+    const expManualResults = document.getElementById("exp-manual-results");
+
+    function sanitizeManualQuery(raw) {
+      return String(raw || "")
+        .replace(/[<>]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+    }
+
+    async function runManualExploreSearch() {
+      if (!activeCity) return;
+      const cleanQ = sanitizeManualQuery(expManualInput.value);
+      expManualInput.value = cleanQ;
+
+      if (cleanQ.length < 2) {
+        expManualMsg.textContent = "Inserisci almeno 2 caratteri (massimo 80) per cercare un locale.";
+        expManualResults.innerHTML = "";
+        return;
+      }
+
+      const btn = document.getElementById("btn-exp-manual-search");
+      btn.disabled = true;
+      expManualMsg.textContent = `⏳ Cerco corrispondenze reali per "${cleanQ}" a ${activeCity}...`;
+      expManualResults.innerHTML = "";
+
+      try {
+        const res = await callViaggiApi({ mode: "cerca_locale", citta: activeCity, query: cleanQ });
+        const elementi = Array.isArray(res.elementi) ? res.elementi : [];
+
+        if (!elementi.length) {
+          expManualMsg.textContent = res.riepilogo || `Nessuna corrispondenza reale trovata per "${cleanQ}" a ${activeCity}. Prova con un nome o indizio diverso.`;
+          expManualResults.innerHTML = `<div class="empty-state">Nessun locale reale verificato per "${escapeHtml(cleanQ)}".</div>`;
+          return;
+        }
+
+        expManualMsg.textContent = res.riepilogo || `Trovate ${elementi.length} corrispondenze reali a ${activeCity}.`;
+
+        expManualResults.innerHTML = elementi.map(el => {
+          const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + activeCity))}`;
+          const official = safeUrl(el.sito_ufficiale);
+          const social = safeUrl(el.social_url);
+          const fullDesc = el.dettaglio_esteso || el.descrizione || "";
+          const eid = registerElement({
+            title: el.nome || cleanQ,
+            city: activeCity,
+            subtitle: el.zona_tipo || "",
+            meta: el.fascia_prezzo ? `Fascia / Ingresso: ${el.fascia_prezzo}` : "",
+            description: el.descrizione || "",
+            fullDescription: fullDesc,
+            officialUrl: official,
+            socialUrl: social,
+            mapsUrl,
+            shareText: `${el.nome || cleanQ} (${activeCity})${el.zona_tipo ? " — " + el.zona_tipo : ""}\n${fullDesc}${official ? "\nSito: " + official : ""}${social ? "\nSocial: " + social : ""}`
+          });
+
+          return `
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <div class="option-top">
+                <strong>${escapeHtml(el.nome || cleanQ)}</strong>
+                ${el.fascia_prezzo ? `<span class="badge">${escapeHtml(el.fascia_prezzo)}</span>` : ""}
+              </div>
+              ${el.zona_tipo ? `<div class="option-meta" style="color:var(--primary); font-weight:700;">${escapeHtml(el.zona_tipo)}</div>` : ""}
+              <div class="option-meta">${escapeHtml(el.descrizione || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `;
+        }).join("");
+
+        wireSingleActionButtons(expManualResults);
+      } catch (err) {
+        expManualMsg.textContent = err.message || "Errore durante la ricerca del locale.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btn-exp-manual-search").addEventListener("click", runManualExploreSearch);
+    expManualInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runManualExploreSearch();
+      }
+    });
+
+    // --- MODALE 4: AUTO & NOLEGGIO ---
     let lastAutoSnapshot = null;
     document.getElementById("btn-open-auto").addEventListener("click", () => {
-      renderOriginChips("auto-origin-chips", autoPartenza, syncEstimatedDistance);
+      autoOriginChips.classList.add("hidden");
       syncEstimatedDistance();
       openModal("auto-modal");
     });
@@ -2030,8 +2329,7 @@
         if (!input) return;
         const delta = Number(btn.dataset.delta) || 0;
         const minVal = Number(input.min) || 0;
-        const next = Math.max(minVal, Number((Number(input.value || 0) + delta).toFixed(2)));
-        input.value = next;
+        input.value = Math.max(minVal, Number((Number(input.value || 0) + delta).toFixed(2)));
         aggiornaCalcoloAuto();
       });
     });
@@ -2074,19 +2372,34 @@
           ...comp.map(c => `\n• ${c.nome} (${c.dove || ""}) — ${c.note || ""}`)
         ].filter(Boolean).join("\n");
 
+        const compHtml = comp.map(c => {
+          const title = `🔑 ${c.nome || "Autonoleggio"}`;
+          const eid = registerElement({
+            title,
+            city: activeCity,
+            subtitle: c.dove || "",
+            description: c.note || "",
+            fullDescription: `${c.dove ? "Dove: " + c.dove + "\n" : ""}${c.note || ""}`,
+            officialUrl: safeUrl(c.sito_ufficiale),
+            shareText: `${title} (${activeCity})${c.dove ? " — " + c.dove : ""}\n${c.note || ""}`
+          });
+          return `
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)} ${c.dove ? `• ${escapeHtml(c.dove)}` : ""}</strong>
+              ${c.note ? `<div class="option-meta">${escapeHtml(c.note)}</div>` : ""}
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `;
+        }).join("");
+
         document.getElementById("result-auto-ia").innerHTML = `
           ${res.riepilogo ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(res.riepilogo)}</p>` : ""}
           ${res.costo_noleggio_medio ? `<div class="option-card"><strong>💶 Costo medio noleggio</strong><div class="option-meta">${escapeHtml(res.costo_noleggio_medio)}</div></div>` : ""}
           ${res.ztl_parcheggi ? `<div class="option-card"><strong>🚧 ZTL & Parcheggi</strong><div class="option-meta">${escapeHtml(res.ztl_parcheggi)}</div></div>` : ""}
-          ${comp.map(c => `
-            <div class="option-card">
-              <strong>🔑 ${escapeHtml(c.nome || "")} ${c.dove ? `• ${escapeHtml(c.dove)}` : ""}</strong>
-              ${c.note ? `<div class="option-meta">${escapeHtml(c.note)}</div>` : ""}
-              ${safeUrl(c.sito_ufficiale) ? `<div class="btn-row" style="margin-top:4px;"><a class="chip-btn" href="${escapeHtml(safeUrl(c.sito_ufficiale))}" target="_blank" rel="noopener noreferrer">🌐 Sito ufficiale</a></div>` : ""}
-            </div>
-          `).join("")}
+          ${compHtml}
           ${cons.length ? `<ul class="info-list">${cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
         `;
+        wireSingleActionButtons(document.getElementById("result-auto-ia"));
 
         lastAutoSnapshot = {
           kind: "auto_noleggio",
