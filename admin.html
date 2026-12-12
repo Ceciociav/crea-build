@@ -4,25 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CiavIA — Suite Admin & Analytics</title>
+  <title>CiavIA — Centro di Controllo Admin</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --subtle: #f8fafc;
       --hover: #eef2ff;
-      --border: #e2e8f0;
+      --border: #dbe3ee;
       --text: #0f172a;
       --muted: #64748b;
-      --primary: #3b5bfd;
-      --primary-soft: #eef2ff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
       --ok-bg: #dcfce7;
       --ok-text: #15803d;
       --warn-bg: #fef3c7;
       --warn-text: #b45309;
       --err-bg: #fee2e2;
       --err-text: #b91c1c;
-      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     body.dark {
@@ -33,8 +36,9 @@
       --border: #243046;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --primary: #4f6bff;
-      --primary-soft: rgba(79, 107, 255, 0.16);
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --ok-bg: rgba(21, 128, 61, 0.22);
       --ok-text: #4ade80;
       --warn-bg: rgba(180, 83, 9, 0.22);
@@ -45,6 +49,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -54,7 +59,7 @@
     }
 
     .wrap {
-      max-width: 1240px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 18px 14px 48px;
       display: flex;
@@ -62,52 +67,147 @@
       gap: 16px;
     }
 
+    /* LOGIN */
+    .login-box {
+      max-width: 440px;
+      margin: 56px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .login-box h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .login-box p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    /* TESTATA TECNICA */
     .topbar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
-    .pill {
-      font-size: 11.5px;
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-row h1 {
+      margin: 0;
+      font-size: 18px;
       font-weight: 800;
-      padding: 4px 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .dev-meta strong { color: var(--text); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--mono);
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
+      text-transform: uppercase;
     }
     .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
     .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
     .pill.err { background: var(--err-bg); color: var(--err-text); }
 
-    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-    button, input, select, textarea {
+    button, .btn-link, input, select, textarea {
       font-family: inherit;
       font-size: 13px;
       color: var(--text);
     }
 
-    button {
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       border: 1px solid var(--border);
       background: var(--subtle);
       border-radius: 10px;
       padding: 8px 12px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       transition: 0.15s;
     }
-    button:hover { border-color: var(--primary); background: var(--hover); }
-    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button:hover:not(:disabled), .btn-link:hover {
+      border-color: var(--primary);
+      background: var(--hover);
+    }
+    button.primary, .btn-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover:not(:disabled), .btn-link.primary:hover {
+      background: var(--primary-hover);
+    }
     button.warn-btn { background: var(--warn-bg); border-color: transparent; color: var(--warn-text); }
     button.danger { background: var(--err-bg); border-color: transparent; color: var(--err-text); }
     button.active-mode { outline: 2px solid var(--primary); }
@@ -120,43 +220,43 @@
       padding: 8px 10px;
       width: 100%;
     }
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 105px; resize: vertical; }
 
-    .login-box {
-      max-width: 460px;
-      margin: 40px auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .login-box h2 { margin: 0; font-size: 20px; }
-    .login-box p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
-
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
+    /* KPI DASHBOARD SEMPRE VISIBILE (NON CLICCABILE) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
     }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
+      user-select: none;
     }
-    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
-    .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .kpi .label {
+      font-size: 11px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi .val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi .sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
-    .panel {
+    /* GRIGLIA BOTTONI CENTRALI (APRILORO FINESTRE DEDICATE) */
+    .hub-section {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -166,86 +266,83 @@
       flex-direction: column;
       gap: 14px;
     }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .panel-head h2 { margin: 0; font-size: 16.5px; font-weight: 800; }
 
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 14px;
+    .hub-title {
+      margin: 0;
+      font-size: 13px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
-    .chart-card {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .hub-btn {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    .chart-top {
-      display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-    }
-    .chart-title { font-weight: 800; font-size: 14.5px; }
-    .chart-meta { font-size: 11.5px; color: var(--muted); }
-    .chart-btns { display: flex; gap: 5px; }
-    .chart-btns button { padding: 5px 8px; font-size: 11.5px; }
-
-    .bar-list { display: flex; flex-direction: column; gap: 7px; }
-    .bar-row { display: flex; flex-direction: column; gap: 3px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; }
-    .bar-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
-
-    .ticket-list { display: flex; flex-direction: column; gap: 10px; }
-    .ticket {
+      padding: 16px;
+      min-height: 112px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--subtle);
-      border-radius: 13px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ticket-msg {
-      white-space: pre-wrap;
-      font-size: 13.5px;
-      line-height: 1.5;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .hub-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--hover);
     }
+    .hub-btn-icon { font-size: 22px; }
+    .hub-btn-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .hub-btn-desc { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.35; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: var(--subtle); font-weight: 800; }
+    .hub-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hub-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .hub-badge.err { background: var(--err-bg); color: var(--err-text); }
+    .hub-badge.ok { background: var(--ok-bg); color: var(--ok-text); }
 
+    /* FINESTRE / MODALI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.68);
+      background: rgba(2, 6, 23, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 999;
+      z-index: 900;
     }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 1050; }
+
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -253,13 +350,95 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 92vh;
+      gap: 14px;
+      max-height: 90vh;
       overflow-y: auto;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .modal.wide { max-width: 1060px; }
 
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ticket-list { display: flex; flex-direction: column; gap: 10px; }
+    .ticket {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-msg {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .meta-txt { font-size: 12px; color: var(--muted); }
     .msg-err { color: var(--err-text); font-size: 13px; font-weight: 700; }
     .hidden { display: none !important; }
   </style>
@@ -267,9 +446,9 @@
 <body>
   <!-- LOGIN -->
   <div id="loginScreen" class="login-box">
-    <div class="pill">CiavIA • Area Sviluppatore</div>
-    <h2>Accesso Suite Admin</h2>
-    <p>Inserisci la chiave di accesso. La chiave resta solo nella sessione corrente del browser e viene verificata dal backend su Render.</p>
+    <div class="pill">CiavIA • Control Center</div>
+    <h2>Accesso Area Sviluppatore</h2>
+    <p>Inserisci la chiave di accesso. La sessione resta attiva solo nel browser corrente e viene condivisa automaticamente con la Diagnostica.</p>
     <label class="field">
       URL Backend Render
       <input id="apiUrlInput" type="url" value="https://crea-build-server.onrender.com" />
@@ -279,140 +458,184 @@
       <input id="adminKeyInput" type="password" placeholder="Incolla qui la chiave segreta" autocomplete="off" />
     </label>
     <div id="loginError" class="msg-err"></div>
-    <button id="loginBtn" class="primary" type="button">Entra nella Dashboard</button>
+    <button id="loginBtn" class="primary" type="button">Entra nel Centro di Controllo</button>
   </div>
 
-  <!-- APP -->
+  <!-- DASHBOARD OPERATIVA -->
   <div id="appScreen" class="wrap hidden">
+    <!-- TESTATA -->
     <header class="topbar">
-      <div class="brand">
-        <h1>CiavIA Admin</h1>
-        <span id="roleBadge" class="pill ok">ADMIN</span>
-        <span id="dbBadge" class="pill">DB: ...</span>
-        <span id="emergencyBadge" class="pill ok">STATO: OPERATIVO</span>
+      <div class="brand-left">
+        <div class="logo-slot" title="Spazio logo futuro">CV</div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <h1>CiavIA Control Center</h1>
+            <span id="roleBadge" class="pill ok">ADMIN</span>
+            <span id="dbBadge" class="pill">DB: ...</span>
+            <span id="emergencyBadge" class="pill ok">STATO: OPERATIVO</span>
+          </div>
+          <div class="dev-meta">
+            <span>Dev: <strong id="devNameLabel">CIAVA</strong> (<span id="devRoleLabel">Sviluppatore</span>)</span>
+            <span>•</span>
+            <span id="liveClock">--/--/---- --:--:--</span>
+          </div>
+        </div>
       </div>
+
       <div class="row-actions">
-        <button id="checkConnectedBtn" class="primary" type="button">Verifica collegati</button>
-        <button id="refreshBtn" type="button">Aggiorna</button>
-        <button id="themeBtn" type="button">Tema</button>
-        <a href="admin-diagnostica.html" id="btn-apri-diagnostica" class="hidden" style="display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--subtle);border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;color:var(--text);">📊 Diagnostica & Cache</a>
-        <button id="lockBtn" class="danger" type="button">Blocca sessione</button>
+        <button id="refreshBtn" type="button" title="Aggiorna dati">🔄 Aggiorna</button>
+        <button id="themeBtn" type="button" title="Cambia tema">🌙 Tema</button>
+        <a href="admin-diagnostica.html" id="btn-apri-diagnostica" class="btn-link primary hidden">📊 Diagnostica & Cache</a>
+        <button id="lockBtn" class="danger" type="button" title="Blocca sessione">🔒 Blocca sessione</button>
       </div>
     </header>
 
-    <!-- CONTROLLO EMERGENZA A 4 STATI -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Controllo Stato Servizio & Emergenze</h2>
-        <span class="chart-meta">Ogni cambio richiede doppia conferma</span>
+    <div id="globalBanner" class="hidden"></div>
+
+    <!-- BARRA KPI SEMPRE APERTA (NON CLICCABILE) -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- CENTRO DI CONTROLLO A BOTTONI -->
+    <section class="hub-section">
+      <h2 class="hub-title">Moduli Operativi — Apri Finestra Dedicata</h2>
+      <div class="hub-grid">
+        <button type="button" class="hub-btn" data-open-modal="modalEmergenze">
+          <span id="badgeEmergenze" class="hub-badge hidden">!</span>
+          <span class="hub-btn-icon">🚨</span>
+          <div>
+            <div class="hub-btn-title">Emergenze</div>
+            <div class="hub-btn-desc">Stato servizio a 4 livelli, blocco utenti o solo Admin con doppia conferma.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalUtenti">
+          <span id="badgeUtenti" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">👥</span>
+          <div>
+            <div class="hub-btn-title">Utenti & Ruoli</div>
+            <div class="hub-btn-desc">Elenco registrati, ordina per ultimo accesso, tester, supporter, messaggi e ban.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalSupporter">
+          <span id="badgeSupporter" class="hub-badge warn hidden">0</span>
+          <span class="hub-btn-icon">⭐</span>
+          <div>
+            <div class="hub-btn-title">Richieste Supporter</div>
+            <div class="hub-btn-desc">Verifica donazioni PayPal in attesa e attiva o rifiuta il piano Supporter.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalSegnalazioni">
+          <span id="badgeSegnalazioni" class="hub-badge warn hidden">0</span>
+          <span class="hub-btn-icon">📩</span>
+          <div>
+            <div class="hub-btn-title">Segnalazioni</div>
+            <div class="hub-btn-desc">Ticket utenti aperti e chiusi con risposta diretta via Brevo.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalTester">
+          <span id="badgeTester" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">🧪</span>
+          <div>
+            <div class="hub-btn-title">Report Tester</div>
+            <div class="hub-btn-desc">Feedback, voti, blocchi riscontrati e idee raccolte dai Beta Tester.</div>
+          </div>
+        </button>
       </div>
+    </section>
+  </div>
+
+  <!-- FINESTRA 1: EMERGENZE -->
+  <div id="modalEmergenze" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🚨 Controllo Stato Servizio & Emergenze</h3>
+        <button type="button" data-close-modal="modalEmergenze">Chiudi</button>
+      </div>
+      <p class="meta-txt" style="margin:0;">Ogni cambio di stato richiede doppia conferma manuale.</p>
       <div class="row-actions">
         <button type="button" data-em-mode="normal" id="btnEmNormal">Operativo (Tutti)</button>
         <button type="button" class="warn-btn" data-em-mode="all_blocked" id="btnEmAll">Blocca per tutti</button>
         <button type="button" class="warn-btn" data-em-mode="admin_only" id="btnEmAdminOnly">Libero solo per me</button>
         <button type="button" class="danger" data-em-mode="total_lock" id="btnEmTotal">Blocco totale</button>
       </div>
-    </section>
-
-    <div id="globalBanner" class="hidden"></div>
-
-    <section class="kpi-grid" id="kpiGrid"></section>
-
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="charts">Grafici & Builder</button>
-      <button class="tab-btn" data-tab="users">Utenti & Ruoli</button>
-      <button class="tab-btn" data-tab="support">Segnalazioni & Tester</button>
-      <button class="tab-btn" data-tab="data">Esplora Tutti i Dati</button>
-    </nav>
-
-    <!-- TAB 1: GRAFICI -->
-    <section id="tab-charts" class="panel">
-      <div class="panel-head">
-        <h2>Grafici Predefiniti e Personalizzati</h2>
-        <div class="row-actions">
-          <button id="newChartBtn" class="primary" type="button">+ Nuovo grafico</button>
-          <button id="resetDefaultsBtn" type="button">Ripristina predefiniti</button>
-          <button id="exportChartsBtn" type="button">Esporta JSON</button>
-          <button id="importChartsBtn" type="button">Importa JSON</button>
-          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
-        </div>
-      </div>
-      <div id="chartsGrid" class="charts-grid"></div>
-    </section>
-
-    <!-- TAB 2: UTENTI & RUOLI -->
-    <section id="tab-users" class="panel hidden">
-      <div class="panel-head">
-        <h2>Gestione Utenti (Tester, Supporter, Ban)</h2>
-        <input id="userSearch" type="search" placeholder="Cerca per email, nickname o ruolo..." style="width:260px;" />
-      </div>
-      <div id="usersContainer" class="table-wrap"></div>
-    </section>
-
-    <!-- TAB 3: SEGNALAZIONI & TESTER -->
-    <section id="tab-support" class="panel hidden">
-      <div class="panel-head">
-        <div class="panel-head">
-        <h2>⭐ Richieste Supporter (PayPal)</h2>
-      </div>
-      <div id="supporterReqList" class="ticket-list"></div>
-        <h2>Segnalazioni Utenti</h2>
-        <select id="ticketFilter" style="width:auto;">
-          <option value="tutte">Tutte</option>
-          <option value="aperta" selected>Aperte</option>
-          <option value="chiusa">Chiuse</option>
-        </select>
-      </div>
-      <div id="ticketsList" class="ticket-list"></div>
-
-      <div class="panel-head" style="margin-top:12px;">
-        <h2>Feedback Beta Tester</h2>
-      </div>
-      <div id="testerList" class="ticket-list"></div>
-    </section>
-
-    <!-- TAB 4: ESPLORA DATI -->
-    <section id="tab-data" class="panel hidden">
-      <div class="panel-head">
-        <h2>Esplora Tabelle Database</h2>
-        <div class="row-actions">
-          <select id="tableSelector" style="width:auto;">
-            <option value="utenti">utenti</option>
-            <option value="ricerche_giornaliere">ricerche_giornaliere</option>
-            <option value="telemetria_eventi">telemetria_eventi</option>
-            <option value="segnalazioni">segnalazioni</option>
-            <option value="feedback_tester">feedback_tester</option>
-          </select>
-          <input id="tableSearch" type="search" placeholder="Filtra testo..." style="width:220px;" />
-        </div>
-      </div>
-      <div id="dataTableContainer" class="table-wrap"></div>
-    </section>
-  </div>
-
-  <!-- MODALE VERIFICA COLLEGATI (ON-DEMAND) -->
-  <div id="connectedModal" class="modal-backdrop">
-    <div class="modal" style="max-width:740px;">
-      <div class="panel-head">
-        <h3 style="margin:0;">Riepilogo Ospiti & Registrati</h3>
-        <button id="closeConnectedBtn" type="button">Chiudi</button>
-      </div>
-      <div id="connectedSummary" class="chart-meta"></div>
-
-      <h4 style="margin:6px 0 0;">Utenti Registrati / Supporter</h4>
-      <div id="connectedRegisteredList" class="table-wrap"></div>
-
-      <h4 style="margin:8px 0 0;">Ospiti rilevati (sessioni / attività)</h4>
-      <div id="connectedGuestsList" class="table-wrap"></div>
     </div>
   </div>
+
+  <!-- FINESTRA 2: UTENTI & RUOLI -->
+  <div id="modalUtenti" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>👥 Gestione Utenti & Ruoli</h3>
+        <button type="button" data-close-modal="modalUtenti">Chiudi</button>
+      </div>
+      <div class="toolbar">
+        <input id="userSearch" type="search" placeholder="Cerca per email, nickname o ruolo..." style="max-width:300px;" />
+        <div class="row-actions">
+          <label class="meta-txt" for="userSort">Ordina:</label>
+          <select id="userSort" style="width:auto;">
+            <option value="last_access_desc">Ultimo accesso (più recente)</option>
+            <option value="last_access_asc">Ultimo accesso (meno recente)</option>
+            <option value="default">Ordine database</option>
+          </select>
+        </div>
+      </div>
+      <div id="usersContainer" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 3: RICHIESTE SUPPORTER -->
+  <div id="modalSupporter" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>⭐ Richieste Supporter (PayPal)</h3>
+        <button type="button" data-close-modal="modalSupporter">Chiudi</button>
+      </div>
+      <div id="supporterReqList" class="ticket-list"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 4: SEGNALAZIONI -->
+  <div id="modalSegnalazioni" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>📩 Segnalazioni Utenti</h3>
+        <div class="row-actions">
+          <select id="ticketFilter" style="width:auto;">
+            <option value="aperta" selected>Aperte</option>
+            <option value="chiusa">Chiuse</option>
+            <option value="tutte">Tutte</option>
+          </select>
+          <button type="button" data-close-modal="modalSegnalazioni">Chiudi</button>
+        </div>
+      </div>
+      <div id="ticketsList" class="ticket-list"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 5: REPORT TESTER -->
+  <div id="modalTester" class="modal-backdrop">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>🧪 Report Beta Tester</h3>
+        <button type="button" data-close-modal="modalTester">Chiudi</button>
+      </div>
+      <div id="testerList" class="ticket-list"></div>
+    </div>
+  </div>
+
   <!-- MODALE MESSAGGIO & ANTEPRIMA SINGOLO UTENTE -->
-  <div id="userMsgModal" class="modal-backdrop">
+  <div id="userMsgModal" class="modal-backdrop top-layer">
     <div class="modal">
-      <h3 id="umTitle" style="margin:0;">💬 Messaggio personale</h3>
-      <div id="umTargetInfo" class="chart-meta"></div>
+      <div class="modal-head">
+        <h3 id="umTitle">💬 Messaggio personale</h3>
+        <button id="umCancelBtn" type="button">Chiudi</button>
+      </div>
+      <div id="umTargetInfo" class="meta-txt"></div>
       <label class="field">
-        Testo del messaggio (lascia vuoto solo se vuoi cancellare quello attivo)
+        Testo del messaggio (lascia vuoto solo per rimuovere quello attivo)
         <textarea id="umText" placeholder="Scrivi qui il tuo messaggio personalizzato per questo utente..."></textarea>
       </label>
       <div class="form-grid">
@@ -427,104 +650,27 @@
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
         <input id="umPreviewConcorsi" type="checkbox" style="width:auto;" />
-        <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong> per questo utente</span>
+        <span>Sblocca in anteprima la pagina <strong>Concorsi Pubblici</strong></span>
       </label>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
         <input id="umAckRequired" type="checkbox" checked style="width:auto;" />
-        <span>Richiedi conferma di <strong>presa visione</strong> all'utente</span>
+        <span>Richiedi conferma di <strong>presa visione</strong></span>
       </label>
       <div id="umError" class="msg-err"></div>
       <div class="row-actions" style="justify-content:space-between;">
         <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
-        <div class="row-actions">
-          <button id="umCancelBtn" type="button">Annulla</button>
-          <button id="umSendBtn" class="primary" type="button">Salva & Invia</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- MODALE DOPPIA CONFERMA -->
-  <div id="confirmModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 style="margin:0;">Doppia Conferma Richiesta</h3>
-      <p id="confirmDesc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;"></p>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
-        <input id="confirmStep1" type="checkbox" style="width:auto;" />
-        <span><strong>Conferma 1/2:</strong> ho compreso l'effetto di questa operazione.</span>
-      </label>
-      <label class="field">
-        Conferma 2/2: scrivi <strong>CONFERMA</strong> qui sotto
-        <input id="confirmStep2Input" type="text" placeholder="CONFERMA" autocomplete="off" />
-      </label>
-      <div id="confirmError" class="msg-err"></div>
-      <div class="row-actions" style="justify-content:flex-end;">
-        <button id="cancelConfirmBtn" type="button">Annulla</button>
-        <button id="execConfirmBtn" class="danger" type="button">Esegui ora</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE CREA/MODIFICA GRAFICO -->
-  <div id="chartModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 id="chartModalTitle" style="margin:0;">Nuovo grafico</h3>
-      <div class="form-grid">
-        <label class="field">
-          Titolo grafico
-          <input id="cTitle" type="text" placeholder="Es. Token consumati per giorno" />
-        </label>
-        <label class="field">
-          Sorgente dati
-          <select id="cSource">
-            <option value="ricerche_giornaliere">ricerche_giornaliere</option>
-            <option value="telemetria_eventi">telemetria_eventi</option>
-            <option value="utenti">utenti</option>
-            <option value="segnalazioni">segnalazioni</option>
-            <option value="feedback_tester">feedback_tester</option>
-          </select>
-        </label>
-        <label class="field">
-          Raggruppa per (Asse X)
-          <select id="cGroupBy"></select>
-        </label>
-        <label class="field">
-          Metrica
-          <select id="cMetric">
-            <option value="count">Conteggio record</option>
-            <option value="sum:conteggio">Somma conteggio/richieste</option>
-            <option value="sum:token_input">Somma token input</option>
-            <option value="sum:token_output">Somma token output</option>
-            <option value="sum:costo_stimato_usd">Somma costo USD</option>
-            <option value="sum:ricerche_totali">Somma ricerche totali</option>
-            <option value="avg:voto_utilita">Media voto utilità (1-5)</option>
-            <option value="avg:voto_semplicita">Media voto semplicità (1-5)</option>
-          </select>
-        </label>
-        <label class="field">
-          Tipo visualizzazione
-          <select id="cType">
-            <option value="bar">Barre orizzontali</option>
-            <option value="line">Andamento (lista/linea)</option>
-            <option value="share">Quote percentuali</option>
-          </select>
-        </label>
-        <label class="field">
-          Massimo righe mostrate
-          <input id="cLimit" type="number" min="3" max="50" value="10" />
-        </label>
-      </div>
-      <div id="chartModalError" class="msg-err"></div>
-      <div class="row-actions" style="justify-content:flex-end;">
-        <button id="cancelChartModal" type="button">Annulla</button>
-        <button id="saveChartModal" class="primary" type="button">Salva grafico</button>
+        <button id="umSendBtn" class="primary" type="button">Salva & Invia</button>
       </div>
     </div>
   </div>
 
   <!-- MODALE RISPOSTA BREVO -->
-  <div id="replyModal" class="modal-backdrop">
+  <div id="replyModal" class="modal-backdrop top-layer">
     <div class="modal">
-      <h3 style="margin:0;">Rispondi via Brevo</h3>
+      <div class="modal-head">
+        <h3>✉️ Rispondi via Brevo</h3>
+        <button id="cancelReplyModal" type="button">Chiudi</button>
+      </div>
       <label class="field">
         Destinatario
         <input id="rEmail" type="email" readonly />
@@ -543,34 +689,41 @@
       </label>
       <div id="replyError" class="msg-err"></div>
       <div class="row-actions" style="justify-content:flex-end;">
-        <button id="cancelReplyModal" type="button">Annulla</button>
         <button id="sendReplyBtn" class="primary" type="button">Invia email</button>
       </div>
     </div>
   </div>
 
+  <!-- MODALE DOPPIA CONFERMA -->
+  <div id="confirmModal" class="modal-backdrop top-layer">
+    <div class="modal">
+      <h3 style="margin:0;">⚠️ Doppia Conferma Richiesta</h3>
+      <p id="confirmDesc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;"></p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="confirmStep1" type="checkbox" style="width:auto;" />
+        <span><strong>Conferma 1/2:</strong> ho compreso l'effetto di questa operazione.</span>
+      </label>
+      <label class="field">
+        Conferma 2/2: scrivi <strong>CONFERMA</strong> qui sotto
+        <input id="confirmStep2Input" type="text" placeholder="CONFERMA" autocomplete="off" />
+      </label>
+      <div id="confirmError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="cancelConfirmBtn" type="button">Annulla</button>
+        <button id="execConfirmBtn" class="danger" type="button">Esegui ora</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_CHARTS_KEY = "ciavia_admin_charts_v1";
-    const STORAGE_HIDDEN_DEFAULTS = "ciavia_admin_hidden_defaults_v1";
+    // --- CONFIGURAZIONE RAPIDA ---
+    const ADMIN_DISPLAY_NAME = "CIAVA";
+    const ADMIN_ROLE_LABEL = "Sviluppatore";
+    const USD_TO_EUR = 0.92;
+
     const SESSION_KEY_STORE = "ciavia_admin_session_key_v1";
     const SESSION_URL_STORE = "ciavia_admin_session_url_v1";
-
-    const GROUP_OPTIONS = {
-      ricerche_giornaliere: ["data_giorno", "identificativo"],
-      telemetria_eventi: ["modulo", "tipo_evento", "dispositivo", "tema", "ruolo"],
-      utenti: ["ruolo", "regione", "is_tester", "bannato"],
-      segnalazioni: ["stato", "oggetto", "email"],
-      feedback_tester: ["modulo_preferito", "modulo_meno_utile", "dispositivo", "nickname"]
-    };
-
-    const DEFAULT_CHARTS = [
-      { id: "def_daily_req", title: "Richieste giornaliere", source: "ricerche_giornaliere", groupBy: "data_giorno", metric: "sum:conteggio", type: "bar", limit: 14, isDefault: true },
-      { id: "def_daily_cost", title: "Costo stimato USD / giorno", source: "ricerche_giornaliere", groupBy: "data_giorno", metric: "sum:costo_stimato_usd", type: "bar", limit: 14, isDefault: true },
-      { id: "def_modules", title: "Eventi per modulo", source: "telemetria_eventi", groupBy: "modulo", metric: "count", type: "share", limit: 12, isDefault: true },
-      { id: "def_devices", title: "Dispositivi", source: "telemetria_eventi", groupBy: "dispositivo", metric: "count", type: "share", limit: 6, isDefault: true },
-      { id: "def_themes", title: "Temi Chiaro / Scuro", source: "telemetria_eventi", groupBy: "tema", metric: "count", type: "share", limit: 4, isDefault: true },
-      { id: "def_roles", title: "Utenti per ruolo", source: "utenti", groupBy: "ruolo", metric: "count", type: "share", limit: 6, isDefault: true }
-    ];
+    const THEME_STORAGE = "creabuild_theme_mode";
 
     let state = {
       baseUrl: "",
@@ -581,24 +734,55 @@
       dbActive: false,
       utenti: [],
       ricerche_giornaliere: [],
-      telemetria: [],
       segnalazioni: [],
       feedback_tester: [],
       supporter_requests: [],
-      editingChartId: null,
       replyTicketId: null,
+      msgTargetUserId: null,
       pendingConfirmAction: null
     };
 
     const $ = (id) => document.getElementById(id);
 
+    $("devNameLabel").textContent = ADMIN_DISPLAY_NAME;
+    $("devRoleLabel").textContent = ADMIN_ROLE_LABEL;
+
     function escapeText(s) {
       return String(s ?? "")
-        .replaceAll("&", "&" + "amp;")
-        .replaceAll("<", "&" + "lt;")
-        .replaceAll(">", "&" + "gt;")
-        .replaceAll('"', "&" + "quot;");
+        .replace(/&/g, "\x26amp;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;")
+        .replace(/"/g, "\x26quot;");
     }
+
+    function formatEurFromUsd(usdVal) {
+      const eur = Number(usdVal || 0) * USD_TO_EUR;
+      return `${eur.toFixed(4).replace(".", ",")} €`;
+    }
+
+    // Orologio data/ora in testata
+    function updateClock() {
+      const now = new Date();
+      $("liveClock").textContent = now.toLocaleString("it-IT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Tema condiviso con diagnostica
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      $("themeBtn").textContent = dark ? "☀️ Tema" : "🌙 Tema";
+      localStorage.setItem(THEME_STORAGE, dark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE) === "dark");
+    $("themeBtn").onclick = () => applyTheme(!document.body.classList.contains("dark"));
 
     function setBanner(text, type = "warn") {
       const el = $("globalBanner");
@@ -607,6 +791,20 @@
       el.textContent = text;
     }
 
+    // Gestione apertura/chiusura finestre
+    document.querySelectorAll("[data-open-modal]").forEach(btn => {
+      btn.onclick = () => $(btn.dataset.openModal)?.classList.add("open");
+    });
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.onclick = () => $(btn.dataset.closeModal)?.classList.remove("open");
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // Doppia conferma per azioni critiche
     function openDoubleConfirm(description, onConfirmed) {
       if (!state.canWrite) {
         alert("Accesso in sola lettura: operazione non consentita.");
@@ -674,335 +872,332 @@
       $("btnEmAdminOnly").classList.toggle("active-mode", m === "admin_only");
       $("btnEmTotal").classList.toggle("active-mode", m === "total_lock");
 
-      [ $("btnEmNormal"), $("btnEmAll"), $("btnEmAdminOnly"), $("btnEmTotal") ].forEach(b => {
+      [$("btnEmNormal"), $("btnEmAll"), $("btnEmAdminOnly"), $("btnEmTotal")].forEach(b => {
         b.disabled = !state.canWrite;
       });
+
+      const bEm = $("badgeEmergenze");
+      if (m === "normal") {
+        bEm.classList.add("hidden");
+      } else {
+        bEm.textContent = "ATTIVO";
+        bEm.className = "hub-badge err";
+      }
     }
 
-    function getCustomCharts() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(STORAGE_CHARTS_KEY) || "[]");
-        return Array.isArray(arr) ? arr : [];
-      } catch { return []; }
+    function renderKpisAndBadges() {
+      const utenti = state.utenti || [];
+      const giornaliere = state.ricerche_giornaliere || [];
+      const segnalazioni = state.segnalazioni || [];
+      const feedback = state.feedback_tester || [];
+      const supReqs = state.supporter_requests || [];
+
+      const today = new Date().toISOString().slice(0, 10);
+      const todayRows = giornaliere.filter(r => r.data_giorno === today);
+      const todayReq = todayRows.reduce((s, r) => s + Number(r.conteggio || 0), 0);
+      const todayCostUsd = todayRows.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const totCostUsd = utenti.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const openTickets = segnalazioni.filter(s => s.stato !== "chiusa").length;
+      const pendingSup = supReqs.filter(r => r.stato === "in_attesa").length;
+
+      $("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Utenti Registrati</div>
+          <div class="val">${utenti.length}</div>
+          <div class="sub">Tester attivi: ${utenti.filter(u => u.is_tester).length}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Richieste Oggi</div>
+          <div class="val">${todayReq}</div>
+          <div class="sub">Costo oggi: ${formatEurFromUsd(todayCostUsd)}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ticket Aperti</div>
+          <div class="val">${openTickets}</div>
+          <div class="sub">Su ${segnalazioni.length} segnalazioni totali</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Costo Totale Utenti</div>
+          <div class="val">${formatEurFromUsd(totCostUsd)}</div>
+          <div class="sub">Stima cumulativa in Euro</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Feedback Tester</div>
+          <div class="val">${feedback.length}</div>
+          <div class="sub">Report raccolti in area tester</div>
+        </div>
+      `;
+
+      // Badge sui bottoni principali
+      $("badgeUtenti").textContent = String(utenti.length);
+      $("badgeTester").textContent = String(feedback.length);
+
+      const bSup = $("badgeSupporter");
+      if (pendingSup > 0) {
+        bSup.textContent = String(pendingSup);
+        bSup.className = "hub-badge warn";
+      } else {
+        bSup.classList.add("hidden");
+      }
+
+      const bSeg = $("badgeSegnalazioni");
+      if (openTickets > 0) {
+        bSeg.textContent = String(openTickets);
+        bSeg.className = "hub-badge warn";
+      } else {
+        bSeg.classList.add("hidden");
+      }
     }
 
-    function saveCustomCharts(arr) {
-      localStorage.setItem(STORAGE_CHARTS_KEY, JSON.stringify(arr));
-    }
-
-    function getHiddenDefaults() {
-      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_HIDDEN_DEFAULTS) || "[]")); }
-      catch { return new Set(); }
-    }
-
-    function setHiddenDefaults(setObj) {
-      localStorage.setItem(STORAGE_HIDDEN_DEFAULTS, JSON.stringify([...setObj]));
-    }
-
-    function getAllCharts() {
-      const hidden = getHiddenDefaults();
-      return [...DEFAULT_CHARTS.filter(c => !hidden.has(c.id)), ...getCustomCharts()];
-    }
-
-    function computeChartSeries(cfg) {
-      const rows = state[cfg.source] || [];
-      const buckets = new Map();
-      for (const r of rows) {
-        const kRaw = r[cfg.groupBy];
-        const key = (kRaw === null || kRaw === undefined || String(kRaw).trim() === "")
-          ? "Non specificato"
-          : String(kRaw);
-        if (!buckets.has(key)) buckets.set(key, { sum: 0, count: 0 });
-        const b = buckets.get(key);
-        b.count += 1;
-        if (cfg.metric.startsWith("sum:") || cfg.metric.startsWith("avg:")) {
-          const field = cfg.metric.split(":")[1];
-          const num = Number(r[field] || 0);
-          if (Number.isFinite(num)) b.sum += num;
+    // --- REGISTRO MODULARE AZIONI UTENTE ---
+    // Per aggiungere una nuova azione in futuro basta aggiungere un oggetto a questo array.
+    const USER_ACTIONS = [
+      {
+        id: "toggle_tester",
+        label: (u) => u.is_tester ? "Rimuovi Tester" : "Aggiungi Tester",
+        cls: () => "",
+        visible: () => true,
+        run: async (u) => {
+          const next = !Boolean(u.is_tester);
+          const msg = next
+            ? `Vuoi abilitare ${u.nickname || u.email} come Beta Tester?`
+            : `Vuoi rimuovere ${u.nickname || u.email} dai Beta Tester?`;
+          if (!window.confirm(msg)) return;
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, is_tester: next }
+          });
+          await loadAllData();
+        }
+      },
+      {
+        id: "toggle_role",
+        label: (u) => u.ruolo === "supporter" ? "Passa Registrato" : "Passa Sostenitore",
+        cls: () => "",
+        visible: () => true,
+        run: async (u) => {
+          const nextRole = u.ruolo === "supporter" ? "registrato" : "supporter";
+          const msg = nextRole === "supporter"
+            ? `Confermi di passare ${u.nickname || u.email} al ruolo Sostenitore (Supporter)?`
+            : `Confermi di riportare ${u.nickname || u.email} al ruolo Registrato?`;
+          if (!window.confirm(msg)) return;
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, ruolo: nextRole }
+          });
+          await loadAllData();
+        }
+      },
+      {
+        id: "gift_supporter",
+        label: () => "🎁 Regala Supporter",
+        cls: () => "primary",
+        visible: (u) => u.ruolo !== "supporter",
+        run: async (u) => {
+          if (!window.confirm(`Vuoi regalare il piano Supporter a ${u.nickname || u.email} e mostrargli l'avviso dedicato?`)) return;
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, ruolo: "supporter", supporter_gift_notice: true }
+          });
+          await loadAllData();
+        }
+      },
+      {
+        id: "message_preview",
+        label: () => "💬 Messaggio / Anteprima",
+        cls: () => "",
+        visible: () => true,
+        run: (u) => openUserMsgModal(u)
+      },
+      {
+        id: "ban_total",
+        label: (u) => u.bannato ? "Sblocca Ban" : "Banna (Totale)",
+        cls: () => "danger",
+        visible: () => true,
+        run: (u) => {
+          const wantBan = !Boolean(u.bannato);
+          openDoubleConfirm(
+            wantBan
+              ? `Stai per BANNARE totalmente l'utente ${u.email || u.id}. Non potrà più accedere né usare CiavIA.`
+              : `Stai per SBLOCCARE l'utente ${u.email || u.id}.`,
+            async () => {
+              await adminFetch("/admin/users/update", {
+                method: "POST",
+                body: { id: u.id, bannato: wantBan }
+              });
+              await loadAllData();
+            }
+          );
         }
       }
-      const list = [];
-      for (const [label, b] of buckets.entries()) {
-        let value = b.count;
-        if (cfg.metric.startsWith("sum:")) value = Number(b.sum.toFixed(6));
-        if (cfg.metric.startsWith("avg:")) value = b.count ? Number((b.sum / b.count).toFixed(2)) : 0;
-        list.push({ label, value });
-      }
-      if (cfg.groupBy === "data_giorno") list.sort((a, b) => a.label.localeCompare(b.label));
-      else list.sort((a, b) => b.value - a.value);
-      return list.slice(0, Number(cfg.limit) || 10);
-    }
-
-    function formatMetricVal(metric, v) {
-      if (metric === "sum:costo_stimato_usd") return `$${Number(v).toFixed(4)}`;
-      if (metric.startsWith("avg:")) return `${Number(v).toFixed(2)} ★`;
-      return Number(v).toLocaleString("it-IT");
-    }
-
-    function renderCharts() {
-      const charts = getAllCharts();
-      const grid = $("chartsGrid");
-      grid.innerHTML = "";
-      for (const cfg of charts) {
-        const series = computeChartSeries(cfg);
-        const maxVal = Math.max(1, ...series.map(s => s.value));
-        const totalVal = series.reduce((acc, s) => acc + s.value, 0) || 1;
-        const card = document.createElement("div");
-        card.className = "chart-card";
-        const editBtnHtml = cfg.isDefault
-          ? `<button type="button" data-hide-def="${cfg.id}">Nascondi</button>`
-          : `<button type="button" data-edit-chart="${cfg.id}">Modifica</button><button type="button" class="danger" data-del-chart="${cfg.id}">Elimina</button>`;
-        const rowsHtml = series.length
-          ? series.map(item => {
-              const pct = cfg.type === "share"
-                ? Math.round((item.value / totalVal) * 100)
-                : Math.round((item.value / maxVal) * 100);
-              const rightTxt = cfg.type === "share"
-                ? `${formatMetricVal(cfg.metric, item.value)} (${pct}%)`
-                : formatMetricVal(cfg.metric, item.value);
-              return `
-                <div class="bar-row">
-                  <div class="bar-label"><span>${escapeText(item.label)}</span><strong>${escapeText(rightTxt)}</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, Math.min(100, pct))}%"></div></div>
-                </div>
-              `;
-            }).join("")
-          : `<div class="chart-meta">Nessun dato disponibile.</div>`;
-        card.innerHTML = `
-          <div class="chart-top">
-            <div><div class="chart-title">${escapeText(cfg.title)}</div><div class="chart-meta">${escapeText(cfg.source)} • per ${escapeText(cfg.groupBy)}</div></div>
-            <div class="chart-btns">${editBtnHtml}</div>
-          </div>
-          <div class="bar-list">${rowsHtml}</div>
-        `;
-        grid.appendChild(card);
-      }
-      grid.querySelectorAll("[data-hide-def]").forEach(btn => {
-        btn.onclick = () => { const h = getHiddenDefaults(); h.add(btn.dataset.hideDef); setHiddenDefaults(h); renderCharts(); };
-      });
-      grid.querySelectorAll("[data-edit-chart]").forEach(btn => {
-        btn.onclick = () => openChartModal(btn.dataset.editChart);
-      });
-      grid.querySelectorAll("[data-del-chart]").forEach(btn => {
-        btn.onclick = () => { saveCustomCharts(getCustomCharts().filter(c => c.id !== btn.dataset.delChart)); renderCharts(); };
-      });
-    }
+      // Spazio predisposto per "ban_10min" quando aggiungeremo la colonna bannato_fino_a su Supabase
+    ];
 
     function renderUsers() {
       const q = ($("userSearch").value || "").trim().toLowerCase();
-      let list = state.utenti || [];
+      const sortMode = $("userSort").value;
+
+      let list = [...(state.utenti || [])];
       if (q) list = list.filter(u => JSON.stringify(u).toLowerCase().includes(q));
+
+      if (sortMode === "last_access_desc") {
+        list.sort((a, b) => (new Date(b.ultimo_accesso || 0).getTime()) - (new Date(a.ultimo_accesso || 0).getTime()));
+      } else if (sortMode === "last_access_asc") {
+        list.sort((a, b) => (new Date(a.ultimo_accesso || 0).getTime()) - (new Date(b.ultimo_accesso || 0).getTime()));
+      }
+
       if (!list.length) {
-        $("usersContainer").innerHTML = `<div style="padding:14px;" class="chart-meta">Nessun utente trovato.</div>`;
+        $("usersContainer").innerHTML = `<div style="padding:14px;" class="meta-txt">Nessun utente trovato.</div>`;
         return;
       }
 
       const rowsHtml = list.map(u => {
         const isTester = Boolean(u.is_tester);
         const isBanned = Boolean(u.bannato);
-        const nextRole = u.ruolo === "supporter" ? "registrato" : "supporter";
+        const prevMods = Array.isArray(u.preview_modules) ? u.preview_modules : [];
+        const prevBadges = prevMods.length
+          ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">` +
+            prevMods.map(m => `<span class="pill warn" title="Anteprima attiva: ${escapeText(m)}">👁️ ${escapeText(m)}</span>`).join("") +
+            `</div>`
+          : "";
+
+        const lastAcc = u.ultimo_accesso
+          ? new Date(u.ultimo_accesso).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" })
+          : "Mai";
+
+        const actionsHtml = USER_ACTIONS
+          .filter(act => act.visible(u))
+          .map(act => `
+            <button type="button" class="${act.cls(u)}" data-user-act="${act.id}" data-user-id="${escapeText(u.id)}" ${!state.canWrite ? "disabled" : ""}>
+              ${escapeText(act.label(u))}
+            </button>
+          `).join("");
+
         return `
           <tr>
-            <td><strong>${escapeText(u.nickname || "-")}</strong><br><span class="chart-meta">${escapeText(u.email || "")}</span></td>
-            <td><span class="pill">${escapeText(u.ruolo || "registrato")}</span></td>
-            <td><span class="pill ${isTester ? "ok" : ""}">${isTester ? "TESTER SI" : "NO"}</span></td>
-            <td><span class="pill ${isBanned ? "err" : "ok"}">${isBanned ? "BANNATO" : "ATTIVO"}</span></td>
             <td>
-              <div class="row-actions">
-                <button type="button" data-u-tester="${u.id}" data-val="${!isTester}" ${!state.canWrite ? "disabled" : ""}>
-                  ${isTester ? "Rimuovi Tester" : "Rendi Tester"}
-                </button>
-                <button type="button" data-u-role="${u.id}" data-val="${nextRole}" ${!state.canWrite ? "disabled" : ""}>
-                  ${u.ruolo === "supporter" ? "Passa Registrato" : "Rendi Supporter"}
-                </button>
-                ${u.ruolo !== "supporter" ? `
-                  <button type="button" class="primary" data-u-gift="${u.id}" ${!state.canWrite ? "disabled" : ""}>
-                    🎁 Regala Supporter
-                  </button>
-                  
-                ` : ""}
-                <button type="button" data-u-msg="${u.id}" ${!state.canWrite ? "disabled" : ""}>
-                  💬 Messaggio / Anteprima
-                </button>
-                <button type="button" class="danger" data-u-ban="${u.id}" data-val="${!isBanned}" ${!state.canWrite ? "disabled" : ""}>
-                  ${isBanned ? "Sblocca" : "Banna"}
-                </button>
-              </div>
+              <strong>${escapeText(u.nickname || "-")}</strong>
+              ${isBanned ? ` <span class="pill err">BANNATO</span>` : ""}
+              <br><span class="meta-txt">${escapeText(u.email || "")}</span>
             </td>
+            <td><span class="pill">${escapeText(u.ruolo || "registrato")}</span></td>
+            <td>
+              <span class="pill ${isTester ? "ok" : ""}">${isTester ? "SI" : "NO"}</span>
+              ${prevBadges}
+            </td>
+            <td style="font-family:var(--mono);font-size:11.5px;white-space:nowrap;">${escapeText(lastAcc)}</td>
+            <td><div class="row-actions">${actionsHtml}</div></td>
           </tr>
         `;
       }).join("");
 
       $("usersContainer").innerHTML = `
         <table>
-          <thead><tr><th>Utente</th><th>Ruolo</th><th>Tester</th><th>Stato</th><th>Azioni</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Utente</th>
+              <th>Ruolo</th>
+              <th>Tester</th>
+              <th>Ultimo Accesso</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       `;
 
-      $("usersContainer").querySelectorAll("[data-u-tester]").forEach(btn => {
+      $("usersContainer").querySelectorAll("[data-user-act]").forEach(btn => {
         btn.onclick = async () => {
+          const act = USER_ACTIONS.find(a => a.id === btn.dataset.userAct);
+          const u = (state.utenti || []).find(x => String(x.id) === String(btn.dataset.userId));
+          if (!act || !u) return;
           try {
-            await adminFetch("/admin/users/update", {
-              method: "POST",
-              body: { id: btn.dataset.uTester, is_tester: btn.dataset.val === "true" }
-            });
-            await loadAllData();
-          } catch (e) { alert(e.message); }
+            await act.run(u);
+          } catch (e) {
+            alert(e.message);
+          }
         };
       });
+    }
 
-      $("usersContainer").querySelectorAll("[data-u-role]").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await adminFetch("/admin/users/update", {
-              method: "POST",
-              body: { id: btn.dataset.uRole, ruolo: btn.dataset.val }
-            });
-            await loadAllData();
-          } catch (e) { alert(e.message); }
-        };
-      });
-      $("usersContainer").querySelectorAll("[data-u-gift]").forEach(btn => {
-        btn.onclick = async () => {
-          if (!window.confirm("Vuoi regalare il piano Supporter a questo utente e mostrargli l'avviso dedicato?")) return;
-          try {
-            await adminFetch("/admin/users/update", {
-              method: "POST",
-              body: {
-                id: btn.dataset.uGift,
-                ruolo: "supporter",
-                supporter_gift_notice: true
-              }
-            });
-            await loadAllData();
-          } catch (e) { alert(e.message); }
-        };
-      });
-      let msgTargetUserId = null;
+    // Messaggio & Anteprima singolo utente
+    function openUserMsgModal(u) {
+      state.msgTargetUserId = u.id;
+      const activeMsg = (u.admin_message && typeof u.admin_message === "object") ? u.admin_message : {};
+      const prevMods = Array.isArray(u.preview_modules) ? u.preview_modules : [];
 
-      $("usersContainer").querySelectorAll("[data-u-msg]").forEach(btn => {
-        btn.onclick = () => {
-          const u = (state.utenti || []).find(x => String(x.id) === String(btn.dataset.uMsg));
-          if (!u) return;
-          msgTargetUserId = u.id;
-          const activeMsg = (u.admin_message && typeof u.admin_message === "object") ? u.admin_message : {};
-          const prevMods = Array.isArray(u.preview_modules) ? u.preview_modules : [];
+      $("umTitle").textContent = `💬 Messaggio a ${u.nickname || u.email || "Utente"}`;
+      $("umTargetInfo").textContent = `${u.email || ""} • Ruolo: ${u.ruolo || "registrato"}`;
+      $("umText").value = activeMsg.text || "";
+      $("umLink").value = activeMsg.link || "";
+      $("umLinkLabel").value = activeMsg.link_label || "";
+      $("umPreviewConcorsi").checked = prevMods.includes("concorsi");
+      $("umAckRequired").checked = activeMsg.ack_required !== false;
+      $("umError").textContent = "";
+      $("userMsgModal").classList.add("open");
+    }
 
-          $("umTitle").textContent = `💬 Messaggio a ${u.nickname || u.email || "Utente"}`;
-          $("umTargetInfo").textContent = `${u.email || ""} • Ruolo: ${u.ruolo || "registrato"}`;
-          $("umText").value = activeMsg.text || "";
-          $("umLink").value = activeMsg.link || "";
-          $("umLinkLabel").value = activeMsg.link_label || "";
-          $("umPreviewConcorsi").checked = prevMods.includes("concorsi");
-          $("umAckRequired").checked = activeMsg.ack_required !== false;
-          $("umError").textContent = "";
-          $("userMsgModal").classList.add("open");
-        };
-      });
+    function buildNextPreviewModules(currentList, wantConcorsi) {
+      const set = new Set((Array.isArray(currentList) ? currentList : []).map(x => String(x).toLowerCase()));
+      if (wantConcorsi) set.add("concorsi");
+      else set.delete("concorsi");
+      return [...set];
+    }
 
-      function buildNextPreviewModules(currentList, wantConcorsi) {
-        const set = new Set((Array.isArray(currentList) ? currentList : []).map(x => String(x).toLowerCase()));
-        if (wantConcorsi) set.add("concorsi");
-        else set.delete("concorsi");
-        return [...set];
+    async function saveUserMessageAndPreview(clearOnly = false) {
+      if (!state.msgTargetUserId) return;
+      $("umError").textContent = "";
+      const u = (state.utenti || []).find(x => String(x.id) === String(state.msgTargetUserId));
+      const wasConcorsi = Array.isArray(u?.preview_modules) && u.preview_modules.includes("concorsi");
+      const wantConcorsi = $("umPreviewConcorsi").checked;
+      const ackRequired = $("umAckRequired").checked;
+      let textVal = clearOnly ? "" : $("umText").value.trim();
+      let linkVal = clearOnly ? "" : $("umLink").value.trim();
+      let labelVal = clearOnly ? "" : $("umLinkLabel").value.trim();
+
+      if (!clearOnly && !textVal && wantConcorsi && !wasConcorsi) {
+        textVal = "Ti ho abilitato in anteprima il modulo Concorsi Pubblici! Provalo e dimmi come ti sembra.";
+        if (!linkVal) linkVal = "concorsi.html";
+        if (!labelVal) labelVal = "Apri Concorsi";
       }
 
-      async function saveUserMessageAndPreview(clearOnly = false) {
-        if (!msgTargetUserId) return;
-        $("umError").textContent = "";
-        const u = (state.utenti || []).find(x => String(x.id) === String(msgTargetUserId));
-        const wasConcorsi = Array.isArray(u?.preview_modules) && u.preview_modules.includes("concorsi");
-        const wantConcorsi = $("umPreviewConcorsi").checked;
-        const ackRequired = $("umAckRequired").checked;
-        let textVal = clearOnly ? "" : $("umText").value.trim();
-        let linkVal = clearOnly ? "" : $("umLink").value.trim();
-        let labelVal = clearOnly ? "" : $("umLinkLabel").value.trim();
-
-        if (!clearOnly && !textVal && wantConcorsi && !wasConcorsi) {
-          textVal = "Ti ho abilitato in anteprima il modulo Concorsi Pubblici! Provalo e dimmi come ti sembra.";
-          if (!linkVal) linkVal = "concorsi.html";
-          if (!labelVal) labelVal = "Apri Concorsi";
-        }
-
-        if (!clearOnly && !textVal && wantConcorsi === wasConcorsi) {
-          $("umError").textContent = "Scrivi un messaggio oppure modifica lo stato dell'anteprima.";
-          return;
-        }
-
-        const payload = {
-          id: msgTargetUserId,
-          preview_modules: buildNextPreviewModules(u?.preview_modules, wantConcorsi),
-          admin_message: textVal
-            ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
-            : null
-        };
-
-        try {
-          await adminFetch("/admin/users/update", { method: "POST", body: payload });
-          $("userMsgModal").classList.remove("open");
-          msgTargetUserId = null;
-          await loadAllData();
-        } catch (e) {
-          $("umError").textContent = e.message;
-        }
+      if (!clearOnly && !textVal && wantConcorsi === wasConcorsi) {
+        $("umError").textContent = "Scrivi un messaggio oppure modifica lo stato dell'anteprima.";
+        return;
       }
 
-      $("umSendBtn").onclick = () => saveUserMessageAndPreview(false);
-      $("umClearBtn").onclick = () => saveUserMessageAndPreview(true);
-      $("umCancelBtn").onclick = () => {
-        msgTargetUserId = null;
-        $("userMsgModal").classList.remove("open");
-        $("userMsgModal").addEventListener("click", (e) => {
-        if (e.target === $("userMsgModal")) {
-          msgTargetUserId = null;
-          $("userMsgModal").classList.remove("open");
-        }
-      });
+      const confirmTxt = clearOnly
+        ? `Rimuovere il messaggio attivo per ${u?.nickname || u?.email}?`
+        : `Confermi l'invio/aggiornamento del messaggio e delle impostazioni anteprima per ${u?.nickname || u?.email}?`;
+      if (!window.confirm(confirmTxt)) return;
+
+      const payload = {
+        id: state.msgTargetUserId,
+        preview_modules: buildNextPreviewModules(u?.preview_modules, wantConcorsi),
+        admin_message: textVal
+          ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
+          : null
       };
-      $("usersContainer").querySelectorAll("[data-u-ban]").forEach(btn => {
-        const wantBan = btn.dataset.val === "true";
-        const userId = btn.dataset.uBan;
-        const u = (state.utenti || []).find(x => String(x.id) === String(userId));
-        btn.onclick = () => {
-          openDoubleConfirm(
-            wantBan
-              ? `Stai per BANNARE l'utente ${u?.email || userId}. Non potrà più accedere né usare l'app.`
-              : `Stai per SBLOCCARE l'utente ${u?.email || userId}.`,
-            async () => {
-              await adminFetch("/admin/users/update", {
-                method: "POST",
-                body: { id: userId, bannato: wantBan }
-              });
-              await loadAllData();
-            }
-          );
-        };
-      });
+
+      try {
+        await adminFetch("/admin/users/update", { method: "POST", body: payload });
+        $("userMsgModal").classList.remove("open");
+        state.msgTargetUserId = null;
+        await loadAllData();
+      } catch (e) {
+        $("umError").textContent = e.message;
+      }
     }
 
-    function renderKpis() {
-      const utenti = state.utenti || [];
-      const giornaliere = state.ricerche_giornaliere || [];
-      const segnalazioni = state.segnalazioni || [];
-      const feedback = state.feedback_tester || [];
-      const today = new Date().toISOString().slice(0, 10);
-      const todayRows = giornaliere.filter(r => r.data_giorno === today);
-      const todayReq = todayRows.reduce((s, r) => s + Number(r.conteggio || 0), 0);
-      const todayCost = todayRows.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
-      const totCost = utenti.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
-      const openTickets = segnalazioni.filter(s => s.stato !== "chiusa").length;
+    $("umSendBtn").onclick = () => saveUserMessageAndPreview(false);
+    $("umClearBtn").onclick = () => saveUserMessageAndPreview(true);
+    $("umCancelBtn").onclick = () => {
+      state.msgTargetUserId = null;
+      $("userMsgModal").classList.remove("open");
+    };
 
-      $("kpiGrid").innerHTML = `
-        <div class="kpi"><div class="label">Utenti Registrati</div><div class="val">${utenti.length}</div><div class="sub">Tester: ${utenti.filter(u => u.is_tester).length}</div></div>
-        <div class="kpi"><div class="label">Richieste Oggi</div><div class="val">${todayReq}</div><div class="sub">Costo oggi: $${todayCost.toFixed(4)}</div></div>
-        <div class="kpi"><div class="label">Costo Totale Utenti</div><div class="val">$${totCost.toFixed(4)}</div><div class="sub">Stima cumulativa USD</div></div>
-        <div class="kpi"><div class="label">Ticket Aperti</div><div class="val">${openTickets}</div><div class="sub">Su ${segnalazioni.length} totali</div></div>
-        <div class="kpi"><div class="label">Feedback Tester</div><div class="val">${feedback.length}</div><div class="sub">Raccolti da area tester</div></div>
-      `;
-    }
-
-    function renderSupport() {
+    // Richieste Supporter (finestra dedicata)
+    function renderSupporterRequests() {
       const supReqs = state.supporter_requests || [];
       $("supporterReqList").innerHTML = supReqs.length
         ? supReqs.map(r => {
@@ -1015,7 +1210,7 @@
                     <strong>⭐ ${escapeText(r.nickname || "Utente")}</strong>
                     <span class="pill ${pillCls}">${escapeText(r.stato)}</span>
                   </div>
-                  <div class="chart-meta">${escapeText(r.email || "")} • ${escapeText(r.created_at ? new Date(r.created_at).toLocaleString("it-IT") : "")}</div>
+                  <div class="meta-txt">${escapeText(r.email || "")} • ${escapeText(r.created_at ? new Date(r.created_at).toLocaleString("it-IT") : "")}</div>
                 </div>
                 <div class="ticket-msg">
                   <strong>Importo dichiarato:</strong> ${escapeText(r.importo || "-")}<br />
@@ -1023,14 +1218,14 @@
                 </div>
                 ${isPending ? `
                   <div class="row-actions">
-                    <button type="button" class="primary" data-sup-action="approva" data-sup-id="${r.id}" ${!state.canWrite ? "disabled" : ""}>⭐ Approva & Attiva Supporter</button>
-                    <button type="button" class="danger" data-sup-action="rifiuta" data-sup-id="${r.id}" ${!state.canWrite ? "disabled" : ""}>✕ Rifiuta</button>
+                    <button type="button" class="primary" data-sup-action="approva" data-sup-id="${escapeText(r.id)}" ${!state.canWrite ? "disabled" : ""}>⭐ Approva & Attiva Supporter</button>
+                    <button type="button" class="danger" data-sup-action="rifiuta" data-sup-id="${escapeText(r.id)}" ${!state.canWrite ? "disabled" : ""}>✕ Rifiuta</button>
                   </div>
                 ` : ""}
               </div>
             `;
           }).join("")
-        : `<div class="chart-meta">Nessuna richiesta Supporter presente.</div>`;
+        : `<div class="meta-txt">Nessuna richiesta Supporter presente.</div>`;
 
       $("supporterReqList").querySelectorAll("[data-sup-action]").forEach(btn => {
         btn.onclick = async () => {
@@ -1049,6 +1244,10 @@
           } catch (e) { alert(e.message); }
         };
       });
+    }
+
+    // Segnalazioni (finestra dedicata)
+    function renderTickets() {
       const filter = $("ticketFilter").value;
       const tickets = (state.segnalazioni || []).filter(t => filter === "tutte" || t.stato === filter);
       $("ticketsList").innerHTML = tickets.length
@@ -1058,17 +1257,17 @@
               <div class="ticket">
                 <div class="ticket-top">
                   <div><strong>#${escapeText(t.id)} — ${escapeText(t.oggetto || "Senza oggetto")}</strong> <span class="pill ${isOpen ? "warn" : "ok"}">${escapeText(t.stato || "aperta")}</span></div>
-                  <div class="chart-meta">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
+                  <div class="meta-txt">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
                 </div>
                 <div class="ticket-msg">${escapeText(t.messaggio || "")}</div>
                 <div class="row-actions">
-                  <button type="button" data-reply-id="${t.id}" ${!state.canWrite ? "disabled" : ""}>Rispondi via Brevo</button>
-                  <button type="button" data-toggle-id="${t.id}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Chiudi ticket" : "Riapri ticket"}</button>
+                  <button type="button" class="primary" data-reply-id="${escapeText(t.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
+                  <button type="button" data-toggle-id="${escapeText(t.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Chiudi ticket" : "Riapri ticket"}</button>
                 </div>
               </div>
             `;
           }).join("")
-        : `<div class="chart-meta">Nessuna segnalazione in questo filtro.</div>`;
+        : `<div class="meta-txt">Nessuna segnalazione in questo filtro.</div>`;
 
       $("ticketsList").querySelectorAll("[data-reply-id]").forEach(btn => {
         btn.onclick = () => {
@@ -1085,13 +1284,18 @@
 
       $("ticketsList").querySelectorAll("[data-toggle-id]").forEach(btn => {
         btn.onclick = async () => {
+          const next = btn.dataset.nextStato;
+          if (!window.confirm(`Confermi di impostare la segnalazione #${btn.dataset.toggleId} come "${next}"?`)) return;
           try {
-            await adminFetch("/admin/support/status", { method: "POST", body: { id: btn.dataset.toggleId, stato: btn.dataset.nextStato } });
+            await adminFetch("/admin/support/status", { method: "POST", body: { id: btn.dataset.toggleId, stato: next } });
             await loadAllData();
           } catch (e) { alert(e.message); }
         };
       });
+    }
 
+    // Report Tester (finestra dedicata)
+    function renderTesterReports() {
       const fb = state.feedback_tester || [];
       $("testerList").innerHTML = fb.length
         ? fb.map(item => `
@@ -1100,56 +1304,12 @@
                 <strong>${escapeText(item.nickname || "Tester")} (${escapeText(item.dispositivo || "n/d")})</strong>
                 <span class="pill">Semplicità ${item.voto_semplicita}★ • Velocità ${item.voto_velocita}★ • Utilità ${item.voto_utilita}★ • Grafica ${item.voto_grafica}★</span>
               </div>
-              <div class="chart-meta">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
+              <div class="meta-txt">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
               ${item.cosa_ha_bloccato ? `<div class="ticket-msg"><strong>Blocchi:</strong> ${escapeText(item.cosa_ha_bloccato)}</div>` : ""}
               ${item.idee_nuove ? `<div class="ticket-msg"><strong>Idee:</strong> ${escapeText(item.idee_nuove)}</div>` : ""}
             </div>
           `).join("")
-        : `<div class="chart-meta">Nessun feedback tester presente.</div>`;
-    }
-
-    function renderDataTable() {
-      const tableName = $("tableSelector").value;
-      const query = $("tableSearch").value.trim().toLowerCase();
-      let rows = state[tableName] || [];
-      if (query) rows = rows.filter(r => JSON.stringify(r).toLowerCase().includes(query));
-      rows = rows.slice(0, 150);
-      if (!rows.length) {
-        $("dataTableContainer").innerHTML = `<div style="padding:14px;" class="chart-meta">Nessun record trovato.</div>`;
-        return;
-      }
-      const cols = Object.keys(rows[0]);
-      $("dataTableContainer").innerHTML = `<table><thead><tr>${cols.map(c => `<th>${escapeText(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${escapeText(String(r[c] ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    }
-
-    function populateGroupSelect(source, selectedVal = "") {
-      const opts = GROUP_OPTIONS[source] || ["id"];
-      $("cGroupBy").innerHTML = opts.map(o => `<option value="${o}" ${o === selectedVal ? "selected" : ""}>${o}</option>`).join("");
-    }
-
-    function openChartModal(editId = null) {
-      state.editingChartId = editId;
-      $("chartModalError").textContent = "";
-      if (editId) {
-        const c = getCustomCharts().find(x => x.id === editId);
-        if (!c) return;
-        $("chartModalTitle").textContent = "Modifica grafico";
-        $("cTitle").value = c.title;
-        $("cSource").value = c.source;
-        populateGroupSelect(c.source, c.groupBy);
-        $("cMetric").value = c.metric;
-        $("cType").value = c.type;
-        $("cLimit").value = c.limit || 10;
-      } else {
-        $("chartModalTitle").textContent = "Nuovo grafico";
-        $("cTitle").value = "";
-        $("cSource").value = "telemetria_eventi";
-        populateGroupSelect("telemetria_eventi");
-        $("cMetric").value = "count";
-        $("cType").value = "bar";
-        $("cLimit").value = 10;
-      }
-      $("chartModal").classList.add("open");
+        : `<div class="meta-txt">Nessun feedback tester presente.</div>`;
     }
 
     async function loadAllData() {
@@ -1162,10 +1322,11 @@
       $("roleBadge").textContent = state.role.toUpperCase();
       $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
       $("dbBadge").textContent = `DB: ${state.dbActive ? "ATTIVO" : "OFF"}`;
+      $("dbBadge").className = `pill ${state.dbActive ? "ok" : "err"}`;
       renderEmergencyBadge();
 
       if (!state.canWrite) {
-        setBanner("Modalità sola lettura attiva: puoi consultare dati e grafici ma non modificare nulla.", "warn");
+        setBanner("Modalità sola lettura attiva: puoi consultare i dati ma non modificare nulla.", "warn");
       } else if (state.emergencyMode !== "normal") {
         setBanner(`Attenzione: servizio attualmente in modalità "${state.emergencyMode}".`, "err");
       } else {
@@ -1180,63 +1341,18 @@
 
       state.utenti = ov.utenti || [];
       state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
-      state.telemetria = ov.telemetria || [];
       state.segnalazioni = sup.segnalazioni || [];
       state.feedback_tester = sup.feedback_tester || [];
       state.supporter_requests = supReq.requests || [];
 
-      renderKpis();
-      renderCharts();
+      renderKpisAndBadges();
       renderUsers();
-      renderSupport();
-      renderDataTable();
+      renderSupporterRequests();
+      renderTickets();
+      renderTesterReports();
     }
 
-    // VERIFICA COLLEGATI ON-DEMAND (SENZA TIMER)
-    $("closeConnectedBtn").onclick = () => $("connectedModal").classList.remove("open");
-
-    $("checkConnectedBtn").onclick = async () => {
-      try {
-        const res = await adminFetch("/admin/active-check");
-        const c = res.counts || { registrati: 0, ospiti: 0, totale: 0 };
-        const oraIt = new Date(res.checkedAt || Date.now()).toLocaleTimeString("it-IT");
-
-        $("connectedSummary").textContent =
-          `Verifica alle ${oraIt} • Registrati: ${c.registrati} • Ospiti: ${c.ospiti} • Totale tracciati: ${c.totale} (basato su ultimi dati a DB, senza timer attivi).`;
-
-        const regRows = (res.registrati || []).slice(0, 60).map(u => `
-          <tr>
-            <td><strong>${escapeText(u.nickname)}</strong><br><span class="chart-meta">${escapeText(u.email)}</span></td>
-            <td><span class="pill">${escapeText(u.ruolo)}</span>${u.is_tester ? ` <span class="pill ok">TESTER</span>` : ""}</td>
-            <td>${escapeText(u.ultimo_modulo)}</td>
-            <td>${escapeText(u.ultimo_accesso ? new Date(u.ultimo_accesso).toLocaleString("it-IT") : "Mai")}</td>
-          </tr>
-        `).join("");
-
-        $("connectedRegisteredList").innerHTML = regRows
-          ? `<table><thead><tr><th>Utente</th><th>Ruolo</th><th>Ultimo modulo</th><th>Ultimo accesso</th></tr></thead><tbody>${regRows}</tbody></table>`
-          : `<div style="padding:12px;" class="chart-meta">Nessun utente registrato trovato.</div>`;
-
-        const guestRows = (res.ospiti || []).slice(0, 60).map(g => `
-          <tr>
-            <td><code>${escapeText(g.sessione_hash)}</code></td>
-            <td>${escapeText(g.ultimo_modulo)}</td>
-            <td>${escapeText(g.ultimo_evento)}</td>
-            <td>${escapeText(g.dispositivo)}</td>
-          </tr>
-        `).join("");
-
-        $("connectedGuestsList").innerHTML = guestRows
-          ? `<table><thead><tr><th>Sessione / ID</th><th>Ultimo modulo</th><th>Dettaglio</th><th>Dispositivo</th></tr></thead><tbody>${guestRows}</tbody></table>`
-          : `<div style="padding:12px;" class="chart-meta">Nessun ospite rilevato nei log recenti.</div>`;
-
-        $("connectedModal").classList.add("open");
-      } catch (e) {
-        alert(e.message);
-      }
-    };
-
-    // PULSANTI STATO EMERGENZA CON DOPPIA CONFERMA
+    // Emergenze con doppia conferma
     document.querySelectorAll("[data-em-mode]").forEach(btn => {
       btn.onclick = () => {
         const targetMode = btn.dataset.emMode;
@@ -1256,55 +1372,11 @@
       };
     });
 
-    $("cSource").onchange = () => populateGroupSelect($("cSource").value);
-    $("newChartBtn").onclick = () => openChartModal(null);
-    $("cancelChartModal").onclick = () => $("chartModal").classList.remove("open");
-    $("saveChartModal").onclick = () => {
-      const title = $("cTitle").value.trim();
-      if (!title) { $("chartModalError").textContent = "Inserisci un titolo per il grafico."; return; }
-      const charts = getCustomCharts();
-      const payload = {
-        id: state.editingChartId || `custom_${Date.now()}`,
-        title,
-        source: $("cSource").value,
-        groupBy: $("cGroupBy").value,
-        metric: $("cMetric").value,
-        type: $("cType").value,
-        limit: Math.max(3, Math.min(50, Number($("cLimit").value) || 10)),
-        isDefault: false
-      };
-      const idx = charts.findIndex(c => c.id === payload.id);
-      if (idx >= 0) charts[idx] = payload;
-      else charts.push(payload);
-      saveCustomCharts(charts);
-      $("chartModal").classList.remove("open");
-      renderCharts();
-    };
-
-    $("resetDefaultsBtn").onclick = () => { localStorage.removeItem(STORAGE_HIDDEN_DEFAULTS); renderCharts(); };
-    $("exportChartsBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(getCustomCharts(), null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "ciavia-grafici-admin.json";
-      a.click();
-    };
-    $("importChartsBtn").onclick = () => $("importFileInput").click();
-    $("importFileInput").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        if (!Array.isArray(parsed)) throw new Error("Formato non valido.");
-        saveCustomCharts(parsed.map((x, i) => ({ ...x, id: x.id || `imp_${Date.now()}_${i}`, isDefault: false })));
-        renderCharts();
-      } catch (err) { alert(err.message); }
-      e.target.value = "";
-    };
-
+    // Risposta Brevo
     $("cancelReplyModal").onclick = () => $("replyModal").classList.remove("open");
     $("sendReplyBtn").onclick = async () => {
       $("replyError").textContent = "";
+      if (!window.confirm(`Inviare questa risposta email a ${$("rEmail").value}?`)) return;
       try {
         await adminFetch("/admin/support/reply", {
           method: "POST",
@@ -1321,24 +1393,10 @@
       } catch (e) { $("replyError").textContent = e.message; }
     };
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        $("tab-charts").classList.toggle("hidden", tab !== "charts");
-        $("tab-users").classList.toggle("hidden", tab !== "users");
-        $("tab-support").classList.toggle("hidden", tab !== "support");
-        $("tab-data").classList.toggle("hidden", tab !== "data");
-      };
-    });
-
     $("userSearch").oninput = renderUsers;
-    $("ticketFilter").onchange = renderSupport;
-    $("tableSelector").onchange = renderDataTable;
-    $("tableSearch").oninput = renderDataTable;
+    $("userSort").onchange = renderUsers;
+    $("ticketFilter").onchange = renderTickets;
     $("refreshBtn").onclick = () => loadAllData().catch(err => alert(err.message));
-    $("themeBtn").onclick = () => document.body.classList.toggle("dark");
 
     $("lockBtn").onclick = () => {
       sessionStorage.removeItem(SESSION_KEY_STORE);
