@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiavIA — Diagnostica Modelli & Cache</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --green-soft: #dcfce7;
+      --green-text: #15803d;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --green-soft: rgba(34, 197, 94, 0.2);
+      --green-text: #4ade80;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.25);
+      --danger-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      border-radius: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(185, 28, 28, 0.3);
+      color: var(--danger-text);
+    }
+
+    .auth-row, .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input[type="password"], input[type="text"], select, input[type="date"] {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      height: 12px;
+      width: 100%;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      min-width: 4px;
+    }
+
+    .module-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mod-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+    }
+
+    .mod-card strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .cache-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cache-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cache-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 220px;
+      flex: 1;
+    }
+
+    .cache-query {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .cache-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .msg-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .msg-banner.show { display: block; }
+    .msg-banner.err {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+    .msg-banner.ok {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: transparent;
+    }
+
+    .empty {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="Assets/logo.webp" alt="CiavIA" />
+        <div>
+          <h1>📊 Diagnostica Modelli & Cache</h1>
+          <p>Monitoraggio modelli per pagina, tempi medi e pulizia cache su Supabase</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btn-theme">🌙 Tema</button>
+        <a href="admin.html" class="btn">← Pannello Admin</a>
+        <a href="index.html" class="btn">🏠 Home</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="auth-row">
+        <input type="password" id="admin-key-input" placeholder="Inserisci chiave Admin (x-admin-key)" style="min-width:240px;" />
+        <button type="button" class="btn btn-primary" id="btn-load">🔄 Carica dati</button>
+        <span id="auth-role-badge" class="badge" style="display:none;"></span>
+      </div>
+    </div>
+
+    <div id="msg-banner" class="msg-banner"></div>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Chiamate Loggate</div>
+        <div class="kpi-val" id="kpi-calls">0</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Da Cache</div>
+        <div class="kpi-val" id="kpi-cache-hits">0</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Latenza Media</div>
+        <div class="kpi-val" id="kpi-avg-ms">—</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Voci in Cache DB</div>
+        <div class="kpi-val" id="kpi-cache-rows">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>🤖 Modelli usati per pagina / modulo</span>
+        <div class="filters-row">
+          <select id="filter-day">
+            <option value="">Tutti i giorni</option>
+          </select>
+          <select id="filter-module">
+            <option value="tutti">Tutti i moduli</option>
+            <option value="concorsi">concorsi</option>
+            <option value="cerca">cerca (giochi)</option>
+            <option value="build">build</option>
+            <option value="viaggi">viaggi</option>
+            <option value="eventi">eventi</option>
+            <option value="ricambi">ricambi</option>
+            <option value="ia">ia</option>
+            <option value="scrittura">scrittura</option>
+            <option value="dieta">dieta</option>
+          </select>
+        </div>
+      </h2>
+
+      <div id="models-chart" class="chart-list">
+        <div class="empty">Inserisci la chiave Admin e clicca <strong>Carica dati</strong>.</div>
+      </div>
+
+      <div id="modules-breakdown" class="module-matrix"></div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>🗄️ Cache Ricerche su Supabase</span>
+        <div class="filters-row">
+          <button type="button" class="btn btn-warn" id="btn-clear-day" disabled>🗑️ Elimina giorno selezionato</button>
+          <button type="button" class="btn btn-danger" id="btn-clear-all" disabled>💥 Svuota tutta la cache</button>
+        </div>
+      </h2>
+
+      <div id="cache-list" class="cache-list">
+        <div class="empty">Nessun dato caricato.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = "https://crea-build-server.onrender.com";
+    const KEY_STORAGE = "ciavia_admin_diag_key_v1";
+    const THEME_STORAGE = "creabuild_theme_mode";
+
+    let state = {
+      logs: [],
+      cacheItems: [],
+      giorniDisponibili: [],
+      canWrite: false
+    };
+
+    const keyInput = document.getElementById("admin-key-input");
+    const filterDay = document.getElementById("filter-day");
+    const filterModule = document.getElementById("filter-module");
+    const banner = document.getElementById("msg-banner");
+
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark-theme", dark);
+      document.getElementById("btn-theme").textContent = dark ? "☀️ Tema" : "🌙 Tema";
+      localStorage.setItem(THEME_STORAGE, dark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE) === "dark");
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      applyTheme(!document.body.classList.contains("dark-theme"));
+    });
+
+    function showMsg(text, type = "ok") {
+      banner.textContent = text;
+      banner.className = `msg-banner show ${type}`;
+    }
+
+    function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+    function getAdminKey() {
+      return (keyInput.value || sessionStorage.getItem(KEY_STORAGE) || "").trim();
+    }
+
+    async function adminFetch(path, options = {}) {
+      const k = getAdminKey();
+      if (!k) throw new Error("Inserisci prima la chiave Admin.");
+      sessionStorage.setItem(KEY_STORAGE, k);
+      const res = await fetch(API_BASE + path, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": k,
+          ...(options.headers || {})
+        }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.errore || `Errore HTTP ${res.status}`);
+      return json;
+    }
+
+    function renderStatsAndChart() {
+      const modFilter = filterModule.value;
+      const logsFiltered = state.logs.filter(l => modFilter === "tutti" || l.modulo === modFilter);
+      const cacheFiltered = state.cacheItems.filter(c => modFilter === "tutti" || c.modulo === modFilter);
+
+      const totalCalls = logsFiltered.length;
+      const cacheCalls = logsFiltered.filter(l => l.da_cache).length;
+      const durate = logsFiltered.map(l => Number(l.durata_ms)).filter(n => Number.isFinite(n) && n > 0);
+      const avgMs = durate.length ? Math.round(durate.reduce((a, b) => a + b, 0) / durate.length) : null;
+
+      document.getElementById("kpi-calls").textContent = String(totalCalls);
+      document.getElementById("kpi-cache-hits").textContent = String(cacheCalls);
+      document.getElementById("kpi-avg-ms").textContent = avgMs !== null ? `${(avgMs / 1000).toFixed(1)}s` : "—";
+      document.getElementById("kpi-cache-rows").textContent = String(cacheFiltered.length);
+
+      // Aggregazione per modello
+      const modelMap = new Map();
+      for (const l of logsFiltered) {
+        const m = l.modello || "sconosciuto";
+        modelMap.set(m, (modelMap.get(m) || 0) + 1);
+      }
+
+      const chartEl = document.getElementById("models-chart");
+      if (!modelMap.size) {
+        chartEl.innerHTML = '<div class="empty">Nessun log modello per il filtro selezionato.</div>';
+      } else {
+        const sorted = [...modelMap.entries()].sort((a, b) => b[1] - a[1]);
+        const maxVal = sorted[0][1] || 1;
+        chartEl.innerHTML = sorted.map(([modName, count]) => {
+          const pct = Math.max(4, Math.round((count / maxVal) * 100));
+          return `
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>${escapeHtml(modName)}</span>
+                <span>${count} ${count === 1 ? "volta" : "volte"}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Dettaglio per modulo / pagina
+      const byMod = new Map();
+      for (const l of logsFiltered) {
+        const mod = l.modulo || "generico";
+        if (!byMod.has(mod)) byMod.set(mod, new Map());
+        const mm = byMod.get(mod);
+        const keyM = l.modello || "sconosciuto";
+        mm.set(keyM, (mm.get(keyM) || 0) + 1);
+      }
+
+      const modBox = document.getElementById("modules-breakdown");
+      if (!byMod.size) {
+        modBox.innerHTML = "";
+      } else {
+        modBox.innerHTML = [...byMod.entries()].map(([mod, mm]) => {
+          const righe = [...mm.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([mName, cnt]) => `<div>• ${escapeHtml(mName)}: <strong>${cnt}</strong></div>`)
+            .join("");
+          return `<div class="mod-card"><strong>Pagina / Modulo: ${escapeHtml(mod)}</strong>${righe}</div>`;
+        }).join("");
+      }
+
+      // Lista voci cache
+      const cacheEl = document.getElementById("cache-list");
+      if (!cacheFiltered.length) {
+        cacheEl.innerHTML = '<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>';
+      } else {
+        cacheEl.innerHTML = cacheFiltered.map(item => `
+          <div class="cache-item">
+            <div class="cache-meta">
+              <div class="cache-query">
+                <span class="badge">${escapeHtml(item.modulo)}</span>
+                ${escapeHtml(item.query_testo || item.chiave)}
+              </div>
+              <div class="cache-sub">
+                Giorno: <strong>${escapeHtml(item.data_giorno)}</strong> •
+                Modello: <strong>${escapeHtml(item.modello_usato || "—")}</strong> •
+                Riutilizzi (hits): <strong>${Number(item.hits || 0)}</strong>
+              </div>
+            </div>
+            ${state.canWrite
+              ? `<button type="button" class="btn btn-danger" data-del-key="${escapeHtml(item.chiave)}">✕ Elimina</button>`
+              : ""}
+          </div>
+        `).join("");
+
+        cacheEl.querySelectorAll("[data-del-key]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const chiave = btn.dataset.delKey;
+            try {
+              btn.disabled = true;
+              await adminFetch("/admin/cache/delete-item", {
+                method: "POST",
+                body: JSON.stringify({ chiave })
+              });
+              showMsg("Voce rimossa dalla cache.", "ok");
+              await caricaDiagnostica();
+            } catch (e) {
+              showMsg(e.message, "err");
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      const daySelected = filterDay.value;
+      document.getElementById("btn-clear-day").disabled = !state.canWrite || !daySelected;
+      document.getElementById("btn-clear-all").disabled = !state.canWrite || !state.cacheItems.length;
+    }
+
+    async function caricaDiagnostica() {
+      const giorno = filterDay.value;
+      const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
+      const data = await adminFetch(`/admin/diagnostica${qs}`);
+
+      state.logs = data.logs || [];
+      state.cacheItems = data.cacheItems || [];
+      state.canWrite = Boolean(data.canWrite);
+
+      const badge = document.getElementById("auth-role-badge");
+      badge.style.display = "inline-block";
+      badge.textContent = `Ruolo: ${data.role}${state.canWrite ? " (scrittura attiva)" : " (sola lettura)"}`;
+
+      // Aggiorna select giorni mantenendo selezione corrente
+      const currentDay = filterDay.value;
+      const days = data.giorniDisponibili || [];
+      filterDay.innerHTML = `<option value="">Tutti i giorni</option>` +
+        days.map(d => `<option value="${escapeHtml(d)}" ${d === currentDay ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+      renderStatsAndChart();
+    }
+
+    document.getElementById("btn-load").addEventListener("click", async () => {
+      try {
+        showMsg("Caricamento diagnostica...", "ok");
+        await caricaDiagnostica();
+        showMsg("Dati aggiornati da Supabase.", "ok");
+      } catch (e) {
+        showMsg(e.message, "err");
+      }
+    });
+
+    filterDay.addEventListener("change", () => caricaDiagnostica().catch(e => showMsg(e.message, "err")));
+    filterModule.addEventListener("change", renderStatsAndChart);
+
+    document.getElementById("btn-clear-day").addEventListener("click", async () => {
+      const giorno = filterDay.value;
+      const modulo = filterModule.value;
+      if (!giorno) return;
+      const labelMod = modulo && modulo !== "tutti" ? ` (modulo ${modulo})` : "";
+      if (!window.confirm(`Eliminare tutte le voci in cache del giorno ${giorno}${labelMod}?`)) return;
+      try {
+        await adminFetch("/admin/cache/clear-day", {
+          method: "POST",
+          body: JSON.stringify({ giorno, modulo })
+        });
+        showMsg(`Cache eliminata per il giorno ${giorno}${labelMod}.`, "ok");
+        await caricaDiagnostica();
+      } catch (e) {
+        showMsg(e.message, "err");
+      }
+    });
+
+    document.getElementById("btn-clear-all").addEventListener("click", async () => {
+      if (!window.confirm("Svuotare COMPLETAMENTE tutta la cache delle ricerche su Supabase?")) return;
+      try {
+        await adminFetch("/admin/cache/clear-all", { method: "POST", body: "{}" });
+        showMsg("Tutta la cache è stata svuotata.", "ok");
+        await caricaDiagnostica();
+      } catch (e) {
+        showMsg(e.message, "err");
+      }
+    });
+
+    const savedK = sessionStorage.getItem(KEY_STORAGE);
+    if (savedK) {
+      keyInput.value = savedK;
+      caricaDiagnostica().catch(() => {});
+    }
+  </script>
+</body>
+</html>
