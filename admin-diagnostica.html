@@ -994,34 +994,7 @@
             </div>
           `).join("")
         : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
-    }
 
-    async function loadAll() {
-      const giorno = $("filterDay").value;
-      const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
-
-      const [diag, ov] = await Promise.all([
-        adminFetch(`/admin/diagnostica${qs}`),
-        adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] }))
-      ]);
-
-      state.role = diag.role || "admin";
-      state.canWrite = Boolean(diag.canWrite);
-      state.logs = diag.logs || [];
-      state.cacheItems = diag.cacheItems || [];
-      state.giorniDisponibili = diag.giorniDisponibili || [];
-      state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
-      state.telemetria = ov.telemetria || [];
-
-      $("roleBadge").textContent = state.role.toUpperCase();
-      $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
-      $("syncBadge").textContent = `SYNC: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
-
-      const curDay = $("filterDay").value;
-      $("filterDay").innerHTML = `<option value="">Tutti i giorni</option>` +
-        state.giorniDisponibili.map(d =>
-          `<option value="${escapeText(d)}" ${d === curDay ? "selected" : ""}>${escapeText(d)}</option>`
-        ).join("");
       // 5. FINESTRA ATTIVITÀ OSPITI
       const guestEvents = state.telemetria.filter(
         t => t.ruolo === "ospite" && (modFilter === "tutti" || t.modulo === modFilter)
@@ -1133,6 +1106,35 @@
             `;
           }).join("")
         : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
+    }
+
+    async function loadAll() {
+      const giorno = $("filterDay").value;
+      const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
+
+      const [diag, ov] = await Promise.all([
+        adminFetch(`/admin/diagnostica${qs}`),
+        adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] }))
+      ]);
+
+      state.role = diag.role || "admin";
+      state.canWrite = Boolean(diag.canWrite);
+      state.logs = diag.logs || [];
+      state.cacheItems = diag.cacheItems || [];
+      state.giorniDisponibili = diag.giorniDisponibili || [];
+      state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
+      state.telemetria = ov.telemetria || [];
+
+      $("roleBadge").textContent = state.role.toUpperCase();
+      $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
+      $("syncBadge").textContent = `SYNC: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+
+      const curDay = $("filterDay").value;
+      $("filterDay").innerHTML = `<option value="">Tutti i giorni</option>` +
+        state.giorniDisponibili.map(d =>
+          `<option value="${escapeText(d)}" ${d === curDay ? "selected" : ""}>${escapeText(d)}</option>`
+        ).join("");
+
       renderAll();
     }
 
