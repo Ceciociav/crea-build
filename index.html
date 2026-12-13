@@ -210,35 +210,7 @@
 
     .tool-tooltip { display: none; }
 
-    /* BANNER CAMBIO STILE & FEEDBACK */
-    .update-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), var(--card));
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      box-shadow: var(--shadow);
-    }
-    .update-banner.show { display: flex; }
-    .update-banner-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 220px;
-    }
-    .update-banner-copy strong { font-size: 14.5px; }
-    .update-banner-copy span { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .update-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    
 
     /* STATO VUOTO CENTRALE (CONFIGURATORE) */
     .empty-suite {
@@ -630,16 +602,7 @@
     </header>
 
     <!-- BANNER CAMBIO STILE & INVITO FEEDBACK -->
-    <section class="update-banner" id="update-style-banner" role="region" aria-live="polite">
-      <div class="update-banner-copy">
-        <strong>✨ Nuovo stile più semplice e ordinato</strong>
-        <span>Abbiamo rinnovato l'interfaccia e raggruppato gli strumenti in 5 aree. Configura la tua Home scegliendo solo ciò che usi: i tuoi dati salvati sono al sicuro. Facci sapere come ti trovi!</span>
-      </div>
-      <div class="update-banner-actions">
-        <a class="btn-pill primary" id="btn-update-feedback" href="assistenza.html?tab=assistenza">💬 Lascia un feedback</a>
-        <button type="button" class="btn-pill" id="btn-dismiss-update-banner">Ho capito</button>
-      </div>
-    </section>
+    
 
     <div class="notice" id="notice-box"></div>
 
@@ -721,7 +684,7 @@
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const HOME_LAYOUT_KEY = "ciavia_home_layout_v2";
-    const STYLE_BANNER_ACK_KEY = "ciavia_style_v2_banner_ack";
+    
     const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
     const MACRO_MODULES = [
@@ -1027,21 +990,7 @@
     pickerModal?.addEventListener("click", (e) => { if (e.target === pickerModal) pickerModal.classList.remove("open"); });
 
     // BANNER CAMBIO STILE
-    function syncUpdateStyleBanner() {
-      const banner = document.getElementById("update-style-banner");
-      if (!banner) return;
-      if (localStorage.getItem(STYLE_BANNER_ACK_KEY) === "1") {
-        banner.classList.remove("show");
-        return;
-      }
-      const u = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
-      const fbBtn = document.getElementById("btn-update-feedback");
-      if (fbBtn && u && u.is_tester) {
-        fbBtn.href = "tester.html";
-        fbBtn.textContent = "🧪 Invia feedback Tester";
-      }
-      banner.classList.add("show");
-    }
+    
     document.getElementById("btn-dismiss-update-banner")?.addEventListener("click", () => {
       try { localStorage.setItem(STYLE_BANNER_ACK_KEY, "1"); } catch {}
       document.getElementById("update-style-banner")?.classList.remove("show");
@@ -1116,7 +1065,7 @@
     setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
     renderHomeCards();
-    syncUpdateStyleBanner();
+    
     syncSupporterBanner();
     checkPrivacyUpdateModal();
   </script>
