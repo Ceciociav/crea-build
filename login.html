@@ -343,7 +343,36 @@
       color: var(--text);
       word-break: break-word;
     }
+    .profile-id-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
 
+    .profile-item.is-editable {
+      cursor: text;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .profile-item.is-editable:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .inline-edit-input {
+      width: 100%;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
     .supporter-redeem {
       margin-top: 12px;
       padding: 14px 16px;
@@ -662,12 +691,12 @@
       <div class="profile-grid">
         <div class="profile-item">
           <div class="profile-label">ID Utente</div>
-          <div class="profile-value" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-            <span id="profile-id-value">-</span>
-            <button type="button" class="btn-secondary" id="btn-copy-uid" style="padding:4px 10px; font-size:11.5px;">📋 Copia</button>
+          <div class="profile-value" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span id="profile-id-value" class="profile-id-text">-</span>
+            <button type="button" class="btn-secondary" id="btn-copy-uid" style="padding:4px 10px; font-size:11.5px; flex-shrink:0;">📋 Copia</button>
           </div>
         </div>
-        <div class="profile-item">
+        <div class="profile-item is-editable" id="box-edit-nickname" data-edit-field="nickname">
           <div class="profile-label">Nickname</div>
           <div class="profile-value" id="profile-nickname-value">-</div>
         </div>
@@ -683,7 +712,7 @@
           <div class="profile-label">Token Oggi</div>
           <div class="profile-value" id="profile-quota-value">-</div>
         </div>
-        <div class="profile-item">
+        <div class="profile-item is-editable" id="box-edit-region" data-edit-field="regione">
           <div class="profile-label">Città / Regione</div>
           <div class="profile-value" id="profile-region-value">Non indicata</div>
         </div>
@@ -722,10 +751,9 @@
         </form>
       </details>
 
-      <div class="btn-row">
-        <a class="btn-primary" href="index.html">🏠 Vai alla Home</a>
+      <div class="btn-row" style="justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
         <button class="btn-secondary" id="btn-logout" type="button">🚪 Esci</button>
-        <button class="btn-danger" id="btn-delete-account" type="button" style="margin-left:auto;">🗑️ Elimina account</button>
+        <button class="btn-danger" id="btn-delete-account" type="button">🗑️ Elimina account</button>
       </div>
     </div>
   </div>
@@ -1145,7 +1173,67 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    function enableInlineProfileEdit(boxId, valueId, field, opts = {}) {
+      const box = document.getElementById(boxId);
+      const valEl = document.getElementById(valueId);
+      if (!box || !valEl) return;
 
+      box.addEventListener("click", () => {
+        if (box.querySelector("input")) return;
+        const user = window.CreaBuildQuota?.getUser();
+        if (!user) return;
+
+        const currentVal = String(user[field] || "");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "inline-edit-input";
+        input.value = currentVal;
+        input.maxLength = opts.maxLength || 60;
+        input.placeholder = opts.placeholder || "";
+
+        valEl.textContent = "";
+        valEl.appendChild(input);
+        input.focus();
+        input.select();
+
+        let done = false;
+        async function commit(save) {
+          if (done) return;
+          done = true;
+          const nextVal = input.value.trim();
+
+          if (!save || nextVal === currentVal || (opts.minLength && nextVal.length < opts.minLength)) {
+            valEl.textContent = currentVal || opts.emptyLabel || "-";
+            return;
+          }
+
+          valEl.textContent = nextVal || opts.emptyLabel || "-";
+          user[field] = nextVal;
+          try { localStorage.setItem("creabuild_user_v1", JSON.stringify(user)); } catch {}
+          if (field === "nickname") {
+            pageTitle.textContent = "Ciao, " + (nextVal || "Utente") + " 👋";
+            document.querySelectorAll("[data-profile-label]").forEach(el => { el.textContent = nextVal; });
+          }
+
+          try {
+            await fetch(`${window.CreaBuildQuota.API_BASE}/user/profile`, {
+              method: "POST",
+              headers: window.CreaBuildQuota.getAuthHeaders(),
+              body: JSON.stringify({ [field]: nextVal })
+            });
+          } catch {}
+        }
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commit(true); }
+          if (e.key === "Escape") { e.preventDefault(); commit(false); }
+        });
+        input.addEventListener("blur", () => commit(true));
+      });
+    }
+
+    enableInlineProfileEdit("box-edit-nickname", "profile-nickname-value", "nickname", { minLength: 2, maxLength: 32, emptyLabel: "-" });
+    enableInlineProfileEdit("box-edit-region", "profile-region-value", "regione", { maxLength: 80, emptyLabel: "Non indicata", placeholder: "Es. Reggio Calabria" });
     renderAuthState();
     if (window.CreaBuildQuota) {
       window.CreaBuildQuota.syncWithServer().then(renderAuthState);
