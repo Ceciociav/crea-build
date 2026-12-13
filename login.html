@@ -209,7 +209,6 @@
       border-color: var(--danger-border);
     }
 
-    /* BARRA COMPATTA ACCEDI / REGISTRATI */
     .mode-switcher {
       display: flex;
       align-items: stretch;
@@ -313,50 +312,86 @@
       box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14);
     }
 
-    /* PROFILO LOGGATO */
-    .profile-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+    /* PROFILO LOGGATO — LISTA MINIMAL UNICA */
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .profile-item {
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+    .profile-row:last-child { border-bottom: none; }
+
+    .profile-row.is-editable {
+      cursor: text;
+      transition: background-color 0.15s ease;
+    }
+    .profile-row.is-editable:hover {
+      background: var(--surface-hover);
     }
 
     .profile-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 3px;
+      flex-shrink: 0;
     }
 
     .profile-value {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text);
-      word-break: break-word;
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
     }
+
     .profile-id-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      min-width: 0;
+      max-width: 145px;
     }
 
-    .profile-item.is-editable {
-      cursor: text;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+    .icon-only-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s ease;
     }
-    .profile-item.is-editable:hover {
+    .icon-only-btn:hover {
       border-color: var(--primary);
       background: var(--surface-hover);
     }
@@ -373,6 +408,78 @@
       font-weight: 700;
       outline: none;
     }
+
+    /* BARRA AZIONI MINIMAL A DOPPIO TAP */
+    .profile-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-arm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+    .action-arm-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .action-arm-btn .arm-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.2s ease, opacity 0.18s ease, margin 0.18s ease;
+    }
+    .action-arm-btn.is-armed {
+      gap: 7px;
+      padding: 0 15px;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .action-arm-btn.is-armed .arm-label {
+      max-width: 140px;
+      opacity: 1;
+    }
+    .action-arm-btn.is-danger {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+    .action-arm-btn.is-danger.is-armed {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .password-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
     .supporter-redeem {
       margin-top: 12px;
       padding: 14px 16px;
@@ -394,31 +501,6 @@
       flex: 1;
       min-width: 170px;
     }
-
-    details.security-accordion {
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      padding: 12px 14px;
-    }
-
-    details.security-accordion summary {
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.security-accordion summary::-webkit-details-marker { display: none; }
-    details.security-accordion summary::after {
-      content: "▾";
-      color: var(--muted);
-      font-size: 14px;
-    }
-    details.security-accordion[open] summary::after { content: "▴"; }
 
     .btn-row {
       display: flex;
@@ -518,7 +600,6 @@
       .datetime-ghost { display: none; }
       .card { padding: 16px; }
       .form-grid { grid-template-columns: 1fr; }
-      .profile-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -687,36 +768,36 @@
 
     <!-- SEZIONE LOGGATO: PROFILO -->
     <div class="card hidden" id="profile-card">
-      <h2>👤 Stato del tuo Profilo</h2>
-      <div class="profile-grid">
-        <div class="profile-item">
+      <h2>👤 Profilo</h2>
+      <div class="profile-list">
+        <div class="profile-row">
           <div class="profile-label">ID Utente</div>
-          <div class="profile-value" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="profile-value">
             <span id="profile-id-value" class="profile-id-text">-</span>
-            <button type="button" class="btn-secondary" id="btn-copy-uid" style="padding:4px 10px; font-size:11.5px; flex-shrink:0;">📋 Copia</button>
+            <button type="button" class="icon-only-btn" id="btn-copy-uid" aria-label="Copia ID" title="Copia ID">📋</button>
           </div>
         </div>
-        <div class="profile-item is-editable" id="box-edit-nickname" data-edit-field="nickname">
+        <div class="profile-row is-editable" id="box-edit-nickname" data-edit-field="nickname">
           <div class="profile-label">Nickname</div>
           <div class="profile-value" id="profile-nickname-value">-</div>
         </div>
-        <div class="profile-item">
+        <div class="profile-row">
           <div class="profile-label">Email</div>
           <div class="profile-value" id="profile-email-value">-</div>
         </div>
-        <div class="profile-item">
-          <div class="profile-label">Piano Attivo</div>
+        <div class="profile-row">
+          <div class="profile-label">Piano</div>
           <div class="profile-value" id="profile-role-value">-</div>
         </div>
-        <div class="profile-item">
+        <div class="profile-row">
           <div class="profile-label">Token Oggi</div>
           <div class="profile-value" id="profile-quota-value">-</div>
         </div>
-        <div class="profile-item is-editable" id="box-edit-region" data-edit-field="regione">
+        <div class="profile-row is-editable" id="box-edit-region" data-edit-field="regione">
           <div class="profile-label">Città / Regione</div>
           <div class="profile-value" id="profile-region-value">Non indicata</div>
         </div>
-        <div class="profile-item">
+        <div class="profile-row">
           <div class="profile-label">Ultimo Accesso</div>
           <div class="profile-value" id="profile-lastlogin-value">-</div>
         </div>
@@ -728,12 +809,10 @@
         <p class="card-desc" style="margin-top: 4px;">
           L'app è gratis e senza pubblicità. Se vuoi contribuire ai costi dei server con una donazione libera su PayPal:
           <strong>1)</strong> copia la nota qui sotto, <strong>2)</strong> incollala nel messaggio su PayPal.
-          Attiveremo il piano Supporter sul tuo profilo appena verificata la donazione.
         </p>
         <div class="btn-row" style="margin-top: 10px;">
           <button class="btn-secondary" id="btn-copy-paypal-note" type="button">📋 Copia nota per PayPal</button>
           <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Apri PayPal.Me</a>
-          <a class="btn-secondary" href="assistenza.html?tab=assistenza&oggetto=supporter">Hai già donato senza nota?</a>
         </div>
         <form id="form-supporter" class="inline-row" style="margin-top: 12px;">
           <input type="text" id="supporter-code" placeholder="Hai un codice promozionale? Inseriscilo qui" required />
@@ -741,19 +820,28 @@
         </form>
       </div>
 
-      <!-- CAMBIO PASSWORD -->
-      <details class="security-accordion">
-        <summary>🔒 Sicurezza: Cambia Password</summary>
-        <form id="form-change-password" class="inline-row" style="margin-top: 12px;">
+      <!-- PANNELLO CAMBIO PASSWORD (SI APRE AL 2° TAP SU 🔒) -->
+      <div class="password-panel hidden" id="password-panel">
+        <form id="form-change-password" class="inline-row" style="margin-top: 0;">
           <input type="password" id="old-password" placeholder="Password attuale" required />
           <input type="password" id="new-password" placeholder="Nuova password (min. 6)" required minlength="6" />
-          <button class="btn-secondary" id="btn-change-password" type="submit">Aggiorna</button>
+          <button class="btn-primary" id="btn-change-password" type="submit">Aggiorna</button>
         </form>
-      </details>
+      </div>
 
-      <div class="btn-row" style="justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-        <button class="btn-secondary" id="btn-logout" type="button">🚪 Esci</button>
-        <button class="btn-danger" id="btn-delete-account" type="button">🗑️ Elimina account</button>
+      <!-- AZIONI MINIMAL A DOPPIO TAP: 🔒 CAMBIA PSW | ⏻ LOG OUT | 🗑️ ELIMINA -->
+      <div class="profile-actions-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="action-arm-btn" id="btn-toggle-password" type="button" aria-label="Cambia password">
+            <span>🔒</span><span class="arm-label">Cambia password</span>
+          </button>
+          <button class="action-arm-btn" id="btn-logout" type="button" aria-label="Log out">
+            <span>⏻</span><span class="arm-label">Log out</span>
+          </button>
+        </div>
+        <button class="action-arm-btn is-danger" id="btn-delete-account" type="button" aria-label="Elimina account">
+          <span>🗑️</span><span class="arm-label">Elimina account</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1084,7 +1172,7 @@
     async function copyToClipboard(text, btn, defaultLabel) {
       try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = "✅ Copiato!";
+        btn.textContent = "✅";
         setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
       } catch {
         window.prompt("Copia questo testo:", text);
@@ -1094,7 +1182,7 @@
     document.getElementById("btn-copy-uid")?.addEventListener("click", (e) => {
       const user = window.CreaBuildQuota?.getUser();
       if (!user || !user.id) return;
-      copyToClipboard(String(user.id), e.currentTarget, "📋 Copia");
+      copyToClipboard(String(user.id), e.currentTarget, "📋");
     });
 
     document.getElementById("btn-copy-paypal-note")?.addEventListener("click", (e) => {
@@ -1147,13 +1235,46 @@
       }
     });
 
-    // LOGOUT
-    document.getElementById("btn-logout").addEventListener("click", () => {
+    // DOPPIO TAP PER AZIONI PROFILO (1° tap mostra etichetta, 2° tap esegue)
+    const armTimers = new WeakMap();
+    function bindDoubleTapAction(btnId, onConfirm) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!btn.classList.contains("is-armed")) {
+          document.querySelectorAll(".action-arm-btn.is-armed").forEach(el => {
+            if (el !== btn) el.classList.remove("is-armed");
+          });
+          btn.classList.add("is-armed");
+          clearTimeout(armTimers.get(btn));
+          armTimers.set(btn, setTimeout(() => btn.classList.remove("is-armed"), 4000));
+          return;
+        }
+        clearTimeout(armTimers.get(btn));
+        btn.classList.remove("is-armed");
+        onConfirm();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".action-arm-btn")) {
+        document.querySelectorAll(".action-arm-btn.is-armed").forEach(el => el.classList.remove("is-armed"));
+      }
+    });
+
+    bindDoubleTapAction("btn-toggle-password", () => {
+      const panel = document.getElementById("password-panel");
+      if (!panel) return;
+      const isHidden = panel.classList.toggle("hidden");
+      if (!isHidden) document.getElementById("old-password")?.focus();
+    });
+
+    bindDoubleTapAction("btn-logout", () => {
       window.CreaBuildQuota.logout();
     });
 
-    // ELIMINA ACCOUNT
-    document.getElementById("btn-delete-account").addEventListener("click", async () => {
+    bindDoubleTapAction("btn-delete-account", async () => {
       if (!window.confirm("Vuoi davvero eliminare definitivamente il tuo account e i relativi dati?")) return;
       try {
         await window.CreaBuildQuota.deleteAccount();
@@ -1173,6 +1294,7 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
     function enableInlineProfileEdit(boxId, valueId, field, opts = {}) {
       const box = document.getElementById(boxId);
       const valEl = document.getElementById(valueId);
@@ -1234,6 +1356,7 @@
 
     enableInlineProfileEdit("box-edit-nickname", "profile-nickname-value", "nickname", { minLength: 2, maxLength: 32, emptyLabel: "-" });
     enableInlineProfileEdit("box-edit-region", "profile-region-value", "regione", { maxLength: 80, emptyLabel: "Non indicata", placeholder: "Es. Reggio Calabria" });
+
     renderAuthState();
     if (window.CreaBuildQuota) {
       window.CreaBuildQuota.syncWithServer().then(renderAuthState);
