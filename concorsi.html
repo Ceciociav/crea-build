@@ -772,13 +772,10 @@
               </div>
             </div>
 
-            <button class="btn-primary" id="btn-gen-quiz" type="submit">📝 Genera Test — Liv. 1 Base (5 domande • 1 Token)</button>
+            <button class="btn-primary" id="btn-gen-quiz" type="submit">📝 Genera Test • Liv. 1 (5 dom.)</button>
             <button class="btn-secondary" id="btn-gen-exam" type="button" style="width:100%; padding:11px 14px; border-color:var(--primary); color:var(--primary);">
-              🎓 Simulazione Esame Reale (30 domande • Timer 30 min • 1 Token)
+              🎓 Simulazione Esame (30 dom. • 30 min)
             </button>
-          </form>
-          <div id="status-quiz" class="status-box"></div>
-        </div>
 
         <!-- VISTA ARENA QUIZ ATTIVO -->
         <div id="quiz-arena-view" style="display:none; flex-direction:column; gap:12px;">
@@ -866,7 +863,10 @@
       <div class="modal-body" id="quiz-folders-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <button type="button" class="btn-secondary" id="btn-quiz-root-back">← AGENDA</button>
-          <strong style="font-size:15px;">📁 Quiz</strong>
+          <div class="btn-row">
+            <strong style="font-size:15px;">📁 Quiz</strong>
+            <button type="button" class="chip-btn" id="btn-open-rules-agenda" title="Regolamento e premi token">ℹ️</button>
+          </div>
         </div>
         <div id="quiz-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
@@ -1538,7 +1538,7 @@
         `Premi oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token • +1 token omaggio a fine livello`;
 
       const genBtn = document.getElementById("btn-gen-quiz");
-      if (genBtn) genBtn.textContent = `📝 Genera Test — Liv. ${lvlObj.id} ${lvlObj.name} (${qCount} domande • 1 Token)`;
+      if (genBtn) genBtn.textContent = `📝 Genera Test • Liv. ${lvlObj.id} (${qCount} dom.)`;
 
       const strip = document.getElementById("levels-strip");
       strip.innerHTML = LEVELS.map(l => {
@@ -1572,7 +1572,7 @@
       openModal("quiz-modal");
     });
     document.getElementById("btn-open-rules").addEventListener("click", () => openModal("rules-modal"));
-
+    document.getElementById("btn-open-rules-agenda")?.addEventListener("click", () => openModal("rules-modal"));
     function buildFolderOptionsHtml(folders, selectedId = null) {
       const opts = [`<option value="" ${!selectedId ? "selected" : ""}>📁 Archivio (Principale)</option>`];
       function walk(parentId, prefix) {
