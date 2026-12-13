@@ -2572,7 +2572,11 @@
     document.getElementById("btn-review-copy").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) copyText(buildQuizShareText(rec)); });
     document.getElementById("btn-review-wa").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) openWhatsApp(buildQuizShareText(rec)); });
     document.getElementById("btn-review-delete").addEventListener("click", () => { if (openedReviewId) deleteHistoryQuiz(openedReviewId); });
-
+    document.getElementById("btn-open-agenda")?.addEventListener("click", () => {
+      renderAgendaRoot();
+      showAgendaView("root");
+      openModal("agenda-modal");
+    });
     // Gancio tutorial.js
     window.CiavIAConcorsiTour = {
       goToTab: (name) => {
