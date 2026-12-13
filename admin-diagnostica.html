@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CiavIA — Diagnostica & Analytics</title>
+  <title>Ciav — Diagnostica & Analytics</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <style>
     :root {
@@ -176,6 +176,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
+      max-width: 100%;
     }
 
     .filter-bar {
@@ -193,7 +194,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
     .kpi {
@@ -203,6 +204,7 @@
       padding: 14px 16px;
       box-shadow: var(--shadow);
       user-select: none;
+      min-width: 0;
     }
     .kpi .label {
       font-size: 11px;
@@ -212,10 +214,13 @@
       font-weight: 700;
     }
     .kpi .val {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       margin-top: 4px;
       letter-spacing: -0.02em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
@@ -434,6 +439,13 @@
       border-radius: 12px;
     }
     .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi .val { font-size: 20px; }
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .hub-btn { padding: 13px; min-height: 100px; }
+    }
   </style>
 </head>
 <body>
@@ -452,8 +464,9 @@
         <div class="logo-slot">CV</div>
         <div class="brand-info">
           <div class="brand-title-row">
-            <h1>CiavIA Diagnostica & Analytics</h1>
+            <h1>Ciav Diagnostica & Analytics</h1>
             <span id="roleBadge" class="pill ok">ADMIN</span>
+            <span id="dbBadge" class="pill">DB: --</span>
             <span id="syncBadge" class="pill">SYNC: --:--</span>
           </div>
           <div class="dev-meta">
@@ -476,22 +489,31 @@
 
     <section class="filter-bar">
       <div class="row-actions">
-        <span class="hub-title">Filtri Globali:</span>
+        <span class="hub-title">Filtri:</span>
         <select id="filterDay">
           <option value="">Tutti i giorni</option>
         </select>
         <select id="filterModule">
-          <option value="tutti">Tutti i moduli</option>
-          <option value="concorsi">concorsi</option>
-          <option value="cerca">cerca (giochi)</option>
-          <option value="build">build</option>
-          <option value="viaggi">viaggi</option>
-          <option value="eventi">eventi</option>
-          <option value="ricambi">ricambi</option>
-          <option value="ia">ia</option>
-          <option value="scrittura">scrittura</option>
-          <option value="dieta">dieta</option>
-          <option value="sport">sport</option>
+          <option value="tutti">Tutte le aree & moduli</option>
+          <optgroup label="Macro-Aree Suite">
+            <option value="area:viaggi">✈️ Viaggi & Trasporti</option>
+            <option value="area:concorsi">🏛️ Concorsi Pubblici</option>
+            <option value="area:pc_giochi">🎮 PC & Giochi (build + cerca)</option>
+            <option value="area:testi">✍️ Testi (ia + scrittura)</option>
+            <option value="area:ogni_giorno">🧭 Ogni Giorno (eventi, sport, dieta, ricambi)</option>
+          </optgroup>
+          <optgroup label="Singoli Moduli / Endpoint">
+            <option value="viaggi">viaggi</option>
+            <option value="concorsi">concorsi</option>
+            <option value="build">build</option>
+            <option value="cerca">cerca (giochi)</option>
+            <option value="ia">ia</option>
+            <option value="scrittura">scrittura</option>
+            <option value="eventi">eventi</option>
+            <option value="sport">sport</option>
+            <option value="dieta">dieta</option>
+            <option value="ricambi">ricambi</option>
+          </optgroup>
         </select>
       </div>
       <span class="meta-txt mono" id="filterSummary">Filtro attivo: Tutti</span>
@@ -596,7 +618,10 @@
     <div class="modal">
       <div class="modal-head">
         <h3>🐢 Analisi Lentezza & Errori</h3>
-        <button type="button" data-close-modal="modalLentezza">Chiudi</button>
+        <div class="row-actions">
+          <button type="button" id="btnCopyDiagReport">📋 Copia report</button>
+          <button type="button" data-close-modal="modalLentezza">Chiudi</button>
+        </div>
       </div>
       <div class="hub-title">⏱️ Chiamate IA più lente (sopra i 4 secondi)</div>
       <div id="slowList" class="item-list"></div>
@@ -626,6 +651,14 @@
     const THEME_STORAGE = "creabuild_theme_mode";
     const USD_TO_EUR = 0.92;
 
+    const AREA_MODULES = {
+      viaggi: ["viaggi"],
+      concorsi: ["concorsi"],
+      pc_giochi: ["build", "cerca", "giochi"],
+      testi: ["ia", "scrittura"],
+      ogni_giorno: ["eventi", "sport", "dieta", "ricambi"]
+    };
+
     const $ = (id) => document.getElementById(id);
 
     let state = {
@@ -633,6 +666,7 @@
       key: "",
       role: "admin",
       canWrite: false,
+      dbOnline: null,
       logs: [],
       cacheItems: [],
       giorniDisponibili: [],
@@ -641,6 +675,9 @@
       models_config: {},
       models_profili: {}
     };
+
+    let lastSlowCalls = [];
+    let lastFailedEvents = [];
 
     function escapeText(s) {
       return String(s ?? "")
@@ -653,6 +690,17 @@
     function formatEurFromUsd(usdVal) {
       const eur = Number(usdVal || 0) * USD_TO_EUR;
       return `${eur.toFixed(4).replace(".", ",")} €`;
+    }
+
+    function matchesModuleFilter(modValue, filterValue) {
+      if (!filterValue || filterValue === "tutti") return true;
+      const m = String(modValue || "").toLowerCase();
+      if (filterValue.startsWith("area:")) {
+        const areaKey = filterValue.slice(5);
+        const list = AREA_MODULES[areaKey] || [];
+        return list.includes(m) || m === areaKey;
+      }
+      return m === filterValue.toLowerCase();
     }
 
     function updateClock() {
@@ -770,11 +818,12 @@
     function renderAll() {
       const modFilter = $("filterModule").value;
       const dayFilter = $("filterDay").value;
+      const modLabel = $("filterModule").selectedOptions[0]?.textContent || modFilter;
 
-      $("filterSummary").textContent = `Giorno: ${dayFilter || "Tutti"} • Modulo: ${modFilter}`;
+      $("filterSummary").textContent = `Giorno: ${dayFilter || "Tutti"} • Filtro: ${modLabel}`;
 
-      const logsF = state.logs.filter(l => modFilter === "tutti" || l.modulo === modFilter);
-      const cacheF = state.cacheItems.filter(c => modFilter === "tutti" || c.modulo === modFilter);
+      const logsF = state.logs.filter(l => matchesModuleFilter(l.modulo, modFilter));
+      const cacheF = state.cacheItems.filter(c => matchesModuleFilter(c.modulo, modFilter));
 
       const totalCalls = logsF.length;
       const cacheCalls = logsF.filter(l => l.da_cache).length;
@@ -968,16 +1017,16 @@
         </div>
       `;
 
-      const slowCalls = logsF
+      lastSlowCalls = logsF
         .filter(l => !l.da_cache && Number(l.durata_ms) >= 4000)
         .sort((a, b) => Number(b.durata_ms) - Number(a.durata_ms))
         .slice(0, 25);
 
-      const failedEvents = state.telemetria
-        .filter(t => t.esito_ok === false && (modFilter === "tutti" || t.modulo === modFilter))
+      lastFailedEvents = state.telemetria
+        .filter(t => t.esito_ok === false && matchesModuleFilter(t.modulo, modFilter))
         .slice(0, 25);
 
-      const issueCount = slowCalls.length + failedEvents.length;
+      const issueCount = lastSlowCalls.length + lastFailedEvents.length;
       const bLen = $("badgeLentezza");
       if (issueCount > 0) {
         bLen.textContent = String(issueCount);
@@ -986,8 +1035,8 @@
         bLen.classList.add("hidden");
       }
 
-      $("slowList").innerHTML = slowCalls.length
-        ? slowCalls.map(l => `
+      $("slowList").innerHTML = lastSlowCalls.length
+        ? lastSlowCalls.map(l => `
             <div class="list-row">
               <div class="list-meta">
                 <div class="list-title">
@@ -1000,8 +1049,8 @@
           `).join("")
         : `<div class="empty">Nessuna chiamata lenta (> 4s) nel filtro attuale.</div>`;
 
-      $("errorList").innerHTML = failedEvents.length
-        ? failedEvents.map(e => `
+      $("errorList").innerHTML = lastFailedEvents.length
+        ? lastFailedEvents.map(e => `
             <div class="list-row">
               <div class="list-meta">
                 <div class="list-title">
@@ -1017,7 +1066,7 @@
         : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
 
       const guestEvents = state.telemetria.filter(
-        t => t.ruolo === "ospite" && (modFilter === "tutti" || t.modulo === modFilter)
+        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter)
       );
 
       const guestSessions = new Map();
@@ -1132,10 +1181,11 @@
       const giorno = $("filterDay").value;
       const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
 
-      const [diag, ov, modCfg] = await Promise.all([
+      const [diag, ov, modCfg, appCfg] = await Promise.all([
         adminFetch(`/admin/diagnostica${qs}`),
         adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] })),
-        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} }))
+        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} })),
+        adminFetch("/admin/config").catch(() => null)
       ]);
 
       state.role = diag.role || "admin";
@@ -1147,9 +1197,24 @@
       state.telemetria = ov.telemetria || [];
       state.models_config = modCfg.config || {};
       state.models_profili = modCfg.profili || {};
+      if (appCfg && typeof appCfg.dbOnline === "boolean") {
+        state.dbOnline = appCfg.dbOnline;
+      }
 
       $("roleBadge").textContent = state.role.toUpperCase();
       $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
+
+      if (state.dbOnline === true) {
+        $("dbBadge").textContent = "DB: OK";
+        $("dbBadge").className = "pill ok";
+      } else if (state.dbOnline === false) {
+        $("dbBadge").textContent = "DB: OFF";
+        $("dbBadge").className = "pill err";
+      } else {
+        $("dbBadge").textContent = "DB: --";
+        $("dbBadge").className = "pill";
+      }
+
       $("syncBadge").textContent = `SYNC: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
 
       const curDay = $("filterDay").value;
@@ -1161,6 +1226,26 @@
       renderAll();
     }
 
+    $("btnCopyDiagReport")?.addEventListener("click", async () => {
+      const lines = [
+        `=== Ciav Diagnostica (${new Date().toLocaleString("it-IT")}) ===`,
+        `Filtro giorno: ${$("filterDay").value || "Tutti"} | Modulo: ${$("filterModule").value}`,
+        "",
+        "--- Chiamate lente (>4s) ---",
+        ...lastSlowCalls.map(l => `- ${(Number(l.durata_ms) / 1000).toFixed(1)}s | ${l.modulo} | ${l.modello} | ${l.data_giorno}`),
+        "",
+        "--- Errori telemetria ---",
+        ...lastFailedEvents.map(e => `- ${e.modulo} | ${e.tipo_evento} | ${e.dettaglio || "n/d"} | ${e.dispositivo || "-"}`)
+      ];
+      const txt = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(txt);
+        showBanner("Report lentezza & errori copiato negli appunti.", "ok");
+      } catch {
+        showBanner("Impossibile copiare automaticamente negli appunti.", "err");
+      }
+    });
+
     $("refreshBtn").onclick = () => loadAll().then(() => showBanner("Dati aggiornati.", "ok")).catch(e => showBanner(e.message, "err"));
     $("filterDay").onchange = () => loadAll().catch(e => showBanner(e.message, "err"));
     $("filterModule").onchange = renderAll;
@@ -1169,7 +1254,7 @@
       const giorno = $("filterDay").value;
       const modulo = $("filterModule").value;
       if (!giorno) return;
-      const modTxt = modulo !== "tutti" ? ` (modulo ${modulo})` : "";
+      const modTxt = modulo !== "tutti" ? ` (filtro ${modulo})` : "";
       if (!window.confirm(`Eliminare tutte le voci in cache del giorno ${giorno}${modTxt}?`)) return;
       try {
         await adminFetch("/admin/cache/clear-day", { method: "POST", body: { giorno, modulo } });
