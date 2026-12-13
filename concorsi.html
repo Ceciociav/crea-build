@@ -2142,7 +2142,58 @@
       showAgendaView("root");
       openModal("agenda-modal");
     });
+    function renderAgendaRoot() {
+      const container = document.getElementById("agenda-root-list");
+      if (!container) return;
+      const concorsi = typeof loadSavedConcorsi === "function" ? loadSavedConcorsi() : [];
+      const quizList = typeof loadProgress === "function" ? (loadProgress().history || []) : [];
+      if (typeof syncDashboardBadges === "function") syncDashboardBadges();
 
+      if (!concorsi.length && !quizList.length) {
+        container.innerHTML = `<div class="empty-state">La tua AGENDA è vuota.<br />Salva un bando da <strong>🔍 Cerca Concorsi</strong> oppure completa un test su <strong>📝 Simulatore Quiz</strong>: le cartelle si creano in automatico.</div>`;
+        return;
+      }
+
+      const cards = [];
+      if (concorsi.length) {
+        const aperti = concorsi.filter(x => typeof isConcorsoExpired === "function" ? !isConcorsoExpired(x) : true).length;
+        cards.push(`
+          <div class="folder-card" data-open-root="concorsi">
+            <div>
+              <strong style="font-size:15.5px;">📁 Concorsi</strong>
+              <div class="option-meta">${concorsi.length} ${concorsi.length === 1 ? "bando salvato" : "bandi salvati"}${aperti ? ` • ${aperti} aperti` : ""}</div>
+            </div>
+            <span class="badge ok">Apri →</span>
+          </div>
+        `);
+      }
+
+      if (quizList.length) {
+        const daRivedere = quizList.filter(q => typeof getQuizStatusInfo === "function" ? getQuizStatusInfo(q).needsReview : false).length;
+        cards.push(`
+          <div class="folder-card" data-open-root="quiz">
+            <div>
+              <strong style="font-size:15.5px;">📁 Quiz</strong>
+              <div class="option-meta">${quizList.length} ${quizList.length === 1 ? "quiz salvato" : "quiz salvati"}${daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutto controllato"}</div>
+            </div>
+            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"} • Apri →</span>
+          </div>
+        `);
+      }
+
+      container.innerHTML = cards.join("");
+      container.querySelectorAll("[data-open-root]").forEach(el => {
+        el.addEventListener("click", () => {
+          if (el.dataset.openRoot === "concorsi") {
+            if (typeof renderSavedFolders === "function") renderSavedFolders();
+            if (typeof showAgendaView === "function") showAgendaView("saved-folders");
+          } else {
+            if (typeof renderQuizFolders === "function") renderQuizFolders();
+            if (typeof showAgendaView === "function") showAgendaView("quiz-folders");
+          }
+        });
+      });
+    }
     // --- CONCORSI SALVATI A CARTELLE ---
     function renderSavedFolders() {
       const container = document.getElementById("saved-folders-list");
