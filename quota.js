@@ -3124,3 +3124,251 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("ciavia:cloud-local-updated", syncStarBadge);
   })();
 })();
+// --- AUTOCOMPLETAMENTO CITTÀ GLOBALE (ITALIA + EUROPA + MONDO, 0 TOKEN) ---
+(function injectGlobalCityAutocomplete() {
+  if (window.__ciaviaCityAcInstalled) return;
+  window.__ciaviaCityAcInstalled = true;
+
+  const LOCAL_CITIES = [
+    // Capoluoghi e principali città italiane
+    "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino",
+    "Bari", "Barletta", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi",
+    "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo",
+    "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì", "Frosinone", "Genova", "Gorizia", "Grosseto",
+    "Imperia", "Isernia", "L'Aquila", "La Spezia", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca",
+    "Macerata", "Mantova", "Massa", "Matera", "Messina", "Milano", "Modena", "Monza", "Napoli", "Novara", "Nuoro",
+    "Olbia", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato",
+    "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo",
+    "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taormina", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Tropea",
+    "Udine", "Varese", "Venezia", "Verbania", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Villa San Giovanni", "Viterbo",
+    // Principali città Europa & Mondo
+    "Amsterdam", "Atene", "Barcellona", "Berlino", "Bruxelles", "Budapest", "Copenaghen", "Dublino", "Dubrovnik",
+    "Edimburgo", "Francoforte", "Ginevra", "Istanbul", "Lisbona", "Londra", "Madrid", "Malta", "Marsiglia", "Monaco di Baviera",
+    "Nizza", "Oslo", "Parigi", "Praga", "Reykjavik", "Siviglia", "Sofia", "Spalato", "Stoccolma", "Valencia", "Varsavia", "Vienna", "Zurigo",
+    "Bangkok", "Buenos Aires", "Dubai", "Los Angeles", "Miami", "New York", "Rio de Janeiro", "San Francisco", "Sydney", "Tokyo", "Toronto"
+  ];
+
+  const CITY_INPUT_SELECTOR = [
+    "[data-city-autocomplete]",
+    "#hub-city-input",
+    "#v-partenza",
+    "#v-destinazione",
+    "#t-citta",
+    "#a-partenza",
+    "#reg-region",
+    "input[name*='citta' i]",
+    "input[id*='citta' i]"
+  ].join(", ");
+
+  if (!document.getElementById("ciavia-city-ac-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-city-ac-style";
+    st.textContent = `
+      .ciavia-city-ac-menu {
+        position: fixed;
+        z-index: 100500;
+        background: var(--card, #1e293b);
+        color: var(--text, #f1f5f9);
+        border: 1px solid var(--border, #334155);
+        border-radius: 14px;
+        box-shadow: 0 14px 34px rgba(2, 6, 23, 0.42);
+        max-height: 230px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 5px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ciavia-city-ac-menu.open { display: flex; }
+      .ciavia-city-ac-item {
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        text-align: left;
+        padding: 9px 11px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+      .ciavia-city-ac-item:hover,
+      .ciavia-city-ac-item.active {
+        background: var(--surface-hover, #273549);
+        color: var(--primary, #4f6bff);
+      }
+      .ciavia-city-ac-sub {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted, #94a3b8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 55%;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  let menuEl = null;
+  let activeInput = null;
+  let fetchTimer = null;
+  let fetchCtrl = null;
+
+  function ensureMenu() {
+    if (menuEl) return menuEl;
+    menuEl = document.createElement("div");
+    menuEl.className = "ciavia-city-ac-menu";
+    menuEl.setAttribute("role", "listbox");
+    document.body.appendChild(menuEl);
+    return menuEl;
+  }
+
+  function closeMenu() {
+    if (menuEl) menuEl.classList.remove("open");
+    activeInput = null;
+  }
+
+  function positionMenu(input) {
+    if (!menuEl || !input) return;
+    const rect = input.getBoundingClientRect();
+    menuEl.style.left = `${Math.max(8, rect.left)}px`;
+    menuEl.style.top = `${Math.min(window.innerHeight - 60, rect.bottom + 4)}px`;
+    menuEl.style.width = `${Math.min(window.innerWidth - 16, Math.max(220, rect.width))}px`;
+  }
+
+  function pickCity(name) {
+    if (!activeInput) return;
+    const target = activeInput;
+    target.value = name;
+    closeMenu();
+    target.dispatchEvent(new Event("input", { bubbles: true }));
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+    target.dispatchEvent(new CustomEvent("ciavia:city-picked", { detail: { city: name }, bubbles: true }));
+  }
+
+  function renderSuggestions(items) {
+    const m = ensureMenu();
+    if (!activeInput || !items.length) {
+      m.classList.remove("open");
+      return;
+    }
+    positionMenu(activeInput);
+    m.innerHTML = "";
+    items.slice(0, 8).forEach(it => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ciavia-city-ac-item";
+      const main = document.createElement("span");
+      main.textContent = it.name;
+      btn.appendChild(main);
+      if (it.sub) {
+        const sub = document.createElement("span");
+        sub.className = "ciavia-city-ac-sub";
+        sub.textContent = it.sub;
+        btn.appendChild(sub);
+      }
+      btn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        pickCity(it.name);
+      });
+      m.appendChild(btn);
+    });
+    m.classList.add("open");
+  }
+
+  function getLocalMatches(q) {
+    const low = q.toLowerCase();
+    const starts = [];
+    const contains = [];
+    for (const c of LOCAL_CITIES) {
+      const cl = c.toLowerCase();
+      if (cl.startsWith(low)) starts.push({ name: c, sub: "" });
+      else if (cl.includes(low)) contains.push({ name: c, sub: "" });
+    }
+    return [...starts, ...contains].slice(0, 6);
+  }
+
+  async function queryRemoteCities(q, localItems) {
+    if (fetchCtrl) fetchCtrl.abort();
+    fetchCtrl = new AbortController();
+    try {
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=it&format=json`;
+      const res = await fetch(url, { signal: fetchCtrl.signal });
+      const data = await res.json().catch(() => ({}));
+      const results = Array.isArray(data.results) ? data.results : [];
+      const seen = new Set(localItems.map(x => x.name.toLowerCase()));
+      const merged = [...localItems];
+
+      for (const r of results) {
+        const name = String(r.name || "").trim();
+        if (!name) continue;
+        const sub = [r.admin1, r.country].filter(Boolean).join(", ");
+        const key = name.toLowerCase();
+        if (seen.has(key)) {
+          const existing = merged.find(x => x.name.toLowerCase() === key);
+          if (existing && !existing.sub && sub) existing.sub = sub;
+          continue;
+        }
+        seen.add(key);
+        merged.push({ name, sub });
+      }
+      if (activeInput && activeInput.value.trim().toLowerCase() === q.toLowerCase()) {
+        renderSuggestions(merged);
+      }
+    } catch {}
+  }
+
+  function handleInput(input) {
+    activeInput = input;
+    const q = String(input.value || "").trim();
+    clearTimeout(fetchTimer);
+
+    if (q.length < 2) {
+      if (menuEl) menuEl.classList.remove("open");
+      return;
+    }
+
+    const local = getLocalMatches(q);
+    renderSuggestions(local);
+
+    if (q.length >= 3) {
+      fetchTimer = setTimeout(() => queryRemoteCities(q, local), 240);
+    }
+  }
+
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (el && el.matches && el.matches(CITY_INPUT_SELECTOR)) {
+      el.setAttribute("autocomplete", "off");
+      if (el.value.trim().length >= 2) handleInput(el);
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el && el.matches && el.matches(CITY_INPUT_SELECTOR)) {
+      handleInput(el);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (menuEl && !menuEl.contains(e.target) && e.target !== activeInput) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("scroll", () => {
+    if (activeInput && menuEl && menuEl.classList.contains("open")) {
+      positionMenu(activeInput);
+    }
+  }, true);
+
+  window.addEventListener("resize", closeMenu);
+})();

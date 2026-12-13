@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Concorsi Pubblici — CiavIA</title>
+  <title>Concorsi Pubblici — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CiavIA" />
-  <meta name="theme-color" content="#3b5bfd" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -67,7 +67,7 @@
 
     body {
       margin: 0;
-      padding: 24px;
+      padding: 20px 16px 36px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -82,7 +82,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding-bottom: 40px;
+      padding-bottom: 30px;
     }
 
     /* TESTATA UNIFORME */
@@ -90,14 +90,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .brand-logo { height: 62px; width: auto; object-fit: contain; display: block; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14)); }
+    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
     .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .brand-text h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-    .brand-tagline { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
     .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
@@ -110,8 +109,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       padding: 8px 12px;
-      border-radius: 11px;
-      box-shadow: var(--shadow);
+      border-radius: 999px;
       white-space: nowrap;
     }
 
@@ -120,47 +118,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       padding: 0;
-      border-radius: 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-decoration: none;
       font-size: 17px;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-    .tool-btn:hover { transform: translateY(-1px); background: var(--surface-hover); border-color: var(--primary); }
-    .tool-tooltip {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
-      background: var(--text);
-      color: var(--card);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: 0.15s ease;
-      z-index: 30;
-    }
-    .tool-action:hover .tool-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .tool-tooltip { display: none; }
 
-    /* BARRA AGENDA UNICA (STILE DIARIO VIAGGI) */
+    /* BARRA AGENDA PULITA */
     .agenda-tile {
       width: 100%;
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 20px 22px;
+      border-radius: 22px;
+      padding: 16px 20px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -185,32 +162,58 @@
       flex-shrink: 0;
     }
     .agenda-icon-big {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      font-size: 26px;
+      font-size: 24px;
     }
     .tone-agenda { background: var(--amber-soft); }
     .tone-search { background: var(--primary-soft); }
     .tone-quiz { background: var(--purple-soft); }
 
-    .agenda-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .agenda-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
-    .agenda-text span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-    .agenda-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
+
+    /* BADGE COMPATTISSIMO CON TESTO A SCOMPARSA */
+    .reveal-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: all 0.2s ease;
     }
-    .agenda-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .reveal-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .reveal-pill.purple { background: var(--purple-soft); border-color: transparent; color: var(--purple-text); }
+    .reveal-pill .pill-ext {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: max-width 0.22s ease, opacity 0.18s ease;
+    }
+    .reveal-pill.is-revealed {
+      gap: 5px;
+      padding: 0 12px;
+    }
+    .reveal-pill.is-revealed .pill-ext {
+      max-width: 150px;
+      opacity: 1;
+    }
 
-    /* 2 TASTI PRINCIPALI */
+    /* 2 TASTI PRINCIPALI MINIMAL */
     .squares-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,8 +225,8 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      min-height: 156px;
-      padding: 18px;
+      min-height: 118px;
+      padding: 16px;
       border-radius: 18px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -236,18 +239,7 @@
     }
     .square-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
     .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .square-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-hover);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .square-tag.purple { background: var(--purple-soft); color: var(--purple-text); }
-    .square-body h2 { margin: 0 0 3px; font-size: 16.5px; font-weight: 800; line-height: 1.2; }
-    .square-body p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .square-body h2 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.25; }
 
     /* FORM & BOTTONI */
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -269,9 +261,9 @@
 
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface-subtle); color: var(--text); font-family: inherit;
-      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
@@ -282,9 +274,9 @@
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
-      font-family: inherit; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+      font-family: inherit; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
     .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
     .chip-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
@@ -294,21 +286,6 @@
     .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
     .chip-btn.wa:hover { background: var(--wa-hover); }
     .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
-
-    .segment-bar {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 12px;
-    }
-    .segment-btn {
-      padding: 9px 10px; border: none; border-radius: 9px; background: transparent;
-      color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-    .segment-btn.active { background: var(--primary); color: #ffffff; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
@@ -329,8 +306,6 @@
       background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
     }
-    .option-card.clickable { cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
-    .option-card.clickable:hover { border-color: var(--primary); background: var(--surface-hover); }
     .option-card.pending { border-left: 3px solid #f59e0b; }
     .option-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
@@ -391,29 +366,6 @@
     .opt-btn.correct { border-color: #16a34a; background: var(--green-soft); color: var(--green-text); }
     .opt-btn.wrong { border-color: #dc2626; background: var(--danger-soft); color: var(--danger-text); }
 
-    /* CARTELLE STORICO QUIZ */
-    .breadcrumb-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .crumb-btn {
-      background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text);
-      padding: 4px 9px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .crumb-btn.current { background: var(--primary-soft); border-color: transparent; color: var(--primary); cursor: default; }
-    .folders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .folder-tile {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-subtle); color: var(--text); cursor: pointer; user-select: none;
-    }
-    .folder-tile:hover { border-color: var(--primary); background: var(--surface-hover); }
-    .folder-tile-main { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .folder-tile-name { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .folder-tile-count { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .folder-more-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 14px; display: inline-flex;
-      align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
-
     /* MODALI */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); display: none;
@@ -447,31 +399,24 @@
 
     @media (max-width: 680px) {
       body { padding: 14px 12px 28px; }
-      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-      .brand-logo { height: 48px; }
-      .brand-text h1 { font-size: 19px; }
-      .top-controls { align-items: stretch; margin-left: 0; }
       .datetime-ghost, .tool-tooltip { display: none; }
-      .utility-toolbar { justify-content: space-between; gap: 6px; }
-      .agenda-tile { padding: 16px; border-radius: 22px; }
+      .agenda-tile { padding: 14px 16px; border-radius: 18px; }
       .squares-grid { gap: 10px; }
-      .square-tile { min-height: 136px; padding: 14px; border-radius: 16px; }
+      .square-tile { min-height: 104px; padding: 14px; border-radius: 16px; gap: 10px; }
       .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
-      .square-body h2 { font-size: 15px; }
-      .square-body p { font-size: 11.5px; }
-      .form-grid, .folders-grid { grid-template-columns: 1fr; }
+      .square-body h2 { font-size: 14.5px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
+<body class="dark-theme">
   <div class="container">
     <!-- TESTATA UNIFORME -->
     <header class="top-bar" id="concorsi-header" data-tutorial="header">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="CiavIA Concorsi" />
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Ciav Concorsi" />
         <div class="brand-text">
           <h1>🏛️ Concorsi Pubblici</h1>
-          <p class="brand-tagline">Bandi ufficiali inPA, simulatore quiz a step e agenda salvata in Cloud.</p>
         </div>
       </div>
 
@@ -482,61 +427,61 @@
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge id="concorsi-quota" data-tutorial="quota" title="Token rimasti">⚡ Token...</div>
           <div class="tool-action">
-            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
-              <span id="theme-icon">🌙</span>
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">☀️</span>
             </button>
-            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
           </div>
           <div class="tool-action">
-            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+            <a class="tool-btn" href="login.html" aria-label="Profilo">
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
           <div class="tool-action">
-            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home" aria-describedby="tip-home">
+            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home">
               <span>🏠</span>
             </a>
-            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- AGENDA UNICA (CONCORSI SALVATI + STORICO QUIZ) -->
+    <!-- AGENDA UNICA PULITA (SOLO NUMERO NEL BADGE) -->
     <button type="button" class="agenda-tile" id="btn-open-agenda">
       <span class="agenda-left">
         <span class="tile-icon agenda-icon-big tone-agenda" aria-hidden="true">🗂️</span>
         <span class="agenda-text">
           <strong>AGENDA</strong>
-          <span>Bandi salvati (Aperti / Scaduti) e Storico Quiz a cartelle.</span>
         </span>
       </span>
-      <span class="agenda-pill" id="agenda-count-pill">0 salvati</span>
+      <span class="reveal-pill" id="agenda-count-pill" data-reveal-pill>
+        <span id="agenda-count-num">0</span>
+        <span class="pill-ext" id="agenda-count-ext">0 bandi • 0 quiz</span>
+      </span>
     </button>
 
-    <!-- 2 TASTI PRINCIPALI -->
+    <!-- 2 TASTI PRINCIPALI MINIMAL -->
     <section class="squares-grid" id="concorsi-tabs" data-tutorial="tabs" aria-label="Strumenti Concorsi">
       <button type="button" class="square-tile" id="btn-open-search">
         <div class="square-head">
           <span class="tile-icon tone-search" aria-hidden="true">🔍</span>
-          <span class="square-tag">1 token • inPA</span>
+          <span class="reveal-pill" data-reveal-pill><span>⚡</span><span class="pill-ext">1 token • inPA</span></span>
         </div>
         <div class="square-body">
           <h2>Cerca Concorsi</h2>
-          <p>Bandi reali su portale inPA con link diretto alla scheda.</p>
         </div>
       </button>
 
       <button type="button" class="square-tile" id="btn-open-quiz">
         <div class="square-head">
           <span class="tile-icon tone-quiz" aria-hidden="true">📝</span>
-          <span class="square-tag purple" id="badge-active-level">Liv. 1 Base</span>
+          <span class="reveal-pill purple" id="badge-active-level-pill" data-reveal-pill>
+            <span id="badge-active-level-short">L1</span>
+            <span class="pill-ext" id="badge-active-level">Liv. 1 Base</span>
+          </span>
         </div>
         <div class="square-body">
           <h2>Simulatore Quiz</h2>
-          <p>Allenati per livelli, riprova gli errori e vinci +1 token a livello.</p>
         </div>
       </button>
     </section>
@@ -547,11 +492,10 @@
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="search-modal-title">🔍 Cerca Concorsi (inPA)</h3>
-        <button type="button" class="btn-secondary" data-close-modal="search-modal">✕ Chiudi</button>
+        <button type="button" class="btn-secondary" data-close-modal="search-modal">✕</button>
       </div>
       <div class="modal-body">
         <div id="search-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <p class="modal-intro">Ricerca focalizzata sul portale ufficiale <strong>inPA</strong>: scegli profilo e regione.</p>
           <form id="search-form" style="display:flex; flex-direction:column; gap:12px;">
             <div class="form-grid">
               <div class="field full">
@@ -637,7 +581,6 @@
                 </select>
               </div>
 
-              
               <div class="field">
                 <label for="stato-select">Stato bando</label>
                 <select id="stato-select">
@@ -678,21 +621,17 @@
           <div id="status-search" class="status-box"></div>
 
           <div class="section-divider">
-            <div class="option-top">
-              <h4 class="section-subhead">🌐 Accesso rapido</h4>
-              <span class="badge ok">0 token</span>
-            </div>
             <div class="btn-row">
               <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Portale inPA</a>
-              <button type="button" class="chip-btn" id="btn-open-info-modal">ℹ️ Come verificare graduatorie</button>
+              <button type="button" class="chip-btn" id="btn-open-info-modal">ℹ️ Graduatorie</button>
             </div>
           </div>
         </div>
 
         <div id="search-result-view" style="display:none; flex-direction:column; gap:12px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <strong id="search-res-title" style="font-size:14.5px;">🔍 Risultati ricerca</strong>
-            <button type="button" class="btn-secondary" id="btn-clear-search">🧹 Nuova ricerca</button>
+            <strong id="search-res-title" style="font-size:14.5px;">🔍 Risultati</strong>
+            <button type="button" class="ciavia-arm-btn" id="btn-clear-search" data-arm-label="Nuova ricerca">🧹</button>
           </div>
           <div class="notice-box" id="search-disclaimer" style="display:none;"></div>
           <div id="search-results" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -705,10 +644,10 @@
   <div class="modal-backdrop" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="quiz-modal-title">📝 Simulatore Quiz & Esame</h3>
+        <h3 id="quiz-modal-title">📝 Simulatore Quiz</h3>
         <div class="btn-row">
-          <button type="button" class="chip-btn" id="btn-open-rules">ℹ️ Regolamento</button>
-          <button type="button" class="btn-secondary" data-close-modal="quiz-modal">✕ Chiudi</button>
+          <button type="button" class="chip-btn" id="btn-open-rules" aria-label="Regolamento">ℹ️</button>
+          <button type="button" class="btn-secondary" data-close-modal="quiz-modal">✕</button>
         </div>
       </div>
       <div class="modal-body">
@@ -727,7 +666,7 @@
           <form id="quiz-form" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field full">
-                <label for="quiz-topic-select">Scegli la materia</label>
+                <label for="quiz-topic-select">Materia</label>
                 <select id="quiz-topic-select">
                   <optgroup label="⚖️ Diritto & Pubblica Amministrazione">
                     <option value="Diritto Amministrativo e Procedimento (L. 241/1990)">Diritto Amministrativo (L. 241/90, Atti, Accesso)</option>
@@ -788,19 +727,16 @@
     </div>
   </div>
 
-  <!-- MODALE 3: AGENDA UNICA A CARTELLE (STILE DIARIO VIAGGI) -->
+  <!-- MODALE 3: AGENDA UNICA A CARTELLE -->
   <div class="modal-backdrop" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="agenda-modal-title">🗂️ AGENDA</h3>
-        <span id="agenda-saved-num" hidden>0</span>
-        <span id="agenda-quiz-num" hidden>0</span>
-        <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕ Chiudi</button>
+        <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕</button>
       </div>
 
       <!-- LIVELLO 0: CARTELLE PRINCIPALI (CONCORSI / QUIZ) -->
       <div class="modal-body" id="agenda-root-view">
-        <p class="modal-intro">Tutto ordinato in automatico: bandi salvati per tipologia e quiz per materia con stato errori.</p>
         <div id="agenda-root-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
@@ -825,7 +761,7 @@
       <!-- LIVELLO 3A: SCHEDA DETTAGLIO BANDO -->
       <div class="modal-body" id="saved-detail-view" style="display:none;">
         <div class="option-top" style="align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-saved-back">← Torna alla cartella</button>
+          <button type="button" class="btn-secondary" id="btn-saved-back">← Indietro</button>
           <button type="button" class="chip-btn" id="btn-toggle-saved-bucket"></button>
         </div>
 
@@ -844,9 +780,9 @@
         <div class="btn-row" id="saved-det-links"></div>
 
         <div class="section-divider">
-          <h4 class="section-subhead">🗓️ Appunti personali (Data, ora e sede prova)</h4>
+          <h4 class="section-subhead">🗓️ Appunti personali</h4>
           <div class="field">
-            <textarea id="saved-det-notes" rows="2" placeholder="Es. Prova scritta il 18/01 ore 09:30 — Palazzetto dello Sport..."></textarea>
+            <textarea id="saved-det-notes" rows="2" placeholder="Data, ora e sede prova..."></textarea>
           </div>
           <div>
             <button type="button" class="btn-secondary" id="btn-save-concorso-notes">💾 Salva appunti</button>
@@ -856,10 +792,10 @@
 
       <div class="modal-footer" id="saved-detail-footer" style="display:none;">
         <div class="btn-row">
-          <button type="button" class="chip-btn" id="btn-saved-copy">📋 Copia</button>
-          <button type="button" class="chip-btn wa" id="btn-saved-wa">💬 WhatsApp</button>
+          <button type="button" class="ciavia-arm-btn" id="btn-saved-copy" data-arm-label="Copia">📋</button>
+          <button type="button" class="ciavia-arm-btn" id="btn-saved-wa" data-arm-label="WhatsApp">💬</button>
         </div>
-        <button type="button" class="chip-btn danger" id="btn-saved-delete">🗑️ Elimina</button>
+        <button type="button" class="ciavia-arm-btn" id="btn-saved-delete" data-arm-label="Elimina" style="color:var(--danger-text);">🗑️</button>
       </div>
 
       <!-- LIVELLO 1B: CARTELLE QUIZ PER MATERIA -->
@@ -868,7 +804,7 @@
           <button type="button" class="btn-secondary" id="btn-quiz-root-back">← AGENDA</button>
           <div class="btn-row">
             <strong style="font-size:15px;">📁 Quiz</strong>
-            <button type="button" class="chip-btn" id="btn-open-rules-agenda" title="Regolamento e premi token">ℹ️</button>
+            <button type="button" class="chip-btn" id="btn-open-rules-agenda" aria-label="Regolamento">ℹ️</button>
           </div>
         </div>
         <div id="quiz-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -886,7 +822,7 @@
       <!-- LIVELLO 3B: SCHEDA REVISIONE QUIZ & ERRORI -->
       <div class="modal-body" id="quiz-detail-view" style="display:none;">
         <div class="option-top" style="align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-quiz-detail-back">← Torna alla cartella</button>
+          <button type="button" class="btn-secondary" id="btn-quiz-detail-back">← Indietro</button>
           <button type="button" class="chip-btn" id="btn-toggle-quiz-reviewed"></button>
         </div>
 
@@ -905,34 +841,10 @@
 
       <div class="modal-footer" id="quiz-detail-footer" style="display:none;">
         <div class="btn-row">
-          <button type="button" class="chip-btn" id="btn-review-copy">📋 Copia</button>
-          <button type="button" class="chip-btn wa" id="btn-review-wa">💬 WhatsApp</button>
+          <button type="button" class="ciavia-arm-btn" id="btn-review-copy" data-arm-label="Copia">📋</button>
+          <button type="button" class="ciavia-arm-btn" id="btn-review-wa" data-arm-label="WhatsApp">💬</button>
         </div>
-        <button type="button" class="chip-btn danger" id="btn-review-delete">🗑️ Elimina</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE AZIONI CARTELLA -->
-  <div class="modal-backdrop top-layer" id="folder-action-modal" role="dialog" aria-modal="true" aria-labelledby="folder-action-title">
-    <div class="modal-box compact">
-      <div class="modal-header">
-        <h3 id="folder-action-title">📁 Gestisci cartella</h3>
-        <button type="button" class="btn-secondary" data-close-modal="folder-action-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <label for="folder-rename-input">Nome cartella</label>
-          <input id="folder-rename-input" type="text" maxlength="40" placeholder="Es. Diritto Amministrativo" />
-        </div>
-        <div class="btn-row">
-          <button type="button" class="chip-btn primary" id="btn-folder-save-name">💾 Salva nome</button>
-          <button type="button" class="chip-btn" id="btn-folder-add-sub">➕ Sottocartella</button>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" data-close-modal="folder-action-modal">Annulla</button>
-        <button type="button" class="chip-btn danger" id="btn-folder-delete">🗑️ Elimina</button>
+        <button type="button" class="ciavia-arm-btn" id="btn-review-delete" data-arm-label="Elimina" style="color:var(--danger-text);">🗑️</button>
       </div>
     </div>
   </div>
@@ -941,13 +853,13 @@
   <div class="modal-backdrop top-layer" id="rules-modal" role="dialog" aria-modal="true">
     <div class="modal-box compact">
       <div class="modal-header">
-        <h3>ℹ️ Regolamento Simulatore Quiz</h3>
+        <h3>ℹ️ Regolamento Quiz</h3>
         <button type="button" class="btn-secondary" data-close-modal="rules-modal">✕</button>
       </div>
       <div class="modal-body">
         <div class="verify-box">
-          <strong>Come funzionano i Quiz & l'Esame (1 token):</strong><br />
-          Scegli la materia e avvia un test del tuo livello (domande fisse a salire: 5, 8, 10, 12, 15) oppure una <strong>Simulazione Esame</strong> da 30 domande con timer da 30 minuti. Ogni prova si salva in automatico in <strong>AGENDA</strong>.
+          <strong>Quiz & Esame (1 token):</strong><br />
+          Scegli la materia e avvia un test del tuo livello (5, 8, 10, 12, 15 domande) oppure una <strong>Simulazione Esame</strong> da 30 domande in 30 minuti. Ogni prova si salva in automatico in <strong>AGENDA</strong>.
         </div>
         <div class="verify-box">
           <strong>Livelli, Token Bonus & ⭐ Stelle Account:</strong><br />
@@ -956,11 +868,11 @@
           • <strong>Liv. 3 Avanzato:</strong> 3 quiz (10 dom.) → +1 token bonus<br />
           • <strong>Liv. 4 Esperto:</strong> 5 quiz (12 dom.) → +1 token bonus<br />
           • <strong>Liv. 5 Impossibile:</strong> 10 quiz (15 dom.) → +1 token bonus + <strong>⭐ 1 Stella Account</strong><br />
-          <span class="option-meta">Tetto massimo: <strong>2 token bonus al giorno</strong>. Al completamento del 5° livello il percorso riparte dal Livello 1 per accumulare nuove stelle sul tuo account.</span>
+          <span class="option-meta">Max <strong>2 token bonus al giorno</strong>. Al termine del 5° livello il percorso riparte dal Livello 1 per accumulare nuove stelle.</span>
         </div>
         <div class="verify-box">
           <strong>Riprova errori gratis (0 token):</strong><br />
-          Dopo la correzione (o dall'AGENDA) puoi rileggere le spiegazioni, <strong>riprovare solo le domande sbagliate</strong> o rifare l'intero quiz a <strong>0 token</strong>.
+          Dopo la correzione o dall'AGENDA puoi riprovare solo le domande sbagliate o rifare l'intero quiz a <strong>0 token</strong>.
         </div>
       </div>
       <div class="modal-footer" style="justify-content:flex-end;">
@@ -973,7 +885,7 @@
   <div class="modal-backdrop top-layer" id="info-modal" role="dialog" aria-modal="true">
     <div class="modal-box compact">
       <div class="modal-header">
-        <h3>ℹ️ Verifica esiti e graduatorie</h3>
+        <h3>ℹ️ Esiti e graduatorie</h3>
         <button type="button" class="btn-secondary" data-close-modal="info-modal">✕</button>
       </div>
       <div class="modal-body">
@@ -984,7 +896,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ Apri inPA</a>
+        <a class="chip-btn" href="https://www.inpa.gov.it/" target="_blank" rel="noopener noreferrer">🏛️ inPA</a>
         <button type="button" class="btn-primary" style="width:auto;" data-close-modal="info-modal">Ho capito</button>
       </div>
     </div>
@@ -999,7 +911,7 @@
       </div>
       <div class="modal-body">
         <p class="modal-intro" style="color:var(--text);">
-          Vuoi ripulire i risultati attuali per fare una nuova ricerca? I bandi già salvati in <strong>Agenda</strong> restano intatti.
+          Vuoi ripulire i risultati attuali? I bandi già salvati in <strong>Agenda</strong> restano intatti.
         </p>
         <label class="confirm-check">
           <input type="checkbox" id="chk-skip-clear-warn" />
@@ -1040,12 +952,8 @@
     let currentQuizIsReplay = false;
     let currentQuizCorrected = false;
 
-    let activeAgendaTab = "saved"; // "saved" | "history"
-    let currentFolderId = null;
     let openedReviewId = null;
     let openedSavedId = null;
-    let activeSavedBucket = "aperti";
-    let editingFolderId = null;
     let pendingClearCallback = null;
 
     function todayISO() { return new Date().toISOString().slice(0, 10); }
@@ -1127,21 +1035,34 @@
       backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
     });
 
+    // --- RIVELAZIONE TEMPORANEA BADGE COMPATTISSIMI ---
+    const pillTimers = new WeakMap();
+    document.querySelectorAll("[data-reveal-pill]").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll(".reveal-pill.is-revealed").forEach(el => {
+          if (el !== pill) el.classList.remove("is-revealed");
+        });
+        pill.classList.add("is-revealed");
+        clearTimeout(pillTimers.get(pill));
+        pillTimers.set(pill, setTimeout(() => pill.classList.remove("is-revealed"), 3000));
+      });
+    });
+
     // --- TEMA & DATA/ORA ---
     const btnTheme = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
-    const themeTooltip = document.getElementById("tip-theme");
     const datetimeEl = document.getElementById("live-datetime");
 
     function applyTheme(mode) {
-      const dark = mode === "dark";
+      const dark = mode !== "light";
       document.body.classList.toggle("dark-theme", dark);
       if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
-      if (themeTooltip) themeTooltip.textContent = dark ? "Modalità Chiara" : "Modalità Scura";
       localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
     }
     btnTheme.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -1302,7 +1223,7 @@
         c.requisiti_sintesi ? `🎓 Requisiti: ${c.requisiti_sintesi}` : "",
         entry.notes ? `📝 Appunti: ${entry.notes}` : "",
         `🏛️ inPA: ${getConcorsoInpaUrl(c)}`,
-        `_Salvato con CiavIA_`
+        `_Salvato con Ciav_`
       ].filter(Boolean).join("\n");
     }
 
@@ -1318,23 +1239,26 @@
         lines.push(`   Tua: ${it.chosen} | Corretta: ${it.right} ${it.isOk ? "✅" : "❌"}`);
         if (it.spiegazione) lines.push(`   Spiegazione: ${it.spiegazione}`);
       });
-      lines.push("\n_Creato con CiavIA_");
+      lines.push("\n_Creato con Ciav_");
       return lines.join("\n");
     }
 
     function syncDashboardBadges() {
       const prog = loadProgress();
       const lvl = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
+      document.getElementById("badge-active-level-short").textContent = `L${lvl.id}`;
       document.getElementById("badge-active-level").textContent = `Liv. ${lvl.id} ${lvl.name}`;
 
       const sCount = loadSavedConcorsi().length;
       const hCount = prog.history.length;
-      document.getElementById("agenda-saved-num").textContent = String(sCount);
-      document.getElementById("agenda-quiz-num").textContent = String(hCount);
+      const total = sCount + hCount;
 
       const pill = document.getElementById("agenda-count-pill");
-      pill.textContent = `${sCount} bandi • ${hCount} quiz`;
-      pill.className = "agenda-pill" + ((sCount + hCount) > 0 ? " has-items" : "");
+      const numEl = document.getElementById("agenda-count-num");
+      const extEl = document.getElementById("agenda-count-ext");
+      if (numEl) numEl.textContent = String(total);
+      if (extEl) extEl.textContent = `${sCount} bandi • ${hCount} quiz`;
+      if (pill) pill.classList.toggle("has-items", total > 0);
     }
 
     // --- CONFERMA PULIZIA ---
@@ -1426,7 +1350,6 @@
 
       container.innerHTML = items.map((c, idx) => {
         const inpaUrl = getConcorsoInpaUrl(c);
-        const hasDirectInpa = Boolean(safeUrl(c.link_inpa) && /inpa\.gov\.it/i.test(c.link_inpa));
         const extraUrl = safeUrl(c.link_ufficiale);
         const isOpen = /aperto/i.test(String(c.stato || ""));
         const alreadySaved = isConcorsoSaved(c);
@@ -1445,12 +1368,10 @@
               <strong>🎓 Requisiti:</strong> ${escapeHtml(c.requisiti_sintesi || "Verifica su bando")}
             </div>
             <div class="btn-row" style="margin-top:4px;">
-              <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">
-                🏛️ ${hasDirectInpa ? "Apri scheda inPA" : "Cerca su inPA"}
-              </a>
-              ${extraUrl ? `<a class="chip-btn" href="${escapeHtml(extraUrl)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
-              <button type="button" class="chip-btn save-note ${alreadySaved ? "saved" : ""}" data-save-c="${idx}" ${alreadySaved ? "disabled" : ""}>
-                ${alreadySaved ? "✅ Salvato" : "⭐ Salva (0 token)"}
+              <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">🏛️ inPA</a>
+              ${extraUrl ? `<a class="chip-btn" href="${escapeHtml(extraUrl)}" target="_blank" rel="noopener noreferrer">🌐 Ente</a>` : ""}
+              <button type="button" class="chip-btn save-note ${alreadySaved ? "saved" : ""}" data-save-c="${idx}" ${alreadySaved ? "disabled" : ""} aria-label="Salva">
+                ${alreadySaved ? "✅" : "⭐"}
               </button>
             </div>
           </article>
@@ -1463,7 +1384,7 @@
           if (!item) return;
           const ok = saveConcorsoToAgenda(item);
           btn.classList.add("saved");
-          btn.textContent = "✅ Salvato";
+          btn.textContent = "✅";
           btn.disabled = true;
           showToast(ok ? "⭐ Concorso salvato in Agenda!" : "ℹ️ Già presente in Agenda");
         });
@@ -1505,7 +1426,9 @@
       } finally { btn.disabled = false; }
     });
 
-    // MODALE 2: SIMULATORE QUIZ A LIVELLI + ESAME CON TIMER + SALVATAGGIO AUTOMATICO
+    // =========================================================
+    // MODALE 2: SIMULATORE QUIZ A LIVELLI + ESAME CON TIMER
+    // =========================================================
     const LEVEL_QUESTIONS = { 1: 5, 2: 8, 3: 10, 4: 12, 5: 15 };
     const EXAM_QUESTIONS = 30;
     const EXAM_DURATION_SEC = 30 * 60;
@@ -1542,7 +1465,7 @@
       document.getElementById("active-level-summary").textContent =
         `Livello ${lvlObj.id} • ${lvlObj.name} (${qCount} domande • ${counted}/${lvlObj.required} quiz)`;
       document.getElementById("bonus-daily-summary").textContent =
-        `⭐ Stelle: ${prog.stars} • ⚡ Token bonus vinti: ${prog.totalBonusTokens} • Oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP}`;
+        `⭐ ${prog.stars} • ⚡ Bonus: ${prog.totalBonusTokens} • Oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP}`;
 
       const genBtn = document.getElementById("btn-gen-quiz");
       if (genBtn) genBtn.textContent = `📝 Genera Test • Liv. ${lvlObj.id} (${qCount} dom.)`;
@@ -1557,7 +1480,7 @@
         return `
           <button type="button" class="${cls}" data-pick-level="${l.id}" ${!unlocked ? "disabled" : ""}>
             <strong>${isDone ? "✓ " : ""}Liv.${l.id}</strong>
-            <span>${LEVEL_QUESTIONS[l.id]} dom • ${doneCount}/${l.required}</span>
+            <span>${LEVEL_QUESTIONS[l.id]} • ${doneCount}/${l.required}</span>
           </button>
         `;
       }).join("");
@@ -1580,17 +1503,6 @@
     });
     document.getElementById("btn-open-rules").addEventListener("click", () => openModal("rules-modal"));
     document.getElementById("btn-open-rules-agenda")?.addEventListener("click", () => openModal("rules-modal"));
-    function buildFolderOptionsHtml(folders, selectedId = null) {
-      const opts = [`<option value="" ${!selectedId ? "selected" : ""}>📁 Archivio (Principale)</option>`];
-      function walk(parentId, prefix) {
-        folders.filter(f => (f.parentId || null) === parentId).sort((a, b) => a.name.localeCompare(b.name)).forEach(f => {
-          opts.push(`<option value="${escapeHtml(f.id)}" ${selectedId === f.id ? "selected" : ""}>${prefix}📁 ${escapeHtml(f.name)}</option>`);
-          walk(f.id, prefix + "↳ ");
-        });
-      }
-      walk(null, "");
-      return opts.join("");
-    }
 
     function autoSavePendingQuiz(quizObj, answersObj, recordId) {
       const prog = loadProgress();
@@ -1663,10 +1575,10 @@
 
       const isExam = Boolean(quizObj.isExam);
       const subtitle = isExam
-        ? `🎓 Simulazione Esame • ${quizObj.domande.length} domande`
+        ? `🎓 Esame • ${quizObj.domande.length} domande`
         : isErrorFix
-          ? `🔁 Correzione errori • ${quizObj.domande.length} domande (0 token)`
-          : `Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")}) • ${quizObj.domande.length} domande`;
+          ? `🔁 Correzione errori • ${quizObj.domande.length} domande`
+          : `Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")}) • ${quizObj.domande.length} dom.`;
 
       const qHtml = quizObj.domande.map((d, i) => {
         const chosen = quizAnswers[i] || "";
@@ -1675,7 +1587,7 @@
         ).join("");
         return `
           <div class="quiz-q-card" id="q-card-${i}">
-            <div><strong>Domanda ${i + 1} di ${quizObj.domande.length}:</strong> ${escapeHtml(d.domanda)}</div>
+            <div><strong>${i + 1}/${quizObj.domande.length}:</strong> ${escapeHtml(d.domanda)}</div>
             <div class="opt-list">${opts}</div>
             <div class="verify-box" id="q-exp-${i}" style="display:none;"></div>
           </div>
@@ -1691,7 +1603,7 @@
             </div>
             <div class="btn-row">
               ${isExam ? `<span class="badge warn" id="exam-timer-badge" style="font-size:13px; padding:5px 10px;">⏱️ ${formatTimer(EXAM_DURATION_SEC)}</span>` : ""}
-              <button type="button" class="btn-secondary" id="btn-back-quiz-setup">← Indietro</button>
+              <button type="button" class="btn-secondary" id="btn-back-quiz-setup">←</button>
             </div>
           </div>
           <div id="quiz-score-box" class="notice-box" style="display:none;"></div>
@@ -1699,7 +1611,7 @@
         </div>
         ${qHtml}
         <div class="btn-row" id="quiz-live-actions" style="justify-content:flex-end;">
-          <button type="button" class="btn-primary" id="btn-check-quiz">✓ Consegna e correggi quiz</button>
+          <button type="button" class="btn-primary" id="btn-check-quiz">✓ Consegna e correggi</button>
         </div>
       `;
 
@@ -1756,7 +1668,7 @@
           }
           if (exp) {
             exp.style.display = "block";
-            exp.innerHTML = `<strong>Risposta corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "Nessuna spiegazione aggiuntiva.")}`;
+            exp.innerHTML = `<strong>Corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "")}`;
           }
 
           reviewItems.push({
@@ -1779,7 +1691,7 @@
         const prevRuns = Array.isArray(prog.levelRuns[lvlId]) ? prog.levelRuns[lvlId] : [];
         const countsForLevel = !currentQuizIsReplay && !isExam && prevRuns.length < lvlCfg.required;
 
-        let extraNote = autoExpired ? "<br />⏰ <strong>Tempo scaduto:</strong> prova corretta automaticamente." : "";
+        let extraNote = autoExpired ? "<br />⏰ <strong>Tempo scaduto</strong>" : "";
         let unlockedNextLevel = false;
 
         if (countsForLevel) {
@@ -1798,8 +1710,8 @@
               prog.totalBonusTokens = Number(prog.totalBonusTokens || 0) + granted;
 
               extraNote += granted > 0
-                ? `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> Hai ottenuto <strong>+1 Token bonus</strong>.`
-                : `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> (Tetto bonus giornaliero raggiunto).`;
+                ? `<br />🎉 <strong>Livello ${lvlId} completato!</strong> +1 Token bonus.`
+                : `<br />🎉 <strong>Livello ${lvlId} completato!</strong>`;
 
               fetch(`${API_BASE}/concorsi/claim-reward`, {
                 method: "POST",
@@ -1817,7 +1729,7 @@
               prog.levelRuns = { 1: [], 2: [], 3: [], 4: [], 5: [] };
               prog.completedLevels = [];
               prog.bonusAwarded = {};
-              extraNote += `<br />⭐ <strong>Traguardo Account sbloccato!</strong> Hai ottenuto la tua <strong>Stella #${prog.stars}</strong>. Il percorso livelli riparte dal Livello 1.`;
+              extraNote += `<br />⭐ <strong>Stella #${prog.stars} sbloccata!</strong>`;
             }
           }
         }
@@ -1884,8 +1796,8 @@
 
         if (completedFull) {
           const noticeText = prog.stars > 0 && lvlId === 5 && countsForLevel
-            ? `✅ 100% consegnato! +1 ⭐ Stella e percorso aggiornato.`
-            : `✅ 100% consegnato! Percorso livelli aggiornato.`;
+            ? `✅ 100% consegnato! +1 ⭐ Stella.`
+            : `✅ 100% consegnato! Salvato in ✅ Perfetti 100%.`;
           tornaAlGeneratoreConAvviso(noticeText);
           return;
         }
@@ -1897,25 +1809,26 @@
 
         const scoreBox = document.getElementById("quiz-score-box");
         scoreBox.style.display = "block";
-        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}<br /><span class="option-meta">Aggiornato in <strong>AGENDA → 📁 Quiz</strong>. Qui sotto hai le spiegazioni e i pulsanti di ripasso.</span>`;
+        scoreBox.innerHTML = `🎯 <strong>${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}`;
 
         const postActions = document.getElementById("quiz-post-actions");
         postActions.style.display = "flex";
         postActions.innerHTML = `
           <div class="btn-row">
-            ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Riprova solo errori (${wrongIndices.length})</button>` : ""}
-            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai quiz</button>
-            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Vai al Livello ${lvlId + 1}</button>` : ""}
+            ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Errori (${wrongIndices.length})</button>` : ""}
+            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai</button>
+            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Liv. ${lvlId + 1}</button>` : ""}
           </div>
           <div class="btn-row" style="justify-content:space-between;">
             <div class="btn-row">
-              <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
-              <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
-              <button type="button" class="chip-btn" id="btn-post-change">📝 Nuovo quiz</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-post-copy" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-post-wa" data-arm-label="WhatsApp">💬</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-post-change" data-arm-label="Nuovo quiz">📝</button>
             </div>
-            <button type="button" class="chip-btn danger" id="btn-post-delete">🗑️ Elimina</button>
+            <button type="button" class="ciavia-arm-btn" id="btn-post-delete" data-arm-label="Elimina" style="color:var(--danger-text);">🗑️</button>
           </div>
         `;
+        if (window.CiavIAUi) window.CiavIAUi.scanArmButtons(postActions);
 
         const fullQuizSource = finalRecord.quizData || currentQuiz;
         const allWrongIndices = (finalRecord.items || []).map((it, idx) => (!it.isOk ? idx : -1)).filter(x => x >= 0);
@@ -2011,7 +1924,7 @@
       const btnExam = document.getElementById("btn-gen-exam");
       btnQuiz.disabled = true;
       btnExam.disabled = true;
-      if (isExam) setStatus("status-quiz", "⏳ Preparazione simulazione esame da 30 domande in corso...");
+      if (isExam) setStatus("status-quiz", "⏳ Preparazione simulazione esame (30 dom.)...");
 
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
@@ -2030,7 +1943,7 @@
             levelId: lvlCfg.id,
             levelName: isExam ? "Esame" : lvlCfg.name,
             titolo_quiz: isExam
-              ? `Simulazione Esame #${runNumber}: ${materia}`
+              ? `Esame #${runNumber}: ${materia}`
               : (data.titolo_quiz || `Test #${runNumber}: ${materia}`)
           },
           { recordId: null, savedAnswers: {}, isReplay: false }
@@ -2067,12 +1980,12 @@
       const pct = Number(rec.pct ?? Math.round((score / Math.max(1, total)) * 100));
       const errors = Math.max(0, total - score);
       if (total > 0 && (pct >= 100 || errors === 0)) {
-        return { label: "✅ Perfetto 100%", badgeClass: "ok", needsReview: false };
+        return { label: "✅ 100%", badgeClass: "ok", needsReview: false };
       }
       if (rec.reviewed) {
-        return { label: `☑️ Controllato (${pct}%)`, badgeClass: "ok", needsReview: false };
+        return { label: `☑️ ${pct}%`, badgeClass: "ok", needsReview: false };
       }
-      return { label: `⚠️ ${errors} ${errors === 1 ? "errore" : "errori"}`, badgeClass: "warn", needsReview: true };
+      return { label: `⚠️ ${errors}`, badgeClass: "warn", needsReview: true };
     }
 
     function getQuizSubjectFolder(rec) {
@@ -2084,13 +1997,12 @@
       if (rec.levelName === "Esame" || rec.quizData?.isExam) return "🎓 Simulazioni Esame";
       const raw = String(rec.materia || rec.title || "Quiz Generali").trim();
       const cleaned = raw
-        .replace(/^(Test|Simulazione Esame|Ripasso errori|Ripasso)\s*:\s*/i, "")
+        .replace(/^(Test|Simulazione Esame|Esame|Ripasso errori|Ripasso)\s*(#\d+)?\s*:\s*/i, "")
         .split("(")[0]
         .trim();
       return cleaned.slice(0, 42) || "Quiz Generali";
     }
 
-    // --- CONCORSI SALVATI A CARTELLE ---
     function showAgendaView(view) {
       currentAgendaView = view;
       const views = [
@@ -2132,38 +2044,31 @@
     function renderAgendaRoot() {
       const container = document.getElementById("agenda-root-list");
       if (!container) return;
-      const concorsi = typeof loadSavedConcorsi === "function" ? loadSavedConcorsi() : [];
-      const quizList = typeof loadProgress === "function" ? (loadProgress().history || []) : [];
-      if (typeof syncDashboardBadges === "function") syncDashboardBadges();
+      const concorsi = loadSavedConcorsi();
+      const quizList = loadProgress().history || [];
+      syncDashboardBadges();
 
       if (!concorsi.length && !quizList.length) {
-        container.innerHTML = `<div class="empty-state">La tua AGENDA è vuota.<br />Salva un bando da <strong>🔍 Cerca Concorsi</strong> oppure completa un test su <strong>📝 Simulatore Quiz</strong>: le cartelle si creano in automatico.</div>`;
+        container.innerHTML = `<div class="empty-state">Nessun bando o quiz salvato.</div>`;
         return;
       }
 
       const cards = [];
       if (concorsi.length) {
-        const aperti = concorsi.filter(x => typeof isConcorsoExpired === "function" ? !isConcorsoExpired(x) : true).length;
         cards.push(`
           <div class="folder-card" data-open-root="concorsi">
-            <div>
-              <strong style="font-size:15.5px;">📁 Concorsi</strong>
-              <div class="option-meta">${concorsi.length} ${concorsi.length === 1 ? "bando salvato" : "bandi salvati"}${aperti ? ` • ${aperti} aperti` : ""}</div>
-            </div>
-            <span class="badge ok">Apri →</span>
+            <strong style="font-size:15.5px;">📁 Concorsi</strong>
+            <span class="badge ok">${concorsi.length}</span>
           </div>
         `);
       }
 
       if (quizList.length) {
-        const daRivedere = quizList.filter(q => typeof getQuizStatusInfo === "function" ? getQuizStatusInfo(q).needsReview : false).length;
+        const daRivedere = quizList.filter(q => getQuizStatusInfo(q).needsReview).length;
         cards.push(`
           <div class="folder-card" data-open-root="quiz">
-            <div>
-              <strong style="font-size:15.5px;">📁 Quiz</strong>
-              <div class="option-meta">${quizList.length} ${quizList.length === 1 ? "quiz salvato" : "quiz salvati"}${daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutto controllato"}</div>
-            </div>
-            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"} • Apri →</span>
+            <strong style="font-size:15.5px;">📁 Quiz</strong>
+            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere} / ` : ""}${quizList.length}</span>
           </div>
         `);
       }
@@ -2172,7 +2077,7 @@
       container.querySelectorAll("[data-open-root]").forEach(el => {
         el.addEventListener("click", () => {
           if (el.dataset.openRoot === "concorsi") {
-            if (typeof renderSavedFolders === "function") renderSavedFolders();
+            renderSavedFolders();
             showAgendaView("saved-folders");
           } else {
             renderQuizFolders();
@@ -2202,11 +2107,8 @@
 
       container.innerHTML = [...map.entries()].map(([folder, items]) => `
         <div class="folder-card" data-open-saved-folder="${escapeHtml(folder)}">
-          <div>
-            <strong style="font-size:15px;">📁 ${escapeHtml(folder)}</strong>
-            <div class="option-meta">${items.length} ${items.length === 1 ? "concorso salvato" : "concorsi salvati"}</div>
-          </div>
-          <span class="badge ok">Apri →</span>
+          <strong style="font-size:15px;">📁 ${escapeHtml(folder)}</strong>
+          <span class="badge ok">${items.length}</span>
         </div>
       `).join("");
 
@@ -2238,17 +2140,17 @@
           <div class="option-card">
             <div class="option-top">
               <div>
-                <strong style="font-size:14.5px;">🏛️ ${escapeHtml(c.profilo || "Concorso salvato")}</strong>
+                <strong style="font-size:14.5px;">🏛️ ${escapeHtml(c.profilo || "Concorso")}</strong>
                 <div class="option-meta">${escapeHtml(c.ente || "")}</div>
               </div>
-              <span class="badge ${expired ? "warn" : "ok"}">${expired ? "Scaduto / Esiti" : escapeHtml(c.stato || "Aperto")}</span>
+              <span class="badge ${expired ? "warn" : "ok"}">${expired ? "Scaduto" : escapeHtml(c.stato || "Aperto")}</span>
             </div>
-            <div class="option-meta">📅 ${escapeHtml(c.scadenza || "Verifica su bando")} • 📍 ${escapeHtml(c.luogo_sede || "Sede su bando")}</div>
+            <div class="option-meta">📅 ${escapeHtml(c.scadenza || "Su bando")} • 📍 ${escapeHtml(c.luogo_sede || "Su bando")}</div>
             <div class="btn-row" style="margin-top:4px;">
-              <button type="button" class="chip-btn primary" data-open-saved="${escapeHtml(entry.id)}">👁️ Apri scheda</button>
-              <button type="button" class="chip-btn" data-copy-saved="${escapeHtml(entry.id)}">📋 Copia</button>
-              <button type="button" class="chip-btn wa" data-wa-saved="${escapeHtml(entry.id)}">💬 WhatsApp</button>
-              <button type="button" class="chip-btn danger" data-del-saved="${escapeHtml(entry.id)}">🗑️</button>
+              <button type="button" class="chip-btn primary" data-open-saved="${escapeHtml(entry.id)}" aria-label="Apri">👁️</button>
+              <button type="button" class="chip-btn" data-copy-saved="${escapeHtml(entry.id)}" aria-label="Copia">📋</button>
+              <button type="button" class="chip-btn wa" data-wa-saved="${escapeHtml(entry.id)}" aria-label="WhatsApp">💬</button>
+              <button type="button" class="chip-btn danger" data-del-saved="${escapeHtml(entry.id)}" aria-label="Elimina">🗑️</button>
             </div>
           </div>
         `;
@@ -2277,10 +2179,10 @@
       document.getElementById("saved-det-ente").textContent = `${c.ente || "Ente non indicato"}${c.posti ? ` • Posti: ${c.posti}` : ""}`;
 
       const stBadge = document.getElementById("saved-det-stato");
-      stBadge.textContent = expired ? "Scaduto / Esiti" : (c.stato || "Aperto");
+      stBadge.textContent = expired ? "Scaduto" : (c.stato || "Aperto");
       stBadge.className = `badge ${expired ? "warn" : "ok"}`;
 
-      document.getElementById("btn-toggle-saved-bucket").textContent = expired ? "🟢 Segna Aperto" : "🔴 Segna Scaduto";
+      document.getElementById("btn-toggle-saved-bucket").textContent = expired ? "🟢 Aperto" : "🔴 Scaduto";
       document.getElementById("saved-det-info").innerHTML = `
         <strong>📅 Scadenza:</strong> ${escapeHtml(c.scadenza || "Verifica su bando")}<br />
         <strong>📍 Sede/Area:</strong> ${escapeHtml(c.luogo_sede || "Verifica su bando")}<br />
@@ -2291,21 +2193,18 @@
       const verifyBox = document.getElementById("saved-det-verify");
       verifyBox.className = "verify-box" + (expired ? " highlight" : "");
       verifyBox.innerHTML = `
-        <strong>${expired ? "🔎 Verifica Graduatoria & Esiti:" : "📋 Come verificare esiti / graduatorie:"}</strong><br />
+        <strong>${expired ? "🔎 Graduatoria & Esiti:" : "📋 Verifica esiti:"}</strong><br />
         ${escapeHtml(c.come_verificare_risultati || "Controlla il portale inPA o Amministrazione Trasparente dell'ente.")}
       `;
 
       const inpaUrl = getConcorsoInpaUrl(c);
-      const hasDirectInpa = Boolean(safeUrl(c.link_inpa) && /inpa\.gov\.it/i.test(c.link_inpa));
       const extraOfficial = safeUrl(c.link_ufficiale || c.url || c.sito_ufficiale);
       const gradUrl = getConcorsoOfficialUrl(c, true);
 
       document.getElementById("saved-det-links").innerHTML = `
-        <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">
-          🏛️ ${hasDirectInpa ? "Apri concorso su inPA" : "Cerca questo bando su inPA"}
-        </a>
-        ${expired ? `<a class="chip-btn" href="${escapeHtml(gradUrl)}" target="_blank" rel="noopener noreferrer">🔎 Cerca Graduatoria</a>` : ""}
-        ${extraOfficial ? `<a class="chip-btn" href="${escapeHtml(extraOfficial)}" target="_blank" rel="noopener noreferrer">🌐 Sito Ente</a>` : ""}
+        <a class="chip-btn primary" href="${escapeHtml(inpaUrl)}" target="_blank" rel="noopener noreferrer">🏛️ inPA</a>
+        ${expired ? `<a class="chip-btn" href="${escapeHtml(gradUrl)}" target="_blank" rel="noopener noreferrer">🔎 Graduatoria</a>` : ""}
+        ${extraOfficial ? `<a class="chip-btn" href="${escapeHtml(extraOfficial)}" target="_blank" rel="noopener noreferrer">🌐 Ente</a>` : ""}
       `;
 
       document.getElementById("saved-det-notes").value = entry.notes || "";
@@ -2356,7 +2255,7 @@
     });
     document.getElementById("btn-saved-delete").addEventListener("click", () => { if (openedSavedId) deleteSavedConcorso(openedSavedId); });
 
-    // --- QUIZ SALVATI A CARTELLE AUTOMATICHE PER MATERIA + SPUNTE ---
+    // --- QUIZ SALVATI A CARTELLE AUTOMATICHE PER MATERIA ---
     function renderQuizFolders() {
       const container = document.getElementById("quiz-folders-list");
       const all = loadProgress().history;
@@ -2385,26 +2284,18 @@
         const isPerfectFolder = folder === "✅ Perfetti 100%";
         const daRivedere = items.filter(q => getQuizStatusInfo(q).needsReview).length;
 
-        let metaText = `${items.length} ${items.length === 1 ? "quiz" : "quiz"}`;
         let badgeHtml = "";
-
         if (isPendingFolder) {
-          metaText += " • Da completare o riprendere";
-          badgeHtml = `<span class="badge warn">⏳ ${items.length}</span>`;
+          badgeHtml = `<span class="badge warn">${items.length}</span>`;
         } else if (isPerfectFolder) {
-          metaText += " • Completati al 100%";
-          badgeHtml = `<span class="badge ok">✅ 100%</span>`;
+          badgeHtml = `<span class="badge ok">${items.length}</span>`;
         } else {
-          metaText += daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutti controllati";
-          badgeHtml = `<span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"}</span>`;
+          badgeHtml = `<span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere} / ` : ""}${items.length}</span>`;
         }
 
         return `
           <div class="folder-card" data-open-quiz-folder="${escapeHtml(folder)}">
-            <div>
-              <strong style="font-size:15px;">${isPendingFolder || isPerfectFolder ? "" : "📁 "}${escapeHtml(folder)}</strong>
-              <div class="option-meta">${metaText}</div>
-            </div>
+            <strong style="font-size:15px;">${isPendingFolder || isPerfectFolder ? "" : "📁 "}${escapeHtml(folder)}</strong>
             ${badgeHtml}
           </div>
         `;
@@ -2420,7 +2311,7 @@
     }
 
     function renderQuizFolderItems(folder) {
-      document.getElementById("quiz-folder-name").textContent = `📁 ${folder}`;
+      document.getElementById("quiz-folder-name").textContent = folder;
       const list = loadProgress().history
         .filter(q => getQuizSubjectFolder(q) === folder)
         .sort((a, b) => new Date(b.correctedAt || b.savedAt || 0).getTime() - new Date(a.correctedAt || a.savedAt || 0).getTime());
@@ -2438,8 +2329,8 @@
         const st = getQuizStatusInfo(rec);
         const isPending = rec.status === "pending";
         const scoreLine = isPending
-          ? `Liv. ${rec.levelId} ${escapeHtml(rec.levelName)} • Salvato il ${escapeHtml(formatDateTime(rec.savedAt))}`
-          : `Punteggio: ${rec.score}/${rec.total} (${rec.pct}%) • Liv. ${rec.levelId} ${escapeHtml(rec.levelName)} • ${escapeHtml(formatDateTime(rec.correctedAt))}`;
+          ? `Liv. ${rec.levelId} • ${escapeHtml(formatDateTime(rec.savedAt))}`
+          : `${rec.score}/${rec.total} (${rec.pct}%) • Liv. ${rec.levelId} • ${escapeHtml(formatDateTime(rec.correctedAt))}`;
 
         return `
           <div class="option-card ${isPending ? "pending" : ""}">
@@ -2452,12 +2343,12 @@
             </div>
             <div class="btn-row" style="margin-top:4px;">
               ${isPending
-                ? `<button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(rec.id)}">▶ Riprendi</button>`
-                : `<button type="button" class="chip-btn primary" data-open-review="${escapeHtml(rec.id)}">👁️ Apri & Errori</button>
-                   <button type="button" class="chip-btn" data-copy-quiz="${escapeHtml(rec.id)}">📋 Copia</button>
-                   <button type="button" class="chip-btn wa" data-wa-quiz="${escapeHtml(rec.id)}">💬 WhatsApp</button>`
+                ? `<button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(rec.id)}" aria-label="Riprendi">▶</button>`
+                : `<button type="button" class="chip-btn primary" data-open-review="${escapeHtml(rec.id)}" aria-label="Apri">👁️</button>
+                   <button type="button" class="chip-btn" data-copy-quiz="${escapeHtml(rec.id)}" aria-label="Copia">📋</button>
+                   <button type="button" class="chip-btn wa" data-wa-quiz="${escapeHtml(rec.id)}" aria-label="WhatsApp">💬</button>`
               }
-              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(rec.id)}">🗑️</button>
+              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(rec.id)}" aria-label="Elimina">🗑️</button>
             </div>
           </div>
         `;
@@ -2499,11 +2390,11 @@
 
       const revBtn = document.getElementById("btn-toggle-quiz-reviewed");
       if (rec.pct >= 100) {
-        revBtn.textContent = "✅ Perfetto 100%";
+        revBtn.textContent = "✅ 100%";
         revBtn.disabled = true;
       } else {
         revBtn.disabled = false;
-        revBtn.textContent = rec.reviewed ? "☑️ Controllato (annulla)" : "☑️ Segna controllato";
+        revBtn.textContent = rec.reviewed ? "☑️ Controllato" : "☑️ Segna ok";
       }
 
       document.getElementById("review-sub").textContent = `Livello ${rec.levelId} • ${rec.levelName}${rec.materia ? ` • ${rec.materia}` : ""}`;
@@ -2513,14 +2404,14 @@
       const wrongIdx = (rec.items || []).map((it, idx) => (!it.isOk ? idx : -1)).filter(x => x >= 0);
       if (rec.quizData && Array.isArray(rec.quizData.domande)) {
         retryBar.innerHTML = `
-          ${wrongIdx.length ? `<button type="button" class="chip-btn primary" id="btn-hist-retry-wrong">🔁 Riprova errori (${wrongIdx.length}) — 0 token</button>` : ""}
-          <button type="button" class="chip-btn" id="btn-hist-retry-all">🔄 Rifai quiz (0 token)</button>
+          ${wrongIdx.length ? `<button type="button" class="chip-btn primary" id="btn-hist-retry-wrong">🔁 Errori (${wrongIdx.length})</button>` : ""}
+          <button type="button" class="chip-btn" id="btn-hist-retry-all">🔄 Rifai</button>
         `;
         document.getElementById("btn-hist-retry-wrong")?.addEventListener("click", () => {
-          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, wrongIdx);
+          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, wrongIdx, rec.id);
         });
         document.getElementById("btn-hist-retry-all")?.addEventListener("click", () => {
-          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, null);
+          closeModal("agenda-modal"); launchPracticeRetry(rec.quizData, null, rec.id);
         });
       } else {
         retryBar.innerHTML = "";
@@ -2529,11 +2420,11 @@
       document.getElementById("review-body").innerHTML = (rec.items || []).map(it => `
         <div class="quiz-q-card">
           <div class="option-top">
-            <strong>Domanda ${it.num}: ${escapeHtml(it.domanda)}</strong>
-            <span class="badge ${it.isOk ? "ok" : "danger"}">${it.isOk ? "Corretta" : "Errata"}</span>
+            <strong>${it.num}. ${escapeHtml(it.domanda)}</strong>
+            <span class="badge ${it.isOk ? "ok" : "danger"}">${it.isOk ? "✅" : "❌"}</span>
           </div>
-          <div class="option-meta">Tua risposta: <strong>${escapeHtml(it.chosen)}</strong> • Corretta: <strong>${escapeHtml(it.right)}</strong></div>
-          ${it.spiegazione ? `<div class="verify-box"><strong>Spiegazione:</strong> ${escapeHtml(it.spiegazione)}</div>` : ""}
+          <div class="option-meta">Tua: <strong>${escapeHtml(it.chosen)}</strong> • Corretta: <strong>${escapeHtml(it.right)}</strong></div>
+          ${it.spiegazione ? `<div class="verify-box">${escapeHtml(it.spiegazione)}</div>` : ""}
         </div>
       `).join("");
 
@@ -2567,7 +2458,7 @@
       target.reviewed = !target.reviewed;
       saveProgress(prog, true);
       openQuizReviewDetail(target.id);
-      showToast(target.reviewed ? "☑️ Quiz segnato come controllato!" : "⚠️ Quiz riportato tra quelli da rivedere");
+      showToast(target.reviewed ? "☑️ Quiz controllato!" : "⚠️ Riportato tra quelli da rivedere");
     });
     document.getElementById("btn-review-copy").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) copyText(buildQuizShareText(rec)); });
     document.getElementById("btn-review-wa").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) openWhatsApp(buildQuizShareText(rec)); });
@@ -2577,6 +2468,7 @@
       showAgendaView("root");
       openModal("agenda-modal");
     });
+
     // Gancio tutorial.js
     window.CiavIAConcorsiTour = {
       goToTab: (name) => {
