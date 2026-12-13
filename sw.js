@@ -1,4 +1,4 @@
-const CACHE_NAME = "ciavia-shell-v5";
+const CACHE_NAME = "ciavia-shell-v6";
 
 const CORE_ASSETS = [
   "./",
