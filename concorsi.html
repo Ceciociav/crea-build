@@ -1703,7 +1703,7 @@
         </div>
       `;
 
-      function chiudiEPulisciQuiz() {
+      function tornaAlGeneratoreConAvviso(msg) {
         stopExamTimer();
         currentQuiz = null;
         currentQuizRecordId = null;
@@ -1714,6 +1714,17 @@
         if (arena) arena.innerHTML = "";
         renderLevelsUI();
         showQuizView("setup");
+        if (msg) {
+          setStatus("status-quiz", msg, false);
+          clearTimeout(window.__ciaviaQuizSetupNoticeTimer);
+          window.__ciaviaQuizSetupNoticeTimer = setTimeout(() => {
+            setStatus("status-quiz", "");
+          }, 4000);
+        }
+      }
+
+      function chiudiEPulisciQuiz() {
+        tornaAlGeneratoreConAvviso("");
         closeModal("quiz-modal");
       }
 
@@ -1811,7 +1822,6 @@
           }
         }
 
-        // Aggiorna record in AGENDA: se stavamo correggendo gli errori di un quiz esistente, aggiorniamo quello!
         const targetId = currentQuizRecordId;
         const existingIdx = targetId ? prog.history.findIndex(h => h.id === targetId) : -1;
         const prevRecord = existingIdx >= 0 ? prog.history[existingIdx] : null;
@@ -1825,7 +1835,7 @@
 
         if (prevRecord && currentQuizIsErrorFix && Array.isArray(prevRecord.items) && prevRecord.items.length) {
           let fixPtr = 0;
-          mergedItems = prevRecord.items.map((origIt, idx) => {
+          mergedItems = prevRecord.items.map((origIt) => {
             if (!origIt.isOk && fixPtr < reviewItems.length) {
               const fixed = reviewItems[fixPtr++];
               return {
@@ -1869,18 +1879,18 @@
         }
         prog.history = prog.history.slice(0, 100);
         saveProgress(prog, true);
-        renderLevelsUI();
 
         const completedFull = mergedScore === mergedTotal && mergedTotal > 0;
 
-        // Se tutto è al 100%, chiude in automatico la finestra e pulisce tornando alla pagina precedente
         if (completedFull) {
-          showToast(`✅ Quiz completato al 100%!${extraNote ? " • Livello/Stella aggiornati" : ""}`);
-          setTimeout(() => {
-            chiudiEPulisciQuiz();
-          }, 450);
+          const noticeText = prog.stars > 0 && lvlId === 5 && countsForLevel
+            ? `✅ 100% consegnato! +1 ⭐ Stella e percorso aggiornato.`
+            : `✅ 100% consegnato! Percorso livelli aggiornato.`;
+          tornaAlGeneratoreConAvviso(noticeText);
           return;
         }
+
+        renderLevelsUI();
 
         const liveActions = document.getElementById("quiz-live-actions");
         if (liveActions) liveActions.style.display = "none";
