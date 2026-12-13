@@ -2004,6 +2004,8 @@
       const lvlCfg = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
       const numDomande = isExam ? EXAM_QUESTIONS : (LEVEL_QUESTIONS[lvlCfg.id] || 10);
       const difficolta = isExam ? "Esame Ufficiale Concorso Pubblico" : lvlCfg.apiDifficulty;
+      const seed = Date.now() + Math.floor(Math.random() * 100000);
+      const runNumber = (prog.history || []).filter(h => (h.materia || "").toLowerCase() === materia.toLowerCase()).length + 1;
 
       const btnQuiz = document.getElementById("btn-gen-quiz");
       const btnExam = document.getElementById("btn-gen-exam");
@@ -2015,7 +2017,7 @@
         const res = await fetch(`${API_BASE}/concorsi`, {
           method: "POST",
           headers: getHeaders(),
-          body: JSON.stringify({ action: "quiz", materia, difficolta, numDomande })
+          body: JSON.stringify({ action: "quiz", materia, difficolta, numDomande, seed })
         });
         const data = await res.json().catch(() => ({}));
         if (data._quota) syncQuotaFromResponse(data);
@@ -2027,7 +2029,9 @@
             isExam,
             levelId: lvlCfg.id,
             levelName: isExam ? "Esame" : lvlCfg.name,
-            titolo_quiz: isExam ? `Simulazione Esame: ${materia}` : (data.titolo_quiz || `Test: ${materia}`)
+            titolo_quiz: isExam
+              ? `Simulazione Esame #${runNumber}: ${materia}`
+              : (data.titolo_quiz || `Test #${runNumber}: ${materia}`)
           },
           { recordId: null, savedAnswers: {}, isReplay: false }
         );
