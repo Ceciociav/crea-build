@@ -42,13 +42,13 @@
       logoColorEnd: "#2563eb",
       logoDotColor: "#06b6d4",
       logoGlow: 14,
-      logoSize: 44,
+      logoSize: 42,
       iconMenu: "☰",
       iconHome: "🏠",
       iconProfile: "👤",
-      navBtnHeight: 44,
+      navBtnHeight: 42,
       navBtnRadius: 999,
-      navFontSize: 13.5,
+      navFontSize: 13,
       navAccentColor: "#3b82f6",
       navGlow: 10,
       bannerGradStart: "#1e3a8a",
@@ -256,7 +256,7 @@
   }
 
   function buildArcLogoSvg(u) {
-    const sz = Number(u.logoSize || 44);
+    const sz = Number(u.logoSize || 42);
     const glow = Number(u.logoGlow || 0);
     const start = u.logoColorStart || "#ffffff";
     const end = u.logoColorEnd || "#2563eb";
@@ -279,10 +279,11 @@
   function applyUiTheme() {
     const u = currentAppConfig.ui_theme || DEFAULT_APP_CONFIG.ui_theme;
     const root = document.documentElement;
+    const brandName = (u.brandName || "Ciav").trim();
 
-    root.style.setProperty("--cv-nav-h", `${Number(u.navBtnHeight || 44)}px`);
+    root.style.setProperty("--cv-nav-h", `${Number(u.navBtnHeight || 42)}px`);
     root.style.setProperty("--cv-nav-r", `${Number(u.navBtnRadius ?? 999)}px`);
-    root.style.setProperty("--cv-nav-fs", `${Number(u.navFontSize || 13.5)}px`);
+    root.style.setProperty("--cv-nav-fs", `${Number(u.navFontSize || 13)}px`);
     root.style.setProperty("--cv-nav-accent", u.navAccentColor || "#3b82f6");
     root.style.setProperty("--cv-nav-glow", `${Number(u.navGlow ?? 10)}px`);
     root.style.setProperty("--cv-ban-start", u.bannerGradStart || "#1e3a8a");
@@ -291,7 +292,6 @@
     root.style.setProperty("--cv-ban-r", `${Number(u.bannerRadius ?? 20)}px`);
     root.style.setProperty("--cv-ban-glow", `${Number(u.bannerGlow ?? 12)}px`);
 
-    // Tema predefinito (Dark Mode se l'utente non ha già scelto)
     if (document.body) {
       let savedTheme = localStorage.getItem(KEYS.theme);
       if (!savedTheme) {
@@ -306,7 +306,7 @@
       if (themeTip) themeTip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
     }
 
-    // Sostituisce logo con SVG Arco C + Punto centrale
+    // Logo ad arco con micro-scritta del brand subito sotto
     document.querySelectorAll(".brand-logo").forEach(img => {
       let wrap = img.previousElementSibling;
       if (!wrap || !wrap.classList.contains("ciavia-arc-logo")) {
@@ -315,15 +315,18 @@
         img.insertAdjacentElement("beforebegin", wrap);
         img.style.display = "none";
       }
-      wrap.innerHTML = buildArcLogoSvg(u);
+      wrap.innerHTML = `
+        ${buildArcLogoSvg(u)}
+        <span class="ciavia-brand-micro">${brandName}</span>
+      `;
     });
 
-    // Aggiorna titolo brand e rimuove "IA" se impostato
+    // Nasconde il titolo grande "Ciav" quando è già sotto il logo, lasciando solo eventuale titolo pagina specifica
     const brandH1 = document.querySelector(".brand-text h1, .brand-inline h1");
     if (brandH1) {
       const txt = brandH1.textContent.trim();
       if (/^ciav(ia)?$/i.test(txt)) {
-        brandH1.textContent = u.brandName || "Ciav";
+        brandH1.style.display = "none";
       } else if (u.hideIaLabel) {
         brandH1.textContent = stripIaWord(txt);
       }
@@ -334,8 +337,8 @@
       if (tagline && /\bIA\b/.test(tagline.textContent)) {
         tagline.textContent = stripIaWord(tagline.textContent);
       }
-      if (/\bCiavIA\b/.test(document.title) && u.brandName) {
-        document.title = document.title.replace(/\bCiavIA\b/g, u.brandName);
+      if (/\bCiavIA\b/.test(document.title) && brandName) {
+        document.title = document.title.replace(/\bCiavIA\b/g, brandName);
       }
     }
 
@@ -346,6 +349,7 @@
     if (homeIconEl) homeIconEl.textContent = u.iconHome || "🏠";
     const profIconEl = document.getElementById("ciavia-nav-icon-profile");
     if (profIconEl) profIconEl.textContent = u.iconProfile || "👤";
+
     const FONT_MAP = {
       system: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       sans: '"Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
@@ -621,6 +625,13 @@
     document.querySelectorAll("[data-profile-label]").forEach(el => {
       el.textContent = user ? user.nickname : "Accedi";
     });
+
+    const loginPill = document.querySelector(".ciavia-login-pill");
+    if (loginPill) {
+      loginPill.dataset.loggedIn = user ? "1" : "0";
+      loginPill.title = user ? `${user.nickname} (tocca per vedere / aprire profilo)` : "Accedi o Registrati";
+      if (!user) loginPill.classList.remove("is-armed");
+    }
 
     syncSupporterButtons(q);
     applyUiTheme();
@@ -1408,7 +1419,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let cloudReady = false;
   let isApplyingRemote = false;
   let pushTimer = null;
-  let currentCloudState = "hidden"; // "hidden" | "synced" | "syncing" | "offline"
+  let currentCloudState = "hidden";
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
 
@@ -1829,7 +1840,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 })();
 
-// --- BARRA NAVIGAZIONE UNIFICATA (MENU SX + ASSISTENZA & CLOUD / HOME CENTRO / PROFILO DX) ---
+// --- BARRA NAVIGAZIONE UNIFICATA (SOLO ICONE + DOPPIO TAP PROFILO + STILE UNIFORME) ---
 (function injectCleanNavBar() {
   if (window.__ciaviaCleanNavInstalled) return;
   window.__ciaviaCleanNavInstalled = true;
@@ -1844,12 +1855,35 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-moved-to-menu {
         display: none !important;
       }
+      /* LOGO CON MICRO-SCRITTA SOTTO */
+      .ciavia-arc-logo {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+      .ciavia-brand-micro {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #cbd5e1;
+        line-height: 1;
+        opacity: 0.85;
+      }
+      /* NASCONDE DESCRIZIONI SUPERFLUE NELLE MACRO-CARD */
+      .tile-body p,
+      .picker-desc {
+        display: none !important;
+      }
       /* TESTATA BANNER ORIZZONTALE MINIMAL */
       .top-bar {
         background: linear-gradient(135deg, var(--cv-ban-start, #1e3a8a), var(--cv-ban-end, #0f172a)) !important;
         border: 1px solid var(--cv-ban-border, #3b82f6) !important;
         border-radius: var(--cv-ban-r, 20px) !important;
-        padding: 15px 18px !important;
+        padding: 13px 16px !important;
         box-shadow: 0 6px 22px rgba(2, 6, 23, 0.25), 0 0 var(--cv-ban-glow, 12px) rgba(59, 130, 246, 0.22) !important;
         color: #f1f5f9 !important;
       }
@@ -1896,14 +1930,16 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         max-width: 100%;
         min-width: 0;
       }
+      /* TASTI SOLO ICONA CON ESPANSIONE AL CLICK */
       .tool-btn.ciavia-nav-pill {
-        width: auto !important;
-        height: var(--cv-nav-h, 44px) !important;
-        min-height: var(--cv-nav-h, 44px) !important;
-        padding: 0 16px !important;
+        width: var(--cv-nav-h, 42px) !important;
+        min-width: var(--cv-nav-h, 42px) !important;
+        height: var(--cv-nav-h, 42px) !important;
+        min-height: var(--cv-nav-h, 42px) !important;
+        padding: 0 !important;
         border-radius: var(--cv-nav-r, 999px) !important;
-        gap: 7px !important;
-        font-size: var(--cv-nav-fs, 13.5px) !important;
+        gap: 0 !important;
+        font-size: 17px !important;
         font-weight: 700 !important;
         white-space: nowrap !important;
         display: inline-flex !important;
@@ -1915,7 +1951,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         box-shadow: 0 2px 10px rgba(2, 6, 23, 0.25) !important;
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
-        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+        transition: all 0.18s ease !important;
       }
       .tool-btn.ciavia-nav-pill:hover,
       .tool-btn.ciavia-nav-pill:focus-visible {
@@ -1930,16 +1966,65 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         color: #ffffff !important;
         box-shadow: 0 0 var(--cv-nav-glow, 10px) rgba(59, 130, 246, 0.38) !important;
       }
-      .tool-btn.ciavia-tester-btn {
-        width: var(--cv-nav-h, 44px) !important;
-        height: var(--cv-nav-h, 44px) !important;
-        min-height: var(--cv-nav-h, 44px) !important;
-        padding: 0 !important;
-        border-radius: var(--cv-nav-r, 999px) !important;
-        border-color: #10b981 !important;
-        background: rgba(16, 185, 129, 0.2) !important;
-        color: #6ee7b7 !important;
-        font-size: 16px !important;
+      /* PROFILO: SOLO ICONA A RIPOSO, RIVELA NICKNAME AL 1° CLICK */
+      .tool-btn.ciavia-login-pill [data-profile-label] {
+        display: inline-block !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: var(--cv-nav-fs, 13px) !important;
+        transition: max-width 0.2s ease, opacity 0.18s ease !important;
+      }
+      .tool-btn.ciavia-login-pill.is-armed {
+        width: auto !important;
+        max-width: 158px !important;
+        padding: 0 13px !important;
+        gap: 7px !important;
+        border-color: var(--cv-nav-accent, #3b82f6) !important;
+        background: rgba(59, 130, 246, 0.26) !important;
+      }
+      .tool-btn.ciavia-login-pill.is-armed [data-profile-label] {
+        max-width: 96px !important;
+        opacity: 1 !important;
+      }
+      /* CLASSE UNIVERSALE PER TASTI A DOPPIO TAP IN TUTTA LA SUITE */
+      .ciavia-arm-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        height: 40px;
+        min-width: 40px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border, #334155);
+        background: var(--surface-subtle, #0f172a);
+        color: var(--text, #f1f5f9);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: all 0.18s ease;
+      }
+      .ciavia-arm-btn .arm-label {
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 0.2s ease, opacity 0.18s ease;
+      }
+      .ciavia-arm-btn.is-armed {
+        gap: 7px;
+        padding: 0 14px;
+        border-color: var(--primary, #3b82f6);
+        background: var(--primary-soft, rgba(59, 130, 246, 0.18));
+      }
+      .ciavia-arm-btn.is-armed .arm-label {
+        max-width: 140px;
+        opacity: 1;
       }
       .ciavia-star-pill {
         display: inline-flex;
@@ -1964,18 +2049,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         gap: 8px;
         flex-wrap: wrap;
         margin-top: 8px;
-      }
-      .tool-btn.ciavia-login-pill {
-        max-width: 156px !important;
-        overflow: hidden !important;
-      }
-      .tool-btn.ciavia-login-pill [data-profile-label] {
-        display: inline-block !important;
-        max-width: 98px !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        white-space: nowrap !important;
-        vertical-align: middle;
       }
       .ciavia-nav-pill + .tool-tooltip {
         display: none !important;
@@ -2043,21 +2116,67 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       @media (max-width: 680px) {
         .top-bar {
-          padding: 13px 13px !important;
+          padding: 12px 13px !important;
         }
-        .tool-btn.ciavia-nav-pill {
-          padding: 0 13px !important;
+        .tool-btn.ciavia-login-pill.is-armed {
+          max-width: 136px !important;
         }
-        .tool-btn.ciavia-login-pill {
-          max-width: 124px !important;
-        }
-        .tool-btn.ciavia-login-pill [data-profile-label] {
-          max-width: 72px !important;
+        .tool-btn.ciavia-login-pill.is-armed [data-profile-label] {
+          max-width: 78px !important;
         }
       }
     `;
     document.head.appendChild(st);
   }
+
+  // Helper universale per tasti a doppio tap (1° tap rivela etichetta, 2° tap esegue)
+  const globalArmTimers = new WeakMap();
+  function bindGlobalArmButton(btn, onConfirm) {
+    if (!btn || btn.dataset.ciaviaArmBound === "1") return;
+    btn.dataset.ciaviaArmBound = "1";
+    btn.addEventListener("click", (e) => {
+      if (!btn.classList.contains("is-armed")) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll(".ciavia-arm-btn.is-armed, .ciavia-login-pill.is-armed").forEach(el => {
+          if (el !== btn) el.classList.remove("is-armed");
+        });
+        btn.classList.add("is-armed");
+        clearTimeout(globalArmTimers.get(btn));
+        globalArmTimers.set(btn, setTimeout(() => btn.classList.remove("is-armed"), 4000));
+        return;
+      }
+      clearTimeout(globalArmTimers.get(btn));
+      btn.classList.remove("is-armed");
+      if (typeof onConfirm === "function") {
+        e.preventDefault();
+        onConfirm(e);
+      }
+    });
+  }
+
+  window.CiavIAUi = {
+    bindArmButton: bindGlobalArmButton,
+    scanArmButtons(root = document) {
+      root.querySelectorAll("[data-arm-label]").forEach(btn => {
+        if (!btn.querySelector(".arm-label")) {
+          const icon = btn.innerHTML;
+          const lbl = btn.getAttribute("data-arm-label") || "";
+          btn.classList.add("ciavia-arm-btn");
+          btn.innerHTML = `<span>${icon}</span><span class="arm-label">${lbl}</span>`;
+        }
+        bindGlobalArmButton(btn);
+      });
+    }
+  };
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".ciavia-arm-btn") && !e.target.closest(".ciavia-login-pill")) {
+      document.querySelectorAll(".ciavia-arm-btn.is-armed, .ciavia-login-pill.is-armed").forEach(el => {
+        el.classList.remove("is-armed");
+      });
+    }
+  });
 
   function hideStandaloneAssistenzaLinks() {
     if (pageFile === "assistenza.html") return;
@@ -2072,6 +2191,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   function setupCleanNav() {
     hideStandaloneAssistenzaLinks();
+    window.CiavIAUi.scanArmButtons();
 
     const toolbar = document.querySelector(".utility-toolbar");
     if (!toolbar || toolbar.dataset.cleanNavReady === "1") return;
@@ -2089,7 +2209,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const installWrap = toolbar.querySelector("#install-action-wrap");
     const installBtn = toolbar.querySelector("#btn-install-app");
 
-    // 1. Tasto Home centrale
+    // 1. Tasto Home centrale (SOLO ICONA)
     if (!homeLink) {
       homeLink = document.createElement("a");
       homeLink.href = "index.html";
@@ -2098,21 +2218,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       homeLink.innerHTML = `<span id="ciavia-nav-icon-home">${uTheme.iconHome || "🏠"}</span>`;
     } else {
       const firstSpan = homeLink.querySelector("span");
-      if (firstSpan) {
-        firstSpan.id = "ciavia-nav-icon-home";
-        firstSpan.textContent = uTheme.iconHome || "🏠";
-      }
+      homeLink.innerHTML = `<span id="ciavia-nav-icon-home">${(firstSpan && firstSpan.textContent.trim()) || uTheme.iconHome || "🏠"}</span>`;
     }
     homeLink.classList.add("ciavia-nav-pill");
     if (isHomePage) homeLink.classList.add("is-active-home");
-    if (!homeLink.querySelector(".ciavia-nav-label")) {
-      const lbl = document.createElement("span");
-      lbl.className = "ciavia-nav-label";
-      lbl.textContent = "Home";
-      homeLink.appendChild(lbl);
-    }
 
-    // 2. Tasto Profilo / Login a destra
+    // 2. Tasto Profilo / Login a destra (SOLO ICONA; SE LOGGATO AL 1° CLICK MOSTRA NICKNAME)
     if (loginLink) {
       loginLink.classList.add("ciavia-nav-pill", "ciavia-login-pill");
       const firstSpan = loginLink.querySelector("span");
@@ -2120,15 +2231,37 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         firstSpan.id = "ciavia-nav-icon-profile";
         firstSpan.textContent = uTheme.iconProfile || "👤";
       }
-      const profLbl = loginLink.querySelector("[data-profile-label]");
-      if (profLbl) {
-        profLbl.style.display = "inline-block";
-      } else {
-        const lbl = document.createElement("span");
-        lbl.setAttribute("data-profile-label", "");
-        lbl.textContent = "Accedi";
-        loginLink.appendChild(lbl);
+      let profLbl = loginLink.querySelector("[data-profile-label]");
+      if (!profLbl) {
+        profLbl = document.createElement("span");
+        profLbl.setAttribute("data-profile-label", "");
+        profLbl.textContent = "Accedi";
+        loginLink.appendChild(profLbl);
       }
+
+      const curUser = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
+      if (curUser) {
+        profLbl.textContent = curUser.nickname || "Profilo";
+        loginLink.dataset.loggedIn = "1";
+      }
+
+      let loginArmTimer = null;
+      loginLink.addEventListener("click", (e) => {
+        const u = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
+        if (!u) return; // Ospite: apre subito login.html
+
+        if (!loginLink.classList.contains("is-armed")) {
+          e.preventDefault();
+          e.stopPropagation();
+          profLbl.textContent = u.nickname || "Profilo";
+          loginLink.classList.add("is-armed");
+          clearTimeout(loginArmTimer);
+          loginArmTimer = setTimeout(() => loginLink.classList.remove("is-armed"), 4000);
+        } else {
+          clearTimeout(loginArmTimer);
+          loginLink.classList.remove("is-armed");
+        }
+      });
     }
 
     // 3. Nascondi tasti secondari dalla barra principale
@@ -2163,7 +2296,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
     }
 
-    // 5. Colonna SINISTRA: ☰ Menu unico
+    // 5. Colonna SINISTRA: ☰ Menu unico (SOLO ICONA)
     const leftSlot = document.createElement("div");
     leftSlot.className = "ciavia-nav-left";
 
@@ -2173,9 +2306,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const menuBtn = document.createElement("button");
     menuBtn.type = "button";
     menuBtn.className = "tool-btn ciavia-nav-pill";
+    menuBtn.setAttribute("aria-label", "Menu");
     menuBtn.setAttribute("aria-haspopup", "true");
     menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.innerHTML = `<span id="ciavia-nav-icon-menu">${uTheme.iconMenu || "☰"}</span><span>Menu</span>`;
+    menuBtn.innerHTML = `<span id="ciavia-nav-icon-menu">${uTheme.iconMenu || "☰"}</span>`;
 
     const dropdown = document.createElement("div");
     dropdown.className = "ciavia-menu-dropdown";
@@ -2233,7 +2367,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         });
         dropdown.appendChild(item);
       }
-      // Area Beta Tester dentro il menu (solo se abilitato)
+
       const curUser = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
       if (curUser && curUser.is_tester === true && pageFile !== "tester.html") {
         const testerItem = document.createElement("a");
@@ -2243,7 +2377,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         testerItem.innerHTML = "<span>🧪</span><span>Area Beta Tester</span>";
         dropdown.appendChild(testerItem);
       }
-      // Assistenza centralizzata nel menu
+
       if (pageFile !== "assistenza.html") {
         const helpLink = document.createElement("a");
         helpLink.href = "assistenza.html";
@@ -2314,7 +2448,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       });
       dropdown.appendChild(supportItem);
 
-      // Stato Cloud centralizzato nel menu
       const cloudInfo = window.__ciaviaCloudState || {
         label: "Cloud: solo utenti registrati",
         toastMsg: "🔒 Accedi per sincronizzare i dati nel Cloud"
@@ -2360,8 +2493,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     menuWrap.append(menuBtn, dropdown);
     leftSlot.appendChild(menuWrap);
-
-    
 
     // 6. Colonna CENTRALE: Home
     const centerSlot = document.createElement("div");
