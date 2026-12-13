@@ -3,15 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuto in CiavIA</title>
+  <title>Benvenuto — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CiavIA" />
-  <meta name="theme-color" content="#3b5bfd" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --amber-bg: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --hero-grad: linear-gradient(135deg, rgba(30, 58, 138, 0.36), rgba(15, 23, 42, 0.96));
+      --hero-border: rgba(59, 130, 246, 0.35);
+      --shadow: 0 14px 38px rgba(2, 6, 23, 0.55);
+    }
+
+    body:not(.dark-theme).light-mode {
       --bg: #f6f8fb;
       --card: #ffffff;
       --border: #e5e9f2;
@@ -24,34 +42,16 @@
       --primary-soft: #eef2ff;
       --amber-bg: #fef3c7;
       --amber-text: #b45309;
-      --hero-grad: linear-gradient(145deg, rgba(59, 91, 253, 0.20) 0%, rgba(14, 165, 233, 0.12) 52%, rgba(255, 255, 255, 0.96) 100%);
+      --hero-grad: linear-gradient(145deg, rgba(59, 91, 253, 0.18) 0%, rgba(14, 165, 233, 0.10) 55%, rgba(255, 255, 255, 0.98) 100%);
       --hero-border: rgba(59, 91, 253, 0.24);
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    body.dark-theme {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --surface-subtle: #0f172a;
-      --surface-hover: #273549;
-      --primary: #4f6bff;
-      --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.20);
-      --amber-bg: rgba(180, 83, 9, 0.24);
-      --amber-text: #fbbf24;
-      --hero-grad: linear-gradient(145deg, rgba(79, 107, 255, 0.34) 0%, rgba(14, 165, 233, 0.18) 52%, rgba(30, 41, 59, 0.96) 100%);
-      --hero-border: rgba(79, 107, 255, 0.38);
-      --shadow: 0 12px 34px rgba(2, 6, 23, 0.5);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 16px;
+      padding: 18px 14px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -64,22 +64,21 @@
 
     .wrapper {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* FASCIA SUPERIORE SFUMATA AD ALTO CONTRASTO */
     .hero-panel {
       background: var(--hero-grad);
       border: 1px solid var(--hero-border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px 16px 20px;
       display: flex;
       flex-direction: column;
@@ -107,15 +106,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 11px;
-      border-radius: 10px;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -128,24 +127,23 @@
     }
     .pill-btn.install-accent {
       border-color: var(--primary);
-      color: var(--primary);
-      background: var(--card);
+      color: #93c5fd;
+      background: var(--primary-soft);
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
       padding: 0;
       font-size: 15px;
     }
 
     .install-help {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--card);
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text);
       line-height: 1.45;
       text-align: left;
@@ -157,17 +155,21 @@
       display: flex;
     }
 
-    .hero-logo {
-      height: 92px;
-      width: auto;
-      object-fit: contain;
-      margin-top: 2px;
-      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.18));
+    .arc-logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.25);
     }
 
     h1 {
       margin: 0;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.1;
@@ -175,16 +177,16 @@
 
     .tagline {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.4;
-      max-width: 310px;
+      line-height: 1.45;
+      max-width: 320px;
     }
 
     .expired-notice {
       display: none;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--amber-bg);
       color: var(--amber-text);
       font-size: 12.5px;
@@ -192,7 +194,6 @@
       text-align: center;
     }
 
-    /* AZIONI PRINCIPALI */
     .main-actions {
       display: flex;
       flex-direction: column;
@@ -201,26 +202,27 @@
 
     .btn-main {
       width: 100%;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 16px;
-      border-radius: 13px;
+      padding: 13px 18px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
-      transition: 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
       border: 1px solid var(--primary);
-      box-shadow: 0 6px 16px rgba(59, 91, 253, 0.24);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
     }
     .btn-primary:hover {
       background: var(--primary-hover);
@@ -237,7 +239,6 @@
       background: var(--surface-hover);
     }
 
-    /* SCELTA RAPIDA (SI APRE AL CLICK SU "INIZIA GRATIS") */
     .modes-section {
       display: none;
       flex-direction: column;
@@ -261,8 +262,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
       border: 1.5px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
@@ -320,8 +321,8 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      padding: 10px 12px;
-      border-radius: 11px;
+      padding: 11px 13px;
+      border-radius: 14px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       font-size: 12px;
@@ -339,7 +340,7 @@
     }
 
     .privacy-link {
-      color: var(--primary);
+      color: #60a5fa;
       font-weight: 700;
       text-decoration: underline;
     }
@@ -348,14 +349,7 @@
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      padding-top: 4px;
-    }
-
-    @media (max-width: 480px) {
-      body { padding: 14px 12px; }
-      .wrapper { padding: 14px; border-radius: 18px; }
-      .hero-logo { height: 82px; }
-      h1 { font-size: 24px; }
+      padding-top: 2px;
     }
   </style>
 </head>
@@ -369,7 +363,7 @@
         </div>
         <div class="top-right">
           <button class="pill-btn icon-btn" id="btn-theme" type="button" title="Cambia tema" aria-label="Cambia tema">
-            <span id="theme-icon">🌙</span>
+            <span id="theme-icon">☀️</span>
           </button>
         </div>
       </div>
@@ -381,9 +375,20 @@
         </div>
       </div>
 
-      <img class="hero-logo" src="Assets/welcome.webp" alt="Logo CiavIA" />
-      <h1>CiavIA</h1>
-      <p class="tagline">Strumenti IA pratici e gratuiti, senza pubblicità e sempre in Cloud.</p>
+      <div class="arc-logo-box" id="welcome-arc-logo" aria-hidden="true">
+        <svg width="50" height="50" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="welArcGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+          </defs>
+          <path d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#welArcGrad)" stroke-width="13" stroke-linecap="round" />
+          <circle cx="52" cy="50" r="10.5" fill="#06b6d4" />
+        </svg>
+      </div>
+      <h1 id="welcome-title">Ciav</h1>
+      <p class="tagline" id="welcome-tagline">Strumenti pratici e gratuiti, senza pubblicità e sempre in Cloud.</p>
     </section>
 
     <div id="expired-notice" class="expired-notice">
@@ -402,7 +407,7 @@
         <button class="mode-option" id="opt-register" type="button" aria-pressed="false">
           <span class="mode-info">
             <span class="mode-title">🚀 Registrati gratis</span>
-            <span class="mode-sub">10 token IA/giorno + salvataggi Cloud</span>
+            <span class="mode-sub">10 token/giorno + salvataggi Cloud</span>
           </span>
           <span class="radio-dot"></span>
         </button>
@@ -410,7 +415,7 @@
         <button class="mode-option" id="opt-guest" type="button" aria-pressed="false">
           <span class="mode-info">
             <span class="mode-title">👋 Entra come Ospite</span>
-            <span class="mode-sub">3 token IA/giorno, senza registrazione</span>
+            <span class="mode-sub">3 token/giorno, senza registrazione</span>
           </span>
           <span class="radio-dot"></span>
         </button>
@@ -436,7 +441,8 @@
       theme: "creabuild_theme_mode",
       guestId: "creabuild_guest_id",
       guestSession: "ciavia_guest_session_v1",
-      installed: "ciavia_pwa_installed_v1"
+      installed: "ciavia_pwa_installed_v1",
+      appConfig: "ciavia_app_config_cache_v1"
     };
 
     if (localStorage.getItem("creabuild_user_v1") && new URLSearchParams(window.location.search).get("from") !== "assistenza") {
@@ -460,6 +466,41 @@
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    function applyCachedBrand() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(KEYS.appConfig) || "null");
+        const u = cfg && cfg.ui_theme;
+        if (!u) return;
+        const name = u.brandName || "Ciav";
+        document.getElementById("welcome-title").textContent = name;
+        document.title = `Benvenuto — ${name}`;
+        if (u.hideIaLabel !== false) {
+          const tag = document.getElementById("welcome-tagline");
+          if (tag) tag.textContent = tag.textContent.replace(/\s*\bIA\b\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+        }
+        const logoBox = document.getElementById("welcome-arc-logo");
+        if (logoBox) {
+          const glow = Number(u.logoGlow || 14);
+          const dot = u.logoDotColor || "#06b6d4";
+          const start = u.logoColorStart || "#ffffff";
+          const end = u.logoColorEnd || "#2563eb";
+          logoBox.style.boxShadow = glow ? `0 0 ${glow + 8}px ${dot}44` : "none";
+          logoBox.innerHTML = `
+            <svg width="50" height="50" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="welArcGradDyn" x1="15%" y1="15%" x2="85%" y2="85%">
+                  <stop offset="0%" stop-color="${start}" />
+                  <stop offset="100%" stop-color="${end}" />
+                </linearGradient>
+              </defs>
+              <path d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#welArcGradDyn)" stroke-width="13" stroke-linecap="round" />
+              <circle cx="52" cy="50" r="10.5" fill="${dot}" />
+            </svg>
+          `;
+        }
+      } catch {}
     }
 
     function isStandaloneMode() {
@@ -518,13 +559,14 @@
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       installHelpText.innerHTML = isIOS
         ? "<strong>Su iPhone / iPad (Safari):</strong> tocca <strong>Condividi ⬆️</strong> e scegli <strong>Aggiungi alla schermata Home</strong>."
-        : "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong>) e scegli <strong>Installa CiavIA</strong> o <strong>Aggiungi a schermata Home</strong>.";
+        : "<strong>Su PC o Android:</strong> apri il menu del browser (<strong>⋮</strong>) e scegli <strong>Installa</strong> o <strong>Aggiungi a schermata Home</strong>.";
       installHelp.classList.toggle("open");
     });
 
     function applyTheme(mode) {
-      const isDark = mode === "dark";
+      const isDark = mode !== "light";
       document.body.classList.toggle("dark-theme", isDark);
+      document.body.classList.toggle("light-mode", !isDark);
       themeIcon.textContent = isDark ? "☀️" : "🌙";
       localStorage.setItem(KEYS.theme, isDark ? "dark" : "light");
     }
@@ -576,11 +618,10 @@
       }
 
       try { localStorage.setItem("ciavia_privacy_accepted_v2026_12", "1"); } catch {}
-
       ensureGuestId();
 
       if (selectedMode === "register") {
-        window.location.href = "login.html";
+        window.location.href = "login.html?tab=register";
       } else {
         try {
           localStorage.setItem(KEYS.guestSession, "1");
@@ -606,7 +647,8 @@
       openModes();
     }
 
-    applyTheme(localStorage.getItem(KEYS.theme) || "light");
+    applyCachedBrand();
+    applyTheme(localStorage.getItem(KEYS.theme) || "dark");
   </script>
 </body>
 </html>

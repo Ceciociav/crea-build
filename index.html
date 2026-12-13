@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CiavIA — Hub Principale</title>
+  <title>Ciav — Hub Principale</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CiavIA" />
-  <meta name="theme-color" content="#3b5bfd" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -50,16 +50,8 @@
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --teal-soft: #ccfbf1;
-      --teal-text: #0f766e;
-      --purple-soft: #f3e8ff;
-      --purple-text: #7e22ce;
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
-      --rose-soft: #ffe4e6;
-      --rose-text: #be123c;
-      --slate-soft: #e2e8f0;
-      --slate-text: #334155;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
@@ -77,16 +69,8 @@
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
       --primary-soft: rgba(79, 107, 255, 0.18);
-      --teal-soft: rgba(20, 184, 166, 0.18);
-      --teal-text: #5eead4;
-      --purple-soft: rgba(168, 85, 247, 0.2);
-      --purple-text: #d8b4fe;
       --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
-      --rose-soft: rgba(244, 63, 94, 0.2);
-      --rose-text: #fda4af;
-      --slate-soft: rgba(148, 163, 184, 0.18);
-      --slate-text: #cbd5e1;
       --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
@@ -97,7 +81,7 @@
 
     body {
       margin: 0;
-      padding: 22px 20px 32px;
+      padding: 20px 16px 34px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -110,15 +94,15 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* TESTATA COMPATTA */
+    /* TESTATA (Stile gestito dinamicamente da quota.js) */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -130,12 +114,11 @@
     }
 
     .brand-logo {
-      height: 62px;
+      height: 54px;
       width: auto;
       object-fit: contain;
       display: block;
       flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
     }
 
     .brand-text {
@@ -173,20 +156,14 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .datetime-ghost {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
-      opacity: 0.55;
+      opacity: 0.65;
       white-space: nowrap;
-      transition: opacity 0.2s ease;
-    }
-
-    .datetime-ghost:hover {
-      opacity: 1;
     }
 
     .utility-toolbar {
@@ -204,8 +181,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       padding: 8px 12px;
-      border-radius: 11px;
-      box-shadow: var(--shadow);
+      border-radius: 999px;
       white-space: nowrap;
     }
 
@@ -220,188 +196,108 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       padding: 0;
-      border-radius: 11px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-size: 17px;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .tool-btn:hover,
-    .tool-btn:focus-visible {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      outline: none;
-    }
+    .tool-tooltip { display: none; }
 
-    .tool-tooltip {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
-      background: var(--text);
-      color: var(--card);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
-      z-index: 30;
-    }
-
-    .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* TASTO INTELLIGENTE AGGIUNGI ICONA AD HOME */
-    #install-action-wrap {
-      display: none;
-    }
-
-    .tool-btn.install-btn {
-      width: auto;
-      padding: 0 11px;
-      gap: 6px;
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .tool-btn.install-btn:hover,
-    .tool-btn.install-btn:focus-visible {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .install-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* GRIGLIA APP LAUNCHER (3x2 DESKTOP / 2x3 MOBILE) */
-    .launcher-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .app-tile.coming-soon {
-      opacity: 0.78;
-      border-style: dashed;
-      cursor: pointer;
-    }
-
-    .tile-icon.tone-eventi { background: rgba(236, 72, 153, 0.14); }
-    .tile-icon.tone-viaggi { background: rgba(14, 165, 233, 0.16); }
-
-    .tile-icon.tone-dieta { background: rgba(16, 185, 129, 0.16); }
-    .tile-icon.tone-sport { background: rgba(249, 115, 22, 0.15); }
-    .tile-icon.tone-concorsi { background: rgba(99, 102, 241, 0.15); }
-    .tile-meta.soon-badge {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-    }
-    .new-module-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid #10b981;
-      border-left: 4px solid #10b981;
-      box-shadow: var(--shadow);
-    }
-    .new-module-banner.show { display: flex; }
-    .new-module-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-add-module {
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: none;
-      background: #10b981;
-      color: #052e16;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .install-notice-banner {
+    /* BANNER CAMBIO STILE & FEEDBACK */
+    .update-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), var(--card));
+      border: 1px solid rgba(59, 130, 246, 0.35);
       box-shadow: var(--shadow);
     }
-    .install-notice-banner.show {
-      display: flex;
-    }
-    .install-notice-copy {
+    .update-banner.show { display: flex; }
+    .update-banner-copy {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 220px;
+      gap: 4px;
       flex: 1;
+      min-width: 220px;
     }
-    .install-notice-copy strong {
-      font-size: 13.5px;
-    }
-    .install-notice-copy span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .install-notice-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      margin-top: 2px;
-    }
-    .install-notice-check input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .install-notice-actions {
+    .update-banner-copy strong { font-size: 14.5px; }
+    .update-banner-copy span { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .update-banner-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* STATO VUOTO CENTRALE (CONFIGURATORE) */
+    .empty-suite {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 46px 20px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      box-shadow: var(--shadow);
+    }
+    .empty-suite.show { display: flex; }
+
+    .config-pulse-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.28), rgba(15, 23, 42, 0.9));
+      color: #f1f5f9;
+      font-size: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: ciavSoftPulse 3.2s ease-in-out infinite;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .config-pulse-btn:hover {
+      transform: scale(1.06);
+      border-color: #60a5fa;
+    }
+    @keyframes ciavSoftPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.25), 0 0 18px rgba(59, 130, 246, 0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 0 26px rgba(6, 182, 212, 0.35); }
+    }
+
+    .empty-suite h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .empty-suite p {
+      margin: 0;
+      max-width: 380px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* GRIGLIA 5 MACRO-CARD */
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .app-tile {
@@ -411,16 +307,16 @@
       justify-content: space-between;
       gap: 14px;
       padding: 18px;
-      border-radius: 18px;
+      border-radius: 20px;
       background: var(--card);
       border: 1px solid var(--border);
       text-decoration: none;
       color: var(--text);
       box-shadow: var(--shadow);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       -webkit-tap-highlight-color: transparent;
     }
-
     .app-tile:hover,
     .app-tile:focus-visible {
       transform: translateY(-2px);
@@ -428,9 +324,10 @@
       box-shadow: var(--shadow-hover);
       outline: none;
     }
-
-    .app-tile:active {
-      transform: scale(0.985);
+    .app-tile:active { transform: scale(0.985); }
+    .app-tile.is-locked {
+      opacity: 0.72;
+      border-style: dashed;
     }
 
     .tile-head {
@@ -441,22 +338,20 @@
     }
 
     .tile-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
       flex-shrink: 0;
     }
-
-    .tile-icon.tone-ia { background: var(--primary-soft); }
-    .tile-icon.tone-ricambi { background: var(--teal-soft); }
-    .tile-icon.tone-build { background: var(--amber-soft); }
-    .tile-icon.tone-giochi { background: var(--purple-soft); }
-    .tile-icon.tone-scrittura { background: var(--rose-soft); }
-    .tile-icon.tone-guida { background: var(--slate-soft); }
+    .tone-viaggi { background: rgba(14, 165, 233, 0.18); }
+    .tone-concorsi { background: rgba(99, 102, 241, 0.18); }
+    .tone-pc { background: rgba(168, 85, 247, 0.18); }
+    .tone-testi { background: rgba(244, 63, 94, 0.18); }
+    .tone-giorno { background: rgba(16, 185, 129, 0.18); }
 
     .tile-meta {
       display: inline-flex;
@@ -464,52 +359,22 @@
       gap: 4px;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: var(--surface-hover);
       color: var(--muted);
-      max-width: 100%;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-
-    .tile-meta.is-empty {
-      display: none;
-    }
-
-    .tile-meta.alert-warn {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-    }
-
-    .tile-meta.alert-danger {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-    }
-
-    .tile-arrow {
-      font-size: 18px;
-      line-height: 1;
-      color: var(--muted);
-      opacity: 0.45;
-      transition: transform 0.16s ease, opacity 0.16s ease, color 0.16s ease;
-    }
-
-    .app-tile:hover .tile-arrow {
-      transform: translateX(2px);
-      opacity: 1;
-      color: var(--primary);
-    }
+    .tile-meta.is-empty { display: none; }
+    .tile-meta.alert-warn { background: var(--amber-soft); color: var(--amber-text); }
+    .tile-meta.alert-danger { background: var(--danger-soft); color: var(--danger-text); }
 
     .tile-body h2 {
       margin: 0 0 4px 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      line-height: 1.25;
     }
-
     .tile-body p {
       margin: 0;
       color: var(--muted);
@@ -521,66 +386,11 @@
       background: var(--primary-soft);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 16px;
       font-size: 13.5px;
+      font-weight: 600;
       display: none;
-    }
-
-    /* BARRA RICERCA GOOGLE LEGGERA */
-    .google-search-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 6px 6px 16px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .google-search-form:focus-within {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14);
-    }
-
-    .google-search-icon {
-      font-size: 15px;
-      opacity: 0.7;
-      flex-shrink: 0;
-    }
-
-    .google-search-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 14px;
-      padding: 6px 4px;
-      outline: none;
-    }
-
-    .google-search-input::placeholder {
-      color: var(--muted);
-    }
-
-    .btn-google {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-google:hover {
-      background: var(--primary-hover);
     }
 
     /* STRISCIA SUPPORTER COMPATTA */
@@ -588,7 +398,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid #f59e0b;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 13px 16px;
       box-shadow: var(--shadow);
       display: flex;
@@ -597,125 +407,171 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .supporter-banner-text {
       display: flex;
       flex-direction: column;
       gap: 2px;
       min-width: 0;
     }
+    .supporter-banner-text strong { font-size: 14px; }
+    .supporter-banner-text span { font-size: 12.5px; color: var(--muted); }
 
-    .supporter-banner-text strong {
-      font-size: 14px;
-    }
-
-    .supporter-banner-text span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .supporter-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-supporter {
+    .btn-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      transition: filter 0.15s ease;
-    }
-
-    .btn-supporter:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-redeem {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      font-weight: 600;
-      font-size: 12.5px;
+      font-weight: 700;
+      font-size: 13px;
       text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-pill:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .btn-pill.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-pill.primary:hover { background: var(--primary-hover); }
+    .btn-pill.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: transparent;
+      color: #fff;
     }
 
-    .btn-redeem:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-
-    /* MINI MODALE GUIDA INSTALLAZIONE (iOS-SAFE) */
-    .install-modal-backdrop {
+    /* MODALI */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: max(48px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) 16px;
-      z-index: 99999;
-      cursor: pointer;
+      padding: 16px;
+      z-index: 99995;
     }
+    .modal-backdrop.open { display: flex; }
 
-    .install-modal-backdrop.open {
-      display: flex;
-    }
-
-    .install-modal-box {
+    .modal-box {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 440px;
-      max-height: 78dvh;
+      max-width: 460px;
+      max-height: 84dvh;
       overflow-y: auto;
-      padding: 20px 22px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
-      cursor: default;
+      padding: 20px;
+      box-shadow: 0 22px 50px rgba(2, 6, 23, 0.48);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .install-modal-header {
+    .modal-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+    }
+    .custom-row.is-hidden { opacity: 0.58; }
+    .custom-row-label {
+      display: flex;
       align-items: center;
       gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
     }
-
-    .install-modal-header h3 {
-      margin: 0;
-      font-size: 17px;
+    .custom-row-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
     }
-
-    .install-steps {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .install-steps strong {
+    .custom-move-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .btn-move {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
     }
+    .btn-move:disabled { opacity: 0.3; cursor: default; }
 
-    .install-modal-actions {
+    /* SCELTA RAPIDA MACRO-AREE ACCORPATE */
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .picker-item:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .picker-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .picker-icon {
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .picker-title { font-size: 15px; font-weight: 800; }
+    .picker-desc { font-size: 12px; color: var(--muted); }
+
+    .modal-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -724,223 +580,25 @@
       border-top: 1px solid var(--border);
     }
 
-    .btn-modal-sec {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .btn-modal-sec:hover {
-      background: var(--surface-hover);
-    }
-
-    /* MODALE PERSONALIZZA HOME */
-    .custom-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .custom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-    }
-
-    .custom-row.is-hidden {
-      opacity: 0.55;
-    }
-
-    .custom-row-label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .custom-row-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .custom-move-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .btn-move {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: manipulation;
-    }
-
-    .btn-move:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--surface-hover);
-    }
-
-    .btn-move:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    /* RESPONSIVE MOBILE / iPHONE */
     @media (max-width: 680px) {
-      body {
-        padding: 14px 14px 28px;
-      }
-
-      .container {
-        gap: 14px;
-      }
-
-      .top-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-
-      .brand-inline {
-        gap: 10px;
-      }
-
-      .brand-logo {
-        height: 48px;
-      }
-
-      .brand-text h1 {
-        font-size: 20px;
-      }
-
-      .brand-tagline {
-        font-size: 12px;
-      }
-
-      .top-controls {
-        align-items: stretch;
-        margin-left: 0;
-      }
-
-      .datetime-ghost {
-        display: none;
-      }
-
-      .utility-toolbar {
-        justify-content: space-between;
-        gap: 6px;
-      }
-
-      .quota-pill {
-        padding: 7px 10px;
-        font-size: 12px;
-      }
-
-      .tool-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-      }
-
-      .tool-tooltip {
-        display: none;
-      }
-
-      .launcher-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .app-tile {
-        padding: 14px;
-        border-radius: 16px;
-        gap: 12px;
-      }
-
-      .tile-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        font-size: 21px;
-      }
-
-      .tile-arrow {
-        display: none;
-      }
-
-      .tile-body h2 {
-        font-size: 14.5px;
-      }
-
-      .tile-body p {
-        font-size: 11.5px;
-      }
-
-      .google-search-form {
-        padding: 5px 5px 5px 12px;
-      }
-
-      .google-search-input {
-        font-size: 14px;
-      }
-
-      .btn-google {
-        padding: 8px 13px;
-        font-size: 12.5px;
-      }
-
-      .supporter-banner {
-        padding: 12px 14px;
-      }
-
-      .supporter-banner-actions {
-        width: 100%;
-      }
-
-      .btn-supporter,
-      .btn-redeem {
-        flex: 1;
-        justify-content: center;
-      }
+      body { padding: 14px 12px 28px; }
+      .datetime-ghost { display: none; }
+      .launcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .app-tile { padding: 14px; border-radius: 16px; gap: 10px; }
+      .tile-icon { width: 42px; height: 42px; font-size: 21px; }
+      .tile-body h2 { font-size: 14.5px; }
+      .tile-body p { font-size: 11.5px; }
     }
   </style>
 </head>
-<body>
+<body class="dark-theme">
   <div class="container">
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo CiavIA" />
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo Ciav" />
         <div class="brand-text">
-          <h1>CiavIA</h1>
-          <p class="brand-tagline">Meno ricerche a vuoto, più soluzioni pronte: strumenti IA pratici per la vita di tutti i giorni, sempre in Cloud.</p>
+          <h1>Ciav</h1>
+          <p class="brand-tagline">Strumenti pratici per la vita di tutti i giorni, sempre in Cloud.</p>
         </div>
       </div>
 
@@ -951,784 +609,360 @@
 
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
-          <div class="tool-action" id="tester-action-wrap" style="display: none;">
-            <a class="tool-btn" href="tester.html" aria-label="Area Beta Tester" aria-describedby="tip-tester" style="border-color: #10b981; background: rgba(16, 185, 129, 0.14);">
-              <span>🧪</span>
-            </a>
-            <span class="tool-tooltip" id="tip-tester" role="tooltip">Area Beta Tester</span>
-          </div>
-          <div class="tool-action" id="install-action-wrap">
-            <button class="tool-btn install-btn" id="btn-install-app" type="button" aria-label="Aggiungi icona ad Home">
-              <span>📲</span>
-              <span class="install-label">Installa</span>
-            </button>
-          </div>
           <div class="tool-action">
-            <button class="tool-btn" id="btn-customize-home" type="button" aria-label="Personalizza Home" aria-describedby="tip-customize">
+            <button class="tool-btn" id="btn-customize-home" type="button" aria-label="Personalizza Home">
               <span>🎛️</span>
             </button>
-            <span class="tool-tooltip" id="tip-customize" role="tooltip">Personalizza Home</span>
           </div>
-
           <div class="tool-action">
-            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
-              <span id="theme-icon">🌙</span>
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">☀️</span>
             </button>
-            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
           </div>
-
           <div class="tool-action">
-            <a class="tool-btn" href="login.html" aria-label="Profilo e accesso" aria-describedby="tip-login">
+            <a class="tool-btn" href="login.html" aria-label="Profilo e accesso">
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="new-module-banner" id="new-module-banner" role="region" aria-live="polite">
-      <div id="new-module-text" style="font-size:13.5px;"></div>
-      <div class="new-module-actions">
-        <button type="button" class="btn-add-module" id="btn-add-new-module">✅ Aggiungi subito</button>
-        <button type="button" class="btn-modal-sec" id="btn-skip-new-module">Più tardi</button>
+    <!-- BANNER CAMBIO STILE & INVITO FEEDBACK -->
+    <section class="update-banner" id="update-style-banner" role="region" aria-live="polite">
+      <div class="update-banner-copy">
+        <strong>✨ Nuovo stile più semplice e ordinato</strong>
+        <span>Abbiamo rinnovato l'interfaccia e raggruppato gli strumenti in 5 aree. Configura la tua Home scegliendo solo ciò che usi: i tuoi dati salvati sono al sicuro. Facci sapere come ti trovi!</span>
       </div>
-    </div>
-    <div class="install-notice-banner" id="install-notice-banner" role="region" aria-label="Avviso icona app">
-      <div class="install-notice-copy">
-        <strong>📲 Aggiungi l'icona di CiavIA alla Home</strong>
-        <span>Presa visione: installa il collegamento rapido per aprirla come app sul dispositivo.</span>
-        <label class="install-notice-check">
-          <input type="checkbox" id="chk-hide-install-notice" />
-          <span>Non mostrare più questo avviso</span>
-        </label>
+      <div class="update-banner-actions">
+        <a class="btn-pill primary" id="btn-update-feedback" href="assistenza.html?tab=assistenza">💬 Lascia un feedback</a>
+        <button type="button" class="btn-pill" id="btn-dismiss-update-banner">Ho capito</button>
       </div>
-      <div class="install-notice-actions">
-        <button type="button" class="btn-add-module" id="btn-notice-open-guide">Come aggiungerla</button>
-        <button type="button" class="btn-modal-sec" id="btn-notice-dismiss">Chiudi</button>
-      </div>
-    </div>
-    <main class="launcher-grid" aria-label="Moduli CiavIA">
-      <a class="app-tile" href="ia.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-ia" aria-hidden="true">🤖</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>IA Generica</h2>
-          <p>Chat persistente o domande rapide.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="eventi.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-eventi" aria-hidden="true">🎭</span>
-          <span class="tile-meta is-empty" id="badge-eventi"></span>
-        </div>
-        <div class="tile-body">
-          <h2>Eventi & Locali</h2>
-          <p>Concerti, underground, teatro, cinema e sagre.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="ricambi.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-ricambi" aria-hidden="true">🏍️</span>
-          <span class="tile-meta is-empty" id="badge-ricambi"></span>
-        </div>
-        <div class="tile-body">
-          <h2>Ricambi Auto & Moto</h2>
-          <p>Garage, scadenze, tagliandi e ricambi.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="scrittura.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-scrittura" aria-hidden="true">✍️</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>Scrittura Testi</h2>
-          <p>Email, annunci, post, riassunti e CV.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="build.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-build" aria-hidden="true">🛠️</span>
-          <span class="tile-meta is-empty" id="badge-build"></span>
-        </div>
-        <div class="tile-body">
-          <h2>Crea Build PC</h2>
-          <p>Guidata, manuale, upgrade e compatibilità.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="giochi.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-giochi" aria-hidden="true">🎮</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>Cerca Giochi</h2>
-          <p>Titoli aggiornati, prezzi, demo e store.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="viaggi.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-viaggi" aria-hidden="true">✈️</span>
-          <span class="tile-meta is-empty" id="badge-viaggi"></span>
-        </div>
-        <div class="tile-body">
-          <h2>Viaggi e Trasporti</h2>
-          <p>Tratte, trasporti città, traghetti e costi.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="dieta.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-dieta" aria-hidden="true">🥗</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>Alimentazione & Dieta</h2>
-          <p>Piano personalizzato, menu 7 giorni, spesa e svuota-frigo.</p>
-        </div>
-      </a>
-
-      <a class="app-tile" href="sport.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-sport" aria-hidden="true">⚽</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>Sport & Guida TV</h2>
-          <p>Dirette TV, anticipi, classifiche e preferiti in Cloud.</p>
-        </div>
-      </a>
-      <a class="app-tile coming-soon" href="concorsi.html" id="tile-concorsi" data-preview-module="concorsi" data-soon="Concorsi Pubblici">
-        <div class="tile-head">
-          <span class="tile-icon tone-concorsi" aria-hidden="true">🏛️</span>
-          <span class="tile-meta soon-badge" id="badge-concorsi">⏳ In arrivo</span>
-        </div>
-        <div class="tile-body">
-          <h2>Concorsi Pubblici</h2>
-          <p>Bandi, scadenze, come verificare esiti e simulatore quiz.</p>
-        </div>
-      </a>
-      <a class="app-tile" href="assistenza.html">
-        <div class="tile-head">
-          <span class="tile-icon tone-guida" aria-hidden="true">🛟</span>
-          <span class="tile-arrow" aria-hidden="true">›</span>
-        </div>
-        <div class="tile-body">
-          <h2>Assistenza & Guida</h2>
-          <p>FAQ, token, dati locali e supporto.</p>
-        </div>
-      </a>
-    </main>
+    </section>
 
     <div class="notice" id="notice-box"></div>
 
-    <!-- BANNER SOSTIENI CIAVIA (visibile a tutti, adattato per Supporter) -->
+    <!-- STATO VUOTO CENTRALE (QUANDO NESSUNA CARD È ATTIVA) -->
+    <section class="empty-suite" id="empty-suite-state" aria-label="Configura la tua Suite">
+      <button type="button" class="config-pulse-btn" id="btn-empty-config" aria-label="Configura la tua Suite">🎛️</button>
+      <h2>Configura la tua Suite</h2>
+      <p>
+        Scegli quali aree vuoi visualizzare nella tua Home. Potrai aggiungere, togliere o spostare le schede in qualsiasi momento dal <strong>☰ Menu → Personalizza Home</strong>.
+      </p>
+      <button type="button" class="btn-pill primary" id="btn-empty-config-cta">🎛️ Scegli le tue schede</button>
+    </section>
+
+    <!-- GRIGLIA DELLE 5 MACRO-CARD -->
+    <main class="launcher-grid" id="launcher-grid" aria-label="Aree della Suite"></main>
+
+    <!-- STRISCIA SUPPORTER -->
     <section class="supporter-banner" id="supporter-banner">
       <div class="supporter-banner-text">
-        <strong id="supporter-banner-title">☕ CiavIA è gratis e senza pubblicità</strong>
-        <span id="supporter-banner-desc">Con una donazione libera sostieni i server e sblocchi 30 token/giorno + 10 IA Pro.</span>
+        <strong id="supporter-banner-title">☕ Gratis e senza pubblicità</strong>
+        <span id="supporter-banner-desc">Con una donazione libera sostieni i server e sblocchi 30 token/giorno + 10 Pro.</span>
       </div>
-      <div class="supporter-banner-actions">
-        <a class="btn-supporter" id="supporter-banner-btn" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
+      <div>
+        <a class="btn-pill gold" id="supporter-banner-btn" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
       </div>
     </section>
   </div>
 
-  <div class="install-modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
-        <h3 id="install-modal-title">📲 Aggiungi CiavIA alla Home</h3>
-        <button class="btn-modal-sec" id="btn-close-install-modal" type="button" onclick="closeInstallModal()">✕ Chiudi</button>
+  <!-- MODALE CONFIGURATORE HOME -->
+  <div class="modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="customize-modal-title">🎛️ Configura la tua Suite</h3>
+        <button class="btn-pill" id="btn-close-customize" type="button">✕ Chiudi</button>
       </div>
-      <ol class="install-steps" id="install-modal-steps"></ol>
-      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none;">
-        <input type="checkbox" id="chk-dont-show-install-again" style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;" />
-        Non mostrare più questo avviso
-      </label>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-hide-install-forever" type="button">✓ L'ho già aggiunta</button>
-        <button class="btn-modal-sec" id="btn-close-install-footer" type="button" onclick="closeInstallModal()">Chiudi</button>
-      </div>
-    </div>
-  </div>
-  <div class="install-modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
-        <h3 id="customize-modal-title">🎛️ Personalizza Home</h3>
-        <button class="btn-modal-sec" id="btn-close-customize" type="button">✕ Chiudi</button>
-      </div>
-      <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.4;">
-        Scegli quali moduli mostrare nella Home e usa le frecce per cambiare ordine.
+      <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.45;">
+        Spunta le aree che vuoi in Home e usa le frecce per l'ordine. Potrai sempre riaprire questa finestra dal <strong>☰ Menu → Personalizza Home</strong>.
       </p>
       <div class="custom-list" id="customize-list"></div>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-reset-customize" type="button">🔄 Ripristina tutto</button>
-        <button class="btn-modal-sec" id="btn-done-customize" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Fatto</button>
+      <div class="modal-actions">
+        <button class="btn-pill" id="btn-select-all-modules" type="button">Seleziona tutte</button>
+        <button class="btn-pill primary" id="btn-done-customize" type="button">Salva Home</button>
       </div>
     </div>
   </div>
-  <!-- MODALE SCELTA SCHEDE PRIMO ACCESSO -->
-  <div class="install-modal-backdrop" id="first-home-modal" role="dialog" aria-modal="true" aria-labelledby="first-home-title" style="cursor:default;">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
-        <h3 id="first-home-title">✨ Scegli le schede della tua Home</h3>
+
+  <!-- MODALE SCELTA RAPIDA PER MACRO-AREE ACCORPATE -->
+  <div class="modal-backdrop" id="macro-picker-modal" role="dialog" aria-modal="true" aria-labelledby="macro-picker-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="macro-picker-title">Scegli strumento</h3>
+        <button class="btn-pill" id="btn-close-picker" type="button">✕ Chiudi</button>
       </div>
-      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.45;">
-        Per iniziare senza confusione abbiamo pre-selezionato <strong>Alimentazione & Dieta</strong> ed <strong>Eventi & Locali</strong>. Aggiungi pure gli altri moduli che ti interessano: potrai sempre modificare questa scelta dal menu <strong>🎛️ Personalizza Home</strong>.
-      </p>
-      <div class="custom-list" id="first-home-list"></div>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-first-home-all" type="button">Mostra tutte</button>
-        <button class="btn-modal-sec" id="btn-first-home-save" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Conferma la mia Home</button>
-      </div>
+      <div class="picker-list" id="macro-picker-list"></div>
     </div>
   </div>
-  <div class="install-modal-backdrop" id="tester-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="tester-modal-title">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
-        <h3 id="tester-modal-title">🧪 Sei un Beta Tester di CiavIA!</h3>
-        <button class="btn-modal-sec" id="btn-close-tester-modal" type="button">✕</button>
-      </div>
-      <p style="margin:0; font-size:14px; color:var(--text); line-height:1.55;">
-        Il tuo account è stato selezionato per provare in anteprima le novità di <strong>CiavIA</strong> e aiutarci a migliorarla.
-      </p>
-      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">
-        Quando vuoi, clicca sull'icona verde <strong>🧪</strong> nella barra in alto per compilare il breve questionario e inviarci voti, segnalazioni o idee nuove.
-      </p>
-      <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none; padding-top:4px;">
-        <input type="checkbox" id="chk-hide-tester-notice" style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;" />
-        Non mostrare più questo messaggio
-      </label>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-ok-tester-modal" type="button">Ho capito</button>
-        <a href="tester.html" class="btn-modal-sec" id="btn-go-tester-modal" style="background:var(--primary); color:#fff; border-color:var(--primary); text-decoration:none;">🧪 Apri Area Tester</a>
-      </div>
-    </div>
-  </div>
-  <div class="install-modal-backdrop" id="privacy-update-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" style="cursor:default;">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
+
+  <!-- MODALE PRIVACY AGGIORNATA -->
+  <div class="modal-backdrop" id="privacy-update-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
         <h3 id="privacy-modal-title">🛡️ Aggiornamento Privacy & Termini</h3>
       </div>
-      <p style="margin:0; font-size:14px; color:var(--text); line-height:1.55;">
-        Abbiamo aggiornato l'<strong>Informativa Privacy, Cookie e i Termini d'Uso</strong> di CiavIA per includere tutti i nuovi moduli, il Cloud Sync e la trasparenza sull'Intelligenza Artificiale.
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.5;">
+        Per continuare, leggi e conferma l'<a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">Informativa Privacy, Cookie e Termini d'Uso</a>.
       </p>
-      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.55;">
-        Per continuare a usare il tuo account, leggi il documento aggiornato e conferma l'accettazione qui sotto:
-        <br />
-        <a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline;">📄 Leggi Informativa Privacy, Cookie & Termini d'Uso</a>
-      </p>
-      <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; user-select:none; padding:10px 12px; border-radius:10px; background:var(--surface-subtle); border:1px solid var(--border);">
+      <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; cursor:pointer; padding:10px 12px; border-radius:12px; background:var(--surface-subtle); border:1px solid var(--border);">
         <input type="checkbox" id="chk-accept-privacy-update" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
-        <span>Ho letto e accetto la nuova Informativa Privacy, Cookie e i Termini d'Uso di CiavIA.</span>
+        <span>Ho letto e accetto l'Informativa Privacy, Cookie e i Termini d'Uso.</span>
       </label>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-logout-privacy" type="button">Esci</button>
-        <button class="btn-modal-sec" id="btn-accept-privacy-update" type="button" disabled style="background:var(--primary); color:#fff; border-color:var(--primary); opacity:0.45; cursor:not-allowed;">Accetto e continuo</button>
+      <div class="modal-actions">
+        <button class="btn-pill" id="btn-logout-privacy" type="button">Esci</button>
+        <button class="btn-pill primary" id="btn-accept-privacy-update" type="button" disabled style="opacity:0.45; cursor:not-allowed;">Accetto e continuo</button>
       </div>
     </div>
   </div>
-  <div class="install-modal-backdrop" id="admin-message-modal" role="dialog" aria-modal="true" aria-labelledby="admin-msg-modal-title" style="cursor:default;">
-    <div class="install-modal-box">
-      <div class="install-modal-header">
-        <h3 id="admin-msg-modal-title">💬 Messaggio da CiavIA</h3>
-      </div>
-      <p id="admin-msg-modal-text" style="margin:0; font-size:14px; color:var(--text); line-height:1.55; white-space:pre-line;"></p>
-      <div id="admin-msg-modal-link-wrap" style="display:none;">
-        <a id="admin-msg-modal-link" href="#" style="color:var(--primary); font-weight:700; text-decoration:underline;">Apri</a>
-      </div>
-      <label id="admin-msg-ack-wrap" style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; user-select:none; padding:10px 12px; border-radius:10px; background:var(--surface-subtle); border:1px solid var(--border);">
-        <input type="checkbox" id="chk-admin-msg-ack" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
-        <span>Confermo di aver preso visione del messaggio.</span>
-      </label>
-      <div class="install-modal-actions">
-        <button class="btn-modal-sec" id="btn-confirm-admin-msg" type="button" style="background:var(--primary); color:#fff; border-color:var(--primary);">Conferma presa visione</button>
-      </div>
-    </div>
-  </div>
+
+  <script src="quota.js"></script>
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
-    const INSTALL_FLAG_KEY = "ciavia_pwa_installed_v1";
+    const HOME_LAYOUT_KEY = "ciavia_home_layout_v2";
+    const STYLE_BANNER_ACK_KEY = "ciavia_style_v2_banner_ack";
+    const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
-    const datetimeEl = document.getElementById("live-datetime");
+    const MACRO_MODULES = [
+      {
+        id: "viaggi",
+        title: "Viaggi & Trasporti",
+        desc: "Tratte, trasporti urbani, traghetti e costi.",
+        icon: "✈️",
+        tone: "tone-viaggi",
+        href: "viaggi.html"
+      },
+      {
+        id: "concorsi",
+        title: "Concorsi Pubblici",
+        desc: "Bandi inPA, scadenze, esiti e simulatore quiz.",
+        icon: "🏛️",
+        tone: "tone-concorsi",
+        href: "concorsi.html"
+      },
+      {
+        id: "pc_giochi",
+        title: "PC & Giochi",
+        desc: "Crea build PC, upgrade e catalogo giochi.",
+        icon: "🎮",
+        tone: "tone-pc",
+        items: [
+          { icon: "🛠️", title: "Crea Build PC", desc: "Guidata, manuale, upgrade e compatibilità.", href: "build.html" },
+          { icon: "🎮", title: "Cerca Giochi", desc: "Titoli aggiornati, prezzi, demo e store.", href: "giochi.html" }
+        ]
+      },
+      {
+        id: "testi",
+        title: "Testi",
+        desc: "Chat rapida, email, annunci, riassunti e CV.",
+        icon: "✍️",
+        tone: "tone-testi",
+        items: [
+          { icon: "💬", title: "Chat & Domande", desc: "Conversazione persistente o domande rapide.", href: "ia.html" },
+          { icon: "✍️", title: "Scrittura Testi", desc: "Email, annunci, post, riassunti e CV.", href: "scrittura.html" }
+        ]
+      },
+      {
+        id: "ogni_giorno",
+        title: "Ogni Giorno",
+        desc: "Eventi, sport, alimentazione e garage auto/moto.",
+        icon: "🧭",
+        tone: "tone-giorno",
+        items: [
+          { icon: "🎭", title: "Eventi & Locali", desc: "Concerti, teatro, cinema, sagre e locali.", href: "eventi.html" },
+          { icon: "⚽", title: "Sport & Guida TV", desc: "Dirette TV, classifiche e preferiti in Cloud.", href: "sport.html" },
+          { icon: "🥗", title: "Alimentazione & Dieta", desc: "Piano personalizzato, menu 7 giorni e spesa.", href: "dieta.html" },
+          { icon: "🏍️", title: "Ricambi Auto & Moto", desc: "Garage, scadenze, tagliandi e ricambi.", href: "ricambi.html" }
+        ]
+      }
+    ];
+
+    const launcherGrid = document.getElementById("launcher-grid");
+    const emptyStateEl = document.getElementById("empty-suite-state");
     const noticeBox = document.getElementById("notice-box");
+    const datetimeEl = document.getElementById("live-datetime");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
-    const themeTooltip = document.getElementById("tip-theme");
-    
-    const supporterBanner = document.getElementById("supporter-banner");
-
-    // --- MICRO-BADGE A 0 TOKEN DA LOCALSTORAGE ---
-    function safeJsonParse(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function parseLocalDate(str) {
-      if (!str || typeof str !== "string") return null;
-      const m = str.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!m) return null;
-      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      return Number.isNaN(d.getTime()) ? null : d;
-    }
-
-    function updateLocalBadges() {
-      const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-      const resetBadge = (el) => {
-        if (!el) return;
-        el.textContent = "";
-        el.className = "tile-meta is-empty";
-      };
-
-      const ricambiBadge = document.getElementById("badge-ricambi");
-      const buildBadge = document.getElementById("badge-build");
-      const eventiBadge = document.getElementById("badge-eventi");
-      const viaggiBadge = document.getElementById("badge-viaggi");
-
-      if (!isLogged) {
-        resetBadge(ricambiBadge);
-        resetBadge(buildBadge);
-        resetBadge(eventiBadge);
-        resetBadge(viaggiBadge);
-        return;
-      }
-
-      // 1. Garage & Scadenze (ciavia_garage_v1)
-      if (ricambiBadge) {
-        const garageData = safeJsonParse("ciavia_garage_v1");
-        const vehicles = Array.isArray(garageData)
-          ? garageData
-          : (garageData && (garageData.vehicles || garageData.veicoli || garageData.items)) || [];
-
-        if (Array.isArray(vehicles) && vehicles.length > 0) {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          let expiredCount = 0;
-          let soonCount = 0;
-
-          vehicles.forEach((v) => {
-            if (!v || typeof v !== "object") return;
-            const lists = [
-              v.scadenze,
-              v.voci,
-              v.entries,
-              v.records,
-              v.libretto && v.libretto.voci,
-              v.libretto && v.libretto.scadenze,
-              v.libretto && v.libretto.entries
-            ];
-            lists.forEach((list) => {
-              if (!Array.isArray(list)) return;
-              list.forEach((item) => {
-                if (!item || typeof item !== "object" || item.completata || item.done) return;
-                const dateStr = item.scadenza || item.dataScadenza || item.nextDate || item.dueDate || item.prossimaScadenza;
-                const dt = parseLocalDate(dateStr);
-                if (!dt) return;
-                const diffDays = Math.round((dt.getTime() - today.getTime()) / 86400000);
-                if (diffDays < 0) expiredCount++;
-                else if (diffDays <= 30) soonCount++;
-              });
-            });
-          });
-
-          ricambiBadge.className = "tile-meta";
-          if (expiredCount > 0) {
-            ricambiBadge.textContent = expiredCount === 1 ? "⚠️ 1 scaduta" : `⚠️ ${expiredCount} scadute`;
-            ricambiBadge.classList.add("alert-danger");
-          } else if (soonCount > 0) {
-            ricambiBadge.textContent = soonCount === 1 ? "⏰ 1 scadenza" : `⏰ ${soonCount} scadenze`;
-            ricambiBadge.classList.add("alert-warn");
-          } else {
-            ricambiBadge.textContent = vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`;
-          }
-        } else {
-          resetBadge(ricambiBadge);
-        }
-      }
-
-      // 2. Build salvate (ciavia_saved_builds_v1)
-      if (buildBadge) {
-        const buildsData = safeJsonParse("ciavia_saved_builds_v1");
-        const builds = Array.isArray(buildsData)
-          ? buildsData
-          : (buildsData && (buildsData.builds || buildsData.items)) || [];
-
-        if (Array.isArray(builds) && builds.length > 0) {
-          buildBadge.classList.remove("is-empty");
-          buildBadge.textContent = builds.length === 1 ? "1 salvata" : `${builds.length} salvate`;
-        } else {
-          resetBadge(buildBadge);
-        }
-      }
-
-      // 3. Eventi & Locali salvati (ciavia_saved_events_v1)
-      if (eventiBadge) {
-        const evData = safeJsonParse("ciavia_saved_events_v1");
-        if (Array.isArray(evData) && evData.length > 0) {
-          eventiBadge.classList.remove("is-empty");
-          eventiBadge.textContent = evData.length === 1 ? "1 salvato" : `${evData.length} salvati`;
-        } else {
-          resetBadge(eventiBadge);
-        }
-      }
-
-      // 4. Viaggi & Trasporti salvati (ciavia_viaggi_saved_v1)
-      if (viaggiBadge) {
-        const viData = safeJsonParse("ciavia_viaggi_saved_v1");
-        if (Array.isArray(viData) && viData.length > 0) {
-          viaggiBadge.classList.remove("is-empty");
-          viaggiBadge.textContent = viData.length === 1 ? "1 salvato" : `${viData.length} salvati`;
-        } else {
-          resetBadge(viaggiBadge);
-        }
-      }
-    }
-    function syncConcorsiPreviewTile() {
-      const tile = document.getElementById("tile-concorsi");
-      const badge = document.getElementById("badge-concorsi");
-      if (!tile || !badge) return;
-
-      let allowed = false;
-      try {
-        const token = localStorage.getItem("creabuild_auth_token_v1");
-        if (token) {
-          const prevList = JSON.parse(localStorage.getItem("ciavia_preview_modules_v1") || "[]");
-          allowed = Array.isArray(prevList) && prevList.includes("concorsi");
-        }
-      } catch {}
-
-      if (allowed) {
-        tile.classList.remove("coming-soon");
-        tile.removeAttribute("data-soon");
-        badge.textContent = "🧪 Anteprima";
-        badge.className = "tile-meta alert-warn";
-      } else {
-        tile.classList.add("coming-soon");
-        tile.setAttribute("data-soon", "Concorsi Pubblici");
-        badge.textContent = "⏳ In arrivo";
-        badge.className = "tile-meta soon-badge";
-      }
-    }
-
-    syncConcorsiPreviewTile();
-    window.addEventListener("ciavia:preview-modules-updated", syncConcorsiPreviewTile);
-    window.addEventListener("load", () => setTimeout(syncConcorsiPreviewTile, 600));
-    document.querySelectorAll("[data-soon]").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        const name = el.getAttribute("data-soon");
-        if (!name) return;
-        e.preventDefault();
-        showNotice(`⏳ Il modulo "${name}" è in preparazione e arriverà nei prossimi aggiornamenti.`);
-      });
-    });
-      
-    // --- TASTO INTELLIGENTE "AGGIUNGI ICONA AD HOME" ---
-    const installWrap = document.getElementById("install-action-wrap");
-    const installBtn = document.getElementById("btn-install-app");
-    const installModal = document.getElementById("install-modal");
-    const installStepsEl = document.getElementById("install-modal-steps");
-    const btnCloseHeader = document.getElementById("btn-close-install-modal");
-    const btnCloseFooter = document.getElementById("btn-close-install-footer");
-    let deferredInstallPrompt = null;
-
-    function isAppInstalledMode() {
-      return (
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.matchMedia("(display-mode: fullscreen)").matches ||
-        window.navigator.standalone === true ||
-        document.referrer.includes("android-app://")
-      );
-    }
-
-    function isIOSDevice() {
-      return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    }
-
-    function isMobileDevice() {
-      return /android|iphone|ipad|ipod/i.test(navigator.userAgent);
-    }
-
-    function showInstallButton() {
-      if (installWrap && !isAppInstalledMode()) {
-        installWrap.style.display = "inline-flex";
-      }
-    }
-
-    function hideInstallButton() {
-      if (installWrap) installWrap.style.display = "none";
-    }
-
-    function closeInstallModal(e) {
-      if (e && e.type === "touchend") e.preventDefault();
-      if (installModal) installModal.classList.remove("open");
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-
-    function openInstallGuide() {
-      if (!installModal || !installStepsEl) return;
-      if (isIOSDevice()) {
-        installStepsEl.innerHTML =
-          '<li>Tocca il tasto <strong>Condividi</strong> (l\'icona con la freccia verso l\'alto) nella barra in basso di Safari.</li>' +
-          '<li>Scorri e seleziona <strong>Aggiungi alla schermata Home</strong>.</li>' +
-          '<li>Tocca <strong>Aggiungi</strong> in alto a destra: troverai l\'icona di CiavIA tra le tue app!</li>';
-      } else {
-        installStepsEl.innerHTML =
-          '<li>Apri il <strong>menu del browser</strong> (i tre puntini <strong>⋮</strong> in alto a destra).</li>' +
-          '<li>Seleziona <strong>Aggiungi a schermata Home</strong> oppure <strong>Installa app</strong>.</li>' +
-          '<li>Conferma per avere l\'icona di CiavIA sempre a portata di mano.</li>';
-      }
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      installModal.classList.add("open");
-    }
-
-    if (isAppInstalledMode()) {
-      localStorage.setItem(INSTALL_FLAG_KEY, "1");
-      hideInstallButton();
-    } else if (isMobileDevice() && localStorage.getItem(INSTALL_FLAG_KEY) !== "1") {
-      showInstallButton();
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      localStorage.removeItem(INSTALL_FLAG_KEY);
-      showInstallButton();
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      localStorage.setItem(INSTALL_FLAG_KEY, "1");
-      hideInstallButton();
-      showNotice("✅ Icona di CiavIA aggiunta alla schermata Home!");
-    });
-
-    const standaloneMQ = window.matchMedia("(display-mode: standalone)");
-    if (standaloneMQ.addEventListener) {
-      standaloneMQ.addEventListener("change", (ev) => {
-        if (ev.matches) {
-          localStorage.setItem(INSTALL_FLAG_KEY, "1");
-          hideInstallButton();
-        }
-      });
-    }
-
-    if (installBtn) {
-      installBtn.addEventListener("click", async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          if (choice && choice.outcome === "accepted") {
-            localStorage.setItem(INSTALL_FLAG_KEY, "1");
-            hideInstallButton();
-          }
-          return;
-        }
-        openInstallGuide();
-      });
-    }
-
-    if (installModal) {
-      installModal.addEventListener("click", (e) => {
-        if (e.target === installModal) closeInstallModal();
-      });
-      installModal.addEventListener("touchend", (e) => {
-        if (e.target === installModal) closeInstallModal(e);
-      }, { passive: false });
-    }
-
-    [btnCloseHeader, btnCloseFooter].forEach((btn) => {
-      if (!btn) return;
-      btn.addEventListener("touchend", (e) => closeInstallModal(e), { passive: false });
-    });
-
-    const btnHideInstallForever = document.getElementById("btn-hide-install-forever");
-    if (btnHideInstallForever) {
-      btnHideInstallForever.addEventListener("click", () => {
-        localStorage.setItem(INSTALL_FLAG_KEY, "1");
-        hideInstallButton();
-        closeInstallModal();
-      });
-    }
-
-    // --- PERSONALIZZA HOME (MOSTRA/NASCONDI + ORDINE + RIPRISTINO) ---
-    const HOME_LAYOUT_KEY = "ciavia_home_layout_v1";
-    const launcherGrid = document.querySelector(".launcher-grid");
     const customizeModal = document.getElementById("customize-modal");
     const customizeListEl = document.getElementById("customize-list");
-    const btnCustomizeHome = document.getElementById("btn-customize-home");
+    const pickerModal = document.getElementById("macro-picker-modal");
 
-    const defaultTiles = Array.from(launcherGrid.querySelectorAll(".app-tile")).map((el) => ({
-      id: el.getAttribute("href"),
-      title: (el.querySelector("h2")?.textContent || "").trim(),
-      icon: (el.querySelector(".tile-icon")?.textContent || "").trim(),
-      el
-    }));
+    function safeJsonParse(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+    }
+
+    function showNotice(text) {
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function getAccess(modId) {
+      if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getModuleAccess === "function") {
+        return window.CreaBuildQuota.getModuleAccess(modId);
+      }
+      return { state: modId === "viaggi" ? "attivo" : "anteprima", visible: true, unlocked: modId === "viaggi", isPreview: false };
+    }
 
     function loadHomeLayout() {
+      const validIds = MACRO_MODULES.map(m => m.id);
       const saved = safeJsonParse(HOME_LAYOUT_KEY);
-      const validIds = defaultTiles.map((t) => t.id);
-
-      // Se l'utente non ha mai personalizzato la Home, mostra tutto normalmente
-      const DEFAULT_VISIBLE = ["dieta.html", "eventi.html"];
-      if (!saved) {
-        return {
-          order: [...validIds],
-          hidden: validIds.filter((id) => !DEFAULT_VISIBLE.includes(id)),
-          known: [...validIds],
-          isCustom: false
-        };
+      if (!saved || !Array.isArray(saved.selected)) {
+        return { order: [...validIds], selected: [] };
       }
-
       const order = Array.isArray(saved.order)
-        ? saved.order.filter((id) => validIds.includes(id))
-        : [];
-      const hidden = Array.isArray(saved.hidden)
-        ? saved.hidden.filter((id) => validIds.includes(id))
-        : [];
-      const known = Array.isArray(saved.known)
-        ? saved.known.filter((id) => validIds.includes(id))
-        : [...order];
-
-      // Eventuali nuove schede non ancora note restano temporaneamente nascoste finché l'utente non sceglie
-      validIds.forEach((id) => {
-        if (!order.includes(id)) {
-          order.push(id);
-          if (!known.includes(id) && !hidden.includes(id)) {
-            hidden.push(id);
-          }
-        }
-      });
-
-      if (hidden.length >= validIds.length) hidden.pop();
-      return { order, hidden, known, isCustom: true };
+        ? saved.order.filter(id => validIds.includes(id))
+        : [...validIds];
+      validIds.forEach(id => { if (!order.includes(id)) order.push(id); });
+      const selected = saved.selected.filter(id => validIds.includes(id));
+      return { order, selected };
     }
 
     function saveHomeLayout(layout) {
-      try {
-        const clean = {
-          order: layout.order,
-          hidden: layout.hidden,
-          known: Array.isArray(layout.known) ? layout.known : defaultTiles.map((t) => t.id)
-        };
-        localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(clean));
-      } catch {}
+      try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
     }
 
-    function checkNewModulesForCustomHome() {
-      const banner = document.getElementById("new-module-banner");
-      const textEl = document.getElementById("new-module-text");
-      const btnAdd = document.getElementById("btn-add-new-module");
-      const btnSkip = document.getElementById("btn-skip-new-module");
-      if (!banner || !textEl) return;
+    function getLocalBadgeForMacro(modId) {
+      if (!localStorage.getItem("creabuild_auth_token_v1")) return null;
+      if (modId === "viaggi") {
+        const v = safeJsonParse("ciavia_viaggi_saved_v1");
+        if (Array.isArray(v) && v.length) return { text: v.length === 1 ? "1 salvato" : `${v.length} salvati`, cls: "" };
+      }
+      if (modId === "pc_giochi") {
+        const b = safeJsonParse("ciavia_saved_builds_v1");
+        const list = Array.isArray(b) ? b : (b && (b.builds || b.items)) || [];
+        if (list.length) return { text: list.length === 1 ? "1 build" : `${list.length} build`, cls: "" };
+      }
+      return null;
+    }
 
+    function openMacroPicker(mod) {
+      document.getElementById("macro-picker-title").textContent = `${mod.icon} ${mod.title}`;
+      const listEl = document.getElementById("macro-picker-list");
+      listEl.innerHTML = (mod.items || []).map(it => `
+        <a class="picker-item" href="${it.href}">
+          <div class="picker-item-left">
+            <span class="picker-icon" aria-hidden="true">${it.icon}</span>
+            <div>
+              <div class="picker-title">${it.title}</div>
+              <div class="picker-desc">${it.desc}</div>
+            </div>
+          </div>
+          <span style="font-size:18px; color:var(--muted);">›</span>
+        </a>
+      `).join("");
+      pickerModal.classList.add("open");
+    }
+
+    function renderHomeCards() {
       const layout = loadHomeLayout();
-      if (!layout.isCustom) {
-        banner.classList.remove("show");
+      const map = new Map(MACRO_MODULES.map(m => [m.id, m]));
+      const visibleCards = layout.order
+        .filter(id => layout.selected.includes(id))
+        .map(id => map.get(id))
+        .filter(m => m && getAccess(m.id).visible);
+
+      launcherGrid.innerHTML = "";
+
+      if (!visibleCards.length) {
+        emptyStateEl.classList.add("show");
+        launcherGrid.style.display = "none";
         return;
       }
 
-      const newIds = layout.order.filter((id) => !layout.known.includes(id));
-      if (!newIds.length) {
-        banner.classList.remove("show");
-        return;
-      }
+      emptyStateEl.classList.remove("show");
+      launcherGrid.style.display = "grid";
 
-      const map = new Map(defaultTiles.map((t) => [t.id, t]));
-      const first = map.get(newIds[0]);
-      if (!first) return;
+      visibleCards.forEach(mod => {
+        const acc = getAccess(mod.id);
+        const card = document.createElement(mod.href && acc.unlocked ? "a" : "button");
+        card.className = "app-tile" + (acc.unlocked ? "" : " is-locked");
+        if (card.tagName === "A") {
+          card.href = mod.href;
+        } else {
+          card.type = "button";
+          card.style.textAlign = "left";
+          card.style.fontFamily = "inherit";
+        }
 
-      textEl.innerHTML = `🎉 <strong>Nuova scheda disponibile:</strong> ${first.icon} <strong>${first.title}</strong>. Vuoi aggiungerla subito alla tua Home?`;
-      banner.classList.add("show");
+        let badgeHtml = "";
+        if (!acc.unlocked) {
+          badgeHtml = `<span class="tile-meta alert-warn">⏳ In arrivo</span>`;
+        } else if (acc.isPreview) {
+          badgeHtml = `<span class="tile-meta alert-warn">🧪 Anteprima</span>`;
+        } else {
+          const lb = getLocalBadgeForMacro(mod.id);
+          if (lb) badgeHtml = `<span class="tile-meta ${lb.cls}">${lb.text}</span>`;
+        }
 
-      btnAdd.onclick = () => {
-        const cur = loadHomeLayout();
-        cur.hidden = cur.hidden.filter((id) => !newIds.includes(id));
-        cur.known = [...new Set([...cur.known, ...newIds])];
-        saveHomeLayout(cur);
-        applyHomeLayout();
-        banner.classList.remove("show");
-      };
+        card.innerHTML = `
+          <div class="tile-head">
+            <span class="tile-icon ${mod.tone}" aria-hidden="true">${mod.icon}</span>
+            ${badgeHtml}
+          </div>
+          <div class="tile-body">
+            <h2>${mod.title}</h2>
+            <p>${mod.desc}</p>
+          </div>
+        `;
 
-      btnSkip.onclick = () => {
-        const cur = loadHomeLayout();
-        cur.known = [...new Set([...cur.known, ...newIds])];
-        saveHomeLayout(cur);
-        banner.classList.remove("show");
-      };
-    }
+        card.addEventListener("click", (e) => {
+          if (!acc.unlocked) {
+            e.preventDefault();
+            showNotice(`🛠️ L'area "${mod.title}" è attualmente in arrivo / in manutenzione.`);
+            return;
+          }
+          if (mod.items && mod.items.length) {
+            e.preventDefault();
+            openMacroPicker(mod);
+          }
+        });
 
-    function applyHomeLayout() {
-      const layout = loadHomeLayout();
-      const map = new Map(defaultTiles.map((t) => [t.id, t]));
-      layout.order.forEach((id) => {
-        const item = map.get(id);
-        if (!item) return;
-        item.el.style.display = layout.hidden.includes(id) ? "none" : "";
-        launcherGrid.appendChild(item.el);
+        launcherGrid.appendChild(card);
       });
     }
-    checkNewModulesForCustomHome();
 
     function renderCustomizeList() {
       const layout = loadHomeLayout();
-      const map = new Map(defaultTiles.map((t) => [t.id, t]));
+      const map = new Map(MACRO_MODULES.map(m => [m.id, m]));
+      const availableOrder = layout.order.filter(id => getAccess(id).visible);
       customizeListEl.innerHTML = "";
 
-      layout.order.forEach((id, idx) => {
-        const item = map.get(id);
-        if (!item) return;
-        const isHidden = layout.hidden.includes(id);
+      availableOrder.forEach((id, idx) => {
+        const mod = map.get(id);
+        if (!mod) return;
+        const acc = getAccess(id);
+        const isSelected = layout.selected.includes(id);
 
         const row = document.createElement("div");
-        row.className = "custom-row" + (isHidden ? " is-hidden" : "");
+        row.className = "custom-row" + (isSelected ? "" : " is-hidden");
 
         const label = document.createElement("label");
         label.className = "custom-row-label";
 
         const cb = document.createElement("input");
         cb.type = "checkbox";
-        cb.checked = !isHidden;
+        cb.checked = isSelected;
         cb.addEventListener("change", () => {
           const cur = loadHomeLayout();
-          const modName = String(id || "").replace(/\.html$/i, "");
           if (cb.checked) {
-            cur.hidden = cur.hidden.filter((x) => x !== id);
-            if (window.CiavIATelemetry) window.CiavIATelemetry.track("home_show", modName);
+            if (!cur.selected.includes(id)) cur.selected.push(id);
           } else {
-            const visibleCount = cur.order.length - cur.hidden.length;
-            if (visibleCount <= 1) {
-              cb.checked = true;
-              return;
-            }
-            if (!cur.hidden.includes(id)) cur.hidden.push(id);
-            if (window.CiavIATelemetry) window.CiavIATelemetry.track("home_hide", modName);
+            cur.selected = cur.selected.filter(x => x !== id);
           }
           saveHomeLayout(cur);
-          applyHomeLayout();
+          renderHomeCards();
           renderCustomizeList();
         });
 
-        const text = document.createElement("span");
-        text.textContent = `${item.icon} ${item.title}`;
-        label.append(cb, text);
+        const statusTag = !acc.unlocked
+          ? ` <small style="color:var(--amber-text);font-weight:700;">(⏳ In arrivo)</small>`
+          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">(🧪 Anteprima)</small>` : "");
+
+        const txt = document.createElement("span");
+        txt.innerHTML = `${mod.icon} ${mod.title}${statusTag}`;
+        label.append(cb, txt);
 
         const moveBox = document.createElement("div");
         moveBox.className = "custom-move-btns";
@@ -1737,29 +971,31 @@
         upBtn.type = "button";
         upBtn.className = "btn-move";
         upBtn.textContent = "⬆️";
-        upBtn.title = "Sposta su";
         upBtn.disabled = idx === 0;
-        upBtn.addEventListener("click", () => {
+        upBtn.onclick = () => {
           const cur = loadHomeLayout();
-          [cur.order[idx - 1], cur.order[idx]] = [cur.order[idx], cur.order[idx - 1]];
+          const a = cur.order.indexOf(availableOrder[idx]);
+          const b = cur.order.indexOf(availableOrder[idx - 1]);
+          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
           saveHomeLayout(cur);
-          applyHomeLayout();
+          renderHomeCards();
           renderCustomizeList();
-        });
+        };
 
         const downBtn = document.createElement("button");
         downBtn.type = "button";
         downBtn.className = "btn-move";
         downBtn.textContent = "⬇️";
-        downBtn.title = "Sposta giù";
-        downBtn.disabled = idx === layout.order.length - 1;
-        downBtn.addEventListener("click", () => {
+        downBtn.disabled = idx === availableOrder.length - 1;
+        downBtn.onclick = () => {
           const cur = loadHomeLayout();
-          [cur.order[idx + 1], cur.order[idx]] = [cur.order[idx], cur.order[idx + 1]];
+          const a = cur.order.indexOf(availableOrder[idx]);
+          const b = cur.order.indexOf(availableOrder[idx + 1]);
+          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
           saveHomeLayout(cur);
-          applyHomeLayout();
+          renderHomeCards();
           renderCustomizeList();
-        });
+        };
 
         moveBox.append(upBtn, downBtn);
         row.append(label, moveBox);
@@ -1769,422 +1005,121 @@
 
     function openCustomizeModal() {
       renderCustomizeList();
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
       customizeModal.classList.add("open");
     }
 
-    function closeCustomizeModal() {
-      customizeModal.classList.remove("open");
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
+    document.getElementById("btn-customize-home")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-empty-config")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-empty-config-cta")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-close-customize")?.addEventListener("click", () => customizeModal.classList.remove("open"));
+    document.getElementById("btn-done-customize")?.addEventListener("click", () => customizeModal.classList.remove("open"));
+    customizeModal?.addEventListener("click", (e) => { if (e.target === customizeModal) customizeModal.classList.remove("open"); });
 
-    if (btnCustomizeHome) btnCustomizeHome.addEventListener("click", openCustomizeModal);
-    document.getElementById("btn-close-customize")?.addEventListener("click", closeCustomizeModal);
-    document.getElementById("btn-done-customize")?.addEventListener("click", closeCustomizeModal);
-    customizeModal?.addEventListener("click", (e) => {
-      if (e.target === customizeModal) closeCustomizeModal();
-    });
-    document.getElementById("btn-reset-customize")?.addEventListener("click", () => {
-      const validIds = defaultTiles.map((t) => t.id);
-      saveHomeLayout({ order: [...validIds], hidden: [], known: [...validIds] });
-      applyHomeLayout();
+    document.getElementById("btn-select-all-modules")?.addEventListener("click", () => {
+      const cur = loadHomeLayout();
+      cur.selected = cur.order.filter(id => getAccess(id).visible);
+      saveHomeLayout(cur);
+      renderHomeCards();
       renderCustomizeList();
     });
 
-    applyHomeLayout();
-    window.addEventListener("ciavia:cloud-synced", applyHomeLayout);
-    window.addEventListener("ciavia:cloud-synced", updateLocalBadges);
+    document.getElementById("btn-close-picker")?.addEventListener("click", () => pickerModal.classList.remove("open"));
+    pickerModal?.addEventListener("click", (e) => { if (e.target === pickerModal) pickerModal.classList.remove("open"); });
+
+    // BANNER CAMBIO STILE
+    function syncUpdateStyleBanner() {
+      const banner = document.getElementById("update-style-banner");
+      if (!banner) return;
+      if (localStorage.getItem(STYLE_BANNER_ACK_KEY) === "1") {
+        banner.classList.remove("show");
+        return;
+      }
+      const u = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
+      const fbBtn = document.getElementById("btn-update-feedback");
+      if (fbBtn && u && u.is_tester) {
+        fbBtn.href = "tester.html";
+        fbBtn.textContent = "🧪 Invia feedback Tester";
+      }
+      banner.classList.add("show");
+    }
+    document.getElementById("btn-dismiss-update-banner")?.addEventListener("click", () => {
+      try { localStorage.setItem(STYLE_BANNER_ACK_KEY, "1"); } catch {}
+      document.getElementById("update-style-banner")?.classList.remove("show");
+    });
+
+    // SUPPORTER BANNER
+    function syncSupporterBanner() {
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
+      if (status && (status.role === "supporter" || status.role === "developer")) {
+        document.getElementById("supporter-banner-title").textContent = "⭐ Sei un Supporter — Grazie!";
+        document.getElementById("supporter-banner-desc").textContent = "Hai già attivi 30 token/giorno + 10 Pro.";
+        document.getElementById("supporter-banner-btn").textContent = "☕ Offri un caffè";
+      }
+    }
+
+    // TEMA & OROLOGIO
+    function applyTheme(mode) {
+      const isDark = mode !== "light";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    }
+    themeBtn?.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
 
     function updateDateTime() {
       if (!datetimeEl) return;
-      const now = new Date();
-      datetimeEl.textContent = now.toLocaleString("it-IT", {
-        weekday: "short",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
-    function showNotice(text) {
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-      noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) {
-        themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      }
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
-    }
-
-    function syncSupporterBanner() {
-      if (!supporterBanner) return;
-      try {
-        const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
-        const titleEl = document.getElementById("supporter-banner-title");
-        const descEl = document.getElementById("supporter-banner-desc");
-        const btnEl = document.getElementById("supporter-banner-btn");
-
-        if (status && status.role === "supporter") {
-          if (titleEl) titleEl.textContent = "⭐ Sei un Supporter CiavIA — Grazie!";
-          if (descEl) descEl.textContent = "Hai già 30 token/giorno + 10 IA Pro attivi. Se vuoi offrirci un altro caffè per i server, puoi farlo quando vuoi.";
-          if (btnEl) btnEl.textContent = "☕ Offri un caffè";
-        }
-      } catch {}
-    }
-    const TESTER_NOTICE_HIDE_KEY = "ciavia_hide_tester_notice_v1";
-
-    function closeTesterWelcomeModal() {
-      const modal = document.getElementById("tester-welcome-modal");
-      const chk = document.getElementById("chk-hide-tester-notice");
-      if (chk && chk.checked) {
-        try { localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1"); } catch {}
-      }
-      if (modal) modal.classList.remove("open");
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-    }
-
-    function openTesterWelcomeModal() {
-      const modal = document.getElementById("tester-welcome-modal");
-      if (!modal || document.querySelector(".install-modal-backdrop.open")) return;
-      const chk = document.getElementById("chk-hide-tester-notice");
-      if (chk) chk.checked = false;
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      modal.classList.add("open");
-    }
-
-    document.getElementById("btn-close-tester-modal")?.addEventListener("click", closeTesterWelcomeModal);
-    document.getElementById("btn-ok-tester-modal")?.addEventListener("click", closeTesterWelcomeModal);
-    document.getElementById("btn-go-tester-modal")?.addEventListener("click", () => {
-      const chk = document.getElementById("chk-hide-tester-notice");
-      if (chk && chk.checked) {
-        try { localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1"); } catch {}
-      }
-    });
-    document.getElementById("tester-welcome-modal")?.addEventListener("click", (e) => {
-      if (e.target.id === "tester-welcome-modal") closeTesterWelcomeModal();
-    });
-
-    async function syncTesterAccess() {
-      const wrap = document.getElementById("tester-action-wrap");
-      const token = localStorage.getItem("creabuild_auth_token_v1");
-      if (!token) {
-        if (wrap) wrap.style.display = "none";
-        return;
-      }
-
-      try {
-        const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
-        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
-          ? window.CreaBuildQuota.getAuthHeaders()
-          : {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${token}`
-            };
-        const res = await fetch(`${apiBase}/quota`, { headers });
-        const data = await res.json().catch(() => ({}));
-        const user = data?.user;
-        if (!user) return;
-
-        // 1. Aggiorna pulsante Tester e modale benvenuto tester
-        const isTester = user.is_tester === true;
-        if (wrap) wrap.style.display = isTester ? "inline-flex" : "none";
-        if (isTester && localStorage.getItem(TESTER_NOTICE_HIDE_KEY) !== "1") {
-          setTimeout(openTesterWelcomeModal, 500);
-        }
-
-        // 2. Aggiorna moduli in anteprima (es. Concorsi Pubblici)
-        if (Array.isArray(user.preview_modules)) {
-          try {
-            localStorage.setItem("ciavia_preview_modules_v1", JSON.stringify(user.preview_modules));
-          } catch {}
-          syncConcorsiPreviewTile();
-        }
-
-        // 3. Mostra messaggio personale dell'Admin con spunta di presa visione
-        const msg = (user.admin_message && typeof user.admin_message === "object" && String(user.admin_message.text || "").trim())
-          ? user.admin_message
-          : null;
-        if (msg) {
-          const modal = document.getElementById("admin-message-modal");
-          const titleEl = document.getElementById("admin-msg-modal-title");
-          const textEl = document.getElementById("admin-msg-modal-text");
-          const linkWrap = document.getElementById("admin-msg-modal-link-wrap");
-          const linkEl = document.getElementById("admin-msg-modal-link");
-          const ackWrap = document.getElementById("admin-msg-ack-wrap");
-          const chkAck = document.getElementById("chk-admin-msg-ack");
-          const btnConfirm = document.getElementById("btn-confirm-admin-msg");
-
-          if (modal && textEl && chkAck && btnConfirm) {
-            const requireAck = msg.ack_required !== false;
-            if (titleEl) titleEl.textContent = "💬 Messaggio da CiavIA";
-            textEl.textContent = String(msg.text || "").trim();
-
-            if (linkWrap && linkEl && msg.link) {
-              linkEl.href = String(msg.link).trim();
-              linkEl.textContent = String(msg.link_label || "Apri link").trim();
-              linkWrap.style.display = "block";
-            } else if (linkWrap) {
-              linkWrap.style.display = "none";
-            }
-
-            chkAck.checked = false;
-            if (ackWrap) ackWrap.style.display = requireAck ? "flex" : "none";
-
-            const setAckBtnState = () => {
-              const allowed = !requireAck || chkAck.checked;
-              btnConfirm.disabled = !allowed;
-              btnConfirm.style.opacity = allowed ? "1" : "0.45";
-              btnConfirm.style.cursor = allowed ? "pointer" : "not-allowed";
-            };
-            setAckBtnState();
-            chkAck.onchange = setAckBtnState;
-
-            btnConfirm.onclick = async () => {
-              if (requireAck && !chkAck.checked) return;
-              btnConfirm.disabled = true;
-              try {
-                await fetch(`${apiBase}/user/dismiss-admin-message`, {
-                  method: "POST",
-                  headers
-                });
-              } catch {}
-              modal.classList.remove("open");
-              document.documentElement.style.overflow = "";
-              document.body.style.overflow = "";
-            };
-
-            document.documentElement.style.overflow = "hidden";
-            document.body.style.overflow = "hidden";
-            modal.classList.add("open");
-          }
-        }
-      } catch {}
-    }
-
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const nextMode = document.body.classList.contains("dark-theme") ? "light" : "dark";
-        applyTheme(nextMode);
-      });
-    }
-
-    updateDateTime();
-    setInterval(updateDateTime, 30000);
-    updateLocalBadges();
-    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
-    window.addEventListener("load", syncSupporterBanner);
-
-    // --- ACCETTAZIONE OBBLIGATORIA PRIVACY AGGIORNATA (UTENTI GIÀ REGISTRATI) ---
-    const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
-
+    // PRIVACY
     function checkPrivacyUpdateModal() {
       if (localStorage.getItem(PRIVACY_VERSION_KEY) === "1") return;
-
       const modal = document.getElementById("privacy-update-modal");
       const chk = document.getElementById("chk-accept-privacy-update");
       const btnAccept = document.getElementById("btn-accept-privacy-update");
       const btnLogout = document.getElementById("btn-logout-privacy");
       if (!modal || !chk || !btnAccept) return;
 
-      chk.checked = false;
-      btnAccept.disabled = true;
-      btnAccept.style.opacity = "0.45";
-      btnAccept.style.cursor = "not-allowed";
-
       chk.onchange = () => {
         btnAccept.disabled = !chk.checked;
         btnAccept.style.opacity = chk.checked ? "1" : "0.45";
         btnAccept.style.cursor = chk.checked ? "pointer" : "not-allowed";
       };
-
       btnAccept.onclick = () => {
         if (!chk.checked) return;
         try { localStorage.setItem(PRIVACY_VERSION_KEY, "1"); } catch {}
         modal.classList.remove("open");
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
       };
-
-      if (btnLogout) {
-        btnLogout.onclick = () => {
-          const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-          if (isLogged && window.CreaBuildQuota && typeof window.CreaBuildQuota.logout === "function") {
-            window.CreaBuildQuota.logout();
-          } else {
-            try {
-              localStorage.removeItem("ciavia_guest_session_v1");
-              sessionStorage.removeItem("ciavia_guest_session_v1");
-            } catch {}
-            window.location.replace("benvenuto.html");
-          }
-        };
-      }
-
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      modal.classList.add("open");
-    }
-
-    const INSTALL_NOTICE_HIDE_KEY = "ciavia_hide_install_notice_v1";
-    const installNoticeBanner = document.getElementById("install-notice-banner");
-    const chkHideInstallNotice = document.getElementById("chk-hide-install-notice");
-    const btnNoticeOpenGuide = document.getElementById("btn-notice-open-guide");
-    const btnNoticeDismiss = document.getElementById("btn-notice-dismiss");
-
-    function syncInstallNoticeBanner(forceShow = false) {
-      if (!installNoticeBanner) return;
-      if (isAppInstalledMode() && !forceShow) {
-        installNoticeBanner.classList.remove("show");
-        return;
-      }
-      const hiddenByPref =
-        localStorage.getItem(INSTALL_NOTICE_HIDE_KEY) === "1" ||
-        localStorage.getItem(INSTALL_FLAG_KEY) === "1";
-      if (!forceShow && hiddenByPref) {
-        installNoticeBanner.classList.remove("show");
-        return;
-      }
-      if (chkHideInstallNotice) chkHideInstallNotice.checked = false;
-      installNoticeBanner.classList.add("show");
-    }
-
-    btnNoticeOpenGuide?.addEventListener("click", async () => {
-      if (chkHideInstallNotice?.checked) {
-        localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
-      }
-      installNoticeBanner?.classList.remove("show");
-
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (choice && choice.outcome === "accepted") {
-          localStorage.setItem(INSTALL_FLAG_KEY, "1");
-          hideInstallButton();
-        }
-        return;
-      }
-
-      openInstallGuide();
-    });
-
-    btnNoticeDismiss?.addEventListener("click", () => {
-      if (chkHideInstallNotice?.checked) {
-        localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
-      }
-      installNoticeBanner?.classList.remove("show");
-    });
-
-    const chkModalHideInstall = document.getElementById("chk-dont-show-install-again");
-    if (chkModalHideInstall) {
-      chkModalHideInstall.addEventListener("change", () => {
-        if (chkModalHideInstall.checked) {
-          localStorage.setItem(INSTALL_NOTICE_HIDE_KEY, "1");
+      btnLogout?.addEventListener("click", () => {
+        if (window.CreaBuildQuota && localStorage.getItem("creabuild_auth_token_v1")) {
+          window.CreaBuildQuota.logout();
         } else {
-          localStorage.removeItem(INSTALL_NOTICE_HIDE_KEY);
+          localStorage.removeItem("ciavia_guest_session_v1");
+          sessionStorage.removeItem("ciavia_guest_session_v1");
+          window.location.replace("benvenuto.html");
         }
       });
-    }
-
-    window.__ciaviaOpenInstallNotice = () => {
-      syncInstallNoticeBanner(true);
-      installNoticeBanner?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    window.addEventListener("load", () => {
-      setTimeout(() => syncInstallNoticeBanner(false), 350);
-    });
-
-    // --- ONBOARDING SCELTA SCHEDE PRIMO ACCESSO ---
-    function openFirstHomeModalIfNeeded() {
-      if (safeJsonParse(HOME_LAYOUT_KEY)) return;
-      if (document.querySelector(".install-modal-backdrop.open")) return;
-
-      const modal = document.getElementById("first-home-modal");
-      const listEl = document.getElementById("first-home-list");
-      const btnSave = document.getElementById("btn-first-home-save");
-      const btnAll = document.getElementById("btn-first-home-all");
-      if (!modal || !listEl || !btnSave) return;
-
-      const defaultChecked = new Set(["dieta.html", "eventi.html"]);
-      listEl.innerHTML = "";
-
-      defaultTiles.forEach((item) => {
-        if (item.el.hasAttribute("data-soon")) return;
-        const desc = (item.el.querySelector("p")?.textContent || "").trim();
-
-        const row = document.createElement("div");
-        row.className = "custom-row";
-
-        const label = document.createElement("label");
-        label.className = "custom-row-label";
-        label.style.alignItems = "flex-start";
-
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.value = item.id;
-        cb.checked = defaultChecked.has(item.id);
-        cb.style.marginTop = "2px";
-
-        const txtWrap = document.createElement("span");
-        txtWrap.innerHTML = `${item.icon} ${item.title}<br><small style="font-weight:500;color:var(--muted);">${desc}</small>`;
-
-        label.append(cb, txtWrap);
-        row.appendChild(label);
-        listEl.appendChild(row);
-      });
-
-      const closeAndApply = (hiddenIds) => {
-        const validIds = defaultTiles.map((t) => t.id);
-        saveHomeLayout({ order: [...validIds], hidden: hiddenIds, known: [...validIds] });
-        applyHomeLayout();
-        modal.classList.remove("open");
-        document.documentElement.style.overflow = "";
-        document.body.style.overflow = "";
-      };
-
-      btnSave.onclick = () => {
-        const checkedIds = Array.from(listEl.querySelectorAll('input[type="checkbox"]:checked')).map((c) => c.value);
-        if (!checkedIds.length) {
-          alert("Seleziona almeno una scheda per la tua Home.");
-          return;
-        }
-        const hiddenIds = defaultTiles.map((t) => t.id).filter((id) => !checkedIds.includes(id));
-        closeAndApply(hiddenIds);
-      };
-
-      if (btnAll) {
-        btnAll.onclick = () => closeAndApply([]);
-      }
-
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
       modal.classList.add("open");
     }
 
-    document.getElementById("btn-accept-privacy-update")?.addEventListener("click", () => {
-      setTimeout(openFirstHomeModalIfNeeded, 150);
-    });
+    window.updateLocalBadges = renderHomeCards;
+    window.addEventListener("ciavia:app-config-updated", renderHomeCards);
+    window.addEventListener("ciavia:preview-modules-updated", renderHomeCards);
+    window.addEventListener("ciavia:cloud-synced", renderHomeCards);
 
-    window.addEventListener("load", () => {
-      checkPrivacyUpdateModal();
-      setTimeout(openFirstHomeModalIfNeeded, 250);
-    });
-    window.addEventListener("load", syncTesterAccess);
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
+    renderHomeCards();
+    syncUpdateStyleBanner();
+    syncSupporterBanner();
+    checkPrivacyUpdateModal();
   </script>
-  <script src="quota.js"></script>
   <script src="tutorial.js"></script>
 </body>
 </html>
