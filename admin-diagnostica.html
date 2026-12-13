@@ -67,7 +67,6 @@
       gap: 16px;
     }
 
-    /* TESTATA TECNICA */
     .topbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -179,7 +178,6 @@
       padding: 8px 10px;
     }
 
-    /* BARRA FILTRI GLOBALE */
     .filter-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -193,7 +191,6 @@
       flex-wrap: wrap;
     }
 
-    /* KPI SEMPRE VISIBILI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -222,7 +219,6 @@
     }
     .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-    /* HUB BOTTONI CENTRALI */
     .hub-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -289,7 +285,6 @@
     .hub-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
     .hub-badge.err { background: var(--err-bg); color: var(--err-text); }
 
-    /* FINESTRE / MODALI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -327,7 +322,6 @@
     }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
-    /* GRAFICI E LISTE */
     .charts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -375,7 +369,7 @@
 
     .module-matrix {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
     }
     .mod-card {
@@ -384,11 +378,13 @@
       border-radius: 12px;
       padding: 12px;
       font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
     .mod-card strong {
       display: block;
       font-size: 13.5px;
-      margin-bottom: 6px;
       color: var(--primary);
     }
 
@@ -441,7 +437,6 @@
   </style>
 </head>
 <body>
-  <!-- BLOCCO SENZA SESSIONE -->
   <section id="lockedView" class="locked-card hidden">
     <div class="pill err" style="margin-bottom:10px;">Accesso Riservato</div>
     <h2 style="margin:0 0 8px;">🔒 Sessione Admin richiesta</h2>
@@ -451,7 +446,6 @@
     <a href="admin.html" class="btn-link primary">Vai al Centro di Controllo</a>
   </section>
 
-  <!-- CONTENUTO PROTETTO -->
   <div id="appScreen" class="wrap hidden">
     <header class="topbar">
       <div class="brand-left">
@@ -480,7 +474,6 @@
 
     <div id="msgBanner" class="msg-banner hidden"></div>
 
-    <!-- BARRA FILTRI GLOBALE -->
     <section class="filter-bar">
       <div class="row-actions">
         <span class="hub-title">Filtri Globali:</span>
@@ -504,10 +497,8 @@
       <span class="meta-txt mono" id="filterSummary">Filtro attivo: Tutti</span>
     </section>
 
-    <!-- KPI SEMPRE VISIBILI -->
     <section class="kpi-grid" id="kpiGrid"></section>
 
-    <!-- HUB FINESTRE ESPANDIBILI -->
     <section class="hub-section">
       <h2 class="hub-title">Moduli Diagnostica — Apri Finestra Dedicata</h2>
       <div class="hub-grid">
@@ -516,7 +507,7 @@
           <span class="hub-btn-icon">📈</span>
           <div>
             <div class="hub-btn-title">Modelli & Prestazioni</div>
-            <div class="hub-btn-desc">Chiamate per modello IA, utilizzo per pagina, latenza media e matrice moduli.</div>
+            <div class="hub-btn-desc">Chiamate per modello IA, catene configurate, latenza media e matrice moduli.</div>
           </div>
         </button>
 
@@ -546,6 +537,7 @@
             <div class="hub-btn-desc">Chiamate IA più lente (> 4s) ed eventi telemetria falliti per ottimizzare i moduli.</div>
           </div>
         </button>
+
         <button type="button" class="hub-btn" data-open-modal="modalOspiti">
           <span id="badgeOspiti" class="hub-badge ok">0</span>
           <span class="hub-btn-icon">👤</span>
@@ -568,6 +560,8 @@
       <div id="chartsGrid" class="charts-grid"></div>
       <div class="hub-title" style="margin-top:6px;">Dettaglio Modelli per Pagina / Modulo</div>
       <div id="modulesBreakdown" class="module-matrix"></div>
+      <div class="hub-title" style="margin-top:8px;">🔗 Profili & Catene Modelli Attive sul Server</div>
+      <div id="modelsChainsBox" class="module-matrix"></div>
     </div>
   </div>
 
@@ -610,6 +604,7 @@
       <div id="errorList" class="item-list"></div>
     </div>
   </div>
+
   <!-- FINESTRA 5: ATTIVITÀ OSPITI -->
   <div id="modalOspiti" class="modal-backdrop">
     <div class="modal">
@@ -623,6 +618,7 @@
       <div id="guestSessionsList" class="item-list"></div>
     </div>
   </div>
+
   <script>
     const DEFAULT_API_BASE = "https://crea-build-server.onrender.com";
     const SESSION_KEY_STORE = "ciavia_admin_session_key_v1";
@@ -641,15 +637,17 @@
       cacheItems: [],
       giorniDisponibili: [],
       ricerche_giornaliere: [],
-      telemetria: []
+      telemetria: [],
+      models_config: {},
+      models_profili: {}
     };
 
     function escapeText(s) {
       return String(s ?? "")
-        .replace(/&/g, "\x26amp;")
-        .replace(/</g, "\x26lt;")
-        .replace(/>/g, "\x26gt;")
-        .replace(/"/g, "\x26quot;");
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
     }
 
     function formatEurFromUsd(usdVal) {
@@ -657,7 +655,6 @@
       return `${eur.toFixed(4).replace(".", ",")} €`;
     }
 
-    // Orologio
     function updateClock() {
       $("liveClock").textContent = new Date().toLocaleString("it-IT", {
         day: "2-digit", month: "2-digit", year: "numeric",
@@ -667,7 +664,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Tema condiviso con admin.html
     function applyTheme(dark) {
       document.body.classList.toggle("dark", dark);
       $("themeBtn").textContent = dark ? "☀️ Tema" : "🌙 Tema";
@@ -690,7 +686,6 @@
       if (reason) $("lockedReason").textContent = reason;
     }
 
-    // Gestione finestre modali
     document.querySelectorAll("[data-open-modal]").forEach(btn => {
       btn.onclick = () => $(btn.dataset.openModal)?.classList.add("open");
     });
@@ -743,6 +738,35 @@
       }).join("") + `</div>`;
     }
 
+    function renderModelsChains() {
+      const profili = state.models_profili || {};
+      const cfg = state.models_config || {};
+      const entries = Object.entries(profili);
+
+      if (!entries.length) {
+        $("modelsChainsBox").innerHTML = `<div class="empty">Catene profili non disponibili.</div>`;
+        return;
+      }
+
+      const usedByModCount = Object.values(cfg).reduce((acc, p) => {
+        acc[p] = (acc[p] || 0) + 1;
+        return acc;
+      }, {});
+
+      $("modelsChainsBox").innerHTML = entries.map(([profKey, chain]) => {
+        const list = Array.isArray(chain) ? chain : [];
+        const assignedCount = usedByModCount[profKey] || 0;
+        return `
+          <div class="mod-card">
+            <strong>${escapeText(profKey)} (${assignedCount} ${assignedCount === 1 ? "modulo" : "moduli"})</strong>
+            <div class="mono" style="font-size:11.5px;line-height:1.45;">
+              ${escapeText(list.join(" → ") || "Nessun modello")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAll() {
       const modFilter = $("filterModule").value;
       const dayFilter = $("filterDay").value;
@@ -752,7 +776,6 @@
       const logsF = state.logs.filter(l => modFilter === "tutti" || l.modulo === modFilter);
       const cacheF = state.cacheItems.filter(c => modFilter === "tutti" || c.modulo === modFilter);
 
-      // Calcoli KPI
       const totalCalls = logsF.length;
       const cacheCalls = logsF.filter(l => l.da_cache).length;
       const cachePct = totalCalls ? Math.round((cacheCalls / totalCalls) * 100) : 0;
@@ -789,11 +812,9 @@
         </div>
       `;
 
-      // Badge bottoni
       $("badgeModelli").textContent = String(totalCalls);
       $("badgeCache").textContent = String(cacheF.length);
 
-      // 1. FINESTRA MODELLI & PRESTAZIONI
       const byModel = new Map();
       const byModCount = new Map();
       const byModLat = new Map();
@@ -847,15 +868,17 @@
 
       $("modulesBreakdown").innerHTML = byModModels.size
         ? [...byModModels.entries()].map(([mod, mm]) => {
+            const prof = state.models_config?.[mod] ? ` • profilo: ${state.models_config[mod]}` : "";
             const lines = [...mm.entries()]
               .sort((a, b) => b[1] - a[1])
-              .map(([mName, cnt]) => `<div>• ${escapeText(mName)}: <strong>${cnt}</strong></div>`)
+              .map(([mName, cnt]) => `<div>• <span class="mono">${escapeText(mName)}</span>: <strong>${cnt}</strong></div>`)
               .join("");
-            return `<div class="mod-card"><strong>${escapeText(mod)}</strong>${lines}</div>`;
+            return `<div class="mod-card"><strong>${escapeText(mod)}${escapeText(prof)}</strong>${lines}</div>`;
           }).join("")
         : `<div class="empty">Nessun dato per il filtro selezionato.</div>`;
 
-      // 2. FINESTRA CACHE SUPABASE
+      renderModelsChains();
+
       const cacheEl = $("cacheList");
       if (!cacheF.length) {
         cacheEl.innerHTML = `<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>`;
@@ -902,7 +925,6 @@
       $("btnClearDay").disabled = !state.canWrite || !dayFilter;
       $("btnClearAll").disabled = !state.canWrite || !state.cacheItems.length;
 
-      // 3. FINESTRA TRAFFICO & COSTI 30GG
       const byDayMap = new Map();
       for (const r of state.ricerche_giornaliere) {
         const d = r.data_giorno || "n/d";
@@ -946,7 +968,6 @@
         </div>
       `;
 
-      // 4. FINESTRA LENTEZZA & ERRORI
       const slowCalls = logsF
         .filter(l => !l.da_cache && Number(l.durata_ms) >= 4000)
         .sort((a, b) => Number(b.durata_ms) - Number(a.durata_ms))
@@ -995,7 +1016,6 @@
           `).join("")
         : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
 
-      // 5. FINESTRA ATTIVITÀ OSPITI
       const guestEvents = state.telemetria.filter(
         t => t.ruolo === "ospite" && (modFilter === "tutti" || t.modulo === modFilter)
       );
@@ -1112,9 +1132,10 @@
       const giorno = $("filterDay").value;
       const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
 
-      const [diag, ov] = await Promise.all([
+      const [diag, ov, modCfg] = await Promise.all([
         adminFetch(`/admin/diagnostica${qs}`),
-        adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] }))
+        adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] })),
+        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} }))
       ]);
 
       state.role = diag.role || "admin";
@@ -1124,6 +1145,8 @@
       state.giorniDisponibili = diag.giorniDisponibili || [];
       state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
       state.telemetria = ov.telemetria || [];
+      state.models_config = modCfg.config || {};
+      state.models_profili = modCfg.profili || {};
 
       $("roleBadge").textContent = state.role.toUpperCase();
       $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
@@ -1185,3 +1208,6 @@
   </script>
 </body>
 </html>
+```[cite: 5, 6, 7]
+
+Salva il file **`admin-diagnostica.html`** così com'è e fai push: hai sia la visualizzazione delle catene dei profili/modelli configurati sul server sia i log reali di utilizzo[cite: 5, 6, 7]. Come procedono i test con i nuovi quiz?
