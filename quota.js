@@ -1484,8 +1484,32 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         justify-self: end;
         display: inline-flex;
         align-items: center;
+        gap: 6px;
         max-width: 100%;
         min-width: 0;
+      }
+      .ciavia-star-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 34px;
+        padding: 0 9px;
+        margin-right: 6px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border: 1px solid #f59e0b;
+        color: #92400e !important;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      body.dark-theme .ciavia-star-pill {
+        background: rgba(245, 158, 11, 0.22);
+        border-color: rgba(251, 191, 36, 0.55);
+        color: #fcd34d !important;
       }
       .ciavia-cloud-slot {
         display: flex;
@@ -2440,4 +2464,60 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     checkUserExtras();
     setTimeout(checkUserExtras, 1600);
   });
+  (function initAccountStarBadge() {
+    function ensureStarBadge() {
+      const loginLink = document.querySelector('a.tool-btn[href*="login.html"]');
+      const rightSlot = loginLink ? (loginLink.closest(".ciavia-nav-right") || loginLink.parentElement) : null;
+      if (!rightSlot) return null;
+
+      let pill = document.getElementById("ciavia-header-star-pill");
+      if (!pill) {
+        pill = document.createElement("a");
+        pill.id = "ciavia-header-star-pill";
+        pill.href = "login.html#account-rank-box";
+        pill.className = "ciavia-star-pill";
+        pill.style.display = "none";
+        rightSlot.prepend(pill);
+      }
+      return pill;
+    }
+
+    function syncStarBadge() {
+      const pill = ensureStarBadge();
+      if (!pill) return;
+
+      const u = window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function"
+        ? window.CreaBuildQuota.getUser()
+        : null;
+      if (!u) {
+        pill.style.display = "none";
+        return;
+      }
+
+      let stars = 0;
+      try {
+        const prog = JSON.parse(localStorage.getItem("ciavia_concorsi_progress_v1") || "null");
+        stars = Math.max(0, Number(prog?.stars || 0));
+      } catch {}
+
+      if (stars > 0) {
+        pill.textContent = `⭐ ${stars}`;
+        pill.title = `Traguardi Account: ${stars} ${stars === 1 ? "Stella" : "Stelle"}`;
+        pill.style.display = "inline-flex";
+      } else {
+        pill.style.display = "none";
+      }
+    }
+
+    window.__ciaviaSyncStarBadge = syncStarBadge;
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(syncStarBadge, 50));
+    } else {
+      setTimeout(syncStarBadge, 50);
+    }
+
+    window.addEventListener("ciavia:cloud-synced", syncStarBadge);
+    window.addEventListener("ciavia:cloud-local-updated", syncStarBadge);
+  })();
 })();

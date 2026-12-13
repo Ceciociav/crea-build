@@ -946,21 +946,21 @@
       </div>
       <div class="modal-body">
         <div class="verify-box">
-          <strong>Come si generano i quiz:</strong><br />
-          Scegli materia, livello e numero di domande (5, 10 o 15). L'IA crea una simulazione inedita con spiegazione per ogni risposta (1 token).
+          <strong>Come funzionano i Quiz & l'Esame (1 token):</strong><br />
+          Scegli la materia e avvia un test del tuo livello (domande fisse a salire: 5, 8, 10, 12, 15) oppure una <strong>Simulazione Esame</strong> da 30 domande con timer da 30 minuti. Ogni prova si salva in automatico in <strong>AGENDA</strong>.
         </div>
         <div class="verify-box">
-          <strong>Livelli a step & Premi (+1 token a livello):</strong><br />
-          • <strong>Liv. 1 Base:</strong> 2 quiz → +1 token omaggio<br />
-          • <strong>Liv. 2 Intermedio:</strong> 3 quiz → +1 token omaggio<br />
-          • <strong>Liv. 3 Avanzato:</strong> 3 quiz → +1 token omaggio<br />
-          • <strong>Liv. 4 Esperto:</strong> 5 quiz → +1 token omaggio<br />
-          • <strong>Liv. 5 Impossibile:</strong> 10 quiz → +1 token omaggio<br />
-          <span class="option-meta">Tetto massimo premi: <strong>2 token omaggio al giorno</strong>.</span>
+          <strong>Livelli, Token Bonus & ⭐ Stelle Account:</strong><br />
+          • <strong>Liv. 1 Base:</strong> 2 quiz (5 dom.) → +1 token bonus<br />
+          • <strong>Liv. 2 Intermedio:</strong> 3 quiz (8 dom.) → +1 token bonus<br />
+          • <strong>Liv. 3 Avanzato:</strong> 3 quiz (10 dom.) → +1 token bonus<br />
+          • <strong>Liv. 4 Esperto:</strong> 5 quiz (12 dom.) → +1 token bonus<br />
+          • <strong>Liv. 5 Impossibile:</strong> 10 quiz (15 dom.) → +1 token bonus + <strong>⭐ 1 Stella Account</strong><br />
+          <span class="option-meta">Tetto massimo: <strong>2 token bonus al giorno</strong>. Al completamento del 5° livello il percorso riparte dal Livello 1 per accumulare nuove stelle sul tuo account.</span>
         </div>
         <div class="verify-box">
-          <strong>Rileggi errori & Riprova gratis (0 token):</strong><br />
-          Dopo la correzione (o dallo Storico nell'Agenda) puoi leggere tutte le spiegazioni, <strong>riprovare solo le domande sbagliate</strong> o rifare l'intero quiz a <strong>0 token</strong> finché non lo padroneggi.
+          <strong>Riprova errori gratis (0 token):</strong><br />
+          Dopo la correzione (o dall'AGENDA) puoi rileggere le spiegazioni, <strong>riprovare solo le domande sbagliate</strong> o rifare l'intero quiz a <strong>0 token</strong>.
         </div>
       </div>
       <div class="modal-footer" style="justify-content:flex-end;">
@@ -1212,7 +1212,9 @@
           folders: [],
           bonusAwarded: {},
           dailyBonusDate: todayISO(),
-          dailyBonusUsed: 0
+          dailyBonusUsed: 0,
+          stars: 0,
+          totalBonusTokens: 0
         };
       }
       prog.currentLevel = Math.max(1, Math.min(5, Number(prog.currentLevel) || 1));
@@ -1223,6 +1225,8 @@
       if (!prog.bonusAwarded || typeof prog.bonusAwarded !== "object") prog.bonusAwarded = {};
       if (!prog.dailyBonusDate) prog.dailyBonusDate = todayISO();
       prog.dailyBonusUsed = Number(prog.dailyBonusUsed || 0);
+      prog.stars = Math.max(0, Number(prog.stars || 0));
+      prog.totalBonusTokens = Math.max(0, Number(prog.totalBonusTokens || 0));
       prog.history.forEach(rec => {
         if (!rec.status) rec.status = "corrected";
         if (!rec.correctedAt && rec.status === "corrected") rec.correctedAt = rec.date || new Date().toISOString();
@@ -1538,7 +1542,7 @@
       document.getElementById("active-level-summary").textContent =
         `Livello ${lvlObj.id} • ${lvlObj.name} (${qCount} domande • ${counted}/${lvlObj.required} quiz)`;
       document.getElementById("bonus-daily-summary").textContent =
-        `Premi oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token • +1 token omaggio a fine livello`;
+        `⭐ Stelle: ${prog.stars} • ⚡ Token bonus vinti: ${prog.totalBonusTokens} • Oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP}`;
 
       const genBtn = document.getElementById("btn-gen-quiz");
       if (genBtn) genBtn.textContent = `📝 Genera Test • Liv. ${lvlObj.id} (${qCount} dom.)`;
@@ -1706,16 +1710,27 @@
 
           const card = document.getElementById(`q-card-${i}`);
           const exp = document.getElementById(`q-exp-${i}`);
-          card.querySelectorAll(".opt-btn").forEach(b => {
-            b.disabled = true;
-            b.classList.remove("selected", "correct", "wrong");
-            if (b.dataset.opt === right) b.classList.add("correct");
-            else if (b.dataset.opt === chosen) b.classList.add("wrong");
-          });
-          exp.style.display = "block";
-          exp.innerHTML = `<strong>Risposta corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "Nessuna spiegazione aggiuntiva.")}`;
+          if (card) {
+            card.querySelectorAll(".opt-btn").forEach(b => {
+              b.disabled = true;
+              b.classList.remove("selected", "correct", "wrong");
+              if (b.dataset.opt === right) b.classList.add("correct");
+              else if (b.dataset.opt === chosen && chosen) b.classList.add("wrong");
+            });
+          }
+          if (exp) {
+            exp.style.display = "block";
+            exp.innerHTML = `<strong>Risposta corretta: ${right}</strong> — ${escapeHtml(d.spiegazione || "Nessuna spiegazione aggiuntiva.")}`;
+          }
 
-          reviewItems.push({ num: i + 1, domanda: d.domanda, chosen: chosen || "Nessuna", right, isOk, spiegazione: d.spiegazione || "" });
+          reviewItems.push({
+            num: i + 1,
+            domanda: d.domanda,
+            chosen: chosen || "Nessuna",
+            right,
+            isOk,
+            spiegazione: d.spiegazione || ""
+          });
         });
 
         const totalQ = currentQuiz.domande.length;
@@ -1736,26 +1751,36 @@
 
           if (prevRuns.length >= lvlCfg.required && !prog.completedLevels.includes(lvlId)) {
             prog.completedLevels.push(lvlId);
-            if (lvlId < 5 && prog.currentLevel < lvlId + 1) {
-              prog.currentLevel = lvlId + 1;
-              unlockedNextLevel = true;
-            }
+
             if (!prog.bonusAwarded[lvlId]) {
               const remCap = getDailyBonusRemaining(prog);
               const granted = Math.min(1, remCap);
               const alreadyUsedBefore = Number(prog.dailyBonusUsed || 0);
               prog.bonusAwarded[lvlId] = { reward: granted, date: todayISO() };
               prog.dailyBonusUsed = alreadyUsedBefore + granted;
+              prog.totalBonusTokens = Number(prog.totalBonusTokens || 0) + granted;
 
               extraNote += granted > 0
-                ? `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> Hai vinto <strong>+1 Token omaggio</strong>.`
-                : `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> (Tetto premi giornaliero raggiunto).`;
+                ? `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> Hai ottenuto <strong>+1 Token bonus</strong>.`
+                : `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> (Tetto bonus giornaliero raggiunto).`;
 
               fetch(`${API_BASE}/concorsi/claim-reward`, {
                 method: "POST",
                 headers: getHeaders(),
                 body: JSON.stringify({ levelId: lvlId, allPerfect: false, alreadyAwarded: false, dailyBonusUsed: alreadyUsedBefore })
               }).then(r => r.json().catch(() => ({}))).then(d => { if (d && d._quota) syncQuotaFromResponse(d); }).catch(() => {});
+            }
+
+            if (lvlId < 5 && prog.currentLevel < lvlId + 1) {
+              prog.currentLevel = lvlId + 1;
+              unlockedNextLevel = true;
+            } else if (lvlId === 5) {
+              prog.stars = Number(prog.stars || 0) + 1;
+              prog.currentLevel = 1;
+              prog.levelRuns = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+              prog.completedLevels = [];
+              prog.bonusAwarded = {};
+              extraNote += `<br />⭐ <strong>Traguardo Account sbloccato!</strong> Hai ottenuto la tua <strong>Stella #${prog.stars}</strong>. Il percorso livelli riparte dal Livello 1 per accumulare nuove stelle e futuri vantaggi dedicati nella suite.`;
             }
           }
         }
@@ -1765,10 +1790,22 @@
         const finalId = prevRecord ? prevRecord.id : `qz_${Date.now().toString(36)}`;
 
         const finalRecord = {
-          id: finalId, status: "corrected", savedAt: prevRecord?.savedAt || nowIso, correctedAt: nowIso, date: nowIso,
-          folderId: prevRecord?.folderId || null, title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
-          materia: currentQuiz.materia || "", levelId: lvlId, levelName: isExam ? "Esame" : lvlCfg.name,
-          score: correctCount, total: totalQ, pct, items: reviewItems, quizData: currentQuiz
+          id: finalId,
+          status: "corrected",
+          reviewed: pct >= 100,
+          savedAt: prevRecord?.savedAt || nowIso,
+          correctedAt: nowIso,
+          date: nowIso,
+          folderId: prevRecord?.folderId || null,
+          title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
+          materia: currentQuiz.materia || "",
+          levelId: lvlId,
+          levelName: isExam ? "Esame" : lvlCfg.name,
+          score: correctCount,
+          total: totalQ,
+          pct,
+          items: reviewItems,
+          quizData: currentQuiz
         };
 
         if (!currentQuizIsReplay) {
@@ -1777,63 +1814,68 @@
           prog.history = prog.history.slice(0, 100);
           saveProgress(prog, true);
         }
+
+        currentQuizRecordId = null;
+        quizAnswers = {};
         renderLevelsUI();
 
-        document.getElementById("quiz-live-actions").style.display = "none";
+        const liveActions = document.getElementById("quiz-live-actions");
+        if (liveActions) liveActions.style.display = "none";
+
         const scoreBox = document.getElementById("quiz-score-box");
         scoreBox.style.display = "block";
-        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}<br /><span class="option-meta">Scorri sotto per rivedere ogni errore e spiegazione. Salvato in automatico in Agenda.</span>`;
+        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}<br /><span class="option-meta">Salvato in <strong>AGENDA → 📁 Quiz</strong>. Qui sotto hai le spiegazioni e i pulsanti di ripasso.</span>`;
 
         const postActions = document.getElementById("quiz-post-actions");
         postActions.style.display = "flex";
         postActions.innerHTML = `
           <div class="btn-row">
             ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Riprova solo gli errori (${wrongIndices.length})</button>` : ""}
-            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai tutto</button>
-            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Livello ${lvlId + 1}</button>` : ""}
+            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai quiz</button>
+            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Vai al Livello ${lvlId + 1}</button>` : ""}
           </div>
-          ${!currentQuizIsReplay ? `
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <label for="post-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁 Archivia in:</label>
-              <select id="post-folder-select" style="flex:1; min-width:160px; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:12px; font-weight:700;">
-                ${buildFolderOptionsHtml(prog.folders, finalRecord.folderId)}
-              </select>
-            </div>
-          ` : ""}
           <div class="btn-row" style="justify-content:space-between;">
             <div class="btn-row">
               <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
               <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
-              <button type="button" class="chip-btn" id="btn-post-change">🔄 Cambia</button>
+              <button type="button" class="chip-btn" id="btn-post-change">📝 Nuovo quiz</button>
             </div>
             ${!currentQuizIsReplay ? `<button type="button" class="chip-btn danger" id="btn-post-delete">🗑️ Elimina</button>` : ""}
           </div>
         `;
 
-        document.getElementById("btn-retry-wrong")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, wrongIndices));
-        document.getElementById("btn-retry-all")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, null));
+        const snapshotQuiz = currentQuiz;
+        document.getElementById("btn-retry-wrong")?.addEventListener("click", () => launchPracticeRetry(snapshotQuiz, wrongIndices));
+        document.getElementById("btn-retry-all")?.addEventListener("click", () => launchPracticeRetry(snapshotQuiz, null));
         document.getElementById("btn-go-next-lvl")?.addEventListener("click", () => {
-          currentQuiz = null; currentQuizCorrected = false; renderLevelsUI(); showQuizView("setup");
+          currentQuiz = null;
+          currentQuizCorrected = false;
+          document.getElementById("quiz-arena").innerHTML = "";
+          renderLevelsUI();
+          showQuizView("setup");
         });
         document.getElementById("btn-post-change")?.addEventListener("click", () => {
-          currentQuiz = null; currentQuizCorrected = false; renderLevelsUI(); showQuizView("setup");
-        });
-        document.getElementById("post-folder-select")?.addEventListener("change", (ev) => {
-          const p = loadProgress();
-          const target = p.history.find(h => h.id === finalId);
-          if (target) { target.folderId = ev.target.value || null; saveProgress(p, true); showToast("📁 Quiz archiviato!"); }
+          currentQuiz = null;
+          currentQuizCorrected = false;
+          document.getElementById("quiz-arena").innerHTML = "";
+          renderLevelsUI();
+          showQuizView("setup");
         });
         document.getElementById("btn-post-copy")?.addEventListener("click", () => copyText(buildQuizShareText(finalRecord)));
         document.getElementById("btn-post-wa")?.addEventListener("click", () => openWhatsApp(buildQuizShareText(finalRecord)));
         document.getElementById("btn-post-delete")?.addEventListener("click", () => {
-          if (!window.confirm("Hai verificato gli errori e vuoi eliminare definitivamente questo quiz dallo storico?")) return;
+          if (!window.confirm("Vuoi eliminare questo quiz dall'AGENDA?")) return;
           const p = loadProgress();
           p.history = p.history.filter(h => h.id !== finalId);
           saveProgress(p, true);
-          currentQuiz = null; currentQuizRecordId = null; currentQuizCorrected = false;
-          renderLevelsUI(); showQuizView("setup");
-          showToast("🗑️ Quiz eliminato dallo storico");
+          currentQuiz = null;
+          currentQuizCorrected = false;
+          document.getElementById("quiz-arena").innerHTML = "";
+          renderLevelsUI();
+          showQuizView("setup");
+          showToast("🗑️ Quiz eliminato");
         });
+
         scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
