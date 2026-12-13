@@ -577,6 +577,7 @@
     <nav class="tabs-bar" id="tabsBar">
       <button type="button" class="tab-btn active" data-tab="tabModuli">🧩 Moduli & Visibilità</button>
       <button type="button" class="tab-btn" data-tab="tabBanner">📢 Banner App</button>
+      <button type="button" class="tab-btn" data-tab="tabUi">🎨 Aspetto & UI</button>
       <button type="button" class="tab-btn" data-tab="tabUtenti">👥 Utenti & Ruoli</button>
       <button type="button" class="tab-btn" data-tab="tabSupporter">⭐ Supporter <span id="tabBadgeSupporter" class="tab-badge hidden">0</span></button>
       <button type="button" class="tab-btn" data-tab="tabSegnalazioni">📩 Segnalazioni <span id="tabBadgeSegnalazioni" class="tab-badge hidden">0</span></button>
@@ -660,7 +661,83 @@
         </div>
       </div>
     </section>
+    <!-- TAB: ASPETTO & UI -->
+    <section id="tabUi" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 Aspetto Suite, Icona Arco C & Barra Superiore</h2>
+          <div class="meta-txt">Personalizza colori, dimensioni, icone e glow. Le modifiche si applicano in tempo reale su tutte le pagine tramite <code>quota.js</code>.</div>
+        </div>
+        <div id="uiSaveMsg" class="meta-txt"></div>
+      </div>
 
+      <!-- ANTEPRIMA DAL VIVO -->
+      <div class="section-title">Anteprima dal vivo</div>
+      <div id="uiLivePreview" style="padding:16px;border-radius:20px;border:1px solid #3b82f6;background:linear-gradient(135deg,#1e3a8a,#0f172a);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="uiPrevLogoWrap"></div>
+          <div>
+            <div id="uiPrevBrand" style="font-size:20px;font-weight:800;color:#f1f5f9;">Ciav</div>
+            <div style="font-size:12px;color:#94a3b8;">Anteprima testata orizzontale minimal</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span id="uiPrevBtnMenu" style="display:inline-flex;align-items:center;gap:6px;padding:0 14px;background:rgba(15,23,42,0.75);color:#f1f5f9;font-weight:700;border:1px solid #3b82f6;">☰ Menu</span>
+          <span id="uiPrevBtnHome" style="display:inline-flex;align-items:center;gap:6px;padding:0 14px;background:rgba(59,130,246,0.22);color:#fff;font-weight:700;border:1px solid #3b82f6;">🏠 Home</span>
+          <span id="uiPrevBtnProf" style="display:inline-flex;align-items:center;gap:6px;padding:0 14px;background:rgba(15,23,42,0.75);color:#f1f5f9;font-weight:700;border:1px solid #3b82f6;">👤 Profilo</span>
+        </div>
+      </div>
+
+      <div class="section-title">1. Brand & Tema predefinito</div>
+      <div class="form-grid">
+        <label class="field">Nome brand <input id="uiBrandName" type="text" maxlength="24" /></label>
+        <label class="field">Tema predefinito
+          <select id="uiDefaultTheme">
+            <option value="dark">🌙 Dark Mode (Consigliato)</option>
+            <option value="light">☀️ Light Mode</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;padding-top:18px;">
+          <input id="uiHideIa" type="checkbox" style="width:auto;" />
+          <span>Nascondi scritta "IA"</span>
+        </label>
+      </div>
+
+      <div class="section-title">2. Icona Arco C + Punto Centrale</div>
+      <div class="form-grid">
+        <label class="field">Colore Arco (inizio) <input id="uiLogoStart" type="color" /></label>
+        <label class="field">Colore Arco (fine) <input id="uiLogoEnd" type="color" /></label>
+        <label class="field">Colore Punto centrale <input id="uiLogoDot" type="color" /></label>
+        <label class="field">Dimensione (30-68 px) <input id="uiLogoSize" type="number" min="30" max="68" /></label>
+        <label class="field">Effetto Glow (0-30 px) <input id="uiLogoGlow" type="number" min="0" max="30" /></label>
+      </div>
+
+      <div class="section-title">3. Barra Superiore (Menu / Home / Profilo)</div>
+      <div class="form-grid">
+        <label class="field">Icona Menu <input id="uiIconMenu" type="text" maxlength="8" /></label>
+        <label class="field">Icona Home <input id="uiIconHome" type="text" maxlength="8" /></label>
+        <label class="field">Icona Profilo <input id="uiIconProfile" type="text" maxlength="8" /></label>
+        <label class="field">Altezza tasti (36-56 px) <input id="uiNavHeight" type="number" min="36" max="56" /></label>
+        <label class="field">Rotondità (8-999 px) <input id="uiNavRadius" type="number" min="8" max="999" /></label>
+        <label class="field">Testo (12-16 px) <input id="uiNavFont" type="number" min="12" max="16" step="0.5" /></label>
+        <label class="field">Colore accento <input id="uiNavAccent" type="color" /></label>
+        <label class="field">Glow tasti (0-28 px) <input id="uiNavGlow" type="number" min="0" max="28" /></label>
+      </div>
+
+      <div class="section-title">4. Banner Orizzontale di Testata</div>
+      <div class="form-grid">
+        <label class="field">Sfondo inizio <input id="uiBanStart" type="color" /></label>
+        <label class="field">Sfondo fine <input id="uiBanEnd" type="color" /></label>
+        <label class="field">Colore bordo <input id="uiBanBorder" type="color" /></label>
+        <label class="field">Rotondità (10-32 px) <input id="uiBanRadius" type="number" min="10" max="32" /></label>
+        <label class="field">Glow banner (0-30 px) <input id="uiBanGlow" type="number" min="0" max="30" /></label>
+      </div>
+
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="uiResetBtn" type="button">🔄 Ripristina Default</button>
+        <button id="uiSaveBtn" class="primary" type="button">💾 Salva Aspetto & UI</button>
+      </div>
+    </section>
     <!-- TAB 3: UTENTI & RUOLI -->
     <section id="tabUtenti" class="tab-panel">
       <div class="panel-head">
@@ -874,6 +951,8 @@
       models_profili: {},
       app_modules: { viaggi: "attivo", concorsi: "anteprima", pc_giochi: "anteprima", testi: "anteprima", ogni_giorno: "anteprima" },
       app_banner: { active: false, text: "", link: "", link_label: "", type: "info", target: "tutti", ack_required: false },
+      ui_theme: {},
+      defaults_ui: {},
       replyTicketId: null,
       msgTargetUserId: null,
       pendingConfirmAction: null
@@ -1693,7 +1772,124 @@
         };
       });
     }
+    function buildArcLogoSvg(u) {
+      const sz = Number(u.logoSize || 44);
+      const glow = Number(u.logoGlow || 0);
+      return `
+        <svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="none" style="display:block;flex-shrink:0;filter:${glow ? `drop-shadow(0 0 ${glow}px ${u.logoDotColor})` : "none"};">
+          <defs>
+            <linearGradient id="admArcGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="${u.logoColorStart}" />
+              <stop offset="100%" stop-color="${u.logoColorEnd}" />
+            </linearGradient>
+          </defs>
+          <path d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#admArcGrad)" stroke-width="13" stroke-linecap="round" />
+          <circle cx="52" cy="50" r="10.5" fill="${u.logoDotColor}" />
+        </svg>
+      `;
+    }
 
+    function readUiForm() {
+      return {
+        brandName: $("uiBrandName").value.trim() || "Ciav",
+        defaultTheme: $("uiDefaultTheme").value,
+        hideIaLabel: $("uiHideIa").checked,
+        logoColorStart: $("uiLogoStart").value,
+        logoColorEnd: $("uiLogoEnd").value,
+        logoDotColor: $("uiLogoDot").value,
+        logoSize: Number($("uiLogoSize").value || 44),
+        logoGlow: Number($("uiLogoGlow").value || 0),
+        iconMenu: $("uiIconMenu").value.trim() || "☰",
+        iconHome: $("uiIconHome").value.trim() || "🏠",
+        iconProfile: $("uiIconProfile").value.trim() || "👤",
+        navBtnHeight: Number($("uiNavHeight").value || 44),
+        navBtnRadius: Number($("uiNavRadius").value || 999),
+        navFontSize: Number($("uiNavFont").value || 13.5),
+        navAccentColor: $("uiNavAccent").value,
+        navGlow: Number($("uiNavGlow").value || 0),
+        bannerGradStart: $("uiBanStart").value,
+        bannerGradEnd: $("uiBanEnd").value,
+        bannerBorderColor: $("uiBanBorder").value,
+        bannerRadius: Number($("uiBanRadius").value || 20),
+        bannerGlow: Number($("uiBanGlow").value || 0)
+      };
+    }
+
+    function updateUiPreview() {
+      const u = readUiForm();
+      const box = $("uiLivePreview");
+      if (!box) return;
+      box.style.background = `linear-gradient(135deg, ${u.bannerGradStart}, ${u.bannerGradEnd})`;
+      box.style.borderColor = u.bannerBorderColor;
+      box.style.borderRadius = `${u.bannerRadius}px`;
+      box.style.boxShadow = u.bannerGlow ? `0 0 ${u.bannerGlow}px ${u.bannerBorderColor}55` : "none";
+      $("uiPrevLogoWrap").innerHTML = buildArcLogoSvg(u);
+      $("uiPrevBrand").textContent = u.brandName;
+
+      const applyBtn = (el, txt) => {
+        el.textContent = txt;
+        el.style.height = `${u.navBtnHeight}px`;
+        el.style.borderRadius = `${u.navBtnRadius}px`;
+        el.style.fontSize = `${u.navFontSize}px`;
+        el.style.borderColor = u.navAccentColor;
+        el.style.boxShadow = u.navGlow ? `0 0 ${u.navGlow}px ${u.navAccentColor}55` : "none";
+      };
+      applyBtn($("uiPrevBtnMenu"), `${u.iconMenu} Menu`);
+      applyBtn($("uiPrevBtnHome"), `${u.iconHome} Home`);
+      applyBtn($("uiPrevBtnProf"), `${u.iconProfile} Profilo`);
+    }
+
+    function renderUiTab() {
+      const u = { ...(state.defaults_ui || {}), ...(state.ui_theme || {}) };
+      if (!$("uiBrandName")) return;
+      $("uiBrandName").value = u.brandName || "Ciav";
+      $("uiDefaultTheme").value = u.defaultTheme || "dark";
+      $("uiHideIa").checked = u.hideIaLabel !== false;
+      $("uiLogoStart").value = u.logoColorStart || "#ffffff";
+      $("uiLogoEnd").value = u.logoColorEnd || "#2563eb";
+      $("uiLogoDot").value = u.logoDotColor || "#06b6d4";
+      $("uiLogoSize").value = u.logoSize ?? 44;
+      $("uiLogoGlow").value = u.logoGlow ?? 14;
+      $("uiIconMenu").value = u.iconMenu || "☰";
+      $("uiIconHome").value = u.iconHome || "🏠";
+      $("uiIconProfile").value = u.iconProfile || "👤";
+      $("uiNavHeight").value = u.navBtnHeight ?? 44;
+      $("uiNavRadius").value = u.navBtnRadius ?? 999;
+      $("uiNavFont").value = u.navFontSize ?? 13.5;
+      $("uiNavAccent").value = u.navAccentColor || "#3b82f6";
+      $("uiNavGlow").value = u.navGlow ?? 10;
+      $("uiBanStart").value = u.bannerGradStart || "#1e3a8a";
+      $("uiBanEnd").value = u.bannerGradEnd || "#0f172a";
+      $("uiBanBorder").value = u.bannerBorderColor || "#3b82f6";
+      $("uiBanRadius").value = u.bannerRadius ?? 20;
+      $("uiBanGlow").value = u.bannerGlow ?? 12;
+      $("uiSaveBtn").disabled = !state.canWrite;
+      $("uiResetBtn").disabled = !state.canWrite;
+      updateUiPreview();
+    }
+
+    ["uiBrandName","uiDefaultTheme","uiHideIa","uiLogoStart","uiLogoEnd","uiLogoDot","uiLogoSize","uiLogoGlow",
+     "uiIconMenu","uiIconHome","uiIconProfile","uiNavHeight","uiNavRadius","uiNavFont","uiNavAccent","uiNavGlow",
+     "uiBanStart","uiBanEnd","uiBanBorder","uiBanRadius","uiBanGlow"].forEach(id => {
+      $(id)?.addEventListener("input", updateUiPreview);
+      $(id)?.addEventListener("change", updateUiPreview);
+    });
+
+    $("uiSaveBtn")?.addEventListener("click", async () => {
+      $("uiSaveMsg").textContent = "Salvataggio...";
+      try {
+        const res = await adminFetch("/admin/app-config", { method: "POST", body: { ui_theme: readUiForm() } });
+        state.ui_theme = res.ui_theme || readUiForm();
+        $("uiSaveMsg").textContent = res.dbWarning ? `⚠️ In memoria (${res.dbWarning})` : "✅ Aspetto salvato";
+      } catch (e) { $("uiSaveMsg").textContent = `❌ ${e.message}`; }
+    });
+
+    $("uiResetBtn")?.addEventListener("click", () => {
+      if (!window.confirm("Ripristinare i valori predefiniti dell'interfaccia?")) return;
+      state.ui_theme = { ...(state.defaults_ui || {}) };
+      renderUiTab();
+      $("uiSaveMsg").textContent = "Valori ripristinati: premi Salva per confermare.";
+    });
     // CARICAMENTO DATI
     async function loadAllData() {
       const ping = await adminFetch("/admin/ping");
@@ -1733,10 +1929,12 @@
       state.models_profili = modCfg.profili || {};
       if (appCfg.modules) state.app_modules = appCfg.modules;
       if (appCfg.banner) state.app_banner = appCfg.banner;
-
+      if (appCfg.ui_theme) state.ui_theme = appCfg.ui_theme;
+      if (appCfg.defaults_ui) state.defaults_ui = appCfg.defaults_ui;
       renderKpisAndBadges();
       renderModulesTab();
       renderBannerTab();
+      renderUiTab();
       renderUsers();
       renderSupporterRequests();
       renderTickets();
