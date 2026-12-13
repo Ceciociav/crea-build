@@ -788,36 +788,41 @@
     </div>
   </div>
 
-  <!-- MODALE 3: AGENDA UNICA (CONCORSI SALVATI + STORICO QUIZ) -->
+  <!-- MODALE 3: AGENDA UNICA A CARTELLE (STILE DIARIO VIAGGI) -->
   <div class="modal-backdrop" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="agenda-modal-title">🗂️ AGENDA</h3>
+        <span id="agenda-saved-num" hidden>0</span>
+        <span id="agenda-quiz-num" hidden>0</span>
         <button type="button" class="btn-secondary" data-close-modal="agenda-modal">✕ Chiudi</button>
       </div>
 
-      <!-- SWITCH PRINCIPALE AGENDA -->
-      <div style="padding:12px 16px 0; flex-shrink:0;">
-        <div class="segment-bar" role="tablist">
-          <button type="button" class="segment-btn active" id="tab-agenda-saved">⭐ Concorsi Salvati (<span id="agenda-saved-num">0</span>)</button>
-          <button type="button" class="segment-btn" id="tab-agenda-history">🏆 Storico Quiz (<span id="agenda-quiz-num">0</span>)</button>
-        </div>
+      <!-- LIVELLO 0: CARTELLE PRINCIPALI (CONCORSI / QUIZ) -->
+      <div class="modal-body" id="agenda-root-view">
+        <p class="modal-intro">Tutto ordinato in automatico: bandi salvati per tipologia e quiz per materia con stato errori.</p>
+        <div id="agenda-root-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- SEZIONE A: CONCORSI SALVATI A CARTELLE PER TIPOLOGIA -->
-      <div class="modal-body" id="saved-folders-view">
-        <p class="modal-intro">Bandi salvati ordinati in automatico per tipologia di concorso.</p>
+      <!-- LIVELLO 1A: CARTELLE CONCORSI PER TIPOLOGIA -->
+      <div class="modal-body" id="saved-folders-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-saved-root-back">← AGENDA</button>
+          <strong style="font-size:15px;">📁 Concorsi</strong>
+        </div>
         <div id="saved-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
+      <!-- LIVELLO 2A: LISTA BANDI NELLA TIPOLOGIA -->
       <div class="modal-body" id="saved-list-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <button type="button" class="btn-secondary" id="btn-saved-folders-back">← Cartelle</button>
+          <button type="button" class="btn-secondary" id="btn-saved-folders-back">← Concorsi</button>
           <strong id="saved-folder-name" style="font-size:15px;">📁 Tipologia</strong>
         </div>
         <div id="saved-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
+      <!-- LIVELLO 3A: SCHEDA DETTAGLIO BANDO -->
       <div class="modal-body" id="saved-detail-view" style="display:none;">
         <div class="option-top" style="align-items:center;">
           <button type="button" class="btn-secondary" id="btn-saved-back">← Torna alla cartella</button>
@@ -857,43 +862,29 @@
         <button type="button" class="chip-btn danger" id="btn-saved-delete">🗑️ Elimina</button>
       </div>
 
-      <!-- SEZIONE B: STORICO QUIZ & CARTELLE -->
-      <div class="modal-body" id="history-browse-view" style="display:none;">
-        <div id="pending-section" style="display:none; flex-direction:column; gap:8px;">
-          <div class="option-top">
-            <h4 class="section-subhead">⏳ Da completare / correggere</h4>
-            <span class="badge warn" id="pending-count-badge">0</span>
-          </div>
-          <div id="pending-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-          <div class="section-divider" style="padding-top:4px;"></div>
+      <!-- LIVELLO 1B: CARTELLE QUIZ PER MATERIA -->
+      <div class="modal-body" id="quiz-folders-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-quiz-root-back">← AGENDA</button>
+          <strong style="font-size:15px;">📁 Quiz</strong>
         </div>
-
-        <div class="option-top" style="align-items:center;">
-          <div class="breadcrumb-bar" id="folder-breadcrumb"></div>
-          <div class="btn-row">
-            <button type="button" class="chip-btn" id="btn-new-folder">➕ Cartella</button>
-            <select id="history-sort" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;">
-              <option value="date">Più recenti</option>
-              <option value="score">Punteggio</option>
-            </select>
-          </div>
-        </div>
-
-        <p class="option-meta" id="folder-hint" style="margin:0;">
-          Tieni premuto su una cartella (o tocca <strong>⋮</strong>) per rinominarla, creare sottocartelle o eliminarla.
-        </p>
-
-        <div id="folders-grid" class="folders-grid"></div>
-        <div id="corrected-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="quiz-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <div class="modal-body" id="history-detail-view" style="display:none;">
+      <!-- LIVELLO 2B: LISTA QUIZ NELLA MATERIA -->
+      <div class="modal-body" id="quiz-list-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-quiz-folders-back">← Quiz</button>
+          <strong id="quiz-folder-name" style="font-size:15px;">📁 Materia</strong>
+        </div>
+        <div id="quiz-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 3B: SCHEDA REVISIONE QUIZ & ERRORI -->
+      <div class="modal-body" id="quiz-detail-view" style="display:none;">
         <div class="option-top" style="align-items:center;">
-          <button type="button" class="btn-secondary" id="btn-history-back">← Torna allo Storico</button>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <label for="detail-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁</label>
-            <select id="detail-folder-select" style="padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--surface-subtle); color:var(--text); font-size:12px; font-weight:700;"></select>
-          </div>
+          <button type="button" class="btn-secondary" id="btn-quiz-detail-back">← Torna alla cartella</button>
+          <button type="button" class="chip-btn" id="btn-toggle-quiz-reviewed"></button>
         </div>
 
         <div class="option-card">
@@ -909,7 +900,7 @@
         <div id="review-body" style="display:flex; flex-direction:column; gap:9px;"></div>
       </div>
 
-      <div class="modal-footer" id="history-detail-footer" style="display:none;">
+      <div class="modal-footer" id="quiz-detail-footer" style="display:none;">
         <div class="btn-row">
           <button type="button" class="chip-btn" id="btn-review-copy">📋 Copia</button>
           <button type="button" class="chip-btn wa" id="btn-review-wa">💬 WhatsApp</button>
@@ -1937,52 +1928,144 @@
     });
 
     // =========================================================
-    // MODALE 3: AGENDA UNICA (SALVATI + STORICO QUIZ)
+    // MODALE 3: AGENDA UNICA A CARTELLE (CONCORSI + QUIZ)
     // =========================================================
+    let currentAgendaView = "root";
     let openedSavedFolder = null;
+    let openedQuizFolder = null;
 
-    function switchAgendaTab(tab) {
-      activeAgendaTab = tab;
-      document.getElementById("tab-agenda-saved").classList.toggle("active", tab === "saved");
-      document.getElementById("tab-agenda-history").classList.toggle("active", tab === "history");
+    function getQuizSubjectFolder(rec) {
+      if (rec.levelName === "Esame" || rec.quizData?.isExam) return "🎓 Simulazioni Esame";
+      const raw = String(rec.materia || rec.title || "Quiz Generali").trim();
+      const cleaned = raw
+        .replace(/^(Test|Simulazione Esame|Ripasso errori|Ripasso)\s*:\s*/i, "")
+        .split("(")[0]
+        .trim();
+      return cleaned.slice(0, 42) || "Quiz Generali";
+    }
 
-      ["saved-folders-view", "saved-list-view", "saved-detail-view", "saved-detail-footer", "history-browse-view", "history-detail-view", "history-detail-footer"]
-        .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+    function getQuizStatusInfo(rec) {
+      if (rec.status === "pending") {
+        return { label: "⏳ In corso", badgeClass: "warn", needsReview: true };
+      }
+      const total = Number(rec.total || 0);
+      const score = Number(rec.score || 0);
+      const pct = Number(rec.pct ?? Math.round((score / Math.max(1, total)) * 100));
+      const errors = Math.max(0, total - score);
+      if (pct >= 100 || errors === 0) {
+        return { label: "✅ Perfetto 100%", badgeClass: "ok", needsReview: false };
+      }
+      if (rec.reviewed) {
+        return { label: `☑️ Controllato (${pct}%)`, badgeClass: "ok", needsReview: false };
+      }
+      return { label: `⚠️ ${errors} ${errors === 1 ? "errore" : "errori"}`, badgeClass: "warn", needsReview: true };
+    }
 
-      if (tab === "saved") {
-        showSavedView("folders");
-        renderSavedFolders();
-      } else {
-        currentFolderId = null;
-        document.getElementById("history-browse-view").style.display = "flex";
-        renderHistoryBrowse();
+    function showAgendaView(view) {
+      currentAgendaView = view;
+      const views = [
+        "agenda-root-view",
+        "saved-folders-view", "saved-list-view", "saved-detail-view", "saved-detail-footer",
+        "quiz-folders-view", "quiz-list-view", "quiz-detail-view", "quiz-detail-footer"
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+
+      const showEl = id => { const el = document.getElementById(id); if (el) el.style.display = "flex"; };
+      if (view === "root") {
+        openedSavedFolder = null; openedSavedId = null;
+        openedQuizFolder = null; openedReviewId = null;
+        showEl("agenda-root-view");
+      } else if (view === "saved-folders") {
+        openedSavedFolder = null; openedSavedId = null;
+        showEl("saved-folders-view");
+      } else if (view === "saved-list") {
+        openedSavedId = null;
+        showEl("saved-list-view");
+      } else if (view === "saved-detail") {
+        showEl("saved-detail-view");
+        showEl("saved-detail-footer");
+      } else if (view === "quiz-folders") {
+        openedQuizFolder = null; openedReviewId = null;
+        showEl("quiz-folders-view");
+      } else if (view === "quiz-list") {
+        openedReviewId = null;
+        showEl("quiz-list-view");
+      } else if (view === "quiz-detail") {
+        showEl("quiz-detail-view");
+        showEl("quiz-detail-footer");
       }
     }
 
-    document.getElementById("btn-open-agenda").addEventListener("click", () => {
-      switchAgendaTab(activeAgendaTab);
-      openModal("agenda-modal");
-    });
-    document.getElementById("tab-agenda-saved").addEventListener("click", () => switchAgendaTab("saved"));
-    document.getElementById("tab-agenda-history").addEventListener("click", () => switchAgendaTab("history"));
+    function renderAgendaRoot() {
+      const container = document.getElementById("agenda-root-list");
+      const concorsi = loadSavedConcorsi();
+      const quizList = loadProgress().history;
+      syncDashboardBadges();
 
-    // --- CONCORSI SALVATI A CARTELLE ---
-    function showSavedView(view) {
-      document.getElementById("saved-folders-view").style.display = view === "folders" ? "flex" : "none";
-      document.getElementById("saved-list-view").style.display = view === "list" ? "flex" : "none";
-      document.getElementById("saved-detail-view").style.display = view === "detail" ? "flex" : "none";
-      document.getElementById("saved-detail-footer").style.display = view === "detail" ? "flex" : "none";
-      if (view === "folders") { openedSavedFolder = null; openedSavedId = null; }
-      if (view === "list") openedSavedId = null;
+      if (!concorsi.length && !quizList.length) {
+        container.innerHTML = `<div class="empty-state">La tua AGENDA è vuota.<br />Salva un bando da <strong>🔍 Cerca Concorsi</strong> oppure completa un test su <strong>📝 Simulatore Quiz</strong>: le cartelle si creano in automatico.</div>`;
+        return;
+      }
+
+      const cards = [];
+      if (concorsi.length) {
+        const aperti = concorsi.filter(x => !isConcorsoExpired(x)).length;
+        cards.push(`
+          <div class="folder-card" data-open-root="concorsi">
+            <div>
+              <strong style="font-size:15.5px;">📁 Concorsi</strong>
+              <div class="option-meta">${concorsi.length} ${concorsi.length === 1 ? "bando salvato" : "bandi salvati"}${aperti ? ` • ${aperti} aperti` : ""}</div>
+            </div>
+            <span class="badge ok">Apri →</span>
+          </div>
+        `);
+      }
+
+      if (quizList.length) {
+        const daRivedere = quizList.filter(q => getQuizStatusInfo(q).needsReview).length;
+        cards.push(`
+          <div class="folder-card" data-open-root="quiz">
+            <div>
+              <strong style="font-size:15.5px;">📁 Quiz</strong>
+              <div class="option-meta">${quizList.length} ${quizList.length === 1 ? "quiz salvato" : "quiz salvati"}${daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutto controllato"}</div>
+            </div>
+            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"} • Apri →</span>
+          </div>
+        `);
+      }
+
+      container.innerHTML = cards.join("");
+      container.querySelectorAll("[data-open-root]").forEach(el => {
+        el.addEventListener("click", () => {
+          if (el.dataset.openRoot === "concorsi") {
+            renderSavedFolders();
+            showAgendaView("saved-folders");
+          } else {
+            renderQuizFolders();
+            showAgendaView("quiz-folders");
+          }
+        });
+      });
     }
 
+    document.getElementById("btn-open-agenda").addEventListener("click", () => {
+      renderAgendaRoot();
+      showAgendaView("root");
+      openModal("agenda-modal");
+    });
+
+    // --- CONCORSI SALVATI A CARTELLE ---
     function renderSavedFolders() {
       const container = document.getElementById("saved-folders-list");
       const all = loadSavedConcorsi();
       syncDashboardBadges();
 
       if (!all.length) {
-        container.innerHTML = `<div class="empty-state">Nessun concorso salvato.<br />Usa <strong>🔍 Cerca Concorsi</strong> e tocca <strong>⭐ Salva</strong>: la cartella della tipologia si crea in automatico.</div>`;
+        renderAgendaRoot();
+        showAgendaView("root");
         return;
       }
 
@@ -2007,7 +2090,7 @@
         el.addEventListener("click", () => {
           openedSavedFolder = el.getAttribute("data-open-saved-folder");
           renderSavedFolderItems(openedSavedFolder);
-          showSavedView("list");
+          showAgendaView("saved-list");
         });
       });
     }
@@ -2020,7 +2103,7 @@
 
       if (!list.length) {
         renderSavedFolders();
-        showSavedView("folders");
+        showAgendaView("saved-folders");
         return;
       }
 
@@ -2102,7 +2185,7 @@
       `;
 
       document.getElementById("saved-det-notes").value = entry.notes || "";
-      showSavedView("detail");
+      showAgendaView("saved-detail");
     }
 
     function deleteSavedConcorso(id) {
@@ -2112,16 +2195,17 @@
       saveSavedConcorsi(list.filter(x => x.id !== id));
       if (openedSavedFolder) {
         renderSavedFolderItems(openedSavedFolder);
-        showSavedView("list");
+        showAgendaView("saved-list");
       } else {
         renderSavedFolders();
-        showSavedView("folders");
+        showAgendaView("saved-folders");
       }
       showToast("🗑️ Concorso rimosso");
     }
 
-    document.getElementById("btn-saved-folders-back").addEventListener("click", () => { renderSavedFolders(); showSavedView("folders"); });
-    document.getElementById("btn-saved-back").addEventListener("click", () => { renderSavedFolderItems(openedSavedFolder); showSavedView("list"); });
+    document.getElementById("btn-saved-root-back").addEventListener("click", () => { renderAgendaRoot(); showAgendaView("root"); });
+    document.getElementById("btn-saved-folders-back").addEventListener("click", () => { renderSavedFolders(); showAgendaView("saved-folders"); });
+    document.getElementById("btn-saved-back").addEventListener("click", () => { renderSavedFolderItems(openedSavedFolder); showAgendaView("saved-list"); });
     document.getElementById("btn-toggle-saved-bucket").addEventListener("click", () => {
       if (!openedSavedId) return;
       const list = loadSavedConcorsi();
@@ -2148,76 +2232,112 @@
     });
     document.getElementById("btn-saved-delete").addEventListener("click", () => { if (openedSavedId) deleteSavedConcorso(openedSavedId); });
 
-    // --- STORICO QUIZ & CARTELLE ---
-    function showHistoryView(view) {
-      const isBrowse = view === "browse";
-      document.getElementById("history-browse-view").style.display = isBrowse ? "flex" : "none";
-      document.getElementById("history-detail-view").style.display = isBrowse ? "none" : "flex";
-      document.getElementById("history-detail-footer").style.display = isBrowse ? "none" : "flex";
-      if (isBrowse) openedReviewId = null;
-    }
+    // --- QUIZ SALVATI A CARTELLE AUTOMATICHE PER MATERIA + SPUNTE ---
+    function renderQuizFolders() {
+      const container = document.getElementById("quiz-folders-list");
+      const all = loadProgress().history;
+      syncDashboardBadges();
 
-    function countQuizzesInFolderRecursive(prog, folderId) {
-      const direct = prog.history.filter(h => h.status === "corrected" && (h.folderId || null) === folderId).length;
-      const children = prog.folders.filter(f => (f.parentId || null) === folderId);
-      return direct + children.reduce((sum, ch) => sum + countQuizzesInFolderRecursive(prog, ch.id), 0);
-    }
-
-    function getFolderPath(folders, folderId) {
-      const path = []; let cur = folderId; let guard = 0;
-      while (cur && guard < 10) {
-        const f = folders.find(x => x.id === cur);
-        if (!f) break;
-        path.unshift(f); cur = f.parentId || null; guard++;
+      if (!all.length) {
+        renderAgendaRoot();
+        showAgendaView("root");
+        return;
       }
-      return path;
-    }
 
-    function openFolderActionModal(folderId) {
-      const folder = loadProgress().folders.find(f => f.id === folderId);
-      if (!folder) return;
-      editingFolderId = folder.id;
-      document.getElementById("folder-action-title").textContent = `📁 ${folder.name}`;
-      document.getElementById("folder-rename-input").value = folder.name;
-      openModal("folder-action-modal");
-    }
-
-    function createFolder(parentId) {
-      const name = window.prompt(parentId ? "Nome sottocartella:" : "Nome nuova cartella (es. Diritto, Logica):");
-      if (!name || !name.trim()) return;
-      const prog = loadProgress();
-      prog.folders.push({ id: `fld_${Date.now().toString(36)}`, name: name.trim().slice(0, 40), parentId: parentId || null });
-      saveProgress(prog, true); renderHistoryBrowse(); showToast("📁 Cartella creata!");
-    }
-
-    document.getElementById("btn-new-folder").addEventListener("click", () => createFolder(currentFolderId));
-    document.getElementById("btn-folder-save-name").addEventListener("click", () => {
-      const newName = document.getElementById("folder-rename-input").value.trim();
-      if (!newName || !editingFolderId) return;
-      const prog = loadProgress();
-      const f = prog.folders.find(x => x.id === editingFolderId);
-      if (f) { f.name = newName.slice(0, 40); saveProgress(prog, true); renderHistoryBrowse(); showToast("✅ Cartella rinominata!"); }
-      closeModal("folder-action-modal");
-    });
-    document.getElementById("btn-folder-add-sub").addEventListener("click", () => {
-      const p = editingFolderId; closeModal("folder-action-modal"); createFolder(p);
-    });
-    document.getElementById("btn-folder-delete").addEventListener("click", () => {
-      if (!editingFolderId) return;
-      const prog = loadProgress();
-      const f = prog.folders.find(x => x.id === editingFolderId);
-      if (!f || !window.confirm(`Eliminare la cartella "${f.name}"?`)) return;
-      const toRemove = new Set([editingFolderId]);
-      let added = true;
-      while (added) {
-        added = false;
-        prog.folders.forEach(x => { if (x.parentId && toRemove.has(x.parentId) && !toRemove.has(x.id)) { toRemove.add(x.id); added = true; } });
+      const map = new Map();
+      for (const rec of all) {
+        const folder = getQuizSubjectFolder(rec);
+        if (!map.has(folder)) map.set(folder, []);
+        map.get(folder).push(rec);
       }
-      prog.folders = prog.folders.filter(x => !toRemove.has(x.id));
-      prog.history.forEach(h => { if (h.folderId && toRemove.has(h.folderId)) h.folderId = null; });
-      if (currentFolderId && toRemove.has(currentFolderId)) currentFolderId = null;
-      saveProgress(prog, true); closeModal("folder-action-modal"); renderHistoryBrowse(); showToast("🗑️ Cartella eliminata");
-    });
+
+      container.innerHTML = [...map.entries()].map(([folder, items]) => {
+        const daRivedere = items.filter(q => getQuizStatusInfo(q).needsReview).length;
+        return `
+          <div class="folder-card" data-open-quiz-folder="${escapeHtml(folder)}">
+            <div>
+              <strong style="font-size:15px;">📁 ${escapeHtml(folder)}</strong>
+              <div class="option-meta">${items.length} ${items.length === 1 ? "quiz" : "quiz"}${daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutti controllati"}</div>
+            </div>
+            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-open-quiz-folder]").forEach(el => {
+        el.addEventListener("click", () => {
+          openedQuizFolder = el.getAttribute("data-open-quiz-folder");
+          renderQuizFolderItems(openedQuizFolder);
+          showAgendaView("quiz-list");
+        });
+      });
+    }
+
+    function renderQuizFolderItems(folder) {
+      document.getElementById("quiz-folder-name").textContent = `📁 ${folder}`;
+      const list = loadProgress().history
+        .filter(q => getQuizSubjectFolder(q) === folder)
+        .sort((a, b) => new Date(b.correctedAt || b.savedAt || 0).getTime() - new Date(a.correctedAt || a.savedAt || 0).getTime());
+
+      const container = document.getElementById("quiz-list");
+      syncDashboardBadges();
+
+      if (!list.length) {
+        renderQuizFolders();
+        showAgendaView("quiz-folders");
+        return;
+      }
+
+      container.innerHTML = list.map(rec => {
+        const st = getQuizStatusInfo(rec);
+        const isPending = rec.status === "pending";
+        const scoreLine = isPending
+          ? `Liv. ${rec.levelId} ${escapeHtml(rec.levelName)} • Salvato il ${escapeHtml(formatDateTime(rec.savedAt))}`
+          : `Punteggio: ${rec.score}/${rec.total} (${rec.pct}%) • Liv. ${rec.levelId} ${escapeHtml(rec.levelName)} • ${escapeHtml(formatDateTime(rec.correctedAt))}`;
+
+        return `
+          <div class="option-card ${isPending ? "pending" : ""}">
+            <div class="option-top">
+              <div>
+                <strong style="font-size:14.5px;">📝 ${escapeHtml(rec.title || "Quiz")}</strong>
+                <div class="option-meta">${scoreLine}</div>
+              </div>
+              <span class="badge ${st.badgeClass}">${st.label}</span>
+            </div>
+            <div class="btn-row" style="margin-top:4px;">
+              ${isPending
+                ? `<button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(rec.id)}">▶ Riprendi</button>`
+                : `<button type="button" class="chip-btn primary" data-open-review="${escapeHtml(rec.id)}">👁️ Apri & Errori</button>
+                   <button type="button" class="chip-btn" data-copy-quiz="${escapeHtml(rec.id)}">📋 Copia</button>
+                   <button type="button" class="chip-btn wa" data-wa-quiz="${escapeHtml(rec.id)}">💬 WhatsApp</button>`
+              }
+              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(rec.id)}">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-resume-quiz]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = loadProgress().history.find(h => h.id === btn.dataset.resumeQuiz);
+          if (!target || !target.quizData) return;
+          closeModal("agenda-modal");
+          renderLevelsUI();
+          renderQuizArena(target.quizData, { recordId: target.id, savedAnswers: target.answers || {}, isReplay: false });
+          openModal("quiz-modal");
+        });
+      });
+      container.querySelectorAll("[data-open-review]").forEach(b => b.addEventListener("click", () => openQuizReviewDetail(b.dataset.openReview)));
+      container.querySelectorAll("[data-copy-quiz]").forEach(b => b.addEventListener("click", () => {
+        const rec = loadProgress().history.find(h => h.id === b.dataset.copyQuiz);
+        if (rec) copyText(buildQuizShareText(rec));
+      }));
+      container.querySelectorAll("[data-wa-quiz]").forEach(b => b.addEventListener("click", () => {
+        const rec = loadProgress().history.find(h => h.id === b.dataset.waQuiz);
+        if (rec) openWhatsApp(buildQuizShareText(rec));
+      }));
+      container.querySelectorAll("[data-del-quiz]").forEach(b => b.addEventListener("click", () => deleteHistoryQuiz(b.dataset.delQuiz)));
+    }
 
     function openQuizReviewDetail(recId) {
       const prog = loadProgress();
@@ -2225,21 +2345,23 @@
       if (!rec) return;
       openedReviewId = rec.id;
 
+      const st = getQuizStatusInfo(rec);
       document.getElementById("review-title").textContent = rec.title || "Quiz";
       const badge = document.getElementById("review-score-badge");
       badge.textContent = `${rec.score}/${rec.total} (${rec.pct}%)`;
-      badge.className = `badge ${rec.pct >= 70 ? "ok" : "warn"}`;
+      badge.className = `badge ${st.badgeClass}`;
+
+      const revBtn = document.getElementById("btn-toggle-quiz-reviewed");
+      if (rec.pct >= 100) {
+        revBtn.textContent = "✅ Perfetto 100%";
+        revBtn.disabled = true;
+      } else {
+        revBtn.disabled = false;
+        revBtn.textContent = rec.reviewed ? "☑️ Controllato (annulla)" : "☑️ Segna controllato";
+      }
 
       document.getElementById("review-sub").textContent = `Livello ${rec.levelId} • ${rec.levelName}${rec.materia ? ` • ${rec.materia}` : ""}`;
       document.getElementById("review-dates").textContent = `Corretto il ${formatDateTime(rec.correctedAt)}`;
-
-      const folderSel = document.getElementById("detail-folder-select");
-      folderSel.innerHTML = buildFolderOptionsHtml(prog.folders, rec.folderId);
-      folderSel.onchange = () => {
-        const p = loadProgress();
-        const target = p.history.find(h => h.id === openedReviewId);
-        if (target) { target.folderId = folderSel.value || null; saveProgress(p, true); showToast("📁 Quiz spostato!"); }
-      };
 
       const retryBar = document.getElementById("review-retry-bar");
       const wrongIdx = (rec.items || []).map((it, idx) => (!it.isOk ? idx : -1)).filter(x => x >= 0);
@@ -2269,120 +2391,38 @@
         </div>
       `).join("");
 
-      showHistoryView("detail");
-    }
-
-    function renderHistoryBrowse() {
-      const prog = loadProgress();
-      const pending = prog.history.filter(h => h.status === "pending");
-      const pendingSec = document.getElementById("pending-section");
-      const pendingList = document.getElementById("pending-list");
-
-      if (pending.length && currentFolderId === null) {
-        pendingSec.style.display = "flex";
-        document.getElementById("pending-count-badge").textContent = String(pending.length);
-        pendingList.innerHTML = pending.map(p => `
-          <div class="option-card pending">
-            <div class="option-top">
-              <div>
-                <strong style="font-size:14px;">📝 ${escapeHtml(p.title)}</strong>
-                <div class="option-meta">Liv. ${p.levelId} ${escapeHtml(p.levelName)} • Salvato il ${escapeHtml(formatDateTime(p.savedAt))}</div>
-              </div>
-              <span class="badge warn">Da correggere</span>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="chip-btn primary" data-resume-quiz="${escapeHtml(p.id)}">▶ Riprendi</button>
-              <button type="button" class="chip-btn danger" data-del-quiz="${escapeHtml(p.id)}">🗑️</button>
-            </div>
-          </div>
-        `).join("");
-
-        pendingList.querySelectorAll("[data-resume-quiz]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = loadProgress().history.find(h => h.id === btn.dataset.resumeQuiz);
-            if (!target || !target.quizData) return;
-            closeModal("agenda-modal");
-            renderLevelsUI();
-            renderQuizArena(target.quizData, { recordId: target.id, savedAnswers: target.answers || {}, isReplay: false });
-            openModal("quiz-modal");
-          });
-        });
-        pendingList.querySelectorAll("[data-del-quiz]").forEach(btn => btn.addEventListener("click", () => deleteHistoryQuiz(btn.dataset.delQuiz)));
-      } else pendingSec.style.display = "none";
-
-      const path = getFolderPath(prog.folders, currentFolderId);
-      const bc = document.getElementById("folder-breadcrumb");
-      bc.innerHTML = [
-        `<button type="button" class="crumb-btn ${currentFolderId === null ? "current" : ""}" data-nav-folder="">📁 Archivio</button>`,
-        ...path.map((f, i) => `<span>›</span><button type="button" class="crumb-btn ${i === path.length - 1 ? "current" : ""}" data-nav-folder="${escapeHtml(f.id)}">${escapeHtml(f.name)}</button>`)
-      ].join("");
-      bc.querySelectorAll("[data-nav-folder]").forEach(btn => btn.addEventListener("click", () => { currentFolderId = btn.dataset.navFolder || null; renderHistoryBrowse(); }));
-
-      const subFolders = prog.folders.filter(f => (f.parentId || null) === currentFolderId).sort((a, b) => a.name.localeCompare(b.name));
-      const fGrid = document.getElementById("folders-grid");
-      document.getElementById("folder-hint").style.display = subFolders.length ? "block" : "none";
-
-      fGrid.innerHTML = subFolders.map(f => {
-        const cnt = countQuizzesInFolderRecursive(prog, f.id);
-        return `
-          <div class="folder-tile" data-folder-id="${escapeHtml(f.id)}">
-            <div class="folder-tile-main">
-              <span style="font-size:20px;">📁</span>
-              <div style="min-width:0;">
-                <div class="folder-tile-name">${escapeHtml(f.name)}</div>
-                <div class="folder-tile-count">${cnt === 1 ? "1 quiz" : `${cnt} quiz`}</div>
-              </div>
-            </div>
-            <button type="button" class="folder-more-btn" data-edit-folder="${escapeHtml(f.id)}" title="Gestisci">⋮</button>
-          </div>
-        `;
-      }).join("");
-
-      fGrid.querySelectorAll(".folder-tile").forEach(tile => {
-        const fid = tile.dataset.folderId;
-        let pressTimer = null; let longPressed = false;
-        tile.addEventListener("pointerdown", e => { if (!e.target.closest(".folder-more-btn")) { longPressed = false; pressTimer = setTimeout(() => { longPressed = true; openFolderActionModal(fid); }, 550); } });
-        const cancel = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-        tile.addEventListener("pointerup", cancel); tile.addEventListener("pointerleave", cancel); tile.addEventListener("pointercancel", cancel);
-        tile.addEventListener("click", e => { if (e.target.closest(".folder-more-btn")) return; if (longPressed) { longPressed = false; return; } currentFolderId = fid; renderHistoryBrowse(); });
-      });
-      fGrid.querySelectorAll("[data-edit-folder]").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); openFolderActionModal(btn.dataset.editFolder); }));
-
-      const sortBy = document.getElementById("history-sort").value;
-      const corrected = prog.history.filter(h => h.status === "corrected" && (h.folderId || null) === currentFolderId);
-      if (sortBy === "score") corrected.sort((a, b) => (b.pct - a.pct) || (b.score - a.score));
-      else corrected.sort((a, b) => new Date(b.correctedAt).getTime() - new Date(a.correctedAt).getTime());
-
-      const cList = document.getElementById("corrected-list");
-      if (!corrected.length && !subFolders.length) {
-        cList.innerHTML = `<div class="empty-state">${currentFolderId ? "Cartella vuota." : "Nessun quiz corretto finora."}</div>`;
-        return;
-      }
-
-      cList.innerHTML = corrected.map(att => `
-        <div class="option-card clickable" data-open-review="${escapeHtml(att.id)}">
-          <div class="option-top">
-            <div>
-              <strong style="font-size:14px;">${escapeHtml(att.title)} — ${att.score}/${att.total}</strong>
-              <div class="option-meta">Liv. ${att.levelId} ${escapeHtml(att.levelName)} • ${escapeHtml(formatDateTime(att.correctedAt))}</div>
-            </div>
-            <span class="badge ${att.pct >= 70 ? "ok" : "warn"}">${att.pct}%</span>
-          </div>
-        </div>
-      `).join("");
-      cList.querySelectorAll("[data-open-review]").forEach(card => card.addEventListener("click", () => openQuizReviewDetail(card.dataset.openReview)));
+      showAgendaView("quiz-detail");
     }
 
     function deleteHistoryQuiz(id) {
       const prog = loadProgress();
       const target = prog.history.find(h => h.id === id);
-      if (!target || !window.confirm(`Eliminare "${target.title || "Quiz"}" dallo storico?`)) return;
+      if (!target || !window.confirm(`Eliminare "${target.title || "Quiz"}" dall'AGENDA?`)) return;
       prog.history = prog.history.filter(h => h.id !== id);
-      saveProgress(prog, true); showHistoryView("browse"); renderHistoryBrowse(); showToast("🗑️ Quiz eliminato");
+      saveProgress(prog, true);
+      if (openedQuizFolder) {
+        renderQuizFolderItems(openedQuizFolder);
+        showAgendaView("quiz-list");
+      } else {
+        renderQuizFolders();
+        showAgendaView("quiz-folders");
+      }
+      showToast("🗑️ Quiz eliminato");
     }
 
-    document.getElementById("history-sort").addEventListener("change", renderHistoryBrowse);
-    document.getElementById("btn-history-back").addEventListener("click", () => { showHistoryView("browse"); renderHistoryBrowse(); });
+    document.getElementById("btn-quiz-root-back").addEventListener("click", () => { renderAgendaRoot(); showAgendaView("root"); });
+    document.getElementById("btn-quiz-folders-back").addEventListener("click", () => { renderQuizFolders(); showAgendaView("quiz-folders"); });
+    document.getElementById("btn-quiz-detail-back").addEventListener("click", () => { renderQuizFolderItems(openedQuizFolder); showAgendaView("quiz-list"); });
+    document.getElementById("btn-toggle-quiz-reviewed").addEventListener("click", () => {
+      if (!openedReviewId) return;
+      const prog = loadProgress();
+      const target = prog.history.find(h => h.id === openedReviewId);
+      if (!target || target.pct >= 100) return;
+      target.reviewed = !target.reviewed;
+      saveProgress(prog, true);
+      openQuizReviewDetail(target.id);
+      showToast(target.reviewed ? "☑️ Quiz segnato come controllato!" : "⚠️ Quiz riportato tra quelli da rivedere");
+    });
     document.getElementById("btn-review-copy").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) copyText(buildQuizShareText(rec)); });
     document.getElementById("btn-review-wa").addEventListener("click", () => { const rec = loadProgress().history.find(h => h.id === openedReviewId); if (rec) openWhatsApp(buildQuizShareText(rec)); });
     document.getElementById("btn-review-delete").addEventListener("click", () => { if (openedReviewId) deleteHistoryQuiz(openedReviewId); });
@@ -2393,8 +2433,8 @@
         document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
         if (name === "search") document.getElementById("btn-open-search").click();
         else if (name === "quiz") document.getElementById("btn-open-quiz").click();
-        else if (name === "history") { switchAgendaTab("history"); openModal("agenda-modal"); }
-        else if (name === "saved") { switchAgendaTab("saved"); openModal("agenda-modal"); }
+        else if (name === "history") { renderQuizFolders(); showAgendaView("quiz-folders"); openModal("agenda-modal"); }
+        else if (name === "saved") { renderSavedFolders(); showAgendaView("saved-folders"); openModal("agenda-modal"); }
       },
       openRules: () => openModal("rules-modal"),
       closeAllModals: () => document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id))
@@ -2404,8 +2444,11 @@
     window.addEventListener("ciavia:cloud-synced", () => {
       syncDashboardBadges();
       if (document.getElementById("agenda-modal").classList.contains("open")) {
-        if (activeAgendaTab === "saved") renderSavedList();
-        else renderHistoryBrowse();
+        if (currentAgendaView === "root") renderAgendaRoot();
+        else if (currentAgendaView === "saved-folders") renderSavedFolders();
+        else if (currentAgendaView === "saved-list" && openedSavedFolder) renderSavedFolderItems(openedSavedFolder);
+        else if (currentAgendaView === "quiz-folders") renderQuizFolders();
+        else if (currentAgendaView === "quiz-list" && openedQuizFolder) renderQuizFolderItems(openedQuizFolder);
       }
       if (document.getElementById("quiz-modal").classList.contains("open")) renderLevelsUI();
     });
