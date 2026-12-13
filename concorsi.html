@@ -2058,6 +2058,23 @@
     let openedSavedFolder = null;
     let openedQuizFolder = null;
 
+    function getQuizStatusInfo(rec) {
+      if (!rec || rec.status === "pending") {
+        return { label: "⏳ In corso", badgeClass: "warn", needsReview: true };
+      }
+      const total = Number(rec.total || 0);
+      const score = Number(rec.score || 0);
+      const pct = Number(rec.pct ?? Math.round((score / Math.max(1, total)) * 100));
+      const errors = Math.max(0, total - score);
+      if (total > 0 && (pct >= 100 || errors === 0)) {
+        return { label: "✅ Perfetto 100%", badgeClass: "ok", needsReview: false };
+      }
+      if (rec.reviewed) {
+        return { label: `☑️ Controllato (${pct}%)`, badgeClass: "ok", needsReview: false };
+      }
+      return { label: `⚠️ ${errors} ${errors === 1 ? "errore" : "errori"}`, badgeClass: "warn", needsReview: true };
+    }
+
     function getQuizSubjectFolder(rec) {
       if (rec.status === "pending") return "⏳ In corso";
       const total = Number(rec.total || 0);
@@ -2073,75 +2090,45 @@
       return cleaned.slice(0, 42) || "Quiz Generali";
     }
 
-    function renderQuizFolders() {
-      const container = document.getElementById("quiz-folders-list");
-      const all = loadProgress().history;
-      syncDashboardBadges();
-
-      if (!all.length) {
-        renderAgendaRoot();
-        showAgendaView("root");
-        return;
-      }
-
-      const map = new Map();
-      const priorityFolders = ["⏳ In corso", "✅ Perfetti 100%"];
-      for (const pf of priorityFolders) {
-        if (all.some(rec => getQuizSubjectFolder(rec) === pf)) {
-          map.set(pf, []);
-        }
-      }
-
-      for (const rec of all) {
-        const folder = getQuizSubjectFolder(rec);
-        if (!map.has(folder)) map.set(folder, []);
-        map.get(folder).push(rec);
-      }
-
-      container.innerHTML = [...map.entries()].map(([folder, items]) => {
-        const isPendingFolder = folder === "⏳ In corso";
-        const isPerfectFolder = folder === "✅ Perfetti 100%";
-        const daRivedere = items.filter(q => getQuizStatusInfo(q).needsReview).length;
-
-        let metaText = `${items.length} ${items.length === 1 ? "quiz" : "quiz"}`;
-        let badgeHtml = "";
-
-        if (isPendingFolder) {
-          metaText += " • Da completare o riprendere";
-          badgeHtml = `<span class="badge warn">⏳ ${items.length}</span>`;
-        } else if (isPerfectFolder) {
-          metaText += " • Completati al 100%";
-          badgeHtml = `<span class="badge ok">✅ 100%</span>`;
-        } else {
-          metaText += daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutti controllati";
-          badgeHtml = `<span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"}</span>`;
-        }
-
-        return `
-          <div class="folder-card" data-open-quiz-folder="${escapeHtml(folder)}">
-            <div>
-              <strong style="font-size:15px;">${isPendingFolder || isPerfectFolder ? "" : "📁 "}${escapeHtml(folder)}</strong>
-              <div class="option-meta">${metaText}</div>
-            </div>
-            ${badgeHtml}
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll("[data-open-quiz-folder]").forEach(el => {
-        el.addEventListener("click", () => {
-          openedQuizFolder = el.getAttribute("data-open-quiz-folder");
-          renderQuizFolderItems(openedQuizFolder);
-          showAgendaView("quiz-list");
-        });
+    // --- CONCORSI SALVATI A CARTELLE ---
+    function showAgendaView(view) {
+      currentAgendaView = view;
+      const views = [
+        "agenda-root-view",
+        "saved-folders-view", "saved-list-view", "saved-detail-view", "saved-detail-footer",
+        "quiz-folders-view", "quiz-list-view", "quiz-detail-view", "quiz-detail-footer"
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
       });
+
+      const showEl = id => { const el = document.getElementById(id); if (el) el.style.display = "flex"; };
+      if (view === "root") {
+        openedSavedFolder = null; openedSavedId = null;
+        openedQuizFolder = null; openedReviewId = null;
+        showEl("agenda-root-view");
+      } else if (view === "saved-folders") {
+        openedSavedFolder = null; openedSavedId = null;
+        showEl("saved-folders-view");
+      } else if (view === "saved-list") {
+        openedSavedId = null;
+        showEl("saved-list-view");
+      } else if (view === "saved-detail") {
+        showEl("saved-detail-view");
+        showEl("saved-detail-footer");
+      } else if (view === "quiz-folders") {
+        openedQuizFolder = null; openedReviewId = null;
+        showEl("quiz-folders-view");
+      } else if (view === "quiz-list") {
+        openedReviewId = null;
+        showEl("quiz-list-view");
+      } else if (view === "quiz-detail") {
+        showEl("quiz-detail-view");
+        showEl("quiz-detail-footer");
+      }
     }
 
-    document.getElementById("btn-open-agenda").addEventListener("click", () => {
-      renderAgendaRoot();
-      showAgendaView("root");
-      openModal("agenda-modal");
-    });
     function renderAgendaRoot() {
       const container = document.getElementById("agenda-root-list");
       if (!container) return;
@@ -2186,15 +2173,15 @@
         el.addEventListener("click", () => {
           if (el.dataset.openRoot === "concorsi") {
             if (typeof renderSavedFolders === "function") renderSavedFolders();
-            if (typeof showAgendaView === "function") showAgendaView("saved-folders");
+            showAgendaView("saved-folders");
           } else {
-            if (typeof renderQuizFolders === "function") renderQuizFolders();
-            if (typeof showAgendaView === "function") showAgendaView("quiz-folders");
+            renderQuizFolders();
+            showAgendaView("quiz-folders");
           }
         });
       });
     }
-    // --- CONCORSI SALVATI A CARTELLE ---
+
     function renderSavedFolders() {
       const container = document.getElementById("saved-folders-list");
       const all = loadSavedConcorsi();
@@ -2382,6 +2369,11 @@
       }
 
       const map = new Map();
+      for (const pf of ["⏳ In corso", "✅ Perfetti 100%"]) {
+        if (all.some(rec => getQuizSubjectFolder(rec) === pf)) {
+          map.set(pf, []);
+        }
+      }
       for (const rec of all) {
         const folder = getQuizSubjectFolder(rec);
         if (!map.has(folder)) map.set(folder, []);
@@ -2389,14 +2381,31 @@
       }
 
       container.innerHTML = [...map.entries()].map(([folder, items]) => {
+        const isPendingFolder = folder === "⏳ In corso";
+        const isPerfectFolder = folder === "✅ Perfetti 100%";
         const daRivedere = items.filter(q => getQuizStatusInfo(q).needsReview).length;
+
+        let metaText = `${items.length} ${items.length === 1 ? "quiz" : "quiz"}`;
+        let badgeHtml = "";
+
+        if (isPendingFolder) {
+          metaText += " • Da completare o riprendere";
+          badgeHtml = `<span class="badge warn">⏳ ${items.length}</span>`;
+        } else if (isPerfectFolder) {
+          metaText += " • Completati al 100%";
+          badgeHtml = `<span class="badge ok">✅ 100%</span>`;
+        } else {
+          metaText += daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutti controllati";
+          badgeHtml = `<span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"}</span>`;
+        }
+
         return `
           <div class="folder-card" data-open-quiz-folder="${escapeHtml(folder)}">
             <div>
-              <strong style="font-size:15px;">📁 ${escapeHtml(folder)}</strong>
-              <div class="option-meta">${items.length} ${items.length === 1 ? "quiz" : "quiz"}${daRivedere ? ` • ${daRivedere} da rivedere` : " • Tutti controllati"}</div>
+              <strong style="font-size:15px;">${isPendingFolder || isPerfectFolder ? "" : "📁 "}${escapeHtml(folder)}</strong>
+              <div class="option-meta">${metaText}</div>
             </div>
-            <span class="badge ${daRivedere ? "warn" : "ok"}">${daRivedere ? `⚠️ ${daRivedere}` : "✅ OK"}</span>
+            ${badgeHtml}
           </div>
         `;
       }).join("");
