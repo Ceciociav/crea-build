@@ -81,17 +81,21 @@
 
     body {
       margin: 0;
-      padding: 20px 16px 34px;
+      padding: 20px 16px 28px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -210,8 +214,6 @@
 
     .tool-tooltip { display: none; }
 
-    
-
     /* STATO VUOTO CENTRALE (CONFIGURATORE) */
     .empty-suite {
       display: none;
@@ -325,33 +327,54 @@
     .tone-testi { background: rgba(244, 63, 94, 0.18); }
     .tone-giorno { background: rgba(16, 185, 129, 0.18); }
 
+    /* BADGE SOLO NUMERO O SOLO ICONA — TESTO COMPARE SOLO AL CLICK */
     .tile-meta {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
+      justify-content: center;
+      gap: 0;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 9px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
       background: var(--surface-hover);
       color: var(--muted);
       white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
     .tile-meta.is-empty { display: none; }
     .tile-meta.alert-warn { background: var(--amber-soft); color: var(--amber-text); }
     .tile-meta.alert-danger { background: var(--danger-soft); color: var(--danger-text); }
+    .tile-meta .badge-expand-text {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: max-width 0.22s ease, opacity 0.18s ease, margin 0.18s ease;
+    }
+    .tile-meta.is-revealed {
+      gap: 5px;
+      padding: 0 11px;
+    }
+    .tile-meta.is-revealed .badge-expand-text {
+      max-width: 120px;
+      opacity: 1;
+    }
 
     .tile-body h2 {
-      margin: 0 0 4px 0;
+      margin: 0;
       font-size: 16.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
     .tile-body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.4;
+      display: none;
     }
 
     .notice {
@@ -365,28 +388,36 @@
       display: none;
     }
 
-    /* STRISCIA SUPPORTER COMPATTA */
-    .supporter-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid #f59e0b;
-      border-radius: 16px;
-      padding: 13px 16px;
-      box-shadow: var(--shadow);
+    /* FOOTER DISCRETO IN BASSO: SOLO PILLOLA CAFFÈ */
+    .suite-footer {
+      margin-top: auto;
+      padding-top: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: center;
     }
-    .supporter-banner-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+
+    .coffee-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-    .supporter-banner-text strong { font-size: 14px; }
-    .supporter-banner-text span { font-size: 12.5px; color: var(--muted); }
+    .coffee-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: #f59e0b;
+      background: var(--surface-hover);
+    }
 
     .btn-pill {
       display: inline-flex;
@@ -407,11 +438,6 @@
     .btn-pill:hover { border-color: var(--primary); background: var(--surface-hover); }
     .btn-pill.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-pill.primary:hover { background: var(--primary-hover); }
-    .btn-pill.gold {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border-color: transparent;
-      color: #fff;
-    }
 
     /* MODALI */
     .modal-backdrop {
@@ -541,7 +567,7 @@
       flex-shrink: 0;
     }
     .picker-title { font-size: 15px; font-weight: 800; }
-    .picker-desc { font-size: 12px; color: var(--muted); }
+    .picker-desc { display: none; }
 
     .modal-actions {
       display: flex;
@@ -553,13 +579,12 @@
     }
 
     @media (max-width: 680px) {
-      body { padding: 14px 12px 28px; }
+      body { padding: 14px 12px 22px; }
       .datetime-ghost { display: none; }
       .launcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .app-tile { padding: 14px; border-radius: 16px; gap: 10px; }
       .tile-icon { width: 42px; height: 42px; font-size: 21px; }
       .tile-body h2 { font-size: 14.5px; }
-      .tile-body p { font-size: 11.5px; }
     }
   </style>
 </head>
@@ -601,9 +626,6 @@
       </div>
     </header>
 
-    <!-- BANNER CAMBIO STILE & INVITO FEEDBACK -->
-    
-
     <div class="notice" id="notice-box"></div>
 
     <!-- STATO VUOTO CENTRALE (QUANDO NESSUNA CARD È ATTIVA) -->
@@ -619,16 +641,10 @@
     <!-- GRIGLIA DELLE 5 MACRO-CARD -->
     <main class="launcher-grid" id="launcher-grid" aria-label="Aree della Suite"></main>
 
-    <!-- STRISCIA SUPPORTER -->
-    <section class="supporter-banner" id="supporter-banner">
-      <div class="supporter-banner-text">
-        <strong id="supporter-banner-title">☕ Gratis e senza pubblicità</strong>
-        <span id="supporter-banner-desc">Con una donazione libera sostieni i server e sblocchi 30 token/giorno + 10 Pro.</span>
-      </div>
-      <div>
-        <a class="btn-pill gold" id="supporter-banner-btn" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
-      </div>
-    </section>
+    <!-- FOOTER DISCRETO IN BASSO -->
+    <footer class="suite-footer">
+      <a class="coffee-pill-btn" id="footer-coffee-btn" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Caffè</a>
+    </footer>
   </div>
 
   <!-- MODALE CONFIGURATORE HOME -->
@@ -684,14 +700,12 @@
   <script>
     const THEME_STORAGE_KEY = "creabuild_theme_mode";
     const HOME_LAYOUT_KEY = "ciavia_home_layout_v2";
-    
     const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
     const MACRO_MODULES = [
       {
         id: "viaggi",
         title: "Viaggi & Trasporti",
-        desc: "Tratte, trasporti urbani, traghetti e costi.",
         icon: "✈️",
         tone: "tone-viaggi",
         href: "viaggi.html"
@@ -699,7 +713,6 @@
       {
         id: "concorsi",
         title: "Concorsi Pubblici",
-        desc: "Bandi inPA, scadenze, esiti e simulatore quiz.",
         icon: "🏛️",
         tone: "tone-concorsi",
         href: "concorsi.html"
@@ -707,36 +720,33 @@
       {
         id: "pc_giochi",
         title: "PC & Giochi",
-        desc: "Crea build PC, upgrade e catalogo giochi.",
         icon: "🎮",
         tone: "tone-pc",
         items: [
-          { icon: "🛠️", title: "Crea Build PC", desc: "Guidata, manuale, upgrade e compatibilità.", href: "build.html" },
-          { icon: "🎮", title: "Cerca Giochi", desc: "Titoli aggiornati, prezzi, demo e store.", href: "giochi.html" }
+          { icon: "🛠️", title: "Crea Build PC", href: "build.html" },
+          { icon: "🎮", title: "Cerca Giochi", href: "giochi.html" }
         ]
       },
       {
         id: "testi",
         title: "Testi",
-        desc: "Chat rapida, email, annunci, riassunti e CV.",
         icon: "✍️",
         tone: "tone-testi",
         items: [
-          { icon: "💬", title: "Chat & Domande", desc: "Conversazione persistente o domande rapide.", href: "ia.html" },
-          { icon: "✍️", title: "Scrittura Testi", desc: "Email, annunci, post, riassunti e CV.", href: "scrittura.html" }
+          { icon: "💬", title: "Chat & Domande", href: "ia.html" },
+          { icon: "✍️", title: "Scrittura Testi", href: "scrittura.html" }
         ]
       },
       {
         id: "ogni_giorno",
         title: "Ogni Giorno",
-        desc: "Eventi, sport, alimentazione e garage auto/moto.",
         icon: "🧭",
         tone: "tone-giorno",
         items: [
-          { icon: "🎭", title: "Eventi & Locali", desc: "Concerti, teatro, cinema, sagre e locali.", href: "eventi.html" },
-          { icon: "⚽", title: "Sport & Guida TV", desc: "Dirette TV, classifiche e preferiti in Cloud.", href: "sport.html" },
-          { icon: "🥗", title: "Alimentazione & Dieta", desc: "Piano personalizzato, menu 7 giorni e spesa.", href: "dieta.html" },
-          { icon: "🏍️", title: "Ricambi Auto & Moto", desc: "Garage, scadenze, tagliandi e ricambi.", href: "ricambi.html" }
+          { icon: "🎭", title: "Eventi & Locali", href: "eventi.html" },
+          { icon: "⚽", title: "Sport & Guida TV", href: "sport.html" },
+          { icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
+          { icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
         ]
       }
     ];
@@ -786,16 +796,35 @@
       try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
     }
 
+    // Restituisce SOLO il numero (e il testo nascosto da rivelare al click)
     function getLocalBadgeForMacro(modId) {
       if (!localStorage.getItem("creabuild_auth_token_v1")) return null;
       if (modId === "viaggi") {
         const v = safeJsonParse("ciavia_viaggi_saved_v1");
-        if (Array.isArray(v) && v.length) return { text: v.length === 1 ? "1 salvato" : `${v.length} salvati`, cls: "" };
+        if (Array.isArray(v) && v.length) {
+          return { short: String(v.length), full: v.length === 1 ? "salvato" : "salvati", cls: "" };
+        }
       }
       if (modId === "pc_giochi") {
         const b = safeJsonParse("ciavia_saved_builds_v1");
         const list = Array.isArray(b) ? b : (b && (b.builds || b.items)) || [];
-        if (list.length) return { text: list.length === 1 ? "1 build" : `${list.length} build`, cls: "" };
+        if (list.length) {
+          return { short: String(list.length), full: "build", cls: "" };
+        }
+      }
+      if (modId === "concorsi") {
+        const c = safeJsonParse("ciavia_concorsi_saved_v1");
+        if (Array.isArray(c) && c.length) {
+          return { short: String(c.length), full: c.length === 1 ? "salvato" : "salvati", cls: "" };
+        }
+      }
+      if (modId === "ogni_giorno") {
+        const e = safeJsonParse("ciavia_saved_events_v1");
+        const g = safeJsonParse("ciavia_garage_v1");
+        const tot = (Array.isArray(e) ? e.length : 0) + (Array.isArray(g) ? g.length : 0);
+        if (tot > 0) {
+          return { short: String(tot), full: tot === 1 ? "salvato" : "salvati", cls: "" };
+        }
       }
       return null;
     }
@@ -807,16 +836,32 @@
         <a class="picker-item" href="${it.href}">
           <div class="picker-item-left">
             <span class="picker-icon" aria-hidden="true">${it.icon}</span>
-            <div>
-              <div class="picker-title">${it.title}</div>
-              <div class="picker-desc">${it.desc}</div>
-            </div>
+            <div class="picker-title">${it.title}</div>
           </div>
           <span style="font-size:18px; color:var(--muted);">›</span>
         </a>
       `).join("");
       pickerModal.classList.add("open");
     }
+
+    const badgeTimers = new WeakMap();
+    function revealBadgeTemporarily(badgeEl) {
+      if (!badgeEl) return;
+      document.querySelectorAll(".tile-meta.is-revealed").forEach(el => {
+        if (el !== badgeEl) el.classList.remove("is-revealed");
+      });
+      badgeEl.classList.add("is-revealed");
+      clearTimeout(badgeTimers.get(badgeEl));
+      badgeTimers.set(badgeEl, setTimeout(() => {
+        badgeEl.classList.remove("is-revealed");
+      }, 3000));
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".tile-meta") && !e.target.closest(".app-tile.is-locked")) {
+        document.querySelectorAll(".tile-meta.is-revealed").forEach(el => el.classList.remove("is-revealed"));
+      }
+    });
 
     function renderHomeCards() {
       const layout = loadHomeLayout();
@@ -851,12 +896,14 @@
 
         let badgeHtml = "";
         if (!acc.unlocked) {
-          badgeHtml = `<span class="tile-meta alert-warn">⏳ In arrivo</span>`;
+          badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>⏳</span><span class="badge-expand-text">In arrivo</span></span>`;
         } else if (acc.isPreview) {
-          badgeHtml = `<span class="tile-meta alert-warn">🧪 Anteprima</span>`;
+          badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>🧪</span><span class="badge-expand-text">Anteprima</span></span>`;
         } else {
           const lb = getLocalBadgeForMacro(mod.id);
-          if (lb) badgeHtml = `<span class="tile-meta ${lb.cls}">${lb.text}</span>`;
+          if (lb) {
+            badgeHtml = `<span class="tile-meta ${lb.cls}" role="button" tabindex="0"><span>${lb.short}</span><span class="badge-expand-text">${lb.full}</span></span>`;
+          }
         }
 
         card.innerHTML = `
@@ -866,14 +913,22 @@
           </div>
           <div class="tile-body">
             <h2>${mod.title}</h2>
-            <p>${mod.desc}</p>
           </div>
         `;
+
+        const badgeEl = card.querySelector(".tile-meta");
+        if (badgeEl) {
+          badgeEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            revealBadgeTemporarily(badgeEl);
+          });
+        }
 
         card.addEventListener("click", (e) => {
           if (!acc.unlocked) {
             e.preventDefault();
-            showNotice(`🛠️ L'area "${mod.title}" è attualmente in arrivo / in manutenzione.`);
+            if (badgeEl) revealBadgeTemporarily(badgeEl);
             return;
           }
           if (mod.items && mod.items.length) {
@@ -920,8 +975,8 @@
         });
 
         const statusTag = !acc.unlocked
-          ? ` <small style="color:var(--amber-text);font-weight:700;">(⏳ In arrivo)</small>`
-          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">(🧪 Anteprima)</small>` : "");
+          ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
+          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
 
         const txt = document.createElement("span");
         txt.innerHTML = `${mod.icon} ${mod.title}${statusTag}`;
@@ -989,23 +1044,6 @@
     document.getElementById("btn-close-picker")?.addEventListener("click", () => pickerModal.classList.remove("open"));
     pickerModal?.addEventListener("click", (e) => { if (e.target === pickerModal) pickerModal.classList.remove("open"); });
 
-    // BANNER CAMBIO STILE
-    
-    document.getElementById("btn-dismiss-update-banner")?.addEventListener("click", () => {
-      try { localStorage.setItem(STYLE_BANNER_ACK_KEY, "1"); } catch {}
-      document.getElementById("update-style-banner")?.classList.remove("show");
-    });
-
-    // SUPPORTER BANNER
-    function syncSupporterBanner() {
-      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
-      if (status && (status.role === "supporter" || status.role === "developer")) {
-        document.getElementById("supporter-banner-title").textContent = "⭐ Sei un Supporter — Grazie!";
-        document.getElementById("supporter-banner-desc").textContent = "Hai già attivi 30 token/giorno + 10 Pro.";
-        document.getElementById("supporter-banner-btn").textContent = "☕ Offri un caffè";
-      }
-    }
-
     // TEMA & OROLOGIO
     function applyTheme(mode) {
       const isDark = mode !== "light";
@@ -1065,8 +1103,6 @@
     setInterval(updateDateTime, 30000);
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
     renderHomeCards();
-    
-    syncSupporterBanner();
     checkPrivacyUpdateModal();
   </script>
   <script src="tutorial.js"></script>
