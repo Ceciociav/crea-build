@@ -186,41 +186,83 @@
     }
     textarea { min-height: 95px; resize: vertical; }
 
-    /* KPI GRIGLIA 3x3 COMPATTA */
+    /* KPI GRIGLIA 3x3 COMPATTA (SEMPRE 3 COLONNE) */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 780px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 480px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px;
     }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       box-shadow: var(--shadow);
       user-select: none;
+      min-width: 0;
     }
     .kpi .label {
-      font-size: 10.5px;
+      font-size: 10px;
       font-family: var(--mono);
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .kpi .val {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       margin-top: 2px;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
+    .kpi .sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 520px) {
+      .kpi { padding: 8px 9px; }
+      .kpi .label { font-size: 9px; }
+      .kpi .val { font-size: 15px; }
+      .kpi .sub { font-size: 9.5px; }
+    }
+    /* CARTELLE ARCHIVIO REPORT TESTER */
+    .folder-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+    .folder-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      background: var(--card);
+      user-select: none;
+    }
+    .folder-summary::-webkit-details-marker { display: none; }
+    .folder-summary:hover { background: var(--hover); }
+    .folder-body {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     /* BARRA TAB */
     .tabs-bar {
       display: flex;
@@ -659,10 +701,22 @@
       <div class="panel-head">
         <h2>🧪 Report Beta Tester</h2>
       </div>
-      <div class="section-title">📥 Ricevuti (da gestire)</div>
-      <div id="testerOpenList" class="ticket-list"></div>
-      <div class="section-title">✅ Gestiti</div>
-      <div id="testerClosedList" class="ticket-list"></div>
+
+      <details class="folder-box" open>
+        <summary class="folder-summary">
+          <span>📥 Cartella: Ricevuti (da gestire)</span>
+          <span id="testerOpenCount" class="pill warn">0</span>
+        </summary>
+        <div id="testerOpenList" class="folder-body"></div>
+      </details>
+
+      <details class="folder-box">
+        <summary class="folder-summary">
+          <span>✅ Cartella: Gestiti / Archiviati</span>
+          <span id="testerClosedCount" class="pill ok">0</span>
+        </summary>
+        <div id="testerClosedList" class="folder-body"></div>
+      </details>
     </section>
 
     <!-- TAB 7: MODELLI IA -->
@@ -1495,6 +1549,8 @@
       const fb = state.feedback_tester || [];
       const openList = fb.filter(item => item.stato !== "chiusa");
       const closedList = fb.filter(item => item.stato === "chiusa");
+      if ($("testerOpenCount")) $("testerOpenCount").textContent = String(openList.length);
+      if ($("testerClosedCount")) $("testerClosedCount").textContent = String(closedList.length);
       const findUserEmail = (uid) => (state.utenti || []).find(x => String(x.id) === String(uid))?.email || "";
 
       const buildCard = (item) => {
