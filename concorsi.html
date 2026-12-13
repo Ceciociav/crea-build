@@ -632,6 +632,7 @@
                 </select>
               </div>
 
+              
               <div class="field">
                 <label for="stato-select">Stato bando</label>
                 <select id="stato-select">
@@ -648,6 +649,22 @@
                   <option value="Licenza media / Operativo">Licenza media / Operativo</option>
                   <option value="Diploma">Diploma di maturità</option>
                   <option value="Laurea">Laurea (Triennale / Magistrale)</option>
+                </select>
+              </div>
+
+              <div class="field full" id="laurea-wrap" style="display:none;">
+                <label for="laurea-select">Tipo di Laurea</label>
+                <select id="laurea-select">
+                  <option value="">Qualsiasi Laurea</option>
+                  <option value="Giurisprudenza / Scienze Giuridiche">Giurisprudenza / Scienze Giuridiche</option>
+                  <option value="Economia / Scienze Economiche">Economia / Commercio / Finanza</option>
+                  <option value="Scienze Politiche / Relazioni Internazionali">Scienze Politiche / Amministrazione</option>
+                  <option value="Ingegneria / Architettura">Ingegneria / Architettura</option>
+                  <option value="Informatica / Statistica / Matematica">Informatica / Statistica / STEM</option>
+                  <option value="Infermieristica / Professioni Sanitarie">Infermieristica / Professioni Sanitarie</option>
+                  <option value="Medicina / Farmacia / Biologia">Medicina / Farmacia / Biologia</option>
+                  <option value="Psicologia / Scienze dell'Educazione / Servizio Sociale">Psicologia / Educazione / Servizio Sociale</option>
+                  <option value="Lettere / Lingue / Beni Culturali">Lettere / Lingue / Beni Culturali</option>
                 </select>
               </div>
             </div>
@@ -679,11 +696,11 @@
     </div>
   </div>
 
-  <!-- MODALE 2: SIMULATORE QUIZ LINEARE -->
+  <!-- MODALE 2: SIMULATORE QUIZ LINEARE + ESAME CON TIMER -->
   <div class="modal-backdrop" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="quiz-modal-title">📝 Simulatore Quiz</h3>
+        <h3 id="quiz-modal-title">📝 Simulatore Quiz & Esame</h3>
         <div class="btn-row">
           <button type="button" class="chip-btn" id="btn-open-rules">ℹ️ Regolamento</button>
           <button type="button" class="btn-secondary" data-close-modal="quiz-modal">✕ Chiudi</button>
@@ -695,7 +712,7 @@
           <div class="option-card">
             <div class="option-top">
               <div>
-                <strong id="active-level-summary" style="font-size:14px;">Livello 1 • Base (0/2 quiz)</strong>
+                <strong id="active-level-summary" style="font-size:14px;">Livello 1 • Base (5 domande • 0/2 quiz)</strong>
                 <div id="bonus-daily-summary" class="option-meta">Premi oggi: 0/2 token • +1 token omaggio a fine livello</div>
               </div>
             </div>
@@ -705,7 +722,7 @@
           <form id="quiz-form" style="display:flex; flex-direction:column; gap:10px;">
             <div class="form-grid">
               <div class="field full">
-                <label for="quiz-topic-select">1. Scegli la materia</label>
+                <label for="quiz-topic-select">Scegli la materia</label>
                 <select id="quiz-topic-select">
                   <optgroup label="⚖️ Diritto & Pubblica Amministrazione">
                     <option value="Diritto Amministrativo e Procedimento (L. 241/1990)">Diritto Amministrativo (L. 241/90, Atti, Accesso)</option>
@@ -748,21 +765,12 @@
                 <label for="quiz-topic-custom">Specifica materia o argomento</label>
                 <input id="quiz-topic-custom" type="text" placeholder="Es. Archivistica, Biblioteconomia, Diritto UE..." />
               </div>
-
-              <div class="field">
-                <label for="quiz-level-select">2. Livello</label>
-                <select id="quiz-level-select"></select>
-              </div>
-              <div class="field">
-                <label for="quiz-num">3. Domande</label>
-                <select id="quiz-num">
-                  <option value="5">5 domande</option>
-                  <option value="10" selected>10 domande</option>
-                  <option value="15">15 domande</option>
-                </select>
-              </div>
             </div>
-            <button class="btn-primary" id="btn-gen-quiz" type="submit">📝 Genera Quiz (1 Token)</button>
+
+            <button class="btn-primary" id="btn-gen-quiz" type="submit">📝 Genera Test — Liv. 1 Base (5 domande • 1 Token)</button>
+            <button class="btn-secondary" id="btn-gen-exam" type="button" style="width:100%; padding:11px 14px; border-color:var(--primary); color:var(--primary);">
+              🎓 Simulazione Esame Reale (30 domande • Timer 30 min • 1 Token)
+            </button>
           </form>
           <div id="status-quiz" class="status-box"></div>
         </div>
@@ -1160,6 +1168,15 @@
       if (isCustom) quizTopicCustomInput.focus();
     });
 
+    const titoloSelect = document.getElementById("titolo-select");
+    const laureaWrap = document.getElementById("laurea-wrap");
+    const laureaSelect = document.getElementById("laurea-select");
+    titoloSelect.addEventListener("change", () => {
+      const isLaurea = titoloSelect.value === "Laurea";
+      laureaWrap.style.display = isLaurea ? "flex" : "none";
+      if (!isLaurea) laureaSelect.value = "";
+    });
+
     // --- AUTH & QUOTA ---
     function getHeaders() {
       const Q = window.CreaBuildQuota;
@@ -1253,8 +1270,8 @@
     function getConcorsoInpaUrl(c) {
       const directInpa = safeUrl(c.link_inpa);
       if (directInpa && /inpa\.gov\.it/i.test(directInpa)) return directInpa;
-      const q = encodeURIComponent(`site:inpa.gov.it ${c.ente || ""} ${c.profilo || ""}`.trim());
-      return `https://www.google.com/search?q=${q}`;
+      const q = encodeURIComponent(`${c.ente || ""} ${c.profilo || ""}`.trim());
+      return `https://www.inpa.gov.it/bandi-e-avvisi/?text=${q}`;
     }
 
     function getConcorsoOfficialUrl(c, forGraduatoria = false) {
@@ -1457,7 +1474,8 @@
             query,
             area: document.getElementById("area-select").value || "Tutta Italia",
             stato: document.getElementById("stato-select").value,
-            titoloStudio: document.getElementById("titolo-select").value
+            titoloStudio: titoloSelect.value,
+            tipoLaurea: titoloSelect.value === "Laurea" ? laureaSelect.value : ""
           })
         });
         const data = await res.json().catch(() => ({}));
@@ -1469,9 +1487,27 @@
       } finally { btn.disabled = false; }
     });
 
-    // =========================================================
-    // MODALE 2: SIMULATORE QUIZ LINEARE (+ RIPROVA ERRORI A 0 TOKEN)
-    // =========================================================
+    // MODALE 2: SIMULATORE QUIZ A LIVELLI + ESAME CON TIMER + SALVATAGGIO AUTOMATICO
+    const LEVEL_QUESTIONS = { 1: 5, 2: 8, 3: 10, 4: 12, 5: 15 };
+    const EXAM_QUESTIONS = 30;
+    const EXAM_DURATION_SEC = 30 * 60;
+    let examTimerInterval = null;
+    let examSecondsLeft = 0;
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function formatTimer(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
     function showQuizView(view) {
       document.getElementById("quiz-setup-view").style.display = view === "setup" ? "flex" : "none";
       document.getElementById("quiz-arena-view").style.display = view === "arena" ? "flex" : "none";
@@ -1481,19 +1517,17 @@
       const prog = loadProgress();
       const remBonus = getDailyBonusRemaining(prog);
       const lvlObj = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
+      const qCount = LEVEL_QUESTIONS[lvlObj.id] || 10;
       const runsInLvl = Array.isArray(prog.levelRuns[lvlObj.id]) ? prog.levelRuns[lvlObj.id] : [];
       const counted = Math.min(lvlObj.required, runsInLvl.length);
 
       document.getElementById("active-level-summary").textContent =
-        `Livello ${lvlObj.id} • ${lvlObj.name} (${counted}/${lvlObj.required} quiz)`;
+        `Livello ${lvlObj.id} • ${lvlObj.name} (${qCount} domande • ${counted}/${lvlObj.required} quiz)`;
       document.getElementById("bonus-daily-summary").textContent =
         `Premi oggi: ${DAILY_BONUS_CAP - remBonus}/${DAILY_BONUS_CAP} token • +1 token omaggio a fine livello`;
 
-      const selectEl = document.getElementById("quiz-level-select");
-      selectEl.innerHTML = LEVELS.map(l => {
-        const unlocked = l.id === 1 || prog.completedLevels.includes(l.id - 1) || prog.currentLevel >= l.id;
-        return `<option value="${l.id}" ${l.id === prog.currentLevel ? "selected" : ""} ${!unlocked ? "disabled" : ""}>Liv. ${l.id} — ${l.name}${!unlocked ? " [Bloccato]" : ""}</option>`;
-      }).join("");
+      const genBtn = document.getElementById("btn-gen-quiz");
+      if (genBtn) genBtn.textContent = `📝 Genera Test — Liv. ${lvlObj.id} ${lvlObj.name} (${qCount} domande • 1 Token)`;
 
       const strip = document.getElementById("levels-strip");
       strip.innerHTML = LEVELS.map(l => {
@@ -1505,7 +1539,7 @@
         return `
           <button type="button" class="${cls}" data-pick-level="${l.id}" ${!unlocked ? "disabled" : ""}>
             <strong>${isDone ? "✓ " : ""}Liv.${l.id}</strong>
-            <span>${doneCount}/${l.required}</span>
+            <span>${LEVEL_QUESTIONS[l.id]} dom • ${doneCount}/${l.required}</span>
           </button>
         `;
       }).join("");
@@ -1540,6 +1574,33 @@
       return opts.join("");
     }
 
+    function autoSavePendingQuiz(quizObj, answersObj, recordId) {
+      const prog = loadProgress();
+      const nowIso = new Date().toISOString();
+      const lvlId = Number(quizObj.levelId || prog.currentLevel || 1);
+      const lvlCfg = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
+      let finalId = recordId;
+
+      if (finalId) {
+        const idx = prog.history.findIndex(h => h.id === finalId);
+        if (idx >= 0) {
+          prog.history[idx] = { ...prog.history[idx], savedAt: nowIso, answers: { ...(answersObj || {}) }, quizData: quizObj };
+          saveProgress(prog, true);
+          return finalId;
+        }
+      }
+      finalId = `qz_${Date.now().toString(36)}`;
+      prog.history.unshift({
+        id: finalId, status: "pending", savedAt: nowIso, correctedAt: null, folderId: null,
+        title: quizObj.titolo_quiz || quizObj.materia || "Quiz", materia: quizObj.materia || "",
+        levelId: lvlId, levelName: quizObj.isExam ? "Esame" : lvlCfg.name, total: quizObj.domande.length,
+        answers: { ...(answersObj || {}) }, quizData: quizObj
+      });
+      prog.history = prog.history.slice(0, 100);
+      saveProgress(prog, true);
+      return finalId;
+    }
+
     function launchPracticeRetry(baseQuiz, onlyWrongIndices = null) {
       if (!baseQuiz || !Array.isArray(baseQuiz.domande) || !baseQuiz.domande.length) return;
       const domande = Array.isArray(onlyWrongIndices) && onlyWrongIndices.length
@@ -1547,6 +1608,7 @@
         : baseQuiz.domande;
       const cloneQuiz = {
         ...baseQuiz,
+        isExam: false,
         titolo_quiz: onlyWrongIndices
           ? `Ripasso errori: ${baseQuiz.materia || baseQuiz.titolo_quiz || "Quiz"}`
           : `Ripasso: ${baseQuiz.titolo_quiz || baseQuiz.materia || "Quiz"}`,
@@ -1557,9 +1619,9 @@
     }
 
     function renderQuizArena(quizObj, { recordId = null, savedAnswers = {}, isReplay = false } = {}) {
+      stopExamTimer();
       const arena = document.getElementById("quiz-arena");
       currentQuiz = quizObj;
-      currentQuizRecordId = recordId;
       quizAnswers = { ...(savedAnswers || {}) };
       currentQuizIsReplay = Boolean(isReplay);
       currentQuizCorrected = false;
@@ -1568,6 +1630,14 @@
         showQuizView("setup");
         return;
       }
+
+      // Salvataggio automatico immediato nello storico (tranne ripassi 0 token)
+      currentQuizRecordId = isReplay ? null : autoSavePendingQuiz(quizObj, quizAnswers, recordId);
+
+      const isExam = Boolean(quizObj.isExam);
+      const subtitle = isExam
+        ? `🎓 Simulazione Esame • ${quizObj.domande.length} domande • Salvato in automatico`
+        : `Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")}) • ${quizObj.domande.length} domande${isReplay ? " • Ripasso (0 token)" : " • Salvato in automatico"}`;
 
       const qHtml = quizObj.domande.map((d, i) => {
         const chosen = quizAnswers[i] || "";
@@ -1584,65 +1654,30 @@
       }).join("");
 
       arena.innerHTML = `
-        <div class="option-card">
-          <div class="option-top">
+        <div class="option-card" style="position:sticky; top:0; z-index:5;">
+          <div class="option-top" style="align-items:center;">
             <div>
               <strong style="font-size:15px;">${escapeHtml(quizObj.titolo_quiz || "Simulazione Quiz")}</strong>
-              <div class="option-meta">Livello ${escapeHtml(quizObj.levelId || 1)} (${escapeHtml(quizObj.levelName || "Base")})${isReplay ? " • Modalità Ripasso (0 token)" : ""}</div>
+              <div class="option-meta">${subtitle}</div>
             </div>
-            <button type="button" class="btn-secondary" id="btn-back-quiz-setup">← Nuovo quiz</button>
+            <div class="btn-row">
+              ${isExam ? `<span class="badge warn" id="exam-timer-badge" style="font-size:13px; padding:5px 10px;">⏱️ ${formatTimer(EXAM_DURATION_SEC)}</span>` : ""}
+              <button type="button" class="btn-secondary" id="btn-back-quiz-setup">🔄 Cambia</button>
+            </div>
           </div>
           <div id="quiz-score-box" class="notice-box" style="display:none;"></div>
           <div id="quiz-post-actions" style="display:none; flex-direction:column; gap:8px;"></div>
         </div>
         ${qHtml}
-        <div class="btn-row" id="quiz-live-actions" style="justify-content:space-between;">
-          <button type="button" class="chip-btn save-note" id="btn-save-quiz-pending">💾 Salva per dopo (0 token)</button>
-          <button type="button" class="btn-primary" style="width:auto;" id="btn-check-quiz">✓ Correggi quiz</button>
+        <div class="btn-row" id="quiz-live-actions" style="justify-content:flex-end;">
+          <button type="button" class="btn-primary" id="btn-check-quiz">✓ Consegna e correggi quiz</button>
         </div>
       `;
 
-      arena.querySelectorAll(".opt-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (currentQuizCorrected) return;
-          const qIdx = Number(btn.dataset.qIdx);
-          quizAnswers[qIdx] = btn.dataset.opt;
-          const card = document.getElementById(`q-card-${qIdx}`);
-          card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-        });
-      });
-
-      document.getElementById("btn-back-quiz-setup").addEventListener("click", () => {
-        currentQuiz = null; currentQuizRecordId = null; currentQuizCorrected = false;
-        renderLevelsUI(); showQuizView("setup");
-      });
-
-      document.getElementById("btn-save-quiz-pending").addEventListener("click", () => {
-        const prog = loadProgress();
-        const nowIso = new Date().toISOString();
-        const lvlId = Number(currentQuiz.levelId || prog.currentLevel || 1);
-        const lvlCfg = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
-        if (currentQuizRecordId) {
-          const idx = prog.history.findIndex(h => h.id === currentQuizRecordId);
-          if (idx >= 0) prog.history[idx] = { ...prog.history[idx], savedAt: nowIso, answers: { ...quizAnswers }, quizData: currentQuiz };
-        } else {
-          currentQuizRecordId = `qz_${Date.now().toString(36)}`;
-          prog.history.unshift({
-            id: currentQuizRecordId, status: "pending", savedAt: nowIso, correctedAt: null, folderId: null,
-            title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz", materia: currentQuiz.materia || "",
-            levelId: lvlId, levelName: lvlCfg.name, total: currentQuiz.domande.length,
-            answers: { ...quizAnswers }, quizData: currentQuiz
-          });
-        }
-        prog.history = prog.history.slice(0, 100);
-        saveProgress(prog, true);
-        showToast("💾 Quiz salvato in Agenda (Da correggere)!");
-      });
-
-      document.getElementById("btn-check-quiz").addEventListener("click", () => {
+      function eseguiCorrezione(autoExpired = false) {
         if (currentQuizCorrected) return;
         currentQuizCorrected = true;
+        stopExamTimer();
 
         let correctCount = 0;
         const wrongIndices = [];
@@ -1676,10 +1711,11 @@
         const lvlId = Number(currentQuiz.levelId || prog.currentLevel || 1);
         const lvlCfg = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
         const prevRuns = Array.isArray(prog.levelRuns[lvlId]) ? prog.levelRuns[lvlId] : [];
-        const countsForLevel = !currentQuizIsReplay && prevRuns.length < lvlCfg.required;
+        const countsForLevel = !currentQuizIsReplay && !isExam && prevRuns.length < lvlCfg.required;
 
-        let extraNote = "";
+        let extraNote = autoExpired ? "<br />⏰ <strong>Tempo scaduto:</strong> prova corretta automaticamente." : "";
         let unlockedNextLevel = false;
+
         if (countsForLevel) {
           prevRuns.push({ date: nowIso, score: correctCount, total: totalQ, perfect: correctCount === totalQ });
           prog.levelRuns[lvlId] = prevRuns;
@@ -1697,7 +1733,7 @@
               prog.bonusAwarded[lvlId] = { reward: granted, date: todayISO() };
               prog.dailyBonusUsed = alreadyUsedBefore + granted;
 
-              extraNote = granted > 0
+              extraNote += granted > 0
                 ? `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> Hai vinto <strong>+1 Token omaggio</strong>.`
                 : `<br />🎉 <strong>Livello ${lvlId} (${lvlCfg.name}) completato!</strong> (Tetto premi giornaliero raggiunto).`;
 
@@ -1717,7 +1753,7 @@
         const finalRecord = {
           id: finalId, status: "corrected", savedAt: prevRecord?.savedAt || nowIso, correctedAt: nowIso, date: nowIso,
           folderId: prevRecord?.folderId || null, title: currentQuiz.titolo_quiz || currentQuiz.materia || "Quiz",
-          materia: currentQuiz.materia || "", levelId: lvlId, levelName: lvlCfg.name,
+          materia: currentQuiz.materia || "", levelId: lvlId, levelName: isExam ? "Esame" : lvlCfg.name,
           score: correctCount, total: totalQ, pct, items: reviewItems, quizData: currentQuiz
         };
 
@@ -1732,75 +1768,152 @@
         document.getElementById("quiz-live-actions").style.display = "none";
         const scoreBox = document.getElementById("quiz-score-box");
         scoreBox.style.display = "block";
-        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}`;
+        scoreBox.innerHTML = `🎯 <strong>Risultato: ${correctCount} / ${totalQ} (${pct}%)</strong>${extraNote}<br /><span class="option-meta">Scorri sotto per rivedere ogni errore e spiegazione. Salvato in automatico in Agenda.</span>`;
 
         const postActions = document.getElementById("quiz-post-actions");
         postActions.style.display = "flex";
         postActions.innerHTML = `
           <div class="btn-row">
-            ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Riprova solo gli errori (${wrongIndices.length}) — 0 token</button>` : ""}
-            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai tutto (0 token)</button>
-            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Vai al Livello ${lvlId + 1}</button>` : ""}
+            ${wrongIndices.length ? `<button type="button" class="chip-btn primary" id="btn-retry-wrong">🔁 Riprova solo gli errori (${wrongIndices.length})</button>` : ""}
+            <button type="button" class="chip-btn" id="btn-retry-all">🔄 Rifai tutto</button>
+            ${unlockedNextLevel ? `<button type="button" class="chip-btn save-note" id="btn-go-next-lvl">🚀 Livello ${lvlId + 1}</button>` : ""}
           </div>
           ${!currentQuizIsReplay ? `
-            <div class="btn-row" style="justify-content:space-between;">
-              <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
-                <label for="post-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁 Archivia:</label>
-                <select id="post-folder-select" style="flex:1; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:12px; font-weight:700;">
-                  ${buildFolderOptionsHtml(prog.folders, finalRecord.folderId)}
-                </select>
-              </div>
-              <div class="btn-row">
-                <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
-                <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
-              </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <label for="post-folder-select" style="font-size:12px; font-weight:700; color:var(--muted);">📁 Archivia in:</label>
+              <select id="post-folder-select" style="flex:1; min-width:160px; padding:6px 9px; border-radius:9px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:12px; font-weight:700;">
+                ${buildFolderOptionsHtml(prog.folders, finalRecord.folderId)}
+              </select>
             </div>
           ` : ""}
+          <div class="btn-row" style="justify-content:space-between;">
+            <div class="btn-row">
+              <button type="button" class="chip-btn" id="btn-post-copy">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-post-wa">💬 WhatsApp</button>
+              <button type="button" class="chip-btn" id="btn-post-change">🔄 Cambia</button>
+            </div>
+            ${!currentQuizIsReplay ? `<button type="button" class="chip-btn danger" id="btn-post-delete">🗑️ Elimina</button>` : ""}
+          </div>
         `;
 
         document.getElementById("btn-retry-wrong")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, wrongIndices));
         document.getElementById("btn-retry-all")?.addEventListener("click", () => launchPracticeRetry(currentQuiz, null));
         document.getElementById("btn-go-next-lvl")?.addEventListener("click", () => {
-          currentQuiz = null; currentQuizCorrected = false;
-          renderLevelsUI(); showQuizView("setup");
+          currentQuiz = null; currentQuizCorrected = false; renderLevelsUI(); showQuizView("setup");
+        });
+        document.getElementById("btn-post-change")?.addEventListener("click", () => {
+          currentQuiz = null; currentQuizCorrected = false; renderLevelsUI(); showQuizView("setup");
         });
         document.getElementById("post-folder-select")?.addEventListener("change", (ev) => {
           const p = loadProgress();
           const target = p.history.find(h => h.id === finalId);
-          if (target) { target.folderId = ev.target.value || null; saveProgress(p, true); showToast("📁 Quiz spostato!"); }
+          if (target) { target.folderId = ev.target.value || null; saveProgress(p, true); showToast("📁 Quiz archiviato!"); }
         });
         document.getElementById("btn-post-copy")?.addEventListener("click", () => copyText(buildQuizShareText(finalRecord)));
         document.getElementById("btn-post-wa")?.addEventListener("click", () => openWhatsApp(buildQuizShareText(finalRecord)));
+        document.getElementById("btn-post-delete")?.addEventListener("click", () => {
+          if (!window.confirm("Hai verificato gli errori e vuoi eliminare definitivamente questo quiz dallo storico?")) return;
+          const p = loadProgress();
+          p.history = p.history.filter(h => h.id !== finalId);
+          saveProgress(p, true);
+          currentQuiz = null; currentQuizRecordId = null; currentQuizCorrected = false;
+          renderLevelsUI(); showQuizView("setup");
+          showToast("🗑️ Quiz eliminato dallo storico");
+        });
         scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      arena.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (currentQuizCorrected) return;
+          const qIdx = Number(btn.dataset.qIdx);
+          quizAnswers[qIdx] = btn.dataset.opt;
+          const card = document.getElementById(`q-card-${qIdx}`);
+          card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          if (!currentQuizIsReplay && currentQuizRecordId) {
+            autoSavePendingQuiz(currentQuiz, quizAnswers, currentQuizRecordId);
+          }
+        });
       });
+
+      document.getElementById("btn-back-quiz-setup").addEventListener("click", () => {
+        stopExamTimer();
+        currentQuiz = null; currentQuizRecordId = null; currentQuizCorrected = false;
+        renderLevelsUI(); showQuizView("setup");
+      });
+
+      document.getElementById("btn-check-quiz").addEventListener("click", () => eseguiCorrezione(false));
+
+      if (isExam) {
+        examSecondsLeft = EXAM_DURATION_SEC;
+        examTimerInterval = setInterval(() => {
+          examSecondsLeft--;
+          const badge = document.getElementById("exam-timer-badge");
+          if (badge) {
+            badge.textContent = `⏱️ ${formatTimer(examSecondsLeft)}`;
+            if (examSecondsLeft <= 300) badge.className = "badge danger";
+          }
+          if (examSecondsLeft <= 0) {
+            eseguiCorrezione(true);
+          }
+        }, 1000);
+      }
 
       showQuizView("arena");
     }
 
-    document.getElementById("quiz-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    async function avviaGenerazioneQuiz({ isExam = false } = {}) {
       setStatus("status-quiz", "");
       const isCustom = quizTopicSelect.value === "__custom__";
       const materia = isCustom ? quizTopicCustomInput.value.trim() : quizTopicSelect.value;
       if (!materia) { setStatus("status-quiz", "⚠️ Specifica la materia del quiz.", true); return; }
 
-      const pickedLvlId = Number(document.getElementById("quiz-level-select").value) || 1;
-      const lvlCfg = LEVELS.find(l => l.id === pickedLvlId) || LEVELS[0];
-      const btn = document.getElementById("btn-gen-quiz");
-      btn.disabled = true;
+      const prog = loadProgress();
+      const lvlCfg = LEVELS.find(l => l.id === prog.currentLevel) || LEVELS[0];
+      const numDomande = isExam ? EXAM_QUESTIONS : (LEVEL_QUESTIONS[lvlCfg.id] || 10);
+      const difficolta = isExam ? "Esame Ufficiale Concorso Pubblico" : lvlCfg.apiDifficulty;
+
+      const btnQuiz = document.getElementById("btn-gen-quiz");
+      const btnExam = document.getElementById("btn-gen-exam");
+      btnQuiz.disabled = true;
+      btnExam.disabled = true;
+      if (isExam) setStatus("status-quiz", "⏳ Preparazione simulazione esame da 30 domande in corso...");
+
       try {
         const res = await fetch(`${API_BASE}/concorsi`, {
           method: "POST",
           headers: getHeaders(),
-          body: JSON.stringify({ action: "quiz", materia, difficolta: lvlCfg.apiDifficulty, numDomande: Number(document.getElementById("quiz-num").value) || 10 })
+          body: JSON.stringify({ action: "quiz", materia, difficolta, numDomande })
         });
         const data = await res.json().catch(() => ({}));
         if (data._quota) syncQuotaFromResponse(data);
         if (!res.ok) throw new Error(data.errore || "Errore durante la generazione del quiz.");
-        renderQuizArena({ ...data, levelId: lvlCfg.id, levelName: lvlCfg.name }, { recordId: null, savedAnswers: {}, isReplay: false });
+        setStatus("status-quiz", "");
+        renderQuizArena(
+          {
+            ...data,
+            isExam,
+            levelId: lvlCfg.id,
+            levelName: isExam ? "Esame" : lvlCfg.name,
+            titolo_quiz: isExam ? `Simulazione Esame: ${materia}` : (data.titolo_quiz || `Test: ${materia}`)
+          },
+          { recordId: null, savedAnswers: {}, isReplay: false }
+        );
       } catch (err) {
         setStatus("status-quiz", "⚠️ " + err.message, true);
-      } finally { btn.disabled = false; }
+      } finally {
+        btnQuiz.disabled = false;
+        btnExam.disabled = false;
+      }
+    }
+
+    document.getElementById("quiz-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      avviaGenerazioneQuiz({ isExam: false });
+    });
+    document.getElementById("btn-gen-exam").addEventListener("click", () => {
+      avviaGenerazioneQuiz({ isExam: true });
     });
 
     // =========================================================
