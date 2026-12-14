@@ -186,6 +186,36 @@
     }
     textarea { min-height: 95px; resize: vertical; }
 
+    /* PRESET STILI PREDEFINITI */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .preset-style-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .preset-style-btn .p-title {
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .preset-style-btn .p-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .preset-style-btn.active-preset {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      outline: 2px solid var(--primary);
+    }
+
     /* KPI GRIGLIA 3x3 COMPATTA (SEMPRE 3 COLONNE) */
     .kpi-grid {
       display: grid !important;
@@ -738,7 +768,7 @@
       <div id="modulesGrid" class="modules-grid"></div>
     </section>
 
-    <!-- TAB 2: BANNER APP -->
+    <!-- TAB 2: BANNER GLOBALE -->
     <section id="tabBanner" class="tab-panel">
       <div class="panel-head">
         <div>
@@ -806,9 +836,37 @@
       <div class="panel-head">
         <div>
           <h2>🎨 Aspetto Suite, Icona Arco C & Barra Superiore</h2>
-          <div class="meta-txt">Personalizza colori, dimensioni, icone e glow. Le modifiche si applicano in tempo reale su tutte le pagine tramite <code>quota.js</code>.</div>
+          <div class="meta-txt">Prova in anteprima gli stili predefiniti o regola i dettagli, poi decidi se salvare e lanciare sull'app.</div>
         </div>
         <div id="uiSaveMsg" class="meta-txt"></div>
+      </div>
+
+      <div class="section-title">Stili predefiniti (click per provarli in anteprima prima di lanciare)</div>
+      <div class="presets-grid" id="uiPresetsGrid">
+        <button type="button" class="preset-style-btn" data-ui-preset="notte_blu">
+          <span class="p-title">🌌 Notte Blu</span>
+          <span class="p-sub">Scuro • Accenti blu & ciano</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="emerald_glass">
+          <span class="p-title">🌿 Emerald Glass</span>
+          <span class="p-sub">Scuro • Verde smeraldo & vetro</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="amber_night">
+          <span class="p-title">🔥 Amber Night</span>
+          <span class="p-sub">Scuro • Caldo ambra & oro</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="cyber_violet">
+          <span class="p-title">💜 Cyber Violet</span>
+          <span class="p-sub">Scuro • Viola & magenta</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="nordic_light">
+          <span class="p-title">☀️ Nordic Light</span>
+          <span class="p-sub">Chiaro • Pulito & luminoso</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="minimal_mono">
+          <span class="p-title">⌨️ Minimal Mono</span>
+          <span class="p-sub">Scuro • Font tecnico essenziale</span>
+        </button>
       </div>
 
       <!-- ANTEPRIMA DAL VIVO -->
@@ -958,8 +1016,6 @@
         </div>
       </div>
     </section>
-
-    <!-- TAB 4: SUPPORTER -->
 
     <!-- TAB 4: SUPPORTER -->
     <section id="tabSupporter" class="tab-panel">
@@ -1151,6 +1207,203 @@
       { id: "testi", icon: "✍️", name: "Testi", desc: "Chat IA generica e Scrittura assistita" },
       { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Eventi, Sport, Dieta e Ricambi" }
     ];
+
+    const UI_PRESETS = {
+      notte_blu: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#ffffff",
+        logoColorEnd: "#2563eb",
+        logoDotColor: "#06b6d4",
+        logoSize: 44,
+        logoGlow: 14,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#3b82f6",
+        navGlow: 10,
+        bannerGradStart: "#1e3a8a",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#3b82f6",
+        bannerRadius: 20,
+        bannerGlow: 12,
+        fontFamily: "system",
+        accentColor: "#3b82f6",
+        bgColorDark: "#0f172a",
+        bgGradEndDark: "#090e1a",
+        cardBgDark: "#1e293b",
+        cardOpacity: 92,
+        cardBlur: 8,
+        cardBorderColor: "#334155",
+        cardRadius: 20,
+        cardGlow: 0
+      },
+      emerald_glass: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#ecfdf5",
+        logoColorEnd: "#059669",
+        logoDotColor: "#34d399",
+        logoSize: 46,
+        logoGlow: 16,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#10b981",
+        navGlow: 12,
+        bannerGradStart: "#064e3b",
+        bannerGradEnd: "#090d16",
+        bannerBorderColor: "#10b981",
+        bannerRadius: 22,
+        bannerGlow: 14,
+        fontFamily: "sans",
+        accentColor: "#10b981",
+        bgColorDark: "#071312",
+        bgGradEndDark: "#040a0a",
+        cardBgDark: "#102422",
+        cardOpacity: 84,
+        cardBlur: 14,
+        cardBorderColor: "#1e4640",
+        cardRadius: 22,
+        cardGlow: 6
+      },
+      amber_night: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#fffbeb",
+        logoColorEnd: "#d97706",
+        logoDotColor: "#fbbf24",
+        logoSize: 44,
+        logoGlow: 14,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 16,
+        navFontSize: 13.5,
+        navAccentColor: "#f59e0b",
+        navGlow: 10,
+        bannerGradStart: "#78350f",
+        bannerGradEnd: "#111318",
+        bannerBorderColor: "#f59e0b",
+        bannerRadius: 18,
+        bannerGlow: 12,
+        fontFamily: "rounded",
+        accentColor: "#f59e0b",
+        bgColorDark: "#120f0a",
+        bgGradEndDark: "#090806",
+        cardBgDark: "#241d12",
+        cardOpacity: 92,
+        cardBlur: 8,
+        cardBorderColor: "#4a381d",
+        cardRadius: 18,
+        cardGlow: 4
+      },
+      cyber_violet: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#f5f3ff",
+        logoColorEnd: "#7c3aed",
+        logoDotColor: "#e879f9",
+        logoSize: 46,
+        logoGlow: 18,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#8b5cf6",
+        navGlow: 14,
+        bannerGradStart: "#4c1d95",
+        bannerGradEnd: "#0d0b1a",
+        bannerBorderColor: "#a855f7",
+        bannerRadius: 20,
+        bannerGlow: 16,
+        fontFamily: "sans",
+        accentColor: "#8b5cf6",
+        bgColorDark: "#0d0a1c",
+        bgGradEndDark: "#06050e",
+        cardBgDark: "#1b1533",
+        cardOpacity: 90,
+        cardBlur: 10,
+        cardBorderColor: "#382b66",
+        cardRadius: 20,
+        cardGlow: 8
+      },
+      nordic_light: {
+        defaultTheme: "light",
+        hideIaLabel: true,
+        logoColorStart: "#1e3a8a",
+        logoColorEnd: "#2563eb",
+        logoDotColor: "#0284c7",
+        logoSize: 44,
+        logoGlow: 6,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 42,
+        navBtnRadius: 14,
+        navFontSize: 13.5,
+        navAccentColor: "#2563eb",
+        navGlow: 4,
+        bannerGradStart: "#dbeafe",
+        bannerGradEnd: "#eff6ff",
+        bannerBorderColor: "#93c5fd",
+        bannerRadius: 18,
+        bannerGlow: 6,
+        fontFamily: "sans",
+        accentColor: "#2563eb",
+        bgColorDark: "#e2e8f0",
+        bgGradEndDark: "#cbd5e1",
+        cardBgDark: "#ffffff",
+        cardOpacity: 96,
+        cardBlur: 6,
+        cardBorderColor: "#cbd5e1",
+        cardRadius: 18,
+        cardGlow: 0
+      },
+      minimal_mono: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#f8fafc",
+        logoColorEnd: "#64748b",
+        logoDotColor: "#38bdf8",
+        logoSize: 42,
+        logoGlow: 6,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 42,
+        navBtnRadius: 10,
+        navFontSize: 13,
+        navAccentColor: "#38bdf8",
+        navGlow: 4,
+        bannerGradStart: "#1e293b",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#475569",
+        bannerRadius: 12,
+        bannerGlow: 0,
+        fontFamily: "mono",
+        accentColor: "#38bdf8",
+        bgColorDark: "#090d16",
+        bgGradEndDark: "#05070c",
+        cardBgDark: "#111827",
+        cardOpacity: 96,
+        cardBlur: 4,
+        cardBorderColor: "#273349",
+        cardRadius: 12,
+        cardGlow: 0
+      }
+    };
+
+    let activePresetKey = null;
 
     let state = {
       baseUrl: "",
@@ -2306,6 +2559,48 @@
       };
     }
 
+    function writeUiForm(raw = {}) {
+      const u = { ...(state.defaults_ui || {}), ...(state.ui_theme || {}), ...raw };
+      if (!$("uiBrandName")) return;
+      $("uiBrandName").value = u.brandName || "Ciav";
+      $("uiDefaultTheme").value = u.defaultTheme || "dark";
+      $("uiHideIa").checked = u.hideIaLabel !== false;
+      $("uiLogoStart").value = u.logoColorStart || "#ffffff";
+      $("uiLogoEnd").value = u.logoColorEnd || "#2563eb";
+      $("uiLogoDot").value = u.logoDotColor || "#06b6d4";
+      $("uiLogoSize").value = u.logoSize ?? 44;
+      $("uiLogoGlow").value = u.logoGlow ?? 14;
+      $("uiIconMenu").value = u.iconMenu || "☰";
+      $("uiIconHome").value = u.iconHome || "🏠";
+      $("uiIconProfile").value = u.iconProfile || "👤";
+      $("uiNavHeight").value = u.navBtnHeight ?? 44;
+      $("uiNavRadius").value = u.navBtnRadius ?? 999;
+      $("uiNavFont").value = u.navFontSize ?? 13.5;
+      $("uiNavAccent").value = u.navAccentColor || "#3b82f6";
+      $("uiNavGlow").value = u.navGlow ?? 10;
+      $("uiBanStart").value = u.bannerGradStart || "#1e3a8a";
+      $("uiBanEnd").value = u.bannerGradEnd || "#0f172a";
+      $("uiBanBorder").value = u.bannerBorderColor || "#3b82f6";
+      $("uiBanRadius").value = u.bannerRadius ?? 20;
+      $("uiBanGlow").value = u.bannerGlow ?? 12;
+      $("uiFontFamily").value = u.fontFamily || "system";
+      $("uiAccentColor").value = u.accentColor || "#3b82f6";
+      $("uiBgStart").value = u.bgColorDark || "#0f172a";
+      $("uiBgEnd").value = u.bgGradEndDark || "#090e1a";
+      $("uiCardBg").value = u.cardBgDark || "#1e293b";
+      $("uiCardOpacity").value = u.cardOpacity ?? 92;
+      $("uiCardBlur").value = u.cardBlur ?? 8;
+      $("uiCardBorder").value = u.cardBorderColor || "#334155";
+      $("uiCardRadius").value = u.cardRadius ?? 20;
+      $("uiCardGlow").value = u.cardGlow ?? 0;
+    }
+
+    function syncPresetButtons() {
+      document.querySelectorAll("[data-ui-preset]").forEach(btn => {
+        btn.classList.toggle("active-preset", btn.dataset.uiPreset === activePresetKey);
+      });
+    }
+
     function updateUiPreview() {
       const u = readUiForm();
       const box = $("uiLivePreview");
@@ -2346,63 +2641,56 @@
     }
 
     function renderUiTab() {
-      const u = { ...(state.defaults_ui || {}), ...(state.ui_theme || {}) };
-      if (!$("uiBrandName")) return;
-      $("uiBrandName").value = u.brandName || "Ciav";
-      $("uiDefaultTheme").value = u.defaultTheme || "dark";
-      $("uiHideIa").checked = u.hideIaLabel !== false;
-      $("uiLogoStart").value = u.logoColorStart || "#ffffff";
-      $("uiLogoEnd").value = u.logoColorEnd || "#2563eb";
-      $("uiLogoDot").value = u.logoDotColor || "#06b6d4";
-      $("uiLogoSize").value = u.logoSize ?? 44;
-      $("uiLogoGlow").value = u.logoGlow ?? 14;
-      $("uiIconMenu").value = u.iconMenu || "☰";
-      $("uiIconHome").value = u.iconHome || "🏠";
-      $("uiIconProfile").value = u.iconProfile || "👤";
-      $("uiNavHeight").value = u.navBtnHeight ?? 44;
-      $("uiNavRadius").value = u.navBtnRadius ?? 999;
-      $("uiNavFont").value = u.navFontSize ?? 13.5;
-      $("uiNavAccent").value = u.navAccentColor || "#3b82f6";
-      $("uiNavGlow").value = u.navGlow ?? 10;
-      $("uiBanStart").value = u.bannerGradStart || "#1e3a8a";
-      $("uiBanEnd").value = u.bannerGradEnd || "#0f172a";
-      $("uiBanBorder").value = u.bannerBorderColor || "#3b82f6";
-      $("uiBanRadius").value = u.bannerRadius ?? 20;
-      $("uiBanGlow").value = u.bannerGlow ?? 12;
-      $("uiFontFamily").value = u.fontFamily || "system";
-      $("uiAccentColor").value = u.accentColor || "#3b82f6";
-      $("uiBgStart").value = u.bgColorDark || "#0f172a";
-      $("uiBgEnd").value = u.bgGradEndDark || "#090e1a";
-      $("uiCardBg").value = u.cardBgDark || "#1e293b";
-      $("uiCardOpacity").value = u.cardOpacity ?? 92;
-      $("uiCardBlur").value = u.cardBlur ?? 8;
-      $("uiCardBorder").value = u.cardBorderColor || "#334155";
-      $("uiCardRadius").value = u.cardRadius ?? 20;
-      $("uiCardGlow").value = u.cardGlow ?? 0;
+      writeUiForm();
+      syncPresetButtons();
       $("uiSaveBtn").disabled = !state.canWrite;
       $("uiResetBtn").disabled = !state.canWrite;
       updateUiPreview();
     }
 
+    document.querySelectorAll("[data-ui-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.uiPreset;
+        const preset = UI_PRESETS[key];
+        if (!preset) return;
+        activePresetKey = key;
+        const keepBrand = $("uiBrandName")?.value.trim() || state.ui_theme?.brandName || "Ciav";
+        writeUiForm({ ...preset, brandName: keepBrand });
+        syncPresetButtons();
+        updateUiPreview();
+        $("uiSaveMsg").textContent = `👁️ Anteprima attiva: ${btn.querySelector(".p-title")?.textContent || key} (non ancora salvato)`;
+      };
+    });
+
     ["uiBrandName","uiDefaultTheme","uiHideIa","uiLogoStart","uiLogoEnd","uiLogoDot","uiLogoSize","uiLogoGlow",
      "uiIconMenu","uiIconHome","uiIconProfile","uiNavHeight","uiNavRadius","uiNavFont","uiNavAccent","uiNavGlow",
      "uiBanStart","uiBanEnd","uiBanBorder","uiBanRadius","uiBanGlow",
      "uiFontFamily","uiAccentColor","uiBgStart","uiBgEnd","uiCardBg","uiCardOpacity","uiCardBlur","uiCardBorder","uiCardRadius","uiCardGlow"].forEach(id => {
-      $(id)?.addEventListener("input", updateUiPreview);
-      $(id)?.addEventListener("change", updateUiPreview);
+      $(id)?.addEventListener("input", () => {
+        activePresetKey = null;
+        syncPresetButtons();
+        updateUiPreview();
+      });
+      $(id)?.addEventListener("change", () => {
+        activePresetKey = null;
+        syncPresetButtons();
+        updateUiPreview();
+      });
     });
 
     $("uiSaveBtn")?.addEventListener("click", async () => {
       $("uiSaveMsg").textContent = "Salvataggio...";
       try {
-        const res = await adminFetch("/admin/app-config", { method: "POST", body: { ui_theme: readUiForm() } });
-        state.ui_theme = res.ui_theme || readUiForm();
-        $("uiSaveMsg").textContent = res.dbWarning ? `⚠️ In memoria (${res.dbWarning})` : "✅ Aspetto salvato";
+        const payload = readUiForm();
+        const res = await adminFetch("/admin/app-config", { method: "POST", body: { ui_theme: payload } });
+        state.ui_theme = res.ui_theme || payload;
+        $("uiSaveMsg").textContent = res.dbWarning ? `⚠️ In memoria (${res.dbWarning})` : "✅ Aspetto salvato e attivo";
       } catch (e) { $("uiSaveMsg").textContent = `❌ ${e.message}`; }
     });
 
     $("uiResetBtn")?.addEventListener("click", () => {
       if (!window.confirm("Ripristinare i valori predefiniti dell'interfaccia?")) return;
+      activePresetKey = null;
       state.ui_theme = { ...(state.defaults_ui || {}) };
       renderUiTab();
       $("uiSaveMsg").textContent = "Valori ripristinati: premi Salva per confermare.";
@@ -2575,3 +2863,6 @@
   </script>
 </body>
 </html>
+```[cite: 5]
+
+Ora puoi testare i 6 stili nell'anteprima in `admin.html` e salvare solo quello che ti convince davvero[cite: 5]. Ti va bene così?
