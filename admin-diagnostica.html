@@ -161,6 +161,11 @@
       border-color: var(--primary);
       background: var(--hover);
     }
+    button.active-sort {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
     button.primary, .btn-link.primary {
       background: var(--primary);
       border-color: var(--primary);
@@ -330,7 +335,6 @@
     }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
-    /* CARTELLINE ESPANDIBILI / RICHIUDIBILI */
     details.fold-box {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -383,7 +387,7 @@
       white-space: nowrap;
     }
     th.sortable { cursor: pointer; user-select: none; }
-    th.sortable:hover { color: var(--primary); }
+    th.sortable:hover, th.sortable.active-th { color: var(--primary); }
 
     .charts-grid {
       display: grid;
@@ -651,7 +655,7 @@
           <span class="hub-btn-icon">👤</span>
           <div>
             <div class="hub-btn-title">Attività Ospiti</div>
-            <div class="hub-btn-desc">Sessioni anonime, pagine visitate, prove IA e percorsi richiudibili.</div>
+            <div class="hub-btn-desc">Prove IA, visite, moduli usati, dispositivi e liste ordinabili al click.</div>
           </div>
         </button>
       </div>
@@ -693,6 +697,11 @@
           <button type="button" class="danger" id="btnClearAll" disabled>💥 Svuota tutta la cache</button>
           <button type="button" data-close-modal="modalCache">Chiudi</button>
         </div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="sort-cache-btn active-sort" data-cache-sort="hits">🔥 Riutilizzi (hits)</button>
+        <button type="button" class="sort-cache-btn" data-cache-sort="data_giorno">📅 Giorno</button>
+        <button type="button" class="sort-cache-btn" data-cache-sort="modulo">🧩 Modulo</button>
       </div>
       <div id="cacheList" class="item-list"></div>
     </div>
@@ -749,14 +758,14 @@
       <div class="filter-bar" style="padding:10px 12px;">
         <div class="row-actions" style="flex:1;flex-wrap:wrap;">
           <input id="regSearchInput" type="search" placeholder="Cerca per nickname o ruolo..." style="min-width:180px;flex:1;" />
-          <button type="button" class="sort-reg-btn" data-reg-sort="ultimo_accesso">🕒 Ultimo accesso</button>
+          <button type="button" class="sort-reg-btn active-sort" data-reg-sort="ultimo_accesso">🕒 Ultimo accesso</button>
           <button type="button" class="sort-reg-btn" data-reg-sort="ricerche_totali">🔎 Ricerche totali</button>
           <button type="button" class="sort-reg-btn" data-reg-sort="nickname">🔤 Nickname</button>
         </div>
       </div>
 
-      <details class="fold-box">
-        <summary><span>📋 Tabella Sintesi Registrati (click per espandere/chiudere)</span><span class="pill">Tabella</span></summary>
+      <details class="fold-box" open>
+        <summary><span>📋 Tabella Sintesi Registrati (clicca intestazioni per ordinare)</span><span class="pill">Tabella</span></summary>
         <div class="fold-body">
           <div id="regSummaryTable" class="table-wrap"></div>
         </div>
@@ -774,7 +783,18 @@
         <h3>👤 Monitoraggio Utenti Ospiti</h3>
         <button type="button" data-close-modal="modalOspiti">Chiudi</button>
       </div>
+
       <div id="guestKpiRow" class="kpi-grid cols-3"></div>
+
+      <div class="filter-bar" style="padding:10px 12px;">
+        <div class="row-actions" style="flex:1;flex-wrap:wrap;">
+          <span class="meta-txt mono">Ordina sessioni:</span>
+          <button type="button" class="sort-guest-btn active-sort" data-guest-sort="ai">⚡ Prove IA</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="views">👁️ Visite pagine</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="time">🕒 Attività recente</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="device">📱 Dispositivo</button>
+        </div>
+      </div>
 
       <details class="fold-box">
         <summary><span>📊 Grafici Moduli & Dispositivi Ospiti (click per aprire)</span><span class="pill">Grafici</span></summary>
@@ -783,7 +803,14 @@
         </div>
       </details>
 
-      <div class="hub-title">🧭 Percorso Singoli Ospiti (cartelle espandibili al click)</div>
+      <details class="fold-box" open>
+        <summary><span>📋 Riepilogo Sessioni Ospiti (clicca intestazioni per ordinare)</span><span class="pill">Sessioni</span></summary>
+        <div class="fold-body">
+          <div id="guestSummaryTable" class="table-wrap"></div>
+        </div>
+      </details>
+
+      <div class="hub-title">🧭 Dettaglio Singole Sessioni Ospiti (cartelle espandibili al click)</div>
       <div id="guestSessionsList" class="item-list"></div>
     </div>
   </div>
@@ -825,6 +852,10 @@
     let lastFailedEvents = [];
     let regSortKey = "ultimo_accesso";
     let regSortAsc = false;
+    let guestSortKey = "ai";
+    let guestSortAsc = false;
+    let cacheSortKey = "hits";
+    let cacheSortAsc = false;
 
     function escapeText(s) {
       return String(s ?? "")
@@ -839,19 +870,31 @@
       return `${eur.toFixed(4).replace(".", ",")} €`;
     }
 
+    function extractRawDate(ev) {
+      return String(
+        ev?.created_at ||
+        ev?.creato_il ||
+        ev?.timestamp ||
+        ev?.data_giorno ||
+        ev?.data ||
+        ""
+      ).trim();
+    }
+
     function formatTimeIT(val) {
-      if (!val) return "—";
+      if (!val) return "Data non registrata";
       const d = new Date(val);
       if (Number.isNaN(d.getTime())) return String(val);
       return d.toLocaleString("it-IT", {
-        day: "2-digit", month: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
+        day: "2-digit", month: "2-digit", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
     function getEventTimestamp(ev) {
-      const raw = ev?.created_at || ev?.creato_il || ev?.timestamp || "";
-      const ts = raw ? new Date(raw).getTime() : 0;
+      const raw = extractRawDate(ev);
+      if (!raw) return 0;
+      const ts = new Date(raw).getTime();
       return Number.isFinite(ts) ? ts : 0;
     }
 
@@ -868,7 +911,7 @@
 
     function matchesDayFilter(ev, dayFilter) {
       if (!dayFilter) return true;
-      const raw = String(ev?.created_at || ev?.creato_il || ev?.data_giorno || "");
+      const raw = extractRawDate(ev);
       return raw.startsWith(dayFilter);
     }
 
@@ -915,12 +958,40 @@
       });
     });
 
+    function syncSortButtons(selector, activeKey) {
+      document.querySelectorAll(selector).forEach(b => {
+        const key = b.dataset.regSort || b.dataset.guestSort || b.dataset.cacheSort;
+        b.classList.toggle("active-sort", key === activeKey);
+      });
+    }
+
     document.querySelectorAll(".sort-reg-btn").forEach(btn => {
       btn.onclick = () => {
         const k = btn.dataset.regSort;
         if (regSortKey === k) regSortAsc = !regSortAsc;
         else { regSortKey = k; regSortAsc = (k === "nickname"); }
+        syncSortButtons(".sort-reg-btn", regSortKey);
         renderRegisteredActivity();
+      };
+    });
+
+    document.querySelectorAll(".sort-guest-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.guestSort;
+        if (guestSortKey === k) guestSortAsc = !guestSortAsc;
+        else { guestSortKey = k; guestSortAsc = (k === "device"); }
+        syncSortButtons(".sort-guest-btn", guestSortKey);
+        renderGuestsSection();
+      };
+    });
+
+    document.querySelectorAll(".sort-cache-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.cacheSort;
+        if (cacheSortKey === k) cacheSortAsc = !cacheSortAsc;
+        else { cacheSortKey = k; cacheSortAsc = (k === "modulo"); }
+        syncSortButtons(".sort-cache-btn", cacheSortKey);
+        renderCacheSection();
       };
     });
 
@@ -993,6 +1064,67 @@
       }).join("");
     }
 
+    function renderCacheSection() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+      const cacheF = [...state.cacheItems.filter(c => matchesModuleFilter(c.modulo, modFilter))];
+
+      const dir = cacheSortAsc ? 1 : -1;
+      cacheF.sort((a, b) => {
+        if (cacheSortKey === "data_giorno") return String(a.data_giorno || "").localeCompare(String(b.data_giorno || "")) * dir;
+        if (cacheSortKey === "modulo") return String(a.modulo || "").localeCompare(String(b.modulo || ""), "it") * dir;
+        return (Number(a.hits || 0) - Number(b.hits || 0)) * dir;
+      });
+
+      $("badgeCache").textContent = String(cacheF.length);
+
+      const cacheEl = $("cacheList");
+      if (!cacheF.length) {
+        cacheEl.innerHTML = `<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>`;
+      } else {
+        cacheEl.innerHTML = cacheF.map(item => `
+          <div class="list-row">
+            <div class="list-meta">
+              <div class="list-title">
+                <span class="pill">${escapeText(item.modulo)}</span>
+                ${escapeText(item.query_testo || item.chiave)}
+              </div>
+              <div class="meta-txt mono">
+                Utente: <strong>${escapeText(item.utente_label || "N/D")}</strong> •
+                Giorno: <strong>${escapeText(item.data_giorno)}</strong> •
+                Modello: <strong>${escapeText(item.modello_usato || "—")}</strong> •
+                Hits: <strong>${Number(item.hits || 0)}</strong>
+              </div>
+            </div>
+            ${state.canWrite
+              ? `<button type="button" class="danger" data-del-key="${escapeText(item.chiave)}">✕ Elimina</button>`
+              : ""}
+          </div>
+        `).join("");
+
+        cacheEl.querySelectorAll("[data-del-key]").forEach(btn => {
+          btn.onclick = async () => {
+            if (!window.confirm("Eliminare questa singola voce dalla cache?")) return;
+            try {
+              btn.disabled = true;
+              await adminFetch("/admin/cache/delete-item", {
+                method: "POST",
+                body: { chiave: btn.dataset.delKey }
+              });
+              showBanner("Voce rimossa dalla cache.", "ok");
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, "err");
+              btn.disabled = false;
+            }
+          };
+        });
+      }
+
+      $("btnClearDay").disabled = !state.canWrite || !dayFilter;
+      $("btnClearAll").disabled = !state.canWrite || !state.cacheItems.length;
+    }
+
     function renderRegisteredActivity() {
       const modFilter = $("filterModule").value;
       const dayFilter = $("filterDay").value;
@@ -1036,7 +1168,7 @@
             uid: key,
             nickname: uObj?.nickname || (ev.sessione_hash ? `Registrato #${String(ev.sessione_hash).slice(0, 6)}` : "Utente"),
             ruolo: uObj?.ruolo || ev.ruolo || "registrato",
-            ultimoAccesso: uObj?.ultimo_accesso || ev.created_at || ev.creato_il || null,
+            ultimoAccesso: uObj?.ultimo_accesso || extractRawDate(ev) || null,
             ricercheTotali: Number(uObj?.ricerche_totali || 0),
             pageViews: 0,
             aiReqs: 0,
@@ -1053,7 +1185,7 @@
 
         const ts = getEventTimestamp(ev);
         if (ts > 0 && (!b.ultimoAccesso || ts > new Date(b.ultimoAccesso).getTime())) {
-          b.ultimoAccesso = ev.created_at || ev.creato_il;
+          b.ultimoAccesso = extractRawDate(ev);
         }
         b.events.push(ev);
       }
@@ -1101,14 +1233,16 @@
         </div>
       `;
 
+      const arrowReg = (k) => regSortKey === k ? (regSortAsc ? " ↑" : " ↓") : "";
+
       $("regSummaryTable").innerHTML = rows.length
         ? `<table>
             <thead>
               <tr>
-                <th>Nickname</th>
+                <th class="sortable ${regSortKey === "nickname" ? "active-th" : ""}" data-th-reg="nickname">Nickname${arrowReg("nickname")}</th>
                 <th>Ruolo</th>
-                <th>Ultimo Accesso</th>
-                <th>Ricerche Totali</th>
+                <th class="sortable ${regSortKey === "ultimo_accesso" ? "active-th" : ""}" data-th-reg="ultimo_accesso">Ultimo Accesso${arrowReg("ultimo_accesso")}</th>
+                <th class="sortable ${regSortKey === "ricerche_totali" ? "active-th" : ""}" data-th-reg="ricerche_totali">Ricerche Totali${arrowReg("ricerche_totali")}</th>
                 <th>Visite / IA Filtro</th>
                 <th>Dispositivo</th>
               </tr>
@@ -1128,6 +1262,16 @@
           </table>`
         : `<div class="empty">Nessun utente registrato trovato.</div>`;
 
+      $("regSummaryTable").querySelectorAll("[data-th-reg]").forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.thReg;
+          if (regSortKey === k) regSortAsc = !regSortAsc;
+          else { regSortKey = k; regSortAsc = (k === "nickname"); }
+          syncSortButtons(".sort-reg-btn", regSortKey);
+          renderRegisteredActivity();
+        };
+      });
+
       $("regActivityList").innerHTML = rows.length
         ? rows.map(r => {
             const sortedEv = [...r.events].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 25);
@@ -1136,7 +1280,7 @@
                   const isAi = ev.tipo_evento === "ai_request";
                   const icon = isAi ? "⚡" : (ev.tipo_evento === "cloud_save" ? "☁️" : "👁️");
                   const tipoLbl = isAi ? "Ricerca / IA" : (ev.tipo_evento === "cloud_save" ? "Salvataggio" : "Accesso pagina");
-                  const when = formatTimeIT(ev.created_at || ev.creato_il || ev.data_giorno);
+                  const when = formatTimeIT(extractRawDate(ev));
                   const det = ev.dettaglio ? ` • ${escapeText(ev.dettaglio)}` : "";
                   return `
                     <div class="ev-line">
@@ -1145,7 +1289,7 @@
                     </div>
                   `;
                 }).join("") + `</div>`
-              : `<div class="meta-txt">Nessun dettaglio orario registrato in telemetria per questo filtro. Ultimo accesso: <span class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</span>.</div>`;
+              : `<div class="meta-txt">Nessun evento di telemetria in questo filtro. Ultimo accesso: <span class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</span>.</div>`;
 
             return `
               <details class="fold-box">
@@ -1168,6 +1312,227 @@
             `;
           }).join("")
         : `<div class="empty">Nessuna attività registrata nel filtro attuale.</div>`;
+    }
+
+    function renderGuestsSection() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+
+      const guestEvents = (state.telemetria || []).filter(
+        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter)
+      );
+
+      const guestSessions = new Map();
+      const guestModMap = new Map();
+      const guestDevMap = new Map();
+      let guestPageViews = 0;
+      let guestAiReqs = 0;
+      let hasAnyDates = false;
+
+      for (const ev of guestEvents) {
+        const key = ev.sessione_hash || `ev_${ev.id}`;
+        const rawDate = extractRawDate(ev);
+        if (rawDate) hasAnyDates = true;
+        const dayKey = rawDate ? (rawDate.slice(0, 10) || rawDate) : "";
+        const evTs = getEventTimestamp(ev);
+
+        if (!guestSessions.has(key)) {
+          guestSessions.set(key, {
+            hash: ev.sessione_hash ? ev.sessione_hash.slice(0, 8) : String(ev.id),
+            dispositivo: ev.dispositivo || "n/d",
+            tema: ev.tema || "n/d",
+            views: 0,
+            ai: 0,
+            minTs: evTs || Infinity,
+            maxTs: evTs || 0,
+            lastTime: rawDate || "",
+            byDayAi: new Map(),
+            modCounts: new Map(),
+            items: []
+          });
+        }
+        const s = guestSessions.get(key);
+        if (s.dispositivo === "n/d" && ev.dispositivo) s.dispositivo = ev.dispositivo;
+        if (s.tema === "n/d" && ev.tema) s.tema = ev.tema;
+
+        if (evTs > 0) {
+          if (evTs < s.minTs) s.minTs = evTs;
+          if (evTs > s.maxTs) {
+            s.maxTs = evTs;
+            s.lastTime = rawDate;
+          }
+        } else if (!s.lastTime && rawDate) {
+          s.lastTime = rawDate;
+        }
+
+        if (ev.tipo_evento === "page_view") {
+          s.views++;
+          guestPageViews++;
+        } else if (ev.tipo_evento === "ai_request") {
+          s.ai++;
+          guestAiReqs++;
+          if (dayKey) {
+            s.byDayAi.set(dayKey, (s.byDayAi.get(dayKey) || 0) + 1);
+          }
+        }
+
+        const mod = ev.modulo || "generico";
+        s.modCounts.set(mod, (s.modCounts.get(mod) || 0) + 1);
+        guestModMap.set(mod, (guestModMap.get(mod) || 0) + 1);
+
+        const dev = ev.dispositivo || "n/d";
+        guestDevMap.set(dev, (guestDevMap.get(dev) || 0) + 1);
+
+        s.items.push(ev);
+      }
+
+      const dir = guestSortAsc ? 1 : -1;
+      const sessionsArr = [...guestSessions.values()].sort((a, b) => {
+        if (guestSortKey === "views") return (a.views - b.views) * dir;
+        if (guestSortKey === "time") return ((a.maxTs || 0) - (b.maxTs || 0)) * dir;
+        if (guestSortKey === "device") return String(a.dispositivo).localeCompare(String(b.dispositivo), "it") * dir;
+        return (a.ai - b.ai) * dir;
+      });
+
+      const activeAiGuests = sessionsArr.filter(s => s.ai > 0).length;
+      const guestDbSearches = state.ricerche_giornaliere
+        .filter(r => {
+          const id = String(r.identificativo || "");
+          return id.startsWith("guest:") && !id.startsWith("guest:ip:");
+        })
+        .reduce((sum, r) => sum + Number(r.conteggio || 0), 0);
+
+      $("badgeOspiti").textContent = String(sessionsArr.length);
+
+      $("guestKpiRow").innerHTML = `
+        <div class="kpi">
+          <div class="label">Sessioni Ospiti</div>
+          <div class="val">${sessionsArr.length}</div>
+          <div class="sub">Con prove IA: ${activeAiGuests}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Visite Pagine</div>
+          <div class="val">${guestPageViews}</div>
+          <div class="sub">Eventi page_view ospiti</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Prove IA Ospiti</div>
+          <div class="val">${guestAiReqs}</div>
+          <div class="sub">Ricerche DB 30gg: ${guestDbSearches}</div>
+        </div>
+      `;
+
+      const gModRows = [...guestModMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+
+      const gDevRows = [...guestDevMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+
+      $("guestChartsGrid").innerHTML = `
+        <div class="chart-panel">
+          <div class="chart-panel-title">🔍 Moduli più provati dagli Ospiti</div>
+          ${renderHorizontalBars(gModRows)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">📱 Dispositivi Ospiti</div>
+          ${renderHorizontalBars(gDevRows)}
+        </div>
+      `;
+
+      const arrowGuest = (k) => guestSortKey === k ? (guestSortAsc ? " ↑" : " ↓") : "";
+      const topSessions = sessionsArr.slice(0, 30);
+
+      $("guestSummaryTable").innerHTML = topSessions.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th>Sessione</th>
+                <th class="sortable ${guestSortKey === "ai" ? "active-th" : ""}" data-th-guest="ai">Prove IA${arrowGuest("ai")}</th>
+                <th class="sortable ${guestSortKey === "views" ? "active-th" : ""}" data-th-guest="views">Visite${arrowGuest("views")}</th>
+                <th class="sortable ${guestSortKey === "device" ? "active-th" : ""}" data-th-guest="device">Dispositivo${arrowGuest("device")}</th>
+                <th>Top Modulo</th>
+                <th class="sortable ${guestSortKey === "time" ? "active-th" : ""}" data-th-guest="time">Data / Ora${arrowGuest("time")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${topSessions.map(s => {
+                const topMod = [...s.modCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+                return `
+                  <tr>
+                    <td class="mono"><strong>#${escapeText(s.hash)}</strong></td>
+                    <td class="mono"><strong>${s.ai}</strong></td>
+                    <td class="mono">${s.views}</td>
+                    <td class="mono">${escapeText(s.dispositivo)}</td>
+                    <td class="mono">${escapeText(topMod)}</td>
+                    <td class="mono">${escapeText(formatTimeIT(s.lastTime))}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>`
+        : `<div class="empty">Nessuna sessione ospite nel filtro attuale.</div>`;
+
+      $("guestSummaryTable").querySelectorAll("[data-th-guest]").forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.thGuest;
+          if (guestSortKey === k) guestSortAsc = !guestSortAsc;
+          else { guestSortKey = k; guestSortAsc = (k === "device"); }
+          syncSortButtons(".sort-guest-btn", guestSortKey);
+          renderGuestsSection();
+        };
+      });
+
+      $("guestSessionsList").innerHTML = topSessions.length
+        ? topSessions.map(s => {
+            const ordered = [...s.items].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 20);
+            const dayBreakdown = [...s.byDayAi.entries()]
+              .sort((a, b) => b[0].localeCompare(a[0]))
+              .map(([d, c]) => `${d}: ${c}`)
+              .join(" • ");
+            const topModsTxt = [...s.modCounts.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 4)
+              .map(([m, c]) => `${m} (${c})`)
+              .join(", ");
+            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity ? formatTimeIT(s.minTs) : "Data non registrata";
+            const lastLabel = s.maxTs > 0 ? formatTimeIT(s.maxTs) : formatTimeIT(s.lastTime);
+
+            const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
+              const isAi = ev.tipo_evento === "ai_request";
+              return `
+                <div class="ev-line">
+                  <span><strong>${isAi ? "⚡ Prova IA" : "👁️ Pagina"}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span></span>
+                  <span class="mono meta-txt">${escapeText(formatTimeIT(extractRawDate(ev)))}</span>
+                </div>
+              `;
+            }).join("") + `</div>`;
+
+            return `
+              <details class="fold-box">
+                <summary>
+                  <span class="list-title">
+                    <span>Ospite #${escapeText(s.hash)}</span>
+                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai} IA • ${s.views} visite</span>
+                  </span>
+                  <span class="mono meta-txt">${escapeText(s.dispositivo)} • ${escapeText(lastLabel)}</span>
+                </summary>
+                <div class="fold-body">
+                  <div class="meta-txt mono">
+                    Dal <strong>${escapeText(firstLabel)}</strong> al <strong>${escapeText(lastLabel)}</strong> •
+                    Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
+                    Tema: <strong>${escapeText(s.tema)}</strong>
+                  </div>
+                  <div class="meta-txt mono">Moduli usati: <strong>${escapeText(topModsTxt || "—")}</strong></div>
+                  ${!hasAnyDates && s.ai > 0 ? `<div class="meta-txt">ℹ️ Le righe di telemetria caricate non includono un timestamp/data: il totale <strong>${s.ai}</strong> è cumulativo sull'intervallo caricato.</div>` : ""}
+                  ${dayBreakdown ? `<div class="meta-txt mono">Prove IA per giorno: <strong>${escapeText(dayBreakdown)}</strong></div>` : ""}
+                  ${stepsHtml}
+                </div>
+              </details>
+            `;
+          }).join("")
+        : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
     }
 
     function renderAll() {
@@ -1217,7 +1582,6 @@
       `;
 
       $("badgeModelli").textContent = String(totalCalls);
-      $("badgeCache").textContent = String(cacheF.length);
 
       const byModel = new Map();
       const byModCount = new Map();
@@ -1282,52 +1646,7 @@
         : `<div class="empty">Nessun dato per il filtro selezionato.</div>`;
 
       renderModelsChains();
-
-      const cacheEl = $("cacheList");
-      if (!cacheF.length) {
-        cacheEl.innerHTML = `<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>`;
-      } else {
-        cacheEl.innerHTML = cacheF.map(item => `
-          <div class="list-row">
-            <div class="list-meta">
-              <div class="list-title">
-                <span class="pill">${escapeText(item.modulo)}</span>
-                ${escapeText(item.query_testo || item.chiave)}
-              </div>
-              <div class="meta-txt mono">
-                Utente: <strong>${escapeText(item.utente_label || "N/D")}</strong> •
-                Giorno: <strong>${escapeText(item.data_giorno)}</strong> •
-                Modello: <strong>${escapeText(item.modello_usato || "—")}</strong> •
-                Hits: <strong>${Number(item.hits || 0)}</strong>
-              </div>
-            </div>
-            ${state.canWrite
-              ? `<button type="button" class="danger" data-del-key="${escapeText(item.chiave)}">✕ Elimina</button>`
-              : ""}
-          </div>
-        `).join("");
-
-        cacheEl.querySelectorAll("[data-del-key]").forEach(btn => {
-          btn.onclick = async () => {
-            if (!window.confirm("Eliminare questa singola voce dalla cache?")) return;
-            try {
-              btn.disabled = true;
-              await adminFetch("/admin/cache/delete-item", {
-                method: "POST",
-                body: { chiave: btn.dataset.delKey }
-              });
-              showBanner("Voce rimossa dalla cache.", "ok");
-              await loadAll();
-            } catch (e) {
-              showBanner(e.message, "err");
-              btn.disabled = false;
-            }
-          };
-        });
-      }
-
-      $("btnClearDay").disabled = !state.canWrite || !dayFilter;
-      $("btnClearAll").disabled = !state.canWrite || !state.cacheItems.length;
+      renderCacheSection();
 
       const byDayMap = new Map();
       for (const r of state.ricerche_giornaliere) {
@@ -1378,7 +1697,7 @@
         .slice(0, 25);
 
       lastFailedEvents = state.telemetria
-        .filter(t => t.esito_ok === false && matchesModuleFilter(t.modulo, modFilter))
+        .filter(t => t.esito_ok === false && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter))
         .slice(0, 25);
 
       if ($("slowCountPill")) $("slowCountPill").textContent = String(lastSlowCalls.length);
@@ -1416,7 +1735,7 @@
                   ${escapeText(e.modulo || "-")} • ${escapeText(e.tipo_evento || "-")}
                 </div>
                 <div class="meta-txt mono">
-                  Dettaglio: ${escapeText(e.dettaglio || "n/d")} • Dispositivo: ${escapeText(e.dispositivo || "-")} • Ora: ${escapeText(formatTimeIT(e.created_at || e.creato_il))}
+                  Dettaglio: ${escapeText(e.dettaglio || "n/d")} • Dispositivo: ${escapeText(e.dispositivo || "-")} • Ora: ${escapeText(formatTimeIT(extractRawDate(e)))}
                 </div>
               </div>
             </div>
@@ -1424,160 +1743,7 @@
         : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
 
       renderRegisteredActivity();
-
-      // --- ATTIVITÀ OSPITI ---
-      const guestEvents = state.telemetria.filter(
-        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter)
-      );
-
-      const guestSessions = new Map();
-      const guestModMap = new Map();
-      const guestDevMap = new Map();
-      let guestPageViews = 0;
-      let guestAiReqs = 0;
-
-      for (const ev of guestEvents) {
-        const key = ev.sessione_hash || `ev_${ev.id}`;
-        const rawDate = String(ev.created_at || ev.creato_il || ev.data_giorno || "");
-        const dayStr = rawDate.slice(0, 10) || (ev.data_giorno || "n/d");
-        const evTs = getEventTimestamp(ev);
-
-        if (!guestSessions.has(key)) {
-          guestSessions.set(key, {
-            hash: ev.sessione_hash ? ev.sessione_hash.slice(0, 8) : String(ev.id),
-            dispositivo: ev.dispositivo || "n/d",
-            tema: ev.tema || "n/d",
-            views: 0,
-            ai: 0,
-            minTs: evTs || Infinity,
-            maxTs: evTs || 0,
-            lastTime: rawDate || "",
-            byDayAi: new Map(),
-            items: []
-          });
-        }
-        const s = guestSessions.get(key);
-        if (s.dispositivo === "n/d" && ev.dispositivo) s.dispositivo = ev.dispositivo;
-        if (s.tema === "n/d" && ev.tema) s.tema = ev.tema;
-
-        if (evTs > 0) {
-          if (evTs < s.minTs) s.minTs = evTs;
-          if (evTs > s.maxTs) {
-            s.maxTs = evTs;
-            s.lastTime = rawDate;
-          }
-        } else if (!s.lastTime && rawDate) {
-          s.lastTime = rawDate;
-        }
-
-        if (ev.tipo_evento === "page_view") {
-          s.views++;
-          guestPageViews++;
-        } else if (ev.tipo_evento === "ai_request") {
-          s.ai++;
-          guestAiReqs++;
-          s.byDayAi.set(dayStr, (s.byDayAi.get(dayStr) || 0) + 1);
-        }
-
-        const mod = ev.modulo || "generico";
-        guestModMap.set(mod, (guestModMap.get(mod) || 0) + 1);
-        const dev = ev.dispositivo || "n/d";
-        guestDevMap.set(dev, (guestDevMap.get(dev) || 0) + 1);
-
-        s.items.push(ev);
-      }
-
-      const sessionsArr = [...guestSessions.values()].sort((a, b) => b.maxTs - a.maxTs);
-      const activeAiGuests = sessionsArr.filter(s => s.ai > 0).length;
-      const guestDbSearches = state.ricerche_giornaliere
-        .filter(r => {
-          const id = String(r.identificativo || "");
-          return id.startsWith("guest:") && !id.startsWith("guest:ip:");
-        })
-        .reduce((sum, r) => sum + Number(r.conteggio || 0), 0);
-
-      $("badgeOspiti").textContent = String(sessionsArr.length);
-
-      $("guestKpiRow").innerHTML = `
-        <div class="kpi">
-          <div class="label">Sessioni Ospiti Uniche</div>
-          <div class="val">${sessionsArr.length}</div>
-          <div class="sub">Con prove IA: ${activeAiGuests}</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Visite Pagine (Ospiti)</div>
-          <div class="val">${guestPageViews}</div>
-          <div class="sub">Eventi page_view registrati</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Prove IA (Telemetria)</div>
-          <div class="val">${guestAiReqs}</div>
-          <div class="sub">Ricerche ospiti 30gg: ${guestDbSearches}</div>
-        </div>
-      `;
-
-      const gModRows = [...guestModMap.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
-
-      const gDevRows = [...guestDevMap.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
-
-      $("guestChartsGrid").innerHTML = `
-        <div class="chart-panel">
-          <div class="chart-panel-title">🔍 Moduli più provati dagli Ospiti</div>
-          ${renderHorizontalBars(gModRows)}
-        </div>
-        <div class="chart-panel">
-          <div class="chart-panel-title">📱 Dispositivi Ospiti</div>
-          ${renderHorizontalBars(gDevRows)}
-        </div>
-      `;
-
-      const topSessions = sessionsArr.slice(0, 30);
-      $("guestSessionsList").innerHTML = topSessions.length
-        ? topSessions.map(s => {
-            const ordered = [...s.items].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 20);
-            const dayBreakdown = [...s.byDayAi.entries()]
-              .sort((a, b) => b[0].localeCompare(a[0]))
-              .map(([d, c]) => `${d}: ${c}`)
-              .join(" • ");
-            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity ? formatTimeIT(s.minTs) : "—";
-            const lastLabel = s.maxTs > 0 ? formatTimeIT(s.maxTs) : formatTimeIT(s.lastTime);
-
-            const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
-              const isAi = ev.tipo_evento === "ai_request";
-              return `
-                <div class="ev-line">
-                  <span><strong>${isAi ? "⚡ Prova IA" : "👁️ Pagina"}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span></span>
-                  <span class="mono meta-txt">${escapeText(formatTimeIT(ev.created_at || ev.creato_il || ev.data_giorno))}</span>
-                </div>
-              `;
-            }).join("") + `</div>`;
-
-            return `
-              <details class="fold-box">
-                <summary>
-                  <span class="list-title">
-                    <span>Ospite #${escapeText(s.hash)}</span>
-                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai} IA • ${s.views} visite</span>
-                  </span>
-                  <span class="mono meta-txt">${escapeText(lastLabel)}</span>
-                </summary>
-                <div class="fold-body">
-                  <div class="meta-txt mono">
-                    Dal <strong>${escapeText(firstLabel)}</strong> al <strong>${escapeText(lastLabel)}</strong> •
-                    Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
-                    Tema: <strong>${escapeText(s.tema)}</strong>
-                  </div>
-                  ${dayBreakdown ? `<div class="meta-txt mono">Prove IA per giorno: <strong>${escapeText(dayBreakdown)}</strong></div>` : ""}
-                  ${stepsHtml}
-                </div>
-              </details>
-            `;
-          }).join("")
-        : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
+      renderGuestsSection();
     }
 
     async function loadAll() {
