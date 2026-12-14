@@ -2870,7 +2870,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   document.addEventListener("click", (e) => {
     const link = e.target.closest('a[href*="paypal.me"]');
-    if (!link) return;
+    if (!link || link.closest("#ciavia-supporter-modal")) return;
     e.preventDefault();
     openSupporterFlow();
   });
@@ -3393,4 +3393,264 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }, true);
 
   window.addEventListener("resize", closeMenu);
+})();
+// --- WIDGET FLOTTANTE GLOBALE: CAFFÈ (TUTTI) + TESTER RAPIDO (SOLO TESTER) ---
+(function initCiavFloatingDock() {
+  if (document.getElementById("ciav-float-dock")) return;
+  if (/admin|benvenuto|login/i.test(location.pathname)) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ciav-float-dock {
+      position: fixed;
+      right: 14px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 20050;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+    }
+    .ciav-dock-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      transition: transform 0.24s cubic-bezier(.34,1.56,.64,1), border-color 0.15s ease, opacity 0.2s ease;
+    }
+    .ciav-dock-btn:hover { border-color: #4f6bff; transform: scale(1.08); }
+    .ciav-dock-btn.is-tester {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #052e16;
+    }
+    .ciav-dock-btn.is-coffee.magnet {
+      transform: translateX(4px) scale(0.9);
+      opacity: 0.82;
+    }
+    #ciav-float-dock:hover .ciav-dock-btn.is-coffee.magnet,
+    #ciav-float-dock.magnet-open .ciav-dock-btn.is-coffee.magnet {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+    }
+
+    #ciav-quick-tester-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20100;
+    }
+    #ciav-quick-tester-backdrop.open { display: flex; }
+    #ciav-quick-tester-box {
+      width: 100%;
+      max-width: 420px;
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 48px rgba(2, 6, 23, 0.55);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .cqt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cqt-head strong { font-size: 15.5px; }
+    .cqt-close {
+      border: 1px solid #334155; background: #0f172a; color: #f1f5f9;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cqt-meta { font-size: 11.5px; color: #94a3b8; }
+    .cqt-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cqt-chip {
+      flex: 1; min-width: 90px; padding: 8px 10px; border-radius: 999px;
+      border: 1px solid #334155; background: #0f172a; color: #cbd5e1;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .cqt-chip.active { background: #4f6bff; border-color: #4f6bff; color: #fff; }
+    .cqt-textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #334155;
+      background: #0f172a; color: #f1f5f9; font-family: inherit; font-size: 14px; resize: vertical; outline: none;
+    }
+    .cqt-textarea:focus { border-color: #4f6bff; }
+    .cqt-submit {
+      width: 100%; padding: 11px; border: none; border-radius: 999px;
+      background: #10b981; color: #052e16; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .cqt-submit:disabled { opacity: 0.55; cursor: wait; }
+    .cqt-foot { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+    .cqt-foot a { color: #60a5fa; text-decoration: none; font-weight: 700; }
+    .cqt-status { font-size: 12.5px; font-weight: 700; display: none; }
+    .cqt-status.show { display: block; }
+  `;
+  document.head.appendChild(style);
+
+  const dock = document.createElement("div");
+  dock.id = "ciav-float-dock";
+  dock.innerHTML = `
+    <button type="button" class="ciav-dock-btn is-coffee" id="ciav-dock-coffee" title="Offri un caffè / Supporter" aria-label="Offri un caffè">☕</button>
+    <button type="button" class="ciav-dock-btn is-tester" id="ciav-dock-tester" title="Segnala bug o consiglio" aria-label="Report Tester" style="display:none;">🧪</button>
+  `;
+  document.body.appendChild(dock);
+
+  const modal = document.createElement("div");
+  modal.id = "ciav-quick-tester-backdrop";
+  modal.innerHTML = `
+    <div id="ciav-quick-tester-box" role="dialog" aria-modal="true">
+      <div class="cqt-head">
+        <strong>🧪 Report rapido</strong>
+        <button type="button" class="cqt-close" id="cqt-close">✕</button>
+      </div>
+      <div class="cqt-meta" id="cqt-context-label"></div>
+
+      <div class="cqt-chips">
+        <button type="button" class="cqt-chip active" data-cqt-type="bug">🐞 Bug</button>
+        <button type="button" class="cqt-chip" data-cqt-type="consiglio">💡 Consiglio</button>
+        <button type="button" class="cqt-chip" data-cqt-type="poco_chiaro">🤔 Poco chiaro</button>
+      </div>
+
+      <div class="cqt-chips" id="cqt-sev-chips">
+        <button type="button" class="cqt-chip active" data-cqt-sev="lieve">Lieve</button>
+        <button type="button" class="cqt-chip" data-cqt-sev="fastidioso">Fastidioso</button>
+        <button type="button" class="cqt-chip" data-cqt-sev="bloccante">Bloccante</button>
+      </div>
+
+      <textarea class="cqt-textarea" id="cqt-text" rows="3" maxlength="800" placeholder="Descrivi in 2 righe cosa succede o cosa miglioreresti..."></textarea>
+      <button type="button" class="cqt-submit" id="cqt-send">🚀 Invia report</button>
+      <div class="cqt-status" id="cqt-status"></div>
+
+      <div class="cqt-foot">
+        <span style="color:#94a3b8;">Solo Tester</span>
+        <a href="tester.html">Scheda completa →</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let qType = "bug";
+  let qSev = "lieve";
+
+  function getCurrentPageLabel() {
+    const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "");
+    const openMod = document.querySelector(".modal-backdrop.open h3, .modal.open h3");
+    return openMod ? `${file} › ${openMod.textContent.trim().slice(0, 35)}` : file;
+  }
+
+  function syncDock() {
+    const u = window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function"
+      ? window.CreaBuildQuota.getUser()
+      : null;
+    const isTester = Boolean(u && u.is_tester);
+    const btnTester = document.getElementById("ciav-dock-tester");
+    const btnCoffee = document.getElementById("ciav-dock-coffee");
+    if (!btnTester || !btnCoffee) return;
+    btnTester.style.display = isTester ? "inline-flex" : "none";
+    btnCoffee.classList.toggle("magnet", isTester);
+  }
+
+  document.getElementById("ciav-dock-coffee").addEventListener("click", () => {
+    if (window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
+      window.CreaBuildQuota.openSupporterFlow();
+    }
+  });
+
+  document.getElementById("ciav-dock-tester").addEventListener("click", () => {
+    dock.classList.add("magnet-open");
+    document.getElementById("cqt-context-label").textContent = `📍 Pagina: ${getCurrentPageLabel()}`;
+    const st = document.getElementById("cqt-status");
+    st.className = "cqt-status";
+    st.textContent = "";
+    modal.classList.add("open");
+    setTimeout(() => document.getElementById("cqt-text").focus(), 60);
+  });
+
+  const closeQuick = () => { modal.classList.remove("open"); dock.classList.remove("magnet-open"); };
+  document.getElementById("cqt-close").addEventListener("click", closeQuick);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeQuick(); });
+
+  modal.querySelectorAll("[data-cqt-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      qType = btn.dataset.cqtType;
+      modal.querySelectorAll("[data-cqt-type]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("cqt-sev-chips").style.display = qType === "bug" ? "flex" : "none";
+    });
+  });
+
+  modal.querySelectorAll("[data-cqt-sev]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      qSev = btn.dataset.cqtSev;
+      modal.querySelectorAll("[data-cqt-sev]").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  document.getElementById("cqt-send").addEventListener("click", async () => {
+    const txt = document.getElementById("cqt-text").value.trim();
+    const st = document.getElementById("cqt-status");
+    const sendBtn = document.getElementById("cqt-send");
+    if (txt.length < 3) {
+      st.style.color = "#f87171";
+      st.textContent = "Scrivi almeno un paio di parole.";
+      st.className = "cqt-status show";
+      return;
+    }
+
+    sendBtn.disabled = true;
+    try {
+      const Q = window.CreaBuildQuota;
+      const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (Q && typeof Q.getAuthHeaders === "function") ? Q.getAuthHeaders() : { "Content-Type": "application/json" };
+      const res = await fetch(`${base}/tester-feedback`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          tipo_report: "rapido",
+          pagina: getCurrentPageLabel(),
+          categoria: qType,
+          gravita: qType === "bug" ? qSev : "",
+          messaggio: txt,
+          dispositivo: window.innerWidth <= 680 ? "mobile" : "desktop"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.errore || "Errore invio");
+
+      document.getElementById("cqt-text").value = "";
+      st.style.color = "#4ade80";
+      st.textContent = "✅ Inviato! Grazie.";
+      st.className = "cqt-status show";
+      setTimeout(closeQuick, 1100);
+    } catch (err) {
+      st.style.color = "#f87171";
+      st.textContent = "⚠️ " + err.message;
+      st.className = "cqt-status show";
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+
+  window.__ciaviaSyncTesterBtn = syncDock;
+  syncDock();
+  setTimeout(syncDock, 1200);
 })();
