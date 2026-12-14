@@ -137,7 +137,7 @@
 
     .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    button, .btn-link, select {
+    button, .btn-link, select, input {
       font-family: inherit;
       font-size: 13px;
       color: var(--text);
@@ -171,7 +171,7 @@
     button.danger { background: var(--err-bg); border-color: transparent; color: var(--err-text); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    select {
+    select, input[type="search"] {
       background: var(--subtle);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -196,6 +196,9 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
+    }
+    .kpi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .kpi {
       background: var(--card);
@@ -244,7 +247,7 @@
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
     }
     .hub-btn {
@@ -304,7 +307,7 @@
 
     .modal {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -327,9 +330,64 @@
     }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
+    /* CARTELLINE ESPANDIBILI / RICHIUDIBILI */
+    details.fold-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+    details.fold-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--card);
+      user-select: none;
+    }
+    details.fold-box > summary::-webkit-details-marker { display: none; }
+    details.fold-box > summary:hover { background: var(--hover); }
+    .fold-body {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--primary); }
+
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 14px;
     }
     .chart-panel {
@@ -339,7 +397,7 @@
       padding: 14px;
     }
     .chart-panel-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: var(--mono);
       text-transform: uppercase;
       font-weight: 800;
@@ -406,9 +464,28 @@
       flex-wrap: wrap;
     }
     .list-meta { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
-    .list-title { font-size: 13.5px; font-weight: 800; }
+    .list-title { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .meta-txt { font-size: 12px; color: var(--muted); }
     .mono { font-family: var(--mono); }
+
+    .event-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .ev-line {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .locked-card {
       max-width: 480px;
@@ -441,7 +518,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .kpi .val { font-size: 20px; }
       .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .hub-btn { padding: 13px; min-height: 100px; }
@@ -529,7 +606,7 @@
           <span class="hub-btn-icon">📈</span>
           <div>
             <div class="hub-btn-title">Modelli & Prestazioni</div>
-            <div class="hub-btn-desc">Chiamate per modello IA, catene configurate, latenza media e matrice moduli.</div>
+            <div class="hub-btn-desc">Chiamate per modello IA, latenza e cartelle moduli richiudibili.</div>
           </div>
         </button>
 
@@ -538,7 +615,7 @@
           <span class="hub-btn-icon">🗄️</span>
           <div>
             <div class="hub-btn-title">Cache Ricerche Supabase</div>
-            <div class="hub-btn-desc">Elenco ricerche salvate con utente, modello, riutilizzi e pulizia selettiva.</div>
+            <div class="hub-btn-desc">Ricerche salvate, riutilizzi e pulizia selettiva.</div>
           </div>
         </button>
 
@@ -547,7 +624,7 @@
           <span class="hub-btn-icon">📊</span>
           <div>
             <div class="hub-btn-title">Traffico & Costi (30gg)</div>
-            <div class="hub-btn-desc">Andamento giornaliero richieste, costi stimati in Euro, dispositivi e temi.</div>
+            <div class="hub-btn-desc">Andamento giornaliero richieste, costi stimati, dispositivi e temi.</div>
           </div>
         </button>
 
@@ -556,7 +633,16 @@
           <span class="hub-btn-icon">🐢</span>
           <div>
             <div class="hub-btn-title">Lentezza & Errori</div>
-            <div class="hub-btn-desc">Chiamate IA più lente (> 4s) ed eventi telemetria falliti per ottimizzare i moduli.</div>
+            <div class="hub-btn-desc">Chiamate lente (> 4s) ed errori in cartelle richiudibili.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalRegistrati">
+          <span id="badgeRegistrati" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">👥</span>
+          <div>
+            <div class="hub-btn-title">Attività Registrati</div>
+            <div class="hub-btn-desc">Orari accesso nelle pagine, numero ricerche e schede richiudibili.</div>
           </div>
         </button>
 
@@ -565,7 +651,7 @@
           <span class="hub-btn-icon">👤</span>
           <div>
             <div class="hub-btn-title">Attività Ospiti</div>
-            <div class="hub-btn-desc">Sessioni anonime, pagine visitate, prove IA effettuate e percorso dei visitatori non registrati.</div>
+            <div class="hub-btn-desc">Sessioni anonime, pagine visitate, prove IA e percorsi richiudibili.</div>
           </div>
         </button>
       </div>
@@ -580,10 +666,20 @@
         <button type="button" data-close-modal="modalModelli">Chiudi</button>
       </div>
       <div id="chartsGrid" class="charts-grid"></div>
-      <div class="hub-title" style="margin-top:6px;">Dettaglio Modelli per Pagina / Modulo</div>
-      <div id="modulesBreakdown" class="module-matrix"></div>
-      <div class="hub-title" style="margin-top:8px;">🔗 Profili & Catene Modelli Attive sul Server</div>
-      <div id="modelsChainsBox" class="module-matrix"></div>
+
+      <details class="fold-box">
+        <summary><span>🧩 Dettaglio Modelli per Pagina / Modulo (click per aprire)</span><span class="pill">Modulo</span></summary>
+        <div class="fold-body">
+          <div id="modulesBreakdown" class="module-matrix"></div>
+        </div>
+      </details>
+
+      <details class="fold-box">
+        <summary><span>🔗 Profili & Catene Modelli Attive sul Server (click per aprire)</span><span class="pill">Catene</span></summary>
+        <div class="fold-body">
+          <div id="modelsChainsBox" class="module-matrix"></div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -623,23 +719,71 @@
           <button type="button" data-close-modal="modalLentezza">Chiudi</button>
         </div>
       </div>
-      <div class="hub-title">⏱️ Chiamate IA più lente (sopra i 4 secondi)</div>
-      <div id="slowList" class="item-list"></div>
-      <div class="hub-title" style="margin-top:8px;">⚠️ Errori Telemetria (esito_ok = false)</div>
-      <div id="errorList" class="item-list"></div>
+
+      <details class="fold-box">
+        <summary><span>⏱️ Chiamate IA più lente (> 4 secondi)</span><span id="slowCountPill" class="pill warn">0</span></summary>
+        <div class="fold-body">
+          <div id="slowList" class="item-list"></div>
+        </div>
+      </details>
+
+      <details class="fold-box">
+        <summary><span>⚠️ Errori Telemetria (esito_ok = false)</span><span id="errCountPill" class="pill err">0</span></summary>
+        <div class="fold-body">
+          <div id="errorList" class="item-list"></div>
+        </div>
+      </details>
     </div>
   </div>
 
-  <!-- FINESTRA 5: ATTIVITÀ OSPITI -->
+  <!-- FINESTRA 5: ATTIVITÀ REGISTRATI -->
+  <div id="modalRegistrati" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>👥 Attività Utenti Registrati (Privacy Safe)</h3>
+        <button type="button" data-close-modal="modalRegistrati">Chiudi</button>
+      </div>
+
+      <div id="regKpiRow" class="kpi-grid cols-3"></div>
+
+      <div class="filter-bar" style="padding:10px 12px;">
+        <div class="row-actions" style="flex:1;flex-wrap:wrap;">
+          <input id="regSearchInput" type="search" placeholder="Cerca per nickname o ruolo..." style="min-width:180px;flex:1;" />
+          <button type="button" class="sort-reg-btn" data-reg-sort="ultimo_accesso">🕒 Ultimo accesso</button>
+          <button type="button" class="sort-reg-btn" data-reg-sort="ricerche_totali">🔎 Ricerche totali</button>
+          <button type="button" class="sort-reg-btn" data-reg-sort="nickname">🔤 Nickname</button>
+        </div>
+      </div>
+
+      <details class="fold-box">
+        <summary><span>📋 Tabella Sintesi Registrati (click per espandere/chiudere)</span><span class="pill">Tabella</span></summary>
+        <div class="fold-body">
+          <div id="regSummaryTable" class="table-wrap"></div>
+        </div>
+      </details>
+
+      <div class="hub-title">🕒 Orari Accesso Pagine & Ricerche per Utente (cartelle espandibili al click)</div>
+      <div id="regActivityList" class="item-list"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 6: ATTIVITÀ OSPITI -->
   <div id="modalOspiti" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h3>👤 Monitoraggio Utenti Ospiti</h3>
         <button type="button" data-close-modal="modalOspiti">Chiudi</button>
       </div>
-      <div id="guestKpiRow" class="kpi-grid"></div>
-      <div id="guestChartsGrid" class="charts-grid"></div>
-      <div class="hub-title" style="margin-top:6px;">🧭 Percorso Recente Singoli Ospiti (ultime 30 sessioni)</div>
+      <div id="guestKpiRow" class="kpi-grid cols-3"></div>
+
+      <details class="fold-box">
+        <summary><span>📊 Grafici Moduli & Dispositivi Ospiti (click per aprire)</span><span class="pill">Grafici</span></summary>
+        <div class="fold-body">
+          <div id="guestChartsGrid" class="charts-grid"></div>
+        </div>
+      </details>
+
+      <div class="hub-title">🧭 Percorso Singoli Ospiti (cartelle espandibili al click)</div>
       <div id="guestSessionsList" class="item-list"></div>
     </div>
   </div>
@@ -667,6 +811,7 @@
       role: "admin",
       canWrite: false,
       dbOnline: null,
+      utenti: [],
       logs: [],
       cacheItems: [],
       giorniDisponibili: [],
@@ -678,6 +823,8 @@
 
     let lastSlowCalls = [];
     let lastFailedEvents = [];
+    let regSortKey = "ultimo_accesso";
+    let regSortAsc = false;
 
     function escapeText(s) {
       return String(s ?? "")
@@ -692,6 +839,22 @@
       return `${eur.toFixed(4).replace(".", ",")} €`;
     }
 
+    function formatTimeIT(val) {
+      if (!val) return "—";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+
+    function getEventTimestamp(ev) {
+      const raw = ev?.created_at || ev?.creato_il || ev?.timestamp || "";
+      const ts = raw ? new Date(raw).getTime() : 0;
+      return Number.isFinite(ts) ? ts : 0;
+    }
+
     function matchesModuleFilter(modValue, filterValue) {
       if (!filterValue || filterValue === "tutti") return true;
       const m = String(modValue || "").toLowerCase();
@@ -701,6 +864,12 @@
         return list.includes(m) || m === areaKey;
       }
       return m === filterValue.toLowerCase();
+    }
+
+    function matchesDayFilter(ev, dayFilter) {
+      if (!dayFilter) return true;
+      const raw = String(ev?.created_at || ev?.creato_il || ev?.data_giorno || "");
+      return raw.startsWith(dayFilter);
     }
 
     function updateClock() {
@@ -744,6 +913,15 @@
       bd.addEventListener("click", (e) => {
         if (e.target === bd) bd.classList.remove("open");
       });
+    });
+
+    document.querySelectorAll(".sort-reg-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.regSort;
+        if (regSortKey === k) regSortAsc = !regSortAsc;
+        else { regSortKey = k; regSortAsc = (k === "nickname"); }
+        renderRegisteredActivity();
+      };
     });
 
     async function adminFetch(path, opts = {}) {
@@ -813,6 +991,183 @@
           </div>
         `;
       }).join("");
+    }
+
+    function renderRegisteredActivity() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+      const searchQ = ($("regSearchInput")?.value || "").trim().toLowerCase();
+
+      const regEvents = (state.telemetria || []).filter(t =>
+        t.ruolo !== "ospite" &&
+        matchesModuleFilter(t.modulo, modFilter) &&
+        matchesDayFilter(t, dayFilter)
+      );
+
+      const userById = new Map();
+      for (const u of (state.utenti || [])) {
+        userById.set(String(u.id), u);
+      }
+
+      const buckets = new Map();
+
+      for (const u of (state.utenti || [])) {
+        const uid = String(u.id);
+        buckets.set(uid, {
+          uid,
+          nickname: u.nickname || `Utente #${uid.slice(0, 6)}`,
+          ruolo: u.ruolo || "registrato",
+          ultimoAccesso: u.ultimo_accesso || null,
+          ricercheTotali: Number(u.ricerche_totali || 0),
+          pageViews: 0,
+          aiReqs: 0,
+          cloudSaves: 0,
+          lastDevice: "—",
+          events: []
+        });
+      }
+
+      for (const ev of regEvents) {
+        const rawUid = ev.utente_id ? String(ev.utente_id) : "";
+        const key = rawUid || `sess:${ev.sessione_hash || ev.id}`;
+        if (!buckets.has(key)) {
+          const uObj = rawUid ? userById.get(rawUid) : null;
+          buckets.set(key, {
+            uid: key,
+            nickname: uObj?.nickname || (ev.sessione_hash ? `Registrato #${String(ev.sessione_hash).slice(0, 6)}` : "Utente"),
+            ruolo: uObj?.ruolo || ev.ruolo || "registrato",
+            ultimoAccesso: uObj?.ultimo_accesso || ev.created_at || ev.creato_il || null,
+            ricercheTotali: Number(uObj?.ricerche_totali || 0),
+            pageViews: 0,
+            aiReqs: 0,
+            cloudSaves: 0,
+            lastDevice: ev.dispositivo || "—",
+            events: []
+          });
+        }
+        const b = buckets.get(key);
+        if (ev.dispositivo) b.lastDevice = ev.dispositivo;
+        if (ev.tipo_evento === "page_view") b.pageViews++;
+        else if (ev.tipo_evento === "ai_request") b.aiReqs++;
+        else if (ev.tipo_evento === "cloud_save") b.cloudSaves++;
+
+        const ts = getEventTimestamp(ev);
+        if (ts > 0 && (!b.ultimoAccesso || ts > new Date(b.ultimoAccesso).getTime())) {
+          b.ultimoAccesso = ev.created_at || ev.creato_il;
+        }
+        b.events.push(ev);
+      }
+
+      let rows = [...buckets.values()].filter(b => {
+        if (!searchQ) return true;
+        return String(b.nickname).toLowerCase().includes(searchQ) ||
+               String(b.ruolo).toLowerCase().includes(searchQ);
+      });
+
+      const dir = regSortAsc ? 1 : -1;
+      rows.sort((a, b) => {
+        if (regSortKey === "ricerche_totali") {
+          return (a.ricercheTotali - b.ricercheTotali) * dir;
+        }
+        if (regSortKey === "nickname") {
+          return String(a.nickname).localeCompare(String(b.nickname), "it") * dir;
+        }
+        const ta = a.ultimoAccesso ? new Date(a.ultimoAccesso).getTime() : 0;
+        const tb = b.ultimoAccesso ? new Date(b.ultimoAccesso).getTime() : 0;
+        return (ta - tb) * dir;
+      });
+
+      const totalAiTelemetry = regEvents.filter(e => e.tipo_evento === "ai_request").length;
+      const totalViewsTelemetry = regEvents.filter(e => e.tipo_evento === "page_view").length;
+      const activeRegCount = rows.filter(r => r.pageViews > 0 || r.aiReqs > 0 || r.ultimoAccesso).length;
+
+      $("badgeRegistrati").textContent = String(rows.length);
+
+      $("regKpiRow").innerHTML = `
+        <div class="kpi">
+          <div class="label">Registrati Attivi</div>
+          <div class="val">${activeRegCount}</div>
+          <div class="sub">Su ${state.utenti.length} account registrati</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Accessi Pagine</div>
+          <div class="val">${totalViewsTelemetry}</div>
+          <div class="sub">Eventi page_view (registrati)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ricerche / Richieste IA</div>
+          <div class="val">${totalAiTelemetry}</div>
+          <div class="sub">In telemetria • ${rows.reduce((s, r) => s + r.ricercheTotali, 0)} totali</div>
+        </div>
+      `;
+
+      $("regSummaryTable").innerHTML = rows.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th>Nickname</th>
+                <th>Ruolo</th>
+                <th>Ultimo Accesso</th>
+                <th>Ricerche Totali</th>
+                <th>Visite / IA Filtro</th>
+                <th>Dispositivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><strong>${escapeText(r.nickname)}</strong></td>
+                  <td><span class="pill">${escapeText(r.ruolo)}</span></td>
+                  <td class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</td>
+                  <td class="mono"><strong>${r.ricercheTotali}</strong></td>
+                  <td class="mono">${r.pageViews} visite • ${r.aiReqs} IA</td>
+                  <td class="mono">${escapeText(r.lastDevice)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>`
+        : `<div class="empty">Nessun utente registrato trovato.</div>`;
+
+      $("regActivityList").innerHTML = rows.length
+        ? rows.map(r => {
+            const sortedEv = [...r.events].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 25);
+            const evHtml = sortedEv.length
+              ? `<div class="event-chip-list">` + sortedEv.map(ev => {
+                  const isAi = ev.tipo_evento === "ai_request";
+                  const icon = isAi ? "⚡" : (ev.tipo_evento === "cloud_save" ? "☁️" : "👁️");
+                  const tipoLbl = isAi ? "Ricerca / IA" : (ev.tipo_evento === "cloud_save" ? "Salvataggio" : "Accesso pagina");
+                  const when = formatTimeIT(ev.created_at || ev.creato_il || ev.data_giorno);
+                  const det = ev.dettaglio ? ` • ${escapeText(ev.dettaglio)}` : "";
+                  return `
+                    <div class="ev-line">
+                      <span><strong>${icon} ${tipoLbl}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span>${det}</span>
+                      <span class="mono meta-txt">${escapeText(when)}</span>
+                    </div>
+                  `;
+                }).join("") + `</div>`
+              : `<div class="meta-txt">Nessun dettaglio orario registrato in telemetria per questo filtro. Ultimo accesso: <span class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</span>.</div>`;
+
+            return `
+              <details class="fold-box">
+                <summary>
+                  <span class="list-title">
+                    <span>👤 ${escapeText(r.nickname)}</span>
+                    <span class="pill">${escapeText(r.ruolo)}</span>
+                  </span>
+                  <span class="mono meta-txt">🕒 ${escapeText(formatTimeIT(r.ultimoAccesso))} • ${r.ricercheTotali} ric.</span>
+                </summary>
+                <div class="fold-body">
+                  <div class="meta-txt mono">
+                    Ricerche totali: <strong>${r.ricercheTotali}</strong> •
+                    Nel filtro: <strong>${r.pageViews}</strong> accessi pagina, <strong>${r.aiReqs}</strong> ricerche IA, <strong>${r.cloudSaves}</strong> salvataggi •
+                    Dispositivo: <strong>${escapeText(r.lastDevice)}</strong>
+                  </div>
+                  ${evHtml}
+                </div>
+              </details>
+            `;
+          }).join("")
+        : `<div class="empty">Nessuna attività registrata nel filtro attuale.</div>`;
     }
 
     function renderAll() {
@@ -1026,6 +1381,9 @@
         .filter(t => t.esito_ok === false && matchesModuleFilter(t.modulo, modFilter))
         .slice(0, 25);
 
+      if ($("slowCountPill")) $("slowCountPill").textContent = String(lastSlowCalls.length);
+      if ($("errCountPill")) $("errCountPill").textContent = String(lastFailedEvents.length);
+
       const issueCount = lastSlowCalls.length + lastFailedEvents.length;
       const bLen = $("badgeLentezza");
       if (issueCount > 0) {
@@ -1058,15 +1416,18 @@
                   ${escapeText(e.modulo || "-")} • ${escapeText(e.tipo_evento || "-")}
                 </div>
                 <div class="meta-txt mono">
-                  Dettaglio: ${escapeText(e.dettaglio || "n/d")} • Dispositivo: ${escapeText(e.dispositivo || "-")}
+                  Dettaglio: ${escapeText(e.dettaglio || "n/d")} • Dispositivo: ${escapeText(e.dispositivo || "-")} • Ora: ${escapeText(formatTimeIT(e.created_at || e.creato_il))}
                 </div>
               </div>
             </div>
           `).join("")
         : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
 
+      renderRegisteredActivity();
+
+      // --- ATTIVITÀ OSPITI ---
       const guestEvents = state.telemetria.filter(
-        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter)
+        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter)
       );
 
       const guestSessions = new Map();
@@ -1084,12 +1445,18 @@
             tema: ev.tema || "n/d",
             views: 0,
             ai: 0,
-            steps: []
+            lastTime: ev.created_at || ev.creato_il || "",
+            items: []
           });
         }
         const s = guestSessions.get(key);
         if (s.dispositivo === "n/d" && ev.dispositivo) s.dispositivo = ev.dispositivo;
         if (s.tema === "n/d" && ev.tema) s.tema = ev.tema;
+
+        const evTs = getEventTimestamp(ev);
+        if (evTs > 0 && (!s.lastTime || evTs > new Date(s.lastTime).getTime())) {
+          s.lastTime = ev.created_at || ev.creato_il;
+        }
 
         if (ev.tipo_evento === "page_view") {
           s.views++;
@@ -1104,7 +1471,7 @@
         const dev = ev.dispositivo || "n/d";
         guestDevMap.set(dev, (guestDevMap.get(dev) || 0) + 1);
 
-        s.steps.push(`${ev.tipo_evento === "ai_request" ? "⚡" : "👁️"} ${mod}`);
+        s.items.push(ev);
       }
 
       const sessionsArr = [...guestSessions.values()];
@@ -1158,20 +1525,36 @@
       const topSessions = sessionsArr.slice(0, 30);
       $("guestSessionsList").innerHTML = topSessions.length
         ? topSessions.map(s => {
-            const pathStr = [...s.steps].reverse().slice(0, 12).join(" → ");
-            return `
-              <div class="list-row">
-                <div class="list-meta">
-                  <div class="list-title">
-                    <span class="pill ${s.ai > 0 ? "ok" : ""}">Ospite #${escapeText(s.hash)}</span>
-                    <span class="meta-txt mono">${escapeText(s.dispositivo)} • tema ${escapeText(s.tema)}</span>
-                  </div>
-                  <div class="meta-txt mono">
-                    Visite: <strong>${s.views}</strong> • Prove IA: <strong>${s.ai}</strong>
-                  </div>
-                  <div class="meta-txt" style="margin-top:2px;">${escapeText(pathStr)}</div>
+            const ordered = [...s.items].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 20);
+            const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
+              const isAi = ev.tipo_evento === "ai_request";
+              return `
+                <div class="ev-line">
+                  <span><strong>${isAi ? "⚡ Prova IA" : "👁️ Pagina"}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span></span>
+                  <span class="mono meta-txt">${escapeText(formatTimeIT(ev.created_at || ev.creato_il || ev.data_giorno))}</span>
                 </div>
-              </div>
+              `;
+            }).join("") + `</div>`;
+
+            return `
+              <details class="fold-box">
+                <summary>
+                  <span class="list-title">
+                    <span>Ospite #${escapeText(s.hash)}</span>
+                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai > 0 ? `${s.ai} prove IA` : "Solo visite"}</span>
+                  </span>
+                  <span class="mono meta-txt">${escapeText(s.dispositivo)} • ${s.views} visite</span>
+                </summary>
+                <div class="fold-body">
+                  <div class="meta-txt mono">
+                    Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
+                    Tema: <strong>${escapeText(s.tema)}</strong> •
+                    Visite: <strong>${s.views}</strong> •
+                    Prove IA: <strong>${s.ai}</strong>
+                  </div>
+                  ${stepsHtml}
+                </div>
+              </details>
             `;
           }).join("")
         : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
@@ -1183,13 +1566,14 @@
 
       const [diag, ov, modCfg, appCfg] = await Promise.all([
         adminFetch(`/admin/diagnostica${qs}`),
-        adminFetch("/admin/overview").catch(() => ({ ricerche_giornaliere: [], telemetria: [] })),
+        adminFetch("/admin/overview").catch(() => ({ utenti: [], ricerche_giornaliere: [], telemetria: [] })),
         adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} })),
         adminFetch("/admin/config").catch(() => null)
       ]);
 
       state.role = diag.role || "admin";
       state.canWrite = Boolean(diag.canWrite);
+      state.utenti = ov.utenti || [];
       state.logs = diag.logs || [];
       state.cacheItems = diag.cacheItems || [];
       state.giorniDisponibili = diag.giorniDisponibili || [];
@@ -1225,6 +1609,8 @@
 
       renderAll();
     }
+
+    $("regSearchInput")?.addEventListener("input", renderRegisteredActivity);
 
     $("btnCopyDiagReport")?.addEventListener("click", async () => {
       const lines = [
