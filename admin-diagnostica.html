@@ -1322,17 +1322,22 @@
         t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter)
       );
 
+      // Mappa giorni noti da ricerche_giornaliere o giorniDisponibili come fallback se l'evento ospite non ha timestamp
+      const knownDays = [...new Set([
+        ...(state.giorniDisponibili || []),
+        ...(state.ricerche_giornaliere || []).map(r => r.data_giorno).filter(Boolean)
+      ])].sort((a, b) => b.localeCompare(a));
+      const fallbackDay = dayFilter || knownDays[0] || "";
+
       const guestSessions = new Map();
       const guestModMap = new Map();
       const guestDevMap = new Map();
       let guestPageViews = 0;
       let guestAiReqs = 0;
-      let hasAnyDates = false;
 
       for (const ev of guestEvents) {
         const key = ev.sessione_hash || `ev_${ev.id}`;
-        const rawDate = extractRawDate(ev);
-        if (rawDate) hasAnyDates = true;
+        const rawDate = extractRawDate(ev) || fallbackDay;
         const dayKey = rawDate ? (rawDate.slice(0, 10) || rawDate) : "";
         const evTs = getEventTimestamp(ev);
 
@@ -1383,7 +1388,7 @@
         const dev = ev.dispositivo || "n/d";
         guestDevMap.set(dev, (guestDevMap.get(dev) || 0) + 1);
 
-        s.items.push(ev);
+        s.items.push({ ...ev, _resolvedDate: rawDate });
       }
 
       const dir = guestSortAsc ? 1 : -1;
@@ -1466,7 +1471,7 @@
                     <td class="mono">${s.views}</td>
                     <td class="mono">${escapeText(s.dispositivo)}</td>
                     <td class="mono">${escapeText(topMod)}</td>
-                    <td class="mono">${escapeText(formatTimeIT(s.lastTime))}</td>
+                    <td class="mono">${escapeText(s.lastTime ? formatTimeIT(s.lastTime) : "—")}</td>
                   </tr>
                 `;
               }).join("")}
@@ -1496,15 +1501,20 @@
               .slice(0, 4)
               .map(([m, c]) => `${m} (${c})`)
               .join(", ");
-            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity ? formatTimeIT(s.minTs) : "Data non registrata";
-            const lastLabel = s.maxTs > 0 ? formatTimeIT(s.maxTs) : formatTimeIT(s.lastTime);
+            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity
+              ? formatTimeIT(s.minTs)
+              : (s.lastTime ? formatTimeIT(s.lastTime) : "—");
+            const lastLabel = s.maxTs > 0
+              ? formatTimeIT(s.maxTs)
+              : (s.lastTime ? formatTimeIT(s.lastTime) : "—");
 
             const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
               const isAi = ev.tipo_evento === "ai_request";
+              const when = ev._resolvedDate ? formatTimeIT(ev._resolvedDate) : "—";
               return `
                 <div class="ev-line">
                   <span><strong>${isAi ? "⚡ Prova IA" : "👁️ Pagina"}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span></span>
-                  <span class="mono meta-txt">${escapeText(formatTimeIT(extractRawDate(ev)))}</span>
+                  <span class="mono meta-txt">${escapeText(when)}</span>
                 </div>
               `;
             }).join("") + `</div>`;
@@ -1520,12 +1530,11 @@
                 </summary>
                 <div class="fold-body">
                   <div class="meta-txt mono">
-                    Dal <strong>${escapeText(firstLabel)}</strong> al <strong>${escapeText(lastLabel)}</strong> •
+                    Periodo: <strong>${escapeText(firstLabel)}</strong> → <strong>${escapeText(lastLabel)}</strong> •
                     Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
                     Tema: <strong>${escapeText(s.tema)}</strong>
                   </div>
                   <div class="meta-txt mono">Moduli usati: <strong>${escapeText(topModsTxt || "—")}</strong></div>
-                  ${!hasAnyDates && s.ai > 0 ? `<div class="meta-txt">ℹ️ Le righe di telemetria caricate non includono un timestamp/data: il totale <strong>${s.ai}</strong> è cumulativo sull'intervallo caricato.</div>` : ""}
                   ${dayBreakdown ? `<div class="meta-txt mono">Prove IA per giorno: <strong>${escapeText(dayBreakdown)}</strong></div>` : ""}
                   ${stepsHtml}
                 </div>
@@ -1534,7 +1543,6 @@
           }).join("")
         : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
     }
-
     function renderAll() {
       const modFilter = $("filterModule").value;
       const dayFilter = $("filterDay").value;
