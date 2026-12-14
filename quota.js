@@ -109,6 +109,10 @@
       ack_required: false,
       updated_at: null
     },
+    maintenance: {
+      mode: "normal",
+      message: "Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!"
+    },
     ui_theme: {
       brandName: "Ciav",
       hideIaLabel: true,
@@ -177,6 +181,7 @@
         return {
           modules: { ...DEFAULT_APP_CONFIG.modules, ...(raw.modules || {}) },
           banner: { ...DEFAULT_APP_CONFIG.banner, ...(raw.banner || {}) },
+          maintenance: { ...DEFAULT_APP_CONFIG.maintenance, ...(raw.maintenance || {}) },
           ui_theme: { ...DEFAULT_APP_CONFIG.ui_theme, ...(raw.ui_theme || {}) }
         };
       }
@@ -184,6 +189,7 @@
     return {
       modules: { ...DEFAULT_APP_CONFIG.modules },
       banner: { ...DEFAULT_APP_CONFIG.banner },
+      maintenance: { ...DEFAULT_APP_CONFIG.maintenance },
       ui_theme: { ...DEFAULT_APP_CONFIG.ui_theme }
     };
   }
@@ -610,6 +616,50 @@
     }
   }
 
+  function renderMaintenanceOverlay() {
+    if (!document.body || /admin/i.test(page)) return;
+    const existing = document.getElementById("ciavia-maintenance-overlay");
+    const m = currentAppConfig.maintenance || { mode: "normal", message: "" };
+    const mode = m.mode || "normal";
+
+    const isAdminBypass =
+      mode === "admin_only" &&
+      (Boolean(sessionStorage.getItem("ciavia_admin_session_key_v1")) || getUser()?.ruolo === "developer");
+
+    if (mode === "normal" || isAdminBypass) {
+      if (existing) existing.remove();
+      document.body.style.overflow = "";
+      return;
+    }
+
+    const msg = String(m.message || "Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!").trim();
+    const esc = (s) => String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+
+    const el = existing || document.createElement("div");
+    el.id = "ciavia-maintenance-overlay";
+    el.style.cssText = [
+      "position:fixed;inset:0;z-index:2147483647;",
+      "background:rgba(15,23,42,0.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);",
+      "display:flex;align-items:center;justify-content:center;padding:20px;color:#f1f5f9;",
+      "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"
+    ].join("");
+
+    el.innerHTML = `
+      <div style="max-width:440px;width:100%;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.55);display:flex;flex-direction:column;gap:14px;align-items:center;">
+        <div style="font-size:44px;line-height:1;">🛠️</div>
+        <h2 style="margin:0;font-size:21px;font-weight:800;letter-spacing:-0.02em;">Sito in manutenzione</h2>
+        <p style="margin:0;font-size:14.5px;line-height:1.55;color:#cbd5e1;white-space:pre-line;">${esc(msg)}</p>
+        <button type="button" id="ciavia-maint-retry" style="margin-top:6px;padding:10px 20px;border-radius:999px;border:none;background:#3b82f6;color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;">
+          🔄 Riprova
+        </button>
+      </div>
+    `;
+
+    el.querySelector("#ciavia-maint-retry")?.addEventListener("click", () => window.location.reload());
+    document.body.style.overflow = "hidden";
+    if (!existing) document.body.appendChild(el);
+  }
+  
   function saveState({ token, user, quota }) {
     if (token !== undefined) {
       if (token) {
@@ -756,6 +806,7 @@
     syncSupporterButtons(q);
     applyUiTheme();
     renderGlobalAppBanner();
+    renderMaintenanceOverlay();
 
     if (typeof window.__ciaviaSyncTesterBtn === "function") {
       window.__ciaviaSyncTesterBtn();
@@ -782,16 +833,26 @@
     try {
       const res = await fetch(API_BASE + "/app-config", { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 503) {
+        currentAppConfig.maintenance = {
+          mode: "all_blocked",
+          message: data.errore || "Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!"
+        };
+        renderMaintenanceOverlay();
+        return currentAppConfig;
+      }
       if (res.ok && data && data.ok) {
         currentAppConfig = {
           modules: { ...DEFAULT_APP_CONFIG.modules, ...(data.modules || {}) },
           banner: { ...DEFAULT_APP_CONFIG.banner, ...(data.banner || {}) },
+          maintenance: { ...DEFAULT_APP_CONFIG.maintenance, ...(data.maintenance || {}) },
           ui_theme: { ...DEFAULT_APP_CONFIG.ui_theme, ...(data.ui_theme || {}) }
         };
         localStorage.setItem(KEYS.appConfig, JSON.stringify(currentAppConfig));
         serverConfigSynced = true;
         applyUiTheme();
         renderGlobalAppBanner();
+        renderMaintenanceOverlay();
         window.dispatchEvent(new CustomEvent("ciavia:app-config-updated", { detail: currentAppConfig }));
         checkCurrentPageModuleGuard();
       }

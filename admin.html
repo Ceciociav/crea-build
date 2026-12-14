@@ -1078,15 +1078,19 @@
     <section id="tabEmergenze" class="tab-panel">
       <div class="panel-head">
         <div>
-          <h2>🚨 Controllo Stato Servizio & Emergenze</h2>
-          <div class="meta-txt">Ogni cambio di stato richiede doppia conferma manuale.</div>
+          <h2>🚨 Controllo Stato Servizio & Manutenzione</h2>
+          <div class="meta-txt">Ogni cambio di stato richiede doppia conferma manuale e resta salvato su Supabase.</div>
         </div>
       </div>
+      <label class="field">
+        Messaggio mostrato agli utenti in manutenzione
+        <input id="emMessageInput" type="text" maxlength="300" placeholder="Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!" />
+      </label>
       <div class="row-actions">
-        <button type="button" data-em-mode="normal" id="btnEmNormal">Operativo (Tutti)</button>
-        <button type="button" class="warn-btn" data-em-mode="all_blocked" id="btnEmAll">Blocca per tutti</button>
-        <button type="button" class="warn-btn" data-em-mode="admin_only" id="btnEmAdminOnly">Libero solo per me</button>
-        <button type="button" class="danger" data-em-mode="total_lock" id="btnEmTotal">Blocco totale</button>
+        <button type="button" data-em-mode="normal" id="btnEmNormal">✅ Operativo (Tutti)</button>
+        <button type="button" class="warn-btn" data-em-mode="all_blocked" id="btnEmAll">🛠️ Manutenzione (Tutti)</button>
+        <button type="button" class="warn-btn" data-em-mode="admin_only" id="btnEmAdminOnly">🔒 Manutenzione (Solo Admin)</button>
+        <button type="button" class="danger" data-em-mode="total_lock" id="btnEmTotal">🚨 Blocco totale</button>
       </div>
     </section>
   </div>
@@ -2744,6 +2748,8 @@
       state.role = ping.role || "admin";
       state.canWrite = Boolean(ping.canWrite);
       state.emergencyMode = ping.emergencyMode || "normal";
+      state.maintenanceMessage = ping.maintenanceMessage || "Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!";
+      if ($("emMessageInput")) $("emMessageInput").value = state.maintenanceMessage;
       state.dbActive = Boolean(ping.db);
 
       $("roleBadge").textContent = state.role.toUpperCase();
@@ -2794,14 +2800,15 @@
     document.querySelectorAll("[data-em-mode]").forEach(btn => {
       btn.onclick = () => {
         const targetMode = btn.dataset.emMode;
+        const msg = ($("emMessageInput")?.value || "").trim();
         const labels = {
           normal: "ripristinare il funzionamento OPERATIVO per tutti",
-          all_blocked: "BLOCCARE il servizio per tutti gli utenti",
-          admin_only: "lasciare il servizio LIBERO SOLO PER TE (Admin)",
+          all_blocked: "attivare SITO IN MANUTENZIONE per tutti gli utenti",
+          admin_only: "attivare MANUTENZIONE lasciando il servizio libero solo per te (Admin)",
           total_lock: "attivare il BLOCCO TOTALE del backend"
         };
         openDoubleConfirm(`Stai per ${labels[targetMode] || targetMode}.`, async () => {
-          await adminFetch("/admin/emergency", { method: "POST", body: { mode: targetMode } });
+          await adminFetch("/admin/emergency", { method: "POST", body: { mode: targetMode, message: msg } });
           await loadAllData();
         });
       };
