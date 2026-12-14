@@ -1162,13 +1162,21 @@
       </div>
       <div class="modal-body">
         <div id="tv-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <div class="field">
-            <label for="tv-periodo">Periodo</label>
-            <select id="tv-periodo">
-              <option value="oggi_domani">Oggi e domani</option>
-              <option value="prossimi_giorni" selected>Prossimi 3-4 giorni</option>
-              <option value="settimana">Tutta la settimana</option>
-            </select>
+          <div class="grid-2">
+            <div class="field">
+              <label for="tv-periodo">Periodo</label>
+              <select id="tv-periodo">
+                <option value="oggi_domani">Oggi e domani</option>
+                <option value="prossimi_giorni" selected>Prossimi 3-4 giorni</option>
+                <option value="settimana">Tutta la settimana</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tv-squadra">Squadra / Atleta</label>
+              <select id="tv-squadra">
+                <option value="">Tutte le preferite</option>
+              </select>
+            </div>
           </div>
           <button type="button" class="btn-primary" id="btn-cerca-tv">
             <span>📺 Cerca TV</span>
@@ -1268,6 +1276,12 @@
       </div>
       <div class="modal-body">
         <div id="ask-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="field">
+            <label for="ask-squadra">Squadra / Atleta (opz.)</label>
+            <select id="ask-squadra">
+              <option value="">Qualsiasi / Scrivi nella domanda</option>
+            </select>
+          </div>
           <div class="field">
             <label for="ask-input">Domanda</label>
             <textarea id="ask-input" rows="2" maxlength="600" placeholder="Partita, gara, orario o canale..."></textarea>
@@ -1512,6 +1526,27 @@
       renderPrefs();
     }
 
+    function syncTeamSelects() {
+      const tvSel = document.getElementById("tv-squadra");
+      const askSel = document.getElementById("ask-squadra");
+      const teams = sportPrefs.squadre || [];
+
+      if (tvSel) {
+        const prev = tvSel.value;
+        tvSel.innerHTML = `<option value="">Tutte le preferite</option>` +
+          teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+        if (teams.includes(prev)) tvSel.value = prev;
+        else if (teams.length === 1) tvSel.value = teams[0];
+      }
+
+      if (askSel) {
+        const prev = askSel.value;
+        askSel.innerHTML = `<option value="">Qualsiasi / Scrivi sotto</option>` +
+          teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+        if (teams.includes(prev)) askSel.value = prev;
+      }
+    }
+
     function renderPrefs() {
       document.getElementById("chk-solo-chiaro").checked = Boolean(sportPrefs.soloInChiaro);
 
@@ -1560,6 +1595,8 @@
         sportPrefs.campionati.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
       if (sportPrefs.campionati.includes(prevVal)) sel.value = prevVal;
       else if (sportPrefs.campionati.length > 0) sel.value = sportPrefs.campionati[0];
+
+      syncTeamSelects();
     }
 
     function openPrefsModal() {
@@ -1986,6 +2023,7 @@
     }
 
     document.getElementById("btn-open-tv").addEventListener("click", () => {
+      syncTeamSelects();
       setStatus("status-tv", "");
       showTvView(lastTvSnapshot ? "result" : "input");
       openModal("tv-modal");
@@ -1997,13 +2035,15 @@
 
     document.getElementById("btn-cerca-tv").addEventListener("click", async () => {
       const btn = document.getElementById("btn-cerca-tv");
+      const squadraSel = (document.getElementById("tv-squadra")?.value || "").trim();
       btn.disabled = true;
-      setStatus("status-tv", "⏳ Cerco...");
+      setStatus("status-tv", squadraSel ? `⏳ Cerco per ${squadraSel}...` : "⏳ Cerco...");
 
       try {
         const data = await callSportEndpoint({
           mode: "tv",
           periodo: document.getElementById("tv-periodo").value,
+          squadra: squadraSel,
           soloInChiaro: sportPrefs.soloInChiaro,
           preferiti: sportPrefs
         });
@@ -2015,7 +2055,7 @@
 
         if (data.trovato === false) {
           sumEl.style.display = "none";
-          listEl.innerHTML = renderNotFoundBox(data, "");
+          listEl.innerHTML = renderNotFoundBox(data, squadraSel);
           noticeEl.textContent = "🛡️ 0 ⚡ scalati.";
           showToast("🛡️ 0 ⚡");
         } else {
@@ -2169,6 +2209,7 @@
     }
 
     document.getElementById("btn-open-ask").addEventListener("click", () => {
+      syncTeamSelects();
       setStatus("status-ask", "");
       showAskView(lastAskSnapshot ? "result" : "input");
       openModal("ask-modal");
@@ -2179,9 +2220,12 @@
     });
 
     document.getElementById("btn-cerca-ask").addEventListener("click", async () => {
-      const domanda = document.getElementById("ask-input").value.trim();
+      const squadraSel = (document.getElementById("ask-squadra")?.value || "").trim();
+      const rawDomanda = document.getElementById("ask-input").value.trim();
+      const domanda = rawDomanda || (squadraSel ? `Prossima partita o gara di ${squadraSel}, data, orario e dove vederla in TV` : "");
+
       if (!domanda) {
-        setStatus("status-ask", "⚠️ Scrivi una domanda.", true);
+        setStatus("status-ask", "⚠️ Seleziona una squadra o scrivi una domanda.", true);
         return;
       }
 
@@ -2192,6 +2236,7 @@
       try {
         const data = await callSportEndpoint({
           mode: "ask",
+          squadra: squadraSel,
           domanda,
           soloInChiaro: sportPrefs.soloInChiaro,
           preferiti: sportPrefs
@@ -2258,3 +2303,6 @@
   </script>
 </body>
 </html>
+```[cite: 6]
+
+Ricordati di aggiornare anche il blocco `/sport` in `server.js` con la fusione di `squadra` e `chiamaGeminiSport` con fallback pulito così le due parti sono perfettamente allineate. Se vuoi, passiamo al prossimo file!
