@@ -111,34 +111,30 @@
 
     /* PLANCIA MINIMAL: BARRA CITTÀ + CERCA */
     .city-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      margin: 10px 14px;
     }
-
     .city-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1;
-      background: transparent;
-      border: none;
-      padding: 4px 6px 4px 0;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       color: var(--text);
       font-family: inherit;
-      text-align: left;
       cursor: pointer;
+      max-width: 100%;
       touch-action: manipulation;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .city-trigger:hover .city-name { color: var(--primary); }
+    .city-trigger:hover { border-color: var(--primary); background: var(--surface-hover); }
 
     .tile-icon {
       width: 44px;
@@ -747,6 +743,7 @@
               <button class="cat-pill" type="button" data-cat="teatro">🎭 Teatro</button>
               <button class="cat-pill" type="button" data-cat="cinema">🎬 Cinema</button>
               <button class="cat-pill" type="button" data-cat="sagre">🍷 Sagre</button>
+              <button class="cat-pill" type="button" data-cat="nightlife_prive">✨ Privé</button>
             </div>
           </div>
 
@@ -820,6 +817,7 @@
           <button class="cat-pill" type="button" data-cat="teatro">🎭 Teatro</button>
           <button class="cat-pill" type="button" data-cat="cinema">🎬 Cinema</button>
           <button class="cat-pill" type="button" data-cat="sagre">🍷 Sagre</button>
+          <button class="cat-pill" type="button" data-cat="nightlife_prive">✨ Privé</button>
         </div>
         <div class="radar-links" id="radar-links"></div>
       </div>
@@ -1606,6 +1604,11 @@
           { label: "🎫 TicketOne", url: "https://www.ticketone.it/search/?searchterm=" + encCity },
           { label: "🎟️ Ticketmaster", url: "https://www.ticketmaster.it/search?keyword=" + encCity },
           { label: "🎟️ Vivaticket", url: "https://www.vivaticket.com/it/search?q=" + encCity }
+        ];
+        } else if (radarCategory === "nightlife_prive") {
+        links = [
+          { label: "✨ Club Privé & Nightlife Google", url: "https://www.google.com/search?q=" + encodeURIComponent("club prive nightlife adulti " + city) },
+          { label: "📍 Club & Locali Notturni su Maps", url: "https://www.google.com/maps/search/" + encodeURIComponent("club prive locali notturni " + city) }
         ];
       } else {
         links = [

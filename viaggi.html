@@ -223,60 +223,68 @@
       opacity: 1;
     }
 
-    /* SELETTORE CITTÀ */
+    /* SELETTORE CITTÀ CENTRATO E MINIMAL */
     .city-hub-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
       border-radius: 18px;
-      padding: 16px 18px;
+      padding: 14px 16px;
+      margin: 8px 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 10px;
     }
     .city-hub-card.compact-divider {
-      border-left-width: 1px;
+      width: fit-content;
+      max-width: calc(100% - 28px);
+      margin: 10px auto;
       border-radius: 999px;
-      padding: 7px 14px;
-      background: var(--surface-subtle);
+      padding: 0;
+      background: transparent;
+      border: none;
       box-shadow: none;
     }
     .city-hub-form {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
     }
     .city-hub-form input {
       flex: 1;
-      min-width: 180px;
-      padding: 11px 14px;
-      border-radius: 12px;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       outline: none;
     }
-    .city-hub-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14); }
-    .city-hub-active {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-    }
-    .city-pill-slim {
+    .city-hub-form input:focus { border-color: var(--primary); }
+    .city-pill-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 800;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    .city-pill-slim span.accent { color: var(--primary); }
+    .city-pill-trigger:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .city-pill-trigger .accent { color: var(--primary); }
+    .city-pill-trigger .edit-hint { font-size: 12px; opacity: 0.7; }
 
     /* STEPPER RAPIDI */
     .quick-stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -561,12 +569,12 @@
         </form>
       </div>
 
-      <div id="city-hub-active-box" class="city-hub-active hidden">
-        <div class="city-pill-slim">
+      <div id="city-hub-active-box" class="hidden">
+        <button type="button" class="city-pill-trigger" id="btn-change-city" aria-label="Cambia città">
           <span>📍</span>
           <span class="accent" id="active-city-label">Città</span>
-        </div>
-        <button type="button" class="ciavia-arm-btn" id="btn-change-city" data-arm-label="Cambia città" aria-label="Cambia città">✏️</button>
+          <span class="edit-hint">✏️</span>
+        </button>
       </div>
     </section>
 
@@ -618,13 +626,13 @@
           <span class="reveal-pill sky" data-reveal-pill><span>🌊</span><span class="pill-ext">Mare & Stretto</span></span>
         </div>
         <div class="square-body">
-          <h2>Traghetti & Aliscafi</h2>
+          <h2>Link & Traghetti</h2>
         </div>
       </button>
     </section>
 
     <div class="ferry-fallback-link hidden" id="ferry-fallback-wrap">
-      <button type="button" id="btn-open-ferries-fallback">⛴️ Traghetti & Stretto</button>
+      <button type="button" id="btn-open-ferries-fallback">⚡ Link & Traghetti</button>
     </div>
   </div>
 
@@ -666,13 +674,7 @@
           </form>
           <div id="status-viaggio" class="status-box"></div>
 
-          <div class="section-divider">
-            <div class="btn-row">
-              <a class="chip-btn" href="https://www.trenitalia.com" target="_blank" rel="noopener noreferrer">🚆 Trenitalia</a>
-              <a class="chip-btn" href="https://www.italotreno.com" target="_blank" rel="noopener noreferrer">🚄 Italo</a>
-              <a class="chip-btn" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">✈️ Flights</a>
-              <a class="chip-btn" href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer">🚌 FlixBus</a>
-            </div>
+          
           </div>
         </div>
 
@@ -928,7 +930,7 @@
   <div class="modal-backdrop" id="ferry-modal" role="dialog" aria-modal="true" aria-labelledby="ferry-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="ferry-modal-title">⛴️ Traghetti & Stretto</h3>
+        <h3 id="ferry-modal-title">⚡ Link & Traghetti</h3>
         <button type="button" class="btn-secondary" data-close-modal="ferry-modal">✕</button>
       </div>
       <div class="modal-body">

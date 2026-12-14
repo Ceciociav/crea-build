@@ -3229,6 +3229,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let activeInput = null;
   let fetchTimer = null;
   let fetchCtrl = null;
+  let isPicking = false;
 
   function ensureMenu() {
     if (menuEl) return menuEl;
@@ -3255,11 +3256,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   function pickCity(name) {
     if (!activeInput) return;
     const target = activeInput;
+    isPicking = true;
     target.value = name;
     closeMenu();
     target.dispatchEvent(new Event("input", { bubbles: true }));
     target.dispatchEvent(new Event("change", { bubbles: true }));
     target.dispatchEvent(new CustomEvent("ciavia:city-picked", { detail: { city: name }, bubbles: true }));
+    setTimeout(() => { isPicking = false; }, 120);
   }
 
   function renderSuggestions(items) {
@@ -3335,6 +3338,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }
 
   function handleInput(input) {
+    if (isPicking) return;
     activeInput = input;
     const q = String(input.value || "").trim();
     clearTimeout(fetchTimer);
