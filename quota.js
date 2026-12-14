@@ -1873,7 +1873,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         line-height: 1;
         opacity: 0.85;
       }
-      /* NASCONDE DESCRIZIONI SUPERFLUE NELLE MACRO-CARD */
+      /* NASCONDE DESCRIZIONI SUPERFLUE */
+      .brand-tagline,
       .tile-body p,
       .picker-desc {
         display: none !important;
@@ -2392,13 +2393,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         helpLink.innerHTML = "<span>🛟</span><span>Guida & Assistenza</span>";
         dropdown.appendChild(helpLink);
       }
-      if (pageFile !== "assistenza.html") {
-        const helpLink = document.createElement("a");
-        helpLink.href = "assistenza.html";
-        helpLink.className = "ciavia-menu-item";
-        helpLink.innerHTML = "<span>🛟</span><span>Assistenza & Guida</span>";
-        dropdown.appendChild(helpLink);
-      }
+      
 
       const isAppInstalled =
         window.matchMedia("(display-mode: standalone)").matches ||
