@@ -907,8 +907,6 @@
       </div>
     </section>
     <!-- TAB 3: UTENTI & RUOLI -->
-    <!-- TAB 3: UTENTI & RUOLI -->
-    <!-- TAB 3: UTENTI & RUOLI -->
     <section id="tabUtenti" class="tab-panel">
       <div class="panel-head">
         <div>
@@ -961,29 +959,7 @@
       </div>
     </section>
 
-      <div id="userPickerDrawer" class="user-picker-drawer hidden">
-        <div class="user-picker-head">
-          <div>
-            <strong id="pickerActionTitle">Seleziona utenti</strong>
-            <div id="pickerActionSub" class="meta-txt"></div>
-          </div>
-          <button type="button" id="pickerCloseBtn">✕ Chiudi elenco</button>
-        </div>
-
-        <div class="row-actions">
-          <input id="userSearch" type="search" placeholder="Filtra per nickname, email o ruolo..." style="flex:1;min-width:180px;" />
-          <button type="button" id="pickerSelectAllBtn">☑ Tutti visibili</button>
-          <button type="button" id="pickerClearSelBtn">☐ Deseleziona</button>
-        </div>
-
-        <div id="userScrollList" class="user-scroll-list"></div>
-
-        <div class="row-actions" style="justify-content:space-between;padding-top:6px;border-top:1px solid var(--border);">
-          <span id="pickerSelectedCount" class="meta-txt" style="font-weight:700;">0 utenti selezionati</span>
-          <button type="button" class="primary" id="pickerExecuteBtn">Conferma azione</button>
-        </div>
-      </div>
-    </section>
+    <!-- TAB 4: SUPPORTER -->
 
     <!-- TAB 4: SUPPORTER -->
     <section id="tabSupporter" class="tab-panel">
@@ -1868,6 +1844,129 @@
       if (active3x3Action === "full_table") renderUserFullTable();
       else renderUserScrollList();
     }
+
+    // MODALE MESSAGGIO PERSONALE IN-APP
+    function openUserMessageModal(targets) {
+      state.msgTargetUsers = targets;
+      const first = targets[0] || {};
+      const activeMsg = (targets.length === 1 && first.admin_message && typeof first.admin_message === "object")
+        ? first.admin_message
+        : {};
+
+      $("umTitle").textContent = targets.length === 1
+        ? `💬 Messaggio — ${first.nickname || first.email || "Utente"}`
+        : `💬 Messaggio a ${targets.length} utenti selezionati`;
+      $("umTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
+
+      $("umText").value = activeMsg.text || "";
+      $("umLink").value = activeMsg.link || "";
+      $("umLinkLabel").value = activeMsg.link_label || "";
+      $("umAckRequired").checked = activeMsg.ack_required !== false;
+      $("umError").textContent = "";
+      $("userMsgModal").classList.add("open");
+    }
+
+    async function saveUserMessageOnly(clearMessageOnly = false) {
+      const targets = state.msgTargetUsers || [];
+      if (!targets.length) return;
+      $("umError").textContent = "";
+
+      const textVal = clearMessageOnly ? "" : $("umText").value.trim();
+      const linkVal = clearMessageOnly ? "" : $("umLink").value.trim();
+      const labelVal = clearMessageOnly ? "" : $("umLinkLabel").value.trim();
+      const ackRequired = $("umAckRequired").checked;
+
+      const msgObj = textVal
+        ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
+        : null;
+
+      if (!clearMessageOnly && !textVal) {
+        $("umError").textContent = "Inserisci un testo oppure usa 'Rimuovi messaggio'.";
+        return;
+      }
+
+      const confirmTxt = clearMessageOnly
+        ? `Rimuovere il messaggio attivo per ${targets.length} utenti?`
+        : `Inviare/salvare questo messaggio per ${targets.length} utenti?`;
+      if (!window.confirm(confirmTxt)) return;
+
+      try {
+        for (const u of targets) {
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, admin_message: msgObj }
+          });
+        }
+        $("userMsgModal").classList.remove("open");
+        state.msgTargetUsers = [];
+        await loadAllData();
+        renderUsers();
+      } catch (e) {
+        $("umError").textContent = e.message;
+      }
+    }
+
+    $("umSendBtn").onclick = () => saveUserMessageOnly(false);
+    $("umClearBtn").onclick = () => saveUserMessageOnly(true);
+    $("umCancelBtn").onclick = () => {
+      state.msgTargetUsers = [];
+      $("userMsgModal").classList.remove("open");
+    };
+
+    // MODALE ANTEPRIME MODULI
+    function openUserPreviewModal(targets) {
+      state.previewTargetUsers = targets;
+      const first = targets[0] || {};
+      const prevMods = (targets.length === 1 && Array.isArray(first.preview_modules))
+        ? first.preview_modules.map(x => String(x).toLowerCase())
+        : [];
+
+      $("upTitle").textContent = targets.length === 1
+        ? `👁️ Anteprime — ${first.nickname || first.email || "Utente"}`
+        : `👁️ Anteprime per ${targets.length} utenti selezionati`;
+      $("upTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
+
+      $("upChecks").innerHTML = SUITE_MODULES.map(m => `
+        <label class="check-item">
+          <input type="checkbox" data-up-prev="${m.id}" ${prevMods.includes(m.id) ? "checked" : ""} />
+          <span>${m.icon} ${escapeText(m.name)}</span>
+        </label>
+      `).join("");
+
+      $("upError").textContent = "";
+      $("userPreviewModal").classList.add("open");
+    }
+
+    $("upSaveBtn").onclick = async () => {
+      const targets = state.previewTargetUsers || [];
+      if (!targets.length) return;
+      $("upError").textContent = "";
+
+      const selectedPreviews = Array.from($("upChecks").querySelectorAll("[data-up-prev]:checked"))
+        .map(el => el.dataset.upPrev);
+
+      if (!window.confirm(`Salvare le anteprime selezionate per ${targets.length} utenti?`)) return;
+
+      try {
+        for (const u of targets) {
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, preview_modules: selectedPreviews }
+          });
+        }
+        $("userPreviewModal").classList.remove("open");
+        state.previewTargetUsers = [];
+        await loadAllData();
+        renderUsers();
+      } catch (e) {
+        $("upError").textContent = e.message;
+      }
+    };
+
+    $("upCancelBtn").onclick = () => {
+      state.previewTargetUsers = [];
+      $("userPreviewModal").classList.remove("open");
+    };
 
     // TAB 4: SUPPORTER
     function renderSupporterRequests() {
