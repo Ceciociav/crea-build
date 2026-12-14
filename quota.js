@@ -83,7 +83,7 @@
   };
 
   const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const skipWelcomePages = ["benvenuto.html", "login.html", "assistenza.html", "privacy.html"];
+  const skipWelcomePages = ["benvenuto.html", "login.html", "assistenza.html", "impostazioni.html", "privacy.html"];
   const hasWelcomeAccess =
     Boolean(localStorage.getItem(KEYS.welcome)) ||
     Boolean(localStorage.getItem(KEYS.user)) ||
@@ -2377,7 +2377,21 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         testerItem.innerHTML = "<span>🧪</span><span>Area Beta Tester</span>";
         dropdown.appendChild(testerItem);
       }
+      if (pageFile !== "impostazioni.html") {
+        const settingsLink = document.createElement("a");
+        settingsLink.href = "impostazioni.html";
+        settingsLink.className = "ciavia-menu-item";
+        settingsLink.innerHTML = "<span>⚙️</span><span>Impostazioni</span>";
+        dropdown.appendChild(settingsLink);
+      }
 
+      if (pageFile !== "assistenza.html") {
+        const helpLink = document.createElement("a");
+        helpLink.href = "assistenza.html";
+        helpLink.className = "ciavia-menu-item";
+        helpLink.innerHTML = "<span>🛟</span><span>Guida & Assistenza</span>";
+        dropdown.appendChild(helpLink);
+      }
       if (pageFile !== "assistenza.html") {
         const helpLink = document.createElement("a");
         helpLink.href = "assistenza.html";

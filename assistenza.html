@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GUIDA & ASSISTENZA — CiavIA</title>
+  <title>Guida & Assistenza — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CiavIA" />
-  <meta name="theme-color" content="#3b5bfd" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    if (new URLSearchParams(window.location.search).get("tab") === "impostazioni") {
+      window.location.replace("impostazioni.html");
+    }
+  </script>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -57,7 +62,7 @@
 
     body {
       margin: 0;
-      padding: 24px;
+      padding: 20px 16px 36px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -66,798 +71,263 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* HEADER ALLINEATO ALLA SUITE */
+    /* TESTATA */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand-inline {
-      display: flex;
-      align-items: center;
       gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      height: 58px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .brand-tagline {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin-left: auto;
-    }
-
-    .datetime-ghost {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      opacity: 0.6;
-      white-space: nowrap;
-    }
-
-    .utility-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
       flex-wrap: wrap;
     }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
     .quota-pill {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 11px;
-      box-shadow: var(--shadow);
-      white-space: nowrap;
+      font-size: 12.5px; font-weight: 700; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 999px; white-space: nowrap;
     }
-
-    .tool-action {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
     .tool-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 17px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .tool-btn:hover,
-    .tool-btn:focus-visible {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      outline: none;
-    }
-
-    .tool-tooltip {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
-      background: var(--text);
-      color: var(--card);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
-      z-index: 30;
-    }
-
-    .tool-action:hover .tool-tooltip,
-    .tool-btn:focus-visible + .tool-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; padding: 0; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      text-decoration: none; font-size: 17px; cursor: pointer;
     }
 
     .notice {
-      background: var(--primary-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: none;
+      background: var(--primary-soft); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; display: none;
     }
     .notice.ok { background: var(--green-bg); color: var(--green-text); border-color: transparent; }
     .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
     .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
 
-    /* BARRA A 3 TAB PRINCIPALI */
+    /* SWITCHER A 2 TAB (GUIDA / ASSISTENZA) */
     .mode-switcher {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-    }
-
-    .mode-tab {
-      flex: 1;
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-      touch-action: manipulation;
-    }
-
-    .mode-tab:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .mode-tab.active {
-      flex: 1.35;
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.24);
-    }
-
-    .mode-tab-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-
-    .mode-tab-sub {
-      font-size: 11px;
-      opacity: 0.9;
-      display: none;
-    }
-
-    .mode-tab.active .mode-tab-sub {
-      display: block;
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .tab-panel.active {
-      display: flex;
-    }
-
-    .card {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 6px;
       box-shadow: var(--shadow);
     }
-
-    h2 {
-      margin: 0 0 6px 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .card-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    /* GRIGLIA SCHEDE PULITE (APRONO MODALI O PAGINE) */
-    .action-tiles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .action-tile {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      text-decoration: none;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .action-tile:hover,
-    .action-tile:focus-visible {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 6px 16px rgba(59, 91, 253, 0.10);
-      outline: none;
-    }
-
-    .action-tile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .action-tile-icon {
-      width: 40px;
-      height: 40px;
+    .mode-tab {
+      border: none;
+      background: transparent;
       border-radius: 11px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    .action-tile-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .action-tile-title {
+      padding: 11px 12px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
       font-size: 14px;
       font-weight: 800;
-      line-height: 1.25;
+      transition: all 0.16s ease;
+    }
+    .mode-tab:hover { background: var(--surface-hover); color: var(--text); }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.28);
     }
 
-    .action-tile-sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
 
-    .action-tile-arrow {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-      flex-shrink: 0;
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow);
     }
+    h2 { margin: 0 0 10px 0; font-size: 16.5px; font-weight: 800; }
 
-    /* STRISCIA STATO COMPATTA IN IMPOSTAZIONI */
-    .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 16px;
-      box-shadow: var(--shadow);
+    /* GRIGLIA SCHEDE PULITE */
+    .action-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
-
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .action-tile {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px; border-radius: 18px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none; text-align: left;
+      font-family: inherit; cursor: pointer; box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .action-tile:hover {
+      transform: translateY(-1px); border-color: var(--primary); background: var(--surface-hover);
     }
-    .status-ok { background: var(--green-bg); color: var(--green-text); }
-    .status-warn { background: var(--amber-bg); color: var(--amber-text); }
-    .status-neutral { background: var(--surface-hover); color: var(--muted); }
+    .action-tile-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .action-tile-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .action-tile-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+    .action-tile-arrow { font-size: 16px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
 
-    /* MODALI CLEAN (iOS-SAFE) */
+    /* MODALI */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
       padding: max(20px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
-      z-index: 1200;
+      z-index: 9999;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 86dvh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.30);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 620px; max-height: 85dvh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; box-shadow: 0 22px 48px rgba(2, 6, 23, 0.45);
+      display: flex; flex-direction: column; gap: 14px;
     }
-
     .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .modal-head h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
 
-    .modal-intro {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .modal-intro strong { color: var(--text); }
-
-    /* LIVELLI TOKEN DENTRO MODALE */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .tier-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      background: var(--surface-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+      background: var(--surface-subtle); display: flex; flex-direction: column; gap: 4px;
     }
-    .tier-box.highlight {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
+    .tier-box.highlight { border-color: var(--primary); background: var(--primary-soft); }
     .tier-title { font-weight: 800; font-size: 13.5px; }
-    .tier-count { font-size: 16.5px; font-weight: 800; color: var(--primary); }
+    .tier-count { font-size: 15.5px; font-weight: 800; color: var(--primary); }
     .tier-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
     .rules-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      padding: 13px 15px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-subtle);
+      padding: 13px 15px; font-size: 13px; color: var(--muted); line-height: 1.55;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .rules-box strong { color: var(--text); }
 
-    /* FAQ DENTRO MODALE */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
     details {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-subtle); padding: 12px 14px;
     }
-
     summary {
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
+    summary::after { content: "+"; font-size: 18px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
     details[open] summary::after { content: "−"; }
-
     .faq-body {
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
+      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; line-height: 1.55;
     }
     .faq-body strong { color: var(--text); }
 
-    /* RIGHE IMPOSTAZIONI E DATI DENTRO MODALI */
-    .setting-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .storage-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-    }
-
-    .storage-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .storage-name { font-size: 13.5px; font-weight: 700; }
-    .storage-meta { font-size: 12px; color: var(--muted); }
-
-    .storage-divider {
-      margin: 6px 0 2px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .install-steps-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      padding: 14px 16px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-    .install-steps-box strong { color: var(--text); }
-
     /* MODULO ASSISTENZA */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
-
     .field label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted);
     }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface-subtle);
-      color: var(--text);
-      outline: none;
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit; background: var(--surface-subtle); color: var(--text); outline: none;
     }
     .field textarea { min-height: 100px; resize: vertical; }
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    .field input:focus, .field textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 10px;
-    }
-
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s;
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-
     .btn-secondary {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      touch-action: manipulation;
-      transition: 0.15s;
+      background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
-
-    .btn-danger-mini {
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-
     .btn-mini {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .btn-mini:hover { border-color: var(--primary); background: var(--surface-hover); }
 
-    /* BANNER TICKET APERTO */
+    /* TICKET APERTO */
     .active-ticket-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: var(--shadow);
+      display: none; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; background: var(--card);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow);
     }
     .active-ticket-banner.visible { display: flex; }
-
-    .active-ticket-info { display: flex; flex-direction: column; gap: 3px; min-width: 220px; flex: 1; }
-    .active-ticket-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--green-bg); color: var(--green-text);
+    }
+    .active-ticket-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
     .active-ticket-subject { font-size: 14px; font-weight: 800; }
-    .active-ticket-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-
+    .active-ticket-sub { font-size: 12.5px; color: var(--muted); }
     .btn-resolve-ticket {
-      background: var(--green-bg);
-      color: var(--green-text);
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    /* BANNER SUPPORTER */
-    .supporter-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid #f59e0b;
-      border-radius: 14px;
-      padding: 13px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .supporter-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .supporter-banner-text strong { font-size: 14px; }
-    .supporter-banner-text span { font-size: 12.5px; color: var(--muted); }
-    .supporter-banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .btn-supporter {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
+      background: var(--green-bg); color: var(--green-text); border: none;
+      padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer;
     }
 
     @media (max-width: 680px) {
-      body { padding: 14px 14px 28px; }
-      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-      .brand-inline { gap: 10px; }
-      .brand-logo { height: 48px; }
-      .brand-text h1 { font-size: 19px; }
-      .brand-tagline { font-size: 12px; }
-      .top-controls { align-items: stretch; margin-left: 0; }
-      .datetime-ghost, .tool-tooltip { display: none; }
-      .utility-toolbar { justify-content: space-between; gap: 6px; }
-      .quota-pill { padding: 7px 10px; font-size: 12px; }
-      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
-      .mode-switcher { gap: 6px; padding: 5px; }
-      .mode-tab { padding: 9px 6px; }
-      .mode-tab-title { font-size: 12.5px; }
-      .mode-tab-sub { font-size: 10px; }
-      .card { padding: 14px 15px; }
-      .action-tiles-grid { grid-template-columns: 1fr; }
-      .tier-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      body { padding: 14px 12px 28px; }
+      .datetime-ghost { display: none; }
+      .action-tiles-grid, .tier-grid, .form-grid { grid-template-columns: 1fr; }
       .modal-card { padding: 16px; }
-      .supporter-banner-actions { width: 100%; }
-      .supporter-banner-actions a { flex: 1; justify-content: center; }
     }
   </style>
 </head>
-<body>
+<body class="dark-theme">
   <div class="container">
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Guida e Assistenza" />
+        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Ciav" />
         <div class="brand-text">
           <h1>🛟 Guida & Assistenza</h1>
-          <p class="brand-tagline">Tutto organizzato in schede rapide: premi una voce per aprire la finestra dedicata.</p>
         </div>
       </div>
 
       <div class="top-controls">
         <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
-
         <div class="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
-
           <div class="tool-action">
-            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
-              <span id="theme-icon">🌙</span>
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">☀️</span>
             </button>
-            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
           </div>
-
           <div class="tool-action">
-            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+            <a class="tool-btn" href="login.html" aria-label="Profilo">
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
-            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
           </div>
-
           <div class="tool-action">
-            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
+            <a class="tool-btn" href="index.html" aria-label="Home">
               <span>🏠</span>
             </a>
-            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
           </div>
         </div>
       </div>
@@ -865,168 +335,81 @@
 
     <div class="notice" id="notice-box"></div>
 
-    <!-- BARRA A 3 TAB PRINCIPALI -->
-    <div class="mode-switcher" role="tablist" aria-label="Sezioni Guida e Assistenza">
-      <button class="mode-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">
-        <span class="mode-tab-title">📖 Guida</span>
-        <span class="mode-tab-sub">Livelli, FAQ e pagine</span>
-      </button>
-
-      <button class="mode-tab" id="tab-impostazioni" type="button" role="tab" aria-selected="false">
-        <span class="mode-tab-title">⚙️ Impostazioni</span>
-        <span class="mode-tab-sub">App, tutorial e dati</span>
-      </button>
-
-      <button class="mode-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">
-        <span class="mode-tab-title">✉️ Assistenza</span>
-        <span class="mode-tab-sub">Segnalazioni e Supporter</span>
-      </button>
+    <!-- BARRA A 2 TAB -->
+    <div class="mode-switcher" role="tablist" aria-label="Sezioni">
+      <button class="mode-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">📖 Guida</button>
+      <button class="mode-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">✉️ Assistenza</button>
     </div>
 
-    <!-- TAB 1: GUIDA (SOLO SCHEDE PULITE CHE APRONO FINESTRE O PAGINE) -->
+    <!-- TAB 1: GUIDA -->
     <section class="tab-panel active" id="panel-guida">
-      <div class="card">
-        <h2>📖 Centro Guida</h2>
-        <p class="card-desc">Scegli una scheda per aprire la finestra informativa o la pagina dedicata.</p>
+      <div class="action-tiles-grid">
+        <button class="action-tile" type="button" data-open-modal="modal-livelli">
+          <div class="action-tile-left">
+            <span class="action-tile-icon" aria-hidden="true">📋</span>
+            <span class="action-tile-title">Livelli & Regole (3-10-30)</span>
+          </div>
+          <span class="action-tile-arrow">↗</span>
+        </button>
 
-        <div class="action-tiles-grid">
-          <button class="action-tile" type="button" data-open-modal="modal-livelli">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">📋</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Livelli & Regole (3-10-30)</span>
-                <span class="action-tile-sub">Confronto Ospite, Registrato, Supporter e funzioni a 0 token</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">↗</span>
-          </button>
+        <button class="action-tile" type="button" data-open-modal="modal-faq">
+          <div class="action-tile-left">
+            <span class="action-tile-icon" aria-hidden="true">❓</span>
+            <span class="action-tile-title">Domande Frequenti (FAQ)</span>
+          </div>
+          <span class="action-tile-arrow">↗</span>
+        </button>
 
-          <button class="action-tile" type="button" data-open-modal="modal-faq">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">❓</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Domande Frequenti (FAQ)</span>
-                <span class="action-tile-sub">Risposte complete su Cloud, token, moduli e account</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">↗</span>
-          </button>
+        <a class="action-tile" href="privacy.html">
+          <div class="action-tile-left">
+            <span class="action-tile-icon" aria-hidden="true">🔒</span>
+            <span class="action-tile-title">Privacy & Termini</span>
+          </div>
+          <span class="action-tile-arrow">→</span>
+        </a>
 
-          <a class="action-tile" href="privacy.html">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">🔒</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Privacy & Termini d'Uso</span>
-                <span class="action-tile-sub">Informativa dati, Cloud Sync, cookie e copyright</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">→</span>
-          </a>
+        <a class="action-tile" href="login.html">
+          <div class="action-tile-left">
+            <span class="action-tile-icon" aria-hidden="true">👤</span>
+            <span class="action-tile-title">Profilo & Account</span>
+          </div>
+          <span class="action-tile-arrow">→</span>
+        </a>
 
-          <a class="action-tile" href="login.html">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">👤</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Profilo & Account</span>
-                <span class="action-tile-sub">Accesso, registrazione, codice Supporter e sicurezza</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">→</span>
-          </a>
-
-          <a class="action-tile" id="tab-link-tester" href="tester.html" style="display:none;">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">🧪</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Area Beta Tester</span>
-                <span class="action-tile-sub">Feedback, valutazioni e funzioni in anteprima</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">→</span>
-          </a>
-        </div>
+        <a class="action-tile" id="tab-link-tester" href="tester.html" style="display:none;">
+          <div class="action-tile-left">
+            <span class="action-tile-icon" aria-hidden="true">🧪</span>
+            <span class="action-tile-title">Area Beta Tester</span>
+          </div>
+          <span class="action-tile-arrow">→</span>
+        </a>
       </div>
     </section>
 
-    <!-- TAB 2: IMPOSTAZIONI (SOLO STATO + 3 SCHEDE CHE APRONO FINESTRE) -->
-    <section class="tab-panel" id="panel-impostazioni">
-      <div class="status-strip">
-        <div class="status-left">
-          <span id="net-status-badge" class="status-pill status-ok">● Online</span>
-          <span id="pwa-installed-badge" class="status-pill status-ok" style="display:none;">✅ App installata</span>
-        </div>
-        <span style="font-size:12px; color:var(--muted); font-weight:600;">Apri una scheda qui sotto per gestire le opzioni</span>
-      </div>
-
-      <div class="card">
-        <h2>⚙️ Impostazioni App & Dati</h2>
-        <p class="card-desc">Ogni sezione si apre in una finestra dedicata per mantenere la pagina ordinata.</p>
-
-        <div class="action-tiles-grid">
-          <button class="action-tile" type="button" data-open-modal="modal-app">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">📲</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">App & Installazione Icona</span>
-                <span class="action-tile-sub">Aggiungi CiavIA alla Home su iPhone, Android o PC</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">↗</span>
-          </button>
-
-          <button class="action-tile" type="button" data-open-modal="modal-tutorial">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">🎬</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Tutorial & Avvisi</span>
-                <span class="action-tile-sub">Gestisci guide iniziali, avviso icona e avviso Tester</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">↗</span>
-          </button>
-
-          <button class="action-tile" type="button" data-open-modal="modal-dati">
-            <div class="action-tile-left">
-              <span class="action-tile-icon" aria-hidden="true">💾</span>
-              <div class="action-tile-info">
-                <span class="action-tile-title">Gestione Dati & Cloud</span>
-                <span class="action-tile-sub">Pulisci cache locale o svuota singoli archivi Cloud</span>
-              </div>
-            </div>
-            <span class="action-tile-arrow">↗</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: ASSISTENZA -->
+    <!-- TAB 2: ASSISTENZA -->
     <section class="tab-panel" id="panel-assistenza">
       <div class="active-ticket-banner" id="active-ticket-banner" aria-live="polite">
         <div class="active-ticket-info">
-          <div class="active-ticket-top">
-            <span class="status-pill status-ok" id="active-ticket-badge">● Segnalazione aperta</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="status-pill" id="active-ticket-badge">● Segnalazione aperta</span>
             <span class="active-ticket-subject" id="active-ticket-subject"></span>
           </div>
-          <div class="active-ticket-sub" id="active-ticket-sub">
-            In attesa di risposta o verifica. Se hai già risolto il problema, puoi chiuderla qui.
-          </div>
+          <div class="active-ticket-sub" id="active-ticket-sub">In attesa di risposta. Se hai risolto, chiudila qui.</div>
         </div>
         <button class="btn-resolve-ticket" id="btn-resolve-ticket" type="button">✅ Risolto</button>
       </div>
 
       <div class="card">
         <h2>✉️ Invia una segnalazione</h2>
-        <p class="card-desc">Segnala un errore, chiedi una funzione o scrivi per supporto sul tuo account.</p>
-
         <form id="support-form">
           <div class="form-grid">
             <div class="field">
-              <label for="support-email">La tua Email</label>
+              <label for="support-email">Email</label>
               <input type="email" id="support-email" required placeholder="es. nome@email.it" />
             </div>
             <div class="field">
               <label for="support-nick">Nickname (opzionale)</label>
-              <input type="text" id="support-nick" placeholder="Il tuo nome o nickname" />
+              <input type="text" id="support-nick" placeholder="Il tuo nickname" />
             </div>
             <div class="field full">
               <label for="support-subject">Oggetto</label>
@@ -1034,350 +417,133 @@
             </div>
             <div class="field full">
               <label for="support-message">Messaggio</label>
-              <textarea id="support-message" required minlength="10" placeholder="Descrivi brevemente il problema o la richiesta (minimo 10 caratteri)..."></textarea>
+              <textarea id="support-message" required minlength="10" placeholder="Descrivi brevemente il problema o la richiesta..."></textarea>
             </div>
           </div>
-
           <div class="btn-row">
             <button class="btn-primary" id="btn-send-support" type="submit">📨 Invia segnalazione</button>
           </div>
         </form>
       </div>
     </section>
-
-    <section class="supporter-banner" id="supporter-banner">
-      <div class="supporter-banner-text">
-        <strong>⭐ Supporta CiavIA: 30 Token al giorno + 10 IA Pro</strong>
-        <span>Sostieni lo sviluppo indipendente con una donazione libera e sblocca il piano Supporter.</span>
-      </div>
-      <div class="supporter-banner-actions">
-        <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Dona su PayPal.Me</a>
-        <a class="btn-secondary" href="login.html">Ho un codice</a>
-      </div>
-    </section>
   </div>
 
-  <!-- MODALE 1: LIVELLI & REGOLE (3-10-30) -->
+  <!-- MODALE 1: LIVELLI & REGOLE -->
   <div class="modal-backdrop" id="modal-livelli" role="dialog" aria-modal="true" aria-labelledby="title-modal-livelli">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="title-modal-livelli">📋 Livelli & Regole Token (3-10-30)</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+        <h3 id="title-modal-livelli">📋 Livelli & Regole (3-10-30)</h3>
+        <button class="btn-mini" type="button" data-close-modal>✕</button>
       </div>
-
-      <p class="modal-intro">
-        Ogni giorno i token si ricaricano automaticamente. Scegli la modalità più adatta a come usi <strong>CiavIA</strong>:
-      </p>
 
       <div class="tier-grid">
         <div class="tier-box">
           <div class="tier-title">👤 Ospite</div>
           <div class="tier-count">3 token / giorno</div>
-          <div class="tier-desc">Accesso immediato senza registrazione. Dati solo temporanei sul dispositivo.</div>
+          <div class="tier-desc">Accesso immediato senza registrazione. Dati temporanei.</div>
         </div>
         <div class="tier-box">
           <div class="tier-title">✅ Registrato</div>
           <div class="tier-count">10 token / giorno</div>
-          <div class="tier-desc">Account gratuito con salvataggio e sincronizzazione Cloud su tutti i tuoi dispositivi.</div>
+          <div class="tier-desc">Account gratuito con sincronizzazione Cloud su tutti i dispositivi.</div>
         </div>
         <div class="tier-box highlight">
           <div class="tier-title">⭐ Supporter</div>
-          <div class="tier-count">30 + 10 IA Pro</div>
-          <div class="tier-desc">30 token/giorno standard + 10 utilizzi giornalieri del motore IA Pro.</div>
+          <div class="tier-count">30 + 10 Pro</div>
+          <div class="tier-desc">30 token/giorno standard + 10 utilizzi giornalieri Pro.</div>
         </div>
       </div>
 
       <div class="rules-box">
-        <div><strong>⚡ Quando si usa 1 token:</strong> ogni volta che avvii una ricerca o generazione con l'Intelligenza Artificiale (chat, scrittura, build guidata, ricambi IA, giochi, eventi, viaggi, dieta, sport).</div>
-        <div><strong>🛡️ Garanzia anti-spreco:</strong> se il server o il servizio IA è momentaneamente saturo o restituisce un errore temporaneo, <strong>il token NON viene scalato</strong>.</div>
-        <div><strong>🆓 Cosa è sempre a 0 token:</strong> Garage & Libretto veicoli, Le Mie Build, liste manuali, Eventi/Viaggi/Testi salvati, preferiti Sport, personalizzazione Home, sincronizzazione Cloud e ricerca Google.</div>
+        <div><strong>⚡ Quando si usa 1 token:</strong> ogni ricerca o generazione (Viaggi, Concorsi/Quiz, Build, Giochi, Testi, Eventi, Dieta, Sport).</div>
+        <div><strong>🏆 Bonus Quiz Concorsi:</strong> completando i livelli nel Simulatore Quiz ottieni fino a <strong>+2 token bonus al giorno</strong> e <strong>⭐ Stelle Account</strong> al termine del 5° livello.</div>
+        <div><strong>🛡️ Anti-spreco:</strong> in caso di errore temporaneo del server il token <strong>non viene scalato</strong>.</div>
+        <div><strong>🆓 Sempre a 0 token:</strong> Diario Viaggi, Agenda Concorsi, riprova errori Quiz, Garage, Build manuali, Cloud Sync e personalizzazione Home.</div>
       </div>
 
-      <div class="btn-row" style="justify-content:flex-end; margin-top:4px;">
-        <a class="btn-secondary" href="login.html">👤 Vai al Profilo / Accedi</a>
+      <div class="btn-row" style="justify-content:flex-end; margin-top:0;">
+        <a class="btn-secondary" href="login.html">👤 Profilo</a>
         <button class="btn-primary" type="button" data-close-modal>Ho capito</button>
       </div>
     </div>
   </div>
 
-  <!-- MODALE 2: DOMANDE FREQUENTI (FAQ COMPLETE) -->
+  <!-- MODALE 2: FAQ AGGIORNATE -->
   <div class="modal-backdrop" id="modal-faq" role="dialog" aria-modal="true" aria-labelledby="title-modal-faq">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="title-modal-faq">❓ Domande Frequenti (FAQ)</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
+        <button class="btn-mini" type="button" data-close-modal>✕</button>
       </div>
-
-      <p class="modal-intro">
-        Tocca una domanda per aprire la spiegazione completa.
-      </p>
 
       <div class="faq-list">
         <details>
           <summary>Come funziona il salvataggio nel Cloud?</summary>
           <div class="faq-body">
-            Con un account <strong>Registrato</strong> o <strong>Supporter</strong> tutti i tuoi archivi personali (Garage e scadenze, Build PC, Eventi, Viaggi, Dieta, Sport e Testi salvati) vengono sincronizzati automaticamente sul Cloud a <strong>0 token</strong>. Accedendo da telefono o PC ritrovi tutto aggiornato.
+            Con un account <strong>Registrato</strong> o <strong>Supporter</strong> tutti i tuoi archivi (Diario Viaggi, Agenda Concorsi & Quiz, Build, Garage, Eventi, Dieta, Sport e Testi) si sincronizzano in automatico nel Cloud a <strong>0 token</strong>.
           </div>
         </details>
 
         <details>
-          <summary>Cosa cambia tra Ospite e Registrato?</summary>
+          <summary>Come funziona il Diario Viaggi?</summary>
           <div class="faq-body">
-            Come <strong>Ospite</strong> provi subito la suite con <strong>3 token/giorno</strong> senza creare account, ma non puoi salvare archivi nel Cloud. Registrandoti gratis sali subito a <strong>10 token/giorno</strong> e attivi il Cloud Sync su tutti i dispositivi.
+            Ogni report o luogo salvato viene ordinato in automatico per <strong>Città</strong> e diviso in due sottocartelle: <strong>🚆 Trasporti</strong> (tratte, mezzi urbani, auto, traghetti) e <strong>🧭 Cosa fare</strong> (luoghi, cucina, locali).
           </div>
         </details>
 
         <details>
-          <summary>Quali funzioni posso usare senza consumare token?</summary>
+          <summary>Come funzionano i Quiz Concorsi, i Token Bonus e le Stelle?</summary>
           <div class="faq-body">
-            Sono sempre a <strong>0 token</strong>: consultazione e modifica di <strong>Garage & Libretto</strong>, creazione/modifica manuale in <strong>Crea Build PC</strong>, gestione di <strong>Eventi, Viaggi, Dieta, Sport e Testi salvati</strong>, filtri locali su risultati già generati e condivisione WhatsApp.
+            Completando i quiz richiesti per ogni livello (da Liv. 1 a Liv. 5) ricevi <strong>+1 token bonus</strong> (max 2 al giorno). Al termine del 5° livello sblocchi una <strong>⭐ Stella Account</strong>. Puoi sempre riprovare gli errori dall'Agenda a <strong>0 token</strong>.
           </div>
         </details>
 
         <details>
-          <summary>Se l'IA dà errore o è lenta, perdo il token?</summary>
+          <summary>Come personalizzo le schede in Home?</summary>
           <div class="faq-body">
-            No. Il server scala il token solo quando la risposta viene completata correttamente. In caso di sovraccarico temporaneo o errore di rete, il tuo contatore resta intatto.
-          </div>
-        </details>
-
-        <details>
-          <summary>Posso passare da una proposta IA a una modifica manuale?</summary>
-          <div class="faq-body">
-            Sì: in <strong>Crea Build PC</strong> puoi trasferire una configurazione generata dall'IA direttamente nella scheda manuale per cambiare singoli componenti a <strong>0 token</strong>, e in <strong>Ricambi Auto & Moto</strong> puoi salvare e gestire liberamente il tuo Garage.
+            Apri il <strong>☰ Menu</strong> in alto a sinistra e tocca <strong>🎛️ Personalizza Home</strong> per scegliere quali macro-card visualizzare e in quale ordine.
           </div>
         </details>
 
         <details>
           <summary>Come si attiva il piano Supporter?</summary>
           <div class="faq-body">
-            Il supporto è facoltativo tramite donazione libera. Una volta ricevuto il codice di attivazione, vai su <strong>Profilo & Account</strong> (<code>login.html</code>) e inseriscilo nella sezione dedicata per sbloccare subito <strong>30 token/giorno + 10 IA Pro</strong>.
+            Con una donazione libera tramite PayPal.Me (dal tasto <strong>☕ Caffè</strong> in Home o dal <strong>☰ Menu</strong>). Dopo la donazione invii la conferma in 2 click per attivare <strong>30 token/giorno + 10 Pro</strong>.
           </div>
         </details>
 
         <details>
-          <summary>Perché la sessione si disconnette dopo un po' di inattività?</summary>
+          <summary>Perché la sessione si disconnette dopo 1 ora?</summary>
           <div class="faq-body">
-            Per proteggere i tuoi dati su dispositivi condivisi, la sessione scade automaticamente dopo <strong>1 ora di inattività</strong> e pulisce la copia cache dal browser. Ti basterà rifare l'accesso per ricaricare subito tutto dal Cloud.
+            Per proteggere i tuoi dati su dispositivi condivisi la sessione scade dopo <strong>1 ora di inattività</strong>. Al nuovo accesso tutti i tuoi dati vengono ricaricati subito dal Cloud.
           </div>
         </details>
 
         <details>
-          <summary>Come posso cancellare i miei dati o eliminare l'account?</summary>
+          <summary>Dove gestisco cache, tutorial e dati salvati?</summary>
           <div class="faq-body">
-            Puoi svuotare singoli archivi dalla tab <strong>⚙️ Impostazioni → Gestione Dati & Cloud</strong> oppure eliminare definitivamente l'account dalla pagina <strong>Profilo</strong>. In alternativa puoi scriverci dalla tab <strong>✉️ Assistenza</strong>.
+            Apri il <strong>☰ Menu → ⚙️ Impostazioni</strong> per gestire tema, icona Home, tutorial, sincronizzazione Cloud e pulizia dei singoli archivi.
           </div>
         </details>
       </div>
     </div>
   </div>
 
-  <!-- MODALE 3: APP & INSTALLAZIONE ICONA -->
-  <div class="modal-backdrop" id="modal-app" role="dialog" aria-modal="true" aria-labelledby="title-modal-app">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="title-modal-app">📲 App & Installazione Icona</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
-      </div>
-
-      <p class="modal-intro">
-        Puoi aggiungere <strong>CiavIA</strong> alla schermata Home di smartphone o PC per aprirla a schermo intero come una vera app, senza occupare spazio nello store.
-      </p>
-
-      <div class="btn-row" style="margin-top:0;">
-        <button class="btn-primary" id="btn-install-app" type="button">📲 Aggiungi icona ora</button>
-        <span id="pwa-installed-modal-badge" class="status-pill status-ok" style="display:none;">✅ App già installata su questo dispositivo</span>
-      </div>
-
-      <div class="install-steps-box">
-        <strong>📱 iPhone / iPad (Safari):</strong> tocca il tasto <strong>Condividi ⬆️</strong> in basso → scorri e tocca <em>Aggiungi alla schermata Home</em> → <em>Aggiungi</em>.<br /><br />
-        <strong>📱 Android (Chrome / Edge):</strong> tocca il menu <strong>⋮</strong> o <strong>⋯</strong> → scegli <em>Aggiungi a schermata Home</em> oppure <em>Installa app</em>.<br /><br />
-        <strong>💻 PC (Edge / Chrome):</strong> apri il menu <strong>⋯</strong> o <strong>⋮</strong> in alto a destra → <em>App</em> → <em>Installa CiavIA</em>.<br /><br />
-        <strong>🗑️ Come rimuoverla:</strong> tieni premuta l'icona sul telefono per eliminarla, oppure scegli <em>Disinstalla CiavIA</em> dal menu della finestra app su PC.
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 4: TUTORIAL & AVVISI -->
-  <div class="modal-backdrop" id="modal-tutorial" role="dialog" aria-modal="true" aria-labelledby="title-modal-tutorial">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="title-modal-tutorial">🎬 Tutorial & Avvisi</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
-      </div>
-
-      <p class="modal-intro">
-        Decidi quali avvisi o guide iniziali mostrare all'apertura delle pagine. Le preferenze valgono su questo dispositivo.
-      </p>
-
-      <div class="setting-list">
-        <div class="storage-item">
-          <label for="toggle-tutorial-startup" class="storage-info" style="cursor:pointer;">
-            <span class="storage-name">Tutorial all'avvio dei moduli</span>
-            <span class="storage-meta" id="stat-tutorial">Attivo</span>
-          </label>
-          <input type="checkbox" id="toggle-tutorial-startup" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">Avviso icona in Home</span>
-            <span class="storage-meta" id="stat-install-notice">Visibile se non installata</span>
-          </div>
-          <button class="btn-mini" id="btn-reset-install-notice" type="button">🔄 Riattiva</button>
-        </div>
-
-        <div class="storage-item" id="box-tester-setting" style="display:none;">
-          <label for="toggle-tester-notice" class="storage-info" style="cursor:pointer;">
-            <span class="storage-name">Avviso benvenuto Beta Tester</span>
-            <span class="storage-meta" id="stat-tester-notice">Attivo</span>
-          </label>
-          <input type="checkbox" id="toggle-tester-notice" style="width:19px; height:19px; accent-color:var(--primary); cursor:pointer;" />
-        </div>
-      </div>
-
-      <div class="btn-row" style="justify-content:space-between;">
-        <button class="btn-secondary" id="btn-reset-tutorials" type="button">🔄 Ripristina tutti i tutorial</button>
-        <button class="btn-primary" type="button" data-close-modal>Fatto</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 5: GESTIONE DATI & CLOUD -->
-  <div class="modal-backdrop" id="modal-dati" role="dialog" aria-modal="true" aria-labelledby="title-modal-dati">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="title-modal-dati">💾 Gestione Dati & Archivi Cloud</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕ Chiudi</button>
-      </div>
-
-      <p class="modal-intro">
-        La <strong>cache locale</strong> riguarda solo questo browser. Gli <strong>archivi personali</strong>, se sei connesso al tuo account, vengono svuotati anche dal <strong>Cloud</strong> (sempre a 0 token).
-      </p>
-
-      <div class="storage-divider">📱 Cache locale — Solo questo dispositivo</div>
-      <div class="setting-list">
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">💬 Chat IA Generica</span>
-            <span class="storage-meta" id="stat-ia">Vuota</span>
-          </div>
-          <button class="btn-mini" type="button" data-clear="ia">Pulisci</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">⚡ Cache Build & Bozza</span>
-            <span class="storage-meta" id="stat-cache-build">Vuota</span>
-          </div>
-          <button class="btn-mini" type="button" data-clear="cache_build">Pulisci</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">🎨 Tema Grafico</span>
-            <span class="storage-meta" id="stat-theme">Chiaro</span>
-          </div>
-          <button class="btn-mini" type="button" data-clear="theme">Ripristina</button>
-        </div>
-      </div>
-
-      <div class="btn-row" style="margin-top:0;">
-        <button class="btn-secondary" type="button" data-clear="all_cache">🧹 Pulisci tutta la cache locale</button>
-      </div>
-
-      <div class="storage-divider">☁️ Archivi personali — Dispositivo + Cloud</div>
-      <div class="setting-list">
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">🏍️ Garage & Libretto</span>
-            <span class="storage-meta" id="stat-garage">Nessun veicolo</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="garage">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">💻 Le Mie Build</span>
-            <span class="storage-meta" id="stat-builds">Nessuna build</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="builds">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">🎭 Eventi & Locali</span>
-            <span class="storage-meta" id="stat-events">Nessun evento</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="events">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">✈️ Viaggi & Trasporti</span>
-            <span class="storage-meta" id="stat-viaggi">Nessun viaggio</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="viaggi">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">🥗 Dieta & Menu</span>
-            <span class="storage-meta" id="stat-dieta">Nessun piano</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="dieta">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">✍️ Testi Salvati</span>
-            <span class="storage-meta" id="stat-scrittura">Nessun testo</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="scrittura">🗑️ Svuota</button>
-        </div>
-
-        <div class="storage-item">
-          <div class="storage-info">
-            <span class="storage-name">⚽ Preferiti Sport</span>
-            <span class="storage-meta" id="stat-sport">Nessun preferito</span>
-          </div>
-          <button class="btn-danger-mini" type="button" data-clear="sport">🗑️ Svuota</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <script src="quota.js"></script>
   <script>
     const THEME_KEY = "creabuild_theme_mode";
-    const PWA_KEY = "ciavia_pwa_installed_v1";
-    const INSTALL_NOTICE_HIDE_KEY = "ciavia_hide_install_notice_v1";
-    const TUTORIAL_PREFS_KEY = "ciavia_tutorial_prefs_v1";
-    const TESTER_NOTICE_HIDE_KEY = "ciavia_hide_tester_notice_v1";
     const ACTIVE_TICKET_KEY = "ciavia_active_ticket_v1";
 
     const datetimeEl = document.getElementById("live-datetime");
     const noticeBox = document.getElementById("notice-box");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
-    const themeTooltip = document.getElementById("tip-theme");
-    const netBadge = document.getElementById("net-status-badge");
-    const supporterBanner = document.getElementById("supporter-banner");
 
     function safeParse(key) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function updateDateTime() {
-      if (!datetimeEl) return;
-      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
+      } catch { return null; }
     }
 
     function showNotice(text, type = "") {
@@ -1387,62 +553,36 @@
     }
 
     function applyTheme(mode) {
-      const isDark = mode === "dark";
+      const isDark = mode !== "light";
       document.body.classList.toggle("dark-theme", isDark);
-      themeIcon.textContent = isDark ? "☀️" : "🌙";
-      if (themeTooltip) {
-        themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
-      }
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-      refreshStorageStats();
     }
 
-    // --- GESTIONE FINESTRE MODALI ---
     function openModalById(id) {
       const modal = document.getElementById(id);
       if (!modal) return;
-      if (id === "modal-dati") refreshStorageStats();
-      if (id === "modal-tutorial") {
-        syncTutorialToggleUI();
-        syncInstallNoticeUI();
-        syncTesterNoticeUI();
-      }
-      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       modal.classList.add("open");
     }
 
     function closeAllModals() {
       document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     }
 
     document.querySelectorAll("[data-open-modal]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-open-modal");
-        if (id) openModalById(id);
-      });
+      btn.addEventListener("click", () => openModalById(btn.getAttribute("data-open-modal")));
     });
-
-    document.querySelectorAll("[data-close-modal]").forEach(btn => {
-      btn.addEventListener("click", closeAllModals);
+    document.querySelectorAll("[data-close-modal]").forEach(btn => btn.addEventListener("click", closeAllModals));
+    document.querySelectorAll(".modal-backdrop").forEach(b => {
+      b.addEventListener("click", (e) => { if (e.target === b) closeAllModals(); });
     });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllModals(); });
 
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeAllModals();
-      });
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeAllModals();
-    });
-
-    // --- SWITCHER 3 TAB PRINCIPALI ---
+    // SWITCHER 2 TAB
     const tabs = [
       { btn: document.getElementById("tab-guida"), panel: document.getElementById("panel-guida") },
-      { btn: document.getElementById("tab-impostazioni"), panel: document.getElementById("panel-impostazioni") },
       { btn: document.getElementById("tab-assistenza"), panel: document.getElementById("panel-assistenza") }
     ];
 
@@ -1453,327 +593,17 @@
         t.btn.setAttribute("aria-selected", String(isActive));
         t.panel.classList.toggle("active", isActive);
       });
-      if (index === 1) refreshStorageStats();
     }
-
     tabs.forEach((t, i) => t.btn.addEventListener("click", () => activateTab(i)));
 
-    // --- TUTORIAL & AVVISI ---
-    const toggleTutorialEl = document.getElementById("toggle-tutorial-startup");
-    const statTutorialEl = document.getElementById("stat-tutorial");
-    const btnResetTutorials = document.getElementById("btn-reset-tutorials");
-    const statInstallNoticeEl = document.getElementById("stat-install-notice");
-    const btnResetInstallNotice = document.getElementById("btn-reset-install-notice");
-
-    function readTutorialPrefs() {
-      try {
-        const p = JSON.parse(localStorage.getItem(TUTORIAL_PREFS_KEY) || "null");
-        if (p && typeof p === "object") {
-          return {
-            enabled: p.enabled !== false,
-            dismissedPages: Array.isArray(p.dismissedPages) ? p.dismissedPages : []
-          };
-        }
-      } catch {}
-      return { enabled: true, dismissedPages: [] };
-    }
-
-    function syncTutorialToggleUI() {
-      if (!toggleTutorialEl) return;
-      const prefs = readTutorialPrefs();
-      toggleTutorialEl.checked = prefs.enabled;
-      if (statTutorialEl) {
-        statTutorialEl.textContent = prefs.enabled ? "Attivo" : "Disattivato";
-      }
-    }
-
-    function syncInstallNoticeUI() {
-      if (!statInstallNoticeEl) return;
-      const hidden = localStorage.getItem(INSTALL_NOTICE_HIDE_KEY) === "1";
-      statInstallNoticeEl.textContent = hidden ? "Nascosto su tua richiesta" : "Attivo (se app non installata)";
-    }
-
-    if (toggleTutorialEl) {
-      toggleTutorialEl.addEventListener("change", () => {
-        const enabled = toggleTutorialEl.checked;
-        if (window.CiavIATutorial) {
-          window.CiavIATutorial.setEnabled(enabled);
-        } else {
-          const prefs = readTutorialPrefs();
-          prefs.enabled = enabled;
-          if (enabled) prefs.dismissedPages = [];
-          localStorage.setItem(TUTORIAL_PREFS_KEY, JSON.stringify(prefs));
-        }
-        syncTutorialToggleUI();
-        showNotice(enabled ? "✅ Tutorial riattivato all'avvio." : "🔕 Tutorial disattivato all'avvio.", "ok");
-      });
-    }
-
-    if (btnResetInstallNotice) {
-      btnResetInstallNotice.addEventListener("click", () => {
-        try { localStorage.removeItem(INSTALL_NOTICE_HIDE_KEY); } catch {}
-        syncInstallNoticeUI();
-        showNotice("🔄 Avviso icona Home riattivato.", "ok");
-      });
-    }
-
-    if (btnResetTutorials) {
-      btnResetTutorials.addEventListener("click", () => {
-        if (window.CiavIATutorial) {
-          window.CiavIATutorial.resetAll();
-        } else {
-          localStorage.setItem(TUTORIAL_PREFS_KEY, JSON.stringify({ enabled: true, dismissedPages: [] }));
-        }
-        syncTutorialToggleUI();
-        showNotice("🔄 Tutti i tutorial sono stati ripristinati.", "ok");
-      });
-    }
-
-    syncTutorialToggleUI();
-    syncInstallNoticeUI();
-
-    // --- BETA TESTER (SOLO SE is_tester === true) ---
-    const boxTesterSetting = document.getElementById("box-tester-setting");
+    // TESTER LINK
     const tabLinkTester = document.getElementById("tab-link-tester");
-    const toggleTesterNoticeEl = document.getElementById("toggle-tester-notice");
-    const statTesterNoticeEl = document.getElementById("stat-tester-notice");
-
-    function applyTesterVisibility(isTester) {
-      if (boxTesterSetting) boxTesterSetting.style.display = isTester ? "" : "none";
-      if (tabLinkTester) tabLinkTester.style.display = isTester ? "" : "none";
-      if (isTester) syncTesterNoticeUI();
+    const cachedUser = safeParse("creabuild_user_v1");
+    if (cachedUser && cachedUser.is_tester === true && tabLinkTester) {
+      tabLinkTester.style.display = "";
     }
 
-    function syncTesterNoticeUI() {
-      if (!toggleTesterNoticeEl) return;
-      const isVisible = localStorage.getItem(TESTER_NOTICE_HIDE_KEY) !== "1";
-      toggleTesterNoticeEl.checked = isVisible;
-      if (statTesterNoticeEl) {
-        statTesterNoticeEl.textContent = isVisible ? "Attivo" : "Disattivato";
-      }
-    }
-
-    if (toggleTesterNoticeEl) {
-      toggleTesterNoticeEl.addEventListener("change", () => {
-        const showOnStart = toggleTesterNoticeEl.checked;
-        try {
-          if (showOnStart) localStorage.removeItem(TESTER_NOTICE_HIDE_KEY);
-          else localStorage.setItem(TESTER_NOTICE_HIDE_KEY, "1");
-        } catch {}
-        syncTesterNoticeUI();
-        showNotice(showOnStart ? "✅ Avviso Beta Tester riattivato." : "🔕 Avviso Beta Tester disattivato.", "ok");
-      });
-    }
-
-    async function initTesterState() {
-      const cachedUser = safeParse("creabuild_user_v1");
-      if (cachedUser && cachedUser.is_tester === true) {
-        applyTesterVisibility(true);
-      }
-      try {
-        const apiBase = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
-        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
-          ? window.CreaBuildQuota.getAuthHeaders()
-          : { "Content-Type": "application/json" };
-        const res = await fetch(`${apiBase}/quota`, { headers });
-        const data = await res.json().catch(() => ({}));
-        applyTesterVisibility(data?.user?.is_tester === true);
-      } catch {}
-    }
-
-    // --- STATO RETE ---
-    function updateNetworkStatus() {
-      if (navigator.onLine) {
-        netBadge.className = "status-pill status-ok";
-        netBadge.textContent = "● Online";
-      } else {
-        netBadge.className = "status-pill status-warn";
-        netBadge.textContent = "● Offline";
-      }
-    }
-
-    // --- PWA INSTALL ---
-    let deferredPrompt = null;
-    const pwaInstalledBadge = document.getElementById("pwa-installed-badge");
-    const pwaInstalledModalBadge = document.getElementById("pwa-installed-modal-badge");
-    const btnInstallApp = document.getElementById("btn-install-app");
-
-    function setInstalledState(installed) {
-      if (pwaInstalledBadge) pwaInstalledBadge.style.display = installed ? "inline-flex" : "none";
-      if (pwaInstalledModalBadge) pwaInstalledModalBadge.style.display = installed ? "inline-flex" : "none";
-      if (btnInstallApp) btnInstallApp.style.display = installed ? "none" : "inline-flex";
-      if (installed) localStorage.setItem(PWA_KEY, "1");
-      else localStorage.removeItem(PWA_KEY);
-    }
-
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isStandalone || localStorage.getItem(PWA_KEY) === "1") {
-      setInstalledState(true);
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      setInstalledState(false);
-    });
-
-    window.addEventListener("appinstalled", () => {
-      setInstalledState(true);
-      showNotice("✅ CiavIA è stata aggiunta alla schermata Home!", "ok");
-    });
-
-    if (btnInstallApp) {
-      btnInstallApp.addEventListener("click", async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const choice = await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          if (choice && choice.outcome === "accepted") setInstalledState(true);
-          return;
-        }
-        showNotice("ℹ️ Segui i 3 passaggi qui sotto per il tuo dispositivo (Safari su iPhone, Chrome/Edge su Android o PC).", "ok");
-      });
-    }
-
-    // --- STATISTICHE & PULIZIA DATI ---
-    function refreshStorageStats() {
-      const chat = safeParse("ciavia_ia_chat_v1");
-      const quick = safeParse("ciavia_ia_quick_v1");
-      const chatMsgs = Array.isArray(chat) ? chat.length : 0;
-      const statIa = document.getElementById("stat-ia");
-      if (statIa) {
-        statIa.textContent = chatMsgs > 0
-          ? (Math.ceil(chatMsgs / 2) + " scambi salvati")
-          : (quick && quick.answer ? "1 risposta rapida" : "Vuota");
-      }
-
-      const scr = safeParse("ciavia_scrittura_history_v1");
-      const scrCount = Array.isArray(scr) ? scr.length : 0;
-      const statScr = document.getElementById("stat-scrittura");
-      if (statScr) statScr.textContent = scrCount > 0 ? (scrCount === 1 ? "1 testo salvato" : scrCount + " testi salvati") : "Nessun testo";
-
-      const hasCache = Boolean(
-        localStorage.getItem("ciavia_build_guided_cache_v1") ||
-        localStorage.getItem("ciavia_build_upgrade_cache_v1") ||
-        localStorage.getItem("creabuild_wizard_saved_v2")
-      );
-      const statCache = document.getElementById("stat-cache-build");
-      if (statCache) statCache.textContent = hasCache ? "Dati presenti" : "Vuota";
-
-      const statTheme = document.getElementById("stat-theme");
-      if (statTheme) statTheme.textContent = document.body.classList.contains("dark-theme") ? "Scuro" : "Chiaro";
-
-      const garage = safeParse("ciavia_garage_v1");
-      const vehs = garage && Array.isArray(garage.vehicles) ? garage.vehicles.length : 0;
-      const statGarage = document.getElementById("stat-garage");
-      if (statGarage) statGarage.textContent = vehs > 0 ? (vehs === 1 ? "1 veicolo salvato" : vehs + " veicoli salvati") : "Nessun veicolo";
-
-      const builds = safeParse("ciavia_saved_builds_v1");
-      const bCount = builds && Array.isArray(builds.builds) ? builds.builds.length : 0;
-      const statBuilds = document.getElementById("stat-builds");
-      if (statBuilds) statBuilds.textContent = bCount > 0 ? (bCount === 1 ? "1 build salvata" : bCount + " build salvate") : "Nessuna build";
-
-      const events = safeParse("ciavia_saved_events_v1");
-      const eCount = Array.isArray(events) ? events.length : 0;
-      const statEvents = document.getElementById("stat-events");
-      if (statEvents) statEvents.textContent = eCount > 0 ? (eCount === 1 ? "1 evento salvato" : eCount + " eventi salvati") : "Nessun evento";
-
-      const viaggi = safeParse("ciavia_viaggi_saved_v1");
-      const vCount = Array.isArray(viaggi) ? viaggi.length : 0;
-      const statViaggi = document.getElementById("stat-viaggi");
-      if (statViaggi) statViaggi.textContent = vCount > 0 ? (vCount === 1 ? "1 viaggio salvato" : vCount + " viaggi salvati") : "Nessun viaggio";
-
-      const dietaProfile = safeParse("ciavia_dieta_profile_v1");
-      const hasPlan = Boolean(localStorage.getItem("ciavia_dieta_plan_v1"));
-      const hasMenu = Boolean(localStorage.getItem("ciavia_dieta_menu_v1"));
-      const statDieta = document.getElementById("stat-dieta");
-      if (statDieta) {
-        if (hasMenu) statDieta.textContent = "Profilo + Menu 7 giorni";
-        else if (hasPlan) statDieta.textContent = "Profilo + Strategia";
-        else if (dietaProfile) statDieta.textContent = "Solo profilo salvato";
-        else statDieta.textContent = "Nessun piano";
-      }
-
-      const sport = safeParse("ciavia_sport_prefs_v1");
-      const sportCount = sport
-        ? ((Array.isArray(sport.campionati) ? sport.campionati.length : 0) + (Array.isArray(sport.squadre) ? sport.squadre.length : 0))
-        : 0;
-      const statSport = document.getElementById("stat-sport");
-      if (statSport) {
-        statSport.textContent = sportCount > 0
-          ? (sportCount === 1 ? "1 preferito salvato" : sportCount + " preferiti salvati")
-          : "Nessun preferito";
-      }
-    }
-
-    document.querySelectorAll("[data-clear]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-clear");
-        const isLogged = Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-        const cloudWarn = isLogged
-          ? "\n\n⚠️ Sei connesso al tuo account: l'eliminazione verrà applicata anche sul Cloud."
-          : "";
-
-        if (target === "ia") {
-          localStorage.removeItem("ciavia_ia_chat_v1");
-          localStorage.removeItem("ciavia_ia_quick_v1");
-          showNotice("✅ Cronologia IA Generica pulita su questo dispositivo.", "ok");
-        } else if (target === "scrittura") {
-          if (!window.confirm("Eliminare tutti i Testi salvati?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_scrittura_history_v1");
-          showNotice("🗑️ Testi salvati svuotati.", "warn");
-        } else if (target === "cache_build") {
-          localStorage.removeItem("ciavia_build_guided_cache_v1");
-          localStorage.removeItem("ciavia_build_upgrade_cache_v1");
-          localStorage.removeItem("creabuild_wizard_saved_v2");
-          showNotice("✅ Cache e bozza Build PC pulite su questo dispositivo.", "ok");
-        } else if (target === "theme") {
-          applyTheme("light");
-          showNotice("✅ Tema chiaro ripristinato.", "ok");
-          return;
-        } else if (target === "all_cache") {
-          if (!window.confirm("Pulire tutta la cache locale (Chat IA e Bozze Build)? Gli archivi personali e il Cloud non verranno toccati.")) return;
-          localStorage.removeItem("ciavia_ia_chat_v1");
-          localStorage.removeItem("ciavia_ia_quick_v1");
-          localStorage.removeItem("ciavia_build_guided_cache_v1");
-          localStorage.removeItem("ciavia_build_upgrade_cache_v1");
-          localStorage.removeItem("creabuild_wizard_saved_v2");
-          showNotice("🧹 Cache locale pulita.", "ok");
-        } else if (target === "garage") {
-          if (!window.confirm("Eliminare Garage, Libretto & Scadenze e lista Ricambi?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_garage_v1");
-          localStorage.removeItem("ciavia_ricambi_manual_v1");
-          showNotice("🗑️ Garage e Libretto svuotati.", "warn");
-        } else if (target === "builds") {
-          if (!window.confirm("Eliminare tutte le configurazioni in Le Mie Build?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_saved_builds_v1");
-          showNotice("🗑️ Le Mie Build svuotate.", "warn");
-        } else if (target === "events") {
-          if (!window.confirm("Eliminare tutti gli Eventi e Locali salvati?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_saved_events_v1");
-          showNotice("🗑️ Eventi & Locali svuotati.", "warn");
-        } else if (target === "viaggi") {
-          if (!window.confirm("Eliminare tutti i Viaggi salvati?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_viaggi_saved_v1");
-          showNotice("🗑️ Viaggi & Trasporti svuotati.", "warn");
-        } else if (target === "dieta") {
-          if (!window.confirm("Eliminare profilo dieta, strategia e menu salvato?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_dieta_profile_v1");
-          localStorage.removeItem("ciavia_dieta_plan_v1");
-          localStorage.removeItem("ciavia_dieta_menu_v1");
-          showNotice("🗑️ Dieta & Menu svuotati.", "warn");
-        } else if (target === "sport") {
-          if (!window.confirm("Eliminare tutti i preferiti Sport?" + cloudWarn)) return;
-          localStorage.removeItem("ciavia_sport_prefs_v1");
-          showNotice("🗑️ Preferiti Sport svuotati.", "warn");
-        }
-        refreshStorageStats();
-      });
-    });
-
-    window.addEventListener("ciavia:cloud-synced", refreshStorageStats);
-
-    // --- PRECOMPILAZIONE & INVIO SEGNALAZIONE ---
+    // PRECOMPILAZIONE & PARAMETRI URL
     function prefillUserSupport() {
       const user = safeParse("creabuild_user_v1");
       if (!user) return;
@@ -1787,25 +617,39 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("tab") === "assistenza") {
-      activateTab(2);
+      activateTab(1);
       const subjEl = document.getElementById("support-subject");
       const obj = urlParams.get("oggetto");
       if (subjEl && !subjEl.value) {
         if (obj === "supporter") subjEl.value = "Attivazione piano Supporter";
         else if (obj === "password") subjEl.value = "Ripristino password";
       }
-    } else if (urlParams.get("tab") === "impostazioni") {
-      activateTab(1);
     }
 
-    function syncSupporterBanner() {
-      if (!supporterBanner) return;
-      try {
-        const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : null;
-        if (status && status.role === "supporter") {
-          supporterBanner.style.display = "none";
-        }
-      } catch {}
+    // TICKET & SEGNALAZIONI
+    const activeTicketBanner = document.getElementById("active-ticket-banner");
+    const activeTicketSubject = document.getElementById("active-ticket-subject");
+    const btnResolveTicket = document.getElementById("btn-resolve-ticket");
+
+    function renderActiveTicketBanner() {
+      const ticket = safeParse(ACTIVE_TICKET_KEY);
+      if (!activeTicketBanner) return;
+      if (!ticket || ticket.stato === "chiusa") {
+        activeTicketBanner.classList.remove("visible");
+        return;
+      }
+      const idLabel = ticket.id ? ` (#${ticket.id})` : "";
+      activeTicketSubject.textContent = (ticket.oggetto || "Segnalazione") + idLabel;
+      if (btnResolveTicket) {
+        btnResolveTicket.disabled = false;
+        btnResolveTicket.textContent = "✅ Risolto";
+      }
+      activeTicketBanner.classList.add("visible");
+    }
+
+    function saveActiveTicket(ticket) {
+      try { localStorage.setItem(ACTIVE_TICKET_KEY, JSON.stringify(ticket)); } catch {}
+      renderActiveTicketBanner();
     }
 
     const supportForm = document.getElementById("support-form");
@@ -1830,7 +674,7 @@
       };
 
       btnSendSupport.disabled = true;
-      btnSendSupport.textContent = "⏳ Invio in corso...";
+      btnSendSupport.textContent = "⏳ Invio...";
       try {
         const res = await fetch(window.CreaBuildQuota.API_BASE + "/support", {
           method: "POST",
@@ -1839,7 +683,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          showNotice(data.errore || "Errore durante l'invio della segnalazione.", "error");
+          showNotice(data.errore || "Errore durante l'invio.", "error");
         } else {
           saveActiveTicket({
             id: data.ticket?.id ?? null,
@@ -1847,7 +691,7 @@
             oggetto: payload.oggetto,
             stato: data.ticket?.stato || "aperta"
           });
-          showNotice(data.messaggio || "✅ Segnalazione inviata con successo!", "ok");
+          showNotice(data.messaggio || "✅ Segnalazione inviata!", "ok");
           supportForm.reset();
           prefillUserSupport();
         }
@@ -1859,107 +703,57 @@
       }
     });
 
-    const activeTicketBanner = document.getElementById("active-ticket-banner");
-    const activeTicketBadge = document.getElementById("active-ticket-badge");
-    const activeTicketSubject = document.getElementById("active-ticket-subject");
-    const activeTicketSub = document.getElementById("active-ticket-sub");
-    const btnResolveTicket = document.getElementById("btn-resolve-ticket");
-
-    function readActiveTicket() {
-      return safeParse(ACTIVE_TICKET_KEY);
-    }
-
-    function renderActiveTicketBanner() {
-      const ticket = readActiveTicket();
-      if (!activeTicketBanner) return;
-
-      if (!ticket || ticket.stato === "chiusa") {
-        activeTicketBanner.classList.remove("visible");
+    btnResolveTicket?.addEventListener("click", async () => {
+      const ticket = safeParse(ACTIVE_TICKET_KEY);
+      if (!ticket || ticket.stato === "chiusa") return;
+      if (!window.confirm("Confermi di voler chiudere questa segnalazione come risolta?")) return;
+      if (!navigator.onLine) {
+        showNotice("Connessione assente.", "warn");
         return;
       }
 
-      const idLabel = ticket.id ? ` (#${ticket.id})` : "";
-      activeTicketBadge.className = "status-pill status-ok";
-      activeTicketBadge.textContent = "● Segnalazione aperta";
-      activeTicketSubject.textContent = (ticket.oggetto || "Segnalazione") + idLabel;
-      activeTicketSub.textContent = "In attesa di risposta o verifica. Se hai già risolto il problema, chiudila qui.";
-      if (btnResolveTicket) {
+      btnResolveTicket.disabled = true;
+      btnResolveTicket.textContent = "⏳...";
+      try {
+        if (ticket.id && window.CreaBuildQuota?.API_BASE) {
+          const res = await fetch(window.CreaBuildQuota.API_BASE + "/support/resolve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ticketId: ticket.id, email: ticket.email })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showNotice(data.errore || "Impossibile chiudere la segnalazione.", "error");
+            btnResolveTicket.disabled = false;
+            btnResolveTicket.textContent = "✅ Risolto";
+            return;
+          }
+        }
+        try { localStorage.removeItem(ACTIVE_TICKET_KEY); } catch {}
+        renderActiveTicketBanner();
+        showNotice("✅ Segnalazione chiusa.", "ok");
+      } catch {
+        showNotice("Errore di rete.", "error");
         btnResolveTicket.disabled = false;
         btnResolveTicket.textContent = "✅ Risolto";
       }
-      activeTicketBanner.classList.add("visible");
-    }
+    });
 
-    function saveActiveTicket(ticket) {
-      try { localStorage.setItem(ACTIVE_TICKET_KEY, JSON.stringify(ticket)); } catch {}
-      renderActiveTicketBanner();
-    }
-
-    if (btnResolveTicket) {
-      btnResolveTicket.addEventListener("click", async () => {
-        const ticket = readActiveTicket();
-        if (!ticket || ticket.stato === "chiusa") return;
-
-        if (!window.confirm("Confermi di aver risolto il problema e di voler chiudere questa segnalazione?")) return;
-
-        if (!navigator.onLine) {
-          showNotice("Connessione assente: collegati a Internet per chiudere la segnalazione.", "warn");
-          return;
-        }
-        if (!window.CreaBuildQuota || !window.CreaBuildQuota.API_BASE) {
-          showNotice("Servizio temporaneamente non raggiungibile.", "error");
-          return;
-        }
-
-        btnResolveTicket.disabled = true;
-        btnResolveTicket.textContent = "⏳ Chiusura...";
-
-        try {
-          if (ticket.id) {
-            const res = await fetch(window.CreaBuildQuota.API_BASE + "/support/resolve", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ticketId: ticket.id, email: ticket.email })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-              showNotice(data.errore || "Impossibile chiudere la segnalazione.", "error");
-              btnResolveTicket.disabled = false;
-              btnResolveTicket.textContent = "✅ Risolto";
-              return;
-            }
-          }
-
-          try { localStorage.removeItem(ACTIVE_TICKET_KEY); } catch {}
-          renderActiveTicketBanner();
-          showNotice("✅ Segnalazione chiusa come risolta.", "ok");
-        } catch {
-          showNotice("Errore di rete durante la chiusura della segnalazione.", "error");
-          btnResolveTicket.disabled = false;
-          btnResolveTicket.textContent = "✅ Risolto";
-        }
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
       });
     }
 
-    themeBtn.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-    });
-
-    window.addEventListener("online", updateNetworkStatus);
-    window.addEventListener("offline", updateNetworkStatus);
-
-    updateNetworkStatus();
+    themeBtn?.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
     updateDateTime();
     setInterval(updateDateTime, 30000);
-    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
     prefillUserSupport();
-    refreshStorageStats();
-    window.addEventListener("load", syncSupporterBanner);
-    window.addEventListener("load", initTesterState);
-
     renderActiveTicketBanner();
   </script>
-  <script src="quota.js"></script>
   <script src="tutorial.js"></script>
 </body>
 </html>
