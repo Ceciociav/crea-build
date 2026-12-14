@@ -264,7 +264,7 @@
       .kpi .val { font-size: 15px; }
       .kpi .sub { font-size: 9.5px; }
     }
-    /* CARTELLE ARCHIVIO REPORT TESTER */
+    /* CARTELLE RICHIUDIBILI */
     .folder-box {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -743,7 +743,7 @@
     <!-- GRIGLIA TELEMETRIE 3x3 COMPATTA -->
     <section class="kpi-grid" id="kpiGrid"></section>
 
-    <!-- NAVIGAZIONE A 8 TAB -->
+    <!-- NAVIGAZIONE A TAB -->
     <nav class="tabs-bar" id="tabsBar">
       <button type="button" class="tab-btn active" data-tab="tabModuli">🧩 Moduli & Visibilità</button>
       <button type="button" class="tab-btn" data-tab="tabBanner">📢 Banner App</button>
@@ -766,6 +766,24 @@
         <div id="modulesSaveMsg" class="meta-txt"></div>
       </div>
       <div id="modulesGrid" class="modules-grid"></div>
+
+      <!-- BLOCCO RICHIUDIBILE 1: SOTTO-SEZIONI OGNI GIORNO -->
+      <details class="folder-box" id="folderSubOgniGiorno">
+        <summary class="folder-summary">
+          <span>🧭 Sotto-sezioni Ogni Giorno (Eventi, Sport, Dieta, Ricambi)</span>
+          <span class="pill">4 SEZIONI</span>
+        </summary>
+        <div id="subOgniGiornoGrid" class="folder-body"></div>
+      </details>
+
+      <!-- BLOCCO RICHIUDIBILE 2: PREDISPOSTO PER ALTRE SOTTO-SEZIONI FUTURE -->
+      <details class="folder-box" id="folderSubFuture">
+        <summary class="folder-summary">
+          <span>🧩 Altre Sotto-sezioni (Predisposto per espansioni future)</span>
+          <span class="pill warn">PREDISPOSTO</span>
+        </summary>
+        <div id="subFutureGrid" class="folder-body"></div>
+      </details>
     </section>
 
     <!-- TAB 2: BANNER GLOBALE -->
@@ -1216,6 +1234,24 @@
       { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Eventi, Sport, Dieta e Ricambi" }
     ];
 
+    // Sotto-sezioni di "Ogni Giorno" (ereditano lo stato di ogni_giorno se non impostate a parte)
+    const SUBMODULES_OGNI_GIORNO = [
+      { id: "eventi", parentId: "ogni_giorno", icon: "🎭", name: "Eventi & Locali", desc: "Sotto-sezione di Ogni Giorno" },
+      { id: "sport", parentId: "ogni_giorno", icon: "⚽", name: "Sport & Guida TV", desc: "Sotto-sezione di Ogni Giorno" },
+      { id: "dieta", parentId: "ogni_giorno", icon: "🥗", name: "Alimentazione & Dieta", desc: "Sotto-sezione di Ogni Giorno" },
+      { id: "ricambi", parentId: "ogni_giorno", icon: "🏍️", name: "Ricambi Auto & Moto", desc: "Sotto-sezione di Ogni Giorno" }
+    ];
+
+    // Blocco predisposto per aggiungere altre sotto-sezioni future in un punto unico
+    const SUBMODULES_FUTURE = [
+      { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Predisposto • Sotto-sezione PC & Giochi" },
+      { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Predisposto • Sotto-sezione PC & Giochi" },
+      { id: "ia", parentId: "testi", icon: "💬", name: "Chat & Domande", desc: "Predisposto • Sotto-sezione Testi" },
+      { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Predisposto • Sotto-sezione Testi" }
+    ];
+
+    const ALL_SELECTABLE_MODULES = [...SUITE_MODULES, ...SUBMODULES_OGNI_GIORNO, ...SUBMODULES_FUTURE];
+
     const UI_PRESETS = {
       notte_blu: {
         defaultTheme: "dark",
@@ -1591,8 +1627,8 @@
       const openTickets = segnalazioni.filter(s => s.stato !== "chiusa").length;
       const openTester = feedback.filter(f => f.stato !== "chiusa").length;
       const pendingSup = supReqs.filter(r => r.stato === "in_attesa").length;
-      const activeMods = Object.values(mods).filter(v => v === "attivo").length;
-      const previewMods = Object.values(mods).filter(v => v === "anteprima").length;
+      const activeMods = SUITE_MODULES.filter(m => mods[m.id] === "attivo").length;
+      const previewMods = SUITE_MODULES.filter(m => (mods[m.id] || "anteprima") === "anteprima").length;
 
       $("kpiGrid").innerHTML = `
         <div class="kpi">
@@ -1652,17 +1688,23 @@
       setTabBadge("tabBadgeTester", openTester);
     }
 
-    // TAB 1: MODULI & VISIBILITÀ
-    function renderModulesTab() {
+    // TAB 1: MODULI & VISIBILITÀ + SOTTO-SEZIONI RICHIUDIBILI
+    function resolveModuleState(modItem) {
       const mods = state.app_modules || {};
+      if (mods[modItem.id]) return mods[modItem.id];
+      if (modItem.parentId && mods[modItem.parentId]) return mods[modItem.parentId];
+      return "anteprima";
+    }
+
+    function buildModuleCardsHtml(items) {
       const stateBadge = {
         attivo: { label: "ATTIVO", cls: "ok" },
         anteprima: { label: "ANTEPRIMA", cls: "warn" },
         nascosto: { label: "NASCOSTO", cls: "err" }
       };
 
-      $("modulesGrid").innerHTML = SUITE_MODULES.map(m => {
-        const cur = mods[m.id] || "anteprima";
+      return `<div class="modules-grid">` + items.map(m => {
+        const cur = resolveModuleState(m);
         const b = stateBadge[cur] || stateBadge.anteprima;
         return `
           <div class="mod-card">
@@ -1680,9 +1722,12 @@
             </div>
           </div>
         `;
-      }).join("");
+      }).join("") + `</div>`;
+    }
 
-      $("modulesGrid").querySelectorAll("[data-set-mod]").forEach(btn => {
+    function bindModuleButtons(containerEl) {
+      if (!containerEl) return;
+      containerEl.querySelectorAll("[data-set-mod]").forEach(btn => {
         btn.onclick = async () => {
           const modId = btn.dataset.setMod;
           const nextState = btn.dataset.modState;
@@ -1702,6 +1747,48 @@
           }
         };
       });
+    }
+
+    function renderModulesTab() {
+      $("modulesGrid").innerHTML = SUITE_MODULES.map(m => {
+        const cur = resolveModuleState(m);
+        const stateBadge = {
+          attivo: { label: "ATTIVO", cls: "ok" },
+          anteprima: { label: "ANTEPRIMA", cls: "warn" },
+          nascosto: { label: "NASCOSTO", cls: "err" }
+        };
+        const b = stateBadge[cur] || stateBadge.anteprima;
+        return `
+          <div class="mod-card">
+            <div class="mod-card-top">
+              <div>
+                <div class="mod-card-title">${m.icon} ${escapeText(m.name)}</div>
+                <div class="mod-card-sub">${escapeText(m.desc)}</div>
+              </div>
+              <span class="pill ${b.cls}">${b.label}</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="${cur === "attivo" ? "primary active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="attivo" ${!state.canWrite ? "disabled" : ""}>✅ Attivo</button>
+              <button type="button" class="${cur === "anteprima" ? "warn-btn active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="anteprima" ${!state.canWrite ? "disabled" : ""}>👁️ Anteprima</button>
+              <button type="button" class="${cur === "nascosto" ? "danger active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="nascosto" ${!state.canWrite ? "disabled" : ""}>🙈 Nascosto</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if ($("subOgniGiornoGrid")) {
+        $("subOgniGiornoGrid").innerHTML = buildModuleCardsHtml(SUBMODULES_OGNI_GIORNO);
+      }
+
+      if ($("subFutureGrid")) {
+        $("subFutureGrid").innerHTML =
+          buildModuleCardsHtml(SUBMODULES_FUTURE) +
+          `<div class="meta-txt">Struttura pronta: per aggiungere altre sotto-sezioni in futuro basta aggiungerle in <code>SUBMODULES_FUTURE</code>.</div>`;
+      }
+
+      bindModuleButtons($("modulesGrid"));
+      bindModuleButtons($("subOgniGiornoGrid"));
+      bindModuleButtons($("subFutureGrid"));
     }
 
     // TAB 2: BANNER GLOBALE
@@ -2187,7 +2274,7 @@
         : `👁️ Anteprime per ${targets.length} utenti selezionati`;
       $("upTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
 
-      $("upChecks").innerHTML = SUITE_MODULES.map(m => `
+      $("upChecks").innerHTML = ALL_SELECTABLE_MODULES.map(m => `
         <label class="check-item">
           <input type="checkbox" data-up-prev="${m.id}" ${prevMods.includes(m.id) ? "checked" : ""} />
           <span>${m.icon} ${escapeText(m.name)}</span>
