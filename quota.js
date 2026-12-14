@@ -11,9 +11,84 @@
     quota: "creabuild_quota_cache_v1",
     lastActive: "ciavia_last_active_v1",
     theme: "creabuild_theme_mode",
+    userThemeOverride: "ciavia_user_theme_override_v1",
     appConfig: "ciavia_app_config_cache_v1",
     bannerAck: "ciavia_global_banner_ack_v1",
     previewModules: "ciavia_preview_modules_v1"
+  };
+
+  // Preset sicuri lato utente: alterano solo palette cromatica, senza toccare layout o dimensioni
+  const USER_SAFE_THEMES = {
+    default: {
+      id: "default",
+      label: "Predefinito (Admin)",
+      icon: "🎛️",
+      override: null
+    },
+    notte_blu: {
+      id: "notte_blu",
+      label: "Notte Blu",
+      icon: "🌌",
+      override: {
+        mode: "dark",
+        accentColor: "#3b82f6",
+        navAccentColor: "#3b82f6",
+        bannerGradStart: "#1e3a8a",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#3b82f6",
+        bgColorDark: "#0f172a",
+        bgGradEndDark: "#090e1a",
+        cardBgDark: "#1e293b",
+        cardBorderColor: "#334155"
+      }
+    },
+    smeraldo: {
+      id: "smeraldo",
+      label: "Smeraldo",
+      icon: "🌿",
+      override: {
+        mode: "dark",
+        accentColor: "#10b981",
+        navAccentColor: "#10b981",
+        bannerGradStart: "#064e3b",
+        bannerGradEnd: "#090d16",
+        bannerBorderColor: "#10b981",
+        bgColorDark: "#071312",
+        bgGradEndDark: "#040a0a",
+        cardBgDark: "#102422",
+        cardBorderColor: "#1e4640"
+      }
+    },
+    ambra: {
+      id: "ambra",
+      label: "Ambra Notte",
+      icon: "🔥",
+      override: {
+        mode: "dark",
+        accentColor: "#f59e0b",
+        navAccentColor: "#f59e0b",
+        bannerGradStart: "#78350f",
+        bannerGradEnd: "#111318",
+        bannerBorderColor: "#f59e0b",
+        bgColorDark: "#120f0a",
+        bgGradEndDark: "#090806",
+        cardBgDark: "#241d12",
+        cardBorderColor: "#4a381d"
+      }
+    },
+    chiaro_pulito: {
+      id: "chiaro_pulito",
+      label: "Chiaro Pulito",
+      icon: "☀️",
+      override: {
+        mode: "light",
+        accentColor: "#2563eb",
+        navAccentColor: "#2563eb",
+        bannerGradStart: "#1e3a8a",
+        bannerGradEnd: "#1e293b",
+        bannerBorderColor: "#3b82f6"
+      }
+    }
   };
 
   const DEFAULT_APP_CONFIG = {
@@ -116,6 +191,42 @@
   let currentAppConfig = loadCachedAppConfig();
   let serverConfigSynced = false;
   let serverQuotaSynced = false;
+
+  function getUserThemePresetId() {
+    try {
+      const id = String(localStorage.getItem(KEYS.userThemeOverride) || "default").trim();
+      return USER_SAFE_THEMES[id] ? id : "default";
+    } catch {
+      return "default";
+    }
+  }
+
+  function setUserThemePreset(presetId) {
+    const cleanId = USER_SAFE_THEMES[presetId] ? presetId : "default";
+    try {
+      if (cleanId === "default") {
+        localStorage.removeItem(KEYS.userThemeOverride);
+        const adminDefaultMode = (currentAppConfig.ui_theme && currentAppConfig.ui_theme.defaultTheme === "light") ? "light" : "dark";
+        localStorage.setItem(KEYS.theme, adminDefaultMode);
+      } else {
+        localStorage.setItem(KEYS.userThemeOverride, cleanId);
+        const preset = USER_SAFE_THEMES[cleanId];
+        if (preset && preset.override && preset.override.mode) {
+          localStorage.setItem(KEYS.theme, preset.override.mode);
+        }
+      }
+    } catch {}
+    applyUiTheme();
+    window.dispatchEvent(new CustomEvent("ciavia:user-theme-changed", { detail: { presetId: cleanId } }));
+    return cleanId;
+  }
+
+  window.CiavIATheme = {
+    getPresets: () => Object.values(USER_SAFE_THEMES).map(p => ({ id: p.id, label: p.label, icon: p.icon })),
+    getCurrentPresetId: getUserThemePresetId,
+    setPreset: setUserThemePreset,
+    resetToDefault: () => setUserThemePreset("default")
+  };
 
   function getGuestId() {
     let id = localStorage.getItem(KEYS.guestId);
@@ -277,7 +388,13 @@
   }
 
   function applyUiTheme() {
-    const u = currentAppConfig.ui_theme || DEFAULT_APP_CONFIG.ui_theme;
+    const adminBase = currentAppConfig.ui_theme || DEFAULT_APP_CONFIG.ui_theme;
+    const presetId = getUserThemePresetId();
+    const userOverride = (presetId !== "default" && USER_SAFE_THEMES[presetId]?.override)
+      ? USER_SAFE_THEMES[presetId].override
+      : {};
+    const u = { ...adminBase, ...userOverride };
+
     const root = document.documentElement;
     const brandName = (u.brandName || "Ciav").trim();
 
@@ -386,6 +503,9 @@
     suiteStyle.textContent = `
       body {
         font-family: ${fontStack} !important;
+      }
+      body:not(.dark-theme) {
+        --primary: ${accent};
       }
       body.dark-theme {
         --primary: ${accent};
@@ -1420,7 +1540,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_concorsi_saved_v1",
     "ciavia_concorsi_progress_v1",
     "ciavia_giochi_wishlist_v1",
-    "ciavia_giochi_searches_v1"
+    "ciavia_giochi_searches_v1",
+    "ciavia_home_layout_v2",
+    "ciavia_user_theme_override_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
@@ -1447,6 +1569,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
     } finally {
       isApplyingRemote = false;
+    }
+    if (window.CiavIATheme && typeof window.CiavIATheme.resetToDefault === "function") {
+      try { window.CiavIATheme.resetToDefault(); } catch {}
     }
     if (typeof window.updateLocalBadges === "function") {
       try { window.updateLocalBadges(); } catch {}
@@ -1633,6 +1758,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         }
         cloudReady = true;
         setCloudState("synced");
+        if (window.CiavIATheme && typeof window.CiavIATheme.getCurrentPresetId === "function") {
+          try { window.CiavIATheme.setPreset(window.CiavIATheme.getCurrentPresetId()); } catch {}
+        }
         if (typeof window.updateLocalBadges === "function") {
           try { window.updateLocalBadges(); } catch {}
         }
@@ -1754,6 +1882,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   Storage.prototype.setItem = function (key, value) {
     if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
       if (!getAuthToken()) {
+        // Consenti sempre la personalizzazione locale della Home e del Tema anche agli ospiti
+        if (key === "ciavia_home_layout_v2" || key === "ciavia_user_theme_override_v1") {
+          origSetItem.call(this, key, value);
+          return;
+        }
         const v = String(value || "").trim();
         const prev = localStorage.getItem(key) || "";
         if (!v || v === "[]" || v === "{}" || v.length < prev.length) {
@@ -2402,7 +2535,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         helpLink.innerHTML = "<span>🛟</span><span>Guida & Assistenza</span>";
         dropdown.appendChild(helpLink);
       }
-      
 
       const isAppInstalled =
         window.matchMedia("(display-mode: standalone)").matches ||

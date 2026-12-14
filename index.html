@@ -267,7 +267,7 @@
       line-height: 1.5;
     }
 
-    /* GRIGLIA 5 MACRO-CARD */
+    /* GRIGLIA CARD HOME */
     .launcher-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -326,6 +326,10 @@
     .tone-pc { background: rgba(168, 85, 247, 0.18); }
     .tone-testi { background: rgba(244, 63, 94, 0.18); }
     .tone-giorno { background: rgba(16, 185, 129, 0.18); }
+    .tone-eventi { background: rgba(236, 72, 153, 0.18); }
+    .tone-sport { background: rgba(34, 197, 94, 0.18); }
+    .tone-dieta { background: rgba(132, 204, 22, 0.18); }
+    .tone-ricambi { background: rgba(245, 158, 11, 0.18); }
 
     /* BADGE SOLO NUMERO O SOLO ICONA — TESTO COMPARE SOLO AL CLICK */
     .tile-meta {
@@ -460,8 +464,8 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 460px;
-      max-height: 84dvh;
+      max-width: 500px;
+      max-height: 86dvh;
       overflow-y: auto;
       padding: 20px;
       box-shadow: 0 22px 50px rgba(2, 6, 23, 0.48);
@@ -480,6 +484,46 @@
     }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
+    .custom-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .theme-preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .theme-preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .theme-preset-pill:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .theme-preset-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
     .custom-list {
       display: flex;
       flex-direction: column;
@@ -495,7 +539,7 @@
       border-radius: 14px;
       background: var(--surface-subtle);
     }
-    .custom-row.is-hidden { opacity: 0.58; }
+    .custom-row.is-hidden { opacity: 0.65; }
     .custom-row-label {
       display: flex;
       align-items: center;
@@ -512,6 +556,12 @@
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
+    }
+    .custom-origin-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
     }
     .custom-move-btns { display: flex; gap: 4px; flex-shrink: 0; }
     .btn-move {
@@ -573,7 +623,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      justify-content: space-between;
       padding-top: 8px;
       border-top: 1px solid var(--border);
     }
@@ -633,12 +683,12 @@
       <button type="button" class="config-pulse-btn" id="btn-empty-config" aria-label="Configura la tua Suite">🎛️</button>
       <h2>Configura la tua Suite</h2>
       <p>
-        Scegli quali aree vuoi visualizzare nella tua Home. Potrai aggiungere, togliere o spostare le schede in qualsiasi momento dal <strong>☰ Menu → Personalizza Home</strong>.
+        Scegli quali aree o strumenti diretti vuoi nella tua Home. Potrai aggiungere, togliere o spostare le schede in qualsiasi momento dal <strong>☰ Menu → Personalizza Home</strong>.
       </p>
       <button type="button" class="btn-pill primary" id="btn-empty-config-cta">🎛️ Scegli le tue schede</button>
     </section>
 
-    <!-- GRIGLIA DELLE 5 MACRO-CARD -->
+    <!-- GRIGLIA CARD HOME -->
     <main class="launcher-grid" id="launcher-grid" aria-label="Aree della Suite"></main>
 
     <!-- FOOTER DISCRETO IN BASSO -->
@@ -647,20 +697,33 @@
     </footer>
   </div>
 
-  <!-- MODALE CONFIGURATORE HOME -->
+  <!-- MODALE CONFIGURATORE HOME & TEMA -->
   <div class="modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="customize-modal-title">🎛️ Configura la tua Suite</h3>
+        <h3 id="customize-modal-title">🎛️ Personalizza Home</h3>
         <button class="btn-pill" id="btn-close-customize" type="button">✕ Chiudi</button>
       </div>
-      <p style="margin:0; font-size:13px; color:var(--muted); line-height:1.45;">
-        Spunta le aree che vuoi in Home e usa le frecce per l'ordine. Potrai sempre riaprire questa finestra dal <strong>☰ Menu → Personalizza Home</strong>.
-      </p>
-      <div class="custom-list" id="customize-list"></div>
+
+      <!-- SEZIONE 1: TEMI SICURI UTENTE -->
+      <div class="custom-section-title">🎨 Stile e Colori</div>
+      <div class="theme-preset-grid" id="user-theme-presets"></div>
+
+      <!-- SEZIONE 2: SCHEDE ATTIVE IN HOME (CON ORDINE) -->
+      <div class="custom-section-title">📌 Schede attive in Home (ordine)</div>
+      <div class="custom-list" id="customize-active-list"></div>
+
+      <!-- SEZIONE 3: MACRO-AREE DISPONIBILI -->
+      <div class="custom-section-title">🧩 Macro-Aree</div>
+      <div class="custom-list" id="customize-macro-list"></div>
+
+      <!-- SEZIONE 4: SINGOLI STRUMENTI PORTABILI IN HOME -->
+      <div class="custom-section-title">⚡ Strumenti diretti (da portare in Home)</div>
+      <div class="custom-list" id="customize-direct-list"></div>
+
       <div class="modal-actions">
-        <button class="btn-pill" id="btn-select-all-modules" type="button">Seleziona tutte</button>
-        <button class="btn-pill primary" id="btn-done-customize" type="button">Salva Home</button>
+        <button class="btn-pill" id="btn-select-all-modules" type="button">Tutte le Macro</button>
+        <button class="btn-pill primary" id="btn-done-customize" type="button">Fatto</button>
       </div>
     </div>
   </div>
@@ -689,7 +752,7 @@
         <input type="checkbox" id="chk-accept-privacy-update" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
         <span>Ho letto e accetto l'Informativa Privacy, Cookie e i Termini d'Uso.</span>
       </label>
-      <div class="modal-actions">
+      <div class="modal-actions" style="justify-content:flex-end;">
         <button class="btn-pill" id="btn-logout-privacy" type="button">Esci</button>
         <button class="btn-pill primary" id="btn-accept-privacy-update" type="button" disabled style="opacity:0.45; cursor:not-allowed;">Accetto e continuo</button>
       </div>
@@ -702,9 +765,12 @@
     const HOME_LAYOUT_KEY = "ciavia_home_layout_v2";
     const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
 
-    const MACRO_MODULES = [
+    const HOME_ITEMS = [
+      // 5 MACRO-AREE PRINCIPALI
       {
         id: "viaggi",
+        type: "macro",
+        accessId: "viaggi",
         title: "Viaggi & Trasporti",
         icon: "✈️",
         tone: "tone-viaggi",
@@ -712,6 +778,8 @@
       },
       {
         id: "concorsi",
+        type: "macro",
+        accessId: "concorsi",
         title: "Concorsi Pubblici",
         icon: "🏛️",
         tone: "tone-concorsi",
@@ -719,6 +787,8 @@
       },
       {
         id: "pc_giochi",
+        type: "macro",
+        accessId: "pc_giochi",
         title: "PC & Giochi",
         icon: "🎮",
         tone: "tone-pc",
@@ -729,6 +799,8 @@
       },
       {
         id: "testi",
+        type: "macro",
+        accessId: "testi",
         title: "Testi",
         icon: "✍️",
         tone: "tone-testi",
@@ -739,6 +811,8 @@
       },
       {
         id: "ogni_giorno",
+        type: "macro",
+        accessId: "ogni_giorno",
         title: "Ogni Giorno",
         icon: "🧭",
         tone: "tone-giorno",
@@ -748,8 +822,92 @@
           { icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
           { icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
         ]
+      },
+
+      // SINGOLI STRUMENTI PORTABILI DIRETTAMENTE IN HOME
+      {
+        id: "eventi",
+        type: "direct",
+        accessId: "ogni_giorno",
+        parentLabel: "Ogni Giorno",
+        title: "Eventi & Locali",
+        icon: "🎭",
+        tone: "tone-eventi",
+        href: "eventi.html"
+      },
+      {
+        id: "sport",
+        type: "direct",
+        accessId: "ogni_giorno",
+        parentLabel: "Ogni Giorno",
+        title: "Sport & Guida TV",
+        icon: "⚽",
+        tone: "tone-sport",
+        href: "sport.html"
+      },
+      {
+        id: "dieta",
+        type: "direct",
+        accessId: "ogni_giorno",
+        parentLabel: "Ogni Giorno",
+        title: "Alimentazione & Dieta",
+        icon: "🥗",
+        tone: "tone-dieta",
+        href: "dieta.html"
+      },
+      {
+        id: "ricambi",
+        type: "direct",
+        accessId: "ogni_giorno",
+        parentLabel: "Ogni Giorno",
+        title: "Ricambi Auto & Moto",
+        icon: "🏍️",
+        tone: "tone-ricambi",
+        href: "ricambi.html"
+      },
+      {
+        id: "build",
+        type: "direct",
+        accessId: "pc_giochi",
+        parentLabel: "PC & Giochi",
+        title: "Crea Build PC",
+        icon: "🛠️",
+        tone: "tone-pc",
+        href: "build.html"
+      },
+      {
+        id: "giochi",
+        type: "direct",
+        accessId: "pc_giochi",
+        parentLabel: "PC & Giochi",
+        title: "Cerca Giochi",
+        icon: "🎮",
+        tone: "tone-pc",
+        href: "giochi.html"
+      },
+      {
+        id: "ia",
+        type: "direct",
+        accessId: "testi",
+        parentLabel: "Testi",
+        title: "Chat & Domande",
+        icon: "💬",
+        tone: "tone-testi",
+        href: "ia.html"
+      },
+      {
+        id: "scrittura",
+        type: "direct",
+        accessId: "testi",
+        parentLabel: "Testi",
+        title: "Scrittura Testi",
+        icon: "✍️",
+        tone: "tone-testi",
+        href: "scrittura.html"
       }
     ];
+
+    const HOME_ITEM_MAP = new Map(HOME_ITEMS.map(item => [item.id, item]));
 
     const launcherGrid = document.getElementById("launcher-grid");
     const emptyStateEl = document.getElementById("empty-suite-state");
@@ -758,7 +916,10 @@
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const customizeModal = document.getElementById("customize-modal");
-    const customizeListEl = document.getElementById("customize-list");
+    const themePresetsEl = document.getElementById("user-theme-presets");
+    const activeListEl = document.getElementById("customize-active-list");
+    const macroListEl = document.getElementById("customize-macro-list");
+    const directListEl = document.getElementById("customize-direct-list");
     const pickerModal = document.getElementById("macro-picker-modal");
 
     function safeJsonParse(key) {
@@ -771,15 +932,20 @@
       noticeBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function getAccess(modId) {
+    function getAccess(accessId) {
       if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getModuleAccess === "function") {
-        return window.CreaBuildQuota.getModuleAccess(modId);
+        return window.CreaBuildQuota.getModuleAccess(accessId);
       }
-      return { state: modId === "viaggi" ? "attivo" : "anteprima", visible: true, unlocked: modId === "viaggi", isPreview: false };
+      return {
+        state: accessId === "viaggi" ? "attivo" : "anteprima",
+        visible: true,
+        unlocked: accessId === "viaggi",
+        isPreview: false
+      };
     }
 
     function loadHomeLayout() {
-      const validIds = MACRO_MODULES.map(m => m.id);
+      const validIds = HOME_ITEMS.map(m => m.id);
       const saved = safeJsonParse(HOME_LAYOUT_KEY);
       if (!saved || !Array.isArray(saved.selected)) {
         return { order: [...validIds], selected: [] };
@@ -796,32 +962,50 @@
       try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
     }
 
-    // Restituisce SOLO il numero (e il testo nascosto da rivelare al click)
-    function getLocalBadgeForMacro(modId) {
+    function getLocalBadgeForItem(itemId) {
       if (!localStorage.getItem("creabuild_auth_token_v1")) return null;
-      if (modId === "viaggi") {
+      if (itemId === "viaggi") {
         const v = safeJsonParse("ciavia_viaggi_saved_v1");
         if (Array.isArray(v) && v.length) {
           return { short: String(v.length), full: v.length === 1 ? "salvato" : "salvati", cls: "" };
         }
       }
-      if (modId === "pc_giochi") {
+      if (itemId === "pc_giochi" || itemId === "build") {
         const b = safeJsonParse("ciavia_saved_builds_v1");
         const list = Array.isArray(b) ? b : (b && (b.builds || b.items)) || [];
         if (list.length) {
           return { short: String(list.length), full: "build", cls: "" };
         }
       }
-      if (modId === "concorsi") {
+      if (itemId === "concorsi") {
         const c = safeJsonParse("ciavia_concorsi_saved_v1");
         if (Array.isArray(c) && c.length) {
           return { short: String(c.length), full: c.length === 1 ? "salvato" : "salvati", cls: "" };
         }
       }
-      if (modId === "ogni_giorno") {
+      if (itemId === "eventi") {
+        const e = safeJsonParse("ciavia_saved_events_v1");
+        if (Array.isArray(e) && e.length) {
+          return { short: String(e.length), full: e.length === 1 ? "salvato" : "salvati", cls: "" };
+        }
+      }
+      if (itemId === "sport") {
+        const s = safeJsonParse("ciavia_sport_archive_v1");
+        if (Array.isArray(s) && s.length) {
+          return { short: String(s.length), full: s.length === 1 ? "report" : "report", cls: "" };
+        }
+      }
+      if (itemId === "ricambi") {
+        const g = safeJsonParse("ciavia_garage_v1");
+        if (Array.isArray(g) && g.length) {
+          return { short: String(g.length), full: g.length === 1 ? "veicolo" : "veicoli", cls: "" };
+        }
+      }
+      if (itemId === "ogni_giorno") {
         const e = safeJsonParse("ciavia_saved_events_v1");
         const g = safeJsonParse("ciavia_garage_v1");
-        const tot = (Array.isArray(e) ? e.length : 0) + (Array.isArray(g) ? g.length : 0);
+        const s = safeJsonParse("ciavia_sport_archive_v1");
+        const tot = (Array.isArray(e) ? e.length : 0) + (Array.isArray(g) ? g.length : 0) + (Array.isArray(s) ? s.length : 0);
         if (tot > 0) {
           return { short: String(tot), full: tot === 1 ? "salvato" : "salvati", cls: "" };
         }
@@ -865,11 +1049,10 @@
 
     function renderHomeCards() {
       const layout = loadHomeLayout();
-      const map = new Map(MACRO_MODULES.map(m => [m.id, m]));
       const visibleCards = layout.order
         .filter(id => layout.selected.includes(id))
-        .map(id => map.get(id))
-        .filter(m => m && getAccess(m.id).visible);
+        .map(id => HOME_ITEM_MAP.get(id))
+        .filter(item => item && getAccess(item.accessId).visible);
 
       launcherGrid.innerHTML = "";
 
@@ -882,12 +1065,12 @@
       emptyStateEl.classList.remove("show");
       launcherGrid.style.display = "grid";
 
-      visibleCards.forEach(mod => {
-        const acc = getAccess(mod.id);
-        const card = document.createElement(mod.href && acc.unlocked ? "a" : "button");
+      visibleCards.forEach(item => {
+        const acc = getAccess(item.accessId);
+        const card = document.createElement(item.href && acc.unlocked ? "a" : "button");
         card.className = "app-tile" + (acc.unlocked ? "" : " is-locked");
         if (card.tagName === "A") {
-          card.href = mod.href;
+          card.href = item.href;
         } else {
           card.type = "button";
           card.style.textAlign = "left";
@@ -900,7 +1083,7 @@
         } else if (acc.isPreview) {
           badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>🧪</span><span class="badge-expand-text">Anteprima</span></span>`;
         } else {
-          const lb = getLocalBadgeForMacro(mod.id);
+          const lb = getLocalBadgeForItem(item.id);
           if (lb) {
             badgeHtml = `<span class="tile-meta ${lb.cls}" role="button" tabindex="0"><span>${lb.short}</span><span class="badge-expand-text">${lb.full}</span></span>`;
           }
@@ -908,11 +1091,11 @@
 
         card.innerHTML = `
           <div class="tile-head">
-            <span class="tile-icon ${mod.tone}" aria-hidden="true">${mod.icon}</span>
+            <span class="tile-icon ${item.tone}" aria-hidden="true">${item.icon}</span>
             ${badgeHtml}
           </div>
           <div class="tile-body">
-            <h2>${mod.title}</h2>
+            <h2>${item.title}</h2>
           </div>
         `;
 
@@ -931,9 +1114,9 @@
             if (badgeEl) revealBadgeTemporarily(badgeEl);
             return;
           }
-          if (mod.items && mod.items.length) {
+          if (item.items && item.items.length) {
             e.preventDefault();
-            openMacroPicker(mod);
+            openMacroPicker(item);
           }
         });
 
@@ -941,88 +1124,143 @@
       });
     }
 
-    function renderCustomizeList() {
-      const layout = loadHomeLayout();
-      const map = new Map(MACRO_MODULES.map(m => [m.id, m]));
-      const availableOrder = layout.order.filter(id => getAccess(id).visible);
-      customizeListEl.innerHTML = "";
+    function renderUserThemePresets() {
+      if (!themePresetsEl) return;
+      const api = window.CiavIATheme;
+      if (!api || typeof api.getPresets !== "function") {
+        themePresetsEl.innerHTML = "";
+        return;
+      }
+      const presets = api.getPresets();
+      const activeId = api.getCurrentPresetId();
+      themePresetsEl.innerHTML = "";
 
-      availableOrder.forEach((id, idx) => {
-        const mod = map.get(id);
-        if (!mod) return;
-        const acc = getAccess(id);
-        const isSelected = layout.selected.includes(id);
-
-        const row = document.createElement("div");
-        row.className = "custom-row" + (isSelected ? "" : " is-hidden");
-
-        const label = document.createElement("label");
-        label.className = "custom-row-label";
-
-        const cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = isSelected;
-        cb.addEventListener("change", () => {
-          const cur = loadHomeLayout();
-          if (cb.checked) {
-            if (!cur.selected.includes(id)) cur.selected.push(id);
-          } else {
-            cur.selected = cur.selected.filter(x => x !== id);
-          }
-          saveHomeLayout(cur);
-          renderHomeCards();
-          renderCustomizeList();
+      presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-preset-pill" + (p.id === activeId ? " active" : "");
+        btn.innerHTML = `<span>${p.icon}</span><span>${p.label}</span>`;
+        btn.addEventListener("click", () => {
+          api.setPreset(p.id);
+          renderUserThemePresets();
         });
+        themePresetsEl.appendChild(btn);
+      });
+    }
 
-        const statusTag = !acc.unlocked
-          ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
-          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
+    function toggleHomeItem(id, checked) {
+      const cur = loadHomeLayout();
+      if (checked) {
+        if (!cur.selected.includes(id)) cur.selected.push(id);
+      } else {
+        cur.selected = cur.selected.filter(x => x !== id);
+      }
+      saveHomeLayout(cur);
+      renderHomeCards();
+      renderCustomizeModal();
+    }
 
-        const txt = document.createElement("span");
-        txt.innerHTML = `${mod.icon} ${mod.title}${statusTag}`;
-        label.append(cb, txt);
+    function buildCheckRow(item, isSelected) {
+      const acc = getAccess(item.accessId);
+      const row = document.createElement("div");
+      row.className = "custom-row" + (isSelected ? "" : " is-hidden");
 
-        const moveBox = document.createElement("div");
-        moveBox.className = "custom-move-btns";
+      const label = document.createElement("label");
+      label.className = "custom-row-label";
 
-        const upBtn = document.createElement("button");
-        upBtn.type = "button";
-        upBtn.className = "btn-move";
-        upBtn.textContent = "⬆️";
-        upBtn.disabled = idx === 0;
-        upBtn.onclick = () => {
-          const cur = loadHomeLayout();
-          const a = cur.order.indexOf(availableOrder[idx]);
-          const b = cur.order.indexOf(availableOrder[idx - 1]);
-          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
-          saveHomeLayout(cur);
-          renderHomeCards();
-          renderCustomizeList();
-        };
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = isSelected;
+      cb.addEventListener("change", () => toggleHomeItem(item.id, cb.checked));
 
-        const downBtn = document.createElement("button");
-        downBtn.type = "button";
-        downBtn.className = "btn-move";
-        downBtn.textContent = "⬇️";
-        downBtn.disabled = idx === availableOrder.length - 1;
-        downBtn.onclick = () => {
-          const cur = loadHomeLayout();
-          const a = cur.order.indexOf(availableOrder[idx]);
-          const b = cur.order.indexOf(availableOrder[idx + 1]);
-          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
-          saveHomeLayout(cur);
-          renderHomeCards();
-          renderCustomizeList();
-        };
+      const statusTag = !acc.unlocked
+        ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
+        : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
 
-        moveBox.append(upBtn, downBtn);
-        row.append(label, moveBox);
-        customizeListEl.appendChild(row);
+      const originTag = item.parentLabel
+        ? `<span class="custom-origin-tag">(${item.parentLabel})</span>`
+        : "";
+
+      const txt = document.createElement("span");
+      txt.innerHTML = `${item.icon} ${item.title}${originTag}${statusTag}`;
+      label.append(cb, txt);
+      row.appendChild(label);
+      return row;
+    }
+
+    function renderCustomizeModal() {
+      renderUserThemePresets();
+
+      const layout = loadHomeLayout();
+      const activeIds = layout.order.filter(id => {
+        const item = HOME_ITEM_MAP.get(id);
+        return item && layout.selected.includes(id) && getAccess(item.accessId).visible;
+      });
+
+      // 1. Schede attive (riordinabili)
+      activeListEl.innerHTML = "";
+      if (!activeIds.length) {
+        activeListEl.innerHTML = `<div style="font-size:12.5px; color:var(--muted); padding:6px 2px;">Nessuna scheda attiva: spunta qui sotto cosa vuoi mostrare in Home.</div>`;
+      } else {
+        activeIds.forEach((id, idx) => {
+          const item = HOME_ITEM_MAP.get(id);
+          if (!item) return;
+          const row = buildCheckRow(item, true);
+
+          const moveBox = document.createElement("div");
+          moveBox.className = "custom-move-btns";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "btn-move";
+          upBtn.textContent = "⬆️";
+          upBtn.disabled = idx === 0;
+          upBtn.onclick = () => {
+            const cur = loadHomeLayout();
+            const a = cur.order.indexOf(activeIds[idx]);
+            const b = cur.order.indexOf(activeIds[idx - 1]);
+            if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
+            saveHomeLayout(cur);
+            renderHomeCards();
+            renderCustomizeModal();
+          };
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "btn-move";
+          downBtn.textContent = "⬇️";
+          downBtn.disabled = idx === activeIds.length - 1;
+          downBtn.onclick = () => {
+            const cur = loadHomeLayout();
+            const a = cur.order.indexOf(activeIds[idx]);
+            const b = cur.order.indexOf(activeIds[idx + 1]);
+            if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
+            saveHomeLayout(cur);
+            renderHomeCards();
+            renderCustomizeModal();
+          };
+
+          moveBox.append(upBtn, downBtn);
+          row.appendChild(moveBox);
+          activeListEl.appendChild(row);
+        });
+      }
+
+      // 2. Macro-aree
+      macroListEl.innerHTML = "";
+      HOME_ITEMS.filter(i => i.type === "macro" && getAccess(i.accessId).visible).forEach(item => {
+        macroListEl.appendChild(buildCheckRow(item, layout.selected.includes(item.id)));
+      });
+
+      // 3. Strumenti diretti (estraibili dalla macro alla Home)
+      directListEl.innerHTML = "";
+      HOME_ITEMS.filter(i => i.type === "direct" && getAccess(i.accessId).visible).forEach(item => {
+        directListEl.appendChild(buildCheckRow(item, layout.selected.includes(item.id)));
       });
     }
 
     function openCustomizeModal() {
-      renderCustomizeList();
+      renderCustomizeModal();
       customizeModal.classList.add("open");
     }
 
@@ -1035,10 +1273,12 @@
 
     document.getElementById("btn-select-all-modules")?.addEventListener("click", () => {
       const cur = loadHomeLayout();
-      cur.selected = cur.order.filter(id => getAccess(id).visible);
+      cur.selected = HOME_ITEMS
+        .filter(i => i.type === "macro" && getAccess(i.accessId).visible)
+        .map(i => i.id);
       saveHomeLayout(cur);
       renderHomeCards();
-      renderCustomizeList();
+      renderCustomizeModal();
     });
 
     document.getElementById("btn-close-picker")?.addEventListener("click", () => pickerModal.classList.remove("open"));
@@ -1097,7 +1337,13 @@
     window.updateLocalBadges = renderHomeCards;
     window.addEventListener("ciavia:app-config-updated", renderHomeCards);
     window.addEventListener("ciavia:preview-modules-updated", renderHomeCards);
-    window.addEventListener("ciavia:cloud-synced", renderHomeCards);
+    window.addEventListener("ciavia:cloud-synced", () => {
+      renderHomeCards();
+      if (customizeModal.classList.contains("open")) renderCustomizeModal();
+    });
+    window.addEventListener("ciavia:user-theme-changed", () => {
+      if (customizeModal.classList.contains("open")) renderUserThemePresets();
+    });
 
     updateDateTime();
     setInterval(updateDateTime, 30000);
