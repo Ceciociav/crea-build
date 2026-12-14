@@ -3401,6 +3401,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   const style = document.createElement("style");
   style.textContent = `
+    .supporter-banner,
+    .cb-supporter-pill {
+      display: none !important;
+    }
     #ciav-float-dock {
       position: fixed;
       right: 14px;
