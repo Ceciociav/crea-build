@@ -867,6 +867,10 @@
           <span class="p-title">⌨️ Minimal Mono</span>
           <span class="p-sub">Scuro • Font tecnico essenziale</span>
         </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="loop_colori">
+          <span class="p-title">🌈 Loop Colori</span>
+          <span class="p-sub">Dinamico • Cambia colori in loop</span>
+        </button>
       </div>
 
       <!-- ANTEPRIMA DAL VIVO -->
@@ -2523,8 +2527,25 @@
       return `rgba(${r}, ${g}, ${b}, ${(Number(pct ?? 92) / 100).toFixed(2)})`;
     }
 
+    const LOOP_PALETTES = [
+      UI_PRESETS.notte_blu,
+      UI_PRESETS.emerald_glass,
+      UI_PRESETS.amber_night,
+      UI_PRESETS.cyber_violet
+    ];
+    let loopPreviewTimer = null;
+    let loopPaletteIdx = 0;
+
+    function stopLoopPreview() {
+      if (loopPreviewTimer) {
+        clearInterval(loopPreviewTimer);
+        loopPreviewTimer = null;
+      }
+    }
+
     function readUiForm() {
       return {
+        stylePreset: activePresetKey || "custom",
         brandName: $("uiBrandName").value.trim() || "Ciav",
         defaultTheme: $("uiDefaultTheme").value,
         hideIaLabel: $("uiHideIa").checked,
@@ -2641,6 +2662,10 @@
     }
 
     function renderUiTab() {
+      stopLoopPreview();
+      if (state.ui_theme?.stylePreset === "loop_colori") {
+        activePresetKey = "loop_colori";
+      }
       writeUiForm();
       syncPresetButtons();
       $("uiSaveBtn").disabled = !state.canWrite;
@@ -2651,10 +2676,26 @@
     document.querySelectorAll("[data-ui-preset]").forEach(btn => {
       btn.onclick = () => {
         const key = btn.dataset.uiPreset;
-        const preset = UI_PRESETS[key];
-        if (!preset) return;
+        stopLoopPreview();
         activePresetKey = key;
         const keepBrand = $("uiBrandName")?.value.trim() || state.ui_theme?.brandName || "Ciav";
+
+        if (key === "loop_colori") {
+          loopPaletteIdx = 0;
+          writeUiForm({ ...LOOP_PALETTES[0], brandName: keepBrand });
+          syncPresetButtons();
+          updateUiPreview();
+          $("uiSaveMsg").textContent = "🌈 Anteprima Loop Colori attiva (cambia ogni 1,6s — premi Salva per lanciare)";
+          loopPreviewTimer = setInterval(() => {
+            loopPaletteIdx = (loopPaletteIdx + 1) % LOOP_PALETTES.length;
+            writeUiForm({ ...LOOP_PALETTES[loopPaletteIdx], brandName: keepBrand });
+            updateUiPreview();
+          }, 1600);
+          return;
+        }
+
+        const preset = UI_PRESETS[key];
+        if (!preset) return;
         writeUiForm({ ...preset, brandName: keepBrand });
         syncPresetButtons();
         updateUiPreview();
@@ -2667,11 +2708,13 @@
      "uiBanStart","uiBanEnd","uiBanBorder","uiBanRadius","uiBanGlow",
      "uiFontFamily","uiAccentColor","uiBgStart","uiBgEnd","uiCardBg","uiCardOpacity","uiCardBlur","uiCardBorder","uiCardRadius","uiCardGlow"].forEach(id => {
       $(id)?.addEventListener("input", () => {
+        stopLoopPreview();
         activePresetKey = null;
         syncPresetButtons();
         updateUiPreview();
       });
       $(id)?.addEventListener("change", () => {
+        stopLoopPreview();
         activePresetKey = null;
         syncPresetButtons();
         updateUiPreview();
@@ -2863,6 +2906,3 @@
   </script>
 </body>
 </html>
-```[cite: 5]
-
-Ora puoi testare i 6 stili nell'anteprima in `admin.html` e salvare solo quello che ti convince davvero[cite: 5]. Ti va bene così?
