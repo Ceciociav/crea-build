@@ -577,6 +577,42 @@
       justify-content: flex-end;
       flex-shrink: 0;
     }
+
+    .user-sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sort-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sort-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .full-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .full-table-wrap th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .full-table-wrap th.sortable:hover {
+      color: var(--primary);
+    }
     /* MODALI OPERATIVE (Messaggio utente, Risposta Brevo, Doppia conferma) */
     .modal-backdrop {
       position: fixed;
@@ -872,30 +908,58 @@
     </section>
     <!-- TAB 3: UTENTI & RUOLI -->
     <!-- TAB 3: UTENTI & RUOLI -->
+    <!-- TAB 3: UTENTI & RUOLI -->
     <section id="tabUtenti" class="tab-panel">
       <div class="panel-head">
         <div>
           <h2>👥 Gestione Utenti, Ruoli & Anteprime</h2>
-          <div class="meta-txt">Scegli un'azione nella griglia 3×3: si aprirà l'elenco scrollabile dove puoi selezionare uno o più utenti.</div>
+          <div class="meta-txt">Scegli un'azione nella griglia 3×3: tocca le colonne per ordinare e seleziona uno o più utenti.</div>
         </div>
-        <select id="userSort" style="width:auto;">
-          <option value="last_access_desc">Ultimo accesso (più recente)</option>
-          <option value="last_access_asc">Ultimo accesso (meno recente)</option>
-          <option value="default">Ordine database</option>
-        </select>
       </div>
 
       <div class="user-actions-3x3" id="userActionsGrid">
-        <button type="button" class="act-3x3-btn" data-act-key="add_tester">🧪 + Tester</button>
-        <button type="button" class="act-3x3-btn" data-act-key="remove_tester">🧪 - Tester</button>
+        <button type="button" class="act-3x3-btn" data-act-key="tester">🧪 Tester</button>
         <button type="button" class="act-3x3-btn" data-act-key="to_supporter">⭐ Sostenitore</button>
         <button type="button" class="act-3x3-btn" data-act-key="to_registered">👤 Registrato</button>
         <button type="button" class="act-3x3-btn primary" data-act-key="gift_supporter">🎁 Regala Supporter</button>
         <button type="button" class="act-3x3-btn warn-btn" data-act-key="toggle_dev">⚡ Dev 300 tok</button>
         <button type="button" class="act-3x3-btn" data-act-key="message">💬 Messaggio</button>
         <button type="button" class="act-3x3-btn" data-act-key="preview">👁️ Anteprime</button>
-        <button type="button" class="act-3x3-btn danger" data-act-key="toggle_ban">🚫 Banna / Sblocca</button>
+        <button type="button" class="act-3x3-btn danger" data-act-key="toggle_ban">🚫 Ban / Sblocca</button>
+        <button type="button" class="act-3x3-btn" data-act-key="full_table">📊 Scheda Utenti</button>
       </div>
+
+      <div id="userPickerDrawer" class="user-picker-drawer hidden">
+        <div class="user-picker-head">
+          <div>
+            <strong id="pickerActionTitle">Seleziona utenti</strong>
+            <div id="pickerActionSub" class="meta-txt"></div>
+          </div>
+          <button type="button" id="pickerCloseBtn">✕ Chiudi</button>
+        </div>
+
+        <div class="row-actions">
+          <input id="userSearch" type="search" placeholder="Filtra per nickname, email, regione o ruolo..." style="flex:1;min-width:170px;" />
+          <button type="button" id="pickerSelectAllBtn">☑ Tutti</button>
+          <button type="button" id="pickerClearSelBtn">☐ Nessuno</button>
+        </div>
+
+        <div class="user-sort-bar" id="pickerSortBar">
+          <span class="meta-txt">Ordina:</span>
+          <button type="button" class="sort-chip" data-sort-col="nickname">Nome</button>
+          <button type="button" class="sort-chip" data-sort-col="email">Email</button>
+          <button type="button" class="sort-chip active" data-sort-col="ultimo_accesso">Ultimo accesso ↓</button>
+        </div>
+
+        <div id="userScrollList" class="user-scroll-list"></div>
+        <div id="userFullTableWrap" class="full-table-wrap hidden"></div>
+
+        <div id="pickerFooterBar" class="row-actions" style="justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);">
+          <span id="pickerSelectedCount" class="meta-txt" style="font-weight:700;">0 utenti selezionati</span>
+          <div id="pickerActionBtns" class="row-actions"></div>
+        </div>
+      </div>
+    </section>
 
       <div id="userPickerDrawer" class="user-picker-drawer hidden">
         <div class="user-picker-head">
@@ -1469,95 +1533,191 @@
     $("gbSaveBtn").onclick = () => saveGlobalBanner(false);
     $("gbDisableBtn").onclick = () => saveGlobalBanner(true);
 
-    // TAB 3: UTENTI & RUOLI (GRIGLIA 3x3 + ELENCO SCROLLABILE MULTI-SELEZIONE)
+    // TAB 3: UTENTI & RUOLI (GRIGLIA 3x3 + ORDINAMENTO AL CLICK + SCHEDA COMPLETA)
     const ACTION_3X3_META = {
-      add_tester: {
-        title: "🧪 Aggiungi come Beta Tester",
-        sub: "Seleziona uno o più utenti da abilitare come Tester.",
-        needsModal: false,
-        needsDoubleConfirm: false
-      },
-      remove_tester: {
-        title: "🧪 Rimuovi da Beta Tester",
-        sub: "Seleziona uno o più utenti da rimuovere dai Tester.",
-        needsModal: false,
-        needsDoubleConfirm: false
+      tester: {
+        title: "🧪 Gestione Beta Tester",
+        sub: "Seleziona uno o più utenti e scegli se attivare o disattivare il ruolo Tester.",
+        dual: { onLabel: "✅ Attiva Tester", offLabel: "✕ Disattiva Tester" }
       },
       to_supporter: {
         title: "⭐ Passa a Sostenitore (Supporter)",
-        sub: "Imposta il ruolo 'supporter' sugli utenti selezionati.",
-        needsModal: false,
-        needsDoubleConfirm: false
+        sub: "Imposta il ruolo 'supporter' (30 token/giorno) sugli utenti selezionati."
       },
       to_registered: {
         title: "👤 Passa a Registrato",
-        sub: "Riporta gli utenti selezionati al ruolo 'registrato' (10 token/giorno).",
-        needsModal: false,
-        needsDoubleConfirm: false
+        sub: "Riporta gli utenti selezionati al ruolo 'registrato' (10 token/giorno)."
       },
       gift_supporter: {
         title: "🎁 Regala Piano Supporter",
-        sub: "Attiva 'supporter' con avviso regalo per gli utenti selezionati.",
-        needsModal: false,
-        needsDoubleConfirm: false
+        sub: "Attiva 'supporter' con avviso regalo per gli utenti selezionati."
       },
       toggle_dev: {
         title: "⚡ Ruolo Sviluppatore (300 tok)",
-        sub: "Seleziona gli utenti da impostare a 'developer' (o ripassa a 'supporter' se già developer).",
-        needsModal: false,
-        needsDoubleConfirm: false
+        sub: "Seleziona gli utenti e scegli se attivare o rimuovere il ruolo Developer.",
+        dual: { onLabel: "⚡ Attiva Dev", offLabel: "✕ Rimuovi Dev" }
       },
       message: {
         title: "💬 Messaggio Personale In-App",
-        sub: "Seleziona uno o più utenti e clicca 'Conferma azione' per scrivere o rimuovere il messaggio.",
-        needsModal: true,
-        needsDoubleConfirm: false
+        sub: "Seleziona uno o più utenti per scrivere o rimuovere il messaggio."
       },
       preview: {
         title: "👁️ Anteprime Moduli Utente",
-        sub: "Seleziona uno o più utenti e clicca 'Conferma azione' per scegliere i moduli in anteprima.",
-        needsModal: true,
-        needsDoubleConfirm: false
+        sub: "Seleziona uno o più utenti per scegliere i moduli in anteprima."
       },
       toggle_ban: {
-        title: "🚫 Banna / Sblocca Utenti",
-        sub: "Seleziona gli utenti da bannare (o sbloccare se già bannati). Richiede doppia conferma.",
-        needsModal: false,
+        title: "🚫 Ban / Sblocco Utenti",
+        sub: "Seleziona gli utenti da bannare o sbloccare (richiede doppia conferma).",
+        dual: { onLabel: "🚫 Banna", offLabel: "✅ Sblocca" },
         needsDoubleConfirm: true
+      },
+      full_table: {
+        title: "📊 Scheda Completa Utenti",
+        sub: "Tocca le intestazioni per ordinare. Su iPhone scorri di lato o ruota in orizzontale.",
+        isFullTable: true
       }
     };
 
     let active3x3Action = null;
     let selectedUserIds = new Set();
+    let userSortCol = "ultimo_accesso";
+    let userSortDir = "desc";
 
     function getFilteredSortedUsers() {
       const q = ($("userSearch")?.value || "").trim().toLowerCase();
-      const sortMode = $("userSort")?.value || "last_access_desc";
       let list = [...(state.utenti || [])];
       if (q) {
         list = list.filter(u =>
           String(u.nickname || "").toLowerCase().includes(q) ||
           String(u.email || "").toLowerCase().includes(q) ||
           String(u.ruolo || "").toLowerCase().includes(q) ||
+          String(u.regione || "").toLowerCase().includes(q) ||
           String(u.id || "").toLowerCase().includes(q)
         );
       }
-      if (sortMode === "last_access_desc") {
-        list.sort((a, b) => (new Date(b.ultimo_accesso || 0).getTime()) - (new Date(a.ultimo_accesso || 0).getTime()));
-      } else if (sortMode === "last_access_asc") {
-        list.sort((a, b) => (new Date(a.ultimo_accesso || 0).getTime()) - (new Date(b.ultimo_accesso || 0).getTime()));
-      }
+
+      const dir = userSortDir === "asc" ? 1 : -1;
+      list.sort((a, b) => {
+        if (userSortCol === "ultimo_accesso") {
+          return (new Date(a.ultimo_accesso || 0).getTime() - new Date(b.ultimo_accesso || 0).getTime()) * dir;
+        }
+        if (userSortCol === "ricerche_totali") {
+          return (Number(a.ricerche_totali || 0) - Number(b.ricerche_totali || 0)) * dir;
+        }
+        if (userSortCol === "costo_stimato_usd") {
+          return (Number(a.costo_stimato_usd || 0) - Number(b.costo_stimato_usd || 0)) * dir;
+        }
+        const va = String(a[userSortCol] || "").toLowerCase();
+        const vb = String(b[userSortCol] || "").toLowerCase();
+        return va.localeCompare(vb, "it") * dir;
+      });
       return list;
     }
 
-    function updatePickerSelectionLabel() {
-      const cnt = selectedUserIds.size;
+    function toggleUserSort(col) {
+      if (userSortCol === col) {
+        userSortDir = userSortDir === "asc" ? "desc" : "asc";
+      } else {
+        userSortCol = col;
+        userSortDir = (col === "ultimo_accesso" || col === "ricerche_totali" || col === "costo_stimato_usd") ? "desc" : "asc";
+      }
+      renderSortChips();
+      renderUsers();
+    }
+
+    function renderSortChips() {
+      const labels = { nickname: "Nome", email: "Email", ultimo_accesso: "Ultimo accesso" };
+      document.querySelectorAll("#pickerSortBar [data-sort-col]").forEach(btn => {
+        const col = btn.dataset.sortCol;
+        const isAct = userSortCol === col;
+        btn.classList.toggle("active", isAct);
+        btn.textContent = isAct ? `${labels[col]} ${userSortDir === "asc" ? "↑" : "↓"}` : labels[col];
+      });
+    }
+
+    document.querySelectorAll("#pickerSortBar [data-sort-col]").forEach(btn => {
+      btn.onclick = () => toggleUserSort(btn.dataset.sortCol);
+    });
+
+    function renderPickerActionButtons() {
+      const wrap = $("pickerActionBtns");
+      if (!wrap) return;
+      const meta = ACTION_3X3_META[active3x3Action];
+      const disabled = !state.canWrite || selectedUserIds.size === 0;
+
       if ($("pickerSelectedCount")) {
+        const cnt = selectedUserIds.size;
         $("pickerSelectedCount").textContent = `${cnt} ${cnt === 1 ? "utente selezionato" : "utenti selezionati"}`;
       }
-      if ($("pickerExecuteBtn")) {
-        $("pickerExecuteBtn").disabled = !state.canWrite || cnt === 0;
+
+      if (!meta || meta.isFullTable) {
+        wrap.innerHTML = "";
+        return;
       }
+
+      if (meta.dual) {
+        wrap.innerHTML = `
+          <button type="button" class="primary" id="pickerExecOn" ${disabled ? "disabled" : ""}>${meta.dual.onLabel}</button>
+          <button type="button" class="danger" id="pickerExecOff" ${disabled ? "disabled" : ""}>${meta.dual.offLabel}</button>
+        `;
+        $("pickerExecOn").onclick = () => runSelected3x3Action(true);
+        $("pickerExecOff").onclick = () => runSelected3x3Action(false);
+      } else {
+        wrap.innerHTML = `<button type="button" class="primary" id="pickerExecSingle" ${disabled ? "disabled" : ""}>Conferma azione</button>`;
+        $("pickerExecSingle").onclick = () => runSelected3x3Action(true);
+      }
+    }
+
+    function renderUserFullTable() {
+      const wrap = $("userFullTableWrap");
+      if (!wrap) return;
+      const list = getFilteredSortedUsers();
+      const arrow = (c) => userSortCol === c ? (userSortDir === "asc" ? " ↑" : " ↓") : "";
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="meta-txt" style="padding:12px;">Nessun utente trovato.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-th-sort="nickname">Nome${arrow("nickname")}</th>
+              <th class="sortable" data-th-sort="email">Email${arrow("email")}</th>
+              <th class="sortable" data-th-sort="ruolo">Ruolo${arrow("ruolo")}</th>
+              <th class="sortable" data-th-sort="ultimo_accesso">Ultimo accesso${arrow("ultimo_accesso")}</th>
+              <th class="sortable" data-th-sort="ricerche_totali">Ricerche${arrow("ricerche_totali")}</th>
+              <th class="sortable" data-th-sort="costo_stimato_usd">Costo${arrow("costo_stimato_usd")}</th>
+              <th>Regione</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(u => {
+              const tags = [
+                `<span class="pill">${escapeText(u.ruolo || "registrato")}</span>`,
+                ...(u.is_tester ? [`<span class="pill ok">TESTER</span>`] : []),
+                ...(u.bannato ? [`<span class="pill err">BAN</span>`] : [])
+              ].join(" ");
+              return `
+                <tr>
+                  <td><strong>${escapeText(u.nickname || "-")}</strong></td>
+                  <td style="font-size:11.5px;">${escapeText(u.email || "-")}</td>
+                  <td>${tags}</td>
+                  <td style="white-space:nowrap;">${escapeText(formatDateIT(u.ultimo_accesso))}</td>
+                  <td style="font-family:var(--mono);font-weight:700;">${Number(u.ricerche_totali || 0)}</td>
+                  <td style="font-family:var(--mono);">${formatEurFromUsd(u.costo_stimato_usd)}</td>
+                  <td>${escapeText(u.regione || "-")}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      wrap.querySelectorAll("[data-th-sort]").forEach(th => {
+        th.onclick = () => toggleUserSort(th.dataset.thSort);
+      });
     }
 
     function renderUserScrollList() {
@@ -1567,22 +1727,20 @@
 
       if (!list.length) {
         listEl.innerHTML = `<div class="meta-txt" style="padding:10px;">Nessun utente trovato.</div>`;
-        updatePickerSelectionLabel();
+        renderPickerActionButtons();
         return;
       }
 
       listEl.innerHTML = list.map(u => {
         const uid = String(u.id);
         const checked = selectedUserIds.has(uid) ? "checked" : "";
-        const isTester = Boolean(u.is_tester);
-        const isBanned = Boolean(u.bannato);
         const prevCount = Array.isArray(u.preview_modules) ? u.preview_modules.length : 0;
         const hasMsg = Boolean(u.admin_message && u.admin_message.text);
 
         const tags = [
           `<span class="pill">${escapeText(u.ruolo || "registrato")}</span>`,
-          ...(isTester ? [`<span class="pill ok">TESTER</span>`] : []),
-          ...(isBanned ? [`<span class="pill err">BANNATO</span>`] : []),
+          ...(u.is_tester ? [`<span class="pill ok">TESTER</span>`] : []),
+          ...(u.bannato ? [`<span class="pill err">BAN</span>`] : []),
           ...(prevCount ? [`<span class="pill warn">👁️ ${prevCount}</span>`] : []),
           ...(hasMsg ? [`<span class="pill">💬</span>`] : [])
         ].join("");
@@ -1605,11 +1763,11 @@
         cb.addEventListener("change", () => {
           if (cb.checked) selectedUserIds.add(String(cb.value));
           else selectedUserIds.delete(String(cb.value));
-          updatePickerSelectionLabel();
+          renderPickerActionButtons();
         });
       });
 
-      updatePickerSelectionLabel();
+      renderPickerActionButtons();
     }
 
     function select3x3Action(actKey) {
@@ -1624,7 +1782,17 @@
       $("pickerActionTitle").textContent = meta.title;
       $("pickerActionSub").textContent = meta.sub;
       $("userPickerDrawer").classList.remove("hidden");
-      renderUserScrollList();
+
+      const isTable = Boolean(meta.isFullTable);
+      $("userScrollList").classList.toggle("hidden", isTable);
+      $("userFullTableWrap").classList.toggle("hidden", !isTable);
+      $("pickerSortBar").classList.toggle("hidden", isTable);
+      $("pickerFooterBar").classList.toggle("hidden", isTable);
+      $("pickerSelectAllBtn").classList.toggle("hidden", isTable);
+      $("pickerClearSelBtn").classList.toggle("hidden", isTable);
+
+      renderSortChips();
+      renderUsers();
     }
 
     document.querySelectorAll(".act-3x3-btn").forEach(btn => {
@@ -1638,8 +1806,7 @@
     };
 
     $("pickerSelectAllBtn").onclick = () => {
-      const visible = getFilteredSortedUsers();
-      visible.forEach(u => selectedUserIds.add(String(u.id)));
+      getFilteredSortedUsers().forEach(u => selectedUserIds.add(String(u.id)));
       renderUserScrollList();
     };
 
@@ -1648,12 +1815,10 @@
       renderUserScrollList();
     };
 
-    async function applyBulkSimpleAction(actKey, targetUsers) {
+    async function applyBulkSimpleAction(actKey, targetUsers, enableFlag = true) {
       for (const u of targetUsers) {
-        if (actKey === "add_tester") {
-          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, is_tester: true } });
-        } else if (actKey === "remove_tester") {
-          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, is_tester: false } });
+        if (actKey === "tester") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, is_tester: Boolean(enableFlag) } });
         } else if (actKey === "to_supporter") {
           await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: "supporter" } });
         } else if (actKey === "to_registered") {
@@ -1661,176 +1826,47 @@
         } else if (actKey === "gift_supporter") {
           await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: "supporter", supporter_gift_notice: true } });
         } else if (actKey === "toggle_dev") {
-          const nextRole = u.ruolo === "developer" ? "supporter" : "developer";
-          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: nextRole } });
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: enableFlag ? "developer" : "supporter" } });
         } else if (actKey === "toggle_ban") {
-          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, bannato: !Boolean(u.bannato) } });
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, bannato: Boolean(enableFlag) } });
         }
       }
       await loadAllData();
-      renderUserScrollList();
+      renderUsers();
     }
 
-    $("pickerExecuteBtn").onclick = async () => {
+    async function runSelected3x3Action(enableFlag) {
       if (!active3x3Action || !selectedUserIds.size) return;
       const meta = ACTION_3X3_META[active3x3Action];
       const targets = (state.utenti || []).filter(u => selectedUserIds.has(String(u.id)));
       if (!targets.length) return;
 
-      if (active3x3Action === "message") {
-        openUserMessageModal(targets);
-        return;
-      }
-      if (active3x3Action === "preview") {
-        openUserPreviewModal(targets);
-        return;
-      }
+      if (active3x3Action === "message") { openUserMessageModal(targets); return; }
+      if (active3x3Action === "preview") { openUserPreviewModal(targets); return; }
+
+      const names = targets.map(u => u.nickname || u.email || u.id).join(", ");
+      const actionLabel = meta?.dual ? (enableFlag ? meta.dual.onLabel : meta.dual.offLabel) : (meta?.title || "Conferma");
 
       if (meta?.needsDoubleConfirm) {
-        const names = targets.map(u => u.nickname || u.email || u.id).join(", ");
         openDoubleConfirm(
-          `Stai per invertire lo stato di BAN su ${targets.length} utenti (${names}).`,
-          async () => { await applyBulkSimpleAction(active3x3Action, targets); }
+          `Stai per eseguire "${actionLabel}" su ${targets.length} utenti (${names}).`,
+          async () => { await applyBulkSimpleAction(active3x3Action, targets, enableFlag); }
         );
         return;
       }
 
-      const names = targets.map(u => u.nickname || u.email || u.id).join(", ");
-      if (!window.confirm(`${meta?.title || "Conferma"} per ${targets.length} utenti (${names})?`)) return;
+      if (!window.confirm(`${actionLabel} per ${targets.length} utenti (${names})?`)) return;
       try {
-        await applyBulkSimpleAction(active3x3Action, targets);
+        await applyBulkSimpleAction(active3x3Action, targets, enableFlag);
       } catch (e) {
         alert(e.message);
       }
-    };
-
-    // MODALE DEDICATO SOLO MESSAGGIO PERSONALE
-    function openUserMessageModal(targets) {
-      state.msgTargetUsers = targets;
-      const first = targets[0] || {};
-      const activeMsg = (targets.length === 1 && first.admin_message && typeof first.admin_message === "object")
-        ? first.admin_message
-        : {};
-
-      $("umTitle").textContent = targets.length === 1
-        ? `💬 Messaggio — ${first.nickname || first.email || "Utente"}`
-        : `💬 Messaggio a ${targets.length} utenti selezionati`;
-      $("umTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
-
-      $("umText").value = activeMsg.text || "";
-      $("umLink").value = activeMsg.link || "";
-      $("umLinkLabel").value = activeMsg.link_label || "";
-      $("umAckRequired").checked = activeMsg.ack_required !== false;
-      $("umError").textContent = "";
-      $("userMsgModal").classList.add("open");
     }
-
-    async function saveUserMessageOnly(clearMessageOnly = false) {
-      const targets = state.msgTargetUsers || [];
-      if (!targets.length) return;
-      $("umError").textContent = "";
-
-      const textVal = clearMessageOnly ? "" : $("umText").value.trim();
-      const linkVal = clearMessageOnly ? "" : $("umLink").value.trim();
-      const labelVal = clearMessageOnly ? "" : $("umLinkLabel").value.trim();
-      const ackRequired = $("umAckRequired").checked;
-
-      const msgObj = textVal
-        ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
-        : null;
-
-      if (!clearMessageOnly && !textVal) {
-        $("umError").textContent = "Inserisci un testo oppure usa 'Rimuovi messaggio'.";
-        return;
-      }
-
-      const confirmTxt = clearMessageOnly
-        ? `Rimuovere il messaggio attivo per ${targets.length} utenti?`
-        : `Inviare/salvare questo messaggio per ${targets.length} utenti?`;
-      if (!window.confirm(confirmTxt)) return;
-
-      try {
-        for (const u of targets) {
-          await adminFetch("/admin/users/update", {
-            method: "POST",
-            body: { id: u.id, admin_message: msgObj }
-          });
-        }
-        $("userMsgModal").classList.remove("open");
-        state.msgTargetUsers = [];
-        await loadAllData();
-        renderUserScrollList();
-      } catch (e) {
-        $("umError").textContent = e.message;
-      }
-    }
-
-    $("umSendBtn").onclick = () => saveUserMessageOnly(false);
-    $("umClearBtn").onclick = () => saveUserMessageOnly(true);
-    $("umCancelBtn").onclick = () => {
-      state.msgTargetUsers = [];
-      $("userMsgModal").classList.remove("open");
-    };
-
-    // MODALE DEDICATO SOLO ANTEPRIME MODULI
-    function openUserPreviewModal(targets) {
-      state.previewTargetUsers = targets;
-      const first = targets[0] || {};
-      const prevMods = (targets.length === 1 && Array.isArray(first.preview_modules))
-        ? first.preview_modules.map(x => String(x).toLowerCase())
-        : [];
-
-      $("upTitle").textContent = targets.length === 1
-        ? `👁️ Anteprime — ${first.nickname || first.email || "Utente"}`
-        : `👁️ Anteprime per ${targets.length} utenti selezionati`;
-      $("upTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
-
-      $("upChecks").innerHTML = SUITE_MODULES.map(m => `
-        <label class="check-item">
-          <input type="checkbox" data-up-prev="${m.id}" ${prevMods.includes(m.id) ? "checked" : ""} />
-          <span>${m.icon} ${escapeText(m.name)}</span>
-        </label>
-      `).join("");
-
-      $("upError").textContent = "";
-      $("userPreviewModal").classList.add("open");
-    }
-
-    $("upSaveBtn").onclick = async () => {
-      const targets = state.previewTargetUsers || [];
-      if (!targets.length) return;
-      $("upError").textContent = "";
-
-      const selectedPreviews = Array.from($("upChecks").querySelectorAll("[data-up-prev]:checked"))
-        .map(el => el.dataset.upPrev);
-
-      if (!window.confirm(`Salvare le anteprime selezionate per ${targets.length} utenti?`)) return;
-
-      try {
-        for (const u of targets) {
-          await adminFetch("/admin/users/update", {
-            method: "POST",
-            body: { id: u.id, preview_modules: selectedPreviews }
-          });
-        }
-        $("userPreviewModal").classList.remove("open");
-        state.previewTargetUsers = [];
-        await loadAllData();
-        renderUserScrollList();
-      } catch (e) {
-        $("upError").textContent = e.message;
-      }
-    };
-
-    $("upCancelBtn").onclick = () => {
-      state.previewTargetUsers = [];
-      $("userPreviewModal").classList.remove("open");
-    };
 
     function renderUsers() {
-      if (active3x3Action && !($("userPickerDrawer")?.classList.contains("hidden"))) {
-        renderUserScrollList();
-      }
+      if (!active3x3Action || $("userPickerDrawer")?.classList.contains("hidden")) return;
+      if (active3x3Action === "full_table") renderUserFullTable();
+      else renderUserScrollList();
     }
 
     // TAB 4: SUPPORTER
