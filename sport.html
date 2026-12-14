@@ -3,69 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sport — Ciav</title>
+  <title>Sport & Taccuino — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Ciav" />
   <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
       --bg: #f6f8fb;
       --card: #ffffff;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --surface-subtle: #f8fafc;
-      --surface-hover: #f1f5f9;
       --border: #e5e9f2;
       --text: #182032;
       --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
       --primary: #3b5bfd;
       --primary-hover: #2c48e5;
       --primary-soft: #eef2ff;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.14);
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --sky-text: #0369a1;
+      --green-soft: #dcfce7;
+      --green-text: #15803d;
       --amber-soft: #fef3c7;
       --amber-text: #b45309;
       --purple-soft: #f3e8ff;
       --purple-text: #7e22ce;
-      --teal-soft: #ccfbf1;
-      --teal-text: #0f766e;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --rose-soft: #ffe4e6;
+      --rose-text: #be123c;
+      --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --wa-bg: #25d366;
       --wa-hover: #1ebe5d;
+      --yt-bg: #dc2626;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
     }
 
     body.dark-theme {
       --bg: #0f172a;
       --card: #1e293b;
-      --surface: #1e293b;
-      --surface-soft: #263349;
-      --surface-subtle: #0f172a;
-      --surface-hover: #273549;
       --border: #334155;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
       --primary: #4f6bff;
       --primary-hover: #3b5bfd;
       --primary-soft: rgba(79, 107, 255, 0.18);
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.18);
+      --sky-soft: rgba(14, 165, 233, 0.2);
+      --sky-text: #38bdf8;
+      --green-soft: rgba(34, 197, 94, 0.2);
+      --green-text: #4ade80;
       --amber-soft: rgba(245, 158, 11, 0.2);
       --amber-text: #fbbf24;
       --purple-soft: rgba(168, 85, 247, 0.2);
       --purple-text: #d8b4fe;
-      --teal-soft: rgba(20, 184, 166, 0.2);
-      --teal-text: #5eead4;
-      --danger-soft: rgba(239, 68, 68, 0.22);
-      --danger-text: #fca5a5;
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --rose-text: #fda4af;
+      --danger-soft: rgba(185, 28, 28, 0.25);
+      --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
       --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
     }
@@ -74,7 +73,7 @@
 
     body {
       margin: 0;
-      padding: 20px 16px 36px;
+      padding: 20px 16px 42px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -89,10 +88,10 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding-bottom: 40px;
+      padding-bottom: 36px;
     }
 
-    /* TESTATA CON ICONA INFO IN FONDO A DESTRA DEL TITOLO */
+    /* TESTATA */
     .top-bar {
       display: flex;
       align-items: center;
@@ -100,91 +99,14 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-
-    .brand-inline {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-      width: 100%;
-    }
-
-    .brand-logo {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .title-info-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(15, 23, 42, 0.55);
-      color: #f1f5f9;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
-      touch-action: manipulation;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .title-info-btn:hover {
-      border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.25);
-    }
-
-    .top-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin-left: auto;
-    }
-
-    .datetime-ghost {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      opacity: 0.55;
-      white-space: nowrap;
-    }
-
-    .utility-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
     .quota-pill {
       font-size: 12.5px;
@@ -197,13 +119,7 @@
       white-space: nowrap;
     }
 
-    .tool-action {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
     .tool-btn {
       display: inline-flex;
       align-items: center;
@@ -219,131 +135,138 @@
       font-size: 17px;
       cursor: pointer;
     }
+    .tool-tooltip { display: none; }
 
-    /* RIQUADRO RETTANGOLARE PREFERITI + SOLO IN CHIARO */
-    .prefs-banner {
+    /* TACCUINO TILE */
+    .diary-tile {
+      width: 100%;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 20px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .prefs-trigger {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: transparent;
-      border: none;
-      padding: 0;
+      gap: 14px;
       color: var(--text);
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      touch-action: manipulation;
-      flex: 1;
-      min-width: 190px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
+    .diary-tile:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .diary-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .tile-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 22px;
       flex-shrink: 0;
     }
-    .tone-prefs { background: var(--amber-soft); }
-    .tone-tv { background: var(--primary-soft); }
-    .tone-standings { background: var(--accent-soft); }
-    .tone-ask { background: var(--purple-soft); }
-    .tone-soon { background: var(--teal-soft); }
-    .tone-notebook { background: var(--primary-soft); }
-
-    .prefs-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+    .diary-icon-big {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 24px;
     }
+    .tone-diary { background: var(--amber-soft); }
+    .tone-info { background: var(--primary-soft); }
+    .tone-bet { background: var(--purple-soft); }
+    .tone-other { background: var(--green-soft); }
+    .diary-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
 
-    .prefs-text strong {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .prefs-text span {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .prefs-right-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toggle-free-label {
+    .reveal-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 7px 12px;
+      justify-content: center;
+      gap: 0;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--text);
-      touch-action: manipulation;
-    }
-    .toggle-free-label input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .pill-edit {
+      color: var(--muted);
       font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .reveal-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .reveal-pill .pill-ext {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      touch-action: manipulation;
+      transition: max-width 0.22s ease, opacity 0.18s ease;
     }
-    .pill-edit:hover {
-      border-color: var(--primary);
-      background: var(--surface-hover);
-    }
+    .reveal-pill.is-revealed { gap: 5px; padding: 0 12px; }
+    .reveal-pill.is-revealed .pill-ext { max-width: 130px; opacity: 1; }
 
-    /* GRIGLIA 2x2 */
-    .quad-grid {
+    /* SELETTORE CENTRATO A TENDINA / SCROLL */
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hub-card.compact-divider {
+      width: fit-content;
+      max-width: calc(100% - 24px);
+      margin: 8px auto;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      align-items: center;
+    }
+    .hub-pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .hub-pill-trigger:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .hub-pill-trigger .accent { color: var(--primary); }
+    .hub-pill-trigger .sub-tag { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .hub-pill-trigger .edit-hint { font-size: 12px; opacity: 0.72; }
+
+    /* GRIGLIA 2 PRINCIPALI TASTI */
+    .main-actions-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-
-    .quad-tile {
+    .square-tile {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
       gap: 14px;
-      min-height: 142px;
+      min-height: 124px;
       padding: 16px;
       border-radius: 18px;
       background: var(--card);
@@ -353,511 +276,207 @@
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow);
-      touch-action: manipulation;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+    .square-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .square-body h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
 
-    .quad-tile:hover,
-    .quad-tile:focus-visible {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
-      outline: none;
+    /* FORM, SELETTORI & BOTTONI */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
     }
-
-    .quad-tile.is-dev {
-      border-style: dashed;
-    }
-
-    .quad-head {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .quad-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-hover);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .quad-tag.dev {
-      background: var(--teal-soft);
-      color: var(--teal-text);
-    }
-
-    .quad-body h2 {
-      margin: 0 0 3px;
-      font-size: 15.5px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .quad-body p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* RIQUADRO TACCUINO */
-    .notebook-tile {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--text);
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .notebook-tile:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .notebook-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .notebook-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .notebook-pill.has-items {
-      background: var(--primary-soft);
-      border-color: transparent;
-      color: var(--primary);
-    }
-
-    /* CARTELLE ESPANDIBILI / CHIUDIBILI AL CLICK (<details>) */
-    .folder-details {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      overflow: hidden;
-    }
-    .folder-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text);
-      background: var(--card);
-      user-select: none;
-      touch-action: manipulation;
-      transition: background-color 0.15s ease;
-    }
-    .folder-summary::-webkit-details-marker { display: none; }
-    .folder-summary:hover { background: var(--surface-hover); }
-    .folder-summary-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .folder-chev {
-      font-size: 11px;
-      color: var(--muted);
-      transition: transform 0.18s ease;
-    }
-    details[open] > .folder-summary .folder-chev {
-      transform: rotate(90deg);
-    }
-    .folder-content {
-      padding: 10px 12px 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* CHIP & CONTROLLI INTERNI ALLE MODALI */
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .pref-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(59, 91, 253, 0.25);
-    }
-    .pref-chip.team {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-    .pref-chip button {
-      border: none;
-      background: transparent;
-      color: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 0 2px;
-      line-height: 1;
-    }
-
-    .preset-chip {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .preset-chip:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .add-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--primary);
-    }
+    .field select { max-height: 220px; }
+    .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12); }
 
     .btn-primary {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      touch-action: manipulation;
-      transition: background 0.15s ease;
+      width: 100%; padding: 12px 16px; border: none; border-radius: 12px;
+      background: var(--primary); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
-    .token-micro {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
     }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
     .btn-danger-solid {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: none;
-      background: #dc2626;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
+      padding: 9px 14px; border-radius: 10px; border: none;
+      background: #dc2626; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .btn-action:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-
-    .btn-action.save-note {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: var(--amber-text);
-    }
-    .btn-action.save-note.saved {
-      background: var(--accent-soft);
-      border-color: transparent;
-      color: var(--accent);
-      cursor: default;
-    }
-
-    .btn-action.wa {
-      background: rgba(37, 211, 102, 0.15);
-      border-color: rgba(37, 211, 102, 0.45);
-      color: #4ade80;
-    }
-
-    .btn-action.danger {
-      background: var(--danger-soft);
-      border-color: transparent;
-      color: var(--danger-text);
-    }
-
-    .status-box {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-    .status-box.show { display: block; }
-    .status-box.error {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: transparent;
-    }
-
-    .event-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .event-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .event-card.free-tv {
-      border-left: 4px solid var(--accent);
-    }
-
-    .event-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+    .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip-btn.yt { background: var(--yt-bg); border-color: var(--yt-bg); color: #fff; }
+    .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
+    .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
+    .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
+    .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
     }
-    .badge.free {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .badge.pay {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-    }
+    .badge.ok { background: var(--green-soft); color: var(--green-text); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber-text); }
+    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
+    .badge.purple { background: var(--purple-soft); color: var(--purple-text); }
 
-    .table-wrap {
-      overflow-x: auto;
+    .status-box {
+      display: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-subtle);
+    }
+    .status-box.show { display: block; }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
+
+    /* DOCUMENTO SQUADRA FORMATTATO */
+    .doc-hero {
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, rgba(59, 91, 253, 0.16), rgba(14, 165, 233, 0.10));
       border: 1px solid var(--border);
-      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
+    .doc-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .doc-hero-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .doc-section {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .doc-section-title { font-size: 13.5px; font-weight: 800; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .doc-text { font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-line; margin: 0; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 400px;
+    .option-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
     }
+    .option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-    th, td {
-      text-align: left;
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-    th {
-      background: var(--surface-soft);
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    /* TABELLA CLASSIFICA */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 440px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    th { background: var(--card); color: var(--muted); font-size: 10.5px; text-transform: uppercase; font-weight: 800; }
     tr:last-child td { border-bottom: none; }
+    tr.highlight-team td { background: var(--primary-soft); font-weight: 800; }
 
-    .disclaimer-note {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface-soft);
+    /* SCHEDINA A CLICK */
+    .match-pick-card {
       border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pick-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .pick-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .pick-btn:hover { border-color: var(--primary); }
+    .pick-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
-    .notebook-item {
-      background: var(--card);
+    .summary-strip {
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--primary-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+    .summary-strip strong { display: block; font-size: 15px; color: var(--primary); }
+    .summary-strip span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* TACCUINO CARTELLE & CARD COMPATTE */
+    .folder-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .folder-card:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .compact-note-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
-    .notebook-item-title {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.25;
+    .compact-note-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
     }
-
-    .notebook-item-meta {
-      font-size: 11.5px;
-      color: var(--muted);
+    .compact-note-body {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      flex-direction: column;
+      gap: 8px;
     }
+    .compact-note-card.expanded .compact-note-body { display: flex; }
 
-    .empty-state {
-      text-align: center;
-      padding: 18px 12px;
-      color: var(--muted);
-      font-size: 12.5px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
+    .disclaimer-note {
+      padding: 9px 12px; border-radius: 10px; font-size: 11.5px; color: var(--muted);
+      background: var(--surface-subtle); border: 1px solid var(--border); line-height: 1.45;
     }
+    .empty-state { text-align: center; padding: 20px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
 
-    /* FINESTRE MODALI */
+    /* MODALI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -865,79 +484,25 @@
       z-index: 9999;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-backdrop.top-layer { z-index: 10050; }
-
+    .modal-backdrop.top-layer { z-index: 10060; }
     .modal-box {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 18px;
       width: 100%;
-      max-width: 700px;
-      max-height: 85dvh;
+      max-width: 680px;
+      max-height: 86dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
     }
-    .modal-box.compact { max-width: 440px; }
-
-    .modal-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .modal-header h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .modal-body {
-      padding: 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-intro {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .modal-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .confirm-check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .confirm-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .modal-box.compact { max-width: 450px; }
+    .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 
     .toast {
       position: fixed;
@@ -956,51 +521,47 @@
       z-index: 10100;
     }
     .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
 
     @media (max-width: 680px) {
-      body { padding: 14px 12px 28px; }
-      .datetime-ghost { display: none; }
-      .quad-grid { gap: 10px; }
-      .quad-tile { min-height: 128px; padding: 14px; border-radius: 16px; }
-      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 11px; }
-      .grid-2 { grid-template-columns: 1fr; }
+      body { padding: 14px 12px 32px; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .main-actions-grid { grid-template-columns: 1fr; }
+      .form-grid, .summary-strip { grid-template-columns: 1fr; }
+      .pick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body class="dark-theme">
   <div class="container">
+    <!-- TESTATA -->
     <header class="top-bar">
       <div class="brand-inline">
-        <img class="brand-logo" src="Assets/sport_logo.png" alt="Sport" onerror="this.src='Assets/logo.webp'" />
+        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Ciav Sport" />
         <div class="brand-text">
-          <div class="title-row">
-            <h1>⚽ Sport</h1>
-            <button type="button" class="title-info-btn" id="btn-open-guide" aria-label="Guida">ℹ️</button>
-          </div>
+          <h1>⚽ Sport & Taccuino</h1>
         </div>
       </div>
 
       <div class="top-controls">
-        <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
-
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
         <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
           <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
-
           <div class="tool-action">
             <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
               <span id="theme-icon">☀️</span>
             </button>
           </div>
-
           <div class="tool-action">
             <a class="tool-btn" href="login.html" aria-label="Profilo">
               <span>👤</span>
               <span data-profile-label style="display: none;">Accedi</span>
             </a>
           </div>
-
           <div class="tool-action">
-            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home">
+            <a class="tool-btn" href="index.html" aria-label="Home">
               <span>🏠</span>
             </a>
           </div>
@@ -1008,379 +569,277 @@
       </div>
     </header>
 
-    <!-- RIQUADRO RETTANGOLARE: PREFERITI + SOLO IN CHIARO -->
-    <section class="prefs-banner" aria-label="Preferiti e filtro TV">
-      <button type="button" class="prefs-trigger" id="btn-open-prefs">
-        <span class="tile-icon tone-prefs" aria-hidden="true">⭐</span>
-        <span class="prefs-text">
-          <strong id="prefs-summary">Preferiti</strong>
-          <span id="prefs-sub"></span>
-        </span>
-      </button>
-
-      <div class="prefs-right-controls">
-        <label class="toggle-free-label">
-          <input type="checkbox" id="chk-solo-chiaro" />
-          📺 In chiaro
-        </label>
-        <button type="button" class="pill-edit" id="btn-edit-prefs">⚙️</button>
-      </div>
-    </section>
-
-    <!-- GRIGLIA 2x2 -->
-    <section class="quad-grid" aria-label="Sezioni Sport">
-      <button type="button" class="quad-tile" id="btn-open-tv">
-        <div class="quad-head">
-          <span class="tile-icon tone-tv" aria-hidden="true">📺</span>
-          <span class="quad-tag">1 ⚡</span>
-        </div>
-        <div class="quad-body">
-          <h2>In TV & Orari</h2>
-          <p>Dirette e canali</p>
-        </div>
-      </button>
-
-      <button type="button" class="quad-tile" id="btn-open-standings">
-        <div class="quad-head">
-          <span class="tile-icon tone-standings" aria-hidden="true">🏆</span>
-          <span class="quad-tag">1 ⚡</span>
-        </div>
-        <div class="quad-body">
-          <h2>Classifiche</h2>
-          <p>Punti e turno</p>
-        </div>
-      </button>
-
-      <button type="button" class="quad-tile" id="btn-open-ask">
-        <div class="quad-head">
-          <span class="tile-icon tone-ask" aria-hidden="true">🔍</span>
-          <span class="quad-tag">1 ⚡</span>
-        </div>
-        <div class="quad-body">
-          <h2>Cerca evento</h2>
-          <p>Partita o gara</p>
-        </div>
-      </button>
-
-      <button type="button" class="quad-tile is-dev" id="btn-open-predictions">
-        <div class="quad-head">
-          <span class="tile-icon tone-soon" aria-hidden="true">🎯</span>
-          <span class="quad-tag dev">In sviluppo</span>
-        </div>
-        <div class="quad-body">
-          <h2>Pronostici</h2>
-          <p>In fase di sviluppo</p>
-        </div>
-      </button>
-    </section>
-
-    <!-- RIQUADRO TACCUINO -->
-    <button type="button" class="notebook-tile" id="btn-open-notebook">
-      <span class="notebook-left">
-        <span class="tile-icon tone-notebook" aria-hidden="true">📒</span>
-        <span class="prefs-text">
+    <!-- TACCUINO (CARTELLE & SOTTOCARTELLE CON CARD COMPATTE) -->
+    <button type="button" class="diary-tile" id="btn-open-taccuino">
+      <span class="diary-left">
+        <span class="tile-icon diary-icon-big tone-diary" aria-hidden="true">📓</span>
+        <span class="diary-text">
           <strong>Taccuino</strong>
-          <span>TV • Classifiche • Eventi</span>
         </span>
       </span>
-      <span class="notebook-pill" id="notebook-count-pill">0</span>
+      <span class="reveal-pill" id="taccuino-count-pill">
+        <span id="taccuino-count-num">0</span>
+        <span class="pill-ext" id="taccuino-count-ext">salvati</span>
+      </span>
     </button>
-  </div>
 
-  <!-- MODALE INFO -->
-  <div class="modal-backdrop top-layer" id="guide-modal" role="dialog" aria-modal="true">
-    <div class="modal-box compact">
-      <div class="modal-header">
-        <h3>ℹ️ Guida rapida</h3>
-        <button type="button" class="btn-secondary" data-close-modal="guide-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="event-card"><strong>⭐ Preferiti:</strong> salva campionati e squadre per filtrare TV e classifiche.</div>
-        <div class="event-card"><strong>📺 / 🏆 / 🔍:</strong> controlla dirette TV, classifiche o cerca un evento specifico.</div>
-        <div class="event-card"><strong>📒 Taccuino:</strong> le cartelle TV, Classifiche ed Eventi si aprono e chiudono al click.</div>
-      </div>
-      <div class="modal-footer" style="justify-content:flex-end;">
-        <button type="button" class="btn-primary" style="width:auto;" data-close-modal="guide-modal">Ok</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 1: PREFERITI -->
-  <div class="modal-backdrop" id="prefs-modal" role="dialog" aria-modal="true" aria-labelledby="prefs-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="prefs-modal-title">⭐ Preferiti</h3>
-        <button type="button" class="btn-secondary" data-close-modal="prefs-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div>
-          <div class="chips-wrap" id="quick-presets">
-            <button type="button" class="preset-chip" data-add-camp="Serie A">+ Serie A</button>
-            <button type="button" class="preset-chip" data-add-camp="Champions League">+ Champions</button>
-            <button type="button" class="preset-chip" data-add-camp="Serie B">+ Serie B</button>
-            <button type="button" class="preset-chip" data-add-camp="Serie C">+ Serie C</button>
-            <button type="button" class="preset-chip" data-add-camp="Serie D - Girone H">+ Serie D - H</button>
-            <button type="button" class="preset-chip" data-add-camp="Serie D - Girone I">+ Serie D - I</button>
-            <button type="button" class="preset-chip" data-add-camp="Formula 1">+ Formula 1</button>
-            <button type="button" class="preset-chip" data-add-camp="MotoGP">+ MotoGP</button>
-            <button type="button" class="preset-chip" data-add-camp="ATP Tennis">+ ATP Tennis</button>
-            <button type="button" class="preset-chip" data-add-camp="LBA Basket">+ LBA Basket</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
+    <!-- SELETTORE CENTRATO A TENDINA / SCROLL (NO SCRITTURA LIBERA) -->
+    <section class="hub-card" id="sport-hub-card">
+      <div id="sport-hub-picker-box" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="form-grid">
           <div class="field">
-            <label for="input-campionato">Campionato / Girone</label>
-            <div class="add-row">
-              <input type="text" id="input-campionato" placeholder="Es. Serie D - Girone I..." maxlength="80" />
-              <button type="button" class="btn-secondary" id="btn-add-camp">➕</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="input-squadra">Squadra / Atleta</label>
-            <div class="add-row">
-              <input type="text" id="input-squadra" placeholder="Es. Reggina, Milan, Sinner..." maxlength="60" />
-              <button type="button" class="btn-secondary" id="btn-add-team">➕</button>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="chips-wrap" id="saved-prefs-chips"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 2: IN TV & ORARI -->
-  <div class="modal-backdrop" id="tv-modal" role="dialog" aria-modal="true" aria-labelledby="tv-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="tv-modal-title">📺 In TV & Orari</h3>
-        <button type="button" class="btn-secondary" data-close-modal="tv-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="tv-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <div class="grid-2">
-            <div class="field">
-              <label for="tv-periodo">Periodo</label>
-              <select id="tv-periodo">
-                <option value="oggi_domani">Oggi e domani</option>
-                <option value="prossimi_giorni" selected>Prossimi 3-4 giorni</option>
-                <option value="settimana">Tutta la settimana</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tv-squadra">Squadra / Atleta</label>
-              <select id="tv-squadra">
-                <option value="">Tutte le preferite</option>
-              </select>
-            </div>
-          </div>
-          <button type="button" class="btn-primary" id="btn-cerca-tv">
-            <span>📺 Cerca TV</span>
-            <span class="token-micro">1 ⚡</span>
-          </button>
-          <div id="status-tv" class="status-box"></div>
-        </div>
-
-        <div id="tv-result-view" style="display:none; flex-direction:column; gap:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <strong id="tv-res-title" style="font-size:15px;">📺 TV</strong>
-            <div class="btn-row">
-              <button type="button" class="btn-action save-note" id="btn-save-tv">⭐ Salva</button>
-              <button type="button" class="btn-secondary" data-arm-label="Pulisci" id="btn-clear-tv">🧹</button>
-              <button type="button" class="btn-action" data-arm-label="Copia" id="btn-copy-tv">📋</button>
-              <button type="button" class="btn-action wa" data-arm-label="WhatsApp" id="btn-wa-tv">💬</button>
-            </div>
-          </div>
-          <p id="tv-res-summary" style="margin:0; font-size:13px; color:var(--muted);"></p>
-          <div id="tv-events-list" class="event-list"></div>
-          <div id="tv-res-notice" class="disclaimer-note"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 3: CLASSIFICHE & TURNO -->
-  <div class="modal-backdrop" id="standings-modal" role="dialog" aria-modal="true" aria-labelledby="standings-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="standings-modal-title">🏆 Classifiche</h3>
-        <button type="button" class="btn-secondary" data-close-modal="standings-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="st-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <div class="grid-2">
-            <div class="field">
-              <label for="select-camp-saved">Preferiti</label>
-              <select id="select-camp-saved">
-                <option value="">—</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="input-camp-custom">Altro campionato</label>
-              <input type="text" id="input-camp-custom" placeholder="Es. Serie D - Girone I..." />
-            </div>
-          </div>
-          <button type="button" class="btn-primary" id="btn-cerca-standings">
-            <span>🏆 Carica classifica</span>
-            <span class="token-micro">1 ⚡</span>
-          </button>
-          <div class="btn-row">
-            <a class="btn-action" href="https://www.tuttocampo.it" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo</a>
-            <a class="btn-action" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it</a>
-            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND</a>
-          </div>
-          <div id="status-standings" class="status-box"></div>
-        </div>
-
-        <div id="st-result-view" style="display:none; flex-direction:column; gap:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <strong id="st-res-title" style="font-size:15px;">🏆 Classifica</strong>
-            <div class="btn-row">
-              <button type="button" class="btn-action save-note" id="btn-save-st">⭐ Salva</button>
-              <button type="button" class="btn-secondary" data-arm-label="Pulisci" id="btn-clear-st">🧹</button>
-              <button type="button" class="btn-action" data-arm-label="Copia" id="btn-copy-st">📋</button>
-              <button type="button" class="btn-action wa" data-arm-label="WhatsApp" id="btn-wa-st">💬</button>
-            </div>
-          </div>
-          <p id="st-res-summary" style="margin:0; font-size:13px; color:var(--muted);"></p>
-          <div id="st-next-turn"></div>
-          <div class="table-wrap" id="st-table-wrap" style="display:none;">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Squadra / Atleta</th>
-                  <th>Pt</th>
-                  <th>Dettagli</th>
-                </tr>
-              </thead>
-              <tbody id="st-tbody"></tbody>
-            </table>
-          </div>
-          <div id="st-res-notice" class="disclaimer-note"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 4: CERCA EVENTO -->
-  <div class="modal-backdrop" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="ask-modal-title">🔍 Cerca evento</h3>
-        <button type="button" class="btn-secondary" data-close-modal="ask-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="ask-input-view" style="display:flex; flex-direction:column; gap:12px;">
-          <div class="field">
-            <label for="ask-squadra">Squadra / Atleta (opz.)</label>
-            <select id="ask-squadra">
-              <option value="">Qualsiasi / Scrivi nella domanda</option>
+            <label for="sel-sport">Disciplina</label>
+            <select id="sel-sport" size="4">
+              <option value="calcio" selected>⚽ Calcio</option>
+              <option value="basket">🏀 Basket</option>
+              <option value="tennis">🎾 Tennis</option>
+              <option value="motori">🏎️ Motori (F1 / MotoGP)</option>
+              <option value="ciclismo">🚴 Ciclismo</option>
             </select>
           </div>
-          <div class="field">
-            <label for="ask-input">Domanda</label>
-            <textarea id="ask-input" rows="2" maxlength="600" placeholder="Partita, gara, orario o canale..."></textarea>
+
+          <div class="field" id="wrap-campionato">
+            <label for="sel-campionato">Competizione / Categoria</label>
+            <select id="sel-campionato" size="4"></select>
           </div>
-          <button type="button" class="btn-primary" id="btn-cerca-ask">
-            <span>🔍 Cerca</span>
-            <span class="token-micro">1 ⚡</span>
-          </button>
-          <div id="status-ask" class="status-box"></div>
+
+          <div class="field full" id="wrap-squadra">
+            <label for="sel-squadra">Squadra / Protagonista (scroll)</label>
+            <select id="sel-squadra" size="6"></select>
+          </div>
         </div>
 
-        <div id="ask-result-view" style="display:none; flex-direction:column; gap:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <strong id="ask-res-title" style="font-size:15px;">🔍 Risposta</strong>
-            <div class="btn-row">
-              <button type="button" class="btn-action save-note" id="btn-save-ask">⭐ Salva</button>
-              <button type="button" class="btn-secondary" data-arm-label="Pulisci" id="btn-clear-ask">🧹</button>
-              <button type="button" class="btn-action" data-arm-label="Copia" id="btn-copy-ask">📋</button>
-              <button type="button" class="btn-action wa" data-arm-label="WhatsApp" id="btn-wa-ask">💬</button>
-            </div>
-          </div>
-          <div id="ask-res-body" style="font-size:14px; white-space:pre-wrap;"></div>
-          <div id="ask-events-list" class="event-list"></div>
-          <div id="ask-res-notice" class="disclaimer-note"></div>
-        </div>
+        <button type="button" class="btn-primary" id="btn-confirm-selection">✓ Fissa selezione al centro</button>
       </div>
-    </div>
+
+      <div id="sport-hub-active-box" class="hidden">
+        <button type="button" class="hub-pill-trigger" id="btn-change-selection" aria-label="Cambia selezione">
+          <span id="active-sport-icon">⚽</span>
+          <span class="accent" id="active-entity-label">Squadra</span>
+          <span class="sub-tag" id="active-league-label"></span>
+          <span class="edit-hint">✏️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- I 2 TASTI PRINCIPALI -->
+    <section class="main-actions-grid" id="sport-main-actions" aria-label="Funzioni Sport">
+      <button type="button" class="square-tile" id="btn-open-info-doc">
+        <div class="square-head">
+          <span class="tile-icon tone-info" aria-hidden="true">📄</span>
+          <span class="reveal-pill" data-reveal-pill><span>📺</span><span class="pill-ext">Doc & TV</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Info & Dirette TV</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-pronostici">
+        <div class="square-head">
+          <span class="tile-icon tone-bet" aria-hidden="true">🎯</span>
+          <span class="reveal-pill" data-reveal-pill><span>⚡</span><span class="pill-ext">Pronostici</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Pronostici & Schedine</h2>
+        </div>
+      </button>
+    </section>
   </div>
 
-  <!-- MODALE 5: PRONOSTICI (IN FASE DI SVILUPPO) -->
-  <div class="modal-backdrop" id="predictions-modal" role="dialog" aria-modal="true" aria-labelledby="predictions-modal-title">
-    <div class="modal-box compact">
-      <div class="modal-header">
-        <h3 id="predictions-modal-title">🎯 Pronostici</h3>
-        <button type="button" class="btn-secondary" data-close-modal="predictions-modal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="event-card">
-          <span class="badge">In fase di sviluppo</span>
-          <div style="font-size:13.5px; margin-top:4px;">Questa sezione è attualmente in fase di sviluppo.</div>
-        </div>
-      </div>
-      <div class="modal-footer" style="justify-content:flex-end;">
-        <button type="button" class="btn-primary" style="width:auto;" data-close-modal="predictions-modal">Ok</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 6: TACCUINO (CARTELLE CHIUDIBILI / ESPANDIBILI) -->
-  <div class="modal-backdrop" id="notebook-modal" role="dialog" aria-modal="true" aria-labelledby="notebook-modal-title">
+  <!-- MODALE 1: DOCUMENTO SQUADRA ALLA DATA (INFO, DIRETTA TV, CLASSIFICHE, NOVITÀ, FORMA, YOUTUBE) -->
+  <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="notebook-modal-title">📒 Taccuino</h3>
-        <button type="button" class="btn-secondary" data-close-modal="notebook-modal">✕</button>
+        <h3 id="doc-modal-title">📄 Documento Squadra</h3>
+        <button type="button" class="btn-secondary" data-close-modal="doc-modal">✕</button>
       </div>
+      <div class="modal-body">
+        <div id="doc-form-view" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="option-card">
+            <div class="option-top">
+              <strong id="doc-target-summary">⚽ Squadra • Competizione</strong>
+              <span class="badge sky" id="doc-date-preview"></span>
+            </div>
+            <div class="option-meta">
+              Genera un documento datato con prossimo evento & TV, ultimi risultati, classifica completa (campionato ed eventuali coppe europee/internazionali), ultime novità, stato di forma incrociato e link YouTube (Sky Sport / DAZN).
+            </div>
+          </div>
 
-      <div class="modal-body" id="notebook-list-view">
-        <div id="notebook-list" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
-
-      <div class="modal-body" id="notebook-detail-view" style="display:none;">
-        <div>
-          <button type="button" class="btn-secondary" id="btn-notebook-back">← Indietro</button>
+          <button type="button" class="btn-primary" id="btn-generate-doc">📄 Genera Documento Squadra (1 token)</button>
+          <div id="status-doc" class="status-box"></div>
         </div>
-        <strong id="notebook-detail-title" style="font-size:15.5px;"></strong>
-        <div id="notebook-detail-meta" style="font-size:12px; color:var(--muted);"></div>
-        <div id="notebook-detail-rendered" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
 
-      <div class="modal-footer" id="notebook-detail-footer" style="display:none;">
-        <div class="btn-row">
-          <button type="button" class="btn-action" data-arm-label="Copia" id="btn-notebook-copy">📋</button>
-          <button type="button" class="btn-action wa" data-arm-label="WhatsApp" id="btn-notebook-wa">💬</button>
+        <div id="doc-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="btn-secondary" id="btn-doc-back-form">← Nuova ricerca</button>
+            <div class="btn-row">
+              <button type="button" class="chip-btn save-note" id="btn-doc-save">⭐ Taccuino</button>
+              <button type="button" class="chip-btn" id="btn-doc-copy">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-doc-wa">💬 WhatsApp</button>
+            </div>
+          </div>
+          <div id="doc-rendered-content" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
-        <button type="button" class="btn-action danger" data-arm-label="Elimina" id="btn-notebook-delete">🗑️</button>
       </div>
     </div>
   </div>
 
-  <!-- MODALE CONFERMA PULIZIA -->
-  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
-    <div class="modal-box compact">
+  <!-- MODALE 2: PRONOSTICI & SCHEDINE -->
+  <div class="modal-backdrop" id="bet-modal" role="dialog" aria-modal="true" aria-labelledby="bet-modal-title">
+    <div class="modal-box">
       <div class="modal-header">
-        <h3 id="confirm-clear-title">🧹 Pulisci</h3>
-        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+        <h3 id="bet-modal-title">🎯 Pronostici & Schedine</h3>
+        <button type="button" class="btn-secondary" data-close-modal="bet-modal">✕</button>
       </div>
       <div class="modal-body">
-        <p class="modal-intro" style="color:var(--text);">
-          I risultati attuali verranno rimossi. I report salvati nel Taccuino restano al sicuro.
-        </p>
-        <label class="confirm-check">
-          <input type="checkbox" id="chk-skip-clear-warn" />
-          <span>Non mostrare più</span>
-        </label>
+        <div class="btn-row">
+          <button type="button" class="chip-btn active" data-bet-sub="stats">📊 Statistiche</button>
+          <button type="button" class="chip-btn" data-bet-sub="manual">✍️ Schedina a Click</button>
+          <button type="button" class="chip-btn" data-bet-sub="ai3">⚡ 3 Schedine Token</button>
+        </div>
+
+        <!-- SOTTOSEZIONE A: STATISTICHE PRINCIPALI -->
+        <div id="bet-sub-stats" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="option-card">
+            <strong id="stats-target-title">Statistiche principali</strong>
+            <div class="option-meta">Consulta forma recente, gol fatti/subiti e trend del turno selezionato.</div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-load-stats">📊 Carica Statistiche Turno (1 token)</button>
+          <div id="status-stats" class="status-box"></div>
+          <div id="result-stats" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- SOTTOSEZIONE B: COMPILAZIONE SCHEDINA A MANO A SOLI CLICK -->
+        <div id="bet-sub-manual" style="display:none; flex-direction:column; gap:10px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="man-stake">Importo da investire (€)</label>
+              <select id="man-stake">
+                <option value="2">2 €</option>
+                <option value="5" selected>5 €</option>
+                <option value="10">10 €</option>
+                <option value="15">15 €</option>
+                <option value="20">20 €</option>
+                <option value="30">30 €</option>
+                <option value="50">50 €</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="man-target-win">Vincita sperata (€)</label>
+              <select id="man-target-win">
+                <option value="15">15 €</option>
+                <option value="25" selected>25 €</option>
+                <option value="50">50 €</option>
+                <option value="100">100 €</option>
+                <option value="200">200 €</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="manual-matches-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div class="summary-strip" id="manual-summary-strip">
+            <div>
+              <strong id="man-sum-picks">0</strong>
+              <span>Selezioni</span>
+            </div>
+            <div>
+              <strong id="man-sum-odds">1,00</strong>
+              <span>Quota indicativa</span>
+            </div>
+            <div>
+              <strong id="man-sum-payout">0,00 €</strong>
+              <span>Potenziale (vs <span id="man-sum-goal">25 €</span>)</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="chip-btn save-note" id="btn-man-save">⭐ Salva in Taccuino</button>
+            <button type="button" class="chip-btn" id="btn-man-copy">📋 Copia</button>
+            <button type="button" class="chip-btn wa" id="btn-man-wa">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" id="btn-man-reset">🧹 Azzera</button>
+          </div>
+          <div class="disclaimer-note">🔒 I valori di budget e vincita sperata restano nel tuo archivio personale/cloud. Quote e stime sono indicative.</div>
+        </div>
+
+        <!-- SOTTOSEZIONE C: ALMENO 3 SCHEDINE PRONTE (1 TOKEN) -->
+        <div id="bet-sub-ai3" style="display:none; flex-direction:column; gap:10px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ai-stake">Quanto intendi investire (€)</label>
+              <select id="ai-stake">
+                <option value="2">2 €</option>
+                <option value="5" selected>5 €</option>
+                <option value="10">10 €</option>
+                <option value="15">15 €</option>
+                <option value="20">20 €</option>
+                <option value="30">30 €</option>
+                <option value="50">50 €</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ai-target-win">Quanto speri di vincere (€)</label>
+              <select id="ai-target-win">
+                <option value="15">15 €</option>
+                <option value="25" selected>25 €</option>
+                <option value="50">50 €</option>
+                <option value="100">100 €</option>
+                <option value="200">200 €</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-generate-3-slips">⚡ Genera 3 Schedine Pronte (1 token)</button>
+          <div id="status-ai3" class="status-box"></div>
+          <div id="result-ai3" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div class="disclaimer-note">🔒 Privacy garantita: vengono inviati solo parametri di turno, budget e vincita desiderata, senza dati personali. Simulazioni a scopo informativo.</div>
+        </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
-        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Pulisci</button>
+    </div>
+  </div>
+
+  <!-- MODALE 3: TACCUINO (CARTELLE SQUADRE / PRONOSTICI + SOTTOCARTELLE + CARD COMPATTE) -->
+  <div class="modal-backdrop" id="taccuino-modal" role="dialog" aria-modal="true" aria-labelledby="taccuino-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="taccuino-modal-title">📓 Taccuino</h3>
+        <button type="button" class="btn-secondary" data-close-modal="taccuino-modal">✕</button>
       </div>
+
+      <!-- LIVELLO 1: CARTELLE PRINCIPALI (SQUADRE + PRONOSTICI + ALTRO) -->
+      <div class="modal-body" id="tac-folders-view">
+        <div id="tac-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 2: SOTTOCARTELLE DENTRO LA CARTELLA -->
+      <div class="modal-body" id="tac-subfolders-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-tac-to-folders">← Cartelle</button>
+          <strong id="tac-folder-header" style="font-size:15px;">📁 Cartella</strong>
+        </div>
+        <div id="tac-subfolders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 3: ELENCO CARD COMPATTE NELLA SOTTOCARTELLA -->
+      <div class="modal-body" id="tac-items-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-tac-to-subfolders">← Sottocartelle</button>
+          <strong id="tac-subfolder-header" style="font-size:14.5px;">📂 Sottocartella</strong>
+        </div>
+        <div id="tac-items-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DETTAGLIO DOCUMENTO / SCHEDA COMPLETA -->
+  <div class="modal-backdrop top-layer" id="full-doc-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="full-doc-viewer-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="full-doc-viewer-title">Documento</h3>
+        <button type="button" class="btn-secondary" data-close-modal="full-doc-viewer-modal">✕</button>
+      </div>
+      <div class="modal-body" id="full-doc-viewer-body"></div>
+      <div class="modal-footer" id="full-doc-viewer-footer"></div>
     </div>
   </div>
 
@@ -1388,27 +847,177 @@
 
   <script src="quota.js"></script>
   <script>
-    const THEME_STORAGE_KEY = "creabuild_theme_mode";
-    const PREFS_STORAGE_KEY = "ciavia_sport_prefs_v1";
-    const ARCHIVE_STORAGE_KEY = "ciavia_sport_archive_v1";
-    const SKIP_CLEAR_WARN_KEY = "ciavia_sport_skip_clear_warn_v1";
-    const MAX_ARCHIVE_ITEMS = 30;
-    const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+    const THEME_KEY = "creabuild_theme_mode";
+    const TACCUINO_KEY = "ciavia_sport_archive_v1";
+    const SPORT_SEL_KEY = "ciavia_sport_selection_v1";
 
-    // --- TEMA & DATA/ORA ---
-    const datetimeEl = document.getElementById("live-datetime");
+    const SPORTS_CATALOG = {
+      calcio: {
+        icon: "⚽",
+        label: "Calcio",
+        leagues: {
+          serie_a: {
+            label: "Serie A",
+            teams: ["Atalanta", "Bologna", "Cagliari", "Como", "Empoli", "Fiorentina", "Genoa", "Inter", "Juventus", "Lazio", "Lecce", "Milan", "Monza", "Napoli", "Parma", "Roma", "Torino", "Udinese", "Venezia", "Verona"]
+          },
+          serie_b: {
+            label: "Serie B",
+            teams: ["Bari", "Brescia", "Carrarese", "Catanzaro", "Cesena", "Cittadella", "Cosenza", "Cremonese", "Frosinone", "Juve Stabia", "Mantova", "Modena", "Palermo", "Pisa", "Reggiana", "Salernitana", "Sampdoria", "Sassuolo", "Spezia", "Südtirol"]
+          },
+          serie_c: {
+            label: "Serie C (Girone A / B / C)",
+            teams: ["Avellino", "Benevento", "Catania", "Cerignola", "Entella", "Foggia", "L.R. Vicenza", "Monopoli", "Padova", "Perugia", "Pescara", "Potenza", "Ternana", "Trapani", "Triestina"]
+          },
+          euro_top: {
+            label: "Premier / Liga / Bundesliga / Ligue 1",
+            teams: ["Arsenal", "Aston Villa", "Atletico Madrid", "Barcellona", "Bayer Leverkusen", "Bayern Monaco", "Borussia Dortmund", "Chelsea", "Liverpool", "Manchester City", "PSG", "Real Madrid"]
+          },
+          mondiali_naz: {
+            label: "Nazionali & Coppe Internazionali",
+            teams: ["Italia", "Argentina", "Brasile", "Francia", "Germania", "Inghilterra", "Olanda", "Portogallo", "Spagna"]
+          }
+        }
+      },
+      basket: {
+        icon: "🏀",
+        label: "Basket",
+        leagues: {
+          lba_euro: {
+            label: "Serie A LBA & Eurolega",
+            teams: ["Olimpia Milano", "Virtus Bologna", "Reyer Venezia", "Pallacanestro Trieste", "Derthona Tortona", "Real Madrid", "Panathinaikos", "Fenerbahce"]
+          },
+          nba: {
+            label: "NBA",
+            teams: ["Boston Celtics", "Denver Nuggets", "Golden State Warriors", "LA Lakers", "Milwaukee Bucks", "New York Knicks", "Oklahoma City Thunder"]
+          }
+        }
+      },
+      tennis: {
+        icon: "🎾",
+        label: "Tennis",
+        leagues: {
+          atp_wta: {
+            label: "ATP & WTA Tour",
+            teams: ["Jannik Sinner", "Carlos Alcaraz", "Novak Djokovic", "Lorenzo Musetti", "Jasmine Paolini", "Iga Swiatek"]
+          }
+        }
+      },
+      motori: {
+        icon: "🏎️",
+        label: "Motori",
+        leagues: {
+          f1_motogp: {
+            label: "Formula 1 & MotoGP",
+            teams: ["Scuderia Ferrari", "Red Bull Racing", "McLaren", "Mercedes AMG", "Ducati Lenovo", "Aprilia Racing"]
+          }
+        }
+      },
+      ciclismo: {
+        icon: "🚴",
+        label: "Ciclismo",
+        leagues: {
+          worldtour: {
+            label: "UCI WorldTour",
+            teams: ["UAE Team Emirates", "Team Visma | Lease a Bike", "Soudal Quick-Step", "INEOS Grenadiers", "Lidl-Trek"]
+          }
+        }
+      }
+    };
+
+    const selSport = document.getElementById("sel-sport");
+    const selCampionato = document.getElementById("sel-campionato");
+    const selSquadra = document.getElementById("sel-squadra");
+    const hubCard = document.getElementById("sport-hub-card");
+
+    let currentSelection = {
+      sport: "calcio",
+      league: "serie_a",
+      team: "Juventus",
+      locked: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    async function copyText(txt) {
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("✅ Copiato negli appunti!");
+      } catch {
+        showToast("⚠️ Copia non riuscita");
+      }
+    }
+
+    function openWhatsApp(txt) {
+      if (!txt) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(txt);
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => { if (e.target === bd) closeModal(bd.id); });
+    });
+
+    const pillTimers = new WeakMap();
+    document.querySelectorAll("[data-reveal-pill]").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll(".reveal-pill.is-revealed").forEach(el => {
+          if (el !== pill) el.classList.remove("is-revealed");
+        });
+        pill.classList.add("is-revealed");
+        clearTimeout(pillTimers.get(pill));
+        pillTimers.set(pill, setTimeout(() => pill.classList.remove("is-revealed"), 3000));
+      });
+    });
+
+    const btnTheme = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
+    const datetimeEl = document.getElementById("live-datetime");
 
     function applyTheme(mode) {
       const isDark = mode !== "light";
       document.body.classList.toggle("dark-theme", isDark);
       if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
     }
-    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
-    document.getElementById("btn-theme")?.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
-    });
+    btnTheme.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
     function updateDateTime() {
       if (!datetimeEl) return;
@@ -1420,886 +1029,871 @@
     updateDateTime();
     setInterval(updateDateTime, 30000);
 
-    // --- HELPERS ---
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
+    function populateLeagues(sportKey, preferredLeague) {
+      const sp = SPORTS_CATALOG[sportKey] || SPORTS_CATALOG.calcio;
+      const entries = Object.entries(sp.leagues);
+      selCampionato.innerHTML = entries.map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v.label)}</option>`).join("");
+      const chosenLeague = (preferredLeague && sp.leagues[preferredLeague]) ? preferredLeague : entries[0][0];
+      selCampionato.value = chosenLeague;
+      return chosenLeague;
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&" + "amp;")
-        .replace(/</g, "&" + "lt;")
-        .replace(/>/g, "&" + "gt;")
-        .replace(/"/g, "&" + "quot;")
-        .replace(/'/g, "&" + "#39;");
+    function populateTeams(sportKey, leagueKey, preferredTeam) {
+      const sp = SPORTS_CATALOG[sportKey] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[leagueKey] || Object.values(sp.leagues)[0];
+      const list = lg ? lg.teams : [];
+      selSquadra.innerHTML = list.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      const chosenTeam = (preferredTeam && list.includes(preferredTeam)) ? preferredTeam : (list[0] || "");
+      selSquadra.value = chosenTeam;
+      return chosenTeam;
     }
 
-    function setStatus(id, msg, isError = false) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
-      el.textContent = msg;
-      el.className = isError ? "status-box show error" : "status-box show";
-    }
+    function syncHubUi() {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const teamName = currentSelection.team || "";
 
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      document.body.style.overflow = "hidden";
-      el.classList.add("open");
-      if (window.CiavIAUi && typeof window.CiavIAUi.scanArmButtons === "function") {
-        window.CiavIAUi.scanArmButtons(el);
-      }
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove("open");
-      if (!document.querySelector(".modal-backdrop.open")) {
-        document.body.style.overflow = "";
-      }
-    }
-
-    document.querySelectorAll("[data-close-modal]").forEach(btn => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-    });
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) closeModal(backdrop.id);
-      });
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        const confirmM = document.getElementById("confirm-clear-modal");
-        if (confirmM.classList.contains("open")) { closeModal("confirm-clear-modal"); return; }
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
-      }
-    });
-    document.getElementById("btn-open-guide")?.addEventListener("click", () => openModal("guide-modal"));
-
-    function isUserRegistered() {
-      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
-    }
-
-    async function copyText(text) {
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("📋 Copiato");
-      } catch {
-        showToast("⚠️ Errore copia");
-      }
-    }
-
-    function shareWhatsApp(text) {
-      if (!text) return;
-      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
-        window.CiavIAShare.openWhatsApp(text);
+      if (currentSelection.locked && teamName) {
+        hubCard.classList.add("compact-divider");
+        document.getElementById("sport-hub-picker-box").classList.add("hidden");
+        document.getElementById("sport-hub-active-box").classList.remove("hidden");
+        document.getElementById("active-sport-icon").textContent = sp.icon;
+        document.getElementById("active-entity-label").textContent = teamName;
+        document.getElementById("active-league-label").textContent = lg ? `• ${lg.label}` : "";
       } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-      }
-    }
-
-    // --- PREFERITI SPORTIVI ---
-    let sportPrefs = { campionati: [], squadre: [], soloInChiaro: false };
-
-    function loadPrefs() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "null");
-        if (parsed && typeof parsed === "object") {
-          sportPrefs = {
-            campionati: Array.isArray(parsed.campionati) ? parsed.campionati : [],
-            squadre: Array.isArray(parsed.squadre) ? parsed.squadre : [],
-            soloInChiaro: Boolean(parsed.soloInChiaro)
-          };
-        }
-      } catch {}
-      renderPrefs();
-    }
-
-    function savePrefs() {
-      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(sportPrefs));
-      renderPrefs();
-    }
-
-    function syncTeamSelects() {
-      const tvSel = document.getElementById("tv-squadra");
-      const askSel = document.getElementById("ask-squadra");
-      const teams = sportPrefs.squadre || [];
-
-      if (tvSel) {
-        const prev = tvSel.value;
-        tvSel.innerHTML = `<option value="">Tutte le preferite</option>` +
-          teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-        if (teams.includes(prev)) tvSel.value = prev;
-        else if (teams.length === 1) tvSel.value = teams[0];
+        hubCard.classList.remove("compact-divider");
+        document.getElementById("sport-hub-picker-box").classList.remove("hidden");
+        document.getElementById("sport-hub-active-box").classList.add("hidden");
       }
 
-      if (askSel) {
-        const prev = askSel.value;
-        askSel.innerHTML = `<option value="">Qualsiasi / Scrivi sotto</option>` +
-          teams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-        if (teams.includes(prev)) askSel.value = prev;
-      }
+      document.getElementById("doc-target-summary").textContent = `${sp.icon} ${teamName} • ${lg ? lg.label : sp.label}`;
+      document.getElementById("doc-date-preview").textContent = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+      document.getElementById("stats-target-title").textContent = `${sp.icon} ${teamName} (${lg ? lg.label : sp.label})`;
+      renderManualMatches();
     }
 
-    function renderPrefs() {
-      document.getElementById("chk-solo-chiaro").checked = Boolean(sportPrefs.soloInChiaro);
-
-      const summary = document.getElementById("prefs-summary");
-      const sub = document.getElementById("prefs-sub");
-      const tot = sportPrefs.campionati.length + sportPrefs.squadre.length;
-
-      if (tot === 0) {
-        summary.textContent = "Preferiti";
-        sub.textContent = "";
-      } else {
-        const preview = [...sportPrefs.campionati, ...sportPrefs.squadre].slice(0, 3).join(", ");
-        summary.textContent = `${preview}${tot > 3 ? "…" : ""}`;
-        sub.textContent = sportPrefs.soloInChiaro ? "📺 In chiaro" : `${tot} salvati`;
-      }
-
-      const chipsEl = document.getElementById("saved-prefs-chips");
-      if (tot === 0) {
-        chipsEl.innerHTML = `<span style="font-size:12.5px; color:var(--muted);">Nessun preferito salvato.</span>`;
-      } else {
-        const campHtml = sportPrefs.campionati.map((c, idx) =>
-          `<span class="pref-chip">🏆 ${escapeHtml(c)} <button type="button" data-del-camp="${idx}" aria-label="Rimuovi">✕</button></span>`
-        ).join("");
-        const teamHtml = sportPrefs.squadre.map((t, idx) =>
-          `<span class="pref-chip team">❤️ ${escapeHtml(t)} <button type="button" data-del-team="${idx}" aria-label="Rimuovi">✕</button></span>`
-        ).join("");
-        chipsEl.innerHTML = campHtml + teamHtml;
-
-        chipsEl.querySelectorAll("[data-del-camp]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            sportPrefs.campionati.splice(Number(btn.dataset.delCamp), 1);
-            savePrefs();
-          });
-        });
-        chipsEl.querySelectorAll("[data-del-team]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            sportPrefs.squadre.splice(Number(btn.dataset.delTeam), 1);
-            savePrefs();
-          });
-        });
-      }
-
-      const sel = document.getElementById("select-camp-saved");
-      const prevVal = sel.value;
-      sel.innerHTML = `<option value="">—</option>` +
-        sportPrefs.campionati.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      if (sportPrefs.campionati.includes(prevVal)) sel.value = prevVal;
-      else if (sportPrefs.campionati.length > 0) sel.value = sportPrefs.campionati[0];
-
-      syncTeamSelects();
+    function saveSelection() {
+      try { localStorage.setItem(SPORT_SEL_KEY, JSON.stringify(currentSelection)); } catch {}
     }
 
-    function openPrefsModal() {
-      renderPrefs();
-      openModal("prefs-modal");
-    }
-
-    document.getElementById("btn-open-prefs").addEventListener("click", openPrefsModal);
-    document.getElementById("btn-edit-prefs").addEventListener("click", openPrefsModal);
-
-    document.getElementById("chk-solo-chiaro").addEventListener("change", (e) => {
-      sportPrefs.soloInChiaro = e.target.checked;
-      savePrefs();
+    selSport.addEventListener("change", () => {
+      currentSelection.sport = selSport.value;
+      currentSelection.league = populateLeagues(currentSelection.sport, null);
+      currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, null);
+      saveSelection();
+      syncHubUi();
     });
 
-    function addCampionato(name) {
-      const clean = String(name || "").trim();
-      if (!clean) return;
-      if (!sportPrefs.campionati.some(x => x.toLowerCase() === clean.toLowerCase())) {
-        sportPrefs.campionati.push(clean);
-        savePrefs();
-        showToast(`🏆 ${clean}`);
-      }
-    }
-
-    function addSquadra(name) {
-      const clean = String(name || "").trim();
-      if (!clean) return;
-      if (!sportPrefs.squadre.some(x => x.toLowerCase() === clean.toLowerCase())) {
-        sportPrefs.squadre.push(clean);
-        savePrefs();
-        showToast(`❤️ ${clean}`);
-      }
-    }
-
-    document.getElementById("btn-add-camp").addEventListener("click", () => {
-      const inp = document.getElementById("input-campionato");
-      addCampionato(inp.value);
-      inp.value = "";
+    selCampionato.addEventListener("change", () => {
+      currentSelection.league = selCampionato.value;
+      currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, null);
+      saveSelection();
+      syncHubUi();
     });
 
-    document.getElementById("btn-add-team").addEventListener("click", () => {
-      const inp = document.getElementById("input-squadra");
-      addSquadra(inp.value);
-      inp.value = "";
+    selSquadra.addEventListener("change", () => {
+      currentSelection.team = selSquadra.value;
+      saveSelection();
+      syncHubUi();
     });
 
-    document.querySelectorAll("[data-add-camp]").forEach(btn => {
-      btn.addEventListener("click", () => addCampionato(btn.dataset.addCamp));
+    document.getElementById("btn-confirm-selection").addEventListener("click", () => {
+      currentSelection.team = selSquadra.value;
+      currentSelection.locked = true;
+      saveSelection();
+      syncHubUi();
     });
 
-    // --- TACCUINO (CARTELLE CHIUDIBILI / ESPANDIBILI) ---
-    function loadArchive() {
-      try {
-        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveArchiveList(list) {
-      try {
-        localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(list.slice(0, MAX_ARCHIVE_ITEMS)));
-      } catch {}
-    }
-
-    function syncNotebookBadge() {
-      const n = loadArchive().length;
-      const pill = document.getElementById("notebook-count-pill");
-      if (!pill) return;
-      pill.textContent = String(n);
-      pill.className = "notebook-pill" + (n > 0 ? " has-items" : "");
-    }
-
-    function buildReportSnapshot(kind, data) {
-      const kindLabels = { tv: "📺 TV", standings: "🏆 Classifiche", ask: "🔍 Eventi" };
-      return {
-        id: "sp_" + Date.now().toString(36),
-        kind,
-        kindLabel: kindLabels[kind] || "⚽ Sport",
-        title: data.titolo || (kindLabels[kind] || "Report"),
-        riepilogo: data.riepilogo || "",
-        prossimo_turno: data.prossimo_turno || "",
-        eventi: Array.isArray(data.eventi) ? data.eventi : [],
-        classifica: Array.isArray(data.classifica) ? data.classifica : [],
-        nota: data.consiglio_fonti || "",
-        trovato: data.trovato !== false,
-        rawText: buildSportShareText(data, false),
-        waText: buildSportShareText(data, true),
-        dataOra: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-      };
-    }
-
-    function saveSnapshotToNotebook(snapshot, btnEl) {
-      if (!snapshot) return;
-      const list = loadArchive();
-      if (!isUserRegistered()) {
-        try {
-          localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify([snapshot, ...list]));
-        } catch {}
-        return;
-      }
-      list.unshift(snapshot);
-      saveArchiveList(list);
-      syncNotebookBadge();
-      if (btnEl) {
-        btnEl.classList.add("saved");
-        btnEl.textContent = "✅ Salvato";
-        btnEl.disabled = true;
-      }
-      showToast("📒 Salvato");
-    }
-
-    function renderReportBlocksInto(container, item) {
-      const parts = [];
-      if (item.riepilogo) {
-        parts.push(`<div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(item.riepilogo)}</div>`);
-      }
-      if (item.prossimo_turno) {
-        parts.push(`<div class="event-card"><strong>📅 Turno</strong><div style="font-size:13px; white-space:pre-wrap;">${escapeHtml(item.prossimo_turno)}</div></div>`);
-      }
-      if (Array.isArray(item.classifica) && item.classifica.length) {
-        const rows = item.classifica.map(r => `
-          <tr>
-            <td><strong>${escapeHtml(r.pos)}</strong></td>
-            <td><strong>${escapeHtml(r.squadra)}</strong></td>
-            <td><strong>${escapeHtml(r.punti)}</strong></td>
-            <td style="color:var(--muted);">${escapeHtml(r.dettagli || "-")}</td>
-          </tr>
-        `).join("");
-        parts.push(`<div class="table-wrap"><table><thead><tr><th>#</th><th>Squadra</th><th>Pt</th><th>Dettagli</th></tr></thead><tbody>${rows}</tbody></table></div>`);
-      }
-      if (Array.isArray(item.eventi) && item.eventi.length) {
-        parts.push(`<div class="event-list">${renderEventsHtml(item.eventi)}</div>`);
-      }
-      if (item.nota) {
-        parts.push(`<div class="disclaimer-note">ℹ️ ${escapeHtml(item.nota)}</div>`);
-      }
-      container.innerHTML = parts.join("") || `<div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(item.rawText || "")}</div>`;
-    }
-
-    let openedNotebookId = null;
-
-    function showNotebookView(view) {
-      const isList = view === "list";
-      document.getElementById("notebook-list-view").style.display = isList ? "flex" : "none";
-      document.getElementById("notebook-detail-view").style.display = isList ? "none" : "flex";
-      document.getElementById("notebook-detail-footer").style.display = isList ? "none" : "flex";
-      if (isList) openedNotebookId = null;
-      if (!isList && window.CiavIAUi) {
-        window.CiavIAUi.scanArmButtons(document.getElementById("notebook-modal"));
-      }
-    }
-
-    function deleteNotebookItemById(id) {
-      const list = loadArchive();
-      const idx = list.findIndex(x => x.id === id);
-      if (idx < 0) return;
-      if (!window.confirm(`Eliminare "${list[idx].title || "questo report"}"?`)) return;
-      list.splice(idx, 1);
-      saveArchiveList(list);
-      syncNotebookBadge();
-      renderNotebookModal();
-      showNotebookView("list");
-      showToast("🗑️ Eliminato");
-    }
-
-    function renderNotebookModal() {
-      const list = loadArchive();
-      const body = document.getElementById("notebook-list");
-      body.innerHTML = "";
-
-      if (!list.length) {
-        body.innerHTML = `<div class="empty-state">${
-          isUserRegistered() ? "Nessun report salvato." : "Accedi per salvare i report nel Cloud."
-        }</div>`;
-        return;
-      }
-
-      const buckets = [
-        { key: "tv", icon: "📺", label: "TV & Orari", items: [] },
-        { key: "standings", icon: "🏆", label: "Classifiche", items: [] },
-        { key: "ask", icon: "🔍", label: "Eventi", items: [] }
-      ];
-
-      list.forEach((item) => {
-        const found = buckets.find(b => b.key === item.kind) || buckets[2];
-        found.items.push(item);
-      });
-
-      buckets.forEach((b) => {
-        const det = document.createElement("details");
-        det.className = "folder-details";
-
-        const sum = document.createElement("summary");
-        sum.className = "folder-summary";
-        sum.innerHTML = `
-          <span class="folder-summary-left">
-            <span class="folder-chev">▸</span>
-            <span>${b.icon} ${escapeHtml(b.label)}</span>
-          </span>
-          <span class="badge">${b.items.length}</span>
-        `;
-        det.appendChild(sum);
-
-        const content = document.createElement("div");
-        content.className = "folder-content";
-
-        if (!b.items.length) {
-          content.innerHTML = `<div class="empty-state">Cartella vuota.</div>`;
-        } else {
-          b.items.forEach((item) => {
-            const card = document.createElement("div");
-            card.className = "notebook-item";
-            card.innerHTML = `
-              <div>
-                <div class="notebook-item-title">${escapeHtml(item.title || "Report")}</div>
-                <div class="notebook-item-meta">${escapeHtml(item.dataOra || "")}</div>
-              </div>
-              <div class="btn-row">
-                <button type="button" class="btn-action btn-nb-open" style="background:var(--primary); color:#fff; border-color:var(--primary);">👁️ Apri</button>
-                <button type="button" class="btn-action btn-nb-copy" data-arm-label="Copia">📋</button>
-                <button type="button" class="btn-action wa btn-nb-wa" data-arm-label="WhatsApp">💬</button>
-                <button type="button" class="btn-action danger btn-nb-del" data-arm-label="Elimina">🗑️</button>
-              </div>
-            `;
-
-            card.querySelector(".btn-nb-open").addEventListener("click", () => {
-              openedNotebookId = item.id;
-              document.getElementById("notebook-detail-title").textContent = item.title || "Report";
-              document.getElementById("notebook-detail-meta").textContent = `${item.kindLabel || ""} • ${item.dataOra || ""}`;
-              renderReportBlocksInto(document.getElementById("notebook-detail-rendered"), item);
-              showNotebookView("detail");
-            });
-
-            if (window.CiavIAUi) {
-              window.CiavIAUi.bindArmButton(card.querySelector(".btn-nb-copy"), () => {
-                copyText(item.rawText || buildSportShareText(item, false));
-              });
-              window.CiavIAUi.bindArmButton(card.querySelector(".btn-nb-wa"), () => {
-                shareWhatsApp(item.waText || buildSportShareText(item, true));
-              });
-              window.CiavIAUi.bindArmButton(card.querySelector(".btn-nb-del"), () => {
-                deleteNotebookItemById(item.id);
-              });
-            }
-
-            content.appendChild(card);
-          });
-        }
-
-        det.appendChild(content);
-        body.appendChild(det);
-      });
-
-      if (window.CiavIAUi) window.CiavIAUi.scanArmButtons(body);
-    }
-
-    document.getElementById("btn-open-notebook").addEventListener("click", () => {
-      renderNotebookModal();
-      showNotebookView("list");
-      openModal("notebook-modal");
+    document.getElementById("btn-change-selection").addEventListener("click", () => {
+      currentSelection.locked = false;
+      saveSelection();
+      syncHubUi();
     });
 
-    document.getElementById("btn-notebook-back").addEventListener("click", () => showNotebookView("list"));
-
-    if (window.CiavIAUi) {
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-notebook-copy"), () => {
-        const it = loadArchive().find(x => x.id === openedNotebookId);
-        if (it) copyText(it.rawText || buildSportShareText(it, false));
-      });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-notebook-wa"), () => {
-        const it = loadArchive().find(x => x.id === openedNotebookId);
-        if (it) shareWhatsApp(it.waText || buildSportShareText(it, true));
-      });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-notebook-delete"), () => {
-        if (openedNotebookId) deleteNotebookItemById(openedNotebookId);
-      });
-    }
-
-    function resetSaveButtonState(btnId, saved) {
-      const btn = document.getElementById(btnId);
-      if (!btn) return;
-      if (saved) {
-        btn.classList.add("saved");
-        btn.textContent = "✅ Salvato";
-        btn.disabled = true;
-      } else {
-        btn.classList.remove("saved");
-        btn.textContent = "⭐ Salva";
-        btn.disabled = false;
+    try {
+      const savedSel = JSON.parse(localStorage.getItem(SPORT_SEL_KEY) || "null");
+      if (savedSel && SPORTS_CATALOG[savedSel.sport]) {
+        currentSelection = { ...currentSelection, ...savedSel };
       }
-    }
+    } catch {}
 
-    // --- CHIAMATA ENDPOINT /SPORT ---
-    async function callSportEndpoint(payload) {
-      const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
-        ? window.CreaBuildQuota.getAuthHeaders()
+    selSport.value = currentSelection.sport;
+    currentSelection.league = populateLeagues(currentSelection.sport, currentSelection.league);
+    currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, currentSelection.team);
+    syncHubUi();
+
+    async function callSportApi(payload) {
+      const Q = window.CreaBuildQuota;
+      const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (Q && typeof Q.getAuthHeaders === "function")
+        ? Q.getAuthHeaders()
         : { "Content-Type": "application/json" };
 
-      const res = await fetch(`${API_BASE}/sport`, {
+      const res = await fetch(`${base}/sport`, {
         method: "POST",
         headers,
         body: JSON.stringify(payload)
       });
-
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (data.quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data.quota);
-        throw new Error(data.errore || data.error || `Errore (${res.status})`);
-      }
-      if (data._quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data._quota);
+      if (Q && data._quota && typeof Q.applyServerQuota === "function") Q.applyServerQuota(data._quota);
+      if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta sportiva.");
       return data;
     }
 
-    function renderEventsHtml(eventi) {
-      if (!Array.isArray(eventi) || !eventi.length) return "";
-      return eventi.map(ev => {
-        const isFree = Boolean(ev.in_chiaro);
-        const badgeHtml = isFree
-          ? `<span class="badge free">📺 IN CHIARO</span>`
-          : `<span class="badge pay">📡 PAY TV</span>`;
-        const comp = ev.competizione ? `<span class="badge">${escapeHtml(ev.competizione)}</span>` : "";
-        const dataOra = ev.data_ora ? `<div style="font-size:12.5px; color:var(--muted);">🕒 ${escapeHtml(ev.data_ora)}</div>` : "";
-        const canale = ev.canale ? `<div style="font-size:13px; font-weight:700;">📺 ${escapeHtml(ev.canale)}</div>` : "";
-        const note = ev.note ? `<div style="font-size:12px; color:var(--muted);">ℹ️ ${escapeHtml(ev.note)}</div>` : "";
-
-        return `
-          <div class="event-card ${isFree ? "free-tv" : ""}">
-            <div class="event-top">
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">${comp}${badgeHtml}</div>
-            </div>
-            <div style="font-size:14.5px; font-weight:800;">${escapeHtml(ev.titolo || "Evento")}</div>
-            ${dataOra}${canale}${note}
-          </div>
-        `;
-      }).join("");
+    function buildTrustedYoutubeLinks(team, leagueLabel) {
+      const qBase = `${team || ""} ${leagueLabel || ""}`.trim();
+      const skyUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`Sky Sport ${qBase} highlights`)}`;
+      const daznUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`DAZN ${qBase} highlights`)}`;
+      const newsUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${qBase} interviste notizie`)}`;
+      return { skyUrl, daznUrl, newsUrl };
     }
 
-    function renderNotFoundBox(data, queryLabel) {
-      const fallbackTerm = [...sportPrefs.squadre, ...sportPrefs.campionati].slice(0, 2).join(" ");
-      const term = String(queryLabel || fallbackTerm || "calcio sport").trim();
-      const fbUrl = "https://www.google.com/search?q=" + encodeURIComponent(term + " pagina ufficiale facebook diretta");
-      const tcUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:tuttocampo.it " + term);
-      const consiglio = data.consiglio_fonti || "Controlla canali ufficiali, Tuttocampo o LND.";
+    function renderStandingsTableHtml(rows, targetTeam) {
+      if (!Array.isArray(rows) || !rows.length) return "";
+      const normTarget = String(targetTeam || "").trim().toLowerCase();
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Squadra</th>
+                <th>PG</th>
+                <th>V</th>
+                <th>P</th>
+                <th>S</th>
+                <th>GF/GS</th>
+                <th>Pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const name = String(r.squadra || r.team || "");
+                const isMe = normTarget && name.toLowerCase().includes(normTarget);
+                return `
+                  <tr class="${isMe ? "highlight-team" : ""}">
+                    <td>${escapeHtml(r.pos || (i + 1))}</td>
+                    <td>${escapeHtml(name)}</td>
+                    <td>${escapeHtml(r.pg ?? "-")}</td>
+                    <td>${escapeHtml(r.v ?? "-")}</td>
+                    <td>${escapeHtml(r.p ?? "-")}</td>
+                    <td>${escapeHtml(r.s ?? "-")}</td>
+                    <td>${escapeHtml(r.gf_gs || (r.gf != null && r.gs != null ? `${r.gf}:${r.gs}` : "-"))}</td>
+                    <td><strong>${escapeHtml(r.pt ?? r.punti ?? "-")}</strong></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let currentDocSnapshot = null;
+
+    function buildFormattedDocumentHtml(doc) {
+      const team = doc.team || currentSelection.team;
+      const league = doc.league || "";
+      const generatedAt = doc.generatedAt || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const yt = buildTrustedYoutubeLinks(team, league);
+
+      const nextMatch = doc.prossima_partita || {};
+      const lastResults = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati : [];
+      const leagueStandings = Array.isArray(doc.classifica_campionato) ? doc.classifica_campionato : [];
+      const euroStandings = Array.isArray(doc.classifica_coppe) ? doc.classifica_coppe : [];
+      const newsList = Array.isArray(doc.ultime_novita) ? doc.ultime_novita : [];
+      const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
+      const formObj = doc.stato_forma || {};
 
       return `
-        <div class="event-card free-tv" style="gap:8px;">
-          <div class="event-top"><span class="badge free">🛡️ 0 ⚡ scalati</span></div>
-          <div style="font-size:13.5px; font-weight:700;">${escapeHtml(data.riepilogo || "Nessun dato confermato.")}</div>
-          <div style="font-size:12px; color:var(--muted);">${escapeHtml(consiglio)}</div>
-          <div class="btn-row" style="margin-top:2px;">
-            <a class="btn-action" href="${fbUrl}" target="_blank" rel="noopener noreferrer">📘 FB</a>
-            <a class="btn-action" href="${tcUrl}" target="_blank" rel="noopener noreferrer">🌐 Tuttocampo</a>
-            <a class="btn-action" href="https://seried.lnd.it" target="_blank" rel="noopener noreferrer">🏟️ LND</a>
-            <a class="btn-action" href="https://www.diretta.it" target="_blank" rel="noopener noreferrer">⚡ Diretta.it</a>
+        <div class="doc-hero">
+          <div class="doc-hero-top">
+            <h4 class="doc-hero-title">${escapeHtml(team)}</h4>
+            <span class="badge sky">📅 ${escapeHtml(generatedAt)}</span>
+          </div>
+          <div class="option-meta">
+            <strong>Competizione:</strong> ${escapeHtml(league || "Campionato")}
+            ${formObj.etichetta ? ` • <strong>Forma:</strong> <span class="badge ok">${escapeHtml(formObj.etichetta)}</span>` : ""}
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📺 Prossimo Evento & Diretta TV</span></div>
+          <div class="doc-text">
+            <strong>Match / Evento:</strong> ${escapeHtml(nextMatch.evento || nextMatch.avversario || "Prossimo impegno in programma")}
+            ${nextMatch.data_ora ? `\n<strong>Quando:</strong> ${escapeHtml(nextMatch.data_ora)}` : ""}
+            ${nextMatch.competizione ? `\n<strong>Competizione:</strong> ${escapeHtml(nextMatch.competizione)}` : ""}
+            ${nextMatch.tv || doc.diretta_tv ? `\n<strong>TV / Streaming:</strong> ${escapeHtml(nextMatch.tv || doc.diretta_tv)}` : ""}
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📈 Stato di Forma & Incrocio Dati</span></div>
+          <p class="doc-text">${escapeHtml(formObj.analisi || doc.riepilogo_forma || "Analisi incrociata tra ultimi risultati, posizione in classifica e novità della squadra.")}</p>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>⏮️ Ultimi Risultati</span></div>
+          ${lastResults.length ? lastResults.map(r => `
+            <div class="option-meta">• <strong>${escapeHtml(r.match || r.gara || "")}</strong> — <strong>${escapeHtml(r.risultato || "")}</strong> ${r.note ? `(${escapeHtml(r.note)})` : ""}</div>
+          `).join("") : `<div class="option-meta">Nessun risultato recente elencato.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🏆 Classifica Campionato</span></div>
+          ${leagueStandings.length ? renderStandingsTableHtml(leagueStandings, team) : `<div class="option-meta">Classifica non disponibile al momento.</div>`}
+          ${doc.nota_coppe || euroStandings.length ? `<div class="option-meta" style="margin-top:6px;"><strong>🌍 Coppe Europee / Internazionali:</strong> ${escapeHtml(doc.nota_coppe || "Dettaglio coppa in base al calendario stagionale.")}</div>` : ""}
+          ${euroStandings.length ? renderStandingsTableHtml(euroStandings, team) : ""}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📰 Ultime Novità sulla Squadra</span></div>
+          ${newsList.length ? newsList.map(n => `
+            <div class="option-meta">• ${escapeHtml(typeof n === "string" ? n : (n.titolo || n.testo || ""))}</div>
+          `).join("") : `<div class="option-meta">Nessuna novità particolare segnalata.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🎙️ Chicche, Curiosità & Voci / Interviste</span></div>
+          ${extras.length ? extras.map(x => `
+            <div class="option-meta">• ${escapeHtml(typeof x === "string" ? x : (x.testo || x.titolo || ""))}</div>
+          `).join("") : `<div class="option-meta">Spunti e retroscena legati al momento della squadra.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🎬 Canali YouTube Affidabili (Highlights & Approfondimenti)</span></div>
+          <div class="btn-row">
+            <a class="chip-btn yt" href="${escapeHtml(yt.skyUrl)}" target="_blank" rel="noopener noreferrer">▶️ Sky Sport</a>
+            <a class="chip-btn yt" href="${escapeHtml(yt.daznUrl)}" target="_blank" rel="noopener noreferrer">▶️ DAZN</a>
+            <a class="chip-btn" href="${escapeHtml(yt.newsUrl)}" target="_blank" rel="noopener noreferrer">🎙️ Interviste & News</a>
           </div>
         </div>
       `;
     }
 
-    function buildSportShareText(data, forWhatsApp = false) {
-      const b = (s) => forWhatsApp ? `*${s}*` : s;
-      const lines = [];
-      if (data.titolo) lines.push(b(data.titolo));
-      if (data.riepilogo) lines.push(data.riepilogo);
-      if (data.prossimo_turno) {
-        lines.push("", b("📅 Turno:"), data.prossimo_turno);
-      }
-      if (Array.isArray(data.eventi) && data.eventi.length) {
-        lines.push("");
-        data.eventi.forEach(ev => {
-          const tag = ev.in_chiaro ? "IN CHIARO" : "Pay-TV";
-          const parts = [
-            ev.competizione ? `[${ev.competizione}]` : "",
-            ev.titolo || "",
-            ev.data_ora ? `— ${ev.data_ora}` : "",
-            ev.canale ? `• ${ev.canale} (${tag})` : ""
-          ].filter(Boolean);
-          lines.push("• " + parts.join(" "));
-        });
-      }
-      if (Array.isArray(data.classifica) && data.classifica.length) {
-        lines.push("", b("🏆 Classifica:"));
-        data.classifica.forEach(r => {
-          lines.push(`${r.pos}. ${r.squadra} — ${r.punti} pt${r.dettagli ? ` (${r.dettagli})` : ""}`);
-        });
-      }
-      if (data.consiglio_fonti) lines.push("", data.consiglio_fonti);
-      return lines.join("\n").trim();
+    function buildDocumentPlainText(doc) {
+      const team = doc.team || currentSelection.team;
+      const league = doc.league || "";
+      const generatedAt = doc.generatedAt || "";
+      const yt = buildTrustedYoutubeLinks(team, league);
+      const nextMatch = doc.prossima_partita || {};
+      const lastResults = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati : [];
+      const newsList = Array.isArray(doc.ultime_novita) ? doc.ultime_novita : [];
+      const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
+      const formObj = doc.stato_forma || {};
+
+      return [
+        `📄 *Documento ${team}* (${league})`,
+        `Data: ${generatedAt}`,
+        formObj.etichetta ? `Stato di forma: *${formObj.etichetta}*` : "",
+        nextMatch.evento || nextMatch.avversario ? `\n📺 *Prossimo evento:* ${nextMatch.evento || nextMatch.avversario}${nextMatch.data_ora ? ` (${nextMatch.data_ora})` : ""}` : "",
+        nextMatch.tv || doc.diretta_tv ? `TV / Streaming: ${nextMatch.tv || doc.diretta_tv}` : "",
+        formObj.analisi ? `\n📈 *Analisi forma:* ${formObj.analisi}` : "",
+        lastResults.length ? `\n⏮️ *Ultimi risultati:*\n` + lastResults.map(r => `• ${r.match || r.gara || ""} — ${r.risultato || ""}`).join("\n") : "",
+        newsList.length ? `\n📰 *Novità:*\n` + newsList.map(n => `• ${typeof n === "string" ? n : (n.titolo || n.testo || "")}`).join("\n") : "",
+        extras.length ? `\n🎙️ *Chicche & Interviste:*\n` + extras.map(x => `• ${typeof x === "string" ? x : (x.testo || x.titolo || "")}`).join("\n") : "",
+        `\n▶️ Sky Sport: ${yt.skyUrl}`,
+        `▶️ DAZN: ${yt.daznUrl}`,
+        `_Creato con Ciav_`
+      ].filter(Boolean).join("\n");
     }
 
-    // --- CONFERMA PULIZIA ---
-    let pendingClearCallback = null;
-
-    function requestClearAction(onConfirm) {
-      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
-        onConfirm();
-        return;
+    document.getElementById("btn-open-info-doc").addEventListener("click", () => {
+      syncHubUi();
+      document.getElementById("status-doc").className = "status-box";
+      if (currentDocSnapshot && currentDocSnapshot.team === currentSelection.team) {
+        document.getElementById("doc-form-view").style.display = "none";
+        document.getElementById("doc-result-view").style.display = "flex";
+        document.getElementById("doc-rendered-content").innerHTML = buildFormattedDocumentHtml(currentDocSnapshot);
+      } else {
+        document.getElementById("doc-form-view").style.display = "flex";
+        document.getElementById("doc-result-view").style.display = "none";
       }
-      pendingClearCallback = onConfirm;
-      document.getElementById("chk-skip-clear-warn").checked = false;
-      openModal("confirm-clear-modal");
-    }
-
-    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
-      if (document.getElementById("chk-skip-clear-warn").checked) {
-        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
-      }
-      const fn = pendingClearCallback;
-      pendingClearCallback = null;
-      closeModal("confirm-clear-modal");
-      if (typeof fn === "function") fn();
+      openModal("doc-modal");
     });
 
-    // --- MODALE 2: IN TV & ORARI ---
-    let lastTvSnapshot = null;
-
-    function showTvView(view) {
-      document.getElementById("tv-input-view").style.display = view === "input" ? "flex" : "none";
-      document.getElementById("tv-result-view").style.display = view === "result" ? "flex" : "none";
-    }
-
-    document.getElementById("btn-open-tv").addEventListener("click", () => {
-      syncTeamSelects();
-      setStatus("status-tv", "");
-      showTvView(lastTvSnapshot ? "result" : "input");
-      openModal("tv-modal");
+    document.getElementById("btn-doc-back-form").addEventListener("click", () => {
+      document.getElementById("doc-form-view").style.display = "flex";
+      document.getElementById("doc-result-view").style.display = "none";
     });
 
-    document.getElementById("btn-save-tv").addEventListener("click", (e) => {
-      saveSnapshotToNotebook(lastTvSnapshot, e.currentTarget);
-    });
+    document.getElementById("btn-generate-doc").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const team = currentSelection.team;
+      const leagueLabel = lg ? lg.label : sp.label;
 
-    document.getElementById("btn-cerca-tv").addEventListener("click", async () => {
-      const btn = document.getElementById("btn-cerca-tv");
-      const squadraSel = (document.getElementById("tv-squadra")?.value || "").trim();
+      const btn = document.getElementById("btn-generate-doc");
+      const statusEl = document.getElementById("status-doc");
       btn.disabled = true;
-      setStatus("status-tv", squadraSel ? `⏳ Cerco per ${squadraSel}...` : "⏳ Cerco...");
+      statusEl.className = "status-box show";
+      statusEl.textContent = `⏳ Elaboro il documento completo per ${team}...`;
 
       try {
-        const data = await callSportEndpoint({
-          mode: "tv",
-          periodo: document.getElementById("tv-periodo").value,
-          squadra: squadraSel,
-          soloInChiaro: sportPrefs.soloInChiaro,
-          preferiti: sportPrefs
+        const res = await callSportApi({
+          mode: "documento_squadra",
+          sport: sp.label,
+          competizione: leagueLabel,
+          squadra: team
         });
 
-        const sumEl = document.getElementById("tv-res-summary");
-        const listEl = document.getElementById("tv-events-list");
-        const noticeEl = document.getElementById("tv-res-notice");
-        document.getElementById("tv-res-title").textContent = "📺 " + (data.titolo || "TV");
+        const nowLabel = res.aggiornato_il || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        currentDocSnapshot = {
+          type: "documento_squadra",
+          team,
+          league: leagueLabel,
+          generatedAt: nowLabel,
+          prossima_partita: res.prossima_partita || {},
+          diretta_tv: res.diretta_tv || "",
+          ultimi_risultati: res.ultimi_risultati || [],
+          classifica_campionato: res.classifica_campionato || [],
+          classifica_coppe: res.classifica_coppe || [],
+          nota_coppe: res.nota_coppe || "",
+          ultime_novita: res.ultime_novita || [],
+          chicche_e_interviste: res.chicche_e_interviste || [],
+          stato_forma: res.stato_forma || {}
+        };
+        currentDocSnapshot.shareText = buildDocumentPlainText(currentDocSnapshot);
 
-        if (data.trovato === false) {
-          sumEl.style.display = "none";
-          listEl.innerHTML = renderNotFoundBox(data, squadraSel);
-          noticeEl.textContent = "🛡️ 0 ⚡ scalati.";
-          showToast("🛡️ 0 ⚡");
-        } else {
-          sumEl.style.display = data.riepilogo ? "block" : "none";
-          sumEl.textContent = data.riepilogo || "";
-          listEl.innerHTML = renderEventsHtml(data.eventi);
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre i canali ufficiali.");
-        }
-
-        lastTvSnapshot = buildReportSnapshot("tv", data);
-        resetSaveButtonState("btn-save-tv", false);
-        setStatus("status-tv", "");
-        showTvView("result");
+        document.getElementById("doc-rendered-content").innerHTML = buildFormattedDocumentHtml(currentDocSnapshot);
+        document.getElementById("doc-form-view").style.display = "none";
+        document.getElementById("doc-result-view").style.display = "flex";
+        statusEl.className = "status-box";
       } catch (err) {
-        setStatus("status-tv", `⚠️ ${err.message}`, true);
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nella generazione del documento.";
       } finally {
         btn.disabled = false;
       }
     });
 
-    if (window.CiavIAUi) {
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-clear-tv"), () => {
-        requestClearAction(() => {
-          lastTvSnapshot = null;
-          document.getElementById("tv-events-list").innerHTML = "";
-          setStatus("status-tv", "");
-          showTvView("input");
-        });
-      });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-copy-tv"), () => {
-        if (lastTvSnapshot) copyText(lastTvSnapshot.rawText);
-      });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-wa-tv"), () => {
-        if (lastTvSnapshot) shareWhatsApp(lastTvSnapshot.waText);
-      });
-    }
+    document.getElementById("btn-doc-save").addEventListener("click", (e) => {
+      if (!currentDocSnapshot) return;
+      saveToTaccuino({
+        rootFolder: `Squadra: ${currentDocSnapshot.team}`,
+        subFolder: "Documento & Forma",
+        title: `📄 ${currentDocSnapshot.team} (${currentDocSnapshot.generatedAt})`,
+        badge: currentDocSnapshot.stato_forma?.etichetta || "Documento",
+        shareText: currentDocSnapshot.shareText,
+        payload: currentDocSnapshot
+      }, e.currentTarget);
+    });
+    document.getElementById("btn-doc-copy").addEventListener("click", () => currentDocSnapshot && copyText(currentDocSnapshot.shareText));
+    document.getElementById("btn-doc-wa").addEventListener("click", () => currentDocSnapshot && openWhatsApp(currentDocSnapshot.shareText));
 
-    // --- MODALE 3: CLASSIFICHE ---
-    let lastStSnapshot = null;
-
-    function showStView(view) {
-      document.getElementById("st-input-view").style.display = view === "input" ? "flex" : "none";
-      document.getElementById("st-result-view").style.display = view === "result" ? "flex" : "none";
-    }
-
-    document.getElementById("btn-open-standings").addEventListener("click", () => {
-      renderPrefs();
-      setStatus("status-standings", "");
-      showStView(lastStSnapshot ? "result" : "input");
-      openModal("standings-modal");
+    document.getElementById("btn-open-pronostici").addEventListener("click", () => {
+      syncHubUi();
+      openModal("bet-modal");
     });
 
-    document.getElementById("btn-save-st").addEventListener("click", (e) => {
-      saveSnapshotToNotebook(lastStSnapshot, e.currentTarget);
+    document.querySelectorAll("[data-bet-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.dataset.betSub;
+        document.querySelectorAll("[data-bet-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("bet-sub-stats").style.display = sub === "stats" ? "flex" : "none";
+        document.getElementById("bet-sub-manual").style.display = sub === "manual" ? "flex" : "none";
+        document.getElementById("bet-sub-ai3").style.display = sub === "ai3" ? "flex" : "none";
+      });
     });
 
-    document.getElementById("btn-cerca-standings").addEventListener("click", async () => {
-      const custom = document.getElementById("input-camp-custom").value.trim();
-      const saved = document.getElementById("select-camp-saved").value.trim();
-      const campionato = custom || saved;
-
-      if (!campionato) {
-        setStatus("status-standings", "⚠️ Seleziona o scrivi un campionato.", true);
-        return;
-      }
-
-      const btn = document.getElementById("btn-cerca-standings");
+    document.getElementById("btn-load-stats").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const btn = document.getElementById("btn-load-stats");
+      const statusEl = document.getElementById("status-stats");
+      const resEl = document.getElementById("result-stats");
       btn.disabled = true;
-      setStatus("status-standings", "⏳ Carico...");
+      statusEl.className = "status-box show";
+      statusEl.textContent = "⏳ Carico statistiche principali...";
+      resEl.innerHTML = "";
 
       try {
-        const data = await callSportEndpoint({
-          mode: "standings",
-          campionato,
-          preferiti: sportPrefs
+        const res = await callSportApi({
+          mode: "statistiche_turno",
+          sport: sp.label,
+          competizione: lg ? lg.label : sp.label,
+          squadra: currentSelection.team
         });
+        const items = Array.isArray(res.statistiche) ? res.statistiche : [];
+        resEl.innerHTML = `
+          ${res.riepilogo ? `<div class="option-card"><div class="option-meta" style="color:var(--text);">${escapeHtml(res.riepilogo)}</div></div>` : ""}
+          ${items.map(s => `
+            <div class="option-card">
+              <div class="option-top">
+                <strong>${escapeHtml(s.titolo || s.match || "Dato")}</strong>
+                ${s.trend ? `<span class="badge ok">${escapeHtml(s.trend)}</span>` : ""}
+              </div>
+              <div class="option-meta">${escapeHtml(s.dettaglio || s.valori || "")}</div>
+            </div>
+          `).join("")}
+        `;
+        statusEl.className = "status-box";
+      } catch (err) {
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nel caricamento statistiche.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
-        const sumEl = document.getElementById("st-res-summary");
-        const nextEl = document.getElementById("st-next-turn");
-        const tableWrap = document.getElementById("st-table-wrap");
-        const tbody = document.getElementById("st-tbody");
-        const noticeEl = document.getElementById("st-res-notice");
-        document.getElementById("st-res-title").textContent = "🏆 " + (data.titolo || campionato);
+    const OUTCOME_OPTIONS = [
+      { code: "1", mult: 1.95 },
+      { code: "X", mult: 3.20 },
+      { code: "2", mult: 2.85 },
+      { code: "1X", mult: 1.32 },
+      { code: "Gol/Over", mult: 1.75 }
+    ];
+    const manualPicks = new Map();
 
-        if (data.trovato === false) {
-          sumEl.style.display = "none";
-          tableWrap.style.display = "none";
-          tbody.innerHTML = "";
-          nextEl.innerHTML = renderNotFoundBox(data, campionato);
-          noticeEl.textContent = "🛡️ 0 ⚡ scalati.";
-          showToast("🛡️ 0 ⚡");
-        } else {
-          sumEl.style.display = data.riepilogo ? "block" : "none";
-          sumEl.textContent = data.riepilogo || "";
-          nextEl.innerHTML = data.prossimo_turno
-            ? `<div class="event-card"><strong>📅 Turno</strong><div style="font-size:13px; white-space:pre-wrap;">${escapeHtml(data.prossimo_turno)}</div></div>`
-            : "";
+    function getTurnoMatches() {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const teams = lg ? lg.teams : [];
+      const me = currentSelection.team || teams[0] || "Squadra A";
+      const others = teams.filter(t => t !== me);
+      const pairs = [];
+      pairs.push(`${me} vs ${others[0] || "Avversaria 1"}`);
+      for (let i = 1; i < Math.min(5, others.length - 1); i += 2) {
+        pairs.push(`${others[i]} vs ${others[i + 1]}`);
+      }
+      return pairs;
+    }
 
-          if (Array.isArray(data.classifica) && data.classifica.length) {
-            tbody.innerHTML = data.classifica.map(row => `
-              <tr>
-                <td><strong>${escapeHtml(row.pos)}</strong></td>
-                <td><strong>${escapeHtml(row.squadra)}</strong></td>
-                <td><strong>${escapeHtml(row.punti)}</strong></td>
-                <td style="color:var(--muted);">${escapeHtml(row.dettagli || "-")}</td>
-              </tr>
-            `).join("");
-            tableWrap.style.display = "block";
+    function updateManualSummary() {
+      const stake = Number(document.getElementById("man-stake").value) || 5;
+      const goal = Number(document.getElementById("man-target-win").value) || 25;
+      const picks = [...manualPicks.values()];
+      let prod = 1;
+      for (const p of picks) prod *= (p.mult || 1.5);
+      const totalOdds = picks.length ? prod : 0;
+      const payout = picks.length ? stake * totalOdds : 0;
+
+      document.getElementById("man-sum-picks").textContent = String(picks.length);
+      document.getElementById("man-sum-odds").textContent = picks.length ? totalOdds.toFixed(2).replace(".", ",") : "0,00";
+      document.getElementById("man-sum-payout").textContent = `${payout.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("man-sum-goal").textContent = `${goal} €`;
+    }
+
+    function renderManualMatches() {
+      const listEl = document.getElementById("manual-matches-list");
+      if (!listEl) return;
+      const matches = getTurnoMatches();
+
+      listEl.innerHTML = matches.map((m, idx) => {
+        const key = `m_${idx}`;
+        const cur = manualPicks.get(key);
+        return `
+          <div class="match-pick-card">
+            <div class="option-top">
+              <strong>${escapeHtml(m)}</strong>
+              <span class="badge">${cur ? escapeHtml(cur.code) : "—"}</span>
+            </div>
+            <div class="pick-row">
+              ${OUTCOME_OPTIONS.map(opt => {
+                const isSel = cur && cur.code === opt.code;
+                return `<button type="button" class="pick-btn ${isSel ? "selected" : ""}" data-mkey="${key}" data-mname="${escapeHtml(m)}" data-code="${escapeHtml(opt.code)}" data-mult="${opt.mult}">${escapeHtml(opt.code)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.mkey;
+          const prev = manualPicks.get(k);
+          if (prev && prev.code === btn.dataset.code) {
+            manualPicks.delete(k);
           } else {
-            tbody.innerHTML = "";
-            tableWrap.style.display = "none";
+            manualPicks.set(k, {
+              match: btn.dataset.mname,
+              code: btn.dataset.code,
+              mult: Number(btn.dataset.mult) || 1.6
+            });
           }
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre sui canali ufficiali.");
+          renderManualMatches();
+          updateManualSummary();
+        });
+      });
+
+      updateManualSummary();
+    }
+
+    document.getElementById("man-stake").addEventListener("change", updateManualSummary);
+    document.getElementById("man-target-win").addEventListener("change", updateManualSummary);
+
+    function buildManualSlipText() {
+      const stake = Number(document.getElementById("man-stake").value) || 5;
+      const goal = Number(document.getElementById("man-target-win").value) || 25;
+      const picks = [...manualPicks.values()];
+      if (!picks.length) return "";
+      let odds = 1;
+      picks.forEach(p => odds *= p.mult);
+      const payout = (stake * odds).toFixed(2).replace(".", ",");
+      return [
+        `🎯 *Schedina Manuale — ${currentSelection.team}*`,
+        ...picks.map(p => `• ${p.match} → *${p.code}*`),
+        `\n💶 Importo: ${stake} € • Obiettivo: ${goal} €`,
+        `📊 Potenziale indicativo: ${payout} €`,
+        `_Creato con Ciav_`
+      ].join("\n");
+    }
+
+    document.getElementById("btn-man-reset").addEventListener("click", () => {
+      manualPicks.clear();
+      renderManualMatches();
+      updateManualSummary();
+    });
+    document.getElementById("btn-man-copy").addEventListener("click", () => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      copyText(txt);
+    });
+    document.getElementById("btn-man-wa").addEventListener("click", () => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      openWhatsApp(txt);
+    });
+    document.getElementById("btn-man-save").addEventListener("click", (e) => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      saveToTaccuino({
+        rootFolder: "Pronostici",
+        subFolder: "Schedine Manuali",
+        title: `✍️ Schedina ${currentSelection.team} (${manualPicks.size} esiti)`,
+        badge: `${document.getElementById("man-stake").value} € → ${document.getElementById("man-target-win").value} €`,
+        shareText: txt,
+        payload: { kind: "schedina_manuale", team: currentSelection.team, text: txt }
+      }, e.currentTarget);
+    });
+
+    document.getElementById("btn-generate-3-slips").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const stake = Number(document.getElementById("ai-stake").value) || 5;
+      const targetWin = Number(document.getElementById("ai-target-win").value) || 25;
+
+      const btn = document.getElementById("btn-generate-3-slips");
+      const statusEl = document.getElementById("status-ai3");
+      const resEl = document.getElementById("result-ai3");
+      btn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = "⏳ Elaboro 3 schedine su misura...";
+      resEl.innerHTML = "";
+
+      try {
+        const res = await callSportApi({
+          mode: "schedine_3",
+          sport: sp.label,
+          competizione: lg ? lg.label : sp.label,
+          squadra: currentSelection.team,
+          importo_investito: stake,
+          vincita_sperata: targetWin
+        });
+
+        let slips = Array.isArray(res.schedine) ? res.schedine : [];
+        if (slips.length < 3) {
+          const fallbackProfiles = [
+            { nome: "Schedina 1 • Prudente", taglio: "Bassa volatilità" },
+            { nome: "Schedina 2 • Equilibrata", taglio: "Rapporto equilibrio / obiettivo" },
+            { nome: "Schedina 3 • Ambiziosa", taglio: "Ricerca quota più alta" }
+          ];
+          const sampleMatches = getTurnoMatches().slice(0, 3);
+          while (slips.length < 3) {
+            const fp = fallbackProfiles[slips.length];
+            slips.push({
+              titolo: fp.nome,
+              taglio: fp.taglio,
+              importo: `${stake} €`,
+              vincita_stimata: `Obiettivo ${targetWin} €`,
+              eventi: sampleMatches.map((m, idx) => ({
+                match: m,
+                pronostico: idx === 0 ? "1X" : (idx === 1 ? "Gol/Over" : "1"),
+                nota: "Valutazione indicativa sul turno"
+              })),
+              spiegazione: "Proposta strutturata in base all'importo e all'obiettivo indicati."
+            });
+          }
         }
 
-        lastStSnapshot = buildReportSnapshot("standings", data);
-        resetSaveButtonState("btn-save-st", false);
-        setStatus("status-standings", "");
-        showStView("result");
+        resEl.innerHTML = slips.map((sl, i) => {
+          const title = sl.titolo || `Schedina ${i + 1}`;
+          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
+          return `
+            <div class="option-card">
+              <div class="option-top">
+                <strong>${escapeHtml(title)}</strong>
+                <span class="badge purple">${escapeHtml(sl.vincita_stimata || `Target ${targetWin} €`)}</span>
+              </div>
+              ${evs.map(ev => `<div class="option-meta">• <strong>${escapeHtml(ev.match || ev.gara || "")}</strong> → <strong>${escapeHtml(ev.pronostico || ev.esito || "")}</strong> ${ev.nota ? `— ${escapeHtml(ev.nota)}` : ""}</div>`).join("")}
+              ${sl.spiegazione ? `<div class="option-meta" style="color:var(--text);">${escapeHtml(sl.spiegazione)}</div>` : ""}
+              <div class="btn-row" style="margin-top:6px;">
+                <button type="button" class="chip-btn save-note" data-save-slip="${i}">⭐ Taccuino</button>
+                <button type="button" class="chip-btn" data-copy-slip="${i}">📋 Copia</button>
+                <button type="button" class="chip-btn wa" data-wa-slip="${i}">💬 WhatsApp</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        function formatSlipForShare(sl, idx) {
+          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
+          return [
+            `🎯 *${sl.titolo || `Schedina ${idx + 1}`}*`,
+            `Investimento: ${sl.importo || stake + " €"} • Obiettivo: ${targetWin} €`,
+            ...evs.map(ev => `• ${ev.match || ev.gara || ""} → *${ev.pronostico || ev.esito || ""}*`),
+            sl.spiegazione ? `\n${sl.spiegazione}` : "",
+            `_Creato con Ciav_`
+          ].filter(Boolean).join("\n");
+        }
+
+        resEl.querySelectorAll("[data-copy-slip]").forEach(b => {
+          const idx = Number(b.dataset.copySlip);
+          b.addEventListener("click", () => copyText(formatSlipForShare(slips[idx], idx)));
+        });
+
+        resEl.querySelectorAll("[data-wa-slip]").forEach(b => {
+          const idx = Number(b.dataset.waSlip);
+          b.addEventListener("click", () => openWhatsApp(formatSlipForShare(slips[idx], idx)));
+        });
+
+        resEl.querySelectorAll("[data-save-slip]").forEach(b => {
+          const idx = Number(b.dataset.saveSlip);
+          const sl = slips[idx];
+          b.addEventListener("click", (evBtn) => {
+            saveToTaccuino({
+              rootFolder: "Pronostici",
+              subFolder: "3 Schedine Token",
+              title: `⚡ ${sl.titolo || `Schedina ${idx + 1}`} (${currentSelection.team})`,
+              badge: `${stake} € → ${targetWin} €`,
+              shareText: formatSlipForShare(sl, idx),
+              payload: { kind: "schedina_token", slip: sl, stake, targetWin }
+            }, evBtn.currentTarget);
+          });
+        });
+
+        statusEl.className = "status-box";
       } catch (err) {
-        setStatus("status-standings", `⚠️ ${err.message}`, true);
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nella generazione delle schedine.";
       } finally {
         btn.disabled = false;
       }
     });
 
-    if (window.CiavIAUi) {
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-clear-st"), () => {
-        requestClearAction(() => {
-          lastStSnapshot = null;
-          document.getElementById("input-camp-custom").value = "";
-          document.getElementById("st-tbody").innerHTML = "";
-          setStatus("status-standings", "");
-          showStView("input");
+    function getTaccuinoList() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TACCUINO_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function syncTaccuinoBadge() {
+      const cnt = getTaccuinoList().length;
+      const pill = document.getElementById("taccuino-count-pill");
+      const numEl = document.getElementById("taccuino-count-num");
+      const extEl = document.getElementById("taccuino-count-ext");
+      if (!pill || !numEl) return;
+      numEl.textContent = String(cnt);
+      if (extEl) extEl.textContent = cnt === 1 ? "salvato" : "salvati";
+      pill.classList.toggle("has-items", cnt > 0);
+    }
+
+    function saveToTaccuino(entry, btnEl) {
+      const list = getTaccuinoList();
+      const record = {
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        savedAt: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        ...entry
+      };
+      list.unshift(record);
+      try { localStorage.setItem(TACCUINO_KEY, JSON.stringify(list.slice(0, 80))); } catch {}
+      syncTaccuinoBadge();
+      if (btnEl) {
+        btnEl.classList.add("saved");
+        btnEl.textContent = "✅";
+        btnEl.disabled = true;
+      }
+      showToast(`📓 Salvato in "${record.rootFolder} › ${record.subFolder}"`);
+    }
+
+    let tacOpenedRoot = null;
+    let tacOpenedSub = null;
+
+    function showTacView(view) {
+      document.getElementById("tac-folders-view").style.display = view === "folders" ? "flex" : "none";
+      document.getElementById("tac-subfolders-view").style.display = view === "subfolders" ? "flex" : "none";
+      document.getElementById("tac-items-view").style.display = view === "items" ? "flex" : "none";
+    }
+
+    function renderTacFolders() {
+      const list = getTaccuinoList();
+      syncTaccuinoBadge();
+      const container = document.getElementById("tac-folders-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Il Taccuino è vuoto. Salva un documento squadra o una schedina per ritrovarli qui.</div>`;
+        return;
+      }
+      const map = new Map();
+      for (const it of list) {
+        const rf = it.rootFolder || "Generale";
+        if (!map.has(rf)) map.set(rf, []);
+        map.get(rf).push(it);
+      }
+      container.innerHTML = [...map.entries()].map(([rf, items]) => `
+        <div class="folder-card" data-tac-root="${escapeHtml(rf)}">
+          <strong>📁 ${escapeHtml(rf)}</strong>
+          <span class="badge sky">${items.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-tac-root]").forEach(el => {
+        el.addEventListener("click", () => {
+          tacOpenedRoot = el.dataset.tacRoot;
+          renderTacSubFolders(tacOpenedRoot);
+          showTacView("subfolders");
         });
       });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-copy-st"), () => {
-        if (lastStSnapshot) copyText(lastStSnapshot.rawText);
-      });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-wa-st"), () => {
-        if (lastStSnapshot) shareWhatsApp(lastStSnapshot.waText);
+    }
+
+    function renderTacSubFolders(rootFolder) {
+      document.getElementById("tac-folder-header").textContent = `📁 ${rootFolder}`;
+      const items = getTaccuinoList().filter(it => (it.rootFolder || "Generale") === rootFolder);
+      const map = new Map();
+      for (const it of items) {
+        const sf = it.subFolder || "Archivio";
+        if (!map.has(sf)) map.set(sf, []);
+        map.get(sf).push(it);
+      }
+      const container = document.getElementById("tac-subfolders-list");
+      container.innerHTML = [...map.entries()].map(([sf, subItems]) => `
+        <div class="folder-card" data-tac-sub="${escapeHtml(sf)}">
+          <strong>📂 ${escapeHtml(sf)}</strong>
+          <span class="badge">${subItems.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-tac-sub]").forEach(el => {
+        el.addEventListener("click", () => {
+          tacOpenedSub = el.dataset.tacSub;
+          renderTacItems(rootFolder, tacOpenedSub);
+          showTacView("items");
+        });
       });
     }
 
-    // --- MODALE 4: CERCA EVENTO ---
-    let lastAskSnapshot = null;
-
-    function showAskView(view) {
-      document.getElementById("ask-input-view").style.display = view === "input" ? "flex" : "none";
-      document.getElementById("ask-result-view").style.display = view === "result" ? "flex" : "none";
-    }
-
-    document.getElementById("btn-open-ask").addEventListener("click", () => {
-      syncTeamSelects();
-      setStatus("status-ask", "");
-      showAskView(lastAskSnapshot ? "result" : "input");
-      openModal("ask-modal");
-    });
-
-    document.getElementById("btn-save-ask").addEventListener("click", (e) => {
-      saveSnapshotToNotebook(lastAskSnapshot, e.currentTarget);
-    });
-
-    document.getElementById("btn-cerca-ask").addEventListener("click", async () => {
-      const squadraSel = (document.getElementById("ask-squadra")?.value || "").trim();
-      const rawDomanda = document.getElementById("ask-input").value.trim();
-      const domanda = rawDomanda || (squadraSel ? `Prossima partita o gara di ${squadraSel}, data, orario e dove vederla in TV` : "");
-
-      if (!domanda) {
-        setStatus("status-ask", "⚠️ Seleziona una squadra o scrivi una domanda.", true);
+    function renderTacItems(rootFolder, subFolder) {
+      document.getElementById("tac-subfolder-header").textContent = `📂 ${subFolder}`;
+      const items = getTaccuinoList().filter(it =>
+        (it.rootFolder || "Generale") === rootFolder &&
+        (it.subFolder || "Archivio") === subFolder
+      );
+      const container = document.getElementById("tac-items-list");
+      if (!items.length) {
+        renderTacSubFolders(rootFolder);
+        showTacView("subfolders");
         return;
       }
 
-      const btn = document.getElementById("btn-cerca-ask");
-      btn.disabled = true;
-      setStatus("status-ask", "⏳ Cerco...");
+      container.innerHTML = items.map(it => `
+        <div class="compact-note-card" data-note-id="${escapeHtml(it.id)}">
+          <div class="compact-note-head" data-toggle-note="${escapeHtml(it.id)}">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(it.title)}</strong>
+              <div class="option-meta">${escapeHtml(it.savedAt || "")}</div>
+            </div>
+            <span class="badge">${escapeHtml(it.badge || "Salvato")}</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="chip-btn active" data-open-full-doc="${escapeHtml(it.id)}">📄 Apri completo</button>
+            <button type="button" class="chip-btn" data-copy-note="${escapeHtml(it.id)}">📋 Copia</button>
+            <button type="button" class="chip-btn wa" data-wa-note="${escapeHtml(it.id)}">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" data-del-note="${escapeHtml(it.id)}">🗑️</button>
+          </div>
+          <div class="compact-note-body">
+            <div class="doc-text">${escapeHtml(it.shareText || "")}</div>
+          </div>
+        </div>
+      `).join("");
 
-      try {
-        const data = await callSportEndpoint({
-          mode: "ask",
-          squadra: squadraSel,
-          domanda,
-          soloInChiaro: sportPrefs.soloInChiaro,
-          preferiti: sportPrefs
-        });
-
-        const bodyEl = document.getElementById("ask-res-body");
-        const listEl = document.getElementById("ask-events-list");
-        const noticeEl = document.getElementById("ask-res-notice");
-        document.getElementById("ask-res-title").textContent = "🔍 " + (data.titolo || "Risposta");
-
-        if (data.trovato === false) {
-          bodyEl.textContent = "";
-          listEl.innerHTML = renderNotFoundBox(data, domanda);
-          noticeEl.textContent = "🛡️ 0 ⚡ scalati.";
-          showToast("🛡️ 0 ⚡");
-        } else {
-          bodyEl.textContent = data.riepilogo || "";
-          listEl.innerHTML = renderEventsHtml(data.eventi);
-          noticeEl.textContent = "ℹ️ " + (data.consiglio_fonti || "Verifica sempre i palinsesti ufficiali.");
-        }
-
-        lastAskSnapshot = buildReportSnapshot("ask", data);
-        resetSaveButtonState("btn-save-ask", false);
-        setStatus("status-ask", "");
-        showAskView("result");
-      } catch (err) {
-        setStatus("status-ask", `⚠️ ${err.message}`, true);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    if (window.CiavIAUi) {
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-clear-ask"), () => {
-        requestClearAction(() => {
-          lastAskSnapshot = null;
-          document.getElementById("ask-input").value = "";
-          document.getElementById("ask-events-list").innerHTML = "";
-          setStatus("status-ask", "");
-          showAskView("input");
+      container.querySelectorAll("[data-toggle-note]").forEach(h => {
+        h.addEventListener("click", () => {
+          const card = container.querySelector(`[data-note-id="${h.dataset.toggleNote}"]`);
+          if (card) card.classList.toggle("expanded");
         });
       });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-copy-ask"), () => {
-        if (lastAskSnapshot) copyText(lastAskSnapshot.rawText);
+
+      container.querySelectorAll("[data-copy-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.copyNote);
+          if (found) copyText(found.shareText);
+        });
       });
-      window.CiavIAUi.bindArmButton(document.getElementById("btn-wa-ask"), () => {
-        if (lastAskSnapshot) shareWhatsApp(lastAskSnapshot.waText);
+
+      container.querySelectorAll("[data-wa-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.waNote);
+          if (found) openWhatsApp(found.shareText);
+        });
+      });
+
+      container.querySelectorAll("[data-del-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.delNote);
+          if (!found || !window.confirm(`Eliminare "${found.title}" dal Taccuino?`)) return;
+          const next = getTaccuinoList().filter(x => x.id !== found.id);
+          localStorage.setItem(TACCUINO_KEY, JSON.stringify(next));
+          renderTacItems(rootFolder, subFolder);
+        });
+      });
+
+      container.querySelectorAll("[data-open-full-doc]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.openFullDoc);
+          if (!found) return;
+          document.getElementById("full-doc-viewer-title").textContent = found.title;
+          const bodyEl = document.getElementById("full-doc-viewer-body");
+          if (found.payload && found.payload.type === "documento_squadra") {
+            bodyEl.innerHTML = buildFormattedDocumentHtml(found.payload);
+          } else {
+            bodyEl.innerHTML = `<div class="doc-text">${escapeHtml(found.shareText || "")}</div>`;
+          }
+          document.getElementById("full-doc-viewer-footer").innerHTML = `
+            <div class="btn-row">
+              <button type="button" class="chip-btn" id="viewer-copy-btn">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="viewer-wa-btn">💬 WhatsApp</button>
+            </div>
+            <button type="button" class="btn-secondary" data-close-modal="full-doc-viewer-modal">Chiudi</button>
+          `;
+          document.getElementById("viewer-copy-btn").addEventListener("click", () => copyText(found.shareText));
+          document.getElementById("viewer-wa-btn").addEventListener("click", () => openWhatsApp(found.shareText));
+          document.getElementById("full-doc-viewer-footer").querySelector("[data-close-modal]").addEventListener("click", () => closeModal("full-doc-viewer-modal"));
+          openModal("full-doc-viewer-modal");
+        });
       });
     }
 
-    // --- MODALE 5: PRONOSTICI (IN FASE DI SVILUPPO) ---
-    document.getElementById("btn-open-predictions").addEventListener("click", () => {
-      openModal("predictions-modal");
+    document.getElementById("btn-open-taccuino").addEventListener("click", () => {
+      renderTacFolders();
+      showTacView("folders");
+      openModal("taccuino-modal");
+    });
+    document.getElementById("btn-tac-to-folders").addEventListener("click", () => {
+      renderTacFolders();
+      showTacView("folders");
+    });
+    document.getElementById("btn-tac-to-subfolders").addEventListener("click", () => {
+      if (tacOpenedRoot) {
+        renderTacSubFolders(tacOpenedRoot);
+        showTacView("subfolders");
+      } else {
+        renderTacFolders();
+        showTacView("folders");
+      }
     });
 
-    // --- INIT ---
-    loadPrefs();
-    syncNotebookBadge();
-
-    window.addEventListener("ciavia:cloud-synced", () => {
-      loadPrefs();
-      syncNotebookBadge();
-    });
+    syncTaccuinoBadge();
+    window.addEventListener("ciavia:cloud-synced", syncTaccuinoBadge);
   </script>
 </body>
 </html>
