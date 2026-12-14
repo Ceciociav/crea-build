@@ -1,8 +1,10 @@
-const CACHE_NAME = "ciavia-shell-v8";
+const CACHE_NAME = "ciavia-shell-v9";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./benvenuto.html",
+  "./privacy.html",
   "./ia.html",
   "./eventi.html",
   "./ricambi.html",
@@ -22,34 +24,36 @@ const CORE_ASSETS = [
   "./manifest.json"
 ];
 
-// Pre-carica i file principali forzando il controllo dalla rete
+// Pre-carica i file principali forzando il controllo dalla rete e attiva subito il nuovo SW
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(
-        CORE_ASSETS.map((url) =>
-          fetch(new Request(url, { cache: "reload" }))
-            .then((res) => (res.ok ? cache.put(url, res) : null))
-            .catch(() => {})
+    caches.open(CACHE_NAME)
+      .then((cache) =>
+        Promise.allSettled(
+          CORE_ASSETS.map((url) =>
+            fetch(new Request(url, { cache: "reload" }))
+              .then((res) => (res.ok ? cache.put(url, res) : null))
+              .catch(() => {})
+          )
         )
       )
-    )
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-// Elimina eventuali cache di versioni precedenti
+// Elimina eventuali cache di versioni precedenti e prende controllo immediato delle schede
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // Network-First con bypass della cache HTTP per HTML/JS/CSS (mai API Render o link esterni)
