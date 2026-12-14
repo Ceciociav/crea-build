@@ -2403,7 +2403,7 @@
     };
 
     $("userSearch").oninput = renderUsers;
-    $("userSort").onchange = renderUsers;
+    
     $("refreshBtn").onclick = () => loadAllData().catch(err => alert(err.message));
 
     $("lockBtn").onclick = () => {
