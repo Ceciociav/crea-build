@@ -170,6 +170,24 @@
     return;
   }
 
+  function ensureMobileViewportAnchor() {
+    let vp = document.querySelector('meta[name="viewport"]');
+    if (!vp) {
+      vp = document.createElement("meta");
+      vp.name = "viewport";
+      vp.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
+      document.head.appendChild(vp);
+    } else if (!/viewport-fit/i.test(vp.content || "")) {
+      vp.content = `${vp.content}, viewport-fit=cover`;
+    }
+  }
+
+  if (document.head) {
+    ensureMobileViewportAnchor();
+  } else {
+    document.addEventListener("DOMContentLoaded", ensureMobileViewportAnchor);
+  }
+
   function loadCachedAppConfig() {
     try {
       const raw = JSON.parse(localStorage.getItem(KEYS.appConfig) || "null");
@@ -792,6 +810,10 @@
       }
     });
 
+    if (typeof window.__ciaviaSyncDockQuota === "function") {
+      window.__ciaviaSyncDockQuota();
+    }
+
     document.querySelectorAll("[data-profile-label]").forEach(el => {
       el.textContent = user ? user.nickname : "Accedi";
     });
@@ -1137,7 +1159,7 @@ mobileStyle.textContent = `
 `;
 document.head.appendChild(mobileStyle);
 
-// Adattamento automatico layout su smartphone e finestre PC strette
+// Centratura e adattamento responsivo su iPhone/mobile mantenendo libero lo zoom manuale
 (function injectResponsiveLayout() {
   if (document.getElementById("ciavia-responsive-style")) return;
   const style = document.createElement("style");
@@ -1145,16 +1167,28 @@ document.head.appendChild(mobileStyle);
   style.textContent = `
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    body > .container,
+    body > main,
+    body > .wrap,
+    body > .page,
+    body > .app-shell {
+      width: 100%;
+      max-width: 100%;
+      margin-inline: auto;
     }
     @media (max-width: 768px) {
       body {
-        padding: 14px !important;
+        padding-left: max(14px, env(safe-area-inset-left)) !important;
+        padding-right: max(14px, env(safe-area-inset-right)) !important;
+        padding-top: max(14px, env(safe-area-inset-top)) !important;
       }
       .top-bar {
         flex-direction: column-reverse !important;
         align-items: center !important;
         gap: 12px !important;
+        width: 100%;
       }
       .top-right-stack {
         margin-left: 0 !important;
@@ -1165,6 +1199,7 @@ document.head.appendChild(mobileStyle);
       }
       .brand-left {
         align-items: center !important;
+        justify-content: center !important;
         width: 100% !important;
       }
       .datetime-ghost {
@@ -2231,30 +2266,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         max-width: 140px;
         opacity: 1;
       }
-      .ciavia-star-pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        height: 36px;
-        padding: 0 11px;
-        border-radius: 999px;
-        background: rgba(245, 158, 11, 0.22);
-        border: 1px solid rgba(251, 191, 36, 0.55);
-        color: #fcd34d !important;
-        font-size: 12px;
-        font-weight: 800;
-        text-decoration: none !important;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .ciavia-sub-quota-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-      }
       .ciavia-nav-pill + .tool-tooltip {
         display: none !important;
       }
@@ -2263,22 +2274,41 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         display: inline-flex;
         align-items: center;
       }
+      /* VELO SCURO OPACO SUL RESTO DELLA PAGINA QUANDO IL MENU È APERTO */
+      .ciavia-menu-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.68);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        display: none;
+        z-index: 99985;
+      }
+      .ciavia-menu-backdrop.open {
+        display: block;
+      }
       .ciavia-menu-dropdown {
         position: absolute;
         top: calc(100% + 10px);
         left: 0;
         min-width: 256px;
         max-width: min(92vw, 310px);
-        background: var(--card, #1e293b);
-        color: var(--text, #f1f5f9);
-        border: 1px solid var(--border, #334155);
+        background: #0f172a;
+        color: #f1f5f9;
+        border: 1px solid #475569;
         border-radius: 16px;
         padding: 7px;
-        box-shadow: 0 16px 38px rgba(2, 6, 23, 0.45);
+        box-shadow: 0 20px 46px rgba(2, 6, 23, 0.78);
         display: none;
         flex-direction: column;
         gap: 4px;
-        z-index: 99990;
+        z-index: 99992;
+      }
+      body:not(.dark-theme) .ciavia-menu-dropdown {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #cbd5e1;
+        box-shadow: 0 20px 46px rgba(15, 23, 42, 0.34);
       }
       .ciavia-menu-dropdown.open {
         display: flex;
@@ -2293,7 +2323,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         border: none;
         border-radius: 11px;
         background: transparent;
-        color: var(--text, #f1f5f9);
+        color: inherit;
         font-family: inherit;
         font-size: 13.5px;
         font-weight: 600;
@@ -2304,7 +2334,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         transition: background-color 0.15s ease;
       }
       .ciavia-menu-item:hover {
-        background: var(--surface-hover, #273549);
+        background: rgba(148, 163, 184, 0.16);
       }
       .ciavia-menu-item-left {
         display: inline-flex;
@@ -2315,15 +2345,19 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-menu-back {
         justify-content: flex-start;
         font-weight: 800;
-        border-bottom: 1px solid var(--border, #334155);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
         border-radius: 11px 11px 4px 4px;
         margin-bottom: 2px;
       }
       .ciavia-acc-section {
-        border: 1px solid var(--border, #334155);
+        border: 1px solid rgba(148, 163, 184, 0.28);
         border-radius: 12px;
-        background: var(--surface-subtle, #0f172a);
+        background: rgba(30, 41, 59, 0.96);
         overflow: hidden;
+      }
+      body:not(.dark-theme) .ciavia-acc-section {
+        background: #f8fafc;
+        border-color: #cbd5e1;
       }
       .ciavia-acc-trigger {
         width: 100%;
@@ -2334,14 +2368,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         padding: 10px 12px;
         border: none;
         background: transparent;
-        color: var(--text, #f1f5f9);
+        color: inherit;
         font-family: inherit;
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
       }
       .ciavia-acc-trigger:hover {
-        background: var(--surface-hover, #273549);
+        background: rgba(148, 163, 184, 0.14);
       }
       .ciavia-acc-body {
         display: none;
@@ -2360,9 +2394,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-theme-choice {
         padding: 8px 10px;
         border-radius: 10px;
-        border: 1px solid var(--border, #334155);
-        background: var(--card, #1e293b);
-        color: var(--text, #f1f5f9);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: #0f172a;
+        color: #f1f5f9;
         font-family: inherit;
         font-size: 12px;
         font-weight: 700;
@@ -2372,6 +2406,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         justify-content: center;
         gap: 6px;
         text-align: left;
+      }
+      body:not(.dark-theme) .ciavia-theme-choice {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #cbd5e1;
       }
       .ciavia-theme-choice.active {
         background: var(--primary, #4f6bff);
@@ -2385,21 +2424,28 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       .ciavia-menu-item.is-quota {
         justify-content: flex-start;
-        background: var(--primary-soft, rgba(79, 107, 255, 0.18));
-        color: var(--primary, #4f6bff);
+        background: rgba(59, 130, 246, 0.18);
+        color: #60a5fa;
         font-weight: 700;
+      }
+      body:not(.dark-theme) .ciavia-menu-item.is-quota {
+        background: #eef2ff;
+        color: #2563eb;
       }
       .ciavia-menu-item.is-cloud {
         justify-content: flex-start;
         font-size: 12.5px;
-        color: var(--muted, #94a3b8);
-        border-top: 1px solid var(--border, #334155);
+        opacity: 0.85;
+        border-top: 1px solid rgba(148, 163, 184, 0.24);
         border-radius: 0 0 10px 10px;
         margin-top: 2px;
       }
       .ciavia-menu-item.is-install {
         justify-content: flex-start;
-        color: var(--primary, #4f6bff);
+        color: #60a5fa;
+      }
+      body:not(.dark-theme) .ciavia-menu-item.is-install {
+        color: #2563eb;
       }
       @media (max-width: 680px) {
         .top-bar {
@@ -2562,25 +2608,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (testerWrap) testerWrap.classList.add("ciavia-moved-to-menu");
     if (installWrap) installWrap.classList.add("ciavia-moved-to-menu");
 
-    // 4. Posizionamento contatore token
+    // 4. Il contatore token vive nel dock in basso a destra: rimuovi ingombri extra nella testata
     if (quotaBadge) {
       const quotaStack = quotaBadge.closest(".cb-quota-stack");
       const supPill = toolbar.querySelector(".cb-supporter-pill");
-
-      if (isHomePage) {
-        (quotaStack || quotaBadge).classList.add("ciavia-moved-to-menu");
-        if (supPill) supPill.classList.add("ciavia-moved-to-menu");
-      } else {
-        const brandText = document.querySelector(".brand-text") || document.querySelector(".brand-inline");
-        if (brandText) {
-          const subRow = document.createElement("div");
-          subRow.className = "ciavia-sub-quota-row";
-          subRow.appendChild(quotaBadge);
-          if (supPill) subRow.appendChild(supPill);
-          brandText.appendChild(subRow);
-          if (quotaStack && quotaStack.children.length === 0) quotaStack.remove();
-        }
-      }
+      (quotaStack || quotaBadge).classList.add("ciavia-moved-to-menu");
+      if (supPill) supPill.classList.add("ciavia-moved-to-menu");
     }
 
     // 5. Colonna SINISTRA: ☰ Menu unico (SOLO ICONA)
@@ -2589,6 +2622,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     const menuWrap = document.createElement("div");
     menuWrap.className = "ciavia-menu-wrap";
+
+    let menuBackdrop = document.getElementById("ciavia-menu-backdrop");
+    if (!menuBackdrop) {
+      menuBackdrop = document.createElement("div");
+      menuBackdrop.id = "ciavia-menu-backdrop";
+      menuBackdrop.className = "ciavia-menu-backdrop";
+      document.body.appendChild(menuBackdrop);
+    }
 
     const menuBtn = document.createElement("button");
     menuBtn.type = "button";
@@ -2735,7 +2776,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       const curCfg = window.CreaBuildQuota ? window.CreaBuildQuota.getAppConfig() : null;
       const hideIa = curCfg && curCfg.ui_theme && curCfg.ui_theme.hideIaLabel;
 
-      if (isHomePage && window.CreaBuildQuota) {
+      if (window.CreaBuildQuota) {
         const q = window.CreaBuildQuota.getStatus();
         const roleLabel = q.role === "developer"
           ? "⚡ Piano Sviluppatore"
@@ -2891,11 +2932,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       menuView = "main";
       openAccordion = null;
       buildMenuItems();
+      menuBackdrop.classList.add("open");
       dropdown.classList.add("open");
       menuBtn.setAttribute("aria-expanded", "true");
     }
 
     function closeMenu() {
+      menuBackdrop.classList.remove("open");
       dropdown.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
       menuView = "main";
@@ -2907,6 +2950,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       if (dropdown.classList.contains("open")) closeMenu();
       else openMenu();
     });
+    menuBackdrop.addEventListener("click", () => closeMenu());
     document.addEventListener("click", (e) => {
       if (!menuWrap.contains(e.target)) closeMenu();
     });
@@ -3281,7 +3325,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 })();
 
-// --- AVVISO REGALO SUPPORTER + MESSAGGIO PERSONALE ADMIN + BADGE STELLE ---
+// --- AVVISO REGALO SUPPORTER + MESSAGGIO PERSONALE ADMIN ---
 (function injectSupporterGiftModal() {
   if (window.__ciaviaGiftModalInstalled) return;
   window.__ciaviaGiftModalInstalled = true;
@@ -3479,7 +3523,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       const u = JSON.parse(localStorage.getItem("creabuild_user_v1") || "null");
       syncPreviewModulesFromUser(u);
-      if (u && u.admin_message && String(u.admin_message.text || "").trim()) {
+      if (u && u.admin_message && String(msg.text || "").trim()) {
         showAdminMessageModal(u);
       }
     } catch {}
@@ -3489,63 +3533,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     checkUserExtras();
     setTimeout(checkUserExtras, 1600);
   });
-
-  (function initAccountStarBadge() {
-    function ensureStarBadge() {
-      const loginLink = document.querySelector('a.tool-btn[href*="login.html"]');
-      const rightSlot = loginLink ? (loginLink.closest(".ciavia-nav-right") || loginLink.parentElement) : null;
-      if (!rightSlot) return null;
-
-      let pill = document.getElementById("ciavia-header-star-pill");
-      if (!pill) {
-        pill = document.createElement("a");
-        pill.id = "ciavia-header-star-pill";
-        pill.href = "login.html#account-rank-box";
-        pill.className = "ciavia-star-pill";
-        pill.style.display = "none";
-        rightSlot.prepend(pill);
-      }
-      return pill;
-    }
-
-    function syncStarBadge() {
-      const pill = ensureStarBadge();
-      if (!pill) return;
-
-      const u = window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function"
-        ? window.CreaBuildQuota.getUser()
-        : null;
-      if (!u) {
-        pill.style.display = "none";
-        return;
-      }
-
-      let stars = 0;
-      try {
-        const prog = JSON.parse(localStorage.getItem("ciavia_concorsi_progress_v1") || "null");
-        stars = Math.max(0, Number(prog?.stars || 0));
-      } catch {}
-
-      if (stars > 0) {
-        pill.textContent = `⭐ ${stars}`;
-        pill.title = `Traguardi Account: ${stars} ${stars === 1 ? "Stella" : "Stelle"}`;
-        pill.style.display = "inline-flex";
-      } else {
-        pill.style.display = "none";
-      }
-    }
-
-    window.__ciaviaSyncStarBadge = syncStarBadge;
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => setTimeout(syncStarBadge, 50));
-    } else {
-      setTimeout(syncStarBadge, 50);
-    }
-
-    window.addEventListener("ciavia:cloud-synced", syncStarBadge);
-    window.addEventListener("ciavia:cloud-local-updated", syncStarBadge);
-  })();
 })();
 // --- AUTOCOMPLETAMENTO CITTÀ GLOBALE (ITALIA + EUROPA + MONDO, 0 TOKEN) ---
 (function injectGlobalCityAutocomplete() {
@@ -3799,7 +3786,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   window.addEventListener("resize", closeMenu);
 })();
-// --- WIDGET FLOTTANTE GLOBALE: CAFFÈ (TUTTI) + TESTER RAPIDO (SOLO TESTER) ---
+// --- WIDGET FLOTTANTE GLOBALE: TOKEN + CAFFÈ (TUTTI) + TESTER RAPIDO (SOLO TESTER) ---
 (function initCiavFloatingDock() {
   if (document.getElementById("ciav-float-dock")) return;
   if (/admin|benvenuto|login/i.test(location.pathname)) return;
@@ -3807,7 +3794,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const style = document.createElement("style");
   style.textContent = `
     .supporter-banner,
-    .cb-supporter-pill {
+    .cb-supporter-pill,
+    #ciavia-header-star-pill {
       display: none !important;
     }
     #ciav-float-dock {
@@ -3825,6 +3813,47 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(148, 163, 184, 0.28);
       box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+    }
+    .ciav-dock-pill {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(30, 41, 59, 0.92);
+      color: #fcd34d;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.15s ease, padding 0.22s ease, gap 0.22s ease;
+    }
+    .ciav-dock-pill:hover {
+      border-color: #fbbf24;
+      transform: scale(1.04);
+    }
+    .ciav-dock-pill .ciav-dock-token-detail {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.26s ease, opacity 0.2s ease;
+    }
+    .ciav-dock-pill.is-expanded {
+      gap: 6px;
+      padding: 0 14px;
+      border-color: #fbbf24;
+    }
+    .ciav-dock-pill.is-expanded .ciav-dock-token-detail {
+      max-width: 150px;
+      opacity: 1;
     }
     .ciav-dock-btn {
       width: 40px;
@@ -3919,6 +3948,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const dock = document.createElement("div");
   dock.id = "ciav-float-dock";
   dock.innerHTML = `
+    <button type="button" class="ciav-dock-pill" id="ciav-dock-quota" aria-label="Token rimasti"><span>⭐</span><span class="ciav-dock-token-detail" id="ciav-dock-quota-detail"></span></button>
     <button type="button" class="ciav-dock-btn is-coffee" id="ciav-dock-coffee" title="Offri un caffè / Supporter" aria-label="Offri un caffè">☕</button>
     <button type="button" class="ciav-dock-btn is-tester" id="ciav-dock-tester" title="Segnala bug o consiglio" aria-label="Report Tester" style="display:none;">🧪</button>
   `;
@@ -3960,6 +3990,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   let qType = "bug";
   let qSev = "lieve";
+  let quotaCollapseTimer = null;
 
   function getCurrentPageLabel() {
     const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "");
@@ -3967,7 +3998,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     return openMod ? `${file} › ${openMod.textContent.trim().slice(0, 35)}` : file;
   }
 
+  function syncDockQuota() {
+    const detailEl = document.getElementById("ciav-dock-quota-detail");
+    if (!detailEl || !window.CreaBuildQuota) return;
+    const q = window.CreaBuildQuota.getStatus();
+    detailEl.textContent = `${q.remaining}/${q.limit} rimasti`;
+  }
+
   function syncDock() {
+    syncDockQuota();
     const u = window.CreaBuildQuota && typeof window.CreaBuildQuota.getUser === "function"
       ? window.CreaBuildQuota.getUser()
       : null;
@@ -3978,6 +4017,31 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     btnTester.style.display = isTester ? "inline-flex" : "none";
     btnCoffee.classList.toggle("magnet", isTester);
   }
+
+  window.__ciaviaSyncDockQuota = syncDockQuota;
+
+  const quotaDockBtn = document.getElementById("ciav-dock-quota");
+  quotaDockBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    syncDockQuota();
+    const isOpen = quotaDockBtn.classList.contains("is-expanded");
+    clearTimeout(quotaCollapseTimer);
+    if (isOpen) {
+      quotaDockBtn.classList.remove("is-expanded");
+      return;
+    }
+    quotaDockBtn.classList.add("is-expanded");
+    quotaCollapseTimer = setTimeout(() => {
+      quotaDockBtn.classList.remove("is-expanded");
+    }, 3200);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#ciav-dock-quota")) {
+      clearTimeout(quotaCollapseTimer);
+      quotaDockBtn.classList.remove("is-expanded");
+    }
+  });
 
   document.getElementById("ciav-dock-coffee").addEventListener("click", () => {
     if (window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
