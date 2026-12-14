@@ -30,7 +30,6 @@
       label: "Notte Blu",
       icon: "🌌",
       override: {
-        mode: "dark",
         accentColor: "#3b82f6",
         navAccentColor: "#3b82f6",
         bannerGradStart: "#1e3a8a",
@@ -47,7 +46,6 @@
       label: "Smeraldo",
       icon: "🌿",
       override: {
-        mode: "dark",
         accentColor: "#10b981",
         navAccentColor: "#10b981",
         bannerGradStart: "#064e3b",
@@ -64,7 +62,6 @@
       label: "Ambra Notte",
       icon: "🔥",
       override: {
-        mode: "dark",
         accentColor: "#f59e0b",
         navAccentColor: "#f59e0b",
         bannerGradStart: "#78350f",
@@ -81,7 +78,6 @@
       label: "Chiaro Pulito",
       icon: "☀️",
       override: {
-        mode: "light",
         accentColor: "#2563eb",
         navAccentColor: "#2563eb",
         bannerGradStart: "#1e3a8a",
@@ -212,14 +208,8 @@
     try {
       if (cleanId === "default") {
         localStorage.removeItem(KEYS.userThemeOverride);
-        const adminDefaultMode = (currentAppConfig.ui_theme && currentAppConfig.ui_theme.defaultTheme === "light") ? "light" : "dark";
-        localStorage.setItem(KEYS.theme, adminDefaultMode);
       } else {
         localStorage.setItem(KEYS.userThemeOverride, cleanId);
-        const preset = USER_SAFE_THEMES[cleanId];
-        if (preset && preset.override && preset.override.mode) {
-          localStorage.setItem(KEYS.theme, preset.override.mode);
-        }
       }
     } catch {}
     applyUiTheme();
@@ -227,10 +217,20 @@
     return cleanId;
   }
 
+  function setThemeMode(mode) {
+    const isDark = mode !== "light";
+    try {
+      localStorage.setItem(KEYS.theme, isDark ? "dark" : "light");
+    } catch {}
+    applyUiTheme();
+    window.dispatchEvent(new CustomEvent("ciavia:theme-mode-changed", { detail: { mode: isDark ? "dark" : "light" } }));
+  }
+
   window.CiavIATheme = {
     getPresets: () => Object.values(USER_SAFE_THEMES).map(p => ({ id: p.id, label: p.label, icon: p.icon })),
     getCurrentPresetId: getUserThemePresetId,
     setPreset: setUserThemePreset,
+    setMode: setThemeMode,
     resetToDefault: () => setUserThemePreset("default")
   };
 
@@ -421,7 +421,7 @@
         savedTheme = u.defaultTheme === "light" ? "light" : "dark";
         localStorage.setItem(KEYS.theme, savedTheme);
       }
-      const isDark = savedTheme === "dark";
+      const isDark = savedTheme !== "light";
       document.body.classList.toggle("dark-theme", isDark);
       const themeIcon = document.getElementById("theme-icon");
       if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
@@ -659,7 +659,7 @@
     document.body.style.overflow = "hidden";
     if (!existing) document.body.appendChild(el);
   }
-  
+
   function saveState({ token, user, quota }) {
     if (token !== undefined) {
       if (token) {
@@ -1435,7 +1435,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         width: 28px;
         height: 28px;
         border-radius: 999px;
-        border: 3px solid #3b82f6;
+        border: 3px solid #3b5bfd;
         border-right-color: transparent;
         flex-shrink: 0;
         animation: ciaviaSpin 0.9s linear infinite;
@@ -1603,6 +1603,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_giochi_wishlist_v1",
     "ciavia_giochi_searches_v1",
     "ciavia_home_layout_v2",
+    "ciavia_home_layout_v3",
     "ciavia_user_theme_override_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
@@ -1944,7 +1945,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
       if (!getAuthToken()) {
         // Consenti sempre la personalizzazione locale della Home e del Tema anche agli ospiti
-        if (key === "ciavia_home_layout_v2" || key === "ciavia_user_theme_override_v1") {
+        if (key === "ciavia_home_layout_v2" || key === "ciavia_home_layout_v3" || key === "ciavia_user_theme_override_v1") {
           origSetItem.call(this, key, value);
           return;
         }
@@ -2266,7 +2267,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         position: absolute;
         top: calc(100% + 10px);
         left: 0;
-        min-width: 248px;
+        min-width: 256px;
+        max-width: min(92vw, 310px);
         background: var(--card, #1e293b);
         color: var(--text, #f1f5f9);
         border: 1px solid var(--border, #334155);
@@ -2285,6 +2287,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         width: 100%;
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 10px;
         padding: 11px 13px;
         border: none;
@@ -2303,12 +2306,91 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-menu-item:hover {
         background: var(--surface-hover, #273549);
       }
+      .ciavia-menu-item-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .ciavia-menu-back {
+        justify-content: flex-start;
+        font-weight: 800;
+        border-bottom: 1px solid var(--border, #334155);
+        border-radius: 11px 11px 4px 4px;
+        margin-bottom: 2px;
+      }
+      .ciavia-acc-section {
+        border: 1px solid var(--border, #334155);
+        border-radius: 12px;
+        background: var(--surface-subtle, #0f172a);
+        overflow: hidden;
+      }
+      .ciavia-acc-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        border: none;
+        background: transparent;
+        color: var(--text, #f1f5f9);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ciavia-acc-trigger:hover {
+        background: var(--surface-hover, #273549);
+      }
+      .ciavia-acc-body {
+        display: none;
+        padding: 4px 10px 10px;
+        gap: 6px;
+        flex-direction: column;
+      }
+      .ciavia-acc-body.open {
+        display: flex;
+      }
+      .ciavia-mode-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .ciavia-theme-choice {
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border, #334155);
+        background: var(--card, #1e293b);
+        color: var(--text, #f1f5f9);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-align: left;
+      }
+      .ciavia-theme-choice.active {
+        background: var(--primary, #4f6bff);
+        border-color: var(--primary, #4f6bff);
+        color: #ffffff;
+      }
+      .ciavia-preset-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
       .ciavia-menu-item.is-quota {
+        justify-content: flex-start;
         background: var(--primary-soft, rgba(79, 107, 255, 0.18));
         color: var(--primary, #4f6bff);
         font-weight: 700;
       }
       .ciavia-menu-item.is-cloud {
+        justify-content: flex-start;
         font-size: 12.5px;
         color: var(--muted, #94a3b8);
         border-top: 1px solid var(--border, #334155);
@@ -2316,6 +2398,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         margin-top: 2px;
       }
       .ciavia-menu-item.is-install {
+        justify-content: flex-start;
         color: var(--primary, #4f6bff);
       }
       @media (max-width: 680px) {
@@ -2519,7 +2602,135 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     dropdown.className = "ciavia-menu-dropdown";
     dropdown.setAttribute("role", "menu");
 
+    let menuView = "main"; // "main" | "appearance"
+    let openAccordion = null; // null | "mode" | "style"
+
+    function renderAppearanceView() {
+      dropdown.innerHTML = "";
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "ciavia-menu-item ciavia-menu-back";
+      backBtn.innerHTML = `<span class="ciavia-menu-item-left"><span>←</span><span>Aspetto & Tema</span></span>`;
+      backBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menuView = "main";
+        openAccordion = null;
+        buildMenuItems();
+      });
+      dropdown.appendChild(backBtn);
+
+      const isDark = document.body.classList.contains("dark-theme");
+
+      // Sezione 1: Modalità grafica (apribile/chiudibile al click)
+      const modeSec = document.createElement("div");
+      modeSec.className = "ciavia-acc-section";
+
+      const modeTrigger = document.createElement("button");
+      modeTrigger.type = "button";
+      modeTrigger.className = "ciavia-acc-trigger";
+      modeTrigger.innerHTML = `<span>🌓 Modalità grafica</span><span>${openAccordion === "mode" ? "▾" : "▸"}</span>`;
+
+      const modeBody = document.createElement("div");
+      modeBody.className = "ciavia-acc-body" + (openAccordion === "mode" ? " open" : "");
+
+      const modePair = document.createElement("div");
+      modePair.className = "ciavia-mode-pair";
+
+      const darkBtn = document.createElement("button");
+      darkBtn.type = "button";
+      darkBtn.className = "ciavia-theme-choice" + (isDark ? " active" : "");
+      darkBtn.textContent = "🌙 Scuro";
+      darkBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (window.CiavIATheme && typeof window.CiavIATheme.setMode === "function") {
+          window.CiavIATheme.setMode("dark");
+        } else {
+          document.body.classList.add("dark-theme");
+          localStorage.setItem("creabuild_theme_mode", "dark");
+        }
+        renderAppearanceView();
+      });
+
+      const lightBtn = document.createElement("button");
+      lightBtn.type = "button";
+      lightBtn.className = "ciavia-theme-choice" + (!isDark ? " active" : "");
+      lightBtn.textContent = "☀️ Chiaro";
+      lightBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (window.CiavIATheme && typeof window.CiavIATheme.setMode === "function") {
+          window.CiavIATheme.setMode("light");
+        } else {
+          document.body.classList.remove("dark-theme");
+          localStorage.setItem("creabuild_theme_mode", "light");
+        }
+        renderAppearanceView();
+      });
+
+      modePair.append(darkBtn, lightBtn);
+      modeBody.appendChild(modePair);
+
+      modeTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openAccordion = openAccordion === "mode" ? null : "mode";
+        renderAppearanceView();
+      });
+
+      modeSec.append(modeTrigger, modeBody);
+      dropdown.appendChild(modeSec);
+
+      // Sezione 2: Stile (apribile/chiudibile al click)
+      const styleSec = document.createElement("div");
+      styleSec.className = "ciavia-acc-section";
+
+      const styleTrigger = document.createElement("button");
+      styleTrigger.type = "button";
+      styleTrigger.className = "ciavia-acc-trigger";
+      styleTrigger.innerHTML = `<span>🎨 Stile</span><span>${openAccordion === "style" ? "▾" : "▸"}</span>`;
+
+      const styleBody = document.createElement("div");
+      styleBody.className = "ciavia-acc-body" + (openAccordion === "style" ? " open" : "");
+
+      const presetList = document.createElement("div");
+      presetList.className = "ciavia-preset-list";
+
+      const api = window.CiavIATheme;
+      const presets = (api && typeof api.getPresets === "function") ? api.getPresets() : [];
+      const activePresetId = (api && typeof api.getCurrentPresetId === "function") ? api.getCurrentPresetId() : "default";
+
+      presets.forEach(p => {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "ciavia-theme-choice" + (p.id === activePresetId ? " active" : "");
+        pBtn.textContent = `${p.icon} ${p.label}`;
+        pBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (api && typeof api.setPreset === "function") {
+            api.setPreset(p.id);
+          }
+          renderAppearanceView();
+        });
+        presetList.appendChild(pBtn);
+      });
+
+      styleBody.appendChild(presetList);
+
+      styleTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openAccordion = openAccordion === "style" ? null : "style";
+        renderAppearanceView();
+      });
+
+      styleSec.append(styleTrigger, styleBody);
+      dropdown.appendChild(styleSec);
+    }
+
     function buildMenuItems() {
+      if (menuView === "appearance") {
+        renderAppearanceView();
+        return;
+      }
+
       dropdown.innerHTML = "";
       const curCfg = window.CreaBuildQuota ? window.CreaBuildQuota.getAppConfig() : null;
       const hideIa = curCfg && curCfg.ui_theme && curCfg.ui_theme.hideIaLabel;
@@ -2535,7 +2746,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const item = document.createElement("button");
         item.type = "button";
         item.className = "ciavia-menu-item is-quota";
-        item.innerHTML = `<span>⚡</span><span>Token oggi: ${q.remaining}/${q.limit}</span>`;
+        item.innerHTML = `<span class="ciavia-menu-item-left"><span>⚡</span><span>Token oggi: ${q.remaining}/${q.limit}</span></span>`;
         item.addEventListener("click", () => {
           closeMenu();
           if (window.__ciaviaStatusToast) {
@@ -2549,7 +2760,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const item = document.createElement("button");
         item.type = "button";
         item.className = "ciavia-menu-item";
-        item.innerHTML = "<span>🎛️</span><span>Personalizza Home</span>";
+        item.innerHTML = `<span class="ciavia-menu-item-left"><span>🎛️</span><span>Personalizza Home</span></span>`;
         item.addEventListener("click", () => {
           closeMenu();
           customizeBtn.click();
@@ -2557,20 +2768,17 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         dropdown.appendChild(item);
       }
 
-      if (themeBtn) {
-        const isDark = document.body.classList.contains("dark-theme");
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "ciavia-menu-item";
-        item.innerHTML = isDark
-          ? "<span>☀️</span><span>Modalità Chiara</span>"
-          : "<span>🌙</span><span>Modalità Scura</span>";
-        item.addEventListener("click", () => {
-          themeBtn.click();
-          closeMenu();
-        });
-        dropdown.appendChild(item);
-      }
+      const appearanceItem = document.createElement("button");
+      appearanceItem.type = "button";
+      appearanceItem.className = "ciavia-menu-item";
+      appearanceItem.innerHTML = `<span class="ciavia-menu-item-left"><span>🎨</span><span>Aspetto & Tema</span></span><span>▸</span>`;
+      appearanceItem.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menuView = "appearance";
+        openAccordion = null;
+        renderAppearanceView();
+      });
+      dropdown.appendChild(appearanceItem);
 
       const curUser = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
       if (curUser && curUser.is_tester === true && pageFile !== "tester.html") {
@@ -2578,14 +2786,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         testerItem.href = "tester.html";
         testerItem.className = "ciavia-menu-item";
         testerItem.style.color = "#34d399";
-        testerItem.innerHTML = "<span>🧪</span><span>Area Beta Tester</span>";
+        testerItem.innerHTML = `<span class="ciavia-menu-item-left"><span>🧪</span><span>Area Beta Tester</span></span>`;
         dropdown.appendChild(testerItem);
       }
       if (pageFile !== "impostazioni.html") {
         const settingsLink = document.createElement("a");
         settingsLink.href = "impostazioni.html";
         settingsLink.className = "ciavia-menu-item";
-        settingsLink.innerHTML = "<span>⚙️</span><span>Impostazioni</span>";
+        settingsLink.innerHTML = `<span class="ciavia-menu-item-left"><span>⚙️</span><span>Impostazioni</span></span>`;
         dropdown.appendChild(settingsLink);
       }
 
@@ -2593,7 +2801,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const helpLink = document.createElement("a");
         helpLink.href = "assistenza.html";
         helpLink.className = "ciavia-menu-item";
-        helpLink.innerHTML = "<span>🛟</span><span>Guida & Assistenza</span>";
+        helpLink.innerHTML = `<span class="ciavia-menu-item-left"><span>🛟</span><span>Guida & Assistenza</span></span>`;
         dropdown.appendChild(helpLink);
       }
 
@@ -2606,7 +2814,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const installNoticeItem = document.createElement("button");
         installNoticeItem.type = "button";
         installNoticeItem.className = "ciavia-menu-item is-install";
-        installNoticeItem.innerHTML = "<span>📲</span><span>Aggiungi icona ad Home</span>";
+        installNoticeItem.innerHTML = `<span class="ciavia-menu-item-left"><span>📲</span><span>Aggiungi icona ad Home</span></span>`;
         installNoticeItem.addEventListener("click", () => {
           closeMenu();
           if (typeof window.__ciaviaOpenInstallNotice === "function") {
@@ -2650,7 +2858,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       supportItem.type = "button";
       supportItem.className = "ciavia-menu-item";
       supportItem.style.color = "#fbbf24";
-      supportItem.innerHTML = "<span>☕</span><span>Sostieni il progetto</span>";
+      supportItem.innerHTML = `<span class="ciavia-menu-item-left"><span>☕</span><span>Sostieni il progetto</span></span>`;
       supportItem.addEventListener("click", () => {
         closeMenu();
         if (window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
@@ -2666,7 +2874,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       const cloudItem = document.createElement("button");
       cloudItem.type = "button";
       cloudItem.className = "ciavia-menu-item is-cloud";
-      cloudItem.innerHTML = `<span>☁️</span><span>${cloudInfo.label}</span>`;
+      cloudItem.innerHTML = `<span class="ciavia-menu-item-left"><span>☁️</span><span>${cloudInfo.label}</span></span>`;
       cloudItem.addEventListener("click", () => {
         closeMenu();
         if (window.__ciaviaStatusToast) {
@@ -2680,6 +2888,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     }
 
     function openMenu() {
+      menuView = "main";
+      openAccordion = null;
       buildMenuItems();
       dropdown.classList.add("open");
       menuBtn.setAttribute("aria-expanded", "true");
@@ -2688,6 +2898,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     function closeMenu() {
       dropdown.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
+      menuView = "main";
+      openAccordion = null;
     }
 
     menuBtn.addEventListener("click", (e) => {
@@ -3005,7 +3217,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           msg.textContent = data.errore || "Errore durante l'invio della richiesta.";
         } else {
           modalEl.querySelector("#ciavia-sup-pending-txt").textContent =
-            data.messaggio || "Richiesta inviata! Verificheremo la donazione e attiveremo il tuo piano Supporter appena possibile.";
+            data.messaggio || "Richiesta inviata! Verificheremo la donazione e attiveremo il piano Supporter appena possibile.";
           showStep("pending");
         }
       } catch {
