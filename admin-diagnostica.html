@@ -1438,6 +1438,10 @@
 
       for (const ev of guestEvents) {
         const key = ev.sessione_hash || `ev_${ev.id}`;
+        const rawDate = String(ev.created_at || ev.creato_il || ev.data_giorno || "");
+        const dayStr = rawDate.slice(0, 10) || (ev.data_giorno || "n/d");
+        const evTs = getEventTimestamp(ev);
+
         if (!guestSessions.has(key)) {
           guestSessions.set(key, {
             hash: ev.sessione_hash ? ev.sessione_hash.slice(0, 8) : String(ev.id),
@@ -1445,7 +1449,10 @@
             tema: ev.tema || "n/d",
             views: 0,
             ai: 0,
-            lastTime: ev.created_at || ev.creato_il || "",
+            minTs: evTs || Infinity,
+            maxTs: evTs || 0,
+            lastTime: rawDate || "",
+            byDayAi: new Map(),
             items: []
           });
         }
@@ -1453,9 +1460,14 @@
         if (s.dispositivo === "n/d" && ev.dispositivo) s.dispositivo = ev.dispositivo;
         if (s.tema === "n/d" && ev.tema) s.tema = ev.tema;
 
-        const evTs = getEventTimestamp(ev);
-        if (evTs > 0 && (!s.lastTime || evTs > new Date(s.lastTime).getTime())) {
-          s.lastTime = ev.created_at || ev.creato_il;
+        if (evTs > 0) {
+          if (evTs < s.minTs) s.minTs = evTs;
+          if (evTs > s.maxTs) {
+            s.maxTs = evTs;
+            s.lastTime = rawDate;
+          }
+        } else if (!s.lastTime && rawDate) {
+          s.lastTime = rawDate;
         }
 
         if (ev.tipo_evento === "page_view") {
@@ -1464,6 +1476,7 @@
         } else if (ev.tipo_evento === "ai_request") {
           s.ai++;
           guestAiReqs++;
+          s.byDayAi.set(dayStr, (s.byDayAi.get(dayStr) || 0) + 1);
         }
 
         const mod = ev.modulo || "generico";
@@ -1474,7 +1487,7 @@
         s.items.push(ev);
       }
 
-      const sessionsArr = [...guestSessions.values()];
+      const sessionsArr = [...guestSessions.values()].sort((a, b) => b.maxTs - a.maxTs);
       const activeAiGuests = sessionsArr.filter(s => s.ai > 0).length;
       const guestDbSearches = state.ricerche_giornaliere
         .filter(r => {
@@ -1526,6 +1539,13 @@
       $("guestSessionsList").innerHTML = topSessions.length
         ? topSessions.map(s => {
             const ordered = [...s.items].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 20);
+            const dayBreakdown = [...s.byDayAi.entries()]
+              .sort((a, b) => b[0].localeCompare(a[0]))
+              .map(([d, c]) => `${d}: ${c}`)
+              .join(" • ");
+            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity ? formatTimeIT(s.minTs) : "—";
+            const lastLabel = s.maxTs > 0 ? formatTimeIT(s.maxTs) : formatTimeIT(s.lastTime);
+
             const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
               const isAi = ev.tipo_evento === "ai_request";
               return `
@@ -1541,17 +1561,17 @@
                 <summary>
                   <span class="list-title">
                     <span>Ospite #${escapeText(s.hash)}</span>
-                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai > 0 ? `${s.ai} prove IA` : "Solo visite"}</span>
+                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai} IA • ${s.views} visite</span>
                   </span>
-                  <span class="mono meta-txt">${escapeText(s.dispositivo)} • ${s.views} visite</span>
+                  <span class="mono meta-txt">${escapeText(lastLabel)}</span>
                 </summary>
                 <div class="fold-body">
                   <div class="meta-txt mono">
+                    Dal <strong>${escapeText(firstLabel)}</strong> al <strong>${escapeText(lastLabel)}</strong> •
                     Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
-                    Tema: <strong>${escapeText(s.tema)}</strong> •
-                    Visite: <strong>${s.views}</strong> •
-                    Prove IA: <strong>${s.ai}</strong>
+                    Tema: <strong>${escapeText(s.tema)}</strong>
                   </div>
+                  ${dayBreakdown ? `<div class="meta-txt mono">Prove IA per giorno: <strong>${escapeText(dayBreakdown)}</strong></div>` : ""}
                   ${stepsHtml}
                 </div>
               </details>
