@@ -1663,6 +1663,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_scrittura_history_v1",
     "ciavia_concorsi_saved_v1",
     "ciavia_concorsi_progress_v1",
+    "ciavia_controtesi_saved_v1",
     "ciavia_giochi_wishlist_v1",
     "ciavia_giochi_searches_v1",
     "ciavia_home_layout_v2",
