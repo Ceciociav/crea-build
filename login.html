@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accedi / Profilo — Ciav</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --green-bg: rgba(21, 128, 61, 0.22);
+      --green-text: #4ade80;
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-text: #f87171;
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 32px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      display: none;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .datetime-ghost {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.65;
+      white-space: nowrap;
+    }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-btn:hover,
+    .tool-btn:focus-visible {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .tool-tooltip { display: none; }
+
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .notice.success {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: transparent;
+    }
+    .notice.warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: transparent;
+    }
+    .notice.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .mode-switcher {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 999px;
+      padding: 11px 14px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+    .mode-tab:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(59, 91, 253, 0.28);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .field input,
+    .inline-row input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .inline-row input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.14);
+    }
+
+    /* PROFILO LOGGATO — LISTA MINIMAL UNICA */
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+    .profile-row:last-child { border-bottom: none; }
+
+    .profile-row.is-editable {
+      cursor: text;
+      transition: background-color 0.15s ease;
+    }
+    .profile-row.is-editable:hover {
+      background: var(--surface-hover);
+    }
+
+    .profile-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .profile-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .profile-id-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 145px;
+    }
+
+    .icon-only-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s ease;
+    }
+    .icon-only-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .inline-edit-input {
+      width: 100%;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    /* BARRA AZIONI MINIMAL A DOPPIO TAP */
+    .profile-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-arm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      height: 42px;
+      min-width: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+    .action-arm-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .action-arm-btn .arm-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.2s ease, opacity 0.18s ease, margin 0.18s ease;
+    }
+    .action-arm-btn.is-armed {
+      gap: 7px;
+      padding: 0 15px;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .action-arm-btn.is-armed .arm-label {
+      max-width: 140px;
+      opacity: 1;
+    }
+    .action-arm-btn.is-danger {
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+    .action-arm-btn.is-danger.is-armed {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .password-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .supporter-redeem {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid #f59e0b;
+      background: var(--surface-subtle);
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .inline-row input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-supporter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .btn-supporter:hover { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .btn-danger:hover { opacity: 0.9; }
+
+    .helper-link {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+    .helper-link a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .helper-link a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 28px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .datetime-ghost { display: none; }
+      .card { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo Ciav" />
+        <div class="brand-text">
+          <h1 id="page-title">👤 Profilo Utente</h1>
+          
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+
+        <div class="utility-toolbar" aria-label="Azioni rapide">
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
+              <span id="theme-icon">☀️</span>
+            </button>
+            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Chiara</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" id="notice-box"></div>
+
+    <!-- SEZIONE OSPITE: ACCEDI / REGISTRATI -->
+    <div id="auth-section" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="mode-switcher" role="tablist" aria-label="Accesso o Registrazione">
+        <button class="mode-tab active" id="tab-login" type="button" role="tab" aria-selected="true">🔑 Accedi</button>
+        <button class="mode-tab" id="tab-register" type="button" role="tab" aria-selected="false">✨ Registrati Gratis</button>
+      </div>
+
+      <div class="card" id="auth-card">
+        <!-- FORM LOGIN -->
+        <form id="form-login" class="form-stack">
+          <div class="form-grid">
+            <div class="field">
+              <label for="login-email">Email *</label>
+              <input type="email" id="login-email" placeholder="nome@esempio.it" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password *</label>
+              <input type="password" id="login-password" placeholder="La tua password" required />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-login" type="submit">🔑 Accedi</button>
+            <a class="btn-secondary" href="benvenuto.html">← Benvenuto</a>
+          </div>
+          <p class="helper-link">
+            Password dimenticata? <a href="#" id="link-open-reset">Fai un reset qui</a> oppure <a href="assistenza.html?tab=assistenza&oggetto=password">scrivici dalla pagina Assistenza</a>.
+          </p>
+        </form>
+
+        <!-- FORM RESET PASSWORD — STEP 1 -->
+        <form id="form-reset-request" class="form-stack hidden">
+          <p class="card-desc">
+            Inserisci l'email del tuo account: ti invieremo un <strong>codice a 6 cifre</strong> per reimpostare la password.
+          </p>
+          <div class="field">
+            <label for="reset-email">Email account *</label>
+            <input type="email" id="reset-email" placeholder="nome@esempio.it" required />
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-reset-request" type="submit">📩 Invia codice di ripristino</button>
+            <button class="btn-secondary" id="btn-cancel-reset-req" type="button">← Torna al Login</button>
+          </div>
+        </form>
+
+        <!-- FORM RESET PASSWORD — STEP 2 -->
+        <form id="form-reset-confirm" class="form-stack hidden">
+          <p class="card-desc">
+            Inserisci il codice a 6 cifre inviato a <strong id="reset-target-email">-</strong> e scegli la tua nuova password.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="reset-otp-code">Codice a 6 cifre *</label>
+              <input
+                type="text"
+                id="reset-otp-code"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="one-time-code"
+                placeholder="123456"
+                style="font-size:18px; font-weight:800; letter-spacing:4px; text-align:center;"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="reset-new-password">Nuova password (min. 6 caratteri) *</label>
+              <input type="password" id="reset-new-password" placeholder="Nuova password" required minlength="6" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-reset-confirm" type="submit">✅ Imposta nuova password</button>
+            <button class="btn-secondary" id="btn-resend-reset-otp" type="button">🔄 Reinvia codice</button>
+            <button class="btn-secondary" id="btn-cancel-reset-confirm" type="button">← Annulla</button>
+          </div>
+        </form>
+
+        <!-- FORM REGISTRAZIONE -->
+        <form id="form-register" class="form-stack hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reg-email">Email *</label>
+              <input type="email" id="reg-email" placeholder="nome@esempio.it" required />
+            </div>
+            <div class="field">
+              <label for="reg-nickname">Nickname *</label>
+              <input type="text" id="reg-nickname" placeholder="Es. Marco92" required minlength="2" />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password (min. 6 caratteri) *</label>
+              <input type="password" id="reg-password" placeholder="Crea una password sicura" required minlength="6" />
+            </div>
+            <div class="field">
+              <label for="reg-region">Città o Regione (opzionale)</label>
+              <input type="text" id="reg-region" placeholder="Es. Calabria / Reggio Calabria" maxlength="80" />
+            </div>
+          </div>
+          <p class="card-desc" style="font-size:12.5px; margin:0;">
+            📩 Dopo aver cliccato, ti invieremo un <strong>codice di conferma a 6 cifre</strong> all'email inserita.
+          </p>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-register" type="submit">✨ Crea Account Gratuito</button>
+            <a class="btn-secondary" href="benvenuto.html">← Benvenuto</a>
+          </div>
+        </form>
+
+        <!-- FORM VERIFICA CODICE OTP EMAIL -->
+        <form id="form-verify-otp" class="form-stack hidden">
+          <p class="card-desc">
+            Abbiamo inviato un codice a 6 cifre a <strong id="otp-target-email">-</strong>.<br />
+            Inseriscilo qui sotto per attivare l'account (controlla anche in <em>Spam</em> o <em>Promozioni</em> se non lo vedi entro 30 secondi).
+          </p>
+          <div class="field" style="max-width: 240px;">
+            <label for="otp-code">Codice a 6 cifre *</label>
+            <input
+              type="text"
+              id="otp-code"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="123456"
+              style="font-size:20px; font-weight:800; letter-spacing:4px; text-align:center;"
+              required
+            />
+          </div>
+          <div class="btn-row" style="margin-top: 2px;">
+            <button class="btn-primary" id="btn-verify-otp" type="submit">✅ Conferma ed Entra</button>
+            <button class="btn-secondary" id="btn-resend-otp" type="button">🔄 Reinvia codice</button>
+            <button class="btn-secondary" id="btn-cancel-otp" type="button">✏️ Cambia email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SEZIONE LOGGATO: PROFILO -->
+    <div class="card hidden" id="profile-card">
+      <h2>👤 Profilo</h2>
+      <div class="profile-list">
+        <div class="profile-row">
+          <div class="profile-label">ID Utente</div>
+          <div class="profile-value">
+            <span id="profile-id-value" class="profile-id-text">-</span>
+            <button type="button" class="icon-only-btn" id="btn-copy-uid" aria-label="Copia ID" title="Copia ID">📋</button>
+          </div>
+        </div>
+        <div class="profile-row is-editable" id="box-edit-nickname" data-edit-field="nickname">
+          <div class="profile-label">Nickname</div>
+          <div class="profile-value" id="profile-nickname-value">-</div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-label">Email</div>
+          <div class="profile-value" id="profile-email-value">-</div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-label">Piano</div>
+          <div class="profile-value" id="profile-role-value">-</div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-label">Token Oggi</div>
+          <div class="profile-value" id="profile-quota-value">-</div>
+        </div>
+        <div class="profile-row is-editable" id="box-edit-region" data-edit-field="regione">
+          <div class="profile-label">Città / Regione</div>
+          <div class="profile-value" id="profile-region-value">Non indicata</div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-label">Ultimo Accesso</div>
+          <div class="profile-value" id="profile-lastlogin-value">-</div>
+        </div>
+      </div>
+
+      <!-- SUPPORTER -->
+      <div class="supporter-redeem" id="supporter-box">
+        <strong>☕ Supporta il progetto (Facoltativo — 30 Token/Giorno + 10 Pro)</strong>
+        <p class="card-desc" style="margin-top: 4px;">
+          L'app è gratis e senza pubblicità. Se vuoi contribuire ai costi dei server con una donazione libera su PayPal:
+          <strong>1)</strong> copia la nota qui sotto, <strong>2)</strong> incollala nel messaggio su PayPal.
+        </p>
+        <div class="btn-row" style="margin-top: 10px;">
+          <button class="btn-secondary" id="btn-copy-paypal-note" type="button">📋 Copia nota per PayPal</button>
+          <a class="btn-supporter" href="https://paypal.me/VCiavarella446" target="_blank" rel="noopener noreferrer">☕ Apri PayPal.Me</a>
+        </div>
+        <form id="form-supporter" class="inline-row" style="margin-top: 12px;">
+          <input type="text" id="supporter-code" placeholder="Hai un codice promozionale? Inseriscilo qui" required />
+          <button class="btn-primary" id="btn-supporter" type="submit">Attiva codice</button>
+        </form>
+      </div>
+
+      <!-- PANNELLO CAMBIO PASSWORD (SI APRE AL 2° TAP SU 🔒) -->
+      <div class="password-panel hidden" id="password-panel">
+        <form id="form-change-password" class="inline-row" style="margin-top: 0;">
+          <input type="password" id="old-password" placeholder="Password attuale" required />
+          <input type="password" id="new-password" placeholder="Nuova password (min. 6)" required minlength="6" />
+          <button class="btn-primary" id="btn-change-password" type="submit">Aggiorna</button>
+        </form>
+      </div>
+
+      <!-- AZIONI MINIMAL A DOPPIO TAP: 🔒 CAMBIA PSW | ⏻ LOG OUT | 🗑️ ELIMINA -->
+      <div class="profile-actions-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="action-arm-btn" id="btn-toggle-password" type="button" aria-label="Cambia password">
+            <span>🔒</span><span class="arm-label">Cambia password</span>
+          </button>
+          <button class="action-arm-btn" id="btn-logout" type="button" aria-label="Log out">
+            <span>⏻</span><span class="arm-label">Log out</span>
+          </button>
+        </div>
+        <button class="action-arm-btn is-danger" id="btn-delete-account" type="button" aria-label="Elimina account">
+          <span>🗑️</span><span class="arm-label">Elimina account</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_KEY = "creabuild_theme_mode";
+
+    const datetimeEl = document.getElementById("live-datetime");
+    const noticeBox = document.getElementById("notice-box");
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+
+    const pageTitle = document.getElementById("page-title");
+    
+    const authSection = document.getElementById("auth-section");
+    const profileCard = document.getElementById("profile-card");
+    const tabLogin = document.getElementById("tab-login");
+    const tabRegister = document.getElementById("tab-register");
+    const formLogin = document.getElementById("form-login");
+    const formRegister = document.getElementById("form-register");
+    const formVerifyOtp = document.getElementById("form-verify-otp");
+    const formResetRequest = document.getElementById("form-reset-request");
+    const formResetConfirm = document.getElementById("form-reset-confirm");
+    let pendingResetEmail = "";
+    let pendingRegData = null;
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function showNotice(text, type = "") {
+      noticeBox.className = "notice" + (type ? " " + type : "");
+      noticeBox.textContent = text;
+      noticeBox.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideNotice() {
+      noticeBox.style.display = "none";
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode !== "light";
+      document.body.classList.toggle("dark-theme", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+
+    function switchTab(mode) {
+      hideNotice();
+      const isReg = mode === "register";
+      tabLogin.classList.toggle("active", !isReg);
+      tabRegister.classList.toggle("active", isReg);
+      tabLogin.setAttribute("aria-selected", String(!isReg));
+      tabRegister.setAttribute("aria-selected", String(isReg));
+      formLogin.classList.toggle("hidden", isReg);
+      formRegister.classList.toggle("hidden", !isReg);
+      formVerifyOtp.classList.add("hidden");
+      formResetRequest.classList.add("hidden");
+      formResetConfirm.classList.add("hidden");
+    }
+
+    tabLogin.addEventListener("click", () => switchTab("login"));
+    tabRegister.addEventListener("click", () => switchTab("register"));
+
+    function renderAuthState() {
+      if (!window.CreaBuildQuota) return;
+      const user = window.CreaBuildQuota.getUser();
+      const quota = window.CreaBuildQuota.getStatus();
+
+      if (!user) {
+        pageTitle.textContent = "👤 Profilo Utente";
+        
+        authSection.classList.remove("hidden");
+        profileCard.classList.add("hidden");
+        if (window.location.hash === "#supporter-box") {
+          showNotice("☕ Per diventare Supporter accedi o crea prima un account gratuito: troverai subito il tuo ID e la nota pronta per PayPal.");
+        }
+        return;
+      }
+
+      pageTitle.textContent = "Ciao, " + (user.nickname || "Utente") + " 👋";
+      
+      authSection.classList.add("hidden");
+      profileCard.classList.remove("hidden");
+
+      document.getElementById("profile-id-value").textContent = user.id ? `#${user.id}` : "-";
+      document.getElementById("profile-nickname-value").textContent = user.nickname || "-";
+      document.getElementById("profile-email-value").textContent = user.email || "-";
+      document.getElementById("profile-role-value").textContent =
+        user.ruolo === "developer"
+          ? "⚡ Sviluppatore (300/giorno)"
+          : (user.ruolo === "supporter" ? "⭐ Supporter (30 + 10 Pro)" : "👤 Registrato (10/giorno)");
+      document.getElementById("profile-quota-value").textContent =
+        quota.remaining + " rimasti su " + quota.limit;
+      document.getElementById("profile-region-value").textContent = user.regione || "Non indicata";
+      document.getElementById("profile-lastlogin-value").textContent = user.ultimo_accesso
+        ? new Date(user.ultimo_accesso).toLocaleString("it-IT", {
+            day: "2-digit", month: "2-digit", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+          })
+        : "Adesso";
+
+      document.getElementById("supporter-box").classList.toggle("hidden", ["supporter", "developer"].includes(user.ruolo));
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("tab") === "register") {
+      switchTab("register");
+    }
+    if (urlParams.get("expired") === "1" || sessionStorage.getItem("ciavia_session_expired") === "1") {
+      try { sessionStorage.removeItem("ciavia_session_expired"); } catch {}
+      if (urlParams.get("expired") === "1" && window.history.replaceState) {
+        window.history.replaceState({}, document.title, "login.html");
+      }
+      showNotice("⏳ La tua sessione è scaduta dopo 1 ora di inattività. Accedi di nuovo per continuare.", "warn");
+    }
+
+    // LOGIN → ATTERRAGGIO DIRETTO SU INDEX.HTML
+    formLogin.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-login");
+      btn.disabled = true;
+      btn.textContent = "⏳ Accesso...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.login(
+          document.getElementById("login-email").value,
+          document.getElementById("login-password").value
+        );
+        window.location.replace("index.html");
+      } catch (err) {
+        showNotice(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "🔑 Accedi";
+      }
+    });
+
+    // REGISTRAZIONE
+    formRegister.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-register");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio codice...";
+      hideNotice();
+
+      const payload = {
+        email: document.getElementById("reg-email").value.trim(),
+        nickname: document.getElementById("reg-nickname").value.trim(),
+        password: document.getElementById("reg-password").value,
+        regione: document.getElementById("reg-region").value.trim()
+      };
+
+      try {
+        const res = await window.CreaBuildQuota.register(
+          payload.email,
+          payload.nickname,
+          payload.password,
+          payload.regione
+        );
+        if (res && res.pendingVerification) {
+          pendingRegData = payload;
+          document.getElementById("otp-target-email").textContent = payload.email;
+          document.getElementById("otp-code").value = "";
+          formRegister.classList.add("hidden");
+          formVerifyOtp.classList.remove("hidden");
+          document.getElementById("otp-code").focus();
+          showNotice("📩 Controlla la tua email: ti abbiamo inviato il codice di verifica a 6 cifre.", "success");
+        } else {
+          window.location.replace("index.html");
+        }
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Crea Account Gratuito";
+      }
+    });
+
+    // CONFERMA OTP → ATTERRAGGIO DIRETTO SU INDEX.HTML
+    formVerifyOtp.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingRegData) return;
+      const btn = document.getElementById("btn-verify-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifica...";
+      hideNotice();
+
+      try {
+        await window.CreaBuildQuota.verifyRegistration(
+          pendingRegData.email,
+          document.getElementById("otp-code").value.trim()
+        );
+        window.location.replace("index.html");
+      } catch (err) {
+        showNotice(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "✅ Conferma ed Entra";
+      }
+    });
+
+    document.getElementById("btn-resend-otp").addEventListener("click", async () => {
+      if (!pendingRegData) return;
+      const btn = document.getElementById("btn-resend-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.register(
+          pendingRegData.email,
+          pendingRegData.nickname,
+          pendingRegData.password,
+          pendingRegData.regione
+        );
+        showNotice("🔄 Nuovo codice inviato! Controlla la posta.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Reinvia codice";
+      }
+    });
+
+    document.getElementById("btn-cancel-otp").addEventListener("click", () => {
+      hideNotice();
+      formVerifyOtp.classList.add("hidden");
+      formRegister.classList.remove("hidden");
+    });
+
+    // RECUPERO PASSWORD AUTONOMO VIA OTP
+    document.getElementById("link-open-reset").addEventListener("click", (e) => {
+      e.preventDefault();
+      hideNotice();
+      const loginEmailVal = document.getElementById("login-email").value.trim();
+      if (loginEmailVal) document.getElementById("reset-email").value = loginEmailVal;
+      formLogin.classList.add("hidden");
+      formRegister.classList.add("hidden");
+      formVerifyOtp.classList.add("hidden");
+      formResetConfirm.classList.add("hidden");
+      formResetRequest.classList.remove("hidden");
+      document.getElementById("reset-email").focus();
+    });
+
+    document.getElementById("btn-cancel-reset-req").addEventListener("click", () => switchTab("login"));
+    document.getElementById("btn-cancel-reset-confirm").addEventListener("click", () => {
+      pendingResetEmail = "";
+      switchTab("login");
+    });
+
+    formResetRequest.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-reset-request");
+      const emailVal = document.getElementById("reset-email").value.trim().toLowerCase();
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio codice...";
+      hideNotice();
+
+      try {
+        const res = await window.CreaBuildQuota.requestPasswordReset(emailVal);
+        pendingResetEmail = emailVal;
+        document.getElementById("reset-target-email").textContent = emailVal;
+        document.getElementById("reset-otp-code").value = "";
+        document.getElementById("reset-new-password").value = "";
+        formResetRequest.classList.add("hidden");
+        formResetConfirm.classList.remove("hidden");
+        document.getElementById("reset-otp-code").focus();
+        showNotice(res.messaggio || "📩 Se l'email è registrata, ti abbiamo inviato un codice a 6 cifre.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📩 Invia codice di ripristino";
+      }
+    });
+
+    formResetConfirm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingResetEmail) return;
+      const btn = document.getElementById("btn-reset-confirm");
+      btn.disabled = true;
+      btn.textContent = "⏳ Salvataggio...";
+      hideNotice();
+
+      try {
+        const res = await window.CreaBuildQuota.confirmPasswordReset(
+          pendingResetEmail,
+          document.getElementById("reset-otp-code").value.trim(),
+          document.getElementById("reset-new-password").value
+        );
+        document.getElementById("login-email").value = pendingResetEmail;
+        document.getElementById("login-password").value = "";
+        pendingResetEmail = "";
+        formResetRequest.reset();
+        formResetConfirm.reset();
+        switchTab("login");
+        showNotice(res.messaggio || "✅ Password reimpostata! Ora puoi accedere.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ Imposta nuova password";
+      }
+    });
+
+    document.getElementById("btn-resend-reset-otp").addEventListener("click", async () => {
+      if (!pendingResetEmail) return;
+      const btn = document.getElementById("btn-resend-reset-otp");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.requestPasswordReset(pendingResetEmail);
+        showNotice("🔄 Nuovo codice inviato! Controlla la posta (anche Spam).", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Reinvia codice";
+      }
+    });
+
+    // COPIA ID UTENTE E NOTA PAYPAL
+    async function copyToClipboard(text, btn, defaultLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "✅";
+        setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+      } catch {
+        window.prompt("Copia questo testo:", text);
+      }
+    }
+
+    document.getElementById("btn-copy-uid")?.addEventListener("click", (e) => {
+      const user = window.CreaBuildQuota?.getUser();
+      if (!user || !user.id) return;
+      copyToClipboard(String(user.id), e.currentTarget, "📋");
+    });
+
+    document.getElementById("btn-copy-paypal-note")?.addEventListener("click", (e) => {
+      const user = window.CreaBuildQuota?.getUser();
+      if (!user) return;
+      const note = `Ciav Supporter | ID: ${user.id || "-"} | ${user.nickname || "-"} | ${user.email || "-"}`;
+      copyToClipboard(note, e.currentTarget, "📋 Copia nota per PayPal");
+    });
+
+    // CODICE SUPPORTER
+    document.getElementById("form-supporter").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-supporter");
+      btn.disabled = true;
+      btn.textContent = "⏳ Verifica...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.activateSupporter(document.getElementById("supporter-code").value);
+        e.target.reset();
+        renderAuthState();
+        showNotice("⭐ Piano Supporter attivato! Ora hai 30 token al giorno + 10 Pro.", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Attiva codice";
+      }
+    });
+
+    // CAMBIO PASSWORD
+    document.getElementById("form-change-password").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-change-password");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳...";
+      hideNotice();
+      try {
+        await window.CreaBuildQuota.changePassword(
+          document.getElementById("old-password").value,
+          document.getElementById("new-password").value
+        );
+        e.target.reset();
+        showNotice("✅ Password aggiornata con successo!", "success");
+      } catch (err) {
+        showNotice(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    });
+
+    // DOPPIO TAP PER AZIONI PROFILO (1° tap mostra etichetta, 2° tap esegue)
+    const armTimers = new WeakMap();
+    function bindDoubleTapAction(btnId, onConfirm) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!btn.classList.contains("is-armed")) {
+          document.querySelectorAll(".action-arm-btn.is-armed").forEach(el => {
+            if (el !== btn) el.classList.remove("is-armed");
+          });
+          btn.classList.add("is-armed");
+          clearTimeout(armTimers.get(btn));
+          armTimers.set(btn, setTimeout(() => btn.classList.remove("is-armed"), 4000));
+          return;
+        }
+        clearTimeout(armTimers.get(btn));
+        btn.classList.remove("is-armed");
+        onConfirm();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".action-arm-btn")) {
+        document.querySelectorAll(".action-arm-btn.is-armed").forEach(el => el.classList.remove("is-armed"));
+      }
+    });
+
+    bindDoubleTapAction("btn-toggle-password", () => {
+      const panel = document.getElementById("password-panel");
+      if (!panel) return;
+      const isHidden = panel.classList.toggle("hidden");
+      if (!isHidden) document.getElementById("old-password")?.focus();
+    });
+
+    bindDoubleTapAction("btn-logout", () => {
+      window.CreaBuildQuota.logout();
+    });
+
+    bindDoubleTapAction("btn-delete-account", async () => {
+      if (!window.confirm("Vuoi davvero eliminare definitivamente il tuo account e i relativi dati?")) return;
+      try {
+        await window.CreaBuildQuota.deleteAccount();
+        localStorage.removeItem("creabuild_welcome_choice_v1");
+        localStorage.removeItem("ciavia_guest_session_v1");
+        try { sessionStorage.removeItem("ciavia_guest_session_v1"); } catch {}
+        window.location.replace("benvenuto.html");
+      } catch (err) {
+        showNotice(err.message, "error");
+      }
+    });
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+    function enableInlineProfileEdit(boxId, valueId, field, opts = {}) {
+      const box = document.getElementById(boxId);
+      const valEl = document.getElementById(valueId);
+      if (!box || !valEl) return;
+
+      box.addEventListener("click", () => {
+        if (box.querySelector("input")) return;
+        const user = window.CreaBuildQuota?.getUser();
+        if (!user) return;
+
+        const currentVal = String(user[field] || "");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "inline-edit-input";
+        input.value = currentVal;
+        input.maxLength = opts.maxLength || 60;
+        input.placeholder = opts.placeholder || "";
+
+        valEl.textContent = "";
+        valEl.appendChild(input);
+        input.focus();
+        input.select();
+
+        let done = false;
+        async function commit(save) {
+          if (done) return;
+          done = true;
+          const nextVal = input.value.trim();
+
+          if (!save || nextVal === currentVal || (opts.minLength && nextVal.length < opts.minLength)) {
+            valEl.textContent = currentVal || opts.emptyLabel || "-";
+            return;
+          }
+
+          valEl.textContent = nextVal || opts.emptyLabel || "-";
+          user[field] = nextVal;
+          try { localStorage.setItem("creabuild_user_v1", JSON.stringify(user)); } catch {}
+          if (field === "nickname") {
+            pageTitle.textContent = "Ciao, " + (nextVal || "Utente") + " 👋";
+            document.querySelectorAll("[data-profile-label]").forEach(el => { el.textContent = nextVal; });
+          }
+
+          try {
+            await fetch(`${window.CreaBuildQuota.API_BASE}/user/profile`, {
+              method: "POST",
+              headers: window.CreaBuildQuota.getAuthHeaders(),
+              body: JSON.stringify({ [field]: nextVal })
+            });
+          } catch {}
+        }
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commit(true); }
+          if (e.key === "Escape") { e.preventDefault(); commit(false); }
+        });
+        input.addEventListener("blur", () => commit(true));
+      });
+    }
+
+    enableInlineProfileEdit("box-edit-nickname", "profile-nickname-value", "nickname", { minLength: 2, maxLength: 32, emptyLabel: "-" });
+    enableInlineProfileEdit("box-edit-region", "profile-region-value", "regione", { maxLength: 80, emptyLabel: "Non indicata", placeholder: "Es. Reggio Calabria" });
+
+    renderAuthState();
+    if (window.CreaBuildQuota) {
+      window.CreaBuildQuota.syncWithServer().then(renderAuthState);
+    }
+  </script>
+</body>
+</html>

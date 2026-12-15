@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciav — Hub Principale</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("guest") === "1") {
+        try {
+          localStorage.setItem("ciavia_guest_session_v1", "1");
+          sessionStorage.setItem("ciavia_guest_session_v1", "1");
+        } catch {}
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
+
+      let isLoggedIn = false;
+      let isGuest = params.get("guest") === "1";
+      try {
+        isLoggedIn = Boolean(localStorage.getItem("creabuild_user_v1"));
+        isGuest = isGuest ||
+          localStorage.getItem("ciavia_guest_session_v1") === "1" ||
+          sessionStorage.getItem("ciavia_guest_session_v1") === "1";
+      } catch {}
+
+      if (!isLoggedIn && !isGuest) {
+        window.location.replace("benvenuto.html");
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.25);
+      --danger-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* TESTATA (Stile gestito dinamicamente da quota.js) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .datetime-ghost {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.65;
+      white-space: nowrap;
+    }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 17px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tool-tooltip { display: none; }
+
+    /* STATO VUOTO CENTRALE (CONFIGURATORE) */
+    .empty-suite {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 46px 20px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      box-shadow: var(--shadow);
+    }
+    .empty-suite.show { display: flex; }
+
+    .config-pulse-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.28), rgba(15, 23, 42, 0.9));
+      color: #f1f5f9;
+      font-size: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: ciavSoftPulse 3.2s ease-in-out infinite;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .config-pulse-btn:hover {
+      transform: scale(1.06);
+      border-color: #60a5fa;
+    }
+    @keyframes ciavSoftPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.25), 0 0 18px rgba(59, 130, 246, 0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 0 26px rgba(6, 182, 212, 0.35); }
+    }
+
+    .empty-suite h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .empty-suite p {
+      margin: 0;
+      max-width: 380px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* GRIGLIA CARD HOME */
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .app-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-tile:hover,
+    .app-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+    .app-tile:active { transform: scale(0.985); }
+    .app-tile.is-locked {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    .tile-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .tone-viaggi { background: rgba(14, 165, 233, 0.18); }
+    .tone-concorsi { background: rgba(99, 102, 241, 0.18); }
+    .tone-pc { background: rgba(168, 85, 247, 0.18); }
+    .tone-testi { background: rgba(244, 63, 94, 0.18); }
+    .tone-giorno { background: rgba(16, 185, 129, 0.18); }
+
+    .tile-meta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-hover);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tile-meta.is-empty { display: none; }
+    .tile-meta.alert-warn { background: var(--amber-soft); color: var(--amber-text); }
+    .tile-meta.alert-danger { background: var(--danger-soft); color: var(--danger-text); }
+    .tile-meta .badge-expand-text {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: max-width 0.22s ease, opacity 0.18s ease, margin 0.18s ease;
+    }
+    .tile-meta.is-revealed {
+      gap: 5px;
+      padding: 0 11px;
+    }
+    .tile-meta.is-revealed .badge-expand-text {
+      max-width: 120px;
+      opacity: 1;
+    }
+
+    .tile-body h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .tile-body p {
+      display: none;
+    }
+
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-pill:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .btn-pill.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-pill.primary:hover { background: var(--primary-hover); }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99995;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 22px 50px rgba(2, 6, 23, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    .quick-presets-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-preset-btn {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .quick-preset-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+    }
+    .custom-row.is-hidden { opacity: 0.65; }
+    .custom-row-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+    .custom-row-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .custom-move-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .btn-move {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-move:disabled { opacity: 0.3; cursor: default; }
+
+    /* SCELTA RAPIDA MACRO-AREE ACCORPATE */
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .picker-item:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .picker-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .picker-icon {
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .picker-title { font-size: 15px; font-weight: 800; }
+    .picker-desc { display: none; }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 22px; }
+      .datetime-ghost { display: none; }
+      .launcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .app-tile { padding: 14px; border-radius: 16px; gap: 10px; }
+      .tile-icon { width: 42px; height: 42px; font-size: 21px; }
+      .tile-body h2 { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_bike.webp" alt="Logo Ciav" />
+        <div class="brand-text">
+          <h1>Ciav</h1>
+          <p class="brand-tagline">Strumenti pratici per la vita di tutti i giorni, sempre in Cloud.</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-customize-home" type="button" aria-label="Personalizza Home">
+              <span>🎛️</span>
+            </button>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Profilo e accesso">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice" id="notice-box"></div>
+
+    <!-- STATO VUOTO CENTRALE (QUANDO NESSUNA CARD È ATTIVA) -->
+    <section class="empty-suite" id="empty-suite-state" aria-label="Configura la tua Suite">
+      <button type="button" class="config-pulse-btn" id="btn-empty-config" aria-label="Configura la tua Suite">🎛️</button>
+      <h2>Configura la tua Suite</h2>
+      <p>
+        Scegli una configurazione rapida o le macro-aree da mostrare nella tua Home.
+      </p>
+      <button type="button" class="btn-pill primary" id="btn-empty-config-cta">🎛️ Configura Home</button>
+    </section>
+
+    <!-- GRIGLIA CARD HOME -->
+    <main class="launcher-grid" id="launcher-grid" aria-label="Aree della Suite"></main>
+  </div>
+
+  <!-- MODALE CONFIGURATORE HOME (SOLO MACRO-AREE + 2 CONFIGURAZIONI RAPIDE) -->
+  <div class="modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="customize-modal-title">🎛️ Macro-Aree Home</h3>
+        <button class="btn-pill" id="btn-close-customize" type="button">✕ Chiudi</button>
+      </div>
+
+      <div class="quick-presets-row">
+        <button class="quick-preset-btn" id="btn-preset-essential" type="button">✈️ Essenziale / Viaggi</button>
+        <button class="quick-preset-btn" id="btn-preset-all" type="button">🧩 Tutte le Macro</button>
+      </div>
+
+      <div class="custom-list" id="customize-macro-list"></div>
+
+      <div class="modal-actions">
+        <button class="btn-pill primary" id="btn-done-customize" type="button">Fatto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SCELTA RAPIDA PER MACRO-AREE ACCORPATE -->
+  <div class="modal-backdrop" id="macro-picker-modal" role="dialog" aria-modal="true" aria-labelledby="macro-picker-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="macro-picker-title">Scegli strumento</h3>
+        <button class="btn-pill" id="btn-close-picker" type="button">✕ Chiudi</button>
+      </div>
+      <div class="picker-list" id="macro-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- MODALE PRIVACY AGGIORNATA -->
+  <div class="modal-backdrop" id="privacy-update-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="privacy-modal-title">🛡️ Aggiornamento Privacy & Termini</h3>
+      </div>
+      <p style="margin:0; font-size:13.5px; color:var(--muted); line-height:1.5;">
+        Per continuare, leggi e conferma l'<a href="privacy.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">Informativa Privacy, Cookie e Termini d'Uso</a>.
+      </p>
+      <label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; font-weight:600; cursor:pointer; padding:10px 12px; border-radius:12px; background:var(--surface-subtle); border:1px solid var(--border);">
+        <input type="checkbox" id="chk-accept-privacy-update" style="width:17px; height:17px; margin-top:2px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;" />
+        <span>Ho letto e accetto l'Informativa Privacy, Cookie e i Termini d'Uso.</span>
+      </label>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="btn-pill" id="btn-logout-privacy" type="button">Esci</button>
+        <button class="btn-pill primary" id="btn-accept-privacy-update" type="button" disabled style="opacity:0.45; cursor:not-allowed;">Accetto e continuo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    const HOME_LAYOUT_KEY = "ciavia_home_layout_v3";
+    const PRIVACY_VERSION_KEY = "ciavia_privacy_accepted_v2026_12";
+
+    const MACRO_ITEMS = [
+      {
+        id: "viaggi",
+        accessId: "viaggi",
+        title: "Viaggi & Trasporti",
+        icon: "✈️",
+        tone: "tone-viaggi",
+        href: "viaggi.html"
+      },
+      {
+        id: "concorsi",
+        accessId: "concorsi",
+        title: "Concorsi Pubblici",
+        icon: "🏛️",
+        tone: "tone-concorsi",
+        href: "concorsi.html"
+      },
+      {
+        id: "pc_giochi",
+        accessId: "pc_giochi",
+        title: "PC & Giochi",
+        icon: "🎮",
+        tone: "tone-pc",
+        items: [
+          { accessId: "build", icon: "🛠️", title: "Crea Build PC", href: "build.html" },
+          { accessId: "giochi", icon: "🎮", title: "Cerca Giochi", href: "giochi.html" }
+        ]
+      },
+      {
+        id: "testi",
+        accessId: "testi",
+        title: "Testi",
+        icon: "✍️",
+        tone: "tone-testi",
+        items: [
+          { accessId: "ia", icon: "💬", title: "Chat & Domande", href: "ia.html" },
+          { accessId: "scrittura", icon: "✍️", title: "Scrittura Testi", href: "scrittura.html" }
+        ]
+      },
+      {
+        id: "ogni_giorno",
+        accessId: "ogni_giorno",
+        title: "Ogni Giorno",
+        icon: "🧭",
+        tone: "tone-giorno",
+        items: [
+          { accessId: "eventi", icon: "🎭", title: "Eventi & Locali", href: "eventi.html" },
+          { accessId: "sport", icon: "⚽", title: "Sport & Guida TV", href: "sport.html" },
+          { accessId: "dieta", icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
+          { accessId: "ricambi", icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
+        ]
+      }
+    ];
+
+    const MACRO_MAP = new Map(MACRO_ITEMS.map(item => [item.id, item]));
+
+    const launcherGrid = document.getElementById("launcher-grid");
+    const emptyStateEl = document.getElementById("empty-suite-state");
+    const datetimeEl = document.getElementById("live-datetime");
+    const customizeModal = document.getElementById("customize-modal");
+    const macroListEl = document.getElementById("customize-macro-list");
+    const pickerModal = document.getElementById("macro-picker-modal");
+
+    function safeJsonParse(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+    }
+
+    function getAccess(accessId) {
+      if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getModuleAccess === "function") {
+        return window.CreaBuildQuota.getModuleAccess(accessId);
+      }
+      return {
+        state: accessId === "viaggi" ? "attivo" : "anteprima",
+        visible: true,
+        unlocked: accessId === "viaggi",
+        isPreview: false
+      };
+    }
+
+    function getVisibleSubitems(mod) {
+      if (!Array.isArray(mod.items) || !mod.items.length) return [];
+      return mod.items.filter(sub => getAccess(sub.accessId).visible);
+    }
+
+    function isMacroVisible(mod) {
+      if (!getAccess(mod.accessId).visible) return false;
+      if (Array.isArray(mod.items) && mod.items.length) {
+        return getVisibleSubitems(mod).length > 0;
+      }
+      return true;
+    }
+
+    function loadHomeLayout() {
+      const validIds = MACRO_ITEMS.map(m => m.id);
+      const saved = safeJsonParse(HOME_LAYOUT_KEY);
+      if (!saved || !Array.isArray(saved.selected)) {
+        return { order: [...validIds], selected: [] };
+      }
+      const order = Array.isArray(saved.order)
+        ? saved.order.filter(id => validIds.includes(id))
+        : [...validIds];
+      validIds.forEach(id => { if (!order.includes(id)) order.push(id); });
+      const selected = saved.selected.filter(id => validIds.includes(id));
+      return { order, selected };
+    }
+
+    function saveHomeLayout(layout) {
+      try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
+    }
+
+    function applyHomeLayout(nextSelected) {
+      const cur = loadHomeLayout();
+      const validIds = MACRO_ITEMS.map(m => m.id);
+      cur.selected = nextSelected.filter(id => validIds.includes(id));
+      saveHomeLayout(cur);
+      renderHomeCards();
+      if (customizeModal.classList.contains("open")) {
+        renderCustomizeModal();
+      }
+    }
+
+    function getLocalBadgeForMacro(itemId) {
+      if (!localStorage.getItem("creabuild_auth_token_v1")) return null;
+      if (itemId === "viaggi") {
+        const v = safeJsonParse("ciavia_viaggi_saved_v1");
+        if (Array.isArray(v) && v.length) {
+          return { short: String(v.length), full: v.length === 1 ? "salvato" : "salvati", cls: "" };
+        }
+      }
+      if (itemId === "pc_giochi") {
+        const b = safeJsonParse("ciavia_saved_builds_v1");
+        const list = Array.isArray(b) ? b : (b && (b.builds || b.items)) || [];
+        if (list.length) {
+          return { short: String(list.length), full: "build", cls: "" };
+        }
+      }
+      if (itemId === "concorsi") {
+        const c = safeJsonParse("ciavia_concorsi_saved_v1");
+        if (Array.isArray(c) && c.length) {
+          return { short: String(c.length), full: c.length === 1 ? "salvato" : "salvati", cls: "" };
+        }
+      }
+      if (itemId === "ogni_giorno") {
+        const e = safeJsonParse("ciavia_saved_events_v1");
+        const g = safeJsonParse("ciavia_garage_v1");
+        const s = safeJsonParse("ciavia_sport_archive_v1");
+        const tot = (Array.isArray(e) ? e.length : 0) + (Array.isArray(g) ? g.length : 0) + (Array.isArray(s) ? s.length : 0);
+        if (tot > 0) {
+          return { short: String(tot), full: tot === 1 ? "salvato" : "salvati", cls: "" };
+        }
+      }
+      return null;
+    }
+
+    function openMacroPicker(mod) {
+      document.getElementById("macro-picker-title").textContent = `${mod.icon} ${mod.title}`;
+      const listEl = document.getElementById("macro-picker-list");
+      const visibleSubs = getVisibleSubitems(mod);
+      listEl.innerHTML = visibleSubs.map(it => {
+        const subAcc = getAccess(it.accessId);
+        const tag = !subAcc.unlocked
+          ? `<span style="font-size:11.5px;font-weight:800;color:var(--amber-text);">⏳</span>`
+          : (subAcc.isPreview
+            ? `<span style="font-size:11.5px;font-weight:800;color:var(--amber-text);">🧪</span>`
+            : `<span style="font-size:18px; color:var(--muted);">›</span>`);
+        return `
+          <a class="picker-item" href="${it.href}" data-sub-locked="${subAcc.unlocked ? "0" : "1"}">
+            <div class="picker-item-left">
+              <span class="picker-icon" aria-hidden="true">${it.icon}</span>
+              <div class="picker-title">${it.title}</div>
+            </div>
+            ${tag}
+          </a>
+        `;
+      }).join("");
+      listEl.querySelectorAll('[data-sub-locked="1"]').forEach(a => {
+        a.addEventListener("click", (e) => e.preventDefault());
+      });
+      pickerModal.classList.add("open");
+    }
+
+    const badgeTimers = new WeakMap();
+    function revealBadgeTemporarily(badgeEl) {
+      if (!badgeEl) return;
+      document.querySelectorAll(".tile-meta.is-revealed").forEach(el => {
+        if (el !== badgeEl) el.classList.remove("is-revealed");
+      });
+      badgeEl.classList.add("is-revealed");
+      clearTimeout(badgeTimers.get(badgeEl));
+      badgeTimers.set(badgeEl, setTimeout(() => {
+        badgeEl.classList.remove("is-revealed");
+      }, 3000));
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".tile-meta") && !e.target.closest(".app-tile.is-locked")) {
+        document.querySelectorAll(".tile-meta.is-revealed").forEach(el => el.classList.remove("is-revealed"));
+      }
+    });
+
+    function renderHomeCards() {
+      const layout = loadHomeLayout();
+      const visibleCards = layout.order
+        .filter(id => layout.selected.includes(id))
+        .map(id => MACRO_MAP.get(id))
+        .filter(item => item && isMacroVisible(item));
+
+      launcherGrid.innerHTML = "";
+
+      if (!visibleCards.length) {
+        emptyStateEl.classList.add("show");
+        launcherGrid.style.display = "none";
+        return;
+      }
+
+      emptyStateEl.classList.remove("show");
+      launcherGrid.style.display = "grid";
+
+      visibleCards.forEach(item => {
+        const acc = getAccess(item.accessId);
+        const hasSubs = Array.isArray(item.items) && item.items.length > 0;
+        const canOpen = acc.unlocked || (hasSubs && getVisibleSubitems(item).some(s => getAccess(s.accessId).unlocked));
+
+        const card = document.createElement(item.href && canOpen ? "a" : "button");
+        card.className = "app-tile" + (canOpen ? "" : " is-locked");
+        if (card.tagName === "A") {
+          card.href = item.href;
+        } else {
+          card.type = "button";
+          card.style.textAlign = "left";
+          card.style.fontFamily = "inherit";
+        }
+
+        let badgeHtml = "";
+        if (!canOpen) {
+          badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>⏳</span><span class="badge-expand-text">In arrivo</span></span>`;
+        } else if (acc.isPreview) {
+          badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>🧪</span><span class="badge-expand-text">Anteprima</span></span>`;
+        } else {
+          const lb = getLocalBadgeForMacro(item.id);
+          if (lb) {
+            badgeHtml = `<span class="tile-meta ${lb.cls}" role="button" tabindex="0"><span>${lb.short}</span><span class="badge-expand-text">${lb.full}</span></span>`;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="tile-head">
+            <span class="tile-icon ${item.tone}" aria-hidden="true">${item.icon}</span>
+            ${badgeHtml}
+          </div>
+          <div class="tile-body">
+            <h2>${item.title}</h2>
+          </div>
+        `;
+
+        const badgeEl = card.querySelector(".tile-meta");
+        if (badgeEl) {
+          badgeEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            revealBadgeTemporarily(badgeEl);
+          });
+        }
+
+        card.addEventListener("click", (e) => {
+          if (!canOpen) {
+            e.preventDefault();
+            if (badgeEl) revealBadgeTemporarily(badgeEl);
+            return;
+          }
+          if (hasSubs) {
+            e.preventDefault();
+            openMacroPicker(item);
+          }
+        });
+
+        launcherGrid.appendChild(card);
+      });
+    }
+
+    function toggleMacroSelection(id, checked) {
+      const cur = loadHomeLayout();
+      if (checked) {
+        if (!cur.selected.includes(id)) cur.selected.push(id);
+      } else {
+        cur.selected = cur.selected.filter(x => x !== id);
+      }
+      saveHomeLayout(cur);
+      renderHomeCards();
+      renderCustomizeModal();
+    }
+
+    function renderCustomizeModal() {
+      const layout = loadHomeLayout();
+      const orderedItems = layout.order
+        .map(id => MACRO_MAP.get(id))
+        .filter(item => item && isMacroVisible(item));
+
+      macroListEl.innerHTML = "";
+      orderedItems.forEach((item, idx) => {
+        const isSelected = layout.selected.includes(item.id);
+        const acc = getAccess(item.accessId);
+        const row = document.createElement("div");
+        row.className = "custom-row" + (isSelected ? "" : " is-hidden");
+
+        const label = document.createElement("label");
+        label.className = "custom-row-label";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isSelected;
+        cb.addEventListener("change", () => toggleMacroSelection(item.id, cb.checked));
+
+        const statusTag = !acc.unlocked
+          ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
+          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
+
+        const txt = document.createElement("span");
+        txt.innerHTML = `${item.icon} ${item.title}${statusTag}`;
+        label.append(cb, txt);
+
+        const moveBox = document.createElement("div");
+        moveBox.className = "custom-move-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn-move";
+        upBtn.textContent = "⬆️";
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => {
+          const cur = loadHomeLayout();
+          const a = cur.order.indexOf(orderedItems[idx].id);
+          const b = cur.order.indexOf(orderedItems[idx - 1].id);
+          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
+          saveHomeLayout(cur);
+          renderHomeCards();
+          renderCustomizeModal();
+        };
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn-move";
+        downBtn.textContent = "⬇️";
+        downBtn.disabled = idx === orderedItems.length - 1;
+        downBtn.onclick = () => {
+          const cur = loadHomeLayout();
+          const a = cur.order.indexOf(orderedItems[idx].id);
+          const b = cur.order.indexOf(orderedItems[idx + 1].id);
+          if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
+          saveHomeLayout(cur);
+          renderHomeCards();
+          renderCustomizeModal();
+        };
+
+        moveBox.append(upBtn, downBtn);
+        row.append(label, moveBox);
+        macroListEl.appendChild(row);
+      });
+    }
+
+    function openCustomizeModal() {
+      renderCustomizeModal();
+      customizeModal.classList.add("open");
+    }
+
+    document.getElementById("btn-customize-home")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-empty-config")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-empty-config-cta")?.addEventListener("click", openCustomizeModal);
+    document.getElementById("btn-close-customize")?.addEventListener("click", () => customizeModal.classList.remove("open"));
+    document.getElementById("btn-done-customize")?.addEventListener("click", () => customizeModal.classList.remove("open"));
+    customizeModal?.addEventListener("click", (e) => { if (e.target === customizeModal) customizeModal.classList.remove("open"); });
+
+    document.getElementById("btn-preset-essential")?.addEventListener("click", () => {
+      const valid = MACRO_ITEMS.filter(m => m.id === "viaggi" && isMacroVisible(m)).map(m => m.id);
+      applyHomeLayout(valid);
+    });
+
+    document.getElementById("btn-preset-all")?.addEventListener("click", () => {
+      const valid = MACRO_ITEMS.filter(m => isMacroVisible(m)).map(m => m.id);
+      applyHomeLayout(valid);
+    });
+
+    document.getElementById("btn-close-picker")?.addEventListener("click", () => pickerModal.classList.remove("open"));
+    pickerModal?.addEventListener("click", (e) => { if (e.target === pickerModal) pickerModal.classList.remove("open"); });
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    // PRIVACY
+    function checkPrivacyUpdateModal() {
+      if (localStorage.getItem(PRIVACY_VERSION_KEY) === "1") return;
+      const modal = document.getElementById("privacy-update-modal");
+      const chk = document.getElementById("chk-accept-privacy-update");
+      const btnAccept = document.getElementById("btn-accept-privacy-update");
+      const btnLogout = document.getElementById("btn-logout-privacy");
+      if (!modal || !chk || !btnAccept) return;
+
+      chk.onchange = () => {
+        btnAccept.disabled = !chk.checked;
+        btnAccept.style.opacity = chk.checked ? "1" : "0.45";
+        btnAccept.style.cursor = chk.checked ? "pointer" : "not-allowed";
+      };
+      btnAccept.onclick = () => {
+        if (!chk.checked) return;
+        try { localStorage.setItem(PRIVACY_VERSION_KEY, "1"); } catch {}
+        modal.classList.remove("open");
+      };
+      btnLogout?.addEventListener("click", () => {
+        if (window.CreaBuildQuota && localStorage.getItem("creabuild_auth_token_v1")) {
+          window.CreaBuildQuota.logout();
+        } else {
+          localStorage.removeItem("ciavia_guest_session_v1");
+          sessionStorage.removeItem("ciavia_guest_session_v1");
+          window.location.replace("benvenuto.html");
+        }
+      });
+      modal.classList.add("open");
+    }
+
+    window.updateLocalBadges = renderHomeCards;
+    window.addEventListener("ciavia:app-config-updated", renderHomeCards);
+    window.addEventListener("ciavia:preview-modules-updated", renderHomeCards);
+    window.addEventListener("ciavia:cloud-synced", () => {
+      renderHomeCards();
+      if (customizeModal.classList.contains("open")) renderCustomizeModal();
+    });
+
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+    renderHomeCards();
+    checkPrivacyUpdateModal();
+  </script>
+  <script src="tutorial.js"></script>
+</body>
+</html>

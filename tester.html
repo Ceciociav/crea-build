@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area Tester — Ciav</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-text: #b91c1c;
+      --star-off: #cbd5e1;
+      --star-on: #f59e0b;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface-soft: #0f172a;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.22);
+      --danger-text: #fca5a5;
+      --star-off: #475569;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand-inline { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { height: 48px; width: auto; object-fit: contain; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .utility-toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none; font-size: 16px; cursor: pointer;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .badge-tester {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: var(--accent-soft); color: var(--accent);
+    }
+
+    .sec-title { margin: 4px 0 0; font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* STELLE COMPATTE */
+    .ratings-list { display: flex; flex-direction: column; gap: 8px; }
+    .rating-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px;
+    }
+    .rating-label { font-size: 13.5px; font-weight: 700; }
+    .stars { display: inline-flex; gap: 3px; }
+    .star-btn {
+      border: none; background: transparent; font-size: 24px; line-height: 1;
+      cursor: pointer; color: var(--star-off); padding: 2px; touch-action: manipulation;
+    }
+    .star-btn.active { color: var(--star-on); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 14px; font-family: inherit; outline: none;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus { border-color: var(--primary); }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .check-chip, .radio-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; user-select: none; color: var(--text);
+    }
+    .check-chip input { accent-color: var(--primary); width: 14px; height: 14px; }
+    .radio-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .btn-primary {
+      width: 100%; padding: 13px 16px; border: none; border-radius: 999px;
+      background: var(--primary); color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+
+    .status-box { display: none; padding: 11px 13px; border-radius: 11px; font-size: 13px; font-weight: 700; }
+    .status-box.show { display: block; }
+    .status-box.ok { background: var(--accent-soft); color: var(--accent); }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/logo.webp" alt="Ciav" />
+        <div class="brand-text">
+          <h1>🧪 Area Tester</h1>
+        </div>
+      </div>
+      <div class="utility-toolbar">
+        <button class="tool-btn" id="btn-theme" type="button" aria-label="Tema"><span id="theme-icon">☀️</span></button>
+        <a class="tool-btn" href="login.html" aria-label="Profilo"><span>👤</span><span data-profile-label style="display:none;">Accedi</span></a>
+        <a class="tool-btn" href="index.html" aria-label="Home">🏠</a>
+      </div>
+    </header>
+
+    <section class="card" id="box-loading">
+      <p style="margin:0; color:var(--muted);">⏳ Verifica accesso...</p>
+    </section>
+
+    <section class="card hidden" id="box-denied">
+      <strong style="font-size:16px;">🔒 Area riservata ai Beta Tester</strong>
+      <p style="margin:0; color:var(--muted); font-size:13.5px;" id="denied-msg">Accesso riservato agli account abilitati.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn-secondary" href="login.html">👤 Accedi</a>
+        <a class="btn-secondary" href="index.html">🏠 Home</a>
+      </div>
+    </section>
+
+    <form class="card hidden" id="tester-form">
+      <div class="badge-tester" id="tester-greeting">🧪 Beta Tester</div>
+
+      <div class="sec-title">1. Valutazione rapida</div>
+      <div class="ratings-list">
+        <div class="rating-row" data-rating-field="voto_semplicita">
+          <span class="rating-label">🧭 Semplicità</span>
+          <div class="stars" role="radiogroup"></div>
+        </div>
+        <div class="rating-row" data-rating-field="voto_velocita">
+          <span class="rating-label">⚡ Velocità</span>
+          <div class="stars" role="radiogroup"></div>
+        </div>
+        <div class="rating-row" data-rating-field="voto_utilita">
+          <span class="rating-label">🎯 Utilità</span>
+          <div class="stars" role="radiogroup"></div>
+        </div>
+        <div class="rating-row" data-rating-field="voto_grafica">
+          <span class="rating-label">🎨 Grafica mobile</span>
+          <div class="stars" role="radiogroup"></div>
+        </div>
+      </div>
+
+      <div class="sec-title">2. Moduli</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="modulo_preferito">Più utile</label>
+          <select id="modulo_preferito">
+            <option value="">—</option>
+            <option value="viaggi">✈️ Viaggi</option>
+            <option value="concorsi">📚 Concorsi</option>
+            <option value="eventi">🎭 Eventi & Locali</option>
+            <option value="dieta">🥗 Alimentazione</option>
+            <option value="sport">⚽ Sport</option>
+            <option value="ricambi">🏍️ Ricambi</option>
+            <option value="scrittura">✍️ Scrittura</option>
+            <option value="ia">🤖 Chat IA</option>
+            <option value="build">🛠️ Build PC</option>
+            <option value="giochi">🎮 Giochi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modulo_meno_utile">Da migliorare</label>
+          <select id="modulo_meno_utile">
+            <option value="">—</option>
+            <option value="nessuno">Nessuno</option>
+            <option value="viaggi">✈️ Viaggi</option>
+            <option value="concorsi">📚 Concorsi</option>
+            <option value="eventi">🎭 Eventi & Locali</option>
+            <option value="dieta">🥗 Alimentazione</option>
+            <option value="sport">⚽ Sport</option>
+            <option value="ricambi">🏍️ Ricambi</option>
+            <option value="scrittura">✍️ Scrittura</option>
+            <option value="ia">🤖 Chat IA</option>
+            <option value="build">🛠️ Build PC</option>
+            <option value="giochi">🎮 Giochi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Dove serve più chiarezza? (opz.)</label>
+        <div class="chips-wrap" id="tutorial-checks">
+          <label class="check-chip"><input type="checkbox" value="viaggi" /> Viaggi</label>
+          <label class="check-chip"><input type="checkbox" value="concorsi" /> Concorsi</label>
+          <label class="check-chip"><input type="checkbox" value="pc_giochi" /> PC & Giochi</label>
+          <label class="check-chip"><input type="checkbox" value="testi" /> Testi</label>
+          <label class="check-chip"><input type="checkbox" value="ogni_giorno" /> Ogni Giorno</label>
+          <label class="check-chip"><input type="checkbox" value="cloud" /> Cloud</label>
+        </div>
+      </div>
+
+      <div class="sec-title">3. Bug, idee e valore</div>
+      <div class="field">
+        <label for="cosa_ha_bloccato">Bug o punti poco chiari (opz.)</label>
+        <textarea id="cosa_ha_bloccato" rows="2" maxlength="1200" placeholder="Descrivi eventuali problemi..."></textarea>
+      </div>
+      <div class="field">
+        <label for="idee_nuove">Idee o funzioni mancanti (opz.)</label>
+        <textarea id="idee_nuove" rows="2" maxlength="1200" placeholder="Cosa aggiungeresti?"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Offriresti un caffè per sostenere l'app?</label>
+        <div class="chips-wrap" id="supporter-chips">
+          <button type="button" class="radio-chip" data-sup-choice="Sì">👍 Sì</button>
+          <button type="button" class="radio-chip" data-sup-choice="Più avanti">🤔 Più avanti</button>
+          <button type="button" class="radio-chip" data-sup-choice="Non ancora">👎 Non ancora</button>
+        </div>
+        <input type="text" id="motivo_supporter_note" maxlength="300" placeholder="Cosa manca per convincerti? (opz.)" style="margin-top:6px;" />
+      </div>
+
+      <button type="submit" class="btn-primary" id="btn-submit">🚀 Invia</button>
+      <div class="status-box" id="status-box"></div>
+    </form>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_STORAGE_KEY = "creabuild_theme_mode";
+    const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+
+    const themeIcon = document.getElementById("theme-icon");
+    function applyTheme(mode) {
+      const isDark = mode !== "light";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    const ratings = { voto_semplicita: 0, voto_velocita: 0, voto_utilita: 0, voto_grafica: 0 };
+    let supChoice = "";
+
+    document.querySelectorAll("[data-rating-field]").forEach(box => {
+      const field = box.dataset.ratingField;
+      const starsWrap = box.querySelector(".stars");
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "star-btn";
+        btn.textContent = "★";
+        btn.addEventListener("click", () => {
+          ratings[field] = i;
+          starsWrap.querySelectorAll(".star-btn").forEach((s, idx) => s.classList.toggle("active", idx < i));
+        });
+        starsWrap.appendChild(btn);
+      }
+    });
+
+    document.querySelectorAll("[data-sup-choice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        supChoice = btn.dataset.supChoice;
+        document.querySelectorAll("[data-sup-choice]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function showStatus(msg, isError = false) {
+      const el = document.getElementById("status-box");
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.className = `status-box show ${isError ? "error" : "ok"}`;
+    }
+
+    async function verificaAccessoTester() {
+      const boxLoading = document.getElementById("box-loading");
+      const boxDenied = document.getElementById("box-denied");
+      const form = document.getElementById("tester-form");
+      try {
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+        const res = await fetch(`${API_BASE}/quota`, { headers });
+        const data = await res.json().catch(() => ({}));
+        boxLoading.classList.add("hidden");
+        if (data?.user?.is_tester === true) {
+          document.getElementById("tester-greeting").textContent = `🧪 ${data.user.nickname || data.user.email}`;
+          form.classList.remove("hidden");
+        } else {
+          if (!data?.user) document.getElementById("denied-msg").textContent = "Accedi prima con il tuo account Tester.";
+          boxDenied.classList.remove("hidden");
+        }
+      } catch {
+        boxLoading.classList.add("hidden");
+        boxDenied.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("tester-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showStatus("");
+      if (!ratings.voto_semplicita || !ratings.voto_velocita || !ratings.voto_utilita || !ratings.voto_grafica) {
+        showStatus("⚠️ Assegna tutte e 4 le valutazioni a stelle.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      try {
+        const servonoTutorial = Array.from(document.querySelectorAll("#tutorial-checks input:checked")).map(el => el.value);
+        const supNote = document.getElementById("motivo_supporter_note").value.trim();
+        const motivoSup = [supChoice, supNote].filter(Boolean).join(" — ");
+
+        const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+          ? window.CreaBuildQuota.getAuthHeaders()
+          : { "Content-Type": "application/json" };
+
+        const res = await fetch(`${API_BASE}/tester-feedback`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            ...ratings,
+            modulo_preferito: document.getElementById("modulo_preferito").value,
+            modulo_meno_utile: document.getElementById("modulo_meno_utile").value,
+            servono_tutorial: servonoTutorial,
+            cosa_ha_bloccato: document.getElementById("cosa_ha_bloccato").value.trim(),
+            idee_nuove: document.getElementById("idee_nuove").value.trim(),
+            motivo_supporter: motivoSup,
+            dispositivo: window.innerWidth <= 680 ? "mobile" : "desktop"
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.errore || "Errore invio");
+
+        showStatus("✅ Grazie! Feedback salvato.", false);
+        e.target.reset();
+        supChoice = "";
+        Object.keys(ratings).forEach(k => { ratings[k] = 0; });
+        document.querySelectorAll(".star-btn, .radio-chip").forEach(s => s.classList.remove("active"));
+      } catch (err) {
+        showStatus("⚠️ " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    verificaAccessoTester();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ciav — Diagnostica & Analytics</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --hover: #eef2ff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --subtle: #0f172a;
+      --hover: #1e293b;
+      --border: #243046;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(180, 83, 9, 0.22);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(185, 28, 28, 0.24);
+      --err-text: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-slot {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-info { display: flex; flex-direction: column; gap: 4px; }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title-row h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .dev-meta strong { color: var(--text); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--mono);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill.err { background: var(--err-bg); color: var(--err-text); }
+
+    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button, .btn-link, select, input {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    button:hover:not(:disabled), .btn-link:hover {
+      border-color: var(--primary);
+      background: var(--hover);
+    }
+    button.active-sort {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    button.primary, .btn-link.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover:not(:disabled), .btn-link.primary:hover { background: var(--primary-hover); }
+    button.warn-btn { background: var(--warn-bg); border-color: transparent; color: var(--warn-text); }
+    button.danger { background: var(--err-bg); border-color: transparent; color: var(--err-text); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    select, input[type="search"] {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      max-width: 100%;
+    }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      user-select: none;
+      min-width: 0;
+    }
+    .kpi .label {
+      font-size: 11px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi .val {
+      font-size: 23px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    .hub-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hub-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .hub-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px;
+      min-height: 115px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .hub-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--hover);
+    }
+    .hub-btn-icon { font-size: 22px; }
+    .hub-btn-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .hub-btn-desc { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+    .hub-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hub-badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .hub-badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .hub-badge.err { background: var(--err-bg); color: var(--err-text); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 900;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    details.fold-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+    details.fold-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--card);
+      user-select: none;
+    }
+    details.fold-box > summary::-webkit-details-marker { display: none; }
+    details.fold-box > summary:hover { background: var(--hover); }
+    .fold-body {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover, th.sortable.active-th { color: var(--primary); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .chart-panel {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .chart-panel-title {
+      font-size: 12.5px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .chart-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .bar-track {
+      height: 10px;
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      min-width: 4px;
+    }
+    .bar-fill.warn { background: #d97706; }
+
+    .module-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .mod-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mod-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary);
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
+    .list-row {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .list-meta { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+    .list-title { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .meta-txt { font-size: 12px; color: var(--muted); }
+    .mono { font-family: var(--mono); }
+
+    .event-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .ev-line {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .locked-card {
+      max-width: 480px;
+      margin: 60px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .msg-banner {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .msg-banner.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .msg-banner.err { background: var(--err-bg); color: var(--err-text); }
+
+    .empty {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi .val { font-size: 20px; }
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .hub-btn { padding: 13px; min-height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <section id="lockedView" class="locked-card hidden">
+    <div class="pill err" style="margin-bottom:10px;">Accesso Riservato</div>
+    <h2 style="margin:0 0 8px;">🔒 Sessione Admin richiesta</h2>
+    <p id="lockedReason" class="meta-txt" style="margin:0 0 18px;line-height:1.5;">
+      Per accedere a Diagnostica & Cache devi prima effettuare il login dal Centro di Controllo Admin.
+    </p>
+    <a href="admin.html" class="btn-link primary">Vai al Centro di Controllo</a>
+  </section>
+
+  <div id="appScreen" class="wrap hidden">
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-slot">CV</div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <h1>Ciav Diagnostica & Analytics</h1>
+            <span id="roleBadge" class="pill ok">ADMIN</span>
+            <span id="dbBadge" class="pill">DB: --</span>
+            <span id="syncBadge" class="pill">SYNC: --:--</span>
+          </div>
+          <div class="dev-meta">
+            <span>Dev: <strong>CIAVA</strong> (Sviluppatore)</span>
+            <span>•</span>
+            <span id="liveClock">--/--/---- --:--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <button id="refreshBtn" type="button">🔄 Aggiorna</button>
+        <button id="themeBtn" type="button">🌙 Tema</button>
+        <a href="admin.html" class="btn-link primary">← Centro di Controllo</a>
+        <a href="index.html" class="btn-link">🏠 Home</a>
+      </div>
+    </header>
+
+    <div id="msgBanner" class="msg-banner hidden"></div>
+
+    <section class="filter-bar">
+      <div class="row-actions">
+        <span class="hub-title">Filtri:</span>
+        <select id="filterDay">
+          <option value="">Tutti i giorni</option>
+        </select>
+        <select id="filterModule">
+          <option value="tutti">Tutte le aree & moduli</option>
+          <optgroup label="Macro-Aree Suite">
+            <option value="area:viaggi">✈️ Viaggi & Trasporti</option>
+            <option value="area:concorsi">🏛️ Concorsi Pubblici</option>
+            <option value="area:pc_giochi">🎮 PC & Giochi (build + cerca)</option>
+            <option value="area:testi">✍️ Testi (ia + scrittura)</option>
+            <option value="area:ogni_giorno">🧭 Ogni Giorno (eventi, sport, dieta, ricambi)</option>
+          </optgroup>
+          <optgroup label="Singoli Moduli / Endpoint">
+            <option value="viaggi">viaggi</option>
+            <option value="concorsi">concorsi</option>
+            <option value="build">build</option>
+            <option value="cerca">cerca (giochi)</option>
+            <option value="ia">ia</option>
+            <option value="scrittura">scrittura</option>
+            <option value="eventi">eventi</option>
+            <option value="sport">sport</option>
+            <option value="dieta">dieta</option>
+            <option value="ricambi">ricambi</option>
+          </optgroup>
+        </select>
+      </div>
+      <span class="meta-txt mono" id="filterSummary">Filtro attivo: Tutti</span>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="hub-section">
+      <h2 class="hub-title">Moduli Diagnostica — Apri Finestra Dedicata</h2>
+      <div class="hub-grid">
+        <button type="button" class="hub-btn" data-open-modal="modalModelli">
+          <span id="badgeModelli" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">📈</span>
+          <div>
+            <div class="hub-btn-title">Modelli & Prestazioni</div>
+            <div class="hub-btn-desc">Chiamate per modello IA, latenza e cartelle moduli richiudibili.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalCache">
+          <span id="badgeCache" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">🗄️</span>
+          <div>
+            <div class="hub-btn-title">Cache Ricerche Supabase</div>
+            <div class="hub-btn-desc">Ricerche salvate, riutilizzi e pulizia selettiva.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalTraffico">
+          <span id="badgeTraffico" class="hub-badge ok">30gg</span>
+          <span class="hub-btn-icon">📊</span>
+          <div>
+            <div class="hub-btn-title">Traffico & Costi (30gg)</div>
+            <div class="hub-btn-desc">Andamento giornaliero richieste, costi stimati, dispositivi e temi.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalLentezza">
+          <span id="badgeLentezza" class="hub-badge warn hidden">0</span>
+          <span class="hub-btn-icon">🐢</span>
+          <div>
+            <div class="hub-btn-title">Lentezza & Errori</div>
+            <div class="hub-btn-desc">Chiamate lente (> 4s) ed errori in cartelle richiudibili.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalRegistrati">
+          <span id="badgeRegistrati" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">👥</span>
+          <div>
+            <div class="hub-btn-title">Attività Registrati</div>
+            <div class="hub-btn-desc">Orari accesso nelle pagine, numero ricerche e schede richiudibili.</div>
+          </div>
+        </button>
+
+        <button type="button" class="hub-btn" data-open-modal="modalOspiti">
+          <span id="badgeOspiti" class="hub-badge ok">0</span>
+          <span class="hub-btn-icon">👤</span>
+          <div>
+            <div class="hub-btn-title">Attività Ospiti</div>
+            <div class="hub-btn-desc">Prove IA, visite, moduli usati, dispositivi e liste ordinabili al click.</div>
+          </div>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FINESTRA 1: MODELLI & PRESTAZIONI -->
+  <div id="modalModelli" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📈 Modelli IA & Prestazioni</h3>
+        <button type="button" data-close-modal="modalModelli">Chiudi</button>
+      </div>
+      <div id="chartsGrid" class="charts-grid"></div>
+
+      <details class="fold-box">
+        <summary><span>🧩 Dettaglio Modelli per Pagina / Modulo (click per aprire)</span><span class="pill">Modulo</span></summary>
+        <div class="fold-body">
+          <div id="modulesBreakdown" class="module-matrix"></div>
+        </div>
+      </details>
+
+      <details class="fold-box">
+        <summary><span>🔗 Profili & Catene Modelli Attive sul Server (click per aprire)</span><span class="pill">Catene</span></summary>
+        <div class="fold-body">
+          <div id="modelsChainsBox" class="module-matrix"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- FINESTRA 2: CACHE RICERCHE SUPABASE -->
+  <div id="modalCache" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🗄️ Cache Ricerche su Supabase</h3>
+        <div class="row-actions">
+          <button type="button" class="warn-btn" id="btnClearDay" disabled>🗑️ Elimina giorno selezionato</button>
+          <button type="button" class="danger" id="btnClearAll" disabled>💥 Svuota tutta la cache</button>
+          <button type="button" data-close-modal="modalCache">Chiudi</button>
+        </div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="sort-cache-btn active-sort" data-cache-sort="hits">🔥 Riutilizzi (hits)</button>
+        <button type="button" class="sort-cache-btn" data-cache-sort="data_giorno">📅 Giorno</button>
+        <button type="button" class="sort-cache-btn" data-cache-sort="modulo">🧩 Modulo</button>
+      </div>
+      <div id="cacheList" class="item-list"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 3: TRAFFICO & COSTI 30GG -->
+  <div id="modalTraffico" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📊 Traffico & Costi (Ultimi 30 giorni)</h3>
+        <button type="button" data-close-modal="modalTraffico">Chiudi</button>
+      </div>
+      <div id="trafficChartsGrid" class="charts-grid"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 4: LENTEZZA & ERRORI -->
+  <div id="modalLentezza" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🐢 Analisi Lentezza & Errori</h3>
+        <div class="row-actions">
+          <button type="button" id="btnCopyDiagReport">📋 Copia report</button>
+          <button type="button" data-close-modal="modalLentezza">Chiudi</button>
+        </div>
+      </div>
+
+      <details class="fold-box">
+        <summary><span>⏱️ Chiamate IA più lente (> 4 secondi)</span><span id="slowCountPill" class="pill warn">0</span></summary>
+        <div class="fold-body">
+          <div id="slowList" class="item-list"></div>
+        </div>
+      </details>
+
+      <details class="fold-box">
+        <summary><span>⚠️ Errori Telemetria (esito_ok = false)</span><span id="errCountPill" class="pill err">0</span></summary>
+        <div class="fold-body">
+          <div id="errorList" class="item-list"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- FINESTRA 5: ATTIVITÀ REGISTRATI -->
+  <div id="modalRegistrati" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>👥 Attività Utenti Registrati (Privacy Safe)</h3>
+        <button type="button" data-close-modal="modalRegistrati">Chiudi</button>
+      </div>
+
+      <div id="regKpiRow" class="kpi-grid cols-3"></div>
+
+      <div class="filter-bar" style="padding:10px 12px;">
+        <div class="row-actions" style="flex:1;flex-wrap:wrap;">
+          <input id="regSearchInput" type="search" placeholder="Cerca per nickname o ruolo..." style="min-width:180px;flex:1;" />
+          <button type="button" class="sort-reg-btn active-sort" data-reg-sort="ultimo_accesso">🕒 Ultimo accesso</button>
+          <button type="button" class="sort-reg-btn" data-reg-sort="ricerche_totali">🔎 Ricerche totali</button>
+          <button type="button" class="sort-reg-btn" data-reg-sort="nickname">🔤 Nickname</button>
+        </div>
+      </div>
+
+      <details class="fold-box" open>
+        <summary><span>📋 Tabella Sintesi Registrati (clicca intestazioni per ordinare)</span><span class="pill">Tabella</span></summary>
+        <div class="fold-body">
+          <div id="regSummaryTable" class="table-wrap"></div>
+        </div>
+      </details>
+
+      <div class="hub-title">🕒 Orari Accesso Pagine & Ricerche per Utente (cartelle espandibili al click)</div>
+      <div id="regActivityList" class="item-list"></div>
+    </div>
+  </div>
+
+  <!-- FINESTRA 6: ATTIVITÀ OSPITI -->
+  <div id="modalOspiti" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>👤 Monitoraggio Utenti Ospiti</h3>
+        <button type="button" data-close-modal="modalOspiti">Chiudi</button>
+      </div>
+
+      <div id="guestKpiRow" class="kpi-grid cols-3"></div>
+
+      <div class="filter-bar" style="padding:10px 12px;">
+        <div class="row-actions" style="flex:1;flex-wrap:wrap;">
+          <span class="meta-txt mono">Ordina sessioni:</span>
+          <button type="button" class="sort-guest-btn active-sort" data-guest-sort="ai">⚡ Prove IA</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="views">👁️ Visite pagine</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="time">🕒 Attività recente</button>
+          <button type="button" class="sort-guest-btn" data-guest-sort="device">📱 Dispositivo</button>
+        </div>
+      </div>
+
+      <details class="fold-box">
+        <summary><span>📊 Grafici Moduli & Dispositivi Ospiti (click per aprire)</span><span class="pill">Grafici</span></summary>
+        <div class="fold-body">
+          <div id="guestChartsGrid" class="charts-grid"></div>
+        </div>
+      </details>
+
+      <details class="fold-box" open>
+        <summary><span>📋 Riepilogo Sessioni Ospiti (clicca intestazioni per ordinare)</span><span class="pill">Sessioni</span></summary>
+        <div class="fold-body">
+          <div id="guestSummaryTable" class="table-wrap"></div>
+        </div>
+      </details>
+
+      <div class="hub-title">🧭 Dettaglio Singole Sessioni Ospiti (cartelle espandibili al click)</div>
+      <div id="guestSessionsList" class="item-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_API_BASE = "https://crea-build-server.onrender.com";
+    const SESSION_KEY_STORE = "ciavia_admin_session_key_v1";
+    const SESSION_URL_STORE = "ciavia_admin_session_url_v1";
+    const THEME_STORAGE = "creabuild_theme_mode";
+    const USD_TO_EUR = 0.92;
+
+    const AREA_MODULES = {
+      viaggi: ["viaggi"],
+      concorsi: ["concorsi"],
+      pc_giochi: ["build", "cerca", "giochi"],
+      testi: ["ia", "scrittura"],
+      ogni_giorno: ["eventi", "sport", "dieta", "ricambi"]
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let state = {
+      baseUrl: DEFAULT_API_BASE,
+      key: "",
+      role: "admin",
+      canWrite: false,
+      dbOnline: null,
+      utenti: [],
+      logs: [],
+      cacheItems: [],
+      giorniDisponibili: [],
+      ricerche_giornaliere: [],
+      telemetria: [],
+      models_config: {},
+      models_profili: {}
+    };
+
+    let lastSlowCalls = [];
+    let lastFailedEvents = [];
+    let regSortKey = "ultimo_accesso";
+    let regSortAsc = false;
+    let guestSortKey = "ai";
+    let guestSortAsc = false;
+    let cacheSortKey = "hits";
+    let cacheSortAsc = false;
+
+    function escapeText(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+    }
+
+    function formatEurFromUsd(usdVal) {
+      const eur = Number(usdVal || 0) * USD_TO_EUR;
+      return `${eur.toFixed(4).replace(".", ",")} €`;
+    }
+
+    function extractRawDate(ev) {
+      return String(
+        ev?.created_at ||
+        ev?.creato_il ||
+        ev?.timestamp ||
+        ev?.data_giorno ||
+        ev?.data ||
+        ""
+      ).trim();
+    }
+
+    function formatTimeIT(val) {
+      if (!val) return "Data non registrata";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function getEventTimestamp(ev) {
+      const raw = extractRawDate(ev);
+      if (!raw) return 0;
+      const ts = new Date(raw).getTime();
+      return Number.isFinite(ts) ? ts : 0;
+    }
+
+    function matchesModuleFilter(modValue, filterValue) {
+      if (!filterValue || filterValue === "tutti") return true;
+      const m = String(modValue || "").toLowerCase();
+      if (filterValue.startsWith("area:")) {
+        const areaKey = filterValue.slice(5);
+        const list = AREA_MODULES[areaKey] || [];
+        return list.includes(m) || m === areaKey;
+      }
+      return m === filterValue.toLowerCase();
+    }
+
+    function matchesDayFilter(ev, dayFilter) {
+      if (!dayFilter) return true;
+      const raw = extractRawDate(ev);
+      return raw.startsWith(dayFilter);
+    }
+
+    function updateClock() {
+      $("liveClock").textContent = new Date().toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      $("themeBtn").textContent = dark ? "☀️ Tema" : "🌙 Tema";
+      localStorage.setItem(THEME_STORAGE, dark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE) === "dark");
+    $("themeBtn").onclick = () => applyTheme(!document.body.classList.contains("dark"));
+
+    function showBanner(text, type = "ok") {
+      const el = $("msgBanner");
+      if (!text) { el.className = "msg-banner hidden"; return; }
+      el.textContent = text;
+      el.className = `msg-banner ${type}`;
+    }
+
+    function showLocked(reason) {
+      state.key = "";
+      $("appScreen").classList.add("hidden");
+      $("lockedView").classList.remove("hidden");
+      if (reason) $("lockedReason").textContent = reason;
+    }
+
+    document.querySelectorAll("[data-open-modal]").forEach(btn => {
+      btn.onclick = () => $(btn.dataset.openModal)?.classList.add("open");
+    });
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.onclick = () => $(btn.dataset.closeModal)?.classList.remove("open");
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    function syncSortButtons(selector, activeKey) {
+      document.querySelectorAll(selector).forEach(b => {
+        const key = b.dataset.regSort || b.dataset.guestSort || b.dataset.cacheSort;
+        b.classList.toggle("active-sort", key === activeKey);
+      });
+    }
+
+    document.querySelectorAll(".sort-reg-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.regSort;
+        if (regSortKey === k) regSortAsc = !regSortAsc;
+        else { regSortKey = k; regSortAsc = (k === "nickname"); }
+        syncSortButtons(".sort-reg-btn", regSortKey);
+        renderRegisteredActivity();
+      };
+    });
+
+    document.querySelectorAll(".sort-guest-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.guestSort;
+        if (guestSortKey === k) guestSortAsc = !guestSortAsc;
+        else { guestSortKey = k; guestSortAsc = (k === "device"); }
+        syncSortButtons(".sort-guest-btn", guestSortKey);
+        renderGuestsSection();
+      };
+    });
+
+    document.querySelectorAll(".sort-cache-btn").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.cacheSort;
+        if (cacheSortKey === k) cacheSortAsc = !cacheSortAsc;
+        else { cacheSortKey = k; cacheSortAsc = (k === "modulo"); }
+        syncSortButtons(".sort-cache-btn", cacheSortKey);
+        renderCacheSection();
+      };
+    });
+
+    async function adminFetch(path, opts = {}) {
+      if (!state.key) throw new Error("Sessione Admin non attiva.");
+      const url = `${state.baseUrl.replace(/\/+$/, "")}${path}`;
+      const res = await fetch(url, {
+        method: opts.method || "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": state.key
+        },
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        sessionStorage.removeItem(SESSION_KEY_STORE);
+        showLocked("Sessione scaduta o non valida. Accedi nuovamente dal Centro di Controllo.");
+        throw new Error(json.errore || "Accesso negato.");
+      }
+      if (!res.ok) throw new Error(json.errore || `Errore HTTP ${res.status}`);
+      return json;
+    }
+
+    function renderHorizontalBars(items, barCls = "") {
+      if (!items.length) return `<div class="empty">Nessun dato disponibile.</div>`;
+      const maxVal = Math.max(...items.map(i => i.value), 1);
+      return `<div class="chart-list">` + items.map(item => {
+        const pct = Math.max(4, Math.round((item.value / maxVal) * 100));
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${escapeText(item.label)}</span>
+              <span class="mono">${escapeText(item.rightText)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${barCls}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function renderModelsChains() {
+      const profili = state.models_profili || {};
+      const cfg = state.models_config || {};
+      const entries = Object.entries(profili);
+
+      if (!entries.length) {
+        $("modelsChainsBox").innerHTML = `<div class="empty">Catene profili non disponibili.</div>`;
+        return;
+      }
+
+      const usedByModCount = Object.values(cfg).reduce((acc, p) => {
+        acc[p] = (acc[p] || 0) + 1;
+        return acc;
+      }, {});
+
+      $("modelsChainsBox").innerHTML = entries.map(([profKey, chain]) => {
+        const list = Array.isArray(chain) ? chain : [];
+        const assignedCount = usedByModCount[profKey] || 0;
+        return `
+          <div class="mod-card">
+            <strong>${escapeText(profKey)} (${assignedCount} ${assignedCount === 1 ? "modulo" : "moduli"})</strong>
+            <div class="mono" style="font-size:11.5px;line-height:1.45;">
+              ${escapeText(list.join(" → ") || "Nessun modello")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCacheSection() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+      const cacheF = [...state.cacheItems.filter(c => matchesModuleFilter(c.modulo, modFilter))];
+
+      const dir = cacheSortAsc ? 1 : -1;
+      cacheF.sort((a, b) => {
+        if (cacheSortKey === "data_giorno") return String(a.data_giorno || "").localeCompare(String(b.data_giorno || "")) * dir;
+        if (cacheSortKey === "modulo") return String(a.modulo || "").localeCompare(String(b.modulo || ""), "it") * dir;
+        return (Number(a.hits || 0) - Number(b.hits || 0)) * dir;
+      });
+
+      $("badgeCache").textContent = String(cacheF.length);
+
+      const cacheEl = $("cacheList");
+      if (!cacheF.length) {
+        cacheEl.innerHTML = `<div class="empty">Nessuna voce in cache per i filtri selezionati.</div>`;
+      } else {
+        cacheEl.innerHTML = cacheF.map(item => `
+          <div class="list-row">
+            <div class="list-meta">
+              <div class="list-title">
+                <span class="pill">${escapeText(item.modulo)}</span>
+                ${escapeText(item.query_testo || item.chiave)}
+              </div>
+              <div class="meta-txt mono">
+                Utente: <strong>${escapeText(item.utente_label || "N/D")}</strong> •
+                Giorno: <strong>${escapeText(item.data_giorno)}</strong> •
+                Modello: <strong>${escapeText(item.modello_usato || "—")}</strong> •
+                Hits: <strong>${Number(item.hits || 0)}</strong>
+              </div>
+            </div>
+            ${state.canWrite
+              ? `<button type="button" class="danger" data-del-key="${escapeText(item.chiave)}">✕ Elimina</button>`
+              : ""}
+          </div>
+        `).join("");
+
+        cacheEl.querySelectorAll("[data-del-key]").forEach(btn => {
+          btn.onclick = async () => {
+            if (!window.confirm("Eliminare questa singola voce dalla cache?")) return;
+            try {
+              btn.disabled = true;
+              await adminFetch("/admin/cache/delete-item", {
+                method: "POST",
+                body: { chiave: btn.dataset.delKey }
+              });
+              showBanner("Voce rimossa dalla cache.", "ok");
+              await loadAll();
+            } catch (e) {
+              showBanner(e.message, "err");
+              btn.disabled = false;
+            }
+          };
+        });
+      }
+
+      $("btnClearDay").disabled = !state.canWrite || !dayFilter;
+      $("btnClearAll").disabled = !state.canWrite || !state.cacheItems.length;
+    }
+
+    function renderRegisteredActivity() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+      const searchQ = ($("regSearchInput")?.value || "").trim().toLowerCase();
+
+      const regEvents = (state.telemetria || []).filter(t =>
+        t.ruolo !== "ospite" &&
+        matchesModuleFilter(t.modulo, modFilter) &&
+        matchesDayFilter(t, dayFilter)
+      );
+
+      const userById = new Map();
+      for (const u of (state.utenti || [])) {
+        userById.set(String(u.id), u);
+      }
+
+      const buckets = new Map();
+
+      for (const u of (state.utenti || [])) {
+        const uid = String(u.id);
+        buckets.set(uid, {
+          uid,
+          nickname: u.nickname || `Utente #${uid.slice(0, 6)}`,
+          ruolo: u.ruolo || "registrato",
+          ultimoAccesso: u.ultimo_accesso || null,
+          ricercheTotali: Number(u.ricerche_totali || 0),
+          pageViews: 0,
+          aiReqs: 0,
+          cloudSaves: 0,
+          lastDevice: "—",
+          events: []
+        });
+      }
+
+      for (const ev of regEvents) {
+        const rawUid = ev.utente_id ? String(ev.utente_id) : "";
+        const key = rawUid || `sess:${ev.sessione_hash || ev.id}`;
+        if (!buckets.has(key)) {
+          const uObj = rawUid ? userById.get(rawUid) : null;
+          buckets.set(key, {
+            uid: key,
+            nickname: uObj?.nickname || (ev.sessione_hash ? `Registrato #${String(ev.sessione_hash).slice(0, 6)}` : "Utente"),
+            ruolo: uObj?.ruolo || ev.ruolo || "registrato",
+            ultimoAccesso: uObj?.ultimo_accesso || extractRawDate(ev) || null,
+            ricercheTotali: Number(uObj?.ricerche_totali || 0),
+            pageViews: 0,
+            aiReqs: 0,
+            cloudSaves: 0,
+            lastDevice: ev.dispositivo || "—",
+            events: []
+          });
+        }
+        const b = buckets.get(key);
+        if (ev.dispositivo) b.lastDevice = ev.dispositivo;
+        if (ev.tipo_evento === "page_view") b.pageViews++;
+        else if (ev.tipo_evento === "ai_request") b.aiReqs++;
+        else if (ev.tipo_evento === "cloud_save") b.cloudSaves++;
+
+        const ts = getEventTimestamp(ev);
+        if (ts > 0 && (!b.ultimoAccesso || ts > new Date(b.ultimoAccesso).getTime())) {
+          b.ultimoAccesso = extractRawDate(ev);
+        }
+        b.events.push(ev);
+      }
+
+      let rows = [...buckets.values()].filter(b => {
+        if (!searchQ) return true;
+        return String(b.nickname).toLowerCase().includes(searchQ) ||
+               String(b.ruolo).toLowerCase().includes(searchQ);
+      });
+
+      const dir = regSortAsc ? 1 : -1;
+      rows.sort((a, b) => {
+        if (regSortKey === "ricerche_totali") {
+          return (a.ricercheTotali - b.ricercheTotali) * dir;
+        }
+        if (regSortKey === "nickname") {
+          return String(a.nickname).localeCompare(String(b.nickname), "it") * dir;
+        }
+        const ta = a.ultimoAccesso ? new Date(a.ultimoAccesso).getTime() : 0;
+        const tb = b.ultimoAccesso ? new Date(b.ultimoAccesso).getTime() : 0;
+        return (ta - tb) * dir;
+      });
+
+      const totalAiTelemetry = regEvents.filter(e => e.tipo_evento === "ai_request").length;
+      const totalViewsTelemetry = regEvents.filter(e => e.tipo_evento === "page_view").length;
+      const activeRegCount = rows.filter(r => r.pageViews > 0 || r.aiReqs > 0 || r.ultimoAccesso).length;
+
+      $("badgeRegistrati").textContent = String(rows.length);
+
+      $("regKpiRow").innerHTML = `
+        <div class="kpi">
+          <div class="label">Registrati Attivi</div>
+          <div class="val">${activeRegCount}</div>
+          <div class="sub">Su ${state.utenti.length} account registrati</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Accessi Pagine</div>
+          <div class="val">${totalViewsTelemetry}</div>
+          <div class="sub">Eventi page_view (registrati)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ricerche / Richieste IA</div>
+          <div class="val">${totalAiTelemetry}</div>
+          <div class="sub">In telemetria • ${rows.reduce((s, r) => s + r.ricercheTotali, 0)} totali</div>
+        </div>
+      `;
+
+      const arrowReg = (k) => regSortKey === k ? (regSortAsc ? " ↑" : " ↓") : "";
+
+      $("regSummaryTable").innerHTML = rows.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th class="sortable ${regSortKey === "nickname" ? "active-th" : ""}" data-th-reg="nickname">Nickname${arrowReg("nickname")}</th>
+                <th>Ruolo</th>
+                <th class="sortable ${regSortKey === "ultimo_accesso" ? "active-th" : ""}" data-th-reg="ultimo_accesso">Ultimo Accesso${arrowReg("ultimo_accesso")}</th>
+                <th class="sortable ${regSortKey === "ricerche_totali" ? "active-th" : ""}" data-th-reg="ricerche_totali">Ricerche Totali${arrowReg("ricerche_totali")}</th>
+                <th>Visite / IA Filtro</th>
+                <th>Dispositivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><strong>${escapeText(r.nickname)}</strong></td>
+                  <td><span class="pill">${escapeText(r.ruolo)}</span></td>
+                  <td class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</td>
+                  <td class="mono"><strong>${r.ricercheTotali}</strong></td>
+                  <td class="mono">${r.pageViews} visite • ${r.aiReqs} IA</td>
+                  <td class="mono">${escapeText(r.lastDevice)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>`
+        : `<div class="empty">Nessun utente registrato trovato.</div>`;
+
+      $("regSummaryTable").querySelectorAll("[data-th-reg]").forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.thReg;
+          if (regSortKey === k) regSortAsc = !regSortAsc;
+          else { regSortKey = k; regSortAsc = (k === "nickname"); }
+          syncSortButtons(".sort-reg-btn", regSortKey);
+          renderRegisteredActivity();
+        };
+      });
+
+      $("regActivityList").innerHTML = rows.length
+        ? rows.map(r => {
+            const sortedEv = [...r.events].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 25);
+            const evHtml = sortedEv.length
+              ? `<div class="event-chip-list">` + sortedEv.map(ev => {
+                  const isAi = ev.tipo_evento === "ai_request";
+                  const icon = isAi ? "⚡" : (ev.tipo_evento === "cloud_save" ? "☁️" : "👁️");
+                  const tipoLbl = isAi ? "Ricerca / IA" : (ev.tipo_evento === "cloud_save" ? "Salvataggio" : "Accesso pagina");
+                  const when = formatTimeIT(extractRawDate(ev));
+                  const det = ev.dettaglio ? ` • ${escapeText(ev.dettaglio)}` : "";
+                  return `
+                    <div class="ev-line">
+                      <span><strong>${icon} ${tipoLbl}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span>${det}</span>
+                      <span class="mono meta-txt">${escapeText(when)}</span>
+                    </div>
+                  `;
+                }).join("") + `</div>`
+              : `<div class="meta-txt">Nessun evento di telemetria in questo filtro. Ultimo accesso: <span class="mono">${escapeText(formatTimeIT(r.ultimoAccesso))}</span>.</div>`;
+
+            return `
+              <details class="fold-box">
+                <summary>
+                  <span class="list-title">
+                    <span>👤 ${escapeText(r.nickname)}</span>
+                    <span class="pill">${escapeText(r.ruolo)}</span>
+                  </span>
+                  <span class="mono meta-txt">🕒 ${escapeText(formatTimeIT(r.ultimoAccesso))} • ${r.ricercheTotali} ric.</span>
+                </summary>
+                <div class="fold-body">
+                  <div class="meta-txt mono">
+                    Ricerche totali: <strong>${r.ricercheTotali}</strong> •
+                    Nel filtro: <strong>${r.pageViews}</strong> accessi pagina, <strong>${r.aiReqs}</strong> ricerche IA, <strong>${r.cloudSaves}</strong> salvataggi •
+                    Dispositivo: <strong>${escapeText(r.lastDevice)}</strong>
+                  </div>
+                  ${evHtml}
+                </div>
+              </details>
+            `;
+          }).join("")
+        : `<div class="empty">Nessuna attività registrata nel filtro attuale.</div>`;
+    }
+
+    function renderGuestsSection() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+
+      const guestEvents = (state.telemetria || []).filter(
+        t => t.ruolo === "ospite" && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter)
+      );
+
+      // Mappa giorni noti da ricerche_giornaliere o giorniDisponibili come fallback se l'evento ospite non ha timestamp
+      const knownDays = [...new Set([
+        ...(state.giorniDisponibili || []),
+        ...(state.ricerche_giornaliere || []).map(r => r.data_giorno).filter(Boolean)
+      ])].sort((a, b) => b.localeCompare(a));
+      const fallbackDay = dayFilter || knownDays[0] || "";
+
+      const guestSessions = new Map();
+      const guestModMap = new Map();
+      const guestDevMap = new Map();
+      let guestPageViews = 0;
+      let guestAiReqs = 0;
+
+      for (const ev of guestEvents) {
+        const key = ev.sessione_hash || `ev_${ev.id}`;
+        const rawDate = extractRawDate(ev) || fallbackDay;
+        const dayKey = rawDate ? (rawDate.slice(0, 10) || rawDate) : "";
+        const evTs = getEventTimestamp(ev);
+
+        if (!guestSessions.has(key)) {
+          guestSessions.set(key, {
+            hash: ev.sessione_hash ? ev.sessione_hash.slice(0, 8) : String(ev.id),
+            dispositivo: ev.dispositivo || "n/d",
+            tema: ev.tema || "n/d",
+            views: 0,
+            ai: 0,
+            minTs: evTs || Infinity,
+            maxTs: evTs || 0,
+            lastTime: rawDate || "",
+            byDayAi: new Map(),
+            modCounts: new Map(),
+            items: []
+          });
+        }
+        const s = guestSessions.get(key);
+        if (s.dispositivo === "n/d" && ev.dispositivo) s.dispositivo = ev.dispositivo;
+        if (s.tema === "n/d" && ev.tema) s.tema = ev.tema;
+
+        if (evTs > 0) {
+          if (evTs < s.minTs) s.minTs = evTs;
+          if (evTs > s.maxTs) {
+            s.maxTs = evTs;
+            s.lastTime = rawDate;
+          }
+        } else if (!s.lastTime && rawDate) {
+          s.lastTime = rawDate;
+        }
+
+        if (ev.tipo_evento === "page_view") {
+          s.views++;
+          guestPageViews++;
+        } else if (ev.tipo_evento === "ai_request") {
+          s.ai++;
+          guestAiReqs++;
+          if (dayKey) {
+            s.byDayAi.set(dayKey, (s.byDayAi.get(dayKey) || 0) + 1);
+          }
+        }
+
+        const mod = ev.modulo || "generico";
+        s.modCounts.set(mod, (s.modCounts.get(mod) || 0) + 1);
+        guestModMap.set(mod, (guestModMap.get(mod) || 0) + 1);
+
+        const dev = ev.dispositivo || "n/d";
+        guestDevMap.set(dev, (guestDevMap.get(dev) || 0) + 1);
+
+        s.items.push({ ...ev, _resolvedDate: rawDate });
+      }
+
+      const dir = guestSortAsc ? 1 : -1;
+      const sessionsArr = [...guestSessions.values()].sort((a, b) => {
+        if (guestSortKey === "views") return (a.views - b.views) * dir;
+        if (guestSortKey === "time") return ((a.maxTs || 0) - (b.maxTs || 0)) * dir;
+        if (guestSortKey === "device") return String(a.dispositivo).localeCompare(String(b.dispositivo), "it") * dir;
+        return (a.ai - b.ai) * dir;
+      });
+
+      const activeAiGuests = sessionsArr.filter(s => s.ai > 0).length;
+      const guestDbSearches = state.ricerche_giornaliere
+        .filter(r => {
+          const id = String(r.identificativo || "");
+          return id.startsWith("guest:") && !id.startsWith("guest:ip:");
+        })
+        .reduce((sum, r) => sum + Number(r.conteggio || 0), 0);
+
+      $("badgeOspiti").textContent = String(sessionsArr.length);
+
+      $("guestKpiRow").innerHTML = `
+        <div class="kpi">
+          <div class="label">Sessioni Ospiti</div>
+          <div class="val">${sessionsArr.length}</div>
+          <div class="sub">Con prove IA: ${activeAiGuests}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Visite Pagine</div>
+          <div class="val">${guestPageViews}</div>
+          <div class="sub">Eventi page_view ospiti</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Prove IA Ospiti</div>
+          <div class="val">${guestAiReqs}</div>
+          <div class="sub">Ricerche DB 30gg: ${guestDbSearches}</div>
+        </div>
+      `;
+
+      const gModRows = [...guestModMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+
+      const gDevRows = [...guestDevMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+
+      $("guestChartsGrid").innerHTML = `
+        <div class="chart-panel">
+          <div class="chart-panel-title">🔍 Moduli più provati dagli Ospiti</div>
+          ${renderHorizontalBars(gModRows)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">📱 Dispositivi Ospiti</div>
+          ${renderHorizontalBars(gDevRows)}
+        </div>
+      `;
+
+      const arrowGuest = (k) => guestSortKey === k ? (guestSortAsc ? " ↑" : " ↓") : "";
+      const topSessions = sessionsArr.slice(0, 30);
+
+      $("guestSummaryTable").innerHTML = topSessions.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th>Sessione</th>
+                <th class="sortable ${guestSortKey === "ai" ? "active-th" : ""}" data-th-guest="ai">Prove IA${arrowGuest("ai")}</th>
+                <th class="sortable ${guestSortKey === "views" ? "active-th" : ""}" data-th-guest="views">Visite${arrowGuest("views")}</th>
+                <th class="sortable ${guestSortKey === "device" ? "active-th" : ""}" data-th-guest="device">Dispositivo${arrowGuest("device")}</th>
+                <th>Top Modulo</th>
+                <th class="sortable ${guestSortKey === "time" ? "active-th" : ""}" data-th-guest="time">Data / Ora${arrowGuest("time")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${topSessions.map(s => {
+                const topMod = [...s.modCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+                return `
+                  <tr>
+                    <td class="mono"><strong>#${escapeText(s.hash)}</strong></td>
+                    <td class="mono"><strong>${s.ai}</strong></td>
+                    <td class="mono">${s.views}</td>
+                    <td class="mono">${escapeText(s.dispositivo)}</td>
+                    <td class="mono">${escapeText(topMod)}</td>
+                    <td class="mono">${escapeText(s.lastTime ? formatTimeIT(s.lastTime) : "—")}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>`
+        : `<div class="empty">Nessuna sessione ospite nel filtro attuale.</div>`;
+
+      $("guestSummaryTable").querySelectorAll("[data-th-guest]").forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.thGuest;
+          if (guestSortKey === k) guestSortAsc = !guestSortAsc;
+          else { guestSortKey = k; guestSortAsc = (k === "device"); }
+          syncSortButtons(".sort-guest-btn", guestSortKey);
+          renderGuestsSection();
+        };
+      });
+
+      $("guestSessionsList").innerHTML = topSessions.length
+        ? topSessions.map(s => {
+            const ordered = [...s.items].sort((a, b) => getEventTimestamp(b) - getEventTimestamp(a)).slice(0, 20);
+            const dayBreakdown = [...s.byDayAi.entries()]
+              .sort((a, b) => b[0].localeCompare(a[0]))
+              .map(([d, c]) => `${d}: ${c}`)
+              .join(" • ");
+            const topModsTxt = [...s.modCounts.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 4)
+              .map(([m, c]) => `${m} (${c})`)
+              .join(", ");
+            const firstLabel = Number.isFinite(s.minTs) && s.minTs !== Infinity
+              ? formatTimeIT(s.minTs)
+              : (s.lastTime ? formatTimeIT(s.lastTime) : "—");
+            const lastLabel = s.maxTs > 0
+              ? formatTimeIT(s.maxTs)
+              : (s.lastTime ? formatTimeIT(s.lastTime) : "—");
+
+            const stepsHtml = `<div class="event-chip-list">` + ordered.map(ev => {
+              const isAi = ev.tipo_evento === "ai_request";
+              const when = ev._resolvedDate ? formatTimeIT(ev._resolvedDate) : "—";
+              return `
+                <div class="ev-line">
+                  <span><strong>${isAi ? "⚡ Prova IA" : "👁️ Pagina"}</strong> → <span class="mono">${escapeText(ev.modulo || "home")}</span></span>
+                  <span class="mono meta-txt">${escapeText(when)}</span>
+                </div>
+              `;
+            }).join("") + `</div>`;
+
+            return `
+              <details class="fold-box">
+                <summary>
+                  <span class="list-title">
+                    <span>Ospite #${escapeText(s.hash)}</span>
+                    <span class="pill ${s.ai > 0 ? "ok" : ""}">${s.ai} IA • ${s.views} visite</span>
+                  </span>
+                  <span class="mono meta-txt">${escapeText(s.dispositivo)} • ${escapeText(lastLabel)}</span>
+                </summary>
+                <div class="fold-body">
+                  <div class="meta-txt mono">
+                    Periodo: <strong>${escapeText(firstLabel)}</strong> → <strong>${escapeText(lastLabel)}</strong> •
+                    Dispositivo: <strong>${escapeText(s.dispositivo)}</strong> •
+                    Tema: <strong>${escapeText(s.tema)}</strong>
+                  </div>
+                  <div class="meta-txt mono">Moduli usati: <strong>${escapeText(topModsTxt || "—")}</strong></div>
+                  ${dayBreakdown ? `<div class="meta-txt mono">Prove IA per giorno: <strong>${escapeText(dayBreakdown)}</strong></div>` : ""}
+                  ${stepsHtml}
+                </div>
+              </details>
+            `;
+          }).join("")
+        : `<div class="empty">Nessuna attività ospite registrata nel filtro attuale.</div>`;
+    }
+    function renderAll() {
+      const modFilter = $("filterModule").value;
+      const dayFilter = $("filterDay").value;
+      const modLabel = $("filterModule").selectedOptions[0]?.textContent || modFilter;
+
+      $("filterSummary").textContent = `Giorno: ${dayFilter || "Tutti"} • Filtro: ${modLabel}`;
+
+      const logsF = state.logs.filter(l => matchesModuleFilter(l.modulo, modFilter));
+      const cacheF = state.cacheItems.filter(c => matchesModuleFilter(c.modulo, modFilter));
+
+      const totalCalls = logsF.length;
+      const cacheCalls = logsF.filter(l => l.da_cache).length;
+      const cachePct = totalCalls ? Math.round((cacheCalls / totalCalls) * 100) : 0;
+      const durate = logsF.map(l => Number(l.durata_ms)).filter(n => Number.isFinite(n) && n > 0);
+      const avgMs = durate.length ? Math.round(durate.reduce((a, b) => a + b, 0) / durate.length) : null;
+      const totalHits = cacheF.reduce((s, c) => s + Number(c.hits || 0), 0);
+
+      const today = new Date().toISOString().slice(0, 10);
+      const cost30Usd = state.ricerche_giornaliere.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const costTodayUsd = state.ricerche_giornaliere
+        .filter(r => r.data_giorno === today)
+        .reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+
+      $("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Chiamate Loggate</div>
+          <div class="val">${totalCalls}</div>
+          <div class="sub">Da cache: ${cacheCalls} (${cachePct}%)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Latenza Media</div>
+          <div class="val">${avgMs !== null ? (avgMs / 1000).toFixed(1) + "s" : "—"}</div>
+          <div class="sub">Su ${durate.length} chiamate misurate</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Voci in Cache DB</div>
+          <div class="val">${cacheF.length}</div>
+          <div class="sub">Riutilizzi totali (hits): ${totalHits}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Costo Stimato (30gg)</div>
+          <div class="val">${formatEurFromUsd(cost30Usd)}</div>
+          <div class="sub">Oggi: ${formatEurFromUsd(costTodayUsd)}</div>
+        </div>
+      `;
+
+      $("badgeModelli").textContent = String(totalCalls);
+
+      const byModel = new Map();
+      const byModCount = new Map();
+      const byModLat = new Map();
+      const byModModels = new Map();
+
+      for (const l of logsF) {
+        const m = l.modello || "sconosciuto";
+        const mod = l.modulo || "generico";
+        byModel.set(m, (byModel.get(m) || 0) + 1);
+        byModCount.set(mod, (byModCount.get(mod) || 0) + 1);
+
+        if (Number(l.durata_ms) > 0 && !l.da_cache) {
+          if (!byModLat.has(mod)) byModLat.set(mod, []);
+          byModLat.get(mod).push(Number(l.durata_ms));
+        }
+
+        if (!byModModels.has(mod)) byModModels.set(mod, new Map());
+        const mm = byModModels.get(mod);
+        mm.set(m, (mm.get(m) || 0) + 1);
+      }
+
+      const modelRows = [...byModel.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([label, value]) => ({ label, value, rightText: `${value}` }));
+
+      const modRows = [...byModCount.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([label, value]) => ({ label, value, rightText: `${value}` }));
+
+      const latRows = [...byModLat.entries()]
+        .map(([label, arr]) => {
+          const avg = Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+          return { label, value: avg, rightText: `${(avg / 1000).toFixed(1)}s` };
+        })
+        .sort((a, b) => b.value - a.value);
+
+      $("chartsGrid").innerHTML = `
+        <div class="chart-panel">
+          <div class="chart-panel-title">🤖 Chiamate per Modello IA</div>
+          ${renderHorizontalBars(modelRows)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">📄 Chiamate per Modulo</div>
+          ${renderHorizontalBars(modRows)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">⏱️ Latenza Media Reale (no cache)</div>
+          ${renderHorizontalBars(latRows, "warn")}
+        </div>
+      `;
+
+      $("modulesBreakdown").innerHTML = byModModels.size
+        ? [...byModModels.entries()].map(([mod, mm]) => {
+            const prof = state.models_config?.[mod] ? ` • profilo: ${state.models_config[mod]}` : "";
+            const lines = [...mm.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .map(([mName, cnt]) => `<div>• <span class="mono">${escapeText(mName)}</span>: <strong>${cnt}</strong></div>`)
+              .join("");
+            return `<div class="mod-card"><strong>${escapeText(mod)}${escapeText(prof)}</strong>${lines}</div>`;
+          }).join("")
+        : `<div class="empty">Nessun dato per il filtro selezionato.</div>`;
+
+      renderModelsChains();
+      renderCacheSection();
+
+      const byDayMap = new Map();
+      for (const r of state.ricerche_giornaliere) {
+        const d = r.data_giorno || "n/d";
+        const cur = byDayMap.get(d) || { req: 0, usd: 0 };
+        cur.req += Number(r.conteggio || 0);
+        cur.usd += Number(r.costo_stimato_usd || 0);
+        byDayMap.set(d, cur);
+      }
+      const last14Days = [...byDayMap.entries()]
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .slice(0, 14)
+        .map(([d, v]) => ({
+          label: d,
+          value: v.req,
+          rightText: `${v.req} ric. (${formatEurFromUsd(v.usd)})`
+        }));
+
+      const devMap = new Map();
+      const themeMap = new Map();
+      for (const t of state.telemetria) {
+        const dev = t.dispositivo || "n/d";
+        const th = t.tema || "n/d";
+        devMap.set(dev, (devMap.get(dev) || 0) + 1);
+        themeMap.set(th, (themeMap.get(th) || 0) + 1);
+      }
+      const devRows = [...devMap.entries()].sort((a, b) => b[1] - a[1]).map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+      const themeRows = [...themeMap.entries()].sort((a, b) => b[1] - a[1]).map(([l, v]) => ({ label: l, value: v, rightText: `${v}` }));
+
+      $("trafficChartsGrid").innerHTML = `
+        <div class="chart-panel">
+          <div class="chart-panel-title">📅 Richieste & Costi (Ultimi 14 gg)</div>
+          ${renderHorizontalBars(last14Days)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">📱 Dispositivi (Telemetria)</div>
+          ${renderHorizontalBars(devRows)}
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-title">🎨 Tema Preferito</div>
+          ${renderHorizontalBars(themeRows)}
+        </div>
+      `;
+
+      lastSlowCalls = logsF
+        .filter(l => !l.da_cache && Number(l.durata_ms) >= 4000)
+        .sort((a, b) => Number(b.durata_ms) - Number(a.durata_ms))
+        .slice(0, 25);
+
+      lastFailedEvents = state.telemetria
+        .filter(t => t.esito_ok === false && matchesModuleFilter(t.modulo, modFilter) && matchesDayFilter(t, dayFilter))
+        .slice(0, 25);
+
+      if ($("slowCountPill")) $("slowCountPill").textContent = String(lastSlowCalls.length);
+      if ($("errCountPill")) $("errCountPill").textContent = String(lastFailedEvents.length);
+
+      const issueCount = lastSlowCalls.length + lastFailedEvents.length;
+      const bLen = $("badgeLentezza");
+      if (issueCount > 0) {
+        bLen.textContent = String(issueCount);
+        bLen.className = "hub-badge warn";
+      } else {
+        bLen.classList.add("hidden");
+      }
+
+      $("slowList").innerHTML = lastSlowCalls.length
+        ? lastSlowCalls.map(l => `
+            <div class="list-row">
+              <div class="list-meta">
+                <div class="list-title">
+                  <span class="pill warn">${(Number(l.durata_ms) / 1000).toFixed(1)}s</span>
+                  ${escapeText(l.modulo || "generico")} — ${escapeText(l.modello || "sconosciuto")}
+                </div>
+                <div class="meta-txt mono">Giorno: ${escapeText(l.data_giorno || "-")}</div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">Nessuna chiamata lenta (> 4s) nel filtro attuale.</div>`;
+
+      $("errorList").innerHTML = lastFailedEvents.length
+        ? lastFailedEvents.map(e => `
+            <div class="list-row">
+              <div class="list-meta">
+                <div class="list-title">
+                  <span class="pill err">ERRORE</span>
+                  ${escapeText(e.modulo || "-")} • ${escapeText(e.tipo_evento || "-")}
+                </div>
+                <div class="meta-txt mono">
+                  Dettaglio: ${escapeText(e.dettaglio || "n/d")} • Dispositivo: ${escapeText(e.dispositivo || "-")} • Ora: ${escapeText(formatTimeIT(extractRawDate(e)))}
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty">Nessun errore registrato in telemetria.</div>`;
+
+      renderRegisteredActivity();
+      renderGuestsSection();
+    }
+
+    async function loadAll() {
+      const giorno = $("filterDay").value;
+      const qs = giorno ? `?giorno=${encodeURIComponent(giorno)}` : "";
+
+      const [diag, ov, modCfg, appCfg] = await Promise.all([
+        adminFetch(`/admin/diagnostica${qs}`),
+        adminFetch("/admin/overview").catch(() => ({ utenti: [], ricerche_giornaliere: [], telemetria: [] })),
+        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} })),
+        adminFetch("/admin/config").catch(() => null)
+      ]);
+
+      state.role = diag.role || "admin";
+      state.canWrite = Boolean(diag.canWrite);
+      state.utenti = ov.utenti || [];
+      state.logs = diag.logs || [];
+      state.cacheItems = diag.cacheItems || [];
+      state.giorniDisponibili = diag.giorniDisponibili || [];
+      state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
+      state.telemetria = ov.telemetria || [];
+      state.models_config = modCfg.config || {};
+      state.models_profili = modCfg.profili || {};
+      if (appCfg && typeof appCfg.dbOnline === "boolean") {
+        state.dbOnline = appCfg.dbOnline;
+      }
+
+      $("roleBadge").textContent = state.role.toUpperCase();
+      $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
+
+      if (state.dbOnline === true) {
+        $("dbBadge").textContent = "DB: OK";
+        $("dbBadge").className = "pill ok";
+      } else if (state.dbOnline === false) {
+        $("dbBadge").textContent = "DB: OFF";
+        $("dbBadge").className = "pill err";
+      } else {
+        $("dbBadge").textContent = "DB: --";
+        $("dbBadge").className = "pill";
+      }
+
+      $("syncBadge").textContent = `SYNC: ${new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+
+      const curDay = $("filterDay").value;
+      $("filterDay").innerHTML = `<option value="">Tutti i giorni</option>` +
+        state.giorniDisponibili.map(d =>
+          `<option value="${escapeText(d)}" ${d === curDay ? "selected" : ""}>${escapeText(d)}</option>`
+        ).join("");
+
+      renderAll();
+    }
+
+    $("regSearchInput")?.addEventListener("input", renderRegisteredActivity);
+
+    $("btnCopyDiagReport")?.addEventListener("click", async () => {
+      const lines = [
+        `=== Ciav Diagnostica (${new Date().toLocaleString("it-IT")}) ===`,
+        `Filtro giorno: ${$("filterDay").value || "Tutti"} | Modulo: ${$("filterModule").value}`,
+        "",
+        "--- Chiamate lente (>4s) ---",
+        ...lastSlowCalls.map(l => `- ${(Number(l.durata_ms) / 1000).toFixed(1)}s | ${l.modulo} | ${l.modello} | ${l.data_giorno}`),
+        "",
+        "--- Errori telemetria ---",
+        ...lastFailedEvents.map(e => `- ${e.modulo} | ${e.tipo_evento} | ${e.dettaglio || "n/d"} | ${e.dispositivo || "-"}`)
+      ];
+      const txt = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(txt);
+        showBanner("Report lentezza & errori copiato negli appunti.", "ok");
+      } catch {
+        showBanner("Impossibile copiare automaticamente negli appunti.", "err");
+      }
+    });
+
+    $("refreshBtn").onclick = () => loadAll().then(() => showBanner("Dati aggiornati.", "ok")).catch(e => showBanner(e.message, "err"));
+    $("filterDay").onchange = () => loadAll().catch(e => showBanner(e.message, "err"));
+    $("filterModule").onchange = renderAll;
+
+    $("btnClearDay").onclick = async () => {
+      const giorno = $("filterDay").value;
+      const modulo = $("filterModule").value;
+      if (!giorno) return;
+      const modTxt = modulo !== "tutti" ? ` (filtro ${modulo})` : "";
+      if (!window.confirm(`Eliminare tutte le voci in cache del giorno ${giorno}${modTxt}?`)) return;
+      try {
+        await adminFetch("/admin/cache/clear-day", { method: "POST", body: { giorno, modulo } });
+        showBanner(`Cache eliminata per il giorno ${giorno}${modTxt}.`, "ok");
+        await loadAll();
+      } catch (e) { showBanner(e.message, "err"); }
+    };
+
+    $("btnClearAll").onclick = async () => {
+      if (!window.confirm("Svuotare COMPLETAMENTE tutta la cache delle ricerche su Supabase?")) return;
+      try {
+        await adminFetch("/admin/cache/clear-all", { method: "POST", body: {} });
+        showBanner("Tutta la cache è stata svuotata.", "ok");
+        await loadAll();
+      } catch (e) { showBanner(e.message, "err"); }
+    };
+
+    (async function init() {
+      const savedKey = (sessionStorage.getItem(SESSION_KEY_STORE) || "").trim();
+      const savedUrl = (sessionStorage.getItem(SESSION_URL_STORE) || "").trim();
+      if (!savedKey) {
+        showLocked("Nessuna sessione Admin attiva. Entra prima da admin.html.");
+        return;
+      }
+      state.key = savedKey;
+      if (savedUrl) state.baseUrl = savedUrl;
+      try {
+        await adminFetch("/admin/ping");
+        $("lockedView").classList.add("hidden");
+        $("appScreen").classList.remove("hidden");
+        await loadAll();
+      } catch (e) {
+        if (state.key) showBanner(e.message, "err");
+      }
+    })();
+  </script>
+</body>
+</html>

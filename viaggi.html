@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viaggi & Trasporti — Ciav</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --sky-text: #0369a1;
+      --green-soft: #dcfce7;
+      --green-text: #15803d;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
+      --rose-soft: #ffe4e6;
+      --rose-text: #be123c;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
+      --fb-bg: #1877f2;
+      --ig-bg: #c13584;
+      --yt-bg: #dc2626;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --sky-soft: rgba(14, 165, 233, 0.2);
+      --sky-text: #38bdf8;
+      --green-soft: rgba(34, 197, 94, 0.2);
+      --green-text: #4ade80;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --purple-text: #d8b4fe;
+      --rose-soft: rgba(244, 63, 94, 0.2);
+      --rose-text: #fda4af;
+      --danger-soft: rgba(185, 28, 28, 0.25);
+      --danger-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 30px;
+    }
+
+    /* TESTATA */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .tool-tooltip { display: none; }
+
+    /* DIARIO VIAGGI PULITO */
+    .diary-tile {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .diary-tile:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .diary-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .diary-icon-big {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 24px;
+    }
+    .tone-diary { background: var(--amber-soft); }
+    .tone-trips { background: var(--primary-soft); }
+    .tone-city { background: var(--purple-soft); }
+    .tone-explore { background: var(--rose-soft); }
+    .tone-ferries { background: var(--sky-soft); }
+    .tone-auto { background: var(--green-soft); }
+
+    .diary-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+
+    /* BADGE SOLO NUMERO / SOLO ICONA CON TESTO A SCOMPARSA */
+    .reveal-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .reveal-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .reveal-pill.sky { background: var(--sky-soft); border-color: transparent; color: var(--sky-text); }
+    .reveal-pill .pill-ext {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: max-width 0.22s ease, opacity 0.18s ease;
+    }
+    .reveal-pill.is-revealed {
+      gap: 5px;
+      padding: 0 12px;
+    }
+    .reveal-pill.is-revealed .pill-ext {
+      max-width: 120px;
+      opacity: 1;
+    }
+
+    /* SELETTORE CITTÀ CENTRATO E MINIMAL */
+    .city-hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin: 8px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .city-hub-card.compact-divider {
+      width: fit-content;
+      max-width: calc(100% - 28px);
+      margin: 10px auto;
+      border-radius: 999px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .city-hub-form {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .city-hub-form input {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .city-hub-form input:focus { border-color: var(--primary); }
+    .city-pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .city-pill-trigger:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .city-pill-trigger .accent { color: var(--primary); }
+    .city-pill-trigger .edit-hint { font-size: 12px; opacity: 0.7; }
+
+    /* STEPPER RAPIDI */
+    .quick-stepper { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .step-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+    .step-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .mini-chip {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .mini-chip:hover { border-color: var(--primary); color: var(--text); }
+
+    /* GRIGLIA 2x2 MINIMAL */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .square-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 118px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .square-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .square-tile.hidden { display: none !important; }
+    .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .square-body h2 { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.25; }
+
+    .ferry-fallback-link { text-align: center; font-size: 12.5px; color: var(--muted); }
+    .ferry-fallback-link button {
+      background: none; border: none; color: var(--primary); font-weight: 700;
+      font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 2px 4px;
+    }
+
+    /* FORM E BOTTONI */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12); }
+
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border: none; border-radius: 11px;
+      background: var(--primary); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-danger-solid {
+      padding: 9px 14px; border-radius: 10px; border: none;
+      background: #dc2626; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+    .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip-btn.fb { background: var(--fb-bg); border-color: var(--fb-bg); color: #fff; }
+    .chip-btn.ig { background: var(--ig-bg); border-color: var(--ig-bg); color: #fff; }
+    .chip-btn.yt { background: var(--yt-bg); border-color: var(--yt-bg); color: #fff; }
+    .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
+    .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
+    .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
+    .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
+    }
+    .badge.free { background: var(--green-soft); color: var(--green-text); }
+    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
+
+    .status-box {
+      display: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-subtle);
+    }
+    .status-box.show { display: block; }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
+
+    .option-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .option-card.clickable { cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+    .option-card.clickable:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .option-card.best { border-color: var(--primary); background: var(--primary-soft); }
+    .option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .info-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    .folder-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .folder-card:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .ferry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .ferry-item { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; }
+    .ferry-item strong { font-size: 13.5px; }
+    .ferry-item span { font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    th { background: var(--surface-subtle); color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+
+    .disclaimer-note { padding: 9px 12px; border-radius: 10px; font-size: 12px; color: var(--muted); background: var(--surface-subtle); border: 1px solid var(--border); }
+    .calc-result { padding: 14px; border-radius: 12px; background: var(--primary-soft); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: center; }
+    .calc-result strong { display: block; font-size: 18px; color: var(--primary); }
+    .calc-result span { font-size: 12px; color: var(--muted); }
+    .section-divider { padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .section-subhead { font-size: 13px; font-weight: 800; color: var(--text); margin: 0; }
+    .empty-state { text-align: center; padding: 22px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
+
+    .detail-visual-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.sub-layer { z-index: 10020; }
+    .modal-backdrop.top-layer { z-index: 10060; }
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 460px; }
+    .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
+    .modal-intro { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .confirm-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .confirm-check input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 28px; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .diary-tile { padding: 14px 16px; border-radius: 18px; }
+      .squares-grid { gap: 10px; }
+      .square-tile { min-height: 104px; padding: 14px; border-radius: 16px; gap: 10px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+      .square-body h2 { font-size: 14.5px; }
+      .form-grid, .ferry-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/viaggi_logo.webp" alt="Ciav Viaggi" />
+        <div class="brand-text">
+          <h1>✈️ Viaggi & Trasporti</h1>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">☀️</span>
+            </button>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Profilo">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" id="link-home" href="index.html" aria-label="Home">
+              <span>🏠</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DIARIO VIAGGI PULITO (SOLO NUMERO NEL BADGE) -->
+    <button type="button" class="diary-tile" id="btn-open-diary">
+      <span class="diary-left">
+        <span class="tile-icon diary-icon-big tone-diary" aria-hidden="true">🎒</span>
+        <span class="diary-text">
+          <strong>Diario Viaggi</strong>
+        </span>
+      </span>
+      <span class="reveal-pill" id="diary-count-pill">
+        <span id="diary-count-num">0</span>
+        <span class="pill-ext" id="diary-count-ext">salvati</span>
+      </span>
+    </button>
+
+    <!-- SELETTORE CITTÀ CON AUTOCOMPLETAMENTO GLOBALE -->
+    <section class="city-hub-card" id="city-hub-card">
+      <div id="city-hub-input-box">
+        <form id="form-set-city" class="city-hub-form">
+          <input id="hub-city-input" data-city-autocomplete type="text" placeholder="📍 Scegli città (es. Verona, Parigi...)" autocomplete="off" required />
+          <button type="submit" class="btn-primary" style="width:auto; padding:11px 18px;">✓</button>
+        </form>
+      </div>
+
+      <div id="city-hub-active-box" class="hidden">
+        <button type="button" class="city-pill-trigger" id="btn-change-city" aria-label="Cambia città">
+          <span>📍</span>
+          <span class="accent" id="active-city-label">Città</span>
+          <span class="edit-hint">✏️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GRIGLIA STRUMENTI (SOLO ICONA + NOME + BADGE COMPATTISSIMO A CLICK) -->
+    <section class="squares-grid hidden" id="tools-grid" aria-label="Strumenti di viaggio">
+      <button type="button" class="square-tile" id="btn-open-trips">
+        <div class="square-head">
+          <span class="tile-icon tone-trips" aria-hidden="true">✈️</span>
+          <span class="reveal-pill" data-reveal-pill><span>⚡</span><span class="pill-ext">1 token</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Pianifica Viaggio</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-city">
+        <div class="square-head">
+          <span class="tile-icon tone-city" aria-hidden="true">🚇</span>
+          <span class="reveal-pill" data-reveal-pill><span>⚡</span><span class="pill-ext">1 token</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Trasporti Città</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-explore">
+        <div class="square-head">
+          <span class="tile-icon tone-explore" aria-hidden="true">🧭</span>
+          <span class="reveal-pill" data-reveal-pill><span>✨</span><span class="pill-ext">Guida</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Cosa Fare & Locali</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-auto">
+        <div class="square-head">
+          <span class="tile-icon tone-auto" aria-hidden="true">🚗</span>
+          <span class="reveal-pill" data-reveal-pill><span>0/1</span><span class="pill-ext">token</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Auto & Noleggio</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile hidden" id="btn-open-ferries" style="grid-column: 1 / -1; min-height: 92px;">
+        <div class="square-head">
+          <span class="tile-icon tone-ferries" aria-hidden="true">⛴️</span>
+          <span class="reveal-pill sky" data-reveal-pill><span>🌊</span><span class="pill-ext">Mare & Stretto</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Link & Traghetti</h2>
+        </div>
+      </button>
+    </section>
+
+    <div class="ferry-fallback-link hidden" id="ferry-fallback-wrap">
+      <button type="button" id="btn-open-ferries-fallback">⚡ Link & Traghetti</button>
+    </div>
+  </div>
+
+  <!-- MODALE 1: PIANIFICA VIAGGIO -->
+  <div class="modal-backdrop" id="trips-modal" role="dialog" aria-modal="true" aria-labelledby="trips-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="trips-modal-title">✈️ Pianifica Viaggio</h3>
+        <button type="button" class="btn-secondary" data-close-modal="trips-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="trips-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <form id="form-viaggio" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="v-partenza">Partenza</label>
+                <input id="v-partenza" data-city-autocomplete type="text" placeholder="Scrivi città..." autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="v-destinazione">Destinazione</label>
+                <input id="v-destinazione" data-city-autocomplete type="text" autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="v-data">Data</label>
+                <input id="v-data" type="date" />
+              </div>
+              <div class="field">
+                <label for="v-mezzo">Mezzo</label>
+                <select id="v-mezzo">
+                  <option value="Trova il migliore e confronta alternative">Migliore</option>
+                  <option value="Treno">🚆 Treno</option>
+                  <option value="Aereo">✈️ Aereo</option>
+                  <option value="Bus">🚌 Bus</option>
+                  <option value="Auto">🚗 Auto</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="btn-submit-viaggio">🔎 Cerca tratte (1 token)</button>
+          </form>
+          <div id="status-viaggio" class="status-box"></div>
+
+          
+          </div>
+        </div>
+
+        <div id="trips-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="trips-res-title" style="font-size:15px;">✈️ Risultati</strong>
+            <div class="btn-row">
+              <button type="button" class="ciavia-arm-btn" id="btn-save-viaggio" data-arm-label="Salva tutto">⭐</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-clear-viaggio" data-arm-label="Pulisci">🧹</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-copy-viaggio" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-wa-viaggio" data-arm-label="WhatsApp">💬</button>
+            </div>
+          </div>
+          <div id="result-viaggio" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: TRASPORTI CITTÀ -->
+  <div class="modal-backdrop" id="city-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="city-modal-title">🚇 Trasporti Città</h3>
+        <button type="button" class="btn-secondary" data-close-modal="city-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="city-input-view" style="display:flex; flex-direction:column; gap:10px;">
+          <form id="form-trasporti" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="t-citta">Città</label>
+                <input id="t-citta" data-city-autocomplete type="text" autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="t-focus">Focus</label>
+                <select id="t-focus">
+                  <option value="tutto">Tutto (Metro/Bus, Aeroporto, Taxi)</option>
+                  <option value="metro_bus">Solo Metro & Bus</option>
+                  <option value="aeroporto">Solo Aeroporto ↔ Centro</option>
+                  <option value="taxi">Solo Taxi & App</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="btn-submit-trasporti">🚇 Cerca trasporti (1 token)</button>
+          </form>
+          <div id="status-trasporti" class="status-box"></div>
+        </div>
+
+        <div id="city-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="city-res-title" style="font-size:15px;">🚇 Trasporti</strong>
+            <div class="btn-row">
+              <button type="button" class="ciavia-arm-btn" id="btn-save-tr" data-arm-label="Salva tutto">⭐</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-clear-tr" data-arm-label="Pulisci">🧹</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-copy-tr" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-wa-tr" data-arm-label="WhatsApp">💬</button>
+            </div>
+          </div>
+          <div id="result-trasporti" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: COSA FARE & LOCALI -->
+  <div class="modal-backdrop" id="explore-modal" role="dialog" aria-modal="true" aria-labelledby="explore-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="explore-modal-title">🧭 Cosa Fare & Locali</h3>
+        <button type="button" class="btn-secondary" data-close-modal="explore-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="explore-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="option-top">
+            <strong id="explore-city-name" style="font-size:14.5px; color:var(--primary);">Città</strong>
+            <button type="button" class="btn-secondary" id="btn-open-manual-search">🔎 Cerca per nome</button>
+          </div>
+
+          <div class="btn-row" id="explore-cat-chips">
+            <button type="button" class="chip-btn active" data-exp-cat="visitare">🏛️ Da Vedere</button>
+            <button type="button" class="chip-btn" data-exp-cat="alloggi">🏨 Dormire</button>
+            <button type="button" class="chip-btn" data-exp-cat="cucina">🍝 Cucina</button>
+            <button type="button" class="chip-btn" data-exp-cat="locali">🍺 Locali</button>
+            <button type="button" class="chip-btn" data-exp-cat="nightlife_prive">✨ Privé</button>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-submit-explore">🧭 Genera guida (1 token)</button>
+          <div id="status-explore" class="status-box"></div>
+        </div>
+
+        <div id="explore-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong id="explore-res-title" style="font-size:15px;">🧭 Guida</strong>
+            <div class="btn-row">
+              <button type="button" class="ciavia-arm-btn" id="btn-save-explore" data-arm-label="Salva tutto">⭐</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-clear-explore" data-arm-label="Pulisci">🧹</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-copy-explore" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-wa-explore" data-arm-label="WhatsApp">💬</button>
+            </div>
+          </div>
+          <div id="result-explore" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SEPARATA: RICERCA MANUALE LOCALE -->
+  <div class="modal-backdrop sub-layer" id="manual-search-modal" role="dialog" aria-modal="true" aria-labelledby="manual-search-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="manual-search-title">🔎 Cerca Locale o Luogo</h3>
+        <button type="button" class="btn-secondary" data-close-modal="manual-search-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <strong id="manual-city-label" style="font-size:13.5px; color:var(--primary);">Città</strong>
+        <div class="city-hub-form">
+          <input id="exp-manual-input" type="text" maxlength="80" placeholder="Nome locale o luogo..." autocomplete="off" />
+          <button type="button" class="btn-primary" id="btn-exp-manual-search" style="width:auto; padding:10px 16px;">🔎</button>
+        </div>
+        <div id="exp-manual-msg" class="option-meta"></div>
+        <div id="exp-manual-results" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <div class="section-divider">
+          <div class="btn-row" id="manual-direct-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: AUTO & NOLEGGIO -->
+  <div class="modal-backdrop" id="auto-modal" role="dialog" aria-modal="true" aria-labelledby="auto-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="auto-modal-title">🚗 Auto & Noleggio</h3>
+        <button type="button" class="btn-secondary" data-close-modal="auto-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="option-card">
+          <div class="option-top">
+            <strong>🗺️ <span id="auto-city-label">destinazione</span></strong>
+            <button type="button" class="btn-secondary" id="btn-open-auto-calc">⛽ Calcolatrice</button>
+          </div>
+          <div class="field" style="margin-top:4px;">
+            <label for="a-partenza">Partenza</label>
+            <input id="a-partenza" data-city-autocomplete type="text" placeholder="Scrivi città..." autocomplete="off" />
+          </div>
+          <div id="auto-est-note" class="option-meta" style="margin-top:4px;"></div>
+          <div class="btn-row" style="margin-top:6px;">
+            <a class="chip-btn active" id="btn-maps-route" href="#" target="_blank" rel="noopener noreferrer">🗺️ Percorso</a>
+            <a class="chip-btn" id="btn-maps-rental" href="#" target="_blank" rel="noopener noreferrer">🔑 Noleggio</a>
+            <a class="chip-btn" id="btn-maps-parking" href="#" target="_blank" rel="noopener noreferrer">🅿️ Parcheggi</a>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <button type="button" class="btn-primary" id="btn-submit-auto-ia">🔑 Noleggi, costi e ZTL (1 token)</button>
+          <div id="status-auto-ia" class="status-box"></div>
+          <div id="auto-ia-result-wrap" style="display:none; flex-direction:column; gap:10px;">
+            <div class="btn-row" style="justify-content:flex-end;">
+              <button type="button" class="ciavia-arm-btn" id="btn-save-auto-ia" data-arm-label="Salva tutto">⭐</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-copy-auto-ia" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-wa-auto-ia" data-arm-label="WhatsApp">💬</button>
+            </div>
+            <div id="result-auto-ia" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE SEPARATA: CALCOLATRICE COSTO AUTO -->
+  <div class="modal-backdrop sub-layer" id="auto-calc-modal" role="dialog" aria-modal="true" aria-labelledby="auto-calc-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="auto-calc-title">⛽ Calcolatrice Auto</h3>
+        <button type="button" class="btn-secondary" data-close-modal="auto-calc-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-km">Distanza (km)</label>
+            <input id="c-km" type="number" min="1" step="10" value="300" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-km" data-delta="-50">−</button>
+              <button type="button" class="step-btn" data-step="c-km" data-delta="50">+</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="150">150</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="500">500</button>
+              <button type="button" class="mini-chip" data-preset="c-km" data-val="1000">1000</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-kml">Consumo (km/l)</label>
+            <input id="c-kml" type="number" min="1" step="0.5" value="16" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-kml" data-delta="-1">−</button>
+              <button type="button" class="step-btn" data-step="c-kml" data-delta="1">+</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="12">12</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="16">16</button>
+              <button type="button" class="mini-chip" data-preset="c-kml" data-val="20">20</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-prezzo">Carburante (€/l)</label>
+            <input id="c-prezzo" type="number" min="0.1" step="0.05" value="1.80" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-prezzo" data-delta="-0.05">−</button>
+              <button type="button" class="step-btn" data-step="c-prezzo" data-delta="0.05">+</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.75">1,75</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.85">1,85</button>
+              <button type="button" class="mini-chip" data-preset="c-prezzo" data-val="1.95">1,95</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-pedaggi">Pedaggi (€)</label>
+            <input id="c-pedaggi" type="number" min="0" step="5" value="0" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="-5">−</button>
+              <button type="button" class="step-btn" data-step="c-pedaggi" data-delta="5">+</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="0">0 €</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="25">25 €</button>
+              <button type="button" class="mini-chip" data-preset="c-pedaggi" data-val="60">60 €</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="c-persone">Persone</label>
+            <input id="c-persone" type="number" min="1" max="9" step="1" value="1" />
+            <div class="quick-stepper">
+              <button type="button" class="step-btn" data-step="c-persone" data-delta="-1">−</button>
+              <button type="button" class="step-btn" data-step="c-persone" data-delta="1">+</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="1">1</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="2">2</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="3">3</button>
+              <button type="button" class="mini-chip" data-preset="c-persone" data-val="4">4</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <strong id="calc-totale">33,75 €</strong>
+            <span>Totale</span>
+          </div>
+          <div>
+            <strong id="calc-testa">33,75 €</strong>
+            <span>A testa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 5: TRAGHETTI & STRETTO -->
+  <div class="modal-backdrop" id="ferry-modal" role="dialog" aria-modal="true" aria-labelledby="ferry-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="ferry-modal-title">⚡ Link & Traghetti</h3>
+        <button type="button" class="btn-secondary" data-close-modal="ferry-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="ferry-input-view" style="display:flex; flex-direction:column; gap:10px;">
+          <form id="form-ferries" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-compagnia">Compagnia</label>
+                <select id="f-compagnia">
+                  <option value="Liberty Lines">Liberty Lines</option>
+                  <option value="BluJet">BluJet (FS)</option>
+                  <option value="Caronte & Tourist">Caronte & Tourist</option>
+                  <option value="Bluferries">Bluferries (FS)</option>
+                  <option value="">Altra compagnia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-giorno">Giorno</label>
+                <select id="f-giorno">
+                  <option value="Oggi / Feriali">Oggi / Feriali</option>
+                  <option value="Weekend / Festivi">Weekend / Festivi</option>
+                  <option value="Tutta la settimana">Settimana</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="f-tratta">Tratta</label>
+                <input id="f-tratta" type="text" value="Reggio Calabria - Messina" placeholder="Es. Villa San Giovanni - Messina" />
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="btn-submit-ferries">🕒 Orari (1 token)</button>
+          </form>
+          <div id="status-ferries" class="status-box"></div>
+
+          <div class="section-divider">
+            <div class="ferry-grid">
+              <div class="ferry-item">
+                <strong>Liberty Lines</strong>
+                <div class="btn-row">
+                  <a class="chip-btn" href="https://www.libertylines.it" target="_blank" rel="noopener noreferrer">🎟️</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Porto+di+Reggio+Calabria+Aliscafi" target="_blank" rel="noopener noreferrer">📍</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>BluJet (FS)</strong>
+                <div class="btn-row">
+                  <a class="chip-btn" href="https://www.blujetlines.it" target="_blank" rel="noopener noreferrer">🎟️</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+BluJet+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>Caronte & Tourist</strong>
+                <div class="btn-row">
+                  <a class="chip-btn" href="https://carontetourist.it" target="_blank" rel="noopener noreferrer">🎟️</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Caronte+Tourist+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍</a>
+                </div>
+              </div>
+              <div class="ferry-item">
+                <strong>Bluferries (FS)</strong>
+                <div class="btn-row">
+                  <a class="chip-btn" href="https://www.bluferries.it" target="_blank" rel="noopener noreferrer">🎟️</a>
+                  <a class="chip-btn" href="https://www.google.com/maps/search/Imbarco+Bluferries+Villa+San+Giovanni" target="_blank" rel="noopener noreferrer">📍</a>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="chip-btn wa" type="button" id="btn-share-stretto">💬 Stretto</button>
+              <a class="chip-btn" href="https://scioperi.mit.gov.it/mit2/public/scioperi" target="_blank" rel="noopener noreferrer">⚠️ Scioperi</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="ferry-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong id="ferry-res-title" style="font-size:14.5px; display:block;">🕒 Orari</strong>
+              <span id="ferry-res-updated" style="font-size:11.5px; color:var(--muted);"></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="ciavia-arm-btn" id="btn-save-ferries" data-arm-label="Salva">⭐</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-clear-ferries" data-arm-label="Pulisci">🧹</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-copy-ferries" data-arm-label="Copia">📋</button>
+              <button type="button" class="ciavia-arm-btn" id="btn-wa-ferries" data-arm-label="WhatsApp">💬</button>
+            </div>
+          </div>
+          <div id="result-ferries" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 6: DIARIO VIAGGI A 2 LIVELLI (CITTÀ -> TRASPORTI / COSA FARE) -->
+  <div class="modal-backdrop" id="diary-modal" role="dialog" aria-modal="true" aria-labelledby="diary-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="diary-modal-title">🎒 Diario Viaggi</h3>
+        <button type="button" class="btn-secondary" data-close-modal="diary-modal">✕</button>
+      </div>
+
+      <!-- LIVELLO 1: CARTELLE CITTÀ -->
+      <div class="modal-body" id="diary-folders-view">
+        <div id="diary-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 2: SOTTOCARTELLE CATEGORIA (TRASPORTI / COSA FARE) -->
+      <div class="modal-body" id="diary-subfolders-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-diary-sub-back">← Città</button>
+          <strong id="diary-city-header" style="font-size:15px;">📁 Città</strong>
+        </div>
+        <div id="diary-subfolders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 3: ELENCO REPORT NELLA SOTTOCARTELLA -->
+      <div class="modal-body" id="diary-list-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-diary-list-back">← Categorie</button>
+          <strong id="diary-folder-name" style="font-size:15px;">📁 Cartella</strong>
+        </div>
+        <div id="diary-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- LIVELLO 4: DETTAGLIO REPORT -->
+      <div class="modal-body" id="diary-detail-view" style="display:none;">
+        <div>
+          <button type="button" class="btn-secondary" id="btn-diary-detail-back">← Indietro</button>
+        </div>
+        <strong id="diary-detail-title" style="font-size:15.5px;"></strong>
+        <div id="diary-detail-meta" style="font-size:12px; color:var(--muted);"></div>
+        <div id="diary-detail-rendered" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <div class="modal-footer" id="diary-detail-footer" style="display:none;">
+        <div class="btn-row">
+          <button type="button" class="ciavia-arm-btn" id="btn-diary-copy" data-arm-label="Copia">📋</button>
+          <button type="button" class="ciavia-arm-btn" id="btn-diary-wa" data-arm-label="WhatsApp">💬</button>
+        </div>
+        <button type="button" class="ciavia-arm-btn" id="btn-diary-delete" data-arm-label="Elimina" style="color:var(--danger-text);">🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 7: DETTAGLIO SINGOLO ELEMENTO -->
+  <div class="modal-backdrop top-layer" id="item-detail-modal" role="dialog" aria-modal="true" aria-labelledby="item-detail-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="item-detail-title">Dettaglio</h3>
+        <button type="button" class="btn-secondary" data-close-modal="item-detail-modal">✕</button>
+      </div>
+      <div class="modal-body" id="item-detail-body"></div>
+      <div class="modal-footer" id="item-detail-footer"></div>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA PULIZIA -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Pulisci risultati</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Vuoi ripulire i risultati mostrati? I report nel <strong>Diario Viaggi</strong> restano intatti.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_KEY = "creabuild_theme_mode";
+    const SAVED_KEY = "ciavia_viaggi_saved_v1";
+    const LAST_FROM_KEY = "ciavia_viaggi_last_from_v1";
+    const ACTIVE_CITY_KEY = "ciavia_viaggi_active_city_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_viaggi_skip_clear_warn_v1";
+
+    const POPULAR_CITIES = [
+      { name: "Reggio Calabria", lat: 38.1113, lon: 15.6473, sea: true },
+      { name: "Messina", lat: 38.1938, lon: 15.5540, sea: true },
+      { name: "Palermo", lat: 38.1157, lon: 13.3615, sea: true },
+      { name: "Catania", lat: 37.5079, lon: 15.0830, sea: true },
+      { name: "Napoli", lat: 40.8518, lon: 14.2681, sea: true },
+      { name: "Roma", lat: 41.9028, lon: 12.4964, sea: false },
+      { name: "Firenze", lat: 43.7696, lon: 11.2558, sea: false },
+      { name: "Bologna", lat: 44.4949, lon: 11.3426, sea: false },
+      { name: "Milano", lat: 45.4642, lon: 9.1900, sea: false },
+      { name: "Torino", lat: 45.0703, lon: 7.6869, sea: false },
+      { name: "Venezia", lat: 45.4408, lon: 12.3155, sea: true },
+      { name: "Bari", lat: 41.1171, lon: 16.8719, sea: true },
+      { name: "Cagliari", lat: 39.2238, lon: 9.1217, sea: true },
+      { name: "Olbia", lat: 40.9236, lon: 9.5034, sea: true },
+      { name: "Genova", lat: 44.4056, lon: 8.9463, sea: true },
+      { name: "Berlino", lat: 52.5200, lon: 13.4050, sea: false },
+      { name: "Monaco di Baviera", lat: 48.1351, lon: 11.5820, sea: false },
+      { name: "Parigi", lat: 48.8566, lon: 2.3522, sea: false },
+      { name: "Londra", lat: 51.5072, lon: -0.1276, sea: false },
+      { name: "Madrid", lat: 40.4168, lon: -3.7038, sea: false },
+      { name: "Barcellona", lat: 41.3874, lon: 2.1686, sea: true },
+      { name: "Vienna", lat: 48.2082, lon: 16.3738, sea: false },
+      { name: "Amsterdam", lat: 52.3676, lon: 4.9041, sea: false },
+      { name: "Praga", lat: 50.0755, lon: 14.4378, sea: false }
+    ];
+
+    const MARITIME_KEYWORDS = [
+      "messina", "reggio", "villa san giovanni", "palermo", "catania", "sicilia", "sardegna",
+      "olbia", "cagliari", "porto torres", "golfo aranci", "napoli", "ischia", "capri", "procida",
+      "salerno", "amalfi", "sorrento", "genova", "livorno", "civitavecchia", "piombino", "elba",
+      "eolie", "lipari", "vulcano", "stromboli", "panarea", "salina", "egadi", "favignana",
+      "lampedusa", "pantelleria", "bari", "brindisi", "ancona", "venezia", "trieste",
+      "grecia", "atene", "corfu", "patrasso", "igoumenitsa", "croazia", "spalato", "dubrovnik",
+      "malta", "corsica", "ajaccio", "bastia", "barcellona", "ibiza", "maiorca", "minorca"
+    ];
+
+    let activeCity = "";
+    let selectedExploreCat = "visitare";
+    const elementRegistry = new Map();
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+
+    function extractFirstUrl(text) {
+      const m = String(text || "").match(/https?:\/\/[^\s)]+/i);
+      return m ? safeUrl(m[0]) : "";
+    }
+
+    function fbSearchUrl(name, city) {
+      return `https://www.facebook.com/search/top/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
+    }
+
+    function igSearchUrl(name, city) {
+      return `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
+    }
+
+    function ytSearchUrl(name, city) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name || ""} ${city || activeCity || ""}`.trim())}`;
+    }
+
+    function findKnownCity(name) {
+      const q = String(name || "").trim().toLowerCase();
+      if (!q) return null;
+      return POPULAR_CITIES.find(c => c.name.toLowerCase() === q || c.name.toLowerCase().includes(q)) || null;
+    }
+
+    function estimateRoadKm(fromName, toName) {
+      const a = findKnownCity(fromName);
+      const b = findKnownCity(toName);
+      if (!a || !b) return null;
+      if (a.name === b.name) return 0;
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(b.lat - a.lat);
+      const dLon = toRad(b.lon - a.lon);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+      const straight = 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+      return Math.round((straight * 1.25) / 5) * 5;
+    }
+
+    function isMaritimeCity(city) {
+      const known = findKnownCity(city);
+      if (known && known.name.toLowerCase() === String(city || "").trim().toLowerCase()) {
+        return Boolean(known.sea);
+      }
+      const c = String(city || "").trim().toLowerCase();
+      return MARITIME_KEYWORDS.some(k => c.includes(k));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    async function copyText(text) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✅ Testo copiato!");
+      } catch { showToast("⚠️ Copia non riuscita"); }
+    }
+
+    function openWhatsApp(text) {
+      if (!text) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(text);
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); });
+    });
+
+    // --- RIVELAZIONE TEMPORANEA DEI BADGE COMPATTISSIMI ---
+    const pillTimers = new WeakMap();
+    document.querySelectorAll("[data-reveal-pill]").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll(".reveal-pill.is-revealed").forEach(el => {
+          if (el !== pill) el.classList.remove("is-revealed");
+        });
+        pill.classList.add("is-revealed");
+        clearTimeout(pillTimers.get(pill));
+        pillTimers.set(pill, setTimeout(() => pill.classList.remove("is-revealed"), 3000));
+      });
+    });
+
+    // --- TEMA & DATA/ORA ---
+    const btnTheme = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const datetimeEl = document.getElementById("live-datetime");
+
+    function applyTheme(mode) {
+      const dark = mode !== "light";
+      document.body.classList.toggle("dark-theme", dark);
+      if (themeIcon) themeIcon.textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    }
+    btnTheme.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+
+    // --- CITTÀ ATTIVA + INTEGRAZIONE AUTOCOMPLETAMENTO GLOBALE ---
+    const hubCard = document.getElementById("city-hub-card");
+    const hubCityInput = document.getElementById("hub-city-input");
+    const inputPartenza = document.getElementById("v-partenza");
+    const autoPartenza = document.getElementById("a-partenza");
+
+    hubCityInput.addEventListener("ciavia:city-picked", (e) => {
+      if (e.detail && e.detail.city) applyActiveCity(e.detail.city);
+    });
+
+    inputPartenza.addEventListener("input", () => {
+      autoPartenza.value = inputPartenza.value;
+      try { localStorage.setItem(LAST_FROM_KEY, inputPartenza.value.trim()); } catch {}
+    });
+
+    autoPartenza.addEventListener("input", () => {
+      inputPartenza.value = autoPartenza.value;
+      try { localStorage.setItem(LAST_FROM_KEY, autoPartenza.value.trim()); } catch {}
+      syncEstimatedDistance();
+    });
+
+    function syncEstimatedDistance() {
+      const from = (autoPartenza.value || inputPartenza.value || "").trim();
+      const est = estimateRoadKm(from, activeCity);
+      const noteEl = document.getElementById("auto-est-note");
+      if (est !== null && est > 0) {
+        document.getElementById("c-km").value = est;
+        noteEl.textContent = `📏 ${from} → ${activeCity}: ~${est} km`;
+      } else {
+        noteEl.textContent = "";
+      }
+      updateAutoMapsLinks();
+      aggiornaCalcoloAuto();
+    }
+
+    function updateAutoMapsLinks() {
+      const from = (autoPartenza.value || "").trim();
+      const dest = activeCity || "";
+      document.getElementById("btn-maps-route").href = from
+        ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(dest)}&travelmode=driving`
+        : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+      document.getElementById("btn-maps-rental").href = `https://www.google.com/maps/search/${encodeURIComponent("noleggio auto " + dest)}`;
+      document.getElementById("btn-maps-parking").href = `https://www.google.com/maps/search/${encodeURIComponent("parcheggio " + dest)}`;
+    }
+
+    function applyActiveCity(city) {
+      activeCity = String(city || "").trim();
+      if (!activeCity) {
+        hubCard.classList.remove("compact-divider");
+        document.getElementById("city-hub-input-box").classList.remove("hidden");
+        document.getElementById("city-hub-active-box").classList.add("hidden");
+        document.getElementById("tools-grid").classList.add("hidden");
+        document.getElementById("ferry-fallback-wrap").classList.add("hidden");
+        return;
+      }
+
+      try { localStorage.setItem(ACTIVE_CITY_KEY, activeCity); } catch {}
+      hubCard.classList.add("compact-divider");
+      document.getElementById("active-city-label").textContent = activeCity;
+      document.getElementById("city-hub-input-box").classList.add("hidden");
+      document.getElementById("city-hub-active-box").classList.remove("hidden");
+      document.getElementById("tools-grid").classList.remove("hidden");
+
+      document.getElementById("v-destinazione").value = activeCity;
+      document.getElementById("t-citta").value = activeCity;
+      document.getElementById("explore-city-name").textContent = activeCity;
+      document.getElementById("manual-city-label").textContent = activeCity;
+      document.getElementById("auto-city-label").textContent = activeCity;
+
+      const maritime = isMaritimeCity(activeCity);
+      document.getElementById("btn-open-ferries").classList.toggle("hidden", !maritime);
+      document.getElementById("ferry-fallback-wrap").classList.toggle("hidden", maritime);
+
+      document.getElementById("manual-direct-links").innerHTML = `
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🗺️ Maps</a>
+        <a class="chip-btn" href="https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(activeCity)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("birrerie locali notturni " + activeCity)}" target="_blank" rel="noopener noreferrer">🍺 Locali</a>
+        <a class="chip-btn" href="https://www.google.com/maps/search/${encodeURIComponent("ristoranti tipici " + activeCity)}" target="_blank" rel="noopener noreferrer">🍝 Cucina</a>
+      `;
+
+      syncEstimatedDistance();
+    }
+
+    document.getElementById("form-set-city").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = hubCityInput.value.trim();
+      if (val) applyActiveCity(val);
+    });
+
+    document.getElementById("btn-change-city").addEventListener("click", () => {
+      hubCityInput.value = "";
+      hubCard.classList.remove("compact-divider");
+      document.getElementById("city-hub-input-box").classList.remove("hidden");
+      document.getElementById("city-hub-active-box").classList.add("hidden");
+      hubCityInput.focus();
+    });
+
+    try {
+      const lastFrom = localStorage.getItem(LAST_FROM_KEY);
+      if (lastFrom) {
+        inputPartenza.value = lastFrom;
+        autoPartenza.value = lastFrom;
+      }
+      const savedCity = localStorage.getItem(ACTIVE_CITY_KEY);
+      if (savedCity) applyActiveCity(savedCity);
+    } catch {}
+
+    // --- API ---
+    async function callViaggiApi(payload) {
+      const Q = window.CreaBuildQuota;
+      const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (Q && typeof Q.getAuthHeaders === "function")
+        ? Q.getAuthHeaders()
+        : { "Content-Type": "application/json" };
+
+      const res = await fetch(`${base}/viaggi`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (Q && data._quota && typeof Q.applyServerQuota === "function") Q.applyServerQuota(data._quota);
+      if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta.");
+      return data;
+    }
+
+    // --- CONFERMA PULIZIA ---
+    let pendingClearCallback = null;
+    function requestClearAction(onConfirm) {
+      if (localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") { onConfirm(); return; }
+      pendingClearCallback = onConfirm;
+      document.getElementById("chk-skip-clear-warn").checked = false;
+      openModal("confirm-clear-modal");
+    }
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      const fn = pendingClearCallback;
+      pendingClearCallback = null;
+      closeModal("confirm-clear-modal");
+      if (typeof fn === "function") fn();
+    });
+
+    // --- DIARIO VIAGGI A 2 LIVELLI (CITTÀ -> TRASPORTI / COSA FARE) ---
+    function getSavedItems() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function getDiarySubFolder(item) {
+      if (item && item.subFolder) return item.subFolder;
+      const k = String(item?.kind || "").toLowerCase();
+      if (["viaggio", "trasporti", "auto_noleggio", "ferries"].includes(k)) return "Trasporti";
+      if (["esplora", "cerca_locale"].includes(k)) return "Cosa fare";
+      const t = String(item?.title || "");
+      if (/^(✈️|🚇|🚗|⛴️|🚌|🚕|🔑|🚆)/.test(t)) return "Trasporti";
+      return "Cosa fare";
+    }
+
+    function syncDiaryBadge() {
+      const n = getSavedItems().length;
+      const pill = document.getElementById("diary-count-pill");
+      const numEl = document.getElementById("diary-count-num");
+      const extEl = document.getElementById("diary-count-ext");
+      if (!pill || !numEl) return;
+      numEl.textContent = String(n);
+      if (extEl) extEl.textContent = n === 1 ? "salvato" : "salvati";
+      pill.classList.toggle("has-items", n > 0);
+    }
+
+    function normalizeDiaryKeyPart(val) {
+      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function findExistingDiaryItem(item, list = getSavedItems()) {
+      const targetFolder = normalizeDiaryKeyPart(item?.cityFolder || activeCity || "Altri / Generali");
+      const targetTitle = normalizeDiaryKeyPart(item?.title);
+      if (!targetTitle) return null;
+
+      return list.find(existing =>
+        normalizeDiaryKeyPart(existing.cityFolder || "Altri / Generali") === targetFolder &&
+        normalizeDiaryKeyPart(existing.title) === targetTitle
+      ) || null;
+    }
+
+    function markButtonAsSaved(btnEl) {
+      if (!btnEl) return;
+      btnEl.classList.add("saved");
+      const firstSpan = btnEl.querySelector("span");
+      if (firstSpan && btnEl.classList.contains("ciavia-arm-btn")) {
+        firstSpan.textContent = "✅";
+      } else {
+        btnEl.textContent = "✅";
+      }
+      btnEl.disabled = true;
+    }
+
+    function saveItemToDiary(item, btnEl) {
+      if (!item) return null;
+      const list = getSavedItems();
+      const folderName = String(item.cityFolder || activeCity || "Altri / Generali").trim();
+      const subFolder = getDiarySubFolder(item);
+      const existing = findExistingDiaryItem(item, list);
+
+      if (existing) {
+        markButtonAsSaved(btnEl);
+        showToast(`ℹ️ Già in "${folderName} › ${subFolder}"`);
+        return existing.id;
+      }
+
+      const record = {
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        cityFolder: folderName,
+        subFolder,
+        savedAt: item.updatedAt || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        ...item
+      };
+      list.unshift(record);
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 60))); } catch {}
+      syncDiaryBadge();
+      markButtonAsSaved(btnEl);
+      showToast(`🎒 Salvato in "${folderName} › ${subFolder}"`);
+      return record.id;
+    }
+
+    function setSaveBtnState(btnId, saved) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.toggle("saved", saved);
+      const firstSpan = btn.querySelector("span");
+      if (firstSpan && btn.classList.contains("ciavia-arm-btn")) {
+        firstSpan.textContent = saved ? "✅" : "⭐";
+      } else {
+        btn.textContent = saved ? "✅" : "⭐";
+      }
+      btn.disabled = saved;
+    }
+
+    function renderFerryTableHtml(orari) {
+      if (!Array.isArray(orari) || !orari.length) return "";
+      const rows = orari.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.partenza || "-")}</strong></td>
+          <td>${escapeHtml(r.arrivo || "-")}</td>
+          <td>${escapeHtml(r.mezzo_tratta || "-")}</td>
+          <td style="color:var(--muted);">${escapeHtml(r.note || "-")}</td>
+        </tr>
+      `).join("");
+      return `<div class="table-wrap"><table><thead><tr><th>Partenza</th><th>Arrivo</th><th>Mezzo / Tratta</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    let openedCityFolder = null;
+    let openedSubFolder = null;
+    let openedDiaryId = null;
+
+    function showDiaryView(view) {
+      document.getElementById("diary-folders-view").style.display = view === "folders" ? "flex" : "none";
+      document.getElementById("diary-subfolders-view").style.display = view === "subfolders" ? "flex" : "none";
+      document.getElementById("diary-list-view").style.display = view === "list" ? "flex" : "none";
+      document.getElementById("diary-detail-view").style.display = view === "detail" ? "flex" : "none";
+      document.getElementById("diary-detail-footer").style.display = view === "detail" ? "flex" : "none";
+      if (view === "folders") { openedCityFolder = null; openedSubFolder = null; openedDiaryId = null; }
+      if (view === "subfolders") { openedSubFolder = null; openedDiaryId = null; }
+      if (view === "list") openedDiaryId = null;
+    }
+
+    function renderDiaryFolders() {
+      const container = document.getElementById("diary-folders-list");
+      const list = getSavedItems();
+      syncDiaryBadge();
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Nessun report salvato.</div>`;
+        return;
+      }
+
+      const map = new Map();
+      for (const it of list) {
+        const f = String(it.cityFolder || "Altri / Generali").trim();
+        if (!map.has(f)) map.set(f, []);
+        map.get(f).push(it);
+      }
+
+      container.innerHTML = [...map.entries()].map(([folder, items]) => `
+        <div class="folder-card" data-open-folder="${escapeHtml(folder)}">
+          <strong style="font-size:15px;">📁 ${escapeHtml(folder)}</strong>
+          <span class="badge sky">${items.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-open-folder]").forEach(el => {
+        el.addEventListener("click", () => {
+          openedCityFolder = el.getAttribute("data-open-folder");
+          renderDiarySubFolders(openedCityFolder);
+          showDiaryView("subfolders");
+        });
+      });
+    }
+
+    function renderDiarySubFolders(cityFolder) {
+      document.getElementById("diary-city-header").textContent = `📁 ${cityFolder}`;
+      const container = document.getElementById("diary-subfolders-list");
+      const cityItems = getSavedItems().filter(it => String(it.cityFolder || "Altri / Generali").trim() === cityFolder);
+
+      if (!cityItems.length) {
+        renderDiaryFolders();
+        showDiaryView("folders");
+        return;
+      }
+
+      const buckets = [
+        { key: "Trasporti", icon: "🚆", items: cityItems.filter(it => getDiarySubFolder(it) === "Trasporti") },
+        { key: "Cosa fare", icon: "🧭", items: cityItems.filter(it => getDiarySubFolder(it) === "Cosa fare") }
+      ].filter(b => b.items.length > 0);
+
+      container.innerHTML = buckets.map(b => `
+        <div class="folder-card" data-open-subfolder="${escapeHtml(b.key)}">
+          <strong style="font-size:15px;">${b.icon} ${escapeHtml(b.key)}</strong>
+          <span class="badge sky">${b.items.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-open-subfolder]").forEach(el => {
+        el.addEventListener("click", () => {
+          openedSubFolder = el.getAttribute("data-open-subfolder");
+          renderDiaryFolderItems(cityFolder, openedSubFolder);
+          showDiaryView("list");
+        });
+      });
+    }
+
+    function renderDiaryFolderItems(cityFolder, subFolder) {
+      document.getElementById("diary-folder-name").textContent = `${subFolder === "Trasporti" ? "🚆" : "🧭"} ${cityFolder} • ${subFolder}`;
+      const container = document.getElementById("diary-list");
+      const list = getSavedItems().filter(it =>
+        String(it.cityFolder || "Altri / Generali").trim() === cityFolder &&
+        getDiarySubFolder(it) === subFolder
+      );
+
+      if (!list.length) {
+        renderDiarySubFolders(cityFolder);
+        showDiaryView("subfolders");
+        return;
+      }
+
+      container.innerHTML = list.map((item) => `
+        <div class="option-card">
+          <div class="option-top">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span class="badge">${escapeHtml(item.savedAt || "")}</span>
+          </div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button class="chip-btn active" type="button" data-open-diary="${escapeHtml(item.id)}">👁️</button>
+            <button class="chip-btn" type="button" data-copy-diary="${escapeHtml(item.id)}">📋</button>
+            <button class="chip-btn wa" type="button" data-wa-diary="${escapeHtml(item.id)}">💬</button>
+            <button class="chip-btn danger" type="button" data-del-diary="${escapeHtml(item.id)}">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-open-diary]").forEach(b => {
+        b.addEventListener("click", () => {
+          const it = getSavedItems().find(x => x.id === b.getAttribute("data-open-diary"));
+          if (!it) return;
+          openedDiaryId = it.id;
+          document.getElementById("diary-detail-title").textContent = it.title || "Report";
+          document.getElementById("diary-detail-meta").textContent = it.savedAt ? `Aggiornato al ${it.savedAt}` : "";
+          const rendered = document.getElementById("diary-detail-rendered");
+
+          if (it.kind === "ferries" && Array.isArray(it.orari) && it.orari.length) {
+            rendered.innerHTML = `${it.summary ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(it.summary)}</p>` : ""}${renderFerryTableHtml(it.orari)}${it.avviso ? `<div class="disclaimer-note">ℹ️ ${escapeHtml(it.avviso)}</div>` : ""}`;
+            showDiaryView("detail");
+            return;
+          }
+
+          const cityForItem = it.cityFolder || cityFolder || activeCity || "";
+          const official = safeUrl(it.officialUrl) || extractFirstUrl(it.shareText);
+          const social = safeUrl(it.socialUrl);
+          const mapsUrl = it.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(`${it.title || ""} ${cityForItem}`.trim())}`;
+
+          rendered.innerHTML = `
+            <div class="option-meta" style="white-space:pre-line; font-size:13.5px; color:var(--text);">${escapeHtml(it.shareText || it.summary || "")}</div>
+            <div class="btn-row">
+              <a class="chip-btn fb" href="${escapeHtml(fbSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">f</a>
+              <a class="chip-btn ig" href="${escapeHtml(igSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">📷</a>
+              <a class="chip-btn yt" href="${escapeHtml(ytSearchUrl(it.title, cityForItem))}" target="_blank" rel="noopener noreferrer">▶️</a>
+              ${social ? `<a class="chip-btn" href="${escapeHtml(social)}" target="_blank" rel="noopener noreferrer">🔗</a>` : ""}
+              ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐</a>` : ""}
+              <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍</a>
+            </div>
+          `;
+          showDiaryView("detail");
+        });
+      });
+
+      container.querySelectorAll("[data-copy-diary]").forEach(b => b.addEventListener("click", () => {
+        const it = getSavedItems().find(x => x.id === b.getAttribute("data-copy-diary"));
+        if (it) copyText(it.shareText);
+      }));
+      container.querySelectorAll("[data-wa-diary]").forEach(b => b.addEventListener("click", () => {
+        const it = getSavedItems().find(x => x.id === b.getAttribute("data-wa-diary"));
+        if (it) openWhatsApp(it.shareText);
+      }));
+      container.querySelectorAll("[data-del-diary]").forEach(b => b.addEventListener("click", () => deleteDiaryItem(b.getAttribute("data-del-diary"))));
+    }
+
+    function deleteDiaryItem(id) {
+      const target = getSavedItems().find(x => x.id === id);
+      if (!target) return;
+      if (!window.confirm(`Eliminare "${target.title || "questo report"}" dal Diario Viaggi?`)) return;
+      const next = getSavedItems().filter(x => x.id !== id);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      syncDiaryBadge();
+      if (openedCityFolder && openedSubFolder) {
+        renderDiaryFolderItems(openedCityFolder, openedSubFolder);
+        showDiaryView("list");
+      } else if (openedCityFolder) {
+        renderDiarySubFolders(openedCityFolder);
+        showDiaryView("subfolders");
+      } else {
+        renderDiaryFolders();
+        showDiaryView("folders");
+      }
+      showToast("🗑️ Report eliminato");
+    }
+
+    document.getElementById("btn-open-diary").addEventListener("click", () => {
+      renderDiaryFolders();
+      showDiaryView("folders");
+      openModal("diary-modal");
+    });
+    document.getElementById("btn-diary-sub-back").addEventListener("click", () => {
+      renderDiaryFolders();
+      showDiaryView("folders");
+    });
+    document.getElementById("btn-diary-list-back").addEventListener("click", () => {
+      if (openedCityFolder) {
+        renderDiarySubFolders(openedCityFolder);
+        showDiaryView("subfolders");
+      } else {
+        renderDiaryFolders();
+        showDiaryView("folders");
+      }
+    });
+    document.getElementById("btn-diary-detail-back").addEventListener("click", () => showDiaryView("list"));
+    document.getElementById("btn-diary-copy").addEventListener("click", () => {
+      const it = getSavedItems().find(x => x.id === openedDiaryId);
+      if (it) copyText(it.shareText);
+    });
+    document.getElementById("btn-diary-wa").addEventListener("click", () => {
+      const it = getSavedItems().find(x => x.id === openedDiaryId);
+      if (it) openWhatsApp(it.shareText);
+    });
+    document.getElementById("btn-diary-delete").addEventListener("click", () => { if (openedDiaryId) deleteDiaryItem(openedDiaryId); });
+
+    // --- FINESTRA DETTAGLIO SINGOLO ELEMENTO + AZIONI RAPIDE SOLO ICONE ---
+    function registerElement(entry) {
+      const id = "el_" + Math.random().toString(36).slice(2, 9);
+      elementRegistry.set(id, entry);
+      return id;
+    }
+
+    function buildSingleActionRowHtml(entryId) {
+      return `
+        <div class="btn-row" style="margin-top:6px;" data-stop-detail>
+          <a class="chip-btn fb" data-act-fb="${escapeHtml(entryId)}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a class="chip-btn ig" data-act-ig="${escapeHtml(entryId)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+          <button type="button" class="chip-btn" data-act-copy="${escapeHtml(entryId)}" aria-label="Copia">📋</button>
+          <button type="button" class="chip-btn save-note" data-act-save="${escapeHtml(entryId)}" aria-label="Salva">⭐</button>
+        </div>
+      `;
+    }
+
+    function wireSingleActionButtons(containerEl) {
+      containerEl.querySelectorAll("[data-stop-detail]").forEach(el => {
+        el.addEventListener("click", e => e.stopPropagation());
+      });
+
+      containerEl.querySelectorAll("[data-act-fb]").forEach(a => {
+        const ent = elementRegistry.get(a.dataset.actFb);
+        if (ent) a.href = fbSearchUrl(ent.title, ent.city);
+      });
+
+      containerEl.querySelectorAll("[data-act-ig]").forEach(a => {
+        const ent = elementRegistry.get(a.dataset.actIg);
+        if (ent) a.href = igSearchUrl(ent.title, ent.city);
+      });
+
+      containerEl.querySelectorAll("[data-act-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ent = elementRegistry.get(btn.dataset.actCopy);
+          if (ent) copyText(ent.shareText);
+        });
+      });
+
+      containerEl.querySelectorAll("[data-act-save]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ent = elementRegistry.get(btn.dataset.actSave);
+          if (!ent) return;
+          saveItemToDiary({
+            kind: "singolo",
+            subFolder: ent.subFolder || "Cosa fare",
+            cityFolder: ent.city || activeCity || "Altri / Generali",
+            title: ent.title,
+            summary: ent.subtitle || ent.description || "",
+            officialUrl: safeUrl(ent.officialUrl),
+            socialUrl: safeUrl(ent.socialUrl),
+            mapsUrl: ent.mapsUrl || "",
+            shareText: ent.shareText
+          }, btn);
+        });
+      });
+
+      containerEl.querySelectorAll("[data-open-detail]").forEach(card => {
+        card.addEventListener("click", () => {
+          const ent = elementRegistry.get(card.dataset.openDetail);
+          if (ent) openItemDetailModal(ent, card);
+        });
+      });
+    }
+
+    function openItemDetailModal(ent, sourceCardEl) {
+      document.getElementById("item-detail-title").textContent = ent.title || "Dettaglio";
+      const official = safeUrl(ent.officialUrl);
+      const social = safeUrl(ent.socialUrl);
+      const mapsUrl = ent.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(`${ent.title || ""} ${ent.city || activeCity || ""}`.trim())}`;
+
+      document.getElementById("item-detail-body").innerHTML = `
+        <div class="detail-visual-box">
+          ${ent.subtitle ? `<div style="font-size:12.5px; font-weight:700; color:var(--primary);">${escapeHtml(ent.subtitle)}</div>` : ""}
+          ${ent.meta ? `<div class="option-meta">${escapeHtml(ent.meta)}</div>` : ""}
+        </div>
+        <div style="font-size:14px; line-height:1.58; white-space:pre-line;">${escapeHtml(ent.fullDescription || ent.description || "")}</div>
+        <div class="btn-row">
+          <a class="chip-btn fb" href="${escapeHtml(fbSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">f</a>
+          <a class="chip-btn ig" href="${escapeHtml(igSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">📷</a>
+          <a class="chip-btn yt" href="${escapeHtml(ytSearchUrl(ent.title, ent.city))}" target="_blank" rel="noopener noreferrer">▶️</a>
+          ${social ? `<a class="chip-btn" href="${escapeHtml(social)}" target="_blank" rel="noopener noreferrer">🔗</a>` : ""}
+          ${official ? `<a class="chip-btn active" href="${escapeHtml(official)}" target="_blank" rel="noopener noreferrer">🌐</a>` : ""}
+          <a class="chip-btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍</a>
+        </div>
+      `;
+
+      document.getElementById("item-detail-footer").innerHTML = `
+        <div class="btn-row">
+          <button type="button" class="chip-btn save-note" id="detail-btn-save">⭐</button>
+          <button type="button" class="chip-btn" id="detail-btn-copy">📋</button>
+        </div>
+        <button type="button" class="chip-btn danger" id="detail-btn-remove">🗑️</button>
+      `;
+
+      document.getElementById("detail-btn-save").addEventListener("click", (e) => {
+        saveItemToDiary({
+          kind: "singolo",
+          subFolder: ent.subFolder || "Cosa fare",
+          cityFolder: ent.city || activeCity || "Altri / Generali",
+          title: ent.title,
+          summary: ent.subtitle || ent.description || "",
+          officialUrl: official,
+          socialUrl: social,
+          mapsUrl,
+          shareText: ent.shareText
+        }, e.currentTarget);
+      });
+
+      document.getElementById("detail-btn-copy").addEventListener("click", () => copyText(ent.shareText));
+
+      document.getElementById("detail-btn-remove").addEventListener("click", () => {
+        if (!window.confirm(`Rimuovere "${ent.title || "questo elemento"}" dai risultati mostrati?`)) return;
+        if (sourceCardEl && sourceCardEl.parentNode) sourceCardEl.remove();
+        closeModal("item-detail-modal");
+        showToast("🗑️ Elemento rimosso");
+      });
+      const detailSaveBtn = document.getElementById("detail-btn-save");
+      if (findExistingDiaryItem({ cityFolder: ent.city || activeCity || "Altri / Generali", title: ent.title })) {
+        markButtonAsSaved(detailSaveBtn);
+      }
+      openModal("item-detail-modal");
+    }
+
+    // --- MODALE 1: PIANIFICA VIAGGIO ---
+    let lastTripSnapshot = null;
+    const statusViaggio = document.getElementById("status-viaggio");
+    const resultViaggio = document.getElementById("result-viaggio");
+    function showTripsView(v) {
+      document.getElementById("trips-input-view").style.display = v === "input" ? "flex" : "none";
+      document.getElementById("trips-result-view").style.display = v === "result" ? "flex" : "none";
+    }
+    document.getElementById("btn-open-trips").addEventListener("click", () => {
+      statusViaggio.className = "status-box";
+      showTripsView(lastTripSnapshot ? "result" : "input");
+      openModal("trips-modal");
+    });
+    document.getElementById("btn-clear-viaggio").addEventListener("click", () => requestClearAction(() => {
+      lastTripSnapshot = null; resultViaggio.innerHTML = ""; showTripsView("input");
+    }));
+    document.getElementById("btn-save-viaggio").addEventListener("click", (e) => saveItemToDiary(lastTripSnapshot, e.currentTarget));
+    document.getElementById("btn-copy-viaggio").addEventListener("click", () => lastTripSnapshot && copyText(lastTripSnapshot.shareText));
+    document.getElementById("btn-wa-viaggio").addEventListener("click", () => lastTripSnapshot && openWhatsApp(lastTripSnapshot.shareText));
+
+    document.getElementById("form-viaggio").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const partenza = inputPartenza.value.trim();
+      const destinazione = document.getElementById("v-destinazione").value.trim();
+      const data = document.getElementById("v-data").value.trim();
+      const mezzo = document.getElementById("v-mezzo").value;
+      if (!partenza || !destinazione) return;
+      try { localStorage.setItem(LAST_FROM_KEY, partenza); autoPartenza.value = partenza; } catch {}
+
+      const btn = document.getElementById("btn-submit-viaggio");
+      btn.disabled = true;
+      statusViaggio.className = "status-box show";
+      statusViaggio.textContent = "⏳ Cerco tratte...";
+
+      try {
+        const res = await callViaggiApi({ mode: "viaggio", partenza, destinazione, data, mezzo });
+        const titolo = res.titolo || `Da ${partenza} a ${destinazione}`;
+        const riepilogo = res.riepilogo || "";
+        const opzioni = Array.isArray(res.opzioni) ? res.opzioni : [];
+        const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
+
+        const shareLines = [
+          `✈️ ${titolo} (Ciav)`,
+          riepilogo ? `\n${riepilogo}` : "",
+          ...opzioni.map(o => `\n• ${o.mezzo} (${o.tempo_medio || "n.d."}) • ${o.fascia_prezzo || "n.d."}\n  ${o.dettagli || ""}${safeUrl(o.sito_ufficiale) ? `\n  Link: ${o.sito_ufficiale}` : ""}`)
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("trips-res-title").textContent = "✈️ " + titolo;
+        resultViaggio.innerHTML = `
+          ${riepilogo ? `<p class="option-meta" style="margin:0;">${escapeHtml(riepilogo)}</p>` : ""}
+          ${opzioni.map(o => {
+            const url = safeUrl(o.sito_ufficiale);
+            const comp = Array.isArray(o.compagnie) ? o.compagnie.join(", ") : (o.compagnie || "");
+            const label = `${o.mezzo || "Opzione"}${comp ? " • " + comp : ""}`;
+            const eid = registerElement({
+              title: label,
+              city: destinazione,
+              subFolder: "Trasporti",
+              subtitle: `${o.tempo_medio || "Tempo n.d."} • ${o.fascia_prezzo || "Prezzo indicativo"}`,
+              description: o.dettagli || "",
+              fullDescription: `${o.dettagli || ""}\n\nTratta: ${partenza} → ${destinazione}\nTempo stimato: ${o.tempo_medio || "n.d."}\nFascia prezzo: ${o.fascia_prezzo || "n.d."}`,
+              officialUrl: url,
+              shareText: `${label} (${destinazione}) — ${o.tempo_medio || ""} • ${o.fascia_prezzo || ""}\n${o.dettagli || ""}`
+            });
+            return `
+              <div class="option-card clickable ${o.consigliata ? "best" : ""}" data-open-detail="${eid}">
+                <div class="option-top">
+                  <strong>${escapeHtml(label)}</strong>
+                  ${o.consigliata ? `<span class="badge sky">⭐</span>` : ""}
+                </div>
+                <div class="option-meta">⏱️ <strong>${escapeHtml(o.tempo_medio || "n.d.")}</strong> • 💶 <strong>${escapeHtml(o.fascia_prezzo || "n.d.")}</strong></div>
+                <div class="option-meta">${escapeHtml(o.dettagli || "")}</div>
+                ${buildSingleActionRowHtml(eid)}
+              </div>
+            `;
+          }).join("")}
+          ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
+        `;
+        wireSingleActionButtons(resultViaggio);
+
+        lastTripSnapshot = {
+          kind: "viaggio",
+          subFolder: "Trasporti",
+          cityFolder: destinazione,
+          title: `✈️ ${titolo}`,
+          summary: riepilogo || `${opzioni.length} opzioni`,
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-viaggio", false);
+        statusViaggio.className = "status-box";
+        showTripsView("result");
+      } catch (err) {
+        statusViaggio.className = "status-box show error";
+        statusViaggio.textContent = err.message || "Errore nella ricerca.";
+      } finally { btn.disabled = false; }
+    });
+
+    // --- MODALE 2: TRASPORTI CITTÀ ---
+    let lastCitySnapshot = null;
+    const statusTrasporti = document.getElementById("status-trasporti");
+    const resultTrasporti = document.getElementById("result-trasporti");
+    function showCityView(v) {
+      document.getElementById("city-input-view").style.display = v === "input" ? "flex" : "none";
+      document.getElementById("city-result-view").style.display = v === "result" ? "flex" : "none";
+    }
+    document.getElementById("btn-open-city").addEventListener("click", () => {
+      statusTrasporti.className = "status-box";
+      showCityView(lastCitySnapshot ? "result" : "input");
+      openModal("city-modal");
+    });
+    document.getElementById("btn-clear-tr").addEventListener("click", () => requestClearAction(() => {
+      lastCitySnapshot = null; resultTrasporti.innerHTML = ""; showCityView("input");
+    }));
+    document.getElementById("btn-save-tr").addEventListener("click", (e) => saveItemToDiary(lastCitySnapshot, e.currentTarget));
+    document.getElementById("btn-copy-tr").addEventListener("click", () => lastCitySnapshot && copyText(lastCitySnapshot.shareText));
+    document.getElementById("btn-wa-tr").addEventListener("click", () => lastCitySnapshot && openWhatsApp(lastCitySnapshot.shareText));
+
+    document.getElementById("form-trasporti").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const citta = document.getElementById("t-citta").value.trim();
+      const focus = document.getElementById("t-focus").value;
+      if (!citta) return;
+
+      const btn = document.getElementById("btn-submit-trasporti");
+      btn.disabled = true;
+      statusTrasporti.className = "status-box show";
+      statusTrasporti.textContent = `⏳ Cerco trasporti per ${citta}...`;
+
+      try {
+        const res = await callViaggiApi({ mode: "trasporti", citta, focus });
+        const cityName = res.citta || citta;
+        const az = res.azienda_locale || {};
+        const aero = res.aeroporto || {};
+        const taxiList = Array.isArray(res.taxi) ? res.taxi : [];
+        const appUtili = Array.isArray(res.app_utili) ? res.app_utili : [];
+        const consigli = Array.isArray(res.consigli_locali) ? res.consigli_locali : [];
+
+        const shareLines = [
+          `🚇 Trasporti ${cityName} (Ciav)`,
+          az.nome ? `\n• Azienda locale: ${az.nome} (${az.mezzi || ""})\n  Biglietti: ${az.biglietti || ""}` : "",
+          aero.nome_aeroporto ? `\n• Aeroporto (${aero.nome_aeroporto}): ${aero.collegamenti || ""}` : "",
+          ...taxiList.map(t => `\n• Taxi: ${t.nome}${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? ` (${t.note})` : ""}`)
+        ].filter(Boolean).join("\n");
+
+        const cardsHtml = [];
+        if (az.nome) {
+          const title = `🚌 ${az.nome}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subFolder: "Trasporti",
+            subtitle: az.mezzi || "Trasporto urbano",
+            description: az.biglietti || "",
+            fullDescription: `${az.mezzi ? "Mezzi: " + az.mezzi + "\n" : ""}${az.biglietti || ""}`,
+            officialUrl: safeUrl(az.sito_ufficiale),
+            shareText: `${title} (${cityName}) — ${az.mezzi || ""}\n${az.biglietti || ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)} ${az.mezzi ? `• ${escapeHtml(az.mezzi)}` : ""}</strong>
+              <div class="option-meta">${escapeHtml(az.biglietti || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
+        if (aero.nome_aeroporto) {
+          const title = `✈️ ${aero.nome_aeroporto}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subFolder: "Trasporti",
+            subtitle: `Collegamenti ${cityName}`,
+            description: aero.collegamenti || "",
+            fullDescription: aero.collegamenti || "",
+            officialUrl: safeUrl(aero.sito_ufficiale),
+            shareText: `${title} (${cityName})\n${aero.collegamenti || ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)}</strong>
+              <div class="option-meta">${escapeHtml(aero.collegamenti || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
+        for (const t of taxiList) {
+          const title = `🚕 ${t.nome || "Radio Taxi"}`;
+          const eid = registerElement({
+            title,
+            city: cityName,
+            subFolder: "Trasporti",
+            subtitle: t.telefono ? `Tel: ${t.telefono}` : "Servizio Taxi",
+            description: t.note || "",
+            fullDescription: `${t.telefono ? "Telefono: " + t.telefono + "\n" : ""}${t.note || ""}`,
+            officialUrl: "",
+            shareText: `${title} (${cityName})${t.telefono ? ` — Tel: ${t.telefono}` : ""}${t.note ? `\n${t.note}` : ""}`
+          });
+          cardsHtml.push(`
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)}</strong>
+              ${t.note ? `<div class="option-meta">${escapeHtml(t.note)}</div>` : ""}
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `);
+        }
+
+        document.getElementById("city-res-title").textContent = "🚇 " + cityName;
+        resultTrasporti.innerHTML = `
+          ${cardsHtml.join("")}
+          ${appUtili.length ? `<div class="option-meta"><strong>📱 App:</strong> ${escapeHtml(appUtili.join(" • "))}</div>` : ""}
+          ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
+        `;
+        wireSingleActionButtons(resultTrasporti);
+
+        lastCitySnapshot = {
+          kind: "trasporti",
+          subFolder: "Trasporti",
+          cityFolder: cityName,
+          title: `🚇 Trasporti ${cityName}`,
+          summary: [az.nome ? `Mezzi: ${az.nome}` : "", aero.nome_aeroporto ? `Aeroporto: ${aero.nome_aeroporto}` : ""].filter(Boolean).join(" • "),
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-tr", false);
+        statusTrasporti.className = "status-box";
+        showCityView("result");
+      } catch (err) {
+        statusTrasporti.className = "status-box show error";
+        statusTrasporti.textContent = err.message || "Errore nella ricerca.";
+      } finally { btn.disabled = false; }
+    });
+
+    // --- MODALE 3: COSA FARE & LOCALI ---
+    let lastExploreSnapshot = null;
+    const statusExplore = document.getElementById("status-explore");
+    const resultExplore = document.getElementById("result-explore");
+    function showExploreView(v) {
+      document.getElementById("explore-input-view").style.display = v === "input" ? "flex" : "none";
+      document.getElementById("explore-result-view").style.display = v === "result" ? "flex" : "none";
+    }
+    document.querySelectorAll("[data-exp-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedExploreCat = btn.dataset.expCat;
+        document.querySelectorAll("[data-exp-cat]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+    document.getElementById("btn-open-explore").addEventListener("click", () => {
+      statusExplore.className = "status-box";
+      showExploreView(lastExploreSnapshot ? "result" : "input");
+      openModal("explore-modal");
+    });
+    document.getElementById("btn-clear-explore").addEventListener("click", () => requestClearAction(() => {
+      lastExploreSnapshot = null; resultExplore.innerHTML = ""; showExploreView("input");
+    }));
+    document.getElementById("btn-save-explore").addEventListener("click", (e) => saveItemToDiary(lastExploreSnapshot, e.currentTarget));
+    document.getElementById("btn-copy-explore").addEventListener("click", () => lastExploreSnapshot && copyText(lastExploreSnapshot.shareText));
+    document.getElementById("btn-wa-explore").addEventListener("click", () => lastExploreSnapshot && openWhatsApp(lastExploreSnapshot.shareText));
+
+    document.getElementById("btn-submit-explore").addEventListener("click", async () => {
+      if (!activeCity) return;
+      const btn = document.getElementById("btn-submit-explore");
+      btn.disabled = true;
+      statusExplore.className = "status-box show";
+      statusExplore.textContent = `⏳ Preparo la guida per ${activeCity}...`;
+
+      try {
+        const res = await callViaggiApi({ mode: "esplora", citta: activeCity, categoria: selectedExploreCat });
+        const titolo = selectedExploreCat === "nightlife_prive"
+          ? (res.titolo || `Nightlife & Privé a ${activeCity}`)
+          : (res.titolo || `Guida ${activeCity}`);
+        const riepilogo = res.riepilogo || "";
+        const elementi = Array.isArray(res.elementi) ? res.elementi : [];
+        const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
+
+        const shareLines = [
+          `🧭 ${titolo} (Ciav)`,
+          riepilogo ? `\n${riepilogo}` : "",
+          ...elementi.map(el => `\n• ${el.nome}${el.zona_tipo ? ` (${el.zona_tipo})` : ""}${el.fascia_prezzo ? ` • ${el.fascia_prezzo}` : ""}\n  ${el.descrizione || ""}`)
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("explore-res-title").textContent = "🧭 " + titolo;
+        resultExplore.innerHTML = `
+          ${riepilogo ? `<p class="option-meta" style="margin:0;">${escapeHtml(riepilogo)}</p>` : ""}
+          ${elementi.map(el => {
+            const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + activeCity))}`;
+            const official = safeUrl(el.sito_ufficiale);
+            const social = safeUrl(el.social_url);
+            const fullDesc = el.dettaglio_esteso || el.descrizione || "";
+            const eid = registerElement({
+              title: el.nome || "",
+              city: activeCity,
+              subFolder: "Cosa fare",
+              subtitle: el.zona_tipo || "",
+              meta: el.fascia_prezzo ? `Fascia: ${el.fascia_prezzo}` : "",
+              description: el.descrizione || "",
+              fullDescription: `${fullDesc}${selectedExploreCat === "nightlife_prive" ? "\n\nNota: 18+; verifica regole d'ingresso sul canale ufficiale." : ""}`,
+              officialUrl: official,
+              socialUrl: social,
+              mapsUrl,
+              shareText: `${el.nome || ""} (${activeCity})${el.zona_tipo ? " — " + el.zona_tipo : ""}\n${fullDesc}${official ? "\nSito: " + official : ""}${social ? "\nSocial: " + social : ""}`
+            });
+            return `
+              <div class="option-card clickable" data-open-detail="${eid}">
+                <div class="option-top">
+                  <strong>${escapeHtml(el.nome || "")}</strong>
+                  ${el.fascia_prezzo ? `<span class="badge">${escapeHtml(el.fascia_prezzo)}</span>` : ""}
+                </div>
+                ${el.zona_tipo ? `<div class="option-meta" style="color:var(--primary); font-weight:700;">${escapeHtml(el.zona_tipo)}</div>` : ""}
+                <div class="option-meta">${escapeHtml(el.descrizione || "")}</div>
+                ${buildSingleActionRowHtml(eid)}
+              </div>
+            `;
+          }).join("")}
+          ${consigli.length ? `<ul class="info-list">${consigli.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>` : ""}
+        `;
+        wireSingleActionButtons(resultExplore);
+
+        lastExploreSnapshot = {
+          kind: "esplora",
+          subFolder: "Cosa fare",
+          cityFolder: activeCity,
+          title: `🧭 ${titolo}`,
+          summary: riepilogo || `${elementi.length} consigli`,
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-explore", false);
+        statusExplore.className = "status-box";
+        showExploreView("result");
+      } catch (err) {
+        statusExplore.className = "status-box show error";
+        statusExplore.textContent = err.message || "Errore nella generazione.";
+      } finally { btn.disabled = false; }
+    });
+
+    // --- FINESTRA SEPARATA: RICERCA MANUALE LOCALE ---
+    const expManualInput = document.getElementById("exp-manual-input");
+    const expManualMsg = document.getElementById("exp-manual-msg");
+    const expManualResults = document.getElementById("exp-manual-results");
+
+    document.getElementById("btn-open-manual-search").addEventListener("click", () => {
+      document.getElementById("manual-city-label").textContent = activeCity || "Città";
+      openModal("manual-search-modal");
+      setTimeout(() => expManualInput.focus(), 60);
+    });
+
+    function sanitizeManualQuery(raw) {
+      return String(raw || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+    }
+
+    async function runManualExploreSearch() {
+      if (!activeCity) return;
+      const cleanQ = sanitizeManualQuery(expManualInput.value);
+      expManualInput.value = cleanQ;
+
+      if (cleanQ.length < 2) {
+        expManualMsg.textContent = "Inserisci almeno 2 caratteri.";
+        expManualResults.innerHTML = "";
+        return;
+      }
+
+      const btn = document.getElementById("btn-exp-manual-search");
+      btn.disabled = true;
+      expManualMsg.textContent = `⏳ Cerco "${cleanQ}"...`;
+      expManualResults.innerHTML = "";
+
+      try {
+        const res = await callViaggiApi({ mode: "cerca_locale", citta: activeCity, query: cleanQ });
+        const elementi = Array.isArray(res.elementi) ? res.elementi : [];
+
+        if (!elementi.length) {
+          expManualMsg.textContent = res.riepilogo || `Nessun risultato per "${cleanQ}".`;
+          expManualResults.innerHTML = `<div class="empty-state">Nessun locale trovato.</div>`;
+          return;
+        }
+
+        expManualMsg.textContent = res.riepilogo || `${elementi.length} risultati`;
+
+        expManualResults.innerHTML = elementi.map(el => {
+          const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + activeCity))}`;
+          const official = safeUrl(el.sito_ufficiale);
+          const social = safeUrl(el.social_url);
+          const fullDesc = el.dettaglio_esteso || el.descrizione || "";
+          const eid = registerElement({
+            title: el.nome || cleanQ,
+            city: activeCity,
+            subFolder: "Cosa fare",
+            subtitle: el.zona_tipo || "",
+            meta: el.fascia_prezzo ? `Fascia: ${el.fascia_prezzo}` : "",
+            description: el.descrizione || "",
+            fullDescription: fullDesc,
+            officialUrl: official,
+            socialUrl: social,
+            mapsUrl,
+            shareText: `${el.nome || cleanQ} (${activeCity})${el.zona_tipo ? " — " + el.zona_tipo : ""}\n${fullDesc}${official ? "\nSito: " + official : ""}${social ? "\nSocial: " + social : ""}`
+          });
+
+          return `
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <div class="option-top">
+                <strong>${escapeHtml(el.nome || cleanQ)}</strong>
+                ${el.fascia_prezzo ? `<span class="badge">${escapeHtml(el.fascia_prezzo)}</span>` : ""}
+              </div>
+              ${el.zona_tipo ? `<div class="option-meta" style="color:var(--primary); font-weight:700;">${escapeHtml(el.zona_tipo)}</div>` : ""}
+              <div class="option-meta">${escapeHtml(el.descrizione || "")}</div>
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `;
+        }).join("");
+
+        wireSingleActionButtons(expManualResults);
+      } catch (err) {
+        expManualMsg.textContent = err.message || "Errore nella ricerca.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btn-exp-manual-search").addEventListener("click", runManualExploreSearch);
+    expManualInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runManualExploreSearch();
+      }
+    });
+
+    // --- MODALE 4: AUTO & NOLEGGIO + CALCOLATRICE ---
+    let lastAutoSnapshot = null;
+    document.getElementById("btn-open-auto").addEventListener("click", () => {
+      syncEstimatedDistance();
+      openModal("auto-modal");
+    });
+    document.getElementById("btn-open-auto-calc").addEventListener("click", () => {
+      aggiornaCalcoloAuto();
+      openModal("auto-calc-modal");
+    });
+
+    function aggiornaCalcoloAuto() {
+      const km = Math.max(0, Number(document.getElementById("c-km").value) || 0);
+      const kml = Math.max(0.5, Number(document.getElementById("c-kml").value) || 15);
+      const prezzo = Math.max(0, Number(document.getElementById("c-prezzo").value) || 0);
+      const pedaggi = Math.max(0, Number(document.getElementById("c-pedaggi").value) || 0);
+      const persone = Math.max(1, Number(document.getElementById("c-persone").value) || 1);
+      const totale = (km / kml) * prezzo + pedaggi;
+      document.getElementById("calc-totale").textContent = `${totale.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("calc-testa").textContent = `${(totale / persone).toFixed(2).replace(".", ",")} €`;
+    }
+
+    document.querySelectorAll("[data-step]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.step);
+        if (!input) return;
+        const delta = Number(btn.dataset.delta) || 0;
+        const minVal = Number(input.min) || 0;
+        input.value = Math.max(minVal, Number((Number(input.value || 0) + delta).toFixed(2)));
+        aggiornaCalcoloAuto();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.preset);
+        if (!input) return;
+        input.value = btn.dataset.val;
+        aggiornaCalcoloAuto();
+      });
+    });
+
+    ["c-km", "c-kml", "c-prezzo", "c-pedaggi", "c-persone"].forEach(id => document.getElementById(id).addEventListener("input", aggiornaCalcoloAuto));
+    aggiornaCalcoloAuto();
+
+    document.getElementById("btn-save-auto-ia").addEventListener("click", (e) => saveItemToDiary(lastAutoSnapshot, e.currentTarget));
+    document.getElementById("btn-copy-auto-ia").addEventListener("click", () => lastAutoSnapshot && copyText(lastAutoSnapshot.shareText));
+    document.getElementById("btn-wa-auto-ia").addEventListener("click", () => lastAutoSnapshot && openWhatsApp(lastAutoSnapshot.shareText));
+
+    document.getElementById("btn-submit-auto-ia").addEventListener("click", async () => {
+      if (!activeCity) return;
+      const btn = document.getElementById("btn-submit-auto-ia");
+      const statusEl = document.getElementById("status-auto-ia");
+      btn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = `⏳ Cerco autonoleggi e ZTL a ${activeCity}...`;
+
+      try {
+        const res = await callViaggiApi({ mode: "auto_noleggio", citta: activeCity, partenza: autoPartenza.value.trim() });
+        const titolo = res.titolo || `Auto & Noleggio ${activeCity}`;
+        const comp = Array.isArray(res.compagnie) ? res.compagnie : [];
+        const cons = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
+
+        const shareLines = [
+          `🚗 ${titolo} (Ciav)`,
+          res.riepilogo ? `\n${res.riepilogo}` : "",
+          res.costo_noleggio_medio ? `\n• Costo medio: ${res.costo_noleggio_medio}` : "",
+          res.ztl_parcheggi ? `\n• ZTL & Parcheggi: ${res.ztl_parcheggi}` : "",
+          ...comp.map(c => `\n• ${c.nome} (${c.dove || ""}) — ${c.note || ""}`)
+        ].filter(Boolean).join("\n");
+
+        const compHtml = comp.map(c => {
+          const title = `🔑 ${c.nome || "Autonoleggio"}`;
+          const eid = registerElement({
+            title,
+            city: activeCity,
+            subFolder: "Trasporti",
+            subtitle: c.dove || "",
+            description: c.note || "",
+            fullDescription: `${c.dove ? "Dove: " + c.dove + "\n" : ""}${c.note || ""}`,
+            officialUrl: safeUrl(c.sito_ufficiale),
+            shareText: `${title} (${activeCity})${c.dove ? " — " + c.dove : ""}\n${c.note || ""}`
+          });
+          return `
+            <div class="option-card clickable" data-open-detail="${eid}">
+              <strong>${escapeHtml(title)} ${c.dove ? `• ${escapeHtml(c.dove)}` : ""}</strong>
+              ${c.note ? `<div class="option-meta">${escapeHtml(c.note)}</div>` : ""}
+              ${buildSingleActionRowHtml(eid)}
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("result-auto-ia").innerHTML = `
+          ${res.riepilogo ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(res.riepilogo)}</p>` : ""}
+          ${res.costo_noleggio_medio ? `<div class="option-card"><strong>💶 Costo medio</strong><div class="option-meta">${escapeHtml(res.costo_noleggio_medio)}</div></div>` : ""}
+          ${res.ztl_parcheggi ? `<div class="option-card"><strong>🚧 ZTL & Parcheggi</strong><div class="option-meta">${escapeHtml(res.ztl_parcheggi)}</div></div>` : ""}
+          ${compHtml}
+          ${cons.length ? `<ul class="info-list">${cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}
+        `;
+        wireSingleActionButtons(document.getElementById("result-auto-ia"));
+
+        lastAutoSnapshot = {
+          kind: "auto_noleggio",
+          subFolder: "Trasporti",
+          cityFolder: activeCity,
+          title: `🚗 ${titolo}`,
+          summary: res.costo_noleggio_medio || res.riepilogo || "",
+          updatedAt: res.aggiornato_il || "",
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-auto-ia", false);
+        statusEl.className = "status-box";
+        document.getElementById("auto-ia-result-wrap").style.display = "flex";
+      } catch (err) {
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nella ricerca.";
+      } finally { btn.disabled = false; }
+    });
+
+    // --- MODALE 5: TRAGHETTI ---
+    let lastFerrySnapshot = null;
+    const selectCompagnia = document.getElementById("f-compagnia");
+    const inputTratta = document.getElementById("f-tratta");
+    const statusFerries = document.getElementById("status-ferries");
+    const resultFerries = document.getElementById("result-ferries");
+
+    selectCompagnia.addEventListener("change", () => {
+      const val = selectCompagnia.value;
+      if (val === "Liberty Lines") inputTratta.value = "Reggio Calabria - Messina";
+      else if (["BluJet", "Caronte & Tourist", "Bluferries"].includes(val)) inputTratta.value = "Villa San Giovanni - Messina";
+    });
+
+    function showFerryView(v) {
+      document.getElementById("ferry-input-view").style.display = v === "input" ? "flex" : "none";
+      document.getElementById("ferry-result-view").style.display = v === "result" ? "flex" : "none";
+    }
+    const openFerryFn = () => {
+      statusFerries.className = "status-box";
+      showFerryView(lastFerrySnapshot ? "result" : "input");
+      openModal("ferry-modal");
+    };
+    document.getElementById("btn-open-ferries").addEventListener("click", openFerryFn);
+    document.getElementById("btn-open-ferries-fallback").addEventListener("click", openFerryFn);
+    document.getElementById("btn-clear-ferries").addEventListener("click", () => requestClearAction(() => {
+      lastFerrySnapshot = null; resultFerries.innerHTML = ""; showFerryView("input");
+    }));
+    document.getElementById("btn-save-ferries").addEventListener("click", (e) => saveItemToDiary(lastFerrySnapshot, e.currentTarget));
+    document.getElementById("btn-copy-ferries").addEventListener("click", () => lastFerrySnapshot && copyText(lastFerrySnapshot.shareText));
+    document.getElementById("btn-wa-ferries").addEventListener("click", () => lastFerrySnapshot && openWhatsApp(lastFerrySnapshot.shareText));
+
+    document.getElementById("form-ferries").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const compagnia = selectCompagnia.value.trim();
+      const tratta = inputTratta.value.trim();
+      const giorno = document.getElementById("f-giorno").value;
+      if (!compagnia && !tratta) return;
+
+      const btn = document.getElementById("btn-submit-ferries");
+      btn.disabled = true;
+      statusFerries.className = "status-box show";
+      statusFerries.textContent = `⏳ Recupero orari...`;
+
+      try {
+        const res = await callViaggiApi({ mode: "ferries", compagnia, tratta, giorno });
+        const titolo = res.titolo || `Orari ${compagnia || "Traghetti"}${tratta ? " — " + tratta : ""}`;
+        const aggiornato = res.aggiornato_il || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        const orari = Array.isArray(res.orari) ? res.orari : [];
+        const avviso = res.avviso || "Verifica sempre eventuali variazioni sul sito ufficiale.";
+
+        const shareLines = [
+          `⛴️ ${titolo}`, `Aggiornato al: ${aggiornato}`, res.riepilogo ? `\n${res.riepilogo}` : "",
+          ...orari.map(r => `• ${r.partenza || "-"} → ${r.arrivo || "-"} | ${r.mezzo_tratta || ""}${r.note ? ` (${r.note})` : ""}`),
+          `\nℹ️ ${avviso}\n_Creato con Ciav_`
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("ferry-res-title").textContent = "⛴️ " + titolo;
+        document.getElementById("ferry-res-updated").textContent = `Aggiornato al ${aggiornato}`;
+        resultFerries.innerHTML = `${res.riepilogo ? `<p class="option-meta" style="margin:0; color:var(--text);">${escapeHtml(res.riepilogo)}</p>` : ""}${renderFerryTableHtml(orari)}<div class="disclaimer-note">ℹ️ ${escapeHtml(avviso)}</div>`;
+
+        lastFerrySnapshot = {
+          kind: "ferries",
+          subFolder: "Trasporti",
+          cityFolder: activeCity || "Traghetti & Stretto",
+          title: `⛴️ ${titolo}`,
+          summary: res.riepilogo || `${orari.length} corse`,
+          orari,
+          avviso,
+          updatedAt: aggiornato,
+          shareText: shareLines
+        };
+        setSaveBtnState("btn-save-ferries", false);
+        statusFerries.className = "status-box";
+        showFerryView("result");
+      } catch (err) {
+        statusFerries.className = "status-box show error";
+        statusFerries.textContent = err.message || "Errore nella ricerca.";
+      } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("btn-share-stretto").addEventListener("click", () => {
+      openWhatsApp("⛴️ Link ufficiali Traghetti Stretto (Reggio ↔ Messina):\n• Liberty Lines: https://www.libertylines.it\n• BluJet: https://www.blujetlines.it\n• Caronte & Tourist: https://carontetourist.it\n• Bluferries: https://www.bluferries.it");
+    });
+
+    syncDiaryBadge();
+    window.addEventListener("ciavia:cloud-synced", syncDiaryBadge);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CiavIA — Centro di Controllo Admin</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --hover: #eef2ff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --subtle: #0f172a;
+      --hover: #1e293b;
+      --border: #243046;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(180, 83, 9, 0.22);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(185, 28, 28, 0.24);
+      --err-text: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* LOGIN */
+    .login-box {
+      max-width: 440px;
+      margin: 56px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .login-box h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .login-box p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    /* TESTATA */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .logo-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-info { display: flex; flex-direction: column; gap: 3px; }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title-row h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .dev-meta strong { color: var(--text); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--mono);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill.err { background: var(--err-bg); color: var(--err-text); }
+
+    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button, .btn-link, input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    button:hover:not(:disabled), .btn-link:hover { border-color: var(--primary); background: var(--hover); }
+    button.primary, .btn-link.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover:not(:disabled), .btn-link.primary:hover { background: var(--primary-hover); }
+    button.warn-btn { background: var(--warn-bg); border-color: transparent; color: var(--warn-text); }
+    button.danger { background: var(--err-bg); border-color: transparent; color: var(--err-text); }
+    button.active-mode { outline: 2px solid var(--primary); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    input, select, textarea {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      width: 100%;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    /* PRESET STILI PREDEFINITI */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .preset-style-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .preset-style-btn .p-title {
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .preset-style-btn .p-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .preset-style-btn.active-preset {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      outline: 2px solid var(--primary);
+    }
+
+    /* KPI GRIGLIA 3x3 COMPATTA (SEMPRE 3 COLONNE) */
+    .kpi-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      user-select: none;
+      min-width: 0;
+    }
+    .kpi .label {
+      font-size: 10px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi .val {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi .sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 520px) {
+      .kpi { padding: 8px 9px; }
+      .kpi .label { font-size: 9px; }
+      .kpi .val { font-size: 15px; }
+      .kpi .sub { font-size: 9.5px; }
+    }
+    /* CARTELLE RICHIUDIBILI */
+    .folder-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+    .folder-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      background: var(--card);
+      user-select: none;
+    }
+    .folder-summary::-webkit-details-marker { display: none; }
+    .folder-summary:hover { background: var(--hover); }
+    .folder-body {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* BARRA TAB */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { background: var(--subtle); color: var(--text); border-color: var(--border); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .tab-badge.err { background: var(--err-bg); color: var(--err-text); }
+    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    /* PANNELLI TAB */
+    .tab-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active { display: flex; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .section-title {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* MODULI VISIBILITÀ */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .mod-card {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mod-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mod-card-title { font-weight: 800; font-size: 14.5px; }
+    .mod-card-sub { font-size: 12px; color: var(--muted); }
+
+    /* ANTEPRIMA BANNER */
+    .banner-preview {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border: 1px solid var(--border);
+    }
+    .banner-preview.info { background: var(--primary-soft); color: var(--primary); }
+    .banner-preview.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .banner-preview.ok { background: var(--ok-bg); color: var(--ok-text); }
+    /* ANTEPRIMA UI FISSA DURANTE LO SCROLL */
+    #uiLivePreview {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+    }
+    @media (max-width: 640px) {
+      #uiLivePreview {
+        top: 6px;
+        padding: 12px !important;
+        gap: 10px !important;
+      }
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ticket-list { display: flex; flex-direction: column; gap: 10px; }
+    .ticket {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-msg {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-item input { width: auto; }
+    /* GRIGLIA AZIONI 3x3 + ELENCO SCROLLABILE UTENTI */
+    .user-actions-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .act-3x3-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .act-3x3-btn.is-selected {
+      outline: 2px solid var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .user-picker-drawer {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .user-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .user-scroll-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .user-pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .user-pick-row:hover {
+      border-color: var(--primary);
+      background: var(--hover);
+    }
+    .user-pick-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .user-pick-left input {
+      width: auto;
+      flex-shrink: 0;
+    }
+    .user-pick-meta {
+      min-width: 0;
+    }
+    .user-pick-name {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-pick-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-pick-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .user-sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sort-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sort-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .full-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .full-table-wrap th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .full-table-wrap th.sortable:hover {
+      color: var(--primary);
+    }
+    /* MODALI OPERATIVE (Messaggio utente, Risposta Brevo, Doppia conferma) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1050;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    .meta-txt { font-size: 12px; color: var(--muted); }
+    .msg-err { color: var(--err-text); font-size: 13px; font-weight: 700; }
+    .msg-ok { color: var(--ok-text); font-size: 13px; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginScreen" class="login-box">
+    <div class="pill">CiavIA • Control Center</div>
+    <h2>Accesso Area Sviluppatore</h2>
+    <p>Inserisci la chiave di accesso e il codice 2FA. La sessione resta attiva nel browser corrente ed è condivisa con la Diagnostica.</p>
+    <label class="field">
+      URL Backend Render
+      <input id="apiUrlInput" type="url" value="https://crea-build-server.onrender.com" />
+    </label>
+    <label class="field">
+      Chiave Admin / Collaboratore
+      <input id="adminKeyInput" type="password" placeholder="Incolla qui la chiave segreta" autocomplete="off" />
+    </label>
+    <label class="field">
+      Codice Google Authenticator (6 cifre)
+      <input id="totpCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="Es. 123456" autocomplete="one-time-code" />
+    </label>
+    <div id="loginError" class="msg-err"></div>
+    <button id="loginBtn" class="primary" type="button">Entra nel Centro di Controllo</button>
+  </div>
+
+  <!-- DASHBOARD OPERATIVA -->
+  <div id="appScreen" class="wrap hidden">
+    <!-- TESTATA -->
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-slot" title="CiavIA">CV</div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <h1>CiavIA Control Center</h1>
+            <span id="roleBadge" class="pill ok">ADMIN</span>
+            <span id="dbBadge" class="pill">DB: ...</span>
+            <span id="emergencyBadge" class="pill ok">STATO: OPERATIVO</span>
+          </div>
+          <div class="dev-meta">
+            <span>Dev: <strong id="devNameLabel">CIAVA</strong> (<span id="devRoleLabel">Sviluppatore</span>)</span>
+            <span>•</span>
+            <span id="liveClock">--/--/---- --:--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <button id="refreshBtn" type="button" title="Aggiorna dati">🔄 Aggiorna</button>
+        <button id="themeBtn" type="button" title="Cambia tema">🌙 Tema</button>
+        <a href="admin-diagnostica.html" id="btn-apri-diagnostica" class="btn-link primary hidden">📊 Diagnostica & Cache</a>
+        <button id="lockBtn" class="danger" type="button" title="Blocca sessione">🔒 Blocca</button>
+      </div>
+    </header>
+
+    <div id="globalBanner" class="hidden"></div>
+
+    <!-- GRIGLIA TELEMETRIE 3x3 COMPATTA -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- NAVIGAZIONE A TAB -->
+    <nav class="tabs-bar" id="tabsBar">
+      <button type="button" class="tab-btn active" data-tab="tabModuli">🧩 Moduli & Visibilità</button>
+      <button type="button" class="tab-btn" data-tab="tabBanner">📢 Banner App</button>
+      <button type="button" class="tab-btn" data-tab="tabUi">🎨 Aspetto & UI</button>
+      <button type="button" class="tab-btn" data-tab="tabUtenti">👥 Utenti & Ruoli</button>
+      <button type="button" class="tab-btn" data-tab="tabSupporter">⭐ Supporter <span id="tabBadgeSupporter" class="tab-badge hidden">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tabSegnalazioni">📩 Segnalazioni <span id="tabBadgeSegnalazioni" class="tab-badge hidden">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tabTester">🧪 Report Tester <span id="tabBadgeTester" class="tab-badge hidden">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tabModelli">🤖 Modelli IA</button>
+      <button type="button" class="tab-btn" data-tab="tabControtesi">⚖️ Controtesi</button>
+      <button type="button" class="tab-btn" data-tab="tabEmergenze">🚨 Emergenze <span id="tabBadgeEmergenze" class="tab-badge err hidden">!</span></button>
+    </nav>
+
+    <!-- TAB 1: MODULI & VISIBILITÀ -->
+    <section id="tabModuli" class="tab-panel active">
+      <div class="panel-head">
+        <div>
+          <h2>🧩 Controllo Visibilità Macro-Moduli e Pagine Singole</h2>
+          <div class="meta-txt">Le pagine interne ereditano la macroarea finché non le imposti singolarmente (<strong>Attivo</strong>, <strong>Anteprima</strong> o <strong>Nascosto</strong>).</div>
+        </div>
+        <div id="modulesSaveMsg" class="meta-txt"></div>
+      </div>
+      <div id="modulesGrid" class="modules-grid"></div>
+
+      <!-- BLOCCO RICHIUDIBILE 1: PAGINE DI OGNI GIORNO -->
+      <details class="folder-box" id="folderSubOgniGiorno" open>
+        <summary class="folder-summary">
+          <span>🧭 Pagine in "Ogni Giorno" (Eventi, Sport, Dieta, Ricambi — gestibili singolarmente)</span>
+          <span class="pill">4 PAGINE</span>
+        </summary>
+        <div id="subOgniGiornoGrid" class="folder-body"></div>
+      </details>
+
+      <!-- BLOCCO RICHIUDIBILE 2: PAGINE DI TESTI & ALTRE SEZIONI -->
+      <details class="folder-box" id="folderSubFuture" open>
+        <summary class="folder-summary">
+          <span>✍️ Pagine in "Testi" & Altre Sezioni (gestibili singolarmente)</span>
+          <span class="pill warn">SINGOLE</span>
+        </summary>
+        <div id="subFutureGrid" class="folder-body"></div>
+      </details>
+    </section>
+
+    <!-- TAB 2: BANNER GLOBALE -->
+    <section id="tabBanner" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>📢 Banner Globale In-App</h2>
+          <div class="meta-txt">Mostrato in cima alle pagine gestite da <code>quota.js</code>. Indipendente dai messaggi personali per singolo utente.</div>
+        </div>
+        <span id="bannerStatusPill" class="pill">SPENTO</span>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;">
+        <input id="gbActive" type="checkbox" style="width:auto;" />
+        <span>Banner attivo e visibile nell'app</span>
+      </label>
+
+      <label class="field">
+        Testo del banner
+        <textarea id="gbText" placeholder="Es. Nuova funzione Viaggi disponibile! Segnalaci eventuali problemi dal menu Assistenza."></textarea>
+      </label>
+
+      <div class="form-grid">
+        <label class="field">
+          Link opzionale (es. viaggi.html)
+          <input id="gbLink" type="text" placeholder="viaggi.html" />
+        </label>
+        <label class="field">
+          Testo bottone link
+          <input id="gbLinkLabel" type="text" placeholder="Scopri ora" />
+        </label>
+        <label class="field">
+          Stile visivo
+          <select id="gbType">
+            <option value="info">ℹ️ Info (Blu)</option>
+            <option value="ok">✅ Novità / OK (Verde)</option>
+            <option value="warn">⚠️ Avviso (Giallo)</option>
+          </select>
+        </label>
+        <label class="field">
+          Destinatari
+          <select id="gbTarget">
+            <option value="tutti">Tutti (Ospiti + Registrati)</option>
+            <option value="registrati">Solo Registrati</option>
+            <option value="ospiti">Solo Ospiti</option>
+          </select>
+        </label>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="gbAck" type="checkbox" style="width:auto;" />
+        <span>Richiedi conferma di <strong>presa visione</strong> per chiudere il banner</span>
+      </label>
+
+      <div class="section-title">Anteprima dal vivo</div>
+      <div id="gbPreview" class="banner-preview info">Inserisci un testo per vedere l'anteprima del banner.</div>
+
+      <div class="row-actions" style="justify-content:space-between;">
+        <div id="gbSaveMsg" class="meta-txt"></div>
+        <div class="row-actions">
+          <button id="gbDisableBtn" class="danger" type="button">Spegni Banner</button>
+          <button id="gbSaveBtn" class="primary" type="button">Salva Banner Globale</button>
+        </div>
+      </div>
+    </section>
+    <!-- TAB: ASPETTO & UI -->
+    <section id="tabUi" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎨 Aspetto Suite, Icona Arco C & Barra Superiore</h2>
+          <div class="meta-txt">Prova in anteprima gli stili predefiniti o regola i dettagli, poi decidi se salvare e lanciare sull'app.</div>
+        </div>
+        <div id="uiSaveMsg" class="meta-txt"></div>
+      </div>
+
+      <div class="section-title">Stili predefiniti (click per provarli in anteprima prima di lanciare)</div>
+      <div class="presets-grid" id="uiPresetsGrid">
+        <button type="button" class="preset-style-btn" data-ui-preset="notte_blu">
+          <span class="p-title">🌌 Notte Blu</span>
+          <span class="p-sub">Scuro • Accenti blu & ciano</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="emerald_glass">
+          <span class="p-title">🌿 Emerald Glass</span>
+          <span class="p-sub">Scuro • Verde smeraldo & vetro</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="amber_night">
+          <span class="p-title">🔥 Amber Night</span>
+          <span class="p-sub">Scuro • Caldo ambra & oro</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="cyber_violet">
+          <span class="p-title">💜 Cyber Violet</span>
+          <span class="p-sub">Scuro • Viola & magenta</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="nordic_light">
+          <span class="p-title">☀️ Nordic Light</span>
+          <span class="p-sub">Chiaro • Pulito & luminoso</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="minimal_mono">
+          <span class="p-title">⌨️ Minimal Mono</span>
+          <span class="p-sub">Scuro • Font tecnico essenziale</span>
+        </button>
+        <button type="button" class="preset-style-btn" data-ui-preset="loop_colori">
+          <span class="p-title">🌈 Loop Colori</span>
+          <span class="p-sub">Dinamico • Cambia colori in loop</span>
+        </button>
+      </div>
+
+      <!-- ANTEPRIMA DAL VIVO -->
+      <div class="section-title">Anteprima dal vivo</div>
+      <div id="uiLivePreview" style="position:sticky;top:10px;z-index:40;padding:14px;border-radius:20px;border:1px solid #334155;background:linear-gradient(160deg,#0f172a,#090e1a);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 28px rgba(2,6,23,0.45);">
+        <div id="uiPrevBanner" style="padding:12px 14px;border-radius:16px;border:1px solid #3b82f6;background:linear-gradient(135deg,#1e3a8a,#0f172a);display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="uiPrevLogoWrap"></div>
+            <div>
+              <div id="uiPrevBrand" style="font-size:19px;font-weight:800;color:#f1f5f9;">Ciav</div>
+              <div style="font-size:11.5px;color:#94a3b8;">Testata & barra superiore</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span id="uiPrevBtnMenu" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;background:rgba(15,23,42,0.75);color:#f1f5f9;font-weight:700;border:1px solid #3b82f6;">☰ Menu</span>
+            <span id="uiPrevBtnHome" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;background:rgba(59,130,246,0.22);color:#fff;font-weight:700;border:1px solid #3b82f6;">🏠 Home</span>
+            <span id="uiPrevBtnProf" style="display:inline-flex;align-items:center;gap:6px;padding:0 12px;background:rgba(15,23,42,0.75);color:#f1f5f9;font-weight:700;border:1px solid #3b82f6;">👤 Profilo</span>
+          </div>
+        </div>
+        <div id="uiPrevCard" style="padding:12px 14px;border-radius:20px;border:1px solid #334155;background:rgba(30,41,59,0.92);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div id="uiPrevCardTitle" style="font-size:14px;font-weight:800;color:#f1f5f9;">✈️ Viaggi & Trasporti</div>
+            <div style="font-size:11.5px;color:#94a3b8;">Anteprima card, font, trasparenza e sfocatura</div>
+          </div>
+          <span id="uiPrevAccentPill" style="padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#3b82f6;color:#fff;">Attivo</span>
+        </div>
+      </div>
+
+      <div class="section-title">1. Brand & Tema predefinito</div>
+      <div class="form-grid">
+        <label class="field">Nome brand <input id="uiBrandName" type="text" maxlength="24" /></label>
+        <label class="field">Tema predefinito
+          <select id="uiDefaultTheme">
+            <option value="dark">🌙 Dark Mode (Consigliato)</option>
+            <option value="light">☀️ Light Mode</option>
+          </select>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;padding-top:18px;">
+          <input id="uiHideIa" type="checkbox" style="width:auto;" />
+          <span>Nascondi scritta "IA"</span>
+        </label>
+      </div>
+
+      <div class="section-title">2. Icona Arco C + Punto Centrale</div>
+      <div class="form-grid">
+        <label class="field">Colore Arco (inizio) <input id="uiLogoStart" type="color" /></label>
+        <label class="field">Colore Arco (fine) <input id="uiLogoEnd" type="color" /></label>
+        <label class="field">Colore Punto centrale <input id="uiLogoDot" type="color" /></label>
+        <label class="field">Dimensione (30-68 px) <input id="uiLogoSize" type="number" min="30" max="68" /></label>
+        <label class="field">Effetto Glow (0-30 px) <input id="uiLogoGlow" type="number" min="0" max="30" /></label>
+      </div>
+
+      <div class="section-title">3. Barra Superiore (Menu / Home / Profilo)</div>
+      <div class="form-grid">
+        <label class="field">Icona Menu <input id="uiIconMenu" type="text" maxlength="8" /></label>
+        <label class="field">Icona Home <input id="uiIconHome" type="text" maxlength="8" /></label>
+        <label class="field">Icona Profilo <input id="uiIconProfile" type="text" maxlength="8" /></label>
+        <label class="field">Altezza tasti (36-56 px) <input id="uiNavHeight" type="number" min="36" max="56" /></label>
+        <label class="field">Rotondità (8-999 px) <input id="uiNavRadius" type="number" min="8" max="999" /></label>
+        <label class="field">Testo (12-16 px) <input id="uiNavFont" type="number" min="12" max="16" step="0.5" /></label>
+        <label class="field">Colore accento <input id="uiNavAccent" type="color" /></label>
+        <label class="field">Glow tasti (0-28 px) <input id="uiNavGlow" type="number" min="0" max="28" /></label>
+      </div>
+
+      <div class="section-title">4. Banner Orizzontale di Testata</div>
+      <div class="form-grid">
+        <label class="field">Sfondo inizio <input id="uiBanStart" type="color" /></label>
+        <label class="field">Sfondo fine <input id="uiBanEnd" type="color" /></label>
+        <label class="field">Colore bordo <input id="uiBanBorder" type="color" /></label>
+        <label class="field">Rotondità (10-32 px) <input id="uiBanRadius" type="number" min="10" max="32" /></label>
+        <label class="field">Glow banner (0-30 px) <input id="uiBanGlow" type="number" min="0" max="30" /></label>
+      </div>
+      <div class="section-title">5. Sfondo, Card, Bordi, Testo & Sfocatura</div>
+      <div class="form-grid">
+        <label class="field">Stile Testo (Font)
+          <select id="uiFontFamily">
+            <option value="system">Sistema (Predefinito)</option>
+            <option value="sans">Pulito / Moderno</option>
+            <option value="rounded">Arrotondato</option>
+            <option value="mono">Tecnico / Mono</option>
+          </select>
+        </label>
+        <label class="field">Colore Accento Globale <input id="uiAccentColor" type="color" /></label>
+        <label class="field">Sfondo pagina (inizio) <input id="uiBgStart" type="color" /></label>
+        <label class="field">Sfondo pagina (fine) <input id="uiBgEnd" type="color" /></label>
+        <label class="field">Sfondo Card <input id="uiCardBg" type="color" /></label>
+        <label class="field">Opacità Card (60-100%) <input id="uiCardOpacity" type="number" min="60" max="100" /></label>
+        <label class="field">Sfocatura Vetro (0-20 px) <input id="uiCardBlur" type="number" min="0" max="20" /></label>
+        <label class="field">Colore Bordo Card <input id="uiCardBorder" type="color" /></label>
+        <label class="field">Rotondità Card (10-28 px) <input id="uiCardRadius" type="number" min="10" max="28" /></label>
+        <label class="field">Glow Card (0-24 px) <input id="uiCardGlow" type="number" min="0" max="24" /></label>
+      </div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="uiResetBtn" type="button">🔄 Ripristina Default</button>
+        <button id="uiSaveBtn" class="primary" type="button">💾 Salva Aspetto & UI</button>
+      </div>
+    </section>
+    <!-- TAB 3: UTENTI & RUOLI -->
+    <section id="tabUtenti" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>👥 Gestione Utenti, Ruoli & Anteprime</h2>
+          <div class="meta-txt">Scegli un'azione nella griglia 3×3: tocca le colonne per ordinare e seleziona uno o più utenti.</div>
+        </div>
+      </div>
+
+      <div class="user-actions-3x3" id="userActionsGrid">
+        <button type="button" class="act-3x3-btn" data-act-key="tester">🧪 Tester</button>
+        <button type="button" class="act-3x3-btn" data-act-key="to_supporter">⭐ Sostenitore</button>
+        <button type="button" class="act-3x3-btn" data-act-key="to_registered">👤 Registrato</button>
+        <button type="button" class="act-3x3-btn primary" data-act-key="gift_supporter">🎁 Regala Supporter</button>
+        <button type="button" class="act-3x3-btn warn-btn" data-act-key="toggle_dev">⚡ Dev 300 tok</button>
+        <button type="button" class="act-3x3-btn" data-act-key="message">💬 Messaggio</button>
+        <button type="button" class="act-3x3-btn" data-act-key="preview">👁️ Anteprime</button>
+        <button type="button" class="act-3x3-btn danger" data-act-key="toggle_ban">🚫 Ban / Sblocca</button>
+        <button type="button" class="act-3x3-btn" data-act-key="full_table">📊 Scheda Utenti</button>
+      </div>
+
+      <div id="userPickerDrawer" class="user-picker-drawer hidden">
+        <div class="user-picker-head">
+          <div>
+            <strong id="pickerActionTitle">Seleziona utenti</strong>
+            <div id="pickerActionSub" class="meta-txt"></div>
+          </div>
+          <button type="button" id="pickerCloseBtn">✕ Chiudi</button>
+        </div>
+
+        <div class="row-actions">
+          <input id="userSearch" type="search" placeholder="Filtra per nickname, email, regione o ruolo..." style="flex:1;min-width:170px;" />
+          <button type="button" id="pickerSelectAllBtn">☑ Tutti</button>
+          <button type="button" id="pickerClearSelBtn">☐ Nessuno</button>
+        </div>
+
+        <div class="user-sort-bar" id="pickerSortBar">
+          <span class="meta-txt">Ordina:</span>
+          <button type="button" class="sort-chip" data-sort-col="nickname">Nome</button>
+          <button type="button" class="sort-chip" data-sort-col="email">Email</button>
+          <button type="button" class="sort-chip active" data-sort-col="ultimo_accesso">Ultimo accesso ↓</button>
+        </div>
+
+        <div id="userScrollList" class="user-scroll-list"></div>
+        <div id="userFullTableWrap" class="full-table-wrap hidden"></div>
+
+        <div id="pickerFooterBar" class="row-actions" style="justify-content:space-between;padding-top:8px;border-top:1px solid var(--border);">
+          <span id="pickerSelectedCount" class="meta-txt" style="font-weight:700;">0 utenti selezionati</span>
+          <div id="pickerActionBtns" class="row-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUPPORTER -->
+    <section id="tabSupporter" class="tab-panel">
+      <div class="panel-head">
+        <h2>⭐ Richieste Supporter (PayPal)</h2>
+      </div>
+      <div id="supporterReqList" class="ticket-list"></div>
+    </section>
+
+    <!-- TAB 5: SEGNALAZIONI -->
+    <section id="tabSegnalazioni" class="tab-panel">
+      <div class="panel-head">
+        <h2>📩 Segnalazioni Utenti</h2>
+      </div>
+      <div class="section-title">📥 Ricevute (da gestire)</div>
+      <div id="ticketsOpenList" class="ticket-list"></div>
+      <div class="section-title">✅ Gestite / Chiuse</div>
+      <div id="ticketsClosedList" class="ticket-list"></div>
+    </section>
+
+    <!-- TAB 6: REPORT TESTER -->
+    <section id="tabTester" class="tab-panel">
+      <div class="panel-head">
+        <h2>🧪 Report Beta Tester</h2>
+      </div>
+
+      <details class="folder-box" open>
+        <summary class="folder-summary">
+          <span>📥 Cartella: Ricevuti (da gestire)</span>
+          <span id="testerOpenCount" class="pill warn">0</span>
+        </summary>
+        <div id="testerOpenList" class="folder-body"></div>
+      </details>
+
+      <details class="folder-box">
+        <summary class="folder-summary">
+          <span>✅ Cartella: Gestiti / Archiviati</span>
+          <span id="testerClosedCount" class="pill ok">0</span>
+        </summary>
+        <div id="testerClosedList" class="folder-body"></div>
+      </details>
+    </section>
+
+    <!-- TAB 7: MODELLI IA -->
+    <section id="tabModelli" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🤖 Gestione Profili Modelli IA per Scheda</h2>
+          <div class="meta-txt">Effetto immediato sul server e salvataggio su Supabase. Il fallback automatico resta sempre attivo.</div>
+        </div>
+      </div>
+      <div id="modelsConfigContainer" class="table-wrap"></div>
+    </section>
+    <!-- TAB DEDICATA: CONTROTESI -->
+    <section id="tabControtesi" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>⚖️ Controtesi — Modelli & Monitoraggio</h2>
+          <div class="meta-txt">Scegli i profili modello per Sfida/Libera, Pro e Analisi Documenti e verifica lo stato in tempo reale.</div>
+        </div>
+        <button type="button" id="ctRefreshBtn">🔄 Aggiorna stato</button>
+      </div>
+
+      <div class="kpi-grid" id="ctKpiGrid"></div>
+
+      <div class="section-title">Configurazione Modelli Controtesi</div>
+      <div id="ctModelsWrap" class="table-wrap"></div>
+
+      <div class="section-title">Ultime chiamate registrate (modello effettivo e latenza)</div>
+      <div id="ctLogsWrap" class="table-wrap"></div>
+    </section>
+    <!-- TAB 8: EMERGENZE -->
+    <section id="tabEmergenze" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🚨 Controllo Stato Servizio & Manutenzione</h2>
+          <div class="meta-txt">Ogni cambio di stato richiede doppia conferma manuale e resta salvato su Supabase.</div>
+        </div>
+      </div>
+      <label class="field">
+        Messaggio mostrato agli utenti in manutenzione
+        <input id="emMessageInput" type="text" maxlength="300" placeholder="Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!" />
+      </label>
+      <div class="row-actions">
+        <button type="button" data-em-mode="normal" id="btnEmNormal">✅ Operativo (Tutti)</button>
+        <button type="button" class="warn-btn" data-em-mode="all_blocked" id="btnEmAll">🛠️ Manutenzione (Tutti)</button>
+        <button type="button" class="warn-btn" data-em-mode="admin_only" id="btnEmAdminOnly">🔒 Manutenzione (Solo Admin)</button>
+        <button type="button" class="danger" data-em-mode="total_lock" id="btnEmTotal">🚨 Blocco totale</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE MESSAGGIO SINGOLO / MULTIPLO UTENTE -->
+  <div id="userMsgModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="umTitle">💬 Messaggio</h3>
+        <button id="umCancelBtn" type="button">Chiudi</button>
+      </div>
+      <div id="umTargetInfo" class="meta-txt"></div>
+
+      <label class="field">
+        Testo del messaggio personale in-app
+        <textarea id="umText" placeholder="Scrivi qui un messaggio personalizzato per gli utenti selezionati..."></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          Link opzionale (es. viaggi.html)
+          <input id="umLink" type="text" placeholder="viaggi.html" />
+        </label>
+        <label class="field">
+          Testo bottone link
+          <input id="umLinkLabel" type="text" placeholder="Apri modulo" />
+        </label>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="umAckRequired" type="checkbox" checked style="width:auto;" />
+        <span>Richiedi conferma di <strong>presa visione</strong></span>
+      </label>
+      <div id="umError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:space-between;">
+        <button id="umClearBtn" class="danger" type="button">Rimuovi messaggio</button>
+        <button id="umSendBtn" class="primary" type="button">Salva messaggio</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODALE SOLO ANTEPRIME MODULI -->
+  <div id="userPreviewModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="upTitle">👁️ Anteprime Moduli</h3>
+        <button id="upCancelBtn" type="button">Chiudi</button>
+      </div>
+      <div id="upTargetInfo" class="meta-txt"></div>
+      <div id="upChecks" class="check-grid"></div>
+      <div id="upError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="upSaveBtn" class="primary" type="button">Salva anteprime</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODALE RISPOSTA BREVO -->
+  <div id="replyModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>✉️ Rispondi via Brevo</h3>
+        <button id="cancelReplyModal" type="button">Chiudi</button>
+      </div>
+      <label class="field">
+        Destinatario
+        <input id="rEmail" type="email" />
+      </label>
+      <label class="field">
+        Oggetto email
+        <input id="rSubject" type="text" />
+      </label>
+      <label class="field">
+        Messaggio
+        <textarea id="rMessage" placeholder="Scrivi qui la risposta per l'utente..."></textarea>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="rCloseTicket" type="checkbox" checked style="width:auto;" />
+        Segna come <strong>gestito / chiuso</strong>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="rSendBanner" type="checkbox" checked style="width:auto;" />
+        Mostra <strong>banner in-app con presa visione</strong> (avvisa l'utente della mail ricevuta)
+      </label>
+      <div id="replyError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="sendReplyBtn" class="primary" type="button">Invia risposta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DOPPIA CONFERMA -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin:0;">⚠️ Doppia Conferma Richiesta</h3>
+      <p id="confirmDesc" style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.5;"></p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+        <input id="confirmStep1" type="checkbox" style="width:auto;" />
+        <span><strong>Conferma 1/2:</strong> ho compreso l'effetto di questa operazione.</span>
+      </label>
+      <label class="field">
+        Conferma 2/2: scrivi <strong>CONFERMA</strong> qui sotto
+        <input id="confirmStep2Input" type="text" placeholder="CONFERMA" autocomplete="off" />
+      </label>
+      <div id="confirmError" class="msg-err"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="cancelConfirmBtn" type="button">Annulla</button>
+        <button id="execConfirmBtn" class="danger" type="button">Esegui ora</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_DISPLAY_NAME = "CIAVA";
+    const ADMIN_ROLE_LABEL = "Sviluppatore";
+    const USD_TO_EUR = 0.92;
+
+    const SESSION_KEY_STORE = "ciavia_admin_session_key_v1";
+    const SESSION_URL_STORE = "ciavia_admin_session_url_v1";
+    const THEME_STORAGE = "creabuild_theme_mode";
+
+    const SUITE_MODULES = [
+      { id: "viaggi", icon: "✈️", name: "Viaggi", desc: "Itinerari, mete e pianificazione" },
+      { id: "concorsi", icon: "📚", name: "Concorsi Pubblici", desc: "Bandi inPA, quiz e agenda studio" },
+      { id: "pc_giochi", icon: "🎮", name: "PC & Giochi", desc: "Build PC, upgrade e catalogo giochi" },
+      { id: "testi", icon: "✍️", name: "Testi", desc: "Chat IA generica e Scrittura assistita" },
+      { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Eventi, Sport, Dieta e Ricambi" }
+    ];
+
+    // Sotto-sezioni di "Ogni Giorno" (ereditano ogni_giorno finché non impostate singolarmente)
+    const SUBMODULES_OGNI_GIORNO = [
+      { id: "eventi", parentId: "ogni_giorno", icon: "🎭", name: "Eventi & Locali", desc: "Pagina in Ogni Giorno" },
+      { id: "sport", parentId: "ogni_giorno", icon: "⚽", name: "Sport & Guida TV", desc: "Pagina in Ogni Giorno" },
+      { id: "dieta", parentId: "ogni_giorno", icon: "🥗", name: "Alimentazione & Dieta", desc: "Pagina in Ogni Giorno" },
+      { id: "ricambi", parentId: "ogni_giorno", icon: "🏍️", name: "Ricambi Auto & Moto", desc: "Pagina in Ogni Giorno" }
+    ];
+
+    // Pagine di "Testi" & altre sezioni singole (ereditano il parentId finché non impostate singolarmente)
+    const SUBMODULES_FUTURE = [
+      { id: "ia", parentId: "testi", icon: "⚖️", name: "Controtesi", desc: "Pagina in Testi" },
+      { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Pagina in Testi" },
+      { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Pagina in PC & Giochi" },
+      { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Pagina in PC & Giochi" }
+    ];
+
+    const ALL_SELECTABLE_MODULES = [...SUITE_MODULES, ...SUBMODULES_OGNI_GIORNO, ...SUBMODULES_FUTURE];
+
+    const UI_PRESETS = {
+      notte_blu: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#ffffff",
+        logoColorEnd: "#2563eb",
+        logoDotColor: "#06b6d4",
+        logoSize: 44,
+        logoGlow: 14,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#3b82f6",
+        navGlow: 10,
+        bannerGradStart: "#1e3a8a",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#3b82f6",
+        bannerRadius: 20,
+        bannerGlow: 12,
+        fontFamily: "system",
+        accentColor: "#3b82f6",
+        bgColorDark: "#0f172a",
+        bgGradEndDark: "#090e1a",
+        cardBgDark: "#1e293b",
+        cardOpacity: 92,
+        cardBlur: 8,
+        cardBorderColor: "#334155",
+        cardRadius: 20,
+        cardGlow: 0
+      },
+      emerald_glass: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#ecfdf5",
+        logoColorEnd: "#059669",
+        logoDotColor: "#34d399",
+        logoSize: 46,
+        logoGlow: 16,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#10b981",
+        navGlow: 12,
+        bannerGradStart: "#064e3b",
+        bannerGradEnd: "#090d16",
+        bannerBorderColor: "#10b981",
+        bannerRadius: 22,
+        bannerGlow: 14,
+        fontFamily: "sans",
+        accentColor: "#10b981",
+        bgColorDark: "#071312",
+        bgGradEndDark: "#040a0a",
+        cardBgDark: "#102422",
+        cardOpacity: 84,
+        cardBlur: 14,
+        cardBorderColor: "#1e4640",
+        cardRadius: 22,
+        cardGlow: 6
+      },
+      amber_night: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#fffbeb",
+        logoColorEnd: "#d97706",
+        logoDotColor: "#fbbf24",
+        logoSize: 44,
+        logoGlow: 14,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 16,
+        navFontSize: 13.5,
+        navAccentColor: "#f59e0b",
+        navGlow: 10,
+        bannerGradStart: "#78350f",
+        bannerGradEnd: "#111318",
+        bannerBorderColor: "#f59e0b",
+        bannerRadius: 18,
+        bannerGlow: 12,
+        fontFamily: "rounded",
+        accentColor: "#f59e0b",
+        bgColorDark: "#120f0a",
+        bgGradEndDark: "#090806",
+        cardBgDark: "#241d12",
+        cardOpacity: 92,
+        cardBlur: 8,
+        cardBorderColor: "#4a381d",
+        cardRadius: 18,
+        cardGlow: 4
+      },
+      cyber_violet: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#f5f3ff",
+        logoColorEnd: "#7c3aed",
+        logoDotColor: "#e879f9",
+        logoSize: 46,
+        logoGlow: 18,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 44,
+        navBtnRadius: 999,
+        navFontSize: 13.5,
+        navAccentColor: "#8b5cf6",
+        navGlow: 14,
+        bannerGradStart: "#4c1d95",
+        bannerGradEnd: "#0d0b1a",
+        bannerBorderColor: "#a855f7",
+        bannerRadius: 20,
+        bannerGlow: 16,
+        fontFamily: "sans",
+        accentColor: "#8b5cf6",
+        bgColorDark: "#0d0a1c",
+        bgGradEndDark: "#06050e",
+        cardBgDark: "#1b1533",
+        cardOpacity: 90,
+        cardBlur: 10,
+        cardBorderColor: "#382b66",
+        cardRadius: 20,
+        cardGlow: 8
+      },
+      nordic_light: {
+        defaultTheme: "light",
+        hideIaLabel: true,
+        logoColorStart: "#1e3a8a",
+        logoColorEnd: "#2563eb",
+        logoDotColor: "#0284c7",
+        logoSize: 44,
+        logoGlow: 6,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 42,
+        navBtnRadius: 14,
+        navFontSize: 13.5,
+        navAccentColor: "#2563eb",
+        navGlow: 4,
+        bannerGradStart: "#dbeafe",
+        bannerGradEnd: "#eff6ff",
+        bannerBorderColor: "#93c5fd",
+        bannerRadius: 18,
+        bannerGlow: 6,
+        fontFamily: "sans",
+        accentColor: "#2563eb",
+        bgColorDark: "#e2e8f0",
+        bgGradEndDark: "#cbd5e1",
+        cardBgDark: "#ffffff",
+        cardOpacity: 96,
+        cardBlur: 6,
+        cardBorderColor: "#cbd5e1",
+        cardRadius: 18,
+        cardGlow: 0
+      },
+      minimal_mono: {
+        defaultTheme: "dark",
+        hideIaLabel: true,
+        logoColorStart: "#f8fafc",
+        logoColorEnd: "#64748b",
+        logoDotColor: "#38bdf8",
+        logoSize: 42,
+        logoGlow: 6,
+        iconMenu: "☰",
+        iconHome: "🏠",
+        iconProfile: "👤",
+        navBtnHeight: 42,
+        navBtnRadius: 10,
+        navFontSize: 13,
+        navAccentColor: "#38bdf8",
+        navGlow: 4,
+        bannerGradStart: "#1e293b",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#475569",
+        bannerRadius: 12,
+        bannerGlow: 0,
+        fontFamily: "mono",
+        accentColor: "#38bdf8",
+        bgColorDark: "#090d16",
+        bgGradEndDark: "#05070c",
+        cardBgDark: "#111827",
+        cardOpacity: 96,
+        cardBlur: 4,
+        cardBorderColor: "#273349",
+        cardRadius: 12,
+        cardGlow: 0
+      }
+    };
+
+    let activePresetKey = null;
+
+    let state = {
+      baseUrl: "",
+      key: "",
+      role: "admin",
+      canWrite: true,
+      emergencyMode: "normal",
+      dbActive: false,
+      utenti: [],
+      ricerche_giornaliere: [],
+      segnalazioni: [],
+      feedback_tester: [],
+      supporter_requests: [],
+      models_config: {},
+      models_profili: {},
+      controtesi_status: null,
+      app_modules: { viaggi: "attivo", concorsi: "anteprima", pc_giochi: "anteprima", testi: "anteprima", ogni_giorno: "anteprima" },
+      app_banner: { active: false, text: "", link: "", link_label: "", type: "info", target: "tutti", ack_required: false },
+      ui_theme: {},
+      defaults_ui: {},
+      replyTicketId: null,
+      msgTargetUserId: null,
+      pendingConfirmAction: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    $("devNameLabel").textContent = ADMIN_DISPLAY_NAME;
+    $("devRoleLabel").textContent = ADMIN_ROLE_LABEL;
+
+    function escapeText(s) {
+      return String(s ?? "")
+        .replace(/&/g, "\x26amp;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;")
+        .replace(/"/g, "\x26quot;");
+    }
+
+    function formatEurFromUsd(usdVal) {
+      const eur = Number(usdVal || 0) * USD_TO_EUR;
+      return `${eur.toFixed(4).replace(".", ",")} €`;
+    }
+
+    function formatDateIT(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    // Orologio
+    function updateClock() {
+      $("liveClock").textContent = new Date().toLocaleString("it-IT", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Tema condiviso
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      $("themeBtn").textContent = dark ? "☀️ Tema" : "🌙 Tema";
+      localStorage.setItem(THEME_STORAGE, dark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE) === "dark");
+    $("themeBtn").onclick = () => applyTheme(!document.body.classList.contains("dark"));
+
+    function setBanner(text, type = "warn") {
+      const el = $("globalBanner");
+      if (!text) { el.className = "hidden"; el.textContent = ""; return; }
+      el.className = `pill ${type}`;
+      el.textContent = text;
+    }
+
+    // Navigazione Tab
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.tab)?.classList.add("active");
+      };
+    });
+
+    // Chiusura modali su click esterno
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // Doppia conferma
+    function openDoubleConfirm(description, onConfirmed) {
+      if (!state.canWrite) { alert("Accesso in sola lettura: operazione non consentita."); return; }
+      state.pendingConfirmAction = onConfirmed;
+      $("confirmDesc").textContent = description;
+      $("confirmStep1").checked = false;
+      $("confirmStep2Input").value = "";
+      $("confirmError").textContent = "";
+      $("confirmModal").classList.add("open");
+    }
+
+    $("cancelConfirmBtn").onclick = () => {
+      state.pendingConfirmAction = null;
+      $("confirmModal").classList.remove("open");
+    };
+
+    $("execConfirmBtn").onclick = async () => {
+      if (!$("confirmStep1").checked) {
+        $("confirmError").textContent = "Spunta prima la casella Conferma 1/2.";
+        return;
+      }
+      if ($("confirmStep2Input").value.trim().toUpperCase() !== "CONFERMA") {
+        $("confirmError").textContent = "Digita esattamente CONFERMA per il secondo passaggio.";
+        return;
+      }
+      const fn = state.pendingConfirmAction;
+      state.pendingConfirmAction = null;
+      $("confirmModal").classList.remove("open");
+      if (typeof fn === "function") {
+        try { await fn(); } catch (e) { alert(e.message); }
+      }
+    };
+
+    async function adminFetch(path, opts = {}) {
+      const url = `${state.baseUrl.replace(/\/+$/, "")}${path}`;
+      const res = await fetch(url, {
+        method: opts.method || "GET",
+        headers: { "Content-Type": "application/json", "x-admin-key": state.key },
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.errore || `Errore HTTP ${res.status}`);
+      return data;
+    }
+
+    function renderEmergencyBadge() {
+      const m = state.emergencyMode || "normal";
+      const map = {
+        normal: { txt: "STATO: OPERATIVO", cls: "ok" },
+        all_blocked: { txt: "STATO: BLOCCATO PER TUTTI", cls: "warn" },
+        admin_only: { txt: "STATO: SOLO PER ME", cls: "warn" },
+        total_lock: { txt: "STATO: BLOCCO TOTALE", cls: "err" }
+      };
+      const info = map[m] || map.normal;
+      $("emergencyBadge").textContent = info.txt;
+      $("emergencyBadge").className = `pill ${info.cls}`;
+
+      $("btnEmNormal").classList.toggle("active-mode", m === "normal");
+      $("btnEmAll").classList.toggle("active-mode", m === "all_blocked");
+      $("btnEmAdminOnly").classList.toggle("active-mode", m === "admin_only");
+      $("btnEmTotal").classList.toggle("active-mode", m === "total_lock");
+      [$("btnEmNormal"), $("btnEmAll"), $("btnEmAdminOnly"), $("btnEmTotal")].forEach(b => b.disabled = !state.canWrite);
+
+      $("tabBadgeEmergenze").classList.toggle("hidden", m === "normal");
+    }
+
+    // GRIGLIA 3x3 (9 KPI)
+    function renderKpisAndBadges() {
+      const utenti = state.utenti || [];
+      const giornaliere = state.ricerche_giornaliere || [];
+      const segnalazioni = state.segnalazioni || [];
+      const feedback = state.feedback_tester || [];
+      const supReqs = state.supporter_requests || [];
+      const mods = state.app_modules || {};
+      const b = state.app_banner || {};
+
+      const today = new Date().toISOString().slice(0, 10);
+      const todayRows = giornaliere.filter(r => r.data_giorno === today);
+      const todayReq = todayRows.reduce((s, r) => s + Number(r.conteggio || 0), 0);
+      const todayCostUsd = todayRows.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const totCostUsd = utenti.reduce((s, r) => s + Number(r.costo_stimato_usd || 0), 0);
+      const openTickets = segnalazioni.filter(s => s.stato !== "chiusa").length;
+      const openTester = feedback.filter(f => f.stato !== "chiusa").length;
+      const pendingSup = supReqs.filter(r => r.stato === "in_attesa").length;
+      const activeMods = SUITE_MODULES.filter(m => mods[m.id] === "attivo").length;
+      const previewMods = SUITE_MODULES.filter(m => (mods[m.id] || "anteprima") === "anteprima").length;
+
+      $("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Utenti Registrati</div>
+          <div class="val">${utenti.length}</div>
+          <div class="sub">Tester: ${utenti.filter(u => u.is_tester).length} • Supporter: ${utenti.filter(u => u.ruolo === "supporter").length}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Richieste Oggi</div>
+          <div class="val">${todayReq}</div>
+          <div class="sub">Righe giornaliere: ${todayRows.length}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Costo Oggi</div>
+          <div class="val">${formatEurFromUsd(todayCostUsd)}</div>
+          <div class="sub">Stima API odierna</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Costo Totale Utenti</div>
+          <div class="val">${formatEurFromUsd(totCostUsd)}</div>
+          <div class="sub">Cumulativo stimato</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ticket Aperti</div>
+          <div class="val">${openTickets}</div>
+          <div class="sub">Su ${segnalazioni.length} segnalazioni</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Richieste Supporter</div>
+          <div class="val">${pendingSup}</div>
+          <div class="sub">In attesa su ${supReqs.length} totali</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Report Tester</div>
+          <div class="val">${openTester}</div>
+          <div class="sub">Da leggere su ${feedback.length} totali</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Moduli Suite</div>
+          <div class="val">${activeMods} / ${SUITE_MODULES.length}</div>
+          <div class="sub">Attivi • ${previewMods} in anteprima</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Banner Globale</div>
+          <div class="val">${b.active ? "ATTIVO" : "SPENTO"}</div>
+          <div class="sub">${b.active ? `Target: ${escapeText(b.target || "tutti")}` : "Nessun avviso globale"}</div>
+        </div>
+      `;
+
+      const setTabBadge = (id, count) => {
+        const el = $(id);
+        if (count > 0) { el.textContent = String(count); el.classList.remove("hidden"); }
+        else { el.classList.add("hidden"); }
+      };
+      setTabBadge("tabBadgeSupporter", pendingSup);
+      setTabBadge("tabBadgeSegnalazioni", openTickets);
+      setTabBadge("tabBadgeTester", openTester);
+    }
+
+    // TAB 1: MODULI & VISIBILITÀ (EREDITARIETÀ + GESTIONE SINGOLA)
+    function resolveModuleState(modItem) {
+      const mods = state.app_modules || {};
+      if (mods[modItem.id]) return mods[modItem.id];
+      if (modItem.parentId && mods[modItem.parentId]) return mods[modItem.parentId];
+      return "anteprima";
+    }
+
+    function isModuleOverridden(modItem) {
+      const mods = state.app_modules || {};
+      return Boolean(modItem.parentId && mods[modItem.id]);
+    }
+
+    function getParentName(modItem) {
+      if (!modItem.parentId) return "";
+      const found = SUITE_MODULES.find(x => x.id === modItem.parentId);
+      return found ? found.name : modItem.parentId;
+    }
+
+    function buildModuleCardsHtml(items) {
+      const stateBadge = {
+        attivo: { label: "ATTIVO", cls: "ok" },
+        anteprima: { label: "ANTEPRIMA", cls: "warn" },
+        nascosto: { label: "NASCOSTO", cls: "err" }
+      };
+
+      return `<div class="modules-grid">` + items.map(m => {
+        const cur = resolveModuleState(m);
+        const b = stateBadge[cur] || stateBadge.anteprima;
+        const hasParent = Boolean(m.parentId);
+        const overridden = isModuleOverridden(m);
+        const parentName = getParentName(m);
+        const modeTag = hasParent
+          ? (overridden ? `Singolo (sovrascrive ${parentName})` : `Eredita da ${parentName}`)
+          : escapeText(m.desc);
+
+        return `
+          <div class="mod-card">
+            <div class="mod-card-top">
+              <div>
+                <div class="mod-card-title">${m.icon} ${escapeText(m.name)}</div>
+                <div class="mod-card-sub">${escapeText(modeTag)}</div>
+              </div>
+              <span class="pill ${b.cls}">${b.label}</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="${cur === "attivo" ? "primary active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="attivo" ${!state.canWrite ? "disabled" : ""}>✅ Attivo</button>
+              <button type="button" class="${cur === "anteprima" ? "warn-btn active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="anteprima" ${!state.canWrite ? "disabled" : ""}>👁️ Anteprima</button>
+              <button type="button" class="${cur === "nascosto" ? "danger active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="nascosto" ${!state.canWrite ? "disabled" : ""}>🙈 Nascosto</button>
+              ${(hasParent && overridden) ? `<button type="button" data-inherit-mod="${m.id}" ${!state.canWrite ? "disabled" : ""}>↩ Eredita</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    async function persistModulesMap(nextMods) {
+      $("modulesSaveMsg").textContent = "Salvataggio...";
+      try {
+        const res = await adminFetch("/admin/app-config", {
+          method: "POST",
+          body: { modules: nextMods }
+        });
+        state.app_modules = res.modules || nextMods;
+        $("modulesSaveMsg").textContent = res.dbWarning ? `⚠️ Salvato in memoria (${res.dbWarning})` : "✅ Salvato su Supabase";
+        renderModulesTab();
+        renderKpisAndBadges();
+      } catch (e) {
+        $("modulesSaveMsg").textContent = `❌ ${e.message}`;
+      }
+    }
+
+    function bindModuleButtons(containerEl) {
+      if (!containerEl) return;
+      containerEl.querySelectorAll("[data-set-mod]").forEach(btn => {
+        btn.onclick = async () => {
+          const modId = btn.dataset.setMod;
+          const nextState = btn.dataset.modState;
+          const nextMods = { ...(state.app_modules || {}), [modId]: nextState };
+          await persistModulesMap(nextMods);
+        };
+      });
+
+      containerEl.querySelectorAll("[data-inherit-mod]").forEach(btn => {
+        btn.onclick = async () => {
+          const modId = btn.dataset.inheritMod;
+          const nextMods = { ...(state.app_modules || {}) };
+          delete nextMods[modId];
+          await persistModulesMap(nextMods);
+        };
+      });
+    }
+
+    function renderModulesTab() {
+      $("modulesGrid").innerHTML = buildModuleCardsHtml(SUITE_MODULES);
+
+      if ($("subOgniGiornoGrid")) {
+        $("subOgniGiornoGrid").innerHTML = buildModuleCardsHtml(SUBMODULES_OGNI_GIORNO);
+      }
+
+      if ($("subFutureGrid")) {
+        $("subFutureGrid").innerHTML =
+          buildModuleCardsHtml(SUBMODULES_FUTURE) +
+          `<div class="meta-txt">Ogni voce può essere impostata singolarmente oppure riallineata alla macroarea con "↩ Eredita".</div>`;
+      }
+
+      bindModuleButtons($("modulesGrid"));
+      bindModuleButtons($("subOgniGiornoGrid"));
+      bindModuleButtons($("subFutureGrid"));
+    }
+
+    // TAB 2: BANNER GLOBALE
+    function updateBannerPreview() {
+      const txt = $("gbText").value.trim();
+      const link = $("gbLink").value.trim();
+      const label = $("gbLinkLabel").value.trim() || "Apri";
+      const type = $("gbType").value || "info";
+      const prev = $("gbPreview");
+      prev.className = `banner-preview ${type}`;
+      if (!txt) {
+        prev.textContent = "Inserisci un testo per vedere l'anteprima del banner.";
+        return;
+      }
+      prev.innerHTML = `
+        <span>${escapeText(txt)}</span>
+        ${link ? `<span class="pill">${escapeText(label)} →</span>` : ""}
+      `;
+    }
+
+    function renderBannerTab() {
+      const b = state.app_banner || {};
+      $("gbActive").checked = Boolean(b.active);
+      $("gbText").value = b.text || "";
+      $("gbLink").value = b.link || "";
+      $("gbLinkLabel").value = b.link_label || "";
+      $("gbType").value = b.type || "info";
+      $("gbTarget").value = b.target || "tutti";
+      $("gbAck").checked = Boolean(b.ack_required);
+
+      $("bannerStatusPill").textContent = b.active ? "ATTIVO" : "SPENTO";
+      $("bannerStatusPill").className = `pill ${b.active ? "ok" : ""}`;
+      $("gbSaveBtn").disabled = !state.canWrite;
+      $("gbDisableBtn").disabled = !state.canWrite;
+      updateBannerPreview();
+    }
+
+    ["gbText", "gbLink", "gbLinkLabel", "gbType"].forEach(id => {
+      $(id).addEventListener("input", updateBannerPreview);
+      $(id).addEventListener("change", updateBannerPreview);
+    });
+
+    async function saveGlobalBanner(forceDisable = false) {
+      $("gbSaveMsg").textContent = "Salvataggio...";
+      const payload = {
+        banner: {
+          active: forceDisable ? false : $("gbActive").checked,
+          text: $("gbText").value.trim(),
+          link: $("gbLink").value.trim(),
+          link_label: $("gbLinkLabel").value.trim(),
+          type: $("gbType").value,
+          target: $("gbTarget").value,
+          ack_required: $("gbAck").checked
+        }
+      };
+      try {
+        const res = await adminFetch("/admin/app-config", { method: "POST", body: payload });
+        state.app_banner = res.banner || payload.banner;
+        $("gbSaveMsg").textContent = res.dbWarning ? `⚠️ Salvato in memoria (${res.dbWarning})` : "✅ Banner aggiornato";
+        renderBannerTab();
+        renderKpisAndBadges();
+      } catch (e) {
+        $("gbSaveMsg").textContent = `❌ ${e.message}`;
+      }
+    }
+    $("gbSaveBtn").onclick = () => saveGlobalBanner(false);
+    $("gbDisableBtn").onclick = () => saveGlobalBanner(true);
+
+    // TAB 3: UTENTI & RUOLI (GRIGLIA 3x3 + ORDINAMENTO AL CLICK + SCHEDA COMPLETA)
+    const ACTION_3X3_META = {
+      tester: {
+        title: "🧪 Gestione Beta Tester",
+        sub: "Seleziona uno o più utenti e scegli se attivare o disattivare il ruolo Tester.",
+        dual: { onLabel: "✅ Attiva Tester", offLabel: "✕ Disattiva Tester" }
+      },
+      to_supporter: {
+        title: "⭐ Passa a Sostenitore (Supporter)",
+        sub: "Imposta il ruolo 'supporter' (30 token/giorno) sugli utenti selezionati."
+      },
+      to_registered: {
+        title: "👤 Passa a Registrato",
+        sub: "Riporta gli utenti selezionati al ruolo 'registrato' (10 token/giorno)."
+      },
+      gift_supporter: {
+        title: "🎁 Regala Piano Supporter",
+        sub: "Attiva 'supporter' con avviso regalo per gli utenti selezionati."
+      },
+      toggle_dev: {
+        title: "⚡ Ruolo Sviluppatore (300 tok)",
+        sub: "Seleziona gli utenti e scegli se attivare o rimuovere il ruolo Developer.",
+        dual: { onLabel: "⚡ Attiva Dev", offLabel: "✕ Rimuovi Dev" }
+      },
+      message: {
+        title: "💬 Messaggio Personale In-App",
+        sub: "Seleziona uno o più utenti per scrivere o rimuovere il messaggio."
+      },
+      preview: {
+        title: "👁️ Anteprime Moduli Utente",
+        sub: "Seleziona uno o più utenti per scegliere i moduli in anteprima."
+      },
+      toggle_ban: {
+        title: "🚫 Ban / Sblocco Utenti",
+        sub: "Seleziona gli utenti da bannare o sbloccare (richiede doppia conferma).",
+        dual: { onLabel: "🚫 Banna", offLabel: "✅ Sblocca" },
+        needsDoubleConfirm: true
+      },
+      full_table: {
+        title: "📊 Scheda Completa Utenti",
+        sub: "Tocca le intestazioni per ordinare. Su iPhone scorri di lato o ruota in orizzontale.",
+        isFullTable: true
+      }
+    };
+
+    let active3x3Action = null;
+    let selectedUserIds = new Set();
+    let userSortCol = "ultimo_accesso";
+    let userSortDir = "desc";
+
+    function getFilteredSortedUsers() {
+      const q = ($("userSearch")?.value || "").trim().toLowerCase();
+      let list = [...(state.utenti || [])];
+      if (q) {
+        list = list.filter(u =>
+          String(u.nickname || "").toLowerCase().includes(q) ||
+          String(u.email || "").toLowerCase().includes(q) ||
+          String(u.ruolo || "").toLowerCase().includes(q) ||
+          String(u.regione || "").toLowerCase().includes(q) ||
+          String(u.id || "").toLowerCase().includes(q)
+        );
+      }
+
+      const dir = userSortDir === "asc" ? 1 : -1;
+      list.sort((a, b) => {
+        if (userSortCol === "ultimo_accesso") {
+          return (new Date(a.ultimo_accesso || 0).getTime() - new Date(b.ultimo_accesso || 0).getTime()) * dir;
+        }
+        if (userSortCol === "ricerche_totali") {
+          return (Number(a.ricerche_totali || 0) - Number(b.ricerche_totali || 0)) * dir;
+        }
+        if (userSortCol === "costo_stimato_usd") {
+          return (Number(a.costo_stimato_usd || 0) - Number(b.costo_stimato_usd || 0)) * dir;
+        }
+        const va = String(a[userSortCol] || "").toLowerCase();
+        const vb = String(b[userSortCol] || "").toLowerCase();
+        return va.localeCompare(vb, "it") * dir;
+      });
+      return list;
+    }
+
+    function toggleUserSort(col) {
+      if (userSortCol === col) {
+        userSortDir = userSortDir === "asc" ? "desc" : "asc";
+      } else {
+        userSortCol = col;
+        userSortDir = (col === "ultimo_accesso" || col === "ricerche_totali" || col === "costo_stimato_usd") ? "desc" : "asc";
+      }
+      renderSortChips();
+      renderUsers();
+    }
+
+    function renderSortChips() {
+      const labels = { nickname: "Nome", email: "Email", ultimo_accesso: "Ultimo accesso" };
+      document.querySelectorAll("#pickerSortBar [data-sort-col]").forEach(btn => {
+        const col = btn.dataset.sortCol;
+        const isAct = userSortCol === col;
+        btn.classList.toggle("active", isAct);
+        btn.textContent = isAct ? `${labels[col]} ${userSortDir === "asc" ? "↑" : "↓"}` : labels[col];
+      });
+    }
+
+    document.querySelectorAll("#pickerSortBar [data-sort-col]").forEach(btn => {
+      btn.onclick = () => toggleUserSort(btn.dataset.sortCol);
+    });
+
+    function renderPickerActionButtons() {
+      const wrap = $("pickerActionBtns");
+      if (!wrap) return;
+      const meta = ACTION_3X3_META[active3x3Action];
+      const disabled = !state.canWrite || selectedUserIds.size === 0;
+
+      if ($("pickerSelectedCount")) {
+        const cnt = selectedUserIds.size;
+        $("pickerSelectedCount").textContent = `${cnt} ${cnt === 1 ? "utente selezionato" : "utenti selezionati"}`;
+      }
+
+      if (!meta || meta.isFullTable) {
+        wrap.innerHTML = "";
+        return;
+      }
+
+      if (meta.dual) {
+        wrap.innerHTML = `
+          <button type="button" class="primary" id="pickerExecOn" ${disabled ? "disabled" : ""}>${meta.dual.onLabel}</button>
+          <button type="button" class="danger" id="pickerExecOff" ${disabled ? "disabled" : ""}>${meta.dual.offLabel}</button>
+        `;
+        $("pickerExecOn").onclick = () => runSelected3x3Action(true);
+        $("pickerExecOff").onclick = () => runSelected3x3Action(false);
+      } else {
+        wrap.innerHTML = `<button type="button" class="primary" id="pickerExecSingle" ${disabled ? "disabled" : ""}>Conferma azione</button>`;
+        $("pickerExecSingle").onclick = () => runSelected3x3Action(true);
+      }
+    }
+
+    function renderUserFullTable() {
+      const wrap = $("userFullTableWrap");
+      if (!wrap) return;
+      const list = getFilteredSortedUsers();
+      const arrow = (c) => userSortCol === c ? (userSortDir === "asc" ? " ↑" : " ↓") : "";
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="meta-txt" style="padding:12px;">Nessun utente trovato.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-th-sort="nickname">Nome${arrow("nickname")}</th>
+              <th class="sortable" data-th-sort="email">Email${arrow("email")}</th>
+              <th class="sortable" data-th-sort="ruolo">Ruolo${arrow("ruolo")}</th>
+              <th class="sortable" data-th-sort="ultimo_accesso">Ultimo accesso${arrow("ultimo_accesso")}</th>
+              <th class="sortable" data-th-sort="ricerche_totali">Ricerche${arrow("ricerche_totali")}</th>
+              <th class="sortable" data-th-sort="costo_stimato_usd">Costo${arrow("costo_stimato_usd")}</th>
+              <th>Regione</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(u => {
+              const tags = [
+                `<span class="pill">${escapeText(u.ruolo || "registrato")}</span>`,
+                ...(u.is_tester ? [`<span class="pill ok">TESTER</span>`] : []),
+                ...(u.bannato ? [`<span class="pill err">BAN</span>`] : [])
+              ].join(" ");
+              return `
+                <tr>
+                  <td><strong>${escapeText(u.nickname || "-")}</strong></td>
+                  <td style="font-size:11.5px;">${escapeText(u.email || "-")}</td>
+                  <td>${tags}</td>
+                  <td style="white-space:nowrap;">${escapeText(formatDateIT(u.ultimo_accesso))}</td>
+                  <td style="font-family:var(--mono);font-weight:700;">${Number(u.ricerche_totali || 0)}</td>
+                  <td style="font-family:var(--mono);">${formatEurFromUsd(u.costo_stimato_usd)}</td>
+                  <td>${escapeText(u.regione || "-")}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      wrap.querySelectorAll("[data-th-sort]").forEach(th => {
+        th.onclick = () => toggleUserSort(th.dataset.thSort);
+      });
+    }
+
+    function renderUserScrollList() {
+      const listEl = $("userScrollList");
+      if (!listEl) return;
+      const list = getFilteredSortedUsers();
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="meta-txt" style="padding:10px;">Nessun utente trovato.</div>`;
+        renderPickerActionButtons();
+        return;
+      }
+
+      listEl.innerHTML = list.map(u => {
+        const uid = String(u.id);
+        const checked = selectedUserIds.has(uid) ? "checked" : "";
+        const prevCount = Array.isArray(u.preview_modules) ? u.preview_modules.length : 0;
+        const hasMsg = Boolean(u.admin_message && u.admin_message.text);
+
+        const tags = [
+          `<span class="pill">${escapeText(u.ruolo || "registrato")}</span>`,
+          ...(u.is_tester ? [`<span class="pill ok">TESTER</span>`] : []),
+          ...(u.bannato ? [`<span class="pill err">BAN</span>`] : []),
+          ...(prevCount ? [`<span class="pill warn">👁️ ${prevCount}</span>`] : []),
+          ...(hasMsg ? [`<span class="pill">💬</span>`] : [])
+        ].join("");
+
+        return `
+          <label class="user-pick-row" data-uid="${escapeText(uid)}">
+            <div class="user-pick-left">
+              <input type="checkbox" class="user-pick-cb" value="${escapeText(uid)}" ${checked} />
+              <div class="user-pick-meta">
+                <div class="user-pick-name">${escapeText(u.nickname || "-")}</div>
+                <div class="user-pick-sub">${escapeText(u.email || "")} • ${escapeText(formatDateIT(u.ultimo_accesso))}</div>
+              </div>
+            </div>
+            <div class="user-pick-tags">${tags}</div>
+          </label>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".user-pick-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedUserIds.add(String(cb.value));
+          else selectedUserIds.delete(String(cb.value));
+          renderPickerActionButtons();
+        });
+      });
+
+      renderPickerActionButtons();
+    }
+
+    function select3x3Action(actKey) {
+      active3x3Action = actKey;
+      document.querySelectorAll(".act-3x3-btn").forEach(b => {
+        b.classList.toggle("is-selected", b.dataset.actKey === actKey);
+      });
+
+      const meta = ACTION_3X3_META[actKey];
+      if (!meta || !$("userPickerDrawer")) return;
+
+      $("pickerActionTitle").textContent = meta.title;
+      $("pickerActionSub").textContent = meta.sub;
+      $("userPickerDrawer").classList.remove("hidden");
+
+      const isTable = Boolean(meta.isFullTable);
+      $("userScrollList").classList.toggle("hidden", isTable);
+      $("userFullTableWrap").classList.toggle("hidden", !isTable);
+      $("pickerSortBar").classList.toggle("hidden", isTable);
+      $("pickerFooterBar").classList.toggle("hidden", isTable);
+      $("pickerSelectAllBtn").classList.toggle("hidden", isTable);
+      $("pickerClearSelBtn").classList.toggle("hidden", isTable);
+
+      renderSortChips();
+      renderUsers();
+    }
+
+    document.querySelectorAll(".act-3x3-btn").forEach(btn => {
+      btn.onclick = () => select3x3Action(btn.dataset.actKey);
+    });
+
+    $("pickerCloseBtn").onclick = () => {
+      active3x3Action = null;
+      document.querySelectorAll(".act-3x3-btn").forEach(b => b.classList.remove("is-selected"));
+      $("userPickerDrawer").classList.add("hidden");
+    };
+
+    $("pickerSelectAllBtn").onclick = () => {
+      getFilteredSortedUsers().forEach(u => selectedUserIds.add(String(u.id)));
+      renderUserScrollList();
+    };
+
+    $("pickerClearSelBtn").onclick = () => {
+      selectedUserIds.clear();
+      renderUserScrollList();
+    };
+
+    async function applyBulkSimpleAction(actKey, targetUsers, enableFlag = true) {
+      for (const u of targetUsers) {
+        if (actKey === "tester") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, is_tester: Boolean(enableFlag) } });
+        } else if (actKey === "to_supporter") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: "supporter" } });
+        } else if (actKey === "to_registered") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: "registrato" } });
+        } else if (actKey === "gift_supporter") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: "supporter", supporter_gift_notice: true } });
+        } else if (actKey === "toggle_dev") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, ruolo: enableFlag ? "developer" : "supporter" } });
+        } else if (actKey === "toggle_ban") {
+          await adminFetch("/admin/users/update", { method: "POST", body: { id: u.id, bannato: Boolean(enableFlag) } });
+        }
+      }
+      await loadAllData();
+      renderUsers();
+    }
+
+    async function runSelected3x3Action(enableFlag) {
+      if (!active3x3Action || !selectedUserIds.size) return;
+      const meta = ACTION_3X3_META[active3x3Action];
+      const targets = (state.utenti || []).filter(u => selectedUserIds.has(String(u.id)));
+      if (!targets.length) return;
+
+      if (active3x3Action === "message") { openUserMessageModal(targets); return; }
+      if (active3x3Action === "preview") { openUserPreviewModal(targets); return; }
+
+      const names = targets.map(u => u.nickname || u.email || u.id).join(", ");
+      const actionLabel = meta?.dual ? (enableFlag ? meta.dual.onLabel : meta.dual.offLabel) : (meta?.title || "Conferma");
+
+      if (meta?.needsDoubleConfirm) {
+        openDoubleConfirm(
+          `Stai per eseguire "${actionLabel}" su ${targets.length} utenti (${names}).`,
+          async () => { await applyBulkSimpleAction(active3x3Action, targets, enableFlag); }
+        );
+        return;
+      }
+
+      if (!window.confirm(`${actionLabel} per ${targets.length} utenti (${names})?`)) return;
+      try {
+        await applyBulkSimpleAction(active3x3Action, targets, enableFlag);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function renderUsers() {
+      if (!active3x3Action || $("userPickerDrawer")?.classList.contains("hidden")) return;
+      if (active3x3Action === "full_table") renderUserFullTable();
+      else renderUserScrollList();
+    }
+
+    // MODALE MESSAGGIO PERSONALE IN-APP
+    function openUserMessageModal(targets) {
+      state.msgTargetUsers = targets;
+      const first = targets[0] || {};
+      const activeMsg = (targets.length === 1 && first.admin_message && typeof first.admin_message === "object")
+        ? first.admin_message
+        : {};
+
+      $("umTitle").textContent = targets.length === 1
+        ? `💬 Messaggio — ${first.nickname || first.email || "Utente"}`
+        : `💬 Messaggio a ${targets.length} utenti selezionati`;
+      $("umTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
+
+      $("umText").value = activeMsg.text || "";
+      $("umLink").value = activeMsg.link || "";
+      $("umLinkLabel").value = activeMsg.link_label || "";
+      $("umAckRequired").checked = activeMsg.ack_required !== false;
+      $("umError").textContent = "";
+      $("userMsgModal").classList.add("open");
+    }
+
+    async function saveUserMessageOnly(clearMessageOnly = false) {
+      const targets = state.msgTargetUsers || [];
+      if (!targets.length) return;
+      $("umError").textContent = "";
+
+      const textVal = clearMessageOnly ? "" : $("umText").value.trim();
+      const linkVal = clearMessageOnly ? "" : $("umLink").value.trim();
+      const labelVal = clearMessageOnly ? "" : $("umLinkLabel").value.trim();
+      const ackRequired = $("umAckRequired").checked;
+
+      const msgObj = textVal
+        ? { text: textVal, link: linkVal, link_label: labelVal, ack_required: ackRequired }
+        : null;
+
+      if (!clearMessageOnly && !textVal) {
+        $("umError").textContent = "Inserisci un testo oppure usa 'Rimuovi messaggio'.";
+        return;
+      }
+
+      const confirmTxt = clearMessageOnly
+        ? `Rimuovere il messaggio attivo per ${targets.length} utenti?`
+        : `Inviare/salvare questo messaggio per ${targets.length} utenti?`;
+      if (!window.confirm(confirmTxt)) return;
+
+      try {
+        for (const u of targets) {
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, admin_message: msgObj }
+          });
+        }
+        $("userMsgModal").classList.remove("open");
+        state.msgTargetUsers = [];
+        await loadAllData();
+        renderUsers();
+      } catch (e) {
+        $("umError").textContent = e.message;
+      }
+    }
+
+    $("umSendBtn").onclick = () => saveUserMessageOnly(false);
+    $("umClearBtn").onclick = () => saveUserMessageOnly(true);
+    $("umCancelBtn").onclick = () => {
+      state.msgTargetUsers = [];
+      $("userMsgModal").classList.remove("open");
+    };
+
+    // MODALE ANTEPRIME MODULI
+    function openUserPreviewModal(targets) {
+      state.previewTargetUsers = targets;
+      const first = targets[0] || {};
+      const prevMods = (targets.length === 1 && Array.isArray(first.preview_modules))
+        ? first.preview_modules.map(x => String(x).toLowerCase())
+        : [];
+
+      $("upTitle").textContent = targets.length === 1
+        ? `👁️ Anteprime — ${first.nickname || first.email || "Utente"}`
+        : `👁️ Anteprime per ${targets.length} utenti selezionati`;
+      $("upTargetInfo").textContent = targets.map(u => u.email || u.nickname || u.id).join(", ");
+
+      $("upChecks").innerHTML = ALL_SELECTABLE_MODULES.map(m => `
+        <label class="check-item">
+          <input type="checkbox" data-up-prev="${m.id}" ${prevMods.includes(m.id) ? "checked" : ""} />
+          <span>${m.icon} ${escapeText(m.name)}</span>
+        </label>
+      `).join("");
+
+      $("upError").textContent = "";
+      $("userPreviewModal").classList.add("open");
+    }
+
+    $("upSaveBtn").onclick = async () => {
+      const targets = state.previewTargetUsers || [];
+      if (!targets.length) return;
+      $("upError").textContent = "";
+
+      const selectedPreviews = Array.from($("upChecks").querySelectorAll("[data-up-prev]:checked"))
+        .map(el => el.dataset.upPrev);
+
+      if (!window.confirm(`Salvare le anteprime selezionate per ${targets.length} utenti?`)) return;
+
+      try {
+        for (const u of targets) {
+          await adminFetch("/admin/users/update", {
+            method: "POST",
+            body: { id: u.id, preview_modules: selectedPreviews }
+          });
+        }
+        $("userPreviewModal").classList.remove("open");
+        state.previewTargetUsers = [];
+        await loadAllData();
+        renderUsers();
+      } catch (e) {
+        $("upError").textContent = e.message;
+      }
+    };
+
+    $("upCancelBtn").onclick = () => {
+      state.previewTargetUsers = [];
+      $("userPreviewModal").classList.remove("open");
+    };
+
+    // TAB 4: SUPPORTER
+    function renderSupporterRequests() {
+      const supReqs = state.supporter_requests || [];
+      $("supporterReqList").innerHTML = supReqs.length
+        ? supReqs.map(r => {
+            const isPending = r.stato === "in_attesa";
+            const pillCls = isPending ? "warn" : (r.stato === "approvata" ? "ok" : "err");
+            return `
+              <div class="ticket">
+                <div class="ticket-top">
+                  <div>
+                    <strong>⭐ ${escapeText(r.nickname || "Utente")}</strong>
+                    <span class="pill ${pillCls}">${escapeText(r.stato)}</span>
+                  </div>
+                  <div class="meta-txt">${escapeText(r.email || "")} • ${escapeText(formatDateIT(r.created_at))}</div>
+                </div>
+                <div class="ticket-msg">
+                  <strong>Importo dichiarato:</strong> ${escapeText(r.importo || "-")}<br />
+                  <strong>Rif. PayPal:</strong> ${escapeText(r.paypal_ref || "Uguale all'account CiavIA")}
+                </div>
+                ${isPending ? `
+                  <div class="row-actions">
+                    <button type="button" class="primary" data-sup-action="approva" data-sup-id="${escapeText(r.id)}" ${!state.canWrite ? "disabled" : ""}>⭐ Approva & Attiva Supporter</button>
+                    <button type="button" class="danger" data-sup-action="rifiuta" data-sup-id="${escapeText(r.id)}" ${!state.canWrite ? "disabled" : ""}>✕ Rifiuta</button>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")
+        : `<div class="meta-txt">Nessuna richiesta Supporter presente.</div>`;
+
+      $("supporterReqList").querySelectorAll("[data-sup-action]").forEach(btn => {
+        btn.onclick = async () => {
+          const act = btn.dataset.supAction;
+          const id = btn.dataset.supId;
+          const msg = act === "approva"
+            ? "Confermi di aver verificato la donazione su PayPal e vuoi attivare il piano Supporter?"
+            : "Vuoi segnare questa richiesta come rifiutata?";
+          if (!window.confirm(msg)) return;
+          try {
+            await adminFetch("/admin/supporter-requests/resolve", { method: "POST", body: { id, action: act } });
+            await loadAllData();
+          } catch (e) { alert(e.message); }
+        };
+      });
+    }
+
+    // RISPOSTA BREVO
+    function openReplyModal({ id, sourceType, userId, email, name, subject }) {
+      state.replyTicketId = id;
+      state.replySourceType = sourceType || "segnalazioni";
+      state.replyUserId = userId || null;
+      state.replyToName = name || "";
+      $("rEmail").value = email || "";
+      $("rSubject").value = subject || "Risposta Supporto CiavIA";
+      $("rMessage").value = "";
+      $("rCloseTicket").checked = true;
+      $("rSendBanner").checked = true;
+      $("replyError").textContent = "";
+      $("replyModal").classList.add("open");
+    }
+
+    // TAB 5: SEGNALAZIONI
+    function renderTickets() {
+      const all = state.segnalazioni || [];
+      const openList = all.filter(t => t.stato !== "chiusa");
+      const closedList = all.filter(t => t.stato === "chiusa");
+
+      const buildCard = (t) => {
+        const isOpen = t.stato !== "chiusa";
+        const dataRic = formatDateIT(t.created_at || t.creato_il);
+        const dataRisp = t.risposto_il ? formatDateIT(t.risposto_il) : null;
+        return `
+          <div class="ticket">
+            <div class="ticket-top">
+              <div>
+                <strong>#${escapeText(t.id)} — ${escapeText(t.oggetto || "Senza oggetto")}</strong>
+                <span class="pill ${isOpen ? "warn" : "ok"}">${isOpen ? "RICEVUTA" : "GESTITA"}</span>
+              </div>
+              <div class="meta-txt">${escapeText(t.nickname || "Utente")} (${escapeText(t.email || "")})</div>
+            </div>
+            <div class="meta-txt" style="font-family:var(--mono);">
+              Ricevuta: ${escapeText(dataRic)}${dataRisp ? ` • Risposto il: ${escapeText(dataRisp)}` : ""}
+            </div>
+            <div class="ticket-msg">${escapeText(t.messaggio || "")}</div>
+            <div class="row-actions">
+              <button type="button" class="primary" data-reply-ticket="${escapeText(t.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
+              <button type="button" data-toggle-ticket="${escapeText(t.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Segna gestita" : "Riapri"}</button>
+            </div>
+          </div>
+        `;
+      };
+
+      $("ticketsOpenList").innerHTML = openList.length ? openList.map(buildCard).join("") : `<div class="meta-txt">Nessuna segnalazione in attesa.</div>`;
+      $("ticketsClosedList").innerHTML = closedList.length ? closedList.map(buildCard).join("") : `<div class="meta-txt">Nessuna segnalazione gestita.</div>`;
+
+      ["ticketsOpenList", "ticketsClosedList"].forEach(cid => {
+        $(cid).querySelectorAll("[data-reply-ticket]").forEach(btn => {
+          btn.onclick = () => {
+            const t = all.find(x => String(x.id) === String(btn.dataset.replyTicket));
+            if (!t) return;
+            openReplyModal({
+              id: t.id, sourceType: "segnalazioni", userId: t.utente_id || null,
+              email: t.email || "", name: t.nickname || "", subject: `Re: ${t.oggetto || "Assistenza CiavIA"}`
+            });
+          };
+        });
+        $(cid).querySelectorAll("[data-toggle-ticket]").forEach(btn => {
+          btn.onclick = async () => {
+            const next = btn.dataset.nextStato;
+            if (!window.confirm(`Spostare la segnalazione #${btn.dataset.toggleTicket} in "${next === "chiusa" ? "Gestite" : "Ricevute"}"?`)) return;
+            try {
+              await adminFetch("/admin/support/status", { method: "POST", body: { id: btn.dataset.toggleTicket, stato: next, sourceType: "segnalazioni" } });
+              await loadAllData();
+            } catch (e) { alert(e.message); }
+          };
+        });
+      });
+    }
+
+    // TAB 6: REPORT TESTER
+    function renderTesterReports() {
+      const fb = state.feedback_tester || [];
+      const openList = fb.filter(item => item.stato !== "chiusa");
+      const closedList = fb.filter(item => item.stato === "chiusa");
+      if ($("testerOpenCount")) $("testerOpenCount").textContent = String(openList.length);
+      if ($("testerClosedCount")) $("testerClosedCount").textContent = String(closedList.length);
+      const findUserEmail = (uid) => (state.utenti || []).find(x => String(x.id) === String(uid))?.email || "";
+
+      const buildCard = (item) => {
+        const isOpen = item.stato !== "chiusa";
+        const email = findUserEmail(item.utente_id);
+        const dataRic = formatDateIT(item.created_at || item.creato_il);
+        const dataRisp = item.risposto_il ? formatDateIT(item.risposto_il) : null;
+        return `
+          <div class="ticket">
+            <div class="ticket-top">
+              <div>
+                <strong>${escapeText(item.nickname || "Tester")} (${escapeText(item.dispositivo || "n/d")})</strong>
+                <span class="pill ${isOpen ? "warn" : "ok"}">${isOpen ? "RICEVUTO" : "GESTITO"}</span>
+              </div>
+              <span class="pill">Semplicità ${item.voto_semplicita}★ • Velocità ${item.voto_velocita}★ • Utilità ${item.voto_utilita}★ • Grafica ${item.voto_grafica}★</span>
+            </div>
+            <div class="meta-txt" style="font-family:var(--mono);">
+              Ricevuto: ${escapeText(dataRic)}${dataRisp ? ` • Risposto il: ${escapeText(dataRisp)}` : ""}${email ? ` • ${escapeText(email)}` : ""}
+            </div>
+            <div class="meta-txt">Preferito: ${escapeText(item.modulo_preferito || "-")} • Da migliorare: ${escapeText(item.modulo_meno_utile || "-")}</div>
+            ${item.cosa_ha_bloccato ? `<div class="ticket-msg"><strong>Blocchi:</strong> ${escapeText(item.cosa_ha_bloccato)}</div>` : ""}
+            ${item.idee_nuove ? `<div class="ticket-msg"><strong>Idee:</strong> ${escapeText(item.idee_nuove)}</div>` : ""}
+            <div class="row-actions">
+              <button type="button" class="primary" data-reply-tester="${escapeText(item.id)}" ${!state.canWrite ? "disabled" : ""}>✉️ Rispondi via Brevo</button>
+              <button type="button" data-toggle-tester="${escapeText(item.id)}" data-next-stato="${isOpen ? "chiusa" : "aperta"}" ${!state.canWrite ? "disabled" : ""}>${isOpen ? "Segna gestito" : "Riapri"}</button>
+            </div>
+          </div>
+        `;
+      };
+
+      $("testerOpenList").innerHTML = openList.length ? openList.map(buildCard).join("") : `<div class="meta-txt">Nessun report tester in attesa.</div>`;
+      $("testerClosedList").innerHTML = closedList.length ? closedList.map(buildCard).join("") : `<div class="meta-txt">Nessun report tester gestito.</div>`;
+
+      ["testerOpenList", "testerClosedList"].forEach(cid => {
+        $(cid).querySelectorAll("[data-reply-tester]").forEach(btn => {
+          btn.onclick = () => {
+            const item = fb.find(x => String(x.id) === String(btn.dataset.replyTester));
+            if (!item) return;
+            openReplyModal({
+              id: item.id, sourceType: "feedback_tester", userId: item.utente_id || null,
+              email: findUserEmail(item.utente_id), name: item.nickname || "Tester",
+              subject: "Grazie per il tuo feedback Beta Tester — CiavIA"
+            });
+          };
+        });
+        $(cid).querySelectorAll("[data-toggle-tester]").forEach(btn => {
+          btn.onclick = async () => {
+            const next = btn.dataset.nextStato;
+            if (!window.confirm(`Spostare questo report in "${next === "chiusa" ? "Gestiti" : "Ricevuti"}"?`)) return;
+            try {
+              await adminFetch("/admin/support/status", { method: "POST", body: { id: btn.dataset.toggleTester, stato: next, sourceType: "feedback_tester" } });
+              await loadAllData();
+            } catch (e) { alert(e.message); }
+          };
+        });
+      });
+    }
+
+    // TAB 7: MODELLI IA
+    const MODULE_LABELS = {
+      concorsi: { name: "Concorsi inPA (Ricerca bandi)", web: true },
+      concorsi_quiz: { name: "Concorsi (Generazione Quiz)", web: false },
+      scrittura_pro: { name: "Scrittura Pro (Supporter/Dev)", web: false },
+      ia_pro: { name: "Controtesi Pro (Supporter/Dev)", web: false },
+      controtesi_doc: { name: "Controtesi Documenti (PDF/Testo)", web: false },
+      scrittura: { name: "Scrittura Base", web: false },
+      ia: { name: "Controtesi Standard", web: false },
+      viaggi: { name: "Viaggi & Esplora", web: true },
+      eventi: { name: "Eventi & Locali", web: true },
+      dieta: { name: "Alimentazione & Dieta", web: false },
+      sport: { name: "Sport (Extra AI)", web: true },
+      ricambi: { name: "Ricambi Auto/Moto", web: false },
+      build: { name: "PC Build & Upgrade", web: false },
+      cerca: { name: "Catalogo Giochi & Prezzi", web: true }
+    };
+
+    const PROFILE_BUTTONS = [
+      { id: "alta_qualita", label: "🚀 Alta Qualità", title: "4 Hydrogen → 3.8 → 3.6 → 3 → Flash Lite" },
+      { id: "bilanciato", label: "⚖️ Bilanciato", title: "3.8 → 3.6 → 3 → Flash Lite" },
+      { id: "standard", label: "⚡ Standard", title: "3.5 Flash Lite → 3.1 Flash Lite" },
+      { id: "risparmio", label: "🛡️ Risparmio", title: "Gemma 4 31B (solo testo)" }
+    ];
+
+    function renderModelsConfig() {
+      const cfg = state.models_config || {};
+      const keys = Object.keys(MODULE_LABELS);
+      if (!Object.keys(cfg).length) {
+        $("modelsConfigContainer").innerHTML = `<div style="padding:14px;" class="meta-txt">Configurazione modelli non ancora caricata dal server.</div>`;
+        return;
+      }
+
+      const rowsHtml = keys.map(modKey => {
+        const meta = MODULE_LABELS[modKey];
+        const currentProf = cfg[modKey] || "standard";
+        const btnsHtml = PROFILE_BUTTONS.map(p => {
+          const isActive = currentProf === p.id;
+          const isDisabled = !state.canWrite || (p.id === "risparmio" && meta.web);
+          const title = (p.id === "risparmio" && meta.web)
+            ? "Non disponibile: questa scheda usa la ricerca web"
+            : p.title;
+          return `
+            <button type="button" class="${isActive ? "primary active-mode" : ""}" title="${escapeText(title)}"
+              data-mod-key="${escapeText(modKey)}" data-prof-id="${escapeText(p.id)}" ${isDisabled ? "disabled" : ""}>
+              ${p.label}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeText(meta.name)}</strong><br>
+              <span class="meta-txt" style="font-family:var(--mono);">${escapeText(modKey)}${meta.web ? " • 🌐 Web Search" : " • 📝 Testo"}</span>
+            </td>
+            <td><div class="row-actions">${btnsHtml}</div></td>
+          </tr>
+        `;
+      }).join("");
+
+      $("modelsConfigContainer").innerHTML = `
+        <table>
+          <thead><tr><th>Scheda / Modulo</th><th>Profilo Attivo (click per cambiare)</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      $("modelsConfigContainer").querySelectorAll("[data-mod-key]").forEach(btn => {
+        btn.onclick = async () => {
+          btn.disabled = true;
+          try {
+            const res = await adminFetch("/admin/models-config", {
+              method: "POST",
+              body: { modulo: btn.dataset.modKey, profilo: btn.dataset.profId }
+            });
+            state.models_config = res.config || { ...state.models_config, [btn.dataset.modKey]: btn.dataset.profId };
+            renderModelsConfig();
+          } catch (e) {
+            alert(e.message);
+            renderModelsConfig();
+          }
+        };
+      });
+    }
+    function renderControtesiTab() {
+      const st = state.controtesi_status || {};
+      const cfg = state.models_config || st.config || {};
+      const logs = st.recentLogs || [];
+      const topModel = Object.entries(st.modelCounts || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
+
+      if ($("ctKpiGrid")) {
+        $("ctKpiGrid").innerHTML = `
+          <div class="kpi">
+            <div class="label">Chiamate Oggi</div>
+            <div class="val">${Number(st.todayCount || 0)}</div>
+            <div class="sub">Documenti recenti: ${Number(st.docCount || 0)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Sfide Attive</div>
+            <div class="val">${Number(st.activeChallenges || 0)}</div>
+            <div class="sub">Concluse in sessione: ${Number(st.finishedChallenges || 0)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Latenza Media</div>
+            <div class="val">${st.avgMs ? `${(st.avgMs / 1000).toFixed(1)}s` : "-"}</div>
+            <div class="sub">Più usato: ${escapeText(topModel)}</div>
+          </div>
+        `;
+      }
+
+      const ctKeys = [
+        { key: "ia", name: "Controtesi Standard (Sfida & Libera)", note: "1 token = 4 round Sfida • Testo", allowGemma: true },
+        { key: "ia_pro", name: "Controtesi Pro (Supporter / Dev)", note: "Profilo avanzato • Testo", allowGemma: true },
+        { key: "controtesi_doc", name: "Controtesi Documenti (PDF / Testo)", note: "Analisi critica allegati (1 token)", allowGemma: false }
+      ];
+
+      if ($("ctModelsWrap")) {
+        $("ctModelsWrap").innerHTML = `
+          <table>
+            <thead><tr><th>Modalità Controtesi</th><th>Profilo Attivo</th></tr></thead>
+            <tbody>
+              ${ctKeys.map(item => {
+                const cur = cfg[item.key] || "standard";
+                const btns = PROFILE_BUTTONS.map(p => {
+                  const isAct = cur === p.id;
+                  const dis = !state.canWrite || (p.id === "risparmio" && !item.allowGemma);
+                  const ttl = (p.id === "risparmio" && !item.allowGemma)
+                    ? "Non disponibile per analisi PDF"
+                    : p.title;
+                  return `<button type="button" class="${isAct ? "primary active-mode" : ""}" title="${escapeText(ttl)}" data-ct-mod="${item.key}" data-ct-prof="${p.id}" ${dis ? "disabled" : ""}>${p.label}</button>`;
+                }).join("");
+                return `
+                  <tr>
+                    <td><strong>${escapeText(item.name)}</strong><br><span class="meta-txt">${escapeText(item.note)}</span></td>
+                    <td><div class="row-actions">${btns}</div></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+
+        $("ctModelsWrap").querySelectorAll("[data-ct-mod]").forEach(btn => {
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              const res = await adminFetch("/admin/models-config", {
+                method: "POST",
+                body: { modulo: btn.dataset.ctMod, profilo: btn.dataset.ctProf }
+              });
+              state.models_config = res.config || { ...state.models_config, [btn.dataset.ctMod]: btn.dataset.ctProf };
+              renderModelsConfig();
+              renderControtesiTab();
+            } catch (e) {
+              alert(e.message);
+              renderControtesiTab();
+            }
+          };
+        });
+      }
+
+      if ($("ctLogsWrap")) {
+        $("ctLogsWrap").innerHTML = logs.length
+          ? `
+            <table>
+              <thead><tr><th>Data</th><th>Tipo</th><th>Modello Effettivo</th><th>Latenza</th></tr></thead>
+              <tbody>
+                ${logs.map(l => `
+                  <tr>
+                    <td style="white-space:nowrap;">${escapeText(formatDateIT(l.created_at || l.data_giorno))}</td>
+                    <td><span class="pill ${l.modulo === "controtesi_doc" ? "warn" : "ok"}">${l.modulo === "controtesi_doc" ? "DOCUMENTO" : "DIALOGO"}</span></td>
+                    <td style="font-family:var(--mono);font-weight:700;">${escapeText(l.modello || "-")}</td>
+                    <td style="font-family:var(--mono);">${l.durata_ms ? `${(Number(l.durata_ms) / 1000).toFixed(2)}s` : "-"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `
+          : `<div style="padding:14px;" class="meta-txt">Nessuna chiamata Controtesi registrata finora.</div>`;
+      }
+    }
+
+    $("ctRefreshBtn")?.addEventListener("click", async () => {
+      try {
+        state.controtesi_status = await adminFetch("/admin/controtesi-status");
+        renderControtesiTab();
+      } catch (e) { alert(e.message); }
+    });
+    function buildArcLogoSvg(u) {
+      const sz = Number(u.logoSize || 44);
+      const glow = Number(u.logoGlow || 0);
+      return `
+        <svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="none" style="display:block;flex-shrink:0;filter:${glow ? `drop-shadow(0 0 ${glow}px ${u.logoDotColor})` : "none"};">
+          <defs>
+            <linearGradient id="admArcGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="${u.logoColorStart}" />
+              <stop offset="100%" stop-color="${u.logoColorEnd}" />
+            </linearGradient>
+          </defs>
+          <path d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#admArcGrad)" stroke-width="13" stroke-linecap="round" />
+          <circle cx="52" cy="50" r="10.5" fill="${u.logoDotColor}" />
+        </svg>
+      `;
+    }
+
+    const FONT_MAP = {
+      system: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      sans: '"Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      rounded: '"Nunito", "Quicksand", ui-rounded, "Segoe UI", sans-serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+    };
+
+    function hexToRgba(hex, pct) {
+      const h = String(hex || "#1e293b").replace("#", "");
+      const full = h.length === 3 ? h.split("").map(c => c + c).join("") : h.padEnd(6, "0");
+      const r = parseInt(full.slice(0, 2), 16) || 30;
+      const g = parseInt(full.slice(2, 4), 16) || 41;
+      const b = parseInt(full.slice(4, 6), 16) || 59;
+      return `rgba(${r}, ${g}, ${b}, ${(Number(pct ?? 92) / 100).toFixed(2)})`;
+    }
+
+    const LOOP_PALETTES = [
+      UI_PRESETS.notte_blu,
+      UI_PRESETS.emerald_glass,
+      UI_PRESETS.amber_night,
+      UI_PRESETS.cyber_violet
+    ];
+    let loopPreviewTimer = null;
+    let loopPaletteIdx = 0;
+
+    function stopLoopPreview() {
+      if (loopPreviewTimer) {
+        clearInterval(loopPreviewTimer);
+        loopPreviewTimer = null;
+      }
+    }
+
+    function readUiForm() {
+      return {
+        stylePreset: activePresetKey || "custom",
+        brandName: $("uiBrandName").value.trim() || "Ciav",
+        defaultTheme: $("uiDefaultTheme").value,
+        hideIaLabel: $("uiHideIa").checked,
+        logoColorStart: $("uiLogoStart").value,
+        logoColorEnd: $("uiLogoEnd").value,
+        logoDotColor: $("uiLogoDot").value,
+        logoSize: Number($("uiLogoSize").value || 44),
+        logoGlow: Number($("uiLogoGlow").value || 0),
+        iconMenu: $("uiIconMenu").value.trim() || "☰",
+        iconHome: $("uiIconHome").value.trim() || "🏠",
+        iconProfile: $("uiIconProfile").value.trim() || "👤",
+        navBtnHeight: Number($("uiNavHeight").value || 44),
+        navBtnRadius: Number($("uiNavRadius").value || 999),
+        navFontSize: Number($("uiNavFont").value || 13.5),
+        navAccentColor: $("uiNavAccent").value,
+        navGlow: Number($("uiNavGlow").value || 0),
+        bannerGradStart: $("uiBanStart").value,
+        bannerGradEnd: $("uiBanEnd").value,
+        bannerBorderColor: $("uiBanBorder").value,
+        bannerRadius: Number($("uiBanRadius").value || 20),
+        bannerGlow: Number($("uiBanGlow").value || 0),
+        fontFamily: $("uiFontFamily").value || "system",
+        accentColor: $("uiAccentColor").value || "#3b82f6",
+        bgColorDark: $("uiBgStart").value || "#0f172a",
+        bgGradEndDark: $("uiBgEnd").value || "#090e1a",
+        cardBgDark: $("uiCardBg").value || "#1e293b",
+        cardOpacity: Number($("uiCardOpacity").value ?? 92),
+        cardBlur: Number($("uiCardBlur").value ?? 8),
+        cardBorderColor: $("uiCardBorder").value || "#334155",
+        cardRadius: Number($("uiCardRadius").value ?? 20),
+        cardGlow: Number($("uiCardGlow").value ?? 0)
+      };
+    }
+
+    function writeUiForm(raw = {}) {
+      const u = { ...(state.defaults_ui || {}), ...(state.ui_theme || {}), ...raw };
+      if (!$("uiBrandName")) return;
+      $("uiBrandName").value = u.brandName || "Ciav";
+      $("uiDefaultTheme").value = u.defaultTheme || "dark";
+      $("uiHideIa").checked = u.hideIaLabel !== false;
+      $("uiLogoStart").value = u.logoColorStart || "#ffffff";
+      $("uiLogoEnd").value = u.logoColorEnd || "#2563eb";
+      $("uiLogoDot").value = u.logoDotColor || "#06b6d4";
+      $("uiLogoSize").value = u.logoSize ?? 44;
+      $("uiLogoGlow").value = u.logoGlow ?? 14;
+      $("uiIconMenu").value = u.iconMenu || "☰";
+      $("uiIconHome").value = u.iconHome || "🏠";
+      $("uiIconProfile").value = u.iconProfile || "👤";
+      $("uiNavHeight").value = u.navBtnHeight ?? 44;
+      $("uiNavRadius").value = u.navBtnRadius ?? 999;
+      $("uiNavFont").value = u.navFontSize ?? 13.5;
+      $("uiNavAccent").value = u.navAccentColor || "#3b82f6";
+      $("uiNavGlow").value = u.navGlow ?? 10;
+      $("uiBanStart").value = u.bannerGradStart || "#1e3a8a";
+      $("uiBanEnd").value = u.bannerGradEnd || "#0f172a";
+      $("uiBanBorder").value = u.bannerBorderColor || "#3b82f6";
+      $("uiBanRadius").value = u.bannerRadius ?? 20;
+      $("uiBanGlow").value = u.bannerGlow ?? 12;
+      $("uiFontFamily").value = u.fontFamily || "system";
+      $("uiAccentColor").value = u.accentColor || "#3b82f6";
+      $("uiBgStart").value = u.bgColorDark || "#0f172a";
+      $("uiBgEnd").value = u.bgGradEndDark || "#090e1a";
+      $("uiCardBg").value = u.cardBgDark || "#1e293b";
+      $("uiCardOpacity").value = u.cardOpacity ?? 92;
+      $("uiCardBlur").value = u.cardBlur ?? 8;
+      $("uiCardBorder").value = u.cardBorderColor || "#334155";
+      $("uiCardRadius").value = u.cardRadius ?? 20;
+      $("uiCardGlow").value = u.cardGlow ?? 0;
+    }
+
+    function syncPresetButtons() {
+      document.querySelectorAll("[data-ui-preset]").forEach(btn => {
+        btn.classList.toggle("active-preset", btn.dataset.uiPreset === activePresetKey);
+      });
+    }
+
+    function updateUiPreview() {
+      const u = readUiForm();
+      const box = $("uiLivePreview");
+      const ban = $("uiPrevBanner");
+      const card = $("uiPrevCard");
+      if (!box || !ban || !card) return;
+
+      box.style.background = `linear-gradient(160deg, ${u.bgColorDark}, ${u.bgGradEndDark})`;
+      box.style.fontFamily = FONT_MAP[u.fontFamily] || FONT_MAP.system;
+
+      ban.style.background = `linear-gradient(135deg, ${u.bannerGradStart}, ${u.bannerGradEnd})`;
+      ban.style.borderColor = u.bannerBorderColor;
+      ban.style.borderRadius = `${u.bannerRadius}px`;
+      ban.style.boxShadow = u.bannerGlow ? `0 0 ${u.bannerGlow}px ${u.bannerBorderColor}55` : "none";
+
+      $("uiPrevLogoWrap").innerHTML = buildArcLogoSvg(u);
+      $("uiPrevBrand").textContent = u.brandName;
+
+      const applyBtn = (el, txt) => {
+        el.textContent = txt;
+        el.style.height = `${u.navBtnHeight}px`;
+        el.style.borderRadius = `${u.navBtnRadius}px`;
+        el.style.fontSize = `${u.navFontSize}px`;
+        el.style.borderColor = u.navAccentColor;
+        el.style.boxShadow = u.navGlow ? `0 0 ${u.navGlow}px ${u.navAccentColor}55` : "none";
+      };
+      applyBtn($("uiPrevBtnMenu"), `${u.iconMenu} Menu`);
+      applyBtn($("uiPrevBtnHome"), `${u.iconHome} Home`);
+      applyBtn($("uiPrevBtnProf"), `${u.iconProfile} Profilo`);
+
+      card.style.background = hexToRgba(u.cardBgDark, u.cardOpacity);
+      card.style.backdropFilter = u.cardBlur ? `blur(${u.cardBlur}px)` : "none";
+      card.style.webkitBackdropFilter = u.cardBlur ? `blur(${u.cardBlur}px)` : "none";
+      card.style.borderColor = u.cardBorderColor;
+      card.style.borderRadius = `${u.cardRadius}px`;
+      card.style.boxShadow = u.cardGlow ? `0 0 ${u.cardGlow}px ${u.accentColor}55` : "none";
+      $("uiPrevAccentPill").style.background = u.accentColor;
+    }
+
+    function renderUiTab() {
+      stopLoopPreview();
+      if (state.ui_theme?.stylePreset === "loop_colori") {
+        activePresetKey = "loop_colori";
+      }
+      writeUiForm();
+      syncPresetButtons();
+      $("uiSaveBtn").disabled = !state.canWrite;
+      $("uiResetBtn").disabled = !state.canWrite;
+      updateUiPreview();
+    }
+
+    document.querySelectorAll("[data-ui-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.uiPreset;
+        stopLoopPreview();
+        activePresetKey = key;
+        const keepBrand = $("uiBrandName")?.value.trim() || state.ui_theme?.brandName || "Ciav";
+
+        if (key === "loop_colori") {
+          loopPaletteIdx = 0;
+          writeUiForm({ ...LOOP_PALETTES[0], brandName: keepBrand });
+          syncPresetButtons();
+          updateUiPreview();
+          $("uiSaveMsg").textContent = "🌈 Anteprima Loop Colori attiva (cambia ogni 1,6s — premi Salva per lanciare)";
+          loopPreviewTimer = setInterval(() => {
+            loopPaletteIdx = (loopPaletteIdx + 1) % LOOP_PALETTES.length;
+            writeUiForm({ ...LOOP_PALETTES[loopPaletteIdx], brandName: keepBrand });
+            updateUiPreview();
+          }, 1600);
+          return;
+        }
+
+        const preset = UI_PRESETS[key];
+        if (!preset) return;
+        writeUiForm({ ...preset, brandName: keepBrand });
+        syncPresetButtons();
+        updateUiPreview();
+        $("uiSaveMsg").textContent = `👁️ Anteprima attiva: ${btn.querySelector(".p-title")?.textContent || key} (non ancora salvato)`;
+      };
+    });
+
+    ["uiBrandName","uiDefaultTheme","uiHideIa","uiLogoStart","uiLogoEnd","uiLogoDot","uiLogoSize","uiLogoGlow",
+     "uiIconMenu","uiIconHome","uiIconProfile","uiNavHeight","uiNavRadius","uiNavFont","uiNavAccent","uiNavGlow",
+     "uiBanStart","uiBanEnd","uiBanBorder","uiBanRadius","uiBanGlow",
+     "uiFontFamily","uiAccentColor","uiBgStart","uiBgEnd","uiCardBg","uiCardOpacity","uiCardBlur","uiCardBorder","uiCardRadius","uiCardGlow"].forEach(id => {
+      $(id)?.addEventListener("input", () => {
+        stopLoopPreview();
+        activePresetKey = null;
+        syncPresetButtons();
+        updateUiPreview();
+      });
+      $(id)?.addEventListener("change", () => {
+        stopLoopPreview();
+        activePresetKey = null;
+        syncPresetButtons();
+        updateUiPreview();
+      });
+    });
+
+    $("uiSaveBtn")?.addEventListener("click", async () => {
+      $("uiSaveMsg").textContent = "Salvataggio...";
+      try {
+        const payload = readUiForm();
+        const res = await adminFetch("/admin/app-config", { method: "POST", body: { ui_theme: payload } });
+        state.ui_theme = res.ui_theme || payload;
+        $("uiSaveMsg").textContent = res.dbWarning ? `⚠️ In memoria (${res.dbWarning})` : "✅ Aspetto salvato e attivo";
+      } catch (e) { $("uiSaveMsg").textContent = `❌ ${e.message}`; }
+    });
+
+    $("uiResetBtn")?.addEventListener("click", () => {
+      if (!window.confirm("Ripristinare i valori predefiniti dell'interfaccia?")) return;
+      activePresetKey = null;
+      state.ui_theme = { ...(state.defaults_ui || {}) };
+      renderUiTab();
+      $("uiSaveMsg").textContent = "Valori ripristinati: premi Salva per confermare.";
+    });
+    // CARICAMENTO DATI
+    async function loadAllData() {
+      const ping = await adminFetch("/admin/ping");
+      state.role = ping.role || "admin";
+      state.canWrite = Boolean(ping.canWrite);
+      state.emergencyMode = ping.emergencyMode || "normal";
+      state.maintenanceMessage = ping.maintenanceMessage || "Stiamo effettuando un breve aggiornamento. Torniamo online tra poco!";
+      if ($("emMessageInput")) $("emMessageInput").value = state.maintenanceMessage;
+      state.dbActive = Boolean(ping.db);
+
+      $("roleBadge").textContent = state.role.toUpperCase();
+      $("roleBadge").className = `pill ${state.canWrite ? "ok" : "warn"}`;
+      $("dbBadge").textContent = `DB: ${state.dbActive ? "ATTIVO" : "OFF"}`;
+      $("dbBadge").className = `pill ${state.dbActive ? "ok" : "err"}`;
+      renderEmergencyBadge();
+
+      if (!state.canWrite) {
+        setBanner("Modalità sola lettura attiva: puoi consultare i dati ma non modificare nulla.", "warn");
+      } else if (state.emergencyMode !== "normal") {
+        setBanner(`Attenzione: servizio attualmente in modalità "${state.emergencyMode}".`, "err");
+      } else {
+        setBanner("", "ok");
+      }
+
+      const [ov, sup, supReq, modCfg, appCfg, ctStatus] = await Promise.all([
+        adminFetch("/admin/overview"),
+        adminFetch("/admin/support"),
+        adminFetch("/admin/supporter-requests").catch(() => ({ requests: [] })),
+        adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} })),
+        adminFetch("/admin/app-config").catch(() => ({ modules: state.app_modules, banner: state.app_banner })),
+        adminFetch("/admin/controtesi-status").catch(() => null)
+      ]);
+
+      state.utenti = ov.utenti || [];
+      state.ricerche_giornaliere = ov.ricerche_giornaliere || [];
+      state.segnalazioni = sup.segnalazioni || [];
+      state.feedback_tester = sup.feedback_tester || [];
+      state.supporter_requests = supReq.requests || [];
+      state.models_config = modCfg.config || {};
+      state.models_profili = modCfg.profili || {};
+      if (appCfg.modules) state.app_modules = appCfg.modules;
+      if (appCfg.banner) state.app_banner = appCfg.banner;
+      if (appCfg.ui_theme) state.ui_theme = appCfg.ui_theme;
+      if (appCfg.defaults_ui) state.defaults_ui = appCfg.defaults_ui;
+      renderKpisAndBadges();
+      renderModulesTab();
+      renderBannerTab();
+      renderUiTab();
+      renderUsers();
+      renderSupporterRequests();
+      renderTickets();
+      renderTesterReports();
+      renderModelsConfig();
+      state.controtesi_status = ctStatus;
+      renderControtesiTab();
+    }
+
+    // Emergenze
+    document.querySelectorAll("[data-em-mode]").forEach(btn => {
+      btn.onclick = () => {
+        const targetMode = btn.dataset.emMode;
+        const msg = ($("emMessageInput")?.value || "").trim();
+        const labels = {
+          normal: "ripristinare il funzionamento OPERATIVO per tutti",
+          all_blocked: "attivare SITO IN MANUTENZIONE per tutti gli utenti",
+          admin_only: "attivare MANUTENZIONE lasciando il servizio libero solo per te (Admin)",
+          total_lock: "attivare il BLOCCO TOTALE del backend"
+        };
+        openDoubleConfirm(`Stai per ${labels[targetMode] || targetMode}.`, async () => {
+          await adminFetch("/admin/emergency", { method: "POST", body: { mode: targetMode, message: msg } });
+          await loadAllData();
+        });
+      };
+    });
+
+    // Risposta Brevo
+    $("cancelReplyModal").onclick = () => $("replyModal").classList.remove("open");
+    $("sendReplyBtn").onclick = async () => {
+      $("replyError").textContent = "";
+      if (!window.confirm(`Inviare questa risposta email a ${$("rEmail").value}?`)) return;
+      try {
+        await adminFetch("/admin/support/reply", {
+          method: "POST",
+          body: {
+            id: state.replyTicketId,
+            sourceType: state.replySourceType || "segnalazioni",
+            userId: state.replyUserId || null,
+            toEmail: $("rEmail").value,
+            toName: state.replyToName || "",
+            subject: $("rSubject").value,
+            message: $("rMessage").value,
+            closeTicket: $("rCloseTicket").checked,
+            sendBanner: $("rSendBanner").checked
+          }
+        });
+        $("replyModal").classList.remove("open");
+        await loadAllData();
+      } catch (e) { $("replyError").textContent = e.message; }
+    };
+
+    $("userSearch").oninput = renderUsers;
+    
+    $("refreshBtn").onclick = () => loadAllData().catch(err => alert(err.message));
+
+    $("lockBtn").onclick = () => {
+      sessionStorage.removeItem(SESSION_KEY_STORE);
+      state.key = "";
+      $("btn-apri-diagnostica")?.classList.add("hidden");
+      $("appScreen").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      $("adminKeyInput").value = "";
+      if ($("totpCodeInput")) $("totpCodeInput").value = "";
+    };
+
+    $("loginBtn").onclick = async () => {
+      $("loginError").textContent = "";
+      const baseUrl = $("apiUrlInput").value.trim();
+      const key = $("adminKeyInput").value.trim();
+      const totpCode = ($("totpCodeInput")?.value || "").replace(/\s+/g, "").trim();
+
+      if (!baseUrl || !key) {
+        $("loginError").textContent = "Inserisci URL del server e chiave.";
+        return;
+      }
+
+      $("loginBtn").disabled = true;
+      try {
+        const res = await fetch(`${baseUrl.replace(/\/+$/, "")}/admin/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key, totpCode })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.errore || `Errore HTTP ${res.status}`);
+
+        const sessionToken = data.sessionToken || key;
+        state.baseUrl = baseUrl;
+        state.key = sessionToken;
+
+        await loadAllData();
+        sessionStorage.setItem(SESSION_URL_STORE, baseUrl);
+        sessionStorage.setItem(SESSION_KEY_STORE, sessionToken);
+        if ($("totpCodeInput")) $("totpCodeInput").value = "";
+        $("btn-apri-diagnostica")?.classList.remove("hidden");
+        $("loginScreen").classList.add("hidden");
+        $("appScreen").classList.remove("hidden");
+      } catch (e) {
+        $("loginError").textContent = e.message;
+      } finally {
+        $("loginBtn").disabled = false;
+      }
+    };
+
+    (async function autoRestoreSession() {
+      const savedUrl = sessionStorage.getItem(SESSION_URL_STORE);
+      const savedKey = sessionStorage.getItem(SESSION_KEY_STORE);
+      if (savedUrl) $("apiUrlInput").value = savedUrl;
+      if (savedUrl && savedKey) {
+        state.baseUrl = savedUrl;
+        state.key = savedKey;
+        try {
+          await loadAllData();
+          $("btn-apri-diagnostica")?.classList.remove("hidden");
+          $("loginScreen").classList.add("hidden");
+          $("appScreen").classList.remove("hidden");
+        } catch {
+          sessionStorage.removeItem(SESSION_KEY_STORE);
+          $("btn-apri-diagnostica")?.classList.add("hidden");
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

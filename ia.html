@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Controtesi — Ciav</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-end: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.95);
+      --surface-subtle: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+      --radius: 20px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --bg-end: #090e1a;
+      --card: rgba(30, 41, 59, 0.92);
+      --surface-subtle: rgba(15, 23, 42, 0.72);
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(180, 83, 9, 0.22);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(185, 28, 28, 0.24);
+      --err-text: #f87171;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg), var(--bg-end));
+      color: var(--text);
+      padding: 16px 14px;
+    }
+
+    /* SPAZIO DI SICUREZZA SUL CONTAINER (NON SCHIACCIATO DA quota.js SU MOBILE) */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: 108px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar { display: flex; flex-direction: column; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .top-controls { display: flex; flex-direction: column; gap: 8px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .ct-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 2px 2px 0;
+    }
+
+    .ct-strip-left, .ct-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .ct-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .ct-icon-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .ct-icon-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ct-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .ct-badge-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .ct-active-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .ct-round-group { display: inline-flex; align-items: center; gap: 8px; }
+    .ct-round-dots { display: inline-flex; align-items: center; gap: 5px; }
+    .ct-dot { width: 22px; height: 6px; border-radius: 999px; background: var(--border); transition: 0.2s; }
+    .ct-dot.done { background: var(--primary); }
+    .ct-dot.current { background: var(--warn-text); }
+
+    .ct-emoji-strip { display: inline-flex; align-items: center; gap: 5px; }
+    .ct-emoji-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+      padding: 0;
+    }
+    .ct-emoji-btn.active { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.08); }
+
+    .ct-stage {
+      min-height: 40vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ct-choice-wrap {
+      margin: auto;
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .ct-choice-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .ct-choice-card:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+    .ct-choice-icon { font-size: 32px; line-height: 1; }
+    .ct-choice-title { font-size: 15px; font-weight: 800; }
+
+    .ct-msg {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ct-msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 5px; }
+    .ct-msg.bot { align-self: flex-start; background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 5px; }
+    .ct-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .ct-msg.user .ct-msg-meta { color: rgba(255, 255, 255, 0.85); }
+    .ct-msg-foot { margin-top: 8px; display: flex; justify-content: flex-end; }
+
+    .ct-mini-save {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ct-mini-save:hover { border-color: var(--primary); color: var(--primary); }
+
+    .ct-verdict-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .ct-verdict-card.win { background: var(--ok-bg); border-color: var(--ok-text); }
+    .ct-verdict-card.lose { background: var(--err-bg); border-color: var(--err-text); }
+    .ct-verdict-title { font-size: 16px; font-weight: 900; }
+    .ct-verdict-sub { font-size: 13px; color: var(--text); white-space: pre-line; }
+
+    /* COMPOSITORE (RESTA SOPRA IL DOCK GRAZIE AL PADDING-BOTTOM DEL CONTAINER) */
+    .ct-composer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ct-doc-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .ct-doc-chip button { border: none; background: transparent; color: var(--text); font-weight: 900; cursor: pointer; font-size: 14px; }
+
+    .ct-composer-row { display: flex; align-items: flex-end; gap: 8px; }
+
+    .ct-send-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+    .ct-send-btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .ct-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .ct-attach-btn {
+      flex-shrink: 0;
+      width: 42px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ct-attach-btn:hover:not(:disabled) { border-color: var(--primary); }
+
+    .ct-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 140px;
+      resize: none;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      outline: none;
+    }
+    .ct-input:focus { border-color: var(--primary); }
+
+    .ct-err-line { font-size: 12px; font-weight: 700; color: var(--err-text); padding: 0 2px; }
+
+    .ct-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 10000;
+    }
+    .ct-modal-bg.open { display: flex; }
+
+    .ct-modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ct-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .ct-modal-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .ct-modal p, .ct-modal li { font-size: 13.5px; line-height: 1.55; color: var(--text); margin: 0; }
+    .ct-modal ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .ct-modal .muted { color: var(--muted); font-size: 12.5px; }
+
+    .ct-ag-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ct-ag-tab {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ct-ag-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .ct-ag-list { display: flex; flex-direction: column; gap: 8px; }
+    .ct-ag-item {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ct-ag-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+    .ct-ag-title { font-size: 13.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ct-ag-meta { font-size: 11.5px; color: var(--muted); }
+    .ct-ag-body { font-size: 13px; line-height: 1.5; white-space: pre-wrap; padding-top: 8px; border-top: 1px solid var(--border); }
+    .ct-ag-actions { display: flex; justify-content: flex-end; gap: 6px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-left">
+        <img src="Assets/app_icon.ico" alt="Ciav" class="brand-logo" />
+        <div class="brand-text">
+          <h1>⚖️ Controtesi</h1>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="utility-toolbar">
+          <a href="index.html" class="tool-btn" aria-label="Home"><span>🏠</span></a>
+          <a href="login.html" class="tool-btn" aria-label="Profilo">
+            <span>👤</span>
+            <span data-profile-label>Accedi</span>
+          </a>
+          <span data-quota-badge style="display:none;">⭐ 3/3</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="ct-top-strip">
+      <div class="ct-strip-left">
+        <span id="ctStatsPill" class="ct-pill">⭐ 0 • 🏆 0</span>
+      </div>
+      <div class="ct-strip-right">
+        <button type="button" id="btnProToggle" class="ct-icon-btn hidden" title="Profilo avanzato">⚡</button>
+        <button type="button" id="btnSaveFree" class="ct-icon-btn hidden" title="Salva in Agenda">💾</button>
+        <button type="button" id="btnReset" class="ct-icon-btn hidden" title="Nuova sessione">🔄</button>
+        <button type="button" id="btnAgenda" class="ct-icon-btn" title="Agenda salvati">
+          <span>🗂️</span>
+          <span id="agendaCountBadge" class="ct-badge-count hidden">0</span>
+        </button>
+        <button type="button" id="btnInfo" class="ct-icon-btn" title="Metodo e regole">ℹ️</button>
+      </div>
+    </div>
+
+    <div id="ctActiveBar" class="ct-active-bar hidden">
+      <button type="button" id="btnModeToggle" class="ct-icon-btn active" title="Sfida 4 round">📈 Sfida</button>
+
+      <div id="roundGroup" class="ct-round-group">
+        <div class="ct-round-dots" id="roundDots">
+          <span class="ct-dot current"></span>
+          <span class="ct-dot"></span>
+          <span class="ct-dot"></span>
+          <span class="ct-dot"></span>
+        </div>
+        <span id="roundEmoji" style="font-size:16px;" title="Livello attuale">😳</span>
+      </div>
+
+      <div id="emojiStrip" class="ct-emoji-strip hidden">
+        <button type="button" class="ct-emoji-btn active" data-level="1" title="Timido">😳</button>
+        <button type="button" class="ct-emoji-btn" data-level="2" title="Soft">😏</button>
+        <button type="button" class="ct-emoji-btn" data-level="3" title="Tagliente">🔪</button>
+        <button type="button" class="ct-emoji-btn" data-level="4" title="Arrogante">👑</button>
+      </div>
+    </div>
+
+    <section id="ctStage" class="card ct-stage">
+      <div id="ctChoiceWrap" class="ct-choice-wrap">
+        <button type="button" id="pickTesiBtn" class="ct-choice-card">
+          <span class="ct-choice-icon">⚖️</span>
+          <span class="ct-choice-title">Tesi</span>
+        </button>
+        <button type="button" id="pickDocBtn" class="ct-choice-card">
+          <span class="ct-choice-icon">📄</span>
+          <span class="ct-choice-title">Documento</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card ct-composer-wrap">
+      <div id="docChip" class="ct-doc-chip hidden">
+        <span id="docChipName">📄 documento.pdf</span>
+        <button type="button" id="btnRemoveDoc" title="Rimuovi documento">✕</button>
+      </div>
+
+      <div class="ct-composer-row">
+        <button type="button" id="btnSend" class="ct-send-btn" title="Invia">➤</button>
+        <button type="button" id="btnAttach" class="ct-attach-btn" title="Allega PDF o testo (max 3 MB)">📎</button>
+        <input type="file" id="docFileInput" class="hidden" accept=".pdf,.txt,.md,.csv,application/pdf,text/plain,text/markdown,text/csv" />
+        <textarea id="ctInput" class="ct-input" rows="1" placeholder="Scrivi la tua tesi..."></textarea>
+      </div>
+
+      <div id="ctErrLine" class="ct-err-line hidden"></div>
+    </section>
+  </div>
+
+  <div id="agendaModal" class="ct-modal-bg">
+    <div class="ct-modal modal-box">
+      <div class="ct-modal-head">
+        <h2>🗂️ Agenda Controtesi</h2>
+        <button type="button" id="btnCloseAgenda" class="ct-icon-btn">✕</button>
+      </div>
+      <div class="ct-ag-tabs">
+        <button type="button" class="ct-ag-tab active" data-ag-tab="doc">📄 Documenti</button>
+        <button type="button" class="ct-ag-tab" data-ag-tab="tesi">⚖️ Tesi & Sfide</button>
+      </div>
+      <div id="agendaList" class="ct-ag-list"></div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="ct-modal-bg">
+    <div class="ct-modal modal-box">
+      <div class="ct-modal-head">
+        <h2>ℹ️ Cos'è Controtesi</h2>
+        <button type="button" id="btnCloseInfo" class="ct-icon-btn">✕</button>
+      </div>
+      <p><strong>Controtesi</strong> è una palestra di pensiero critico basata su tre pilastri:</p>
+      <ul>
+        <li><strong>Falsificazione (Karl Popper):</strong> un'idea è solida solo se regge ai tentativi mirati di smentirla.</li>
+        <li><strong>Metodo Socratico:</strong> domande secche per far emergere falle e presupposti nascosti.</li>
+        <li><strong>Red Teaming:</strong> simulazione di un oppositore rigoroso per testare tesi, esami, colloqui o documenti.</li>
+      </ul>
+      <p><strong>Modalità e Token:</strong></p>
+      <ul>
+        <li><strong>📈 Sfida (4 round):</strong> scala automaticamente da 😳 Timido a 👑 Arrogante. Costa <strong>1 solo token</strong> per tutti e 4 i round. Se la tesi sopravvive ottieni <strong>+1 token bonus</strong> (max 2/giorno condivisi con Concorsi) e ogni <strong>3 vittorie = ⭐ 1 Stella</strong>.</li>
+        <li><strong>Libera:</strong> scegli il livello fisso (😳 😏 🔪 👑) e discuti senza limiti (1 token a invio).</li>
+        <li><strong>📄 Documento:</strong> carica un <strong>PDF</strong> (fino a 3 MB) o un file <strong>.txt / .md / .csv</strong> per l'analisi critica strutturata (1 token). Il file non viene mai salvato sul server.</li>
+      </ul>
+      <p class="muted">Il tono provocatorio riguarda sempre le idee, mai la persona.</p>
+    </div>
+  </div>
+
+  <script src="quota.js"></script>
+  <script>
+    (function () {
+      const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+      const PROGRESS_KEY = "ciavia_concorsi_progress_v1";
+      const SAVED_KEY = "ciavia_controtesi_saved_v1";
+      const STATE_KEY = "ciavia_controtesi_state_v1";
+      const LEVEL_EMOJI = { 1: "😳", 2: "😏", 3: "🔪", 4: "👑" };
+      const LEVEL_NAMES = { 1: "😳 Timido", 2: "😏 Soft", 3: "🔪 Tagliente", 4: "👑 Arrogante" };
+
+      const $ = (id) => document.getElementById(id);
+
+      const state = {
+        started: false,
+        challengeMode: true,
+        selectedLevel: 2,
+        challengeId: null,
+        round: 0,
+        finished: false,
+        verdict: null,
+        usePro: false,
+        proAvailable: false,
+        sending: false,
+        history: [],
+        usedOpenings: [],
+        attachedDoc: null,
+        agendaTab: "doc"
+      };
+
+      function getHeaders() {
+        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function") {
+          return window.CreaBuildQuota.getAuthHeaders();
+        }
+        return { "Content-Type": "application/json" };
+      }
+
+      function persistActiveState() {
+        try {
+          const payload = {
+            started: state.started,
+            challengeMode: state.challengeMode,
+            selectedLevel: state.selectedLevel,
+            challengeId: state.challengeId,
+            round: state.round,
+            finished: state.finished,
+            verdict: state.verdict,
+            history: state.history.slice(-14),
+            usedOpenings: state.usedOpenings.slice(-10)
+          };
+          sessionStorage.setItem(STATE_KEY, JSON.stringify(payload));
+          if (localStorage.getItem("creabuild_auth_token_v1")) {
+            localStorage.setItem(STATE_KEY, JSON.stringify(payload));
+          }
+        } catch {}
+      }
+
+      function restoreActiveState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY) || sessionStorage.getItem(STATE_KEY);
+          if (!raw) return;
+          const s = JSON.parse(raw);
+          if (!s || typeof s !== "object") return;
+          state.started = Boolean(s.started);
+          state.challengeMode = s.challengeMode !== false;
+          state.selectedLevel = Number(s.selectedLevel) || 2;
+          state.challengeId = s.challengeId || null;
+          state.round = Number(s.round) || 0;
+          state.finished = Boolean(s.finished);
+          state.verdict = s.verdict || null;
+          state.history = Array.isArray(s.history) ? s.history : [];
+          state.usedOpenings = Array.isArray(s.usedOpenings) ? s.usedOpenings : [];
+
+          $("ctStage").querySelectorAll(".ct-msg, .ct-verdict-card").forEach(el => el.remove());
+          state.history.forEach(m => {
+            appendMessage(m.role === "user" ? "user" : "bot", m.text, m.meta || "", null, true);
+          });
+        } catch {}
+      }
+
+      function showError(msg) {
+        const el = $("ctErrLine");
+        if (!msg) { el.textContent = ""; el.classList.add("hidden"); }
+        else { el.textContent = msg; el.classList.remove("hidden"); }
+      }
+
+      function loadProgress() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+          return {
+            stars: Number(raw.stars || 0),
+            totalBonusTokens: Number(raw.totalBonusTokens || 0),
+            dailyBonusDate: raw.dailyBonusDate || "",
+            dailyBonusUsed: Number(raw.dailyBonusUsed || 0),
+            controtesiWins: Number(raw.controtesiWins || 0),
+            ...raw
+          };
+        } catch {
+          return { stars: 0, totalBonusTokens: 0, dailyBonusDate: "", dailyBonusUsed: 0, controtesiWins: 0 };
+        }
+      }
+
+      function saveProgress(prog) {
+        try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(prog)); } catch {}
+        renderStatsPill();
+      }
+
+      function renderStatsPill() {
+        const p = loadProgress();
+        const mod3 = Number(p.controtesiWins || 0) % 3;
+        $("ctStatsPill").textContent = `⭐ ${Number(p.stars || 0)} • 🏆 ${Number(p.controtesiWins || 0)}`;
+        $("ctStatsPill").title = `${3 - mod3} vittorie alla prossima Stella Account`;
+      }
+
+      function loadSaved() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch { return []; }
+      }
+
+      function saveToAgenda(item) {
+        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.requireAccountForSave === "function") {
+          if (!window.CreaBuildQuota.requireAccountForSave()) return false;
+        }
+        const list = loadSaved();
+        list.unshift({
+          id: "ct_" + Date.now().toString(36),
+          date: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+          ...item
+        });
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 40))); } catch {}
+        renderAgendaBadge();
+        if (window.__ciaviaStatusToast) window.__ciaviaStatusToast("💾 Salvato in Agenda");
+        return true;
+      }
+
+      function deleteSaved(id) {
+        const next = loadSaved().filter(x => x.id !== id);
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch {}
+        renderAgendaBadge();
+        renderAgendaList();
+      }
+
+      function renderAgendaBadge() {
+        const count = loadSaved().length;
+        const badge = $("agendaCountBadge");
+        badge.textContent = String(count);
+        badge.classList.toggle("hidden", count === 0);
+      }
+
+      function renderAgendaList() {
+        const list = loadSaved().filter(x => x.folder === state.agendaTab);
+        const wrap = $("agendaList");
+        if (!list.length) {
+          wrap.innerHTML = `<p class="muted" style="text-align:center;padding:18px 0;">Nessun elemento salvato in questa cartella.</p>`;
+          return;
+        }
+        wrap.innerHTML = "";
+        list.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "ct-ag-item";
+
+          const top = document.createElement("div");
+          top.className = "ct-ag-top";
+          top.innerHTML = `
+            <div style="min-width:0;">
+              <div class="ct-ag-title">${item.badge ? item.badge + " " : ""}${String(item.title || "Senza titolo").replace(/</g, "<")}</div>
+              <div class="ct-ag-meta">${item.date || ""}</div>
+            </div>
+            <span style="font-size:12px;color:var(--muted);">▾</span>
+          `;
+
+          const body = document.createElement("div");
+          body.className = "ct-ag-body hidden";
+          body.textContent = item.content || "";
+
+          const acts = document.createElement("div");
+          acts.className = "ct-ag-actions hidden";
+          acts.innerHTML = `
+            <button type="button" class="ct-mini-save" data-copy>📋 Copia</button>
+            <button type="button" class="ct-mini-save" data-del style="color:var(--err-text);">🗑️ Elimina</button>
+          `;
+
+          top.onclick = () => {
+            body.classList.toggle("hidden");
+            acts.classList.toggle("hidden");
+          };
+          acts.querySelector("[data-copy]").onclick = () => {
+            navigator.clipboard?.writeText(item.content || "").catch(() => {});
+            if (window.__ciaviaStatusToast) window.__ciaviaStatusToast("📋 Copiato negli appunti");
+          };
+          acts.querySelector("[data-del]").onclick = () => deleteSaved(item.id);
+
+          row.append(top, body, acts);
+          wrap.appendChild(row);
+        });
+      }
+
+      function updateUI() {
+        const isDoc = Boolean(state.attachedDoc);
+        const showBar = state.started || isDoc;
+
+        $("ctActiveBar").classList.toggle("hidden", !showBar);
+        $("ctChoiceWrap").classList.toggle("hidden", state.started);
+        $("btnReset").classList.toggle("hidden", !showBar);
+        $("btnSaveFree").classList.toggle("hidden", !(!state.challengeMode && state.history.length >= 2));
+
+        $("btnModeToggle").classList.toggle("hidden", isDoc);
+        $("btnModeToggle").classList.toggle("active", state.challengeMode);
+        $("btnModeToggle").textContent = state.challengeMode ? "📈 Sfida" : "📈 Libera";
+
+        const showRounds = !isDoc && state.challengeMode;
+        $("roundGroup").classList.toggle("hidden", !showRounds);
+        $("emojiStrip").classList.toggle("hidden", showRounds);
+
+        if (showRounds) {
+          const dots = $("roundDots").querySelectorAll(".ct-dot");
+          dots.forEach((d, idx) => {
+            d.classList.remove("done", "current");
+            if (idx < state.round) d.classList.add("done");
+            else if (idx === state.round && !state.finished) d.classList.add("current");
+          });
+          const curLvl = Math.min(4, Math.max(1, state.round + (state.finished ? 0 : 1)));
+          $("roundEmoji").textContent = LEVEL_EMOJI[curLvl];
+          $("roundEmoji").title = LEVEL_NAMES[curLvl];
+        } else {
+          $("emojiStrip").querySelectorAll(".ct-emoji-btn").forEach(b => {
+            b.classList.toggle("active", Number(b.dataset.level) === state.selectedLevel);
+          });
+        }
+
+        if (isDoc) $("ctInput").placeholder = "Nota opzionale sul documento...";
+        else if (state.challengeMode && state.round > 0 && !state.finished) $("ctInput").placeholder = "Difendi la tua tesi...";
+        else $("ctInput").placeholder = "Scrivi la tua tesi...";
+      }
+
+      function appendMessage(role, text, metaLabel = "", savePayload = null, skipScroll = false) {
+        state.started = true;
+        const box = document.createElement("div");
+        box.className = `ct-msg ${role === "user" ? "user" : "bot"}`;
+
+        if (metaLabel) {
+          const meta = document.createElement("div");
+          meta.className = "ct-msg-meta";
+          meta.textContent = metaLabel;
+          box.appendChild(meta);
+        }
+
+        const body = document.createElement("div");
+        body.textContent = text;
+        box.appendChild(body);
+
+        if (savePayload) {
+          const foot = document.createElement("div");
+          foot.className = "ct-msg-foot";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ct-mini-save";
+          btn.textContent = "💾 Salva";
+          btn.onclick = () => {
+            if (saveToAgenda(savePayload)) {
+              btn.textContent = "✓ Salvato";
+              btn.disabled = true;
+            }
+          };
+          foot.appendChild(btn);
+          box.appendChild(foot);
+        }
+
+        $("ctStage").appendChild(box);
+        if (!skipScroll) box.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+
+      async function handleVictoryReward(challengeId) {
+        const prog = loadProgress();
+        prog.controtesiWins = Number(prog.controtesiWins || 0) + 1;
+        const earnedStar = prog.controtesiWins % 3 === 0;
+        if (earnedStar) prog.stars = Number(prog.stars || 0) + 1;
+
+        let rewardText = earnedStar
+          ? "⭐ +1 Stella Account (3 vittorie)!"
+          : `Vittoria #${prog.controtesiWins} (${3 - (prog.controtesiWins % 3)} alla prossima ⭐)`;
+
+        try {
+          const res = await fetch(`${API_BASE}/concorsi/claim-reward`, {
+            method: "POST",
+            headers: getHeaders(),
+            body: JSON.stringify({ source: "controtesi", challengeId })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.granted > 0) {
+            const today = new Date().toISOString().slice(0, 10);
+            prog.totalBonusTokens = Number(prog.totalBonusTokens || 0) + 1;
+            prog.dailyBonusUsed = prog.dailyBonusDate === today ? Number(prog.dailyBonusUsed || 0) + 1 : 1;
+            prog.dailyBonusDate = today;
+            rewardText = `+1 Token bonus • ${rewardText}`;
+            if (data._quota && window.CreaBuildQuota) window.CreaBuildQuota.applyServerQuota(data._quota);
+          } else if (data.reason === "daily_cap") {
+            rewardText = `Tetto bonus giornaliero raggiunto • ${rewardText}`;
+          }
+        } catch {}
+
+        saveProgress(prog);
+        return rewardText;
+      }
+
+      async function renderVerdictCard(verdict, challengeId) {
+        const isWin = verdict === "sopravvissuta";
+        const card = document.createElement("div");
+        card.className = `ct-verdict-card ${isWin ? "win" : "lose"}`;
+
+        let subText = isWin ? "Tesi sopravvissuta ai 4 round!" : "Tesi smontata. Riprova affinando gli argomenti!";
+        if (isWin) {
+          const extra = await handleVictoryReward(challengeId);
+          subText = `${subText}\n${extra}`;
+        }
+
+        card.innerHTML = `
+          <div class="ct-verdict-title">${isWin ? "🏆 Tesi sopravvissuta" : "💥 Tesi smontata"}</div>
+          <div class="ct-verdict-sub"></div>
+          <button type="button" class="ct-mini-save">💾 Salva sfida</button>
+        `;
+        card.querySelector(".ct-verdict-sub").textContent = subText;
+        const saveBtn = card.querySelector(".ct-mini-save");
+        saveBtn.onclick = () => {
+          const firstThesis = state.history[0]?.text || "Sfida Controtesi";
+          const transcript = state.history.map(m => `${m.role === "user" ? "Tu" : "Controtesi"}: ${m.text}`).join("\n\n");
+          if (saveToAgenda({
+            folder: "tesi",
+            badge: isWin ? "🏆" : "💥",
+            title: firstThesis.slice(0, 60),
+            content: `${transcript}\n\nVerdetto: ${isWin ? "Tesi sopravvissuta" : "Tesi smontata"}`
+          })) {
+            saveBtn.textContent = "✓ Salvata";
+            saveBtn.disabled = true;
+          }
+        };
+
+        $("ctStage").appendChild(card);
+        card.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+
+      function clearAttachedDoc() {
+        state.attachedDoc = null;
+        $("docFileInput").value = "";
+        $("docChip").classList.add("hidden");
+        updateUI();
+      }
+
+      function resetSession() {
+        state.started = false;
+        state.challengeId = null;
+        state.round = 0;
+        state.finished = false;
+        state.verdict = null;
+        state.history = [];
+        clearAttachedDoc();
+        showError("");
+        $("ctStage").querySelectorAll(".ct-msg, .ct-verdict-card").forEach(el => el.remove());
+        persistActiveState();
+        updateUI();
+      }
+
+      async function sendMessage() {
+        if (state.sending) return;
+        showError("");
+
+        if (state.challengeMode && state.finished && !state.attachedDoc) {
+          resetSession();
+        }
+
+        const prompt = $("ctInput").value.trim();
+        if (!prompt && !state.attachedDoc) {
+          showError("Scrivi una tesi oppure allega un documento.");
+          return;
+        }
+
+        state.sending = true;
+        $("btnSend").disabled = true;
+        $("btnAttach").disabled = true;
+
+        const isDoc = Boolean(state.attachedDoc);
+        const docNameSnap = isDoc ? state.attachedDoc.name : "";
+        const userMeta = isDoc
+          ? `📄 ${docNameSnap}`
+          : (state.challengeMode ? `Round ${state.round + 1}/4` : LEVEL_NAMES[state.selectedLevel]);
+
+        appendMessage("user", prompt || `Analisi critica: ${docNameSnap}`, userMeta);
+        $("ctInput").value = "";
+        $("ctInput").style.height = "auto";
+        updateUI();
+
+        const payload = {
+          controtesi: true,
+          controtesiMode: isDoc ? "documento" : (state.challengeMode ? "sfida" : "libera"),
+          prompt,
+          level: state.selectedLevel,
+          challengeId: (!isDoc && state.challengeMode) ? state.challengeId : null,
+          history: isDoc ? [] : state.history.slice(-12),
+          usedOpenings: state.usedOpenings.slice(-8),
+          usePro: state.usePro && state.proAvailable
+        };
+
+        if (isDoc) {
+          payload.documentName = state.attachedDoc.name;
+          if (state.attachedDoc.base64) {
+            payload.documentBase64 = state.attachedDoc.base64;
+            payload.documentMimeType = state.attachedDoc.mimeType;
+          } else if (state.attachedDoc.text) {
+            payload.documentText = state.attachedDoc.text;
+          }
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/ia`, {
+            method: "POST",
+            headers: getHeaders(),
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.errore || `Errore HTTP ${res.status}`);
+
+          const reply = String(data.risposta || "").trim();
+          const lvlUsed = Number(data.level || state.selectedLevel);
+          const botMeta = isDoc
+            ? `📄 Analisi • ${LEVEL_NAMES[lvlUsed]}`
+            : (state.challengeMode ? `Round ${data.round || 1}/4 • ${LEVEL_NAMES[lvlUsed]}` : LEVEL_NAMES[lvlUsed]);
+
+          const docSave = isDoc
+            ? { folder: "doc", badge: "📄", title: docNameSnap || "Documento", content: reply }
+            : null;
+
+          appendMessage("bot", reply, botMeta, docSave);
+
+          // Registra apertura per anti-ripetizione
+          const opening = reply.split(/[.!?]/)[0].trim().slice(0, 60);
+          if (opening) {
+            state.usedOpenings.push(opening);
+            state.usedOpenings = state.usedOpenings.slice(-10);
+          }
+
+          if (!isDoc) {
+            state.history.push({ role: "user", text: prompt, meta: userMeta });
+            state.history.push({ role: "model", text: reply, meta: botMeta });
+          } else {
+            clearAttachedDoc();
+          }
+
+          if (!isDoc && state.challengeMode) {
+            state.challengeId = data.challengeId || state.challengeId;
+            state.round = Number(data.round || state.round + 1);
+            if (state.round >= 4 || data.verdict) {
+              state.finished = true;
+              state.verdict = data.verdict || "smontata";
+              await renderVerdictCard(state.verdict, state.challengeId);
+            }
+          }
+
+          persistActiveState();
+
+          if (data._proQuota) {
+            state.proAvailable = Boolean(data._proQuota.enabled && data._proQuota.remaining > 0);
+            $("btnProToggle").classList.toggle("hidden", !state.proAvailable);
+          }
+          if (data._quota && window.CreaBuildQuota) {
+            window.CreaBuildQuota.applyServerQuota(data._quota);
+          }
+        } catch (err) {
+          showError(err.message || "Errore durante l'invio.");
+        } finally {
+          state.sending = false;
+          $("btnSend").disabled = false;
+          $("btnAttach").disabled = false;
+          updateUI();
+        }
+      }
+
+      $("pickTesiBtn").onclick = () => {
+        state.started = true;
+        persistActiveState();
+        updateUI();
+        $("ctInput").focus();
+      };
+      $("pickDocBtn").onclick = () => $("docFileInput").click();
+
+      $("btnModeToggle").onclick = () => {
+        state.challengeMode = !state.challengeMode;
+        state.challengeId = null;
+        state.round = 0;
+        state.finished = false;
+        state.verdict = null;
+        state.history = [];
+        $("ctStage").querySelectorAll(".ct-msg, .ct-verdict-card").forEach(el => el.remove());
+        persistActiveState();
+        updateUI();
+      };
+
+      $("emojiStrip").querySelectorAll(".ct-emoji-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.selectedLevel = Number(btn.dataset.level);
+          persistActiveState();
+          updateUI();
+        };
+      });
+
+      $("btnProToggle").onclick = () => {
+        state.usePro = !state.usePro;
+        $("btnProToggle").classList.toggle("active", state.usePro);
+      };
+
+      $("btnSaveFree").onclick = () => {
+        if (!state.history.length) return;
+        const title = state.history[0]?.text?.slice(0, 60) || "Discussione libera";
+        const content = state.history.map(m => `${m.role === "user" ? "Tu" : "Controtesi"}: ${m.text}`).join("\n\n");
+        saveToAgenda({ folder: "tesi", badge: "⚖️", title, content });
+      };
+
+      $("btnReset").onclick = resetSession;
+
+      $("btnAgenda").onclick = () => {
+        renderAgendaList();
+        $("agendaModal").classList.add("open");
+      };
+      $("btnCloseAgenda").onclick = () => $("agendaModal").classList.remove("open");
+      $("agendaModal").addEventListener("click", (e) => {
+        if (e.target === $("agendaModal")) $("agendaModal").classList.remove("open");
+      });
+      document.querySelectorAll("[data-ag-tab]").forEach(tab => {
+        tab.onclick = () => {
+          state.agendaTab = tab.dataset.agTab;
+          document.querySelectorAll("[data-ag-tab]").forEach(t => t.classList.toggle("active", t === tab));
+          renderAgendaList();
+        };
+      });
+
+      $("btnInfo").onclick = () => $("infoModal").classList.add("open");
+      $("btnCloseInfo").onclick = () => $("infoModal").classList.remove("open");
+      $("infoModal").addEventListener("click", (e) => {
+        if (e.target === $("infoModal")) $("infoModal").classList.remove("open");
+      });
+
+      $("btnAttach").onclick = () => $("docFileInput").click();
+      $("btnRemoveDoc").onclick = clearAttachedDoc;
+
+      $("docFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        showError("");
+
+        if (file.size > 3 * 1024 * 1024) {
+          showError("File troppo grande (massimo 3 MB).");
+          $("docFileInput").value = "";
+          return;
+        }
+
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        try {
+          if (isPdf) {
+            const base64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+              reader.onerror = () => reject(new Error("Errore lettura PDF."));
+              reader.readAsDataURL(file);
+            });
+            state.attachedDoc = { name: file.name, mimeType: "application/pdf", base64 };
+          } else {
+            const text = await file.text();
+            if (!text.trim()) throw new Error("Il file di testo è vuoto.");
+            state.attachedDoc = { name: file.name, mimeType: "text/plain", text: text.slice(0, 28000) };
+          }
+          $("docChipName").textContent = `📄 ${file.name}`;
+          $("docChip").classList.remove("hidden");
+          updateUI();
+        } catch (err) {
+          showError(err.message || "Impossibile leggere il file.");
+          clearAttachedDoc();
+        }
+      });
+
+      $("btnSend").onclick = sendMessage;
+      $("ctInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      $("ctInput").addEventListener("input", () => {
+        $("ctInput").style.height = "auto";
+        $("ctInput").style.height = Math.min(140, $("ctInput").scrollHeight) + "px";
+      });
+
+      window.addEventListener("ciavia:cloud-synced", () => {
+        renderStatsPill();
+        renderAgendaBadge();
+        if (!state.started) {
+          restoreActiveState();
+          updateUI();
+        }
+      });
+
+      fetch(`${API_BASE}/quota`, { headers: getHeaders() })
+        .then(r => r.json())
+        .then(d => {
+          if (d?.proQuota?.enabled && d.proQuota.remaining > 0) {
+            state.proAvailable = true;
+            $("btnProToggle").classList.remove("hidden");
+          }
+        })
+        .catch(() => {});
+
+      restoreActiveState();
+      renderStatsPill();
+      renderAgendaBadge();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

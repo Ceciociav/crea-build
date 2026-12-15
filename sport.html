@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport & Taccuino — Ciav</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ciav" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --sky-text: #0369a1;
+      --green-soft: #dcfce7;
+      --green-text: #15803d;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --purple-soft: #f3e8ff;
+      --purple-text: #7e22ce;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --wa-bg: #25d366;
+      --wa-hover: #1ebe5d;
+      --yt-bg: #dc2626;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.18);
+      --sky-soft: rgba(14, 165, 233, 0.2);
+      --sky-text: #38bdf8;
+      --green-soft: rgba(34, 197, 94, 0.2);
+      --green-text: #4ade80;
+      --amber-soft: rgba(245, 158, 11, 0.2);
+      --amber-text: #fbbf24;
+      --purple-soft: rgba(168, 85, 247, 0.2);
+      --purple-text: #d8b4fe;
+      --danger-soft: rgba(185, 28, 28, 0.25);
+      --danger-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 42px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 36px;
+    }
+
+    /* TESTATA */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
+    .top-meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
+    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .tool-tooltip { display: none; }
+
+    /* TACCUINO TILE */
+    .diary-tile {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .diary-tile:hover { transform: translateY(-1px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .diary-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .diary-icon-big {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 24px;
+    }
+    .tone-diary { background: var(--amber-soft); }
+    .tone-info { background: var(--primary-soft); }
+    .tone-bet { background: var(--purple-soft); }
+    .diary-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
+
+    .reveal-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .reveal-pill.has-items { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .reveal-pill .pill-ext {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: max-width 0.22s ease, opacity 0.18s ease;
+    }
+    .reveal-pill.is-revealed { gap: 5px; padding: 0 12px; }
+    .reveal-pill.is-revealed .pill-ext { max-width: 130px; opacity: 1; }
+
+    /* SELETTORE CENTRATO A TENDINA / SCROLL */
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hub-card.compact-divider {
+      width: fit-content;
+      max-width: calc(100% - 24px);
+      margin: 8px auto;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      align-items: center;
+    }
+    .hub-pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .hub-pill-trigger:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .hub-pill-trigger .accent { color: var(--primary); }
+    .hub-pill-trigger .sub-tag { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .hub-pill-trigger .edit-hint { font-size: 12px; opacity: 0.72; }
+
+    /* GRIGLIA 2 PRINCIPALI TASTI (SEMPRE UNO ACCANTO ALL'ALTRO) */
+    .main-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .square-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 124px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .square-tile:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .square-head { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .square-body h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
+
+    /* FORM, SELETTORI & BOTTONI */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+    }
+    .field select { max-height: 220px; }
+    .field input:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12); }
+
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border: none; border-radius: 12px;
+      background: var(--primary); color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+    .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip-btn.yt { background: var(--yt-bg); border-color: var(--yt-bg); color: #fff; }
+    .chip-btn.save-note { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--amber-text); }
+    .chip-btn.save-note.saved { background: var(--green-soft); border-color: transparent; color: var(--green-text); cursor: default; }
+    .chip-btn.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #ffffff; }
+    .chip-btn.wa:hover { background: var(--wa-hover); }
+    .chip-btn.danger { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
+    }
+    .badge.ok { background: var(--green-soft); color: var(--green-text); }
+    .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
+    .badge.purple { background: var(--purple-soft); color: var(--purple-text); }
+
+    .status-box {
+      display: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-subtle);
+    }
+    .status-box.show { display: block; }
+    .status-box.error { background: var(--danger-soft); color: var(--danger-text); border-color: transparent; }
+
+    /* DOCUMENTO SQUADRA FORMATTATO */
+    .doc-hero {
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: linear-gradient(135deg, rgba(59, 91, 253, 0.16), rgba(14, 165, 233, 0.10));
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .doc-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .doc-hero-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .doc-section {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .doc-section-title { font-size: 13.5px; font-weight: 800; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .doc-text { font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-line; margin: 0; }
+
+    .option-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .option-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .option-meta { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* TABELLA CLASSIFICA */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 440px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    th { background: var(--card); color: var(--muted); font-size: 10.5px; text-transform: uppercase; font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-team td { background: var(--primary-soft); font-weight: 800; }
+
+    /* SCHEDINA A CLICK */
+    .match-pick-card {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pick-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .pick-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .pick-btn:hover { border-color: var(--primary); }
+    .pick-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .summary-strip {
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+    .summary-strip strong { display: block; font-size: 15px; color: var(--primary); }
+    .summary-strip span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* TACCUINO CARTELLE & CARD COMPATTE */
+    .folder-card {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .folder-card:hover { border-color: var(--primary); background: var(--surface-hover); }
+
+    .compact-note-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compact-note-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .compact-note-body {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compact-note-card.expanded .compact-note-body { display: flex; }
+
+    .disclaimer-note {
+      padding: 9px 12px; border-radius: 10px; font-size: 11.5px; color: var(--muted);
+      background: var(--surface-subtle); border: 1px solid var(--border); line-height: 1.45;
+    }
+    .empty-state { text-align: center; padding: 20px 12px; color: var(--muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 12px; }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(28px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10060; }
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+    }
+    .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 32px; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .main-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .square-tile { min-height: 112px; padding: 14px; border-radius: 16px; gap: 10px; }
+      .square-body h2 { font-size: 14.5px; }
+      .form-grid, .summary-strip { grid-template-columns: 1fr; }
+      .pick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="dark-theme">
+  <div class="container">
+    <!-- TESTATA -->
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Ciav Sport" />
+        <div class="brand-text">
+          <h1>⚽ Sport & Taccuino</h1>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
+              <span id="theme-icon">☀️</span>
+            </button>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Profilo">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+          </div>
+          <div class="tool-action">
+            <a class="tool-btn" href="index.html" aria-label="Home">
+              <span>🏠</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TACCUINO (CARTELLE & SOTTOCARTELLE CON CARD COMPATTE) -->
+    <button type="button" class="diary-tile" id="btn-open-taccuino">
+      <span class="diary-left">
+        <span class="tile-icon diary-icon-big tone-diary" aria-hidden="true">📓</span>
+        <span class="diary-text">
+          <strong>Taccuino</strong>
+        </span>
+      </span>
+      <span class="reveal-pill" id="taccuino-count-pill">
+        <span id="taccuino-count-num">0</span>
+        <span class="pill-ext" id="taccuino-count-ext">salvati</span>
+      </span>
+    </button>
+
+    <!-- SELETTORE CENTRATO A TENDINA / SCROLL (NO SCRITTURA LIBERA) -->
+    <section class="hub-card" id="sport-hub-card">
+      <div id="sport-hub-picker-box" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sel-sport">Disciplina</label>
+            <select id="sel-sport" size="4">
+              <option value="calcio" selected>⚽ Calcio</option>
+              <option value="basket">🏀 Basket</option>
+              <option value="tennis">🎾 Tennis</option>
+              <option value="motori">🏎️ Motori (F1 / MotoGP)</option>
+              <option value="ciclismo">🚴 Ciclismo</option>
+            </select>
+          </div>
+
+          <div class="field" id="wrap-campionato">
+            <label for="sel-campionato">Competizione / Categoria</label>
+            <select id="sel-campionato" size="4"></select>
+          </div>
+
+          <div class="field full" id="wrap-squadra">
+            <label for="sel-squadra">Squadra / Protagonista (scroll)</label>
+            <select id="sel-squadra" size="6"></select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btn-confirm-selection">✓ Fissa selezione al centro</button>
+      </div>
+
+      <div id="sport-hub-active-box" class="hidden">
+        <button type="button" class="hub-pill-trigger" id="btn-change-selection" aria-label="Cambia selezione">
+          <span id="active-sport-icon">⚽</span>
+          <span class="accent" id="active-entity-label">Squadra</span>
+          <span class="sub-tag" id="active-league-label"></span>
+          <span class="edit-hint">✏️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- I 2 TASTI PRINCIPALI (UNO ACCANTO ALL'ALTRO) -->
+    <section class="main-actions-grid" id="sport-main-actions" aria-label="Funzioni Sport">
+      <button type="button" class="square-tile" id="btn-open-info-doc">
+        <div class="square-head">
+          <span class="tile-icon tone-info" aria-hidden="true">📄</span>
+          <span class="reveal-pill" data-reveal-pill><span>📺</span><span class="pill-ext">Doc & TV</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Info & Dirette TV</h2>
+        </div>
+      </button>
+
+      <button type="button" class="square-tile" id="btn-open-pronostici">
+        <div class="square-head">
+          <span class="tile-icon tone-bet" aria-hidden="true">🎯</span>
+          <span class="reveal-pill" data-reveal-pill><span>⚡</span><span class="pill-ext">Pronostici</span></span>
+        </div>
+        <div class="square-body">
+          <h2>Pronostici & Schedine</h2>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <!-- MODALE 1: DOCUMENTO SQUADRA ALLA DATA -->
+  <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="doc-modal-title">📄 Documento Squadra</h3>
+        <button type="button" class="btn-secondary" data-close-modal="doc-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="doc-form-view" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="option-card">
+            <div class="option-top">
+              <strong id="doc-target-summary">⚽ Squadra • Competizione</strong>
+              <span class="badge sky" id="doc-date-preview"></span>
+            </div>
+            <div class="option-meta">
+              Genera un documento datato con prossimo evento & TV, ultimi risultati, classifica completa (campionato ed eventuali coppe europee/internazionali), ultime novità, chicche/interviste, stato di forma incrociato e link YouTube (Sky Sport / DAZN).
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-generate-doc">📄 Genera Documento Squadra (1 token)</button>
+          <div id="status-doc" class="status-box"></div>
+        </div>
+
+        <div id="doc-result-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="btn-secondary" id="btn-doc-back-form">← Nuova ricerca</button>
+            <div class="btn-row">
+              <button type="button" class="chip-btn save-note" id="btn-doc-save">⭐ Taccuino</button>
+              <button type="button" class="chip-btn" id="btn-doc-copy">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="btn-doc-wa">💬 WhatsApp</button>
+            </div>
+          </div>
+          <div id="doc-rendered-content" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: PRONOSTICI & SCHEDINE -->
+  <div class="modal-backdrop" id="bet-modal" role="dialog" aria-modal="true" aria-labelledby="bet-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="bet-modal-title">🎯 Pronostici & Schedine</h3>
+        <button type="button" class="btn-secondary" data-close-modal="bet-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row">
+          <button type="button" class="chip-btn active" data-bet-sub="stats">📊 Statistiche</button>
+          <button type="button" class="chip-btn" data-bet-sub="manual">✍️ Schedina a Click</button>
+          <button type="button" class="chip-btn" data-bet-sub="ai3">⚡ 3 Schedine Token</button>
+        </div>
+
+        <div id="bet-sub-stats" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="option-card">
+            <strong id="stats-target-title">Statistiche principali</strong>
+            <div class="option-meta">Consulta forma recente, gol fatti/subiti e trend del turno selezionato.</div>
+          </div>
+          <button type="button" class="btn-primary" id="btn-load-stats">📊 Carica Statistiche Turno (1 token)</button>
+          <div id="status-stats" class="status-box"></div>
+          <div id="result-stats" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div id="bet-sub-manual" style="display:none; flex-direction:column; gap:10px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="man-stake">Importo da investire (€)</label>
+              <select id="man-stake">
+                <option value="2">2 €</option>
+                <option value="5" selected>5 €</option>
+                <option value="10">10 €</option>
+                <option value="15">15 €</option>
+                <option value="20">20 €</option>
+                <option value="30">30 €</option>
+                <option value="50">50 €</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="man-target-win">Vincita sperata (€)</label>
+              <select id="man-target-win">
+                <option value="15">15 €</option>
+                <option value="25" selected>25 €</option>
+                <option value="50">50 €</option>
+                <option value="100">100 €</option>
+                <option value="200">200 €</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="manual-matches-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div class="summary-strip" id="manual-summary-strip">
+            <div>
+              <strong id="man-sum-picks">0</strong>
+              <span>Selezioni</span>
+            </div>
+            <div>
+              <strong id="man-sum-odds">1,00</strong>
+              <span>Quota indicativa</span>
+            </div>
+            <div>
+              <strong id="man-sum-payout">0,00 €</strong>
+              <span>Potenziale (vs <span id="man-sum-goal">25 €</span>)</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="chip-btn save-note" id="btn-man-save">⭐ Salva in Taccuino</button>
+            <button type="button" class="chip-btn" id="btn-man-copy">📋 Copia</button>
+            <button type="button" class="chip-btn wa" id="btn-man-wa">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" id="btn-man-reset">🧹 Azzera</button>
+          </div>
+          <div class="disclaimer-note">🔒 I valori di budget e vincita sperata restano nel tuo archivio personale/cloud. Quote e stime sono indicative.</div>
+        </div>
+
+        <div id="bet-sub-ai3" style="display:none; flex-direction:column; gap:10px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ai-stake">Quanto intendi investire (€)</label>
+              <select id="ai-stake">
+                <option value="2">2 €</option>
+                <option value="5" selected>5 €</option>
+                <option value="10">10 €</option>
+                <option value="15">15 €</option>
+                <option value="20">20 €</option>
+                <option value="30">30 €</option>
+                <option value="50">50 €</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ai-target-win">Quanto speri di vincere (€)</label>
+              <select id="ai-target-win">
+                <option value="15">15 €</option>
+                <option value="25" selected>25 €</option>
+                <option value="50">50 €</option>
+                <option value="100">100 €</option>
+                <option value="200">200 €</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-generate-3-slips">⚡ Genera 3 Schedine Pronte (1 token)</button>
+          <div id="status-ai3" class="status-box"></div>
+          <div id="result-ai3" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div class="disclaimer-note">🔒 Privacy garantita: vengono inviati solo parametri di turno, budget e vincita desiderata, senza dati personali. Simulazioni a scopo informativo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 3: TACCUINO -->
+  <div class="modal-backdrop" id="taccuino-modal" role="dialog" aria-modal="true" aria-labelledby="taccuino-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="taccuino-modal-title">📓 Taccuino</h3>
+        <button type="button" class="btn-secondary" data-close-modal="taccuino-modal">✕</button>
+      </div>
+
+      <div class="modal-body" id="tac-folders-view">
+        <div id="tac-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="modal-body" id="tac-subfolders-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-tac-to-folders">← Cartelle</button>
+          <strong id="tac-folder-header" style="font-size:15px;">📁 Cartella</strong>
+        </div>
+        <div id="tac-subfolders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div class="modal-body" id="tac-items-view" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <button type="button" class="btn-secondary" id="btn-tac-to-subfolders">← Sottocartelle</button>
+          <strong id="tac-subfolder-header" style="font-size:14.5px;">📂 Sottocartella</strong>
+        </div>
+        <div id="tac-items-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DETTAGLIO DOCUMENTO / SCHEDA COMPLETA -->
+  <div class="modal-backdrop top-layer" id="full-doc-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="full-doc-viewer-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="full-doc-viewer-title">Documento</h3>
+        <button type="button" class="btn-secondary" data-close-modal="full-doc-viewer-modal">✕</button>
+      </div>
+      <div class="modal-body" id="full-doc-viewer-body"></div>
+      <div class="modal-footer" id="full-doc-viewer-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_KEY = "creabuild_theme_mode";
+    const TACCUINO_KEY = "ciavia_sport_archive_v1";
+    const SPORT_SEL_KEY = "ciavia_sport_selection_v1";
+
+    const SPORTS_CATALOG = {
+      calcio: {
+        icon: "⚽",
+        label: "Calcio",
+        leagues: {
+          serie_a: {
+            label: "Serie A",
+            teams: ["Atalanta", "Bologna", "Cagliari", "Como", "Empoli", "Fiorentina", "Genoa", "Inter", "Juventus", "Lazio", "Lecce", "Milan", "Monza", "Napoli", "Parma", "Roma", "Torino", "Udinese", "Venezia", "Verona"]
+          },
+          serie_b: {
+            label: "Serie B",
+            teams: ["Bari", "Brescia", "Carrarese", "Catanzaro", "Cesena", "Cittadella", "Cosenza", "Cremonese", "Frosinone", "Juve Stabia", "Mantova", "Modena", "Palermo", "Pisa", "Reggiana", "Salernitana", "Sampdoria", "Sassuolo", "Spezia", "Südtirol"]
+          },
+          serie_c: {
+            label: "Serie C (Girone A / B / C)",
+            teams: ["Avellino", "Benevento", "Catania", "Cerignola", "Entella", "Foggia", "L.R. Vicenza", "Monopoli", "Padova", "Perugia", "Pescara", "Potenza", "Ternana", "Trapani", "Triestina"]
+          },
+          euro_top: {
+            label: "Premier / Liga / Bundesliga / Ligue 1",
+            teams: ["Arsenal", "Aston Villa", "Atletico Madrid", "Barcellona", "Bayer Leverkusen", "Bayern Monaco", "Borussia Dortmund", "Chelsea", "Liverpool", "Manchester City", "PSG", "Real Madrid"]
+          },
+          mondiali_naz: {
+            label: "Nazionali & Coppe Internazionali",
+            teams: ["Italia", "Argentina", "Brasile", "Francia", "Germania", "Inghilterra", "Olanda", "Portogallo", "Spagna"]
+          }
+        }
+      },
+      basket: {
+        icon: "🏀",
+        label: "Basket",
+        leagues: {
+          lba_euro: {
+            label: "Serie A LBA & Eurolega",
+            teams: ["Olimpia Milano", "Virtus Bologna", "Reyer Venezia", "Pallacanestro Trieste", "Derthona Tortona", "Real Madrid", "Panathinaikos", "Fenerbahce"]
+          },
+          nba: {
+            label: "NBA",
+            teams: ["Boston Celtics", "Denver Nuggets", "Golden State Warriors", "LA Lakers", "Milwaukee Bucks", "New York Knicks", "Oklahoma City Thunder"]
+          }
+        }
+      },
+      tennis: {
+        icon: "🎾",
+        label: "Tennis",
+        leagues: {
+          atp_wta: {
+            label: "ATP & WTA Tour",
+            teams: ["Jannik Sinner", "Carlos Alcaraz", "Novak Djokovic", "Lorenzo Musetti", "Jasmine Paolini", "Iga Swiatek"]
+          }
+        }
+      },
+      motori: {
+        icon: "🏎️",
+        label: "Motori",
+        leagues: {
+          f1_motogp: {
+            label: "Formula 1 & MotoGP",
+            teams: ["Scuderia Ferrari", "Red Bull Racing", "McLaren", "Mercedes AMG", "Ducati Lenovo", "Aprilia Racing"]
+          }
+        }
+      },
+      ciclismo: {
+        icon: "🚴",
+        label: "Ciclismo",
+        leagues: {
+          worldtour: {
+            label: "UCI WorldTour",
+            teams: ["UAE Team Emirates", "Team Visma | Lease a Bike", "Soudal Quick-Step", "INEOS Grenadiers", "Lidl-Trek"]
+          }
+        }
+      }
+    };
+
+    const selSport = document.getElementById("sel-sport");
+    const selCampionato = document.getElementById("sel-campionato");
+    const selSquadra = document.getElementById("sel-squadra");
+    const hubCard = document.getElementById("sport-hub-card");
+
+    let currentSelection = {
+      sport: "calcio",
+      league: "serie_a",
+      team: "Juventus",
+      locked: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;")
+        .replace(/'/g, "&" + "#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    async function copyText(txt) {
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("✅ Copiato negli appunti!");
+      } catch {
+        showToast("⚠️ Copia non riuscita");
+      }
+    }
+
+    function openWhatsApp(txt) {
+      if (!txt) return;
+      if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
+        window.CiavIAShare.openWhatsApp(txt);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => { if (e.target === bd) closeModal(bd.id); });
+    });
+
+    const pillTimers = new WeakMap();
+    document.querySelectorAll("[data-reveal-pill]").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll(".reveal-pill.is-revealed").forEach(el => {
+          if (el !== pill) el.classList.remove("is-revealed");
+        });
+        pill.classList.add("is-revealed");
+        clearTimeout(pillTimers.get(pill));
+        pillTimers.set(pill, setTimeout(() => pill.classList.remove("is-revealed"), 3000));
+      });
+    });
+
+    const btnTheme = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const datetimeEl = document.getElementById("live-datetime");
+
+    function applyTheme(mode) {
+      const isDark = mode !== "light";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+    btnTheme.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+
+    function populateLeagues(sportKey, preferredLeague) {
+      const sp = SPORTS_CATALOG[sportKey] || SPORTS_CATALOG.calcio;
+      const entries = Object.entries(sp.leagues);
+      selCampionato.innerHTML = entries.map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v.label)}</option>`).join("");
+      const chosenLeague = (preferredLeague && sp.leagues[preferredLeague]) ? preferredLeague : entries[0][0];
+      selCampionato.value = chosenLeague;
+      return chosenLeague;
+    }
+
+    function populateTeams(sportKey, leagueKey, preferredTeam) {
+      const sp = SPORTS_CATALOG[sportKey] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[leagueKey] || Object.values(sp.leagues)[0];
+      const list = lg ? lg.teams : [];
+      selSquadra.innerHTML = list.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      const chosenTeam = (preferredTeam && list.includes(preferredTeam)) ? preferredTeam : (list[0] || "");
+      selSquadra.value = chosenTeam;
+      return chosenTeam;
+    }
+    const OUTCOME_OPTIONS = [
+      { code: "1", mult: 1.95 },
+      { code: "X", mult: 3.20 },
+      { code: "2", mult: 2.85 },
+      { code: "1X", mult: 1.32 },
+      { code: "Gol/Over", mult: 1.75 }
+    ];
+    const manualPicks = new Map();
+    function syncHubUi() {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const teamName = currentSelection.team || "";
+
+      if (currentSelection.locked && teamName) {
+        hubCard.classList.add("compact-divider");
+        document.getElementById("sport-hub-picker-box").classList.add("hidden");
+        document.getElementById("sport-hub-active-box").classList.remove("hidden");
+        document.getElementById("active-sport-icon").textContent = sp.icon;
+        document.getElementById("active-entity-label").textContent = teamName;
+        document.getElementById("active-league-label").textContent = lg ? "• " + lg.label : "";
+      } else {
+        hubCard.classList.remove("compact-divider");
+        document.getElementById("sport-hub-picker-box").classList.remove("hidden");
+        document.getElementById("sport-hub-active-box").classList.add("hidden");
+      }
+
+      document.getElementById("doc-target-summary").textContent = `${sp.icon} ${teamName} • ${lg ? lg.label : sp.label}`;
+      document.getElementById("doc-date-preview").textContent = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
+      document.getElementById("stats-target-title").textContent = `${sp.icon} ${teamName} (${lg ? lg.label : sp.label})`;
+      renderManualMatches();
+    }
+
+    function saveSelection() {
+      try { localStorage.setItem(SPORT_SEL_KEY, JSON.stringify(currentSelection)); } catch {}
+    }
+
+    selSport.addEventListener("change", () => {
+      currentSelection.sport = selSport.value;
+      currentSelection.league = populateLeagues(currentSelection.sport, null);
+      currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, null);
+      saveSelection();
+      syncHubUi();
+    });
+
+    selCampionato.addEventListener("change", () => {
+      currentSelection.league = selCampionato.value;
+      currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, null);
+      saveSelection();
+      syncHubUi();
+    });
+
+    selSquadra.addEventListener("change", () => {
+      currentSelection.team = selSquadra.value;
+      saveSelection();
+      syncHubUi();
+    });
+
+    document.getElementById("btn-confirm-selection").addEventListener("click", () => {
+      currentSelection.team = selSquadra.value;
+      currentSelection.locked = true;
+      saveSelection();
+      syncHubUi();
+    });
+
+    document.getElementById("btn-change-selection").addEventListener("click", () => {
+      currentSelection.locked = false;
+      saveSelection();
+      syncHubUi();
+    });
+
+    try {
+      const savedSel = JSON.parse(localStorage.getItem(SPORT_SEL_KEY) || "null");
+      if (savedSel && SPORTS_CATALOG[savedSel.sport]) {
+        currentSelection = { ...currentSelection, ...savedSel };
+      }
+    } catch {}
+
+    selSport.value = currentSelection.sport;
+    currentSelection.league = populateLeagues(currentSelection.sport, currentSelection.league);
+    currentSelection.team = populateTeams(currentSelection.sport, currentSelection.league, currentSelection.team);
+    syncHubUi();
+
+    async function callSportApi(payload) {
+      const Q = window.CreaBuildQuota;
+      const base = (Q && Q.API_BASE) || "https://crea-build-server.onrender.com";
+      const headers = (Q && typeof Q.getAuthHeaders === "function")
+        ? Q.getAuthHeaders()
+        : { "Content-Type": "application/json" };
+
+      const res = await fetch(`${base}/sport`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (Q && data._quota && typeof Q.applyServerQuota === "function") Q.applyServerQuota(data._quota);
+      if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta sportiva.");
+      return data;
+    }
+
+    function buildTrustedYoutubeLinks(team, leagueLabel) {
+      const qBase = `${team || ""} ${leagueLabel || ""}`.trim();
+      const skyUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`Sky Sport ${qBase} highlights`);
+      const daznUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`DAZN ${qBase} highlights`);
+      const newsUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${qBase} interviste notizie`);
+      return { skyUrl, daznUrl, newsUrl };
+    }
+
+    function renderStandingsTableHtml(rows, targetTeam) {
+      if (!Array.isArray(rows) || !rows.length) return "";
+      const normTarget = String(targetTeam || "").trim().toLowerCase();
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Squadra</th>
+                <th>PG</th>
+                <th>V</th>
+                <th>P</th>
+                <th>S</th>
+                <th>GF/GS</th>
+                <th>Pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const name = String(r.squadra || r.team || "");
+                const isMe = normTarget && name.toLowerCase().includes(normTarget);
+                return `
+                  <tr class="${isMe ? "highlight-team" : ""}">
+                    <td>${escapeHtml(r.pos || (i + 1))}</td>
+                    <td>${escapeHtml(name)}</td>
+                    <td>${escapeHtml(r.pg ?? "-")}</td>
+                    <td>${escapeHtml(r.v ?? "-")}</td>
+                    <td>${escapeHtml(r.p ?? "-")}</td>
+                    <td>${escapeHtml(r.s ?? "-")}</td>
+                    <td>${escapeHtml(r.gf_gs || (r.gf != null && r.gs != null ? `${r.gf}:${r.gs}` : "-"))}</td>
+                    <td><strong>${escapeHtml(r.pt ?? r.punti ?? "-")}</strong></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let currentDocSnapshot = null;
+
+    function buildFormattedDocumentHtml(doc) {
+      const team = doc.team || currentSelection.team;
+      const league = doc.league || "";
+      const generatedAt = doc.generatedAt || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      const yt = buildTrustedYoutubeLinks(team, league);
+
+      const nextMatch = doc.prossima_partita || {};
+      const lastResults = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati : [];
+      const leagueStandings = Array.isArray(doc.classifica_campionato) ? doc.classifica_campionato : [];
+      const euroStandings = Array.isArray(doc.classifica_coppe) ? doc.classifica_coppe : [];
+      const newsList = Array.isArray(doc.ultime_novita) ? doc.ultime_novita : [];
+      const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
+      const formObj = doc.stato_forma || {};
+
+      const nextLines = [
+        `<strong>Match / Evento:</strong> ${escapeHtml(nextMatch.evento || nextMatch.avversario || "Prossimo impegno in programma")}`,
+        nextMatch.data_ora ? `<strong>Quando:</strong> ${escapeHtml(nextMatch.data_ora)}` : "",
+        nextMatch.competizione ? `<strong>Competizione:</strong> ${escapeHtml(nextMatch.competizione)}` : "",
+        (nextMatch.tv || doc.diretta_tv) ? `<strong>TV / Streaming:</strong> ${escapeHtml(nextMatch.tv || doc.diretta_tv)}` : ""
+      ].filter(Boolean).join("<br />");
+
+      return `
+        <div class="doc-hero">
+          <div class="doc-hero-top">
+            <h4 class="doc-hero-title">${escapeHtml(team)}</h4>
+            <span class="badge sky">📅 ${escapeHtml(generatedAt)}</span>
+          </div>
+          <div class="option-meta">
+            <strong>Competizione:</strong> ${escapeHtml(league || "Campionato")}
+            ${formObj.etichetta ? ` • <strong>Forma:</strong> <span class="badge ok">${escapeHtml(formObj.etichetta)}</span>` : ""}
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📺 Prossimo Evento & Diretta TV</span></div>
+          <div class="doc-text">${nextLines}</div>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📈 Stato di Forma & Incrocio Dati</span></div>
+          <p class="doc-text">${escapeHtml(formObj.analisi || doc.riepilogo_forma || "Analisi incrociata tra ultimi risultati, posizione in classifica e novità della squadra.")}</p>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>⏮️ Ultimi Risultati</span></div>
+          ${lastResults.length ? lastResults.map(r => `
+            <div class="option-meta">• <strong>${escapeHtml(r.match || r.gara || "")}</strong> — <strong>${escapeHtml(r.risultato || "")}</strong> ${r.note ? `(${escapeHtml(r.note)})` : ""}</div>
+          `).join("") : `<div class="option-meta">Nessun risultato recente elencato.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🏆 Classifica Campionato</span></div>
+          ${leagueStandings.length ? renderStandingsTableHtml(leagueStandings, team) : `<div class="option-meta">Classifica non disponibile al momento.</div>`}
+          ${(doc.nota_coppe || euroStandings.length) ? `<div class="option-meta" style="margin-top:6px;"><strong>🌍 Coppe Europee / Internazionali:</strong> ${escapeHtml(doc.nota_coppe || "Dettaglio coppa in base al calendario stagionale.")}</div>` : ""}
+          ${euroStandings.length ? renderStandingsTableHtml(euroStandings, team) : ""}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>📰 Ultime Novità sulla Squadra</span></div>
+          ${newsList.length ? newsList.map(n => `
+            <div class="option-meta">• ${escapeHtml(typeof n === "string" ? n : (n.titolo || n.testo || ""))}</div>
+          `).join("") : `<div class="option-meta">Nessuna novità particolare segnalata.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🎙️ Chicche, Curiosità & Voci / Interviste</span></div>
+          ${extras.length ? extras.map(x => `
+            <div class="option-meta">• ${escapeHtml(typeof x === "string" ? x : (x.testo || x.titolo || ""))}</div>
+          `).join("") : `<div class="option-meta">Spunti e retroscena legati al momento della squadra.</div>`}
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title"><span>🎬 Canali YouTube Affidabili (Highlights & Approfondimenti)</span></div>
+          <div class="btn-row">
+            <a class="chip-btn yt" href="${escapeHtml(yt.skyUrl)}" target="_blank" rel="noopener noreferrer">▶️ Sky Sport</a>
+            <a class="chip-btn yt" href="${escapeHtml(yt.daznUrl)}" target="_blank" rel="noopener noreferrer">▶️ DAZN</a>
+            <a class="chip-btn" href="${escapeHtml(yt.newsUrl)}" target="_blank" rel="noopener noreferrer">🎙️ Interviste & News</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDocumentPlainText(doc) {
+      const team = doc.team || currentSelection.team;
+      const league = doc.league || "";
+      const generatedAt = doc.generatedAt || "";
+      const yt = buildTrustedYoutubeLinks(team, league);
+      const nextMatch = doc.prossima_partita || {};
+      const lastResults = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati : [];
+      const newsList = Array.isArray(doc.ultime_novita) ? doc.ultime_novita : [];
+      const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
+      const formObj = doc.stato_forma || {};
+
+      const parts = [
+        `📄 *Documento ${team}* (${league})`,
+        `Data: ${generatedAt}`,
+        formObj.etichetta ? `Stato di forma: *${formObj.etichetta}*` : ""
+      ];
+
+      if (nextMatch.evento || nextMatch.avversario) {
+        parts.push("", `📺 *Prossimo evento:* ${nextMatch.evento || nextMatch.avversario}${nextMatch.data_ora ? ` (${nextMatch.data_ora})` : ""}`);
+      }
+      if (nextMatch.tv || doc.diretta_tv) {
+        parts.push(`TV / Streaming: ${nextMatch.tv || doc.diretta_tv}`);
+      }
+      if (formObj.analisi) {
+        parts.push("", `📈 *Analisi forma:* ${formObj.analisi}`);
+      }
+      if (lastResults.length) {
+        parts.push("", "⏮️ *Ultimi risultati:*", ...lastResults.map(r => `• ${r.match || r.gara || ""} — ${r.risultato || ""}`));
+      }
+      if (newsList.length) {
+        parts.push("", "📰 *Novità:*", ...newsList.map(n => `• ${typeof n === "string" ? n : (n.titolo || n.testo || "")}`));
+      }
+      if (extras.length) {
+        parts.push("", "🎙️ *Chicche & Interviste:*", ...extras.map(x => `• ${typeof x === "string" ? x : (x.testo || x.titolo || "")}`));
+      }
+      parts.push("", `▶️ Sky Sport: ${yt.skyUrl}`, `▶️ DAZN: ${yt.daznUrl}`, "_Creato con Ciav_");
+      return parts.filter(Boolean).join("\n");
+    }
+
+    document.getElementById("btn-open-info-doc").addEventListener("click", () => {
+      syncHubUi();
+      document.getElementById("status-doc").className = "status-box";
+      if (currentDocSnapshot && currentDocSnapshot.team === currentSelection.team) {
+        document.getElementById("doc-form-view").style.display = "none";
+        document.getElementById("doc-result-view").style.display = "flex";
+        document.getElementById("doc-rendered-content").innerHTML = buildFormattedDocumentHtml(currentDocSnapshot);
+      } else {
+        document.getElementById("doc-form-view").style.display = "flex";
+        document.getElementById("doc-result-view").style.display = "none";
+      }
+      openModal("doc-modal");
+    });
+
+    document.getElementById("btn-doc-back-form").addEventListener("click", () => {
+      document.getElementById("doc-form-view").style.display = "flex";
+      document.getElementById("doc-result-view").style.display = "none";
+    });
+
+    document.getElementById("btn-generate-doc").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const team = currentSelection.team;
+      const leagueLabel = lg ? lg.label : sp.label;
+
+      const btn = document.getElementById("btn-generate-doc");
+      const statusEl = document.getElementById("status-doc");
+      btn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = `⏳ Elaboro il documento completo per ${team}...`;
+
+      try {
+        const res = await callSportApi({
+          mode: "documento_squadra",
+          sport: sp.label,
+          competizione: leagueLabel,
+          squadra: team
+        });
+
+        const nowLabel = res.aggiornato_il || new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        currentDocSnapshot = {
+          type: "documento_squadra",
+          team,
+          league: leagueLabel,
+          generatedAt: nowLabel,
+          prossima_partita: res.prossima_partita || {},
+          diretta_tv: res.diretta_tv || "",
+          ultimi_risultati: res.ultimi_risultati || [],
+          classifica_campionato: res.classifica_campionato || [],
+          classifica_coppe: res.classifica_coppe || [],
+          nota_coppe: res.nota_coppe || "",
+          ultime_novita: res.ultime_novita || [],
+          chicche_e_interviste: res.chicche_e_interviste || [],
+          stato_forma: res.stato_forma || {}
+        };
+        currentDocSnapshot.shareText = buildDocumentPlainText(currentDocSnapshot);
+
+        document.getElementById("doc-rendered-content").innerHTML = buildFormattedDocumentHtml(currentDocSnapshot);
+        document.getElementById("doc-form-view").style.display = "none";
+        document.getElementById("doc-result-view").style.display = "flex";
+        statusEl.className = "status-box";
+      } catch (err) {
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nella generazione del documento.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-doc-save").addEventListener("click", (e) => {
+      if (!currentDocSnapshot) return;
+      saveToTaccuino({
+        rootFolder: `Squadra: ${currentDocSnapshot.team}`,
+        subFolder: "Documento & Forma",
+        title: `📄 ${currentDocSnapshot.team} (${currentDocSnapshot.generatedAt})`,
+        badge: currentDocSnapshot.stato_forma?.etichetta || "Documento",
+        shareText: currentDocSnapshot.shareText,
+        payload: currentDocSnapshot
+      }, e.currentTarget);
+    });
+    document.getElementById("btn-doc-copy").addEventListener("click", () => currentDocSnapshot && copyText(currentDocSnapshot.shareText));
+    document.getElementById("btn-doc-wa").addEventListener("click", () => currentDocSnapshot && openWhatsApp(currentDocSnapshot.shareText));
+
+    document.getElementById("btn-open-pronostici").addEventListener("click", () => {
+      syncHubUi();
+      openModal("bet-modal");
+    });
+
+    document.querySelectorAll("[data-bet-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.dataset.betSub;
+        document.querySelectorAll("[data-bet-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("bet-sub-stats").style.display = sub === "stats" ? "flex" : "none";
+        document.getElementById("bet-sub-manual").style.display = sub === "manual" ? "flex" : "none";
+        document.getElementById("bet-sub-ai3").style.display = sub === "ai3" ? "flex" : "none";
+      });
+    });
+
+    document.getElementById("btn-load-stats").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const btn = document.getElementById("btn-load-stats");
+      const statusEl = document.getElementById("status-stats");
+      const resEl = document.getElementById("result-stats");
+      btn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = "⏳ Carico statistiche principali...";
+      resEl.innerHTML = "";
+
+      try {
+        const res = await callSportApi({
+          mode: "statistiche_turno",
+          sport: sp.label,
+          competizione: lg ? lg.label : sp.label,
+          squadra: currentSelection.team
+        });
+        const items = Array.isArray(res.statistiche) ? res.statistiche : [];
+        resEl.innerHTML = `
+          ${res.riepilogo ? `<div class="option-card"><div class="option-meta" style="color:var(--text);">${escapeHtml(res.riepilogo)}</div></div>` : ""}
+          ${items.map(s => `
+            <div class="option-card">
+              <div class="option-top">
+                <strong>${escapeHtml(s.titolo || s.match || "Dato")}</strong>
+                ${s.trend ? `<span class="badge ok">${escapeHtml(s.trend)}</span>` : ""}
+              </div>
+              <div class="option-meta">${escapeHtml(s.dettaglio || s.valori || "")}</div>
+            </div>
+          `).join("")}
+        `;
+        statusEl.className = "status-box";
+      } catch (err) {
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nel caricamento statistiche.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    
+
+    function getTurnoMatches() {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const teams = lg ? lg.teams : [];
+      const me = currentSelection.team || teams[0] || "Squadra A";
+      const others = teams.filter(t => t !== me);
+      const pairs = [];
+      pairs.push(`${me} vs ${others[0] || "Avversaria 1"}`);
+      for (let i = 1; i < Math.min(5, others.length - 1); i += 2) {
+        pairs.push(`${others[i]} vs ${others[i + 1]}`);
+      }
+      return pairs;
+    }
+
+    function updateManualSummary() {
+      const stake = Number(document.getElementById("man-stake").value) || 5;
+      const goal = Number(document.getElementById("man-target-win").value) || 25;
+      const picks = [...manualPicks.values()];
+      let prod = 1;
+      for (const p of picks) prod *= (p.mult || 1.5);
+      const totalOdds = picks.length ? prod : 0;
+      const payout = picks.length ? stake * totalOdds : 0;
+
+      document.getElementById("man-sum-picks").textContent = String(picks.length);
+      document.getElementById("man-sum-odds").textContent = picks.length ? totalOdds.toFixed(2).replace(".", ",") : "0,00";
+      document.getElementById("man-sum-payout").textContent = `${payout.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("man-sum-goal").textContent = `${goal} €`;
+    }
+
+    function renderManualMatches() {
+      const listEl = document.getElementById("manual-matches-list");
+      if (!listEl) return;
+      const matches = getTurnoMatches();
+
+      listEl.innerHTML = matches.map((m, idx) => {
+        const key = `m_${idx}`;
+        const cur = manualPicks.get(key);
+        return `
+          <div class="match-pick-card">
+            <div class="option-top">
+              <strong>${escapeHtml(m)}</strong>
+              <span class="badge">${cur ? escapeHtml(cur.code) : "—"}</span>
+            </div>
+            <div class="pick-row">
+              ${OUTCOME_OPTIONS.map(opt => {
+                const isSel = cur && cur.code === opt.code;
+                return `<button type="button" class="pick-btn ${isSel ? "selected" : ""}" data-mkey="${key}" data-mname="${escapeHtml(m)}" data-code="${escapeHtml(opt.code)}" data-mult="${opt.mult}">${escapeHtml(opt.code)}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.mkey;
+          const prev = manualPicks.get(k);
+          if (prev && prev.code === btn.dataset.code) {
+            manualPicks.delete(k);
+          } else {
+            manualPicks.set(k, {
+              match: btn.dataset.mname,
+              code: btn.dataset.code,
+              mult: Number(btn.dataset.mult) || 1.6
+            });
+          }
+          renderManualMatches();
+          updateManualSummary();
+        });
+      });
+
+      updateManualSummary();
+    }
+
+    document.getElementById("man-stake").addEventListener("change", updateManualSummary);
+    document.getElementById("man-target-win").addEventListener("change", updateManualSummary);
+
+    function buildManualSlipText() {
+      const stake = Number(document.getElementById("man-stake").value) || 5;
+      const goal = Number(document.getElementById("man-target-win").value) || 25;
+      const picks = [...manualPicks.values()];
+      if (!picks.length) return "";
+      let odds = 1;
+      picks.forEach(p => odds *= p.mult);
+      const payout = (stake * odds).toFixed(2).replace(".", ",");
+      return [
+        `🎯 *Schedina Manuale — ${currentSelection.team}*`,
+        ...picks.map(p => `• ${p.match} → *${p.code}*`),
+        "",
+        `💶 Importo: ${stake} € • Obiettivo: ${goal} €`,
+        `📊 Potenziale indicativo: ${payout} €`,
+        "_Creato con Ciav_"
+      ].join("\n");
+    }
+
+    document.getElementById("btn-man-reset").addEventListener("click", () => {
+      manualPicks.clear();
+      renderManualMatches();
+      updateManualSummary();
+    });
+    document.getElementById("btn-man-copy").addEventListener("click", () => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      copyText(txt);
+    });
+    document.getElementById("btn-man-wa").addEventListener("click", () => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      openWhatsApp(txt);
+    });
+    document.getElementById("btn-man-save").addEventListener("click", (e) => {
+      const txt = buildManualSlipText();
+      if (!txt) { showToast("Seleziona almeno un esito"); return; }
+      saveToTaccuino({
+        rootFolder: "Pronostici",
+        subFolder: "Schedine Manuali",
+        title: `✍️ Schedina ${currentSelection.team} (${manualPicks.size} esiti)`,
+        badge: `${document.getElementById("man-stake").value} € → ${document.getElementById("man-target-win").value} €`,
+        shareText: txt,
+        payload: { kind: "schedina_manuale", team: currentSelection.team, text: txt }
+      }, e.currentTarget);
+    });
+
+    document.getElementById("btn-generate-3-slips").addEventListener("click", async () => {
+      const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
+      const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
+      const stake = Number(document.getElementById("ai-stake").value) || 5;
+      const targetWin = Number(document.getElementById("ai-target-win").value) || 25;
+
+      const btn = document.getElementById("btn-generate-3-slips");
+      const statusEl = document.getElementById("status-ai3");
+      const resEl = document.getElementById("result-ai3");
+      btn.disabled = true;
+      statusEl.className = "status-box show";
+      statusEl.textContent = "⏳ Elaboro 3 schedine su misura...";
+      resEl.innerHTML = "";
+
+      try {
+        const res = await callSportApi({
+          mode: "schedine_3",
+          sport: sp.label,
+          competizione: lg ? lg.label : sp.label,
+          squadra: currentSelection.team,
+          importo_investito: stake,
+          vincita_sperata: targetWin
+        });
+
+        let slips = Array.isArray(res.schedine) ? res.schedine : [];
+        if (slips.length < 3) {
+          const fallbackProfiles = [
+            { nome: "Schedina 1 • Prudente", taglio: "Bassa volatilità" },
+            { nome: "Schedina 2 • Equilibrata", taglio: "Rapporto equilibrio / obiettivo" },
+            { nome: "Schedina 3 • Ambiziosa", taglio: "Ricerca quota più alta" }
+          ];
+          const sampleMatches = getTurnoMatches().slice(0, 3);
+          while (slips.length < 3) {
+            const fp = fallbackProfiles[slips.length];
+            slips.push({
+              titolo: fp.nome,
+              taglio: fp.taglio,
+              importo: `${stake} €`,
+              vincita_stimata: `Obiettivo ${targetWin} €`,
+              eventi: sampleMatches.map((m, idx) => ({
+                match: m,
+                pronostico: idx === 0 ? "1X" : (idx === 1 ? "Gol/Over" : "1"),
+                nota: "Valutazione indicativa sul turno"
+              })),
+              spiegazione: "Proposta strutturata in base all'importo e all'obiettivo indicati."
+            });
+          }
+        }
+
+        function formatSlipForShare(sl, idx) {
+          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
+          const lines = [
+            `🎯 *${sl.titolo || `Schedina ${idx + 1}`}*`,
+            `Investimento: ${sl.importo || `${stake} €`} • Obiettivo: ${targetWin} €`,
+            ...evs.map(ev => `• ${ev.match || ev.gara || ""} → *${ev.pronostico || ev.esito || ""}*`)
+          ];
+          if (sl.spiegazione) lines.push("", sl.spiegazione);
+          lines.push("", "_Creato con Ciav_");
+          return lines.join("\n");
+        }
+
+        resEl.innerHTML = slips.map((sl, i) => {
+          const title = sl.titolo || `Schedina ${i + 1}`;
+          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
+          return `
+            <div class="option-card">
+              <div class="option-top">
+                <strong>${escapeHtml(title)}</strong>
+                <span class="badge purple">${escapeHtml(sl.vincita_stimata || `Target ${targetWin} €`)}</span>
+              </div>
+              ${evs.map(ev => `<div class="option-meta">• <strong>${escapeHtml(ev.match || ev.gara || "")}</strong> → <strong>${escapeHtml(ev.pronostico || ev.esito || "")}</strong> ${ev.nota ? `— ${escapeHtml(ev.nota)}` : ""}</div>`).join("")}
+              ${sl.spiegazione ? `<div class="option-meta" style="color:var(--text);">${escapeHtml(sl.spiegazione)}</div>` : ""}
+              <div class="btn-row" style="margin-top:6px;">
+                <button type="button" class="chip-btn save-note" data-save-slip="${i}">⭐ Taccuino</button>
+                <button type="button" class="chip-btn" data-copy-slip="${i}">📋 Copia</button>
+                <button type="button" class="chip-btn wa" data-wa-slip="${i}">💬 WhatsApp</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        resEl.querySelectorAll("[data-copy-slip]").forEach(b => {
+          const idx = Number(b.dataset.copySlip);
+          b.addEventListener("click", () => copyText(formatSlipForShare(slips[idx], idx)));
+        });
+
+        resEl.querySelectorAll("[data-wa-slip]").forEach(b => {
+          const idx = Number(b.dataset.waSlip);
+          b.addEventListener("click", () => openWhatsApp(formatSlipForShare(slips[idx], idx)));
+        });
+
+        resEl.querySelectorAll("[data-save-slip]").forEach(b => {
+          const idx = Number(b.dataset.saveSlip);
+          const sl = slips[idx];
+          b.addEventListener("click", (evBtn) => {
+            saveToTaccuino({
+              rootFolder: "Pronostici",
+              subFolder: "3 Schedine Token",
+              title: `⚡ ${sl.titolo || `Schedina ${idx + 1}`} (${currentSelection.team})`,
+              badge: `${stake} € → ${targetWin} €`,
+              shareText: formatSlipForShare(sl, idx),
+              payload: { kind: "schedina_token", slip: sl, stake, targetWin }
+            }, evBtn.currentTarget);
+          });
+        });
+
+        statusEl.className = "status-box";
+      } catch (err) {
+        statusEl.className = "status-box show error";
+        statusEl.textContent = err.message || "Errore nella generazione delle schedine.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function getTaccuinoList() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(TACCUINO_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+
+    function syncTaccuinoBadge() {
+      const cnt = getTaccuinoList().length;
+      const pill = document.getElementById("taccuino-count-pill");
+      const numEl = document.getElementById("taccuino-count-num");
+      const extEl = document.getElementById("taccuino-count-ext");
+      if (!pill || !numEl) return;
+      numEl.textContent = String(cnt);
+      if (extEl) extEl.textContent = cnt === 1 ? "salvato" : "salvati";
+      pill.classList.toggle("has-items", cnt > 0);
+    }
+
+    function saveToTaccuino(entry, btnEl) {
+      const list = getTaccuinoList();
+      const record = {
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        savedAt: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+        ...entry
+      };
+      list.unshift(record);
+      try { localStorage.setItem(TACCUINO_KEY, JSON.stringify(list.slice(0, 80))); } catch {}
+      syncTaccuinoBadge();
+      if (btnEl) {
+        btnEl.classList.add("saved");
+        btnEl.textContent = "✅";
+        btnEl.disabled = true;
+      }
+      showToast(`📓 Salvato in "${record.rootFolder} › ${record.subFolder}"`);
+    }
+
+    let tacOpenedRoot = null;
+    let tacOpenedSub = null;
+
+    function showTacView(view) {
+      document.getElementById("tac-folders-view").style.display = view === "folders" ? "flex" : "none";
+      document.getElementById("tac-subfolders-view").style.display = view === "subfolders" ? "flex" : "none";
+      document.getElementById("tac-items-view").style.display = view === "items" ? "flex" : "none";
+    }
+
+    function renderTacFolders() {
+      const list = getTaccuinoList();
+      syncTaccuinoBadge();
+      const container = document.getElementById("tac-folders-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Il Taccuino è vuoto. Salva un documento squadra o una schedina per ritrovarli qui.</div>`;
+        return;
+      }
+      const map = new Map();
+      for (const it of list) {
+        const rf = it.rootFolder || "Generale";
+        if (!map.has(rf)) map.set(rf, []);
+        map.get(rf).push(it);
+      }
+      container.innerHTML = [...map.entries()].map(([rf, items]) => `
+        <div class="folder-card" data-tac-root="${escapeHtml(rf)}">
+          <strong>📁 ${escapeHtml(rf)}</strong>
+          <span class="badge sky">${items.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-tac-root]").forEach(el => {
+        el.addEventListener("click", () => {
+          tacOpenedRoot = el.dataset.tacRoot;
+          renderTacSubFolders(tacOpenedRoot);
+          showTacView("subfolders");
+        });
+      });
+    }
+
+    function renderTacSubFolders(rootFolder) {
+      document.getElementById("tac-folder-header").textContent = `📁 ${rootFolder}`;
+      const items = getTaccuinoList().filter(it => (it.rootFolder || "Generale") === rootFolder);
+      const map = new Map();
+      for (const it of items) {
+        const sf = it.subFolder || "Archivio";
+        if (!map.has(sf)) map.set(sf, []);
+        map.get(sf).push(it);
+      }
+      const container = document.getElementById("tac-subfolders-list");
+      container.innerHTML = [...map.entries()].map(([sf, subItems]) => `
+        <div class="folder-card" data-tac-sub="${escapeHtml(sf)}">
+          <strong>📂 ${escapeHtml(sf)}</strong>
+          <span class="badge">${subItems.length}</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-tac-sub]").forEach(el => {
+        el.addEventListener("click", () => {
+          tacOpenedSub = el.dataset.tacSub;
+          renderTacItems(rootFolder, tacOpenedSub);
+          showTacView("items");
+        });
+      });
+    }
+
+    function renderTacItems(rootFolder, subFolder) {
+      document.getElementById("tac-subfolder-header").textContent = `📂 ${subFolder}`;
+      const items = getTaccuinoList().filter(it =>
+        (it.rootFolder || "Generale") === rootFolder &&
+        (it.subFolder || "Archivio") === subFolder
+      );
+      const container = document.getElementById("tac-items-list");
+      if (!items.length) {
+        renderTacSubFolders(rootFolder);
+        showTacView("subfolders");
+        return;
+      }
+
+      container.innerHTML = items.map(it => `
+        <div class="compact-note-card" data-note-id="${escapeHtml(it.id)}">
+          <div class="compact-note-head" data-toggle-note="${escapeHtml(it.id)}">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(it.title)}</strong>
+              <div class="option-meta">${escapeHtml(it.savedAt || "")}</div>
+            </div>
+            <span class="badge">${escapeHtml(it.badge || "Salvato")}</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="chip-btn active" data-open-full-doc="${escapeHtml(it.id)}">📄 Apri completo</button>
+            <button type="button" class="chip-btn" data-copy-note="${escapeHtml(it.id)}">📋 Copia</button>
+            <button type="button" class="chip-btn wa" data-wa-note="${escapeHtml(it.id)}">💬 WhatsApp</button>
+            <button type="button" class="chip-btn danger" data-del-note="${escapeHtml(it.id)}">🗑️</button>
+          </div>
+          <div class="compact-note-body">
+            <div class="doc-text">${escapeHtml(it.shareText || "")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-toggle-note]").forEach(h => {
+        h.addEventListener("click", () => {
+          const card = container.querySelector(`[data-note-id="${h.dataset.toggleNote}"]`);
+          if (card) card.classList.toggle("expanded");
+        });
+      });
+
+      container.querySelectorAll("[data-copy-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.copyNote);
+          if (found) copyText(found.shareText);
+        });
+      });
+
+      container.querySelectorAll("[data-wa-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.waNote);
+          if (found) openWhatsApp(found.shareText);
+        });
+      });
+
+      container.querySelectorAll("[data-del-note]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.delNote);
+          if (!found || !window.confirm(`Eliminare "${found.title}" dal Taccuino?`)) return;
+          const next = getTaccuinoList().filter(x => x.id !== found.id);
+          localStorage.setItem(TACCUINO_KEY, JSON.stringify(next));
+          renderTacItems(rootFolder, subFolder);
+        });
+      });
+
+      container.querySelectorAll("[data-open-full-doc]").forEach(b => {
+        b.addEventListener("click", () => {
+          const found = getTaccuinoList().find(x => x.id === b.dataset.openFullDoc);
+          if (!found) return;
+          document.getElementById("full-doc-viewer-title").textContent = found.title;
+          const bodyEl = document.getElementById("full-doc-viewer-body");
+          if (found.payload && found.payload.type === "documento_squadra") {
+            bodyEl.innerHTML = buildFormattedDocumentHtml(found.payload);
+          } else {
+            bodyEl.innerHTML = `<div class="doc-text">${escapeHtml(found.shareText || "")}</div>`;
+          }
+          document.getElementById("full-doc-viewer-footer").innerHTML = `
+            <div class="btn-row">
+              <button type="button" class="chip-btn" id="viewer-copy-btn">📋 Copia</button>
+              <button type="button" class="chip-btn wa" id="viewer-wa-btn">💬 WhatsApp</button>
+            </div>
+            <button type="button" class="btn-secondary" data-close-modal="full-doc-viewer-modal">Chiudi</button>
+          `;
+          document.getElementById("viewer-copy-btn").addEventListener("click", () => copyText(found.shareText));
+          document.getElementById("viewer-wa-btn").addEventListener("click", () => openWhatsApp(found.shareText));
+          document.getElementById("full-doc-viewer-footer").querySelector("[data-close-modal]").addEventListener("click", () => closeModal("full-doc-viewer-modal"));
+          openModal("full-doc-viewer-modal");
+        });
+      });
+    }
+
+    document.getElementById("btn-open-taccuino").addEventListener("click", () => {
+      renderTacFolders();
+      showTacView("folders");
+      openModal("taccuino-modal");
+    });
+    document.getElementById("btn-tac-to-folders").addEventListener("click", () => {
+      renderTacFolders();
+      showTacView("folders");
+    });
+    document.getElementById("btn-tac-to-subfolders").addEventListener("click", () => {
+      if (tacOpenedRoot) {
+        renderTacSubFolders(tacOpenedRoot);
+        showTacView("subfolders");
+      } else {
+        renderTacFolders();
+        showTacView("folders");
+      }
+    });
+
+    syncTaccuinoBadge();
+    window.addEventListener("ciavia:cloud-synced", syncTaccuinoBadge);
+  </script>
+</body>
+</html>

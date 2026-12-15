@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrittura Testi — CiavIA</title>
+  <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CiavIA" />
+  <meta name="theme-color" content="#3b5bfd" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e5e9f2;
+      --text: #182032;
+      --muted: #5f6c84;
+      --surface-subtle: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --primary: #3b5bfd;
+      --primary-hover: #2c48e5;
+      --primary-soft: #eef2ff;
+      --teal-soft: #ccfbf1;
+      --purple-soft: #f3e8ff;
+      --blue-soft: #e0f2fe;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+      --danger-soft: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark-theme {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --surface-subtle: #0f172a;
+      --surface-hover: #273549;
+      --primary: #4f6bff;
+      --primary-hover: #3b5bfd;
+      --primary-soft: rgba(79, 107, 255, 0.16);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --purple-soft: rgba(126, 34, 206, 0.24);
+      --blue-soft: rgba(14, 165, 233, 0.2);
+      --green-bg: rgba(21, 128, 61, 0.22);
+      --green-text: #4ade80;
+      --amber-bg: rgba(180, 83, 9, 0.22);
+      --amber-text: #fbbf24;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-text: #f87171;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow-hover: 0 12px 26px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 40px;
+    }
+
+    /* TESTATA COMPATTA UNIFORME */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .datetime-ghost {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0.55;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .datetime-ghost:hover { opacity: 1; }
+
+    .utility-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quota-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .tool-action {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-btn:hover, .tool-btn:focus-visible {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .tool-tooltip {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--text);
+      color: var(--card);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      z-index: 30;
+    }
+
+    .tool-action:hover .tool-tooltip,
+    .tool-btn:focus-visible + .tool-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 1. RIQUADRO RETTANGOLARE: TESTI SALVATI */
+    .saved-tile {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .saved-tile:hover, .saved-tile:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .saved-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .tone-saved { background: var(--amber-bg); }
+    .tone-email { background: var(--primary-soft); }
+    .tone-annuncio { background: var(--amber-bg); }
+    .tone-social { background: var(--purple-soft); }
+    .tone-riassumi { background: var(--teal-soft); }
+    .tone-cv { background: var(--blue-soft); }
+    .tone-libero { background: var(--green-bg); }
+
+    .saved-tile-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .saved-tile-text strong {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .saved-tile-text span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tile-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tile-pill.has-items {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    /* 2. GRIGLIA 6 RIQUADRI TEMPLATE */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .template-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 138px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .template-tile:hover, .template-tile:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+    .template-tile:active { transform: scale(0.985); }
+
+    .template-tile-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .draft-dot {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .template-tile.has-result .draft-dot { display: inline-flex; }
+
+    .template-tile h2 {
+      margin: 0 0 3px;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .template-tile p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 10050; }
+
+    .modal-box {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.4);
+    }
+    .modal-box.compact { max-width: 430px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-intro {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* SWITCH STANDARD / IA PRO COMPATTO */
+    .mode-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s ease;
+    }
+    .mode-pill.active-std {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .mode-pill.active-pro {
+      background: linear-gradient(135deg, #3b5bfd, #6366f1);
+      color: #ffffff;
+    }
+
+    .supporter-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--amber-bg);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .supporter-box.open { display: flex; }
+
+    /* CAMPI FORM */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.45;
+      outline: none;
+    }
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
+    }
+    .field textarea {
+      min-height: 92px;
+      max-height: 220px;
+      resize: vertical;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-link-toggle {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-link-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .origine-wrap { display: none; }
+    .origine-wrap.open { display: flex; }
+
+    /* PULSANTI */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
+
+    .btn-danger-solid {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger-solid:hover { background: #b91c1c; }
+
+    .actions-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .act-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+    .act-btn.fav {
+      background: var(--amber-bg);
+      border-color: transparent;
+      color: var(--amber-text);
+    }
+    .act-btn.fav.saved {
+      background: var(--green-bg);
+      color: var(--green-text);
+      cursor: default;
+    }
+    .act-btn.wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #15803d;
+    }
+    body.dark-theme .act-btn.wa { color: #4ade80; }
+    .act-btn.danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger-text);
+    }
+
+    /* RISULTATO */
+    .subject-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .subject-text {
+      font-size: 14px;
+      font-weight: 800;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .generated-body {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* SALVATI IN MODALE */
+    .saved-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .saved-item-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .saved-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: transparent;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .confirm-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 28px; }
+      .top-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand-inline { gap: 10px; }
+      .brand-logo { height: 48px; }
+      .brand-text h1 { font-size: 19px; }
+      .brand-tagline { font-size: 12px; }
+      .top-controls { align-items: stretch; margin-left: 0; }
+      .datetime-ghost, .tool-tooltip { display: none; }
+      .utility-toolbar { justify-content: space-between; gap: 6px; }
+      .quota-pill { padding: 7px 10px; font-size: 12px; }
+      .tool-btn { width: 38px; height: 38px; font-size: 16px; }
+      .templates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .template-tile { min-height: 124px; padding: 14px; border-radius: 16px; }
+      .tile-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }
+      .template-tile h2 { font-size: 14.5px; }
+      .saved-tile { padding: 13px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand-inline">
+        <img class="brand-logo" src="Assets/scrittura_logo.png" alt="Logo Scrittura Testi" />
+        <div class="brand-text">
+          <h1>✍️ Scrittura Testi</h1>
+          <p class="brand-tagline">Scegli cosa scrivere e ottieni un testo pronto (<strong>1 token</strong>).</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div class="top-meta-row">
+          <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
+        </div>
+
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
+
+          <div class="tool-action">
+            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema" aria-describedby="tip-theme">
+              <span id="theme-icon">🌙</span>
+            </button>
+            <span class="tool-tooltip" id="tip-theme" role="tooltip">Modalità Scura</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" href="login.html" aria-label="Accedi" aria-describedby="tip-login">
+              <span>👤</span>
+              <span data-profile-label style="display: none;">Accedi</span>
+            </a>
+            <span class="tool-tooltip" id="tip-login" role="tooltip">Profilo / Accedi</span>
+          </div>
+
+          <div class="tool-action">
+            <a class="tool-btn" href="index.html" aria-label="Home" aria-describedby="tip-home">
+              <span>🏠</span>
+            </a>
+            <span class="tool-tooltip" id="tip-home" role="tooltip">Home</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. RIQUADRO RETTANGOLARE: TESTI SALVATI -->
+    <button type="button" class="saved-tile" id="btn-open-saved">
+      <span class="saved-tile-left">
+        <span class="tile-icon tone-saved" aria-hidden="true">⭐</span>
+        <span class="saved-tile-text">
+          <strong>Testi Salvati</strong>
+          <span>Rileggi, copia o invia su WhatsApp i tuoi testi in Cloud.</span>
+        </span>
+      </span>
+      <span class="tile-pill" id="saved-count-pill">0 salvati</span>
+    </button>
+
+    <!-- 2. GRIGLIA 6 RIQUADRI DIRETTI -->
+    <section class="templates-grid" aria-label="Scegli tipo di testo">
+      <button type="button" class="template-tile" data-template="email">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-email" aria-hidden="true">📧</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>Email</h2>
+          <p>Lavoro, richieste, risposte.</p>
+        </div>
+      </button>
+
+      <button type="button" class="template-tile" data-template="annuncio">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-annuncio" aria-hidden="true">🏷️</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>Annuncio</h2>
+          <p>Subito, Vinted, eBay.</p>
+        </div>
+      </button>
+
+      <button type="button" class="template-tile" data-template="social">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-social" aria-hidden="true">📱</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>Social</h2>
+          <p>Instagram, LinkedIn, FB.</p>
+        </div>
+      </button>
+
+      <button type="button" class="template-tile" data-template="riassumi">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-riassumi" aria-hidden="true">📝</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>Riassumi</h2>
+          <p>Sintesi o riscrittura.</p>
+        </div>
+      </button>
+
+      <button type="button" class="template-tile" data-template="presentazione">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-cv" aria-hidden="true">💼</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>CV / Bio</h2>
+          <p>Profilo o candidatura.</p>
+        </div>
+      </button>
+
+      <button type="button" class="template-tile" data-template="libero">
+        <div class="template-tile-head">
+          <span class="tile-icon tone-libero" aria-hidden="true">✍️</span>
+          <span class="draft-dot">Pronto</span>
+        </div>
+        <div>
+          <h2>Testo libero</h2>
+          <p>Qualsiasi messaggio o idea.</p>
+        </div>
+      </button>
+    </section>
+  </div>
+
+  <!-- MODALE 1: SCRIVI & RISULTATO -->
+  <div class="modal-backdrop" id="writer-modal" role="dialog" aria-modal="true" aria-labelledby="writer-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="writer-modal-title">✍️ Scrivi testo</h3>
+        <button type="button" class="btn-secondary" data-close-modal="writer-modal">✕ Chiudi</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- VISTA 1: COMPILAZIONE -->
+        <div id="writer-input-view" style="display:flex; flex-direction:column; gap:12px;">
+          <p class="modal-intro" id="writer-desc"></p>
+
+          <div class="mode-pills" role="group" aria-label="Modalità IA">
+            <button type="button" class="mode-pill active-std" id="btn-mode-std">⚡ Standard (1 tk)</button>
+            <button type="button" class="mode-pill" id="btn-mode-pro">⭐ IA Pro</button>
+          </div>
+
+          <div class="supporter-box" id="supporter-box">
+            <div id="supporter-box-text">
+              <strong>⭐ IA Pro è riservata ai Supporter</strong> (30 token/giorno + 10 testi avanzati).
+            </div>
+            <div class="actions-row">
+              <a class="act-btn" href="login.html#supporter-box" style="background:var(--primary); color:#fff; border-color:var(--primary); text-decoration:none;">☕ Diventa Supporter</a>
+              <button type="button" class="act-btn" id="btn-use-std">⚡ Continua con Standard</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="select-tono">🎭 Tono</label>
+              <select id="select-tono">
+                <option value="professionale" selected>Professionale</option>
+                <option value="amichevole">Amichevole</option>
+                <option value="persuasivo">Persuasivo</option>
+                <option value="formale">Formale</option>
+                <option value="diretto">Diretto e sintetico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="select-lunghezza">📏 Lunghezza</label>
+              <select id="select-lunghezza">
+                <option value="breve">Breve (~80 parole)</option>
+                <option value="medio" selected>Media (~160 parole)</option>
+                <option value="dettagliato">Dettagliata (~300 parole)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preset-row" id="quick-presets"></div>
+
+          <div class="field">
+            <label for="istruzioni-input">
+              <span id="label-istruzioni">Cosa vuoi scrivere?</span>
+              <span id="char-counter">0 / 1500</span>
+            </label>
+            <textarea id="istruzioni-input" maxlength="1500" placeholder="Scrivi qui cosa ti serve..."></textarea>
+          </div>
+
+          <button type="button" class="btn-link-toggle" id="btn-toggle-origine">➕ Aggiungi bozza o testo a cui rispondere (opzionale)</button>
+
+          <div class="field origine-wrap" id="origine-wrap">
+            <label for="origine-input">
+              <span id="label-origine">Testo di partenza</span>
+              <span>Max 4000</span>
+            </label>
+            <textarea id="origine-input" maxlength="4000" placeholder="Incolla qui un testo o una bozza..."></textarea>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-generate" disabled>✍️ Genera testo (1 token)</button>
+          <div id="status-writer" class="status-box"></div>
+        </div>
+
+        <!-- VISTA 2: RISULTATO PRONTO -->
+        <div id="writer-result-view" style="display:none; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span id="result-meta-label" style="font-size:12.5px; font-weight:700; color:var(--muted);"></span>
+            <button type="button" class="btn-secondary" id="btn-new-text">🧹 Nuovo testo</button>
+          </div>
+
+          <div class="subject-box">
+            <div class="subject-text" id="result-subject">Oggetto / Titolo</div>
+            <button type="button" class="btn-secondary" id="btn-copy-subject">📋 Oggetto</button>
+          </div>
+
+          <div class="generated-body" id="result-body"></div>
+
+          <div class="actions-row" style="justify-content:flex-end;">
+            <button type="button" class="act-btn fav" id="btn-save-fav">⭐ Salva</button>
+            <button type="button" class="act-btn wa" id="btn-wa-result">💬 WhatsApp</button>
+            <button type="button" class="act-btn" id="btn-copy-all">📑 Tutto</button>
+            <button type="button" class="act-btn" id="btn-copy-body" style="background:var(--primary); color:#fff; border-color:var(--primary);">📋 Copia testo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CONFERMA NUOVO TESTO (CON SPUNTA "NON MOSTRARE PIÙ") -->
+  <div class="modal-backdrop top-layer" id="confirm-clear-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-clear-title">
+    <div class="modal-box compact">
+      <div class="modal-header">
+        <h3 id="confirm-clear-title">🧹 Nuovo testo</h3>
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" style="color:var(--text);">
+          Iniziando un nuovo testo <strong>quello generato ora verrà rimosso</strong>. Se vuoi conservarlo premi prima <strong>⭐ Salva</strong>.
+        </p>
+        <label class="confirm-check">
+          <input type="checkbox" id="chk-skip-clear-warn" />
+          <span>Non mostrare più questo avviso</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirm-clear-modal">Annulla</button>
+        <button type="button" class="btn-danger-solid" id="btn-confirm-clear">Sì, pulisci</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2: TESTI SALVATI (LISTA + DETTAGLIO) -->
+  <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="saved-modal-title">⭐ Testi Salvati</h3>
+        <button type="button" class="btn-secondary" data-close-modal="saved-modal">✕ Chiudi</button>
+      </div>
+
+      <div class="modal-body" id="saved-list-view">
+        <div id="saved-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="act-btn danger" id="btn-clear-all-saved" style="display:none;">🗑️ Svuota tutti</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="saved-detail-view" style="display:none;">
+        <div>
+          <button type="button" class="btn-secondary" id="btn-saved-back">← Torna ai Salvati</button>
+        </div>
+        <div class="subject-box">
+          <div class="subject-text" id="saved-detail-subject"></div>
+        </div>
+        <div class="generated-body" id="saved-detail-body"></div>
+      </div>
+
+      <div class="modal-footer" id="saved-detail-footer" style="display:none;">
+        <div class="actions-row">
+          <button type="button" class="act-btn" id="btn-saved-copy">📋 Copia testo</button>
+          <button type="button" class="act-btn wa" id="btn-saved-wa">💬 WhatsApp</button>
+        </div>
+        <button type="button" class="act-btn danger" id="btn-saved-delete">🗑️ Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="quota.js"></script>
+  <script>
+    const THEME_KEY = "creabuild_theme_mode";
+    const HISTORY_KEY = "ciavia_scrittura_history_v1";
+    const SKIP_CLEAR_WARN_KEY = "ciavia_scrittura_skip_clear_warn_v1";
+    const MAX_HISTORY_ITEMS = 20;
+
+    const TEMPLATE_CONFIG = {
+      email: {
+        label: "📧 Email",
+        desc: "Email di lavoro, richieste info, reclami o risposte con oggetto pronto.",
+        istruzioniLabel: "Cosa vuoi scrivere nell'email?",
+        istruzioniPlaceholder: "Es. Email a un fornitore per chiedere un preventivo e tempi di consegna...",
+        origineLabel: "Email ricevuta o appunti",
+        originePlaceholder: "Incolla qui l'email ricevuta a cui rispondere...",
+        defaultTono: "professionale",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "📩 Richiesta info", text: "Scrivi un'email chiara per chiedere informazioni, disponibilità e costi riguardo a: " },
+          { label: "🤝 Sollecito", text: "Scrivi un sollecito educato ma fermo per avere aggiornamenti su: " },
+          { label: "🛠️ Assistenza / Reso", text: "Scrivi un'email al supporto clienti spiegando un problema e chiedendo assistenza per: " }
+        ]
+      },
+      annuncio: {
+        label: "🏷️ Annuncio",
+        desc: "Testi chiari e persuasivi per Subito, Vinted, eBay o Marketplace.",
+        istruzioniLabel: "Cosa stai vendendo? (Modello, stato, prezzo)",
+        istruzioniPlaceholder: "Es. Scheda video RTX 4070 usata 1 anno, scatola originale, spedizione o ritiro...",
+        origineLabel: "Specifiche tecniche o note extra",
+        originePlaceholder: "Incolla qui eventuali specifiche o dettagli...",
+        defaultTono: "persuasivo",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "💻 Tech / Hardware", text: "Crea un annuncio di vendita trasparente per questo dispositivo usato in ottime condizioni: " },
+          { label: "🚲 Sport / Bici", text: "Crea un annuncio dettagliato per attrezzatura sportiva o bicicletta: " },
+          { label: "📦 Pari al nuovo", text: "Crea un annuncio convincente per un articolo pari al nuovo con imballo originale: " }
+        ]
+      },
+      social: {
+        label: "📱 Social",
+        desc: "Post coinvolgenti per LinkedIn, Instagram o Facebook con hashtag mirati.",
+        istruzioniLabel: "Argomento e piattaforma",
+        istruzioniPlaceholder: "Es. Post LinkedIn per presentare un nuovo progetto o traguardo...",
+        origineLabel: "Spunti o dati da includere",
+        originePlaceholder: "Incolla qui dati o punti da inserire nel post...",
+        defaultTono: "amichevole",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "💼 LinkedIn", text: "Scrivi un post LinkedIn professionale e coinvolgente su: " },
+          { label: "📸 Instagram", text: "Scrivi una descrizione per Instagram scorrevole con hashtag mirati su: " },
+          { label: "🚀 Novità", text: "Scrivi un post autentico per annunciare questa novità: " }
+        ]
+      },
+      riassumi: {
+        label: "📝 Riassumi",
+        desc: "Sintetizza testi lunghi o migliora la forma di una bozza già scritta.",
+        istruzioniLabel: "Come trasformare il testo? (Opzionale)",
+        istruzioniPlaceholder: "Es. Riassumi in 5 punti chiave oppure rendi il testo più scorrevole...",
+        origineLabel: "Testo da riassumere o riscrivere",
+        originePlaceholder: "Incolla qui l'articolo, il documento o la bozza da elaborare...",
+        defaultTono: "diretto",
+        autoOpenOrigine: true,
+        presets: [
+          { label: "📌 Punti chiave", text: "Riassumi il testo evidenziando solo i concetti chiave e le conclusioni pratiche." },
+          { label: "✨ Migliora forma", text: "Riscrivi il testo migliorando grammatica, chiarezza e ritmo senza alterarne il significato." },
+          { label: "✂️ Sintesi rapida", text: "Condensa il contenuto in pochissime frasi chiare e immediate." }
+        ]
+      },
+      presentazione: {
+        label: "💼 CV / Bio",
+        desc: "Profilo CV, bio LinkedIn o lettera di presentazione mirata.",
+        istruzioniLabel: "Ruolo, competenze e obiettivo",
+        istruzioniPlaceholder: "Es. Profilo professionale orientato al problem solving con esperienza in...",
+        origineLabel: "Esperienze o CV attuale",
+        originePlaceholder: "Incolla qui il tuo riepilogo CV o elenco esperienze...",
+        defaultTono: "professionale",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "📄 Sommario CV", text: "Scrivi un profilo introduttivo breve e d'impatto da mettere in cima al CV per: " },
+          { label: "🔗 Bio LinkedIn", text: "Scrivi una sezione Informazioni per LinkedIn autentica per: " },
+          { label: "✉️ Candidatura", text: "Scrivi una breve lettera di presentazione mirata per: " }
+        ]
+      },
+      libero: {
+        label: "✍️ Testo libero",
+        desc: "Messaggi, avvisi, dediche, discorsi o qualsiasi testo su misura.",
+        istruzioniLabel: "Descrivi liberamente cosa vuoi scrivere",
+        istruzioniPlaceholder: "Es. Messaggio di ringraziamento per un collega oppure avviso per il condominio...",
+        origineLabel: "Appunti o bozza di partenza",
+        originePlaceholder: "Incolla qui eventuali appunti o una bozza...",
+        defaultTono: "amichevole",
+        autoOpenOrigine: false,
+        presets: [
+          { label: "💬 Messaggio", text: "Scrivi un messaggio chiaro, educato ed efficace per: " },
+          { label: "📣 Avviso", text: "Scrivi una comunicazione breve e ordinata riguardo a: " },
+          { label: "💡 Sviluppa idea", text: "Trasforma questi spunti in un testo scorrevole e ben organizzato: " }
+        ]
+      }
+    };
+
+    const ALL_PRESET_PREFIXES = Object.values(TEMPLATE_CONFIG).flatMap(c => c.presets.map(p => p.text));
+
+    // --- TEMA & DATA/ORA ---
+    const datetimeEl = document.getElementById("live-datetime");
+    const themeBtn = document.getElementById("btn-theme");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeTooltip = document.getElementById("tip-theme");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      if (themeTooltip) themeTooltip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeBtn?.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark");
+    });
+
+    function updateDateTime() {
+      if (!datetimeEl) return;
+      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
+        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 30000);
+
+    // --- HELPERS ---
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+    }
+
+    function setStatus(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = "status-box"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.className = isError ? "status-box show error" : "status-box show";
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.body.style.overflow = "hidden";
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        const confirmM = document.getElementById("confirm-clear-modal");
+        if (confirmM.classList.contains("open")) { closeModal("confirm-clear-modal"); return; }
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+      }
+    });
+
+    function isUserRegistered() {
+      return Boolean(localStorage.getItem("creabuild_auth_token_v1"));
+    }
+
+    function shareWhatsApp(title, body) {
+      const txt = "*" + (title || "Testo CiavIA") + "*\n\n" + (body || "") + "\n\n_Generato con CiavIA_";
+      if (window.CiavIAShare && window.CiavIAShare.openWhatsApp) {
+        window.CiavIAShare.openWhatsApp(txt);
+      } else {
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+      }
+    }
+
+    // --- STATO ---
+    let activeTemplate = "email";
+    let usePro = false;
+    let proRemaining = 10;
+    let proLimit = 10;
+    let origineOpen = false;
+    let currentRecord = null;
+    let currentRecordSaved = false;
+    let openedSavedIndex = -1;
+
+    // --- ELEMENTS ---
+    const writerInputView = document.getElementById("writer-input-view");
+    const writerResultView = document.getElementById("writer-result-view");
+    const btnModeStd = document.getElementById("btn-mode-std");
+    const btnModePro = document.getElementById("btn-mode-pro");
+    const supporterBox = document.getElementById("supporter-box");
+    const supporterBoxText = document.getElementById("supporter-box-text");
+    const selectTono = document.getElementById("select-tono");
+    const selectLunghezza = document.getElementById("select-lunghezza");
+    const quickPresets = document.getElementById("quick-presets");
+    const istruzioniInput = document.getElementById("istruzioni-input");
+    const origineInput = document.getElementById("origine-input");
+    const btnToggleOrigine = document.getElementById("btn-toggle-origine");
+    const origineWrap = document.getElementById("origine-wrap");
+    const charCounter = document.getElementById("char-counter");
+    const btnGenerate = document.getElementById("btn-generate");
+    const btnSaveFav = document.getElementById("btn-save-fav");
+
+    function showWriterView(view) {
+      writerInputView.style.display = view === "input" ? "flex" : "none";
+      writerResultView.style.display = view === "result" ? "flex" : "none";
+    }
+
+    function syncProUI() {
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
+      const isSupporter = status.role === "supporter";
+
+      if (!isSupporter || proRemaining <= 0) {
+        usePro = false;
+        btnModePro.textContent = !isSupporter ? "⭐ IA Pro (Supporter)" : "⭐ IA Pro (0/" + proLimit + ")";
+      } else {
+        btnModePro.textContent = "🧠 IA Pro (" + proRemaining + "/" + proLimit + ")";
+      }
+
+      btnModeStd.className = "mode-pill" + (!usePro ? " active-std" : "");
+      btnModePro.className = "mode-pill" + (usePro ? " active-pro" : "");
+    }
+
+    btnModeStd.addEventListener("click", () => {
+      usePro = false;
+      supporterBox.classList.remove("open");
+      syncProUI();
+    });
+    document.getElementById("btn-use-std").addEventListener("click", () => {
+      usePro = false;
+      supporterBox.classList.remove("open");
+      syncProUI();
+    });
+
+    btnModePro.addEventListener("click", () => {
+      const status = window.CreaBuildQuota ? window.CreaBuildQuota.getStatus() : { role: "ospite" };
+      if (status.role !== "supporter") {
+        supporterBoxText.innerHTML = "<strong>⭐ IA Pro è riservata ai Supporter</strong>: sblocca 30 token/giorno + 10 generazioni con modello avanzato.";
+        supporterBox.classList.toggle("open");
+        return;
+      }
+      if (proRemaining <= 0) {
+        supporterBoxText.innerHTML = "<strong>⏳ Generazioni IA Pro esaurite per oggi</strong>: tornano domani. Continua pure in modalità Standard!";
+        supporterBox.classList.add("open");
+        return;
+      }
+      usePro = true;
+      supporterBox.classList.remove("open");
+      syncProUI();
+    });
+
+    function setOrigineOpen(open, forceOpen = false) {
+      origineOpen = Boolean(open || forceOpen);
+      origineWrap.classList.toggle("open", origineOpen);
+      btnToggleOrigine.style.display = forceOpen ? "none" : "inline-flex";
+      if (!forceOpen) {
+        btnToggleOrigine.textContent = origineOpen
+          ? "➖ Nascondi testo di partenza"
+          : "➕ Aggiungi bozza o testo a cui rispondere (opzionale)";
+      }
+    }
+
+    btnToggleOrigine.addEventListener("click", () => {
+      setOrigineOpen(!origineOpen, false);
+      if (origineOpen) origineInput.focus();
+    });
+
+    function syncInputState() {
+      charCounter.textContent = istruzioniInput.value.length + " / 1500";
+      const hasInput = istruzioniInput.value.trim().length > 0 || origineInput.value.trim().length > 0;
+      btnGenerate.disabled = !hasInput;
+    }
+
+    function syncPresetActive() {
+      const val = istruzioniInput.value;
+      quickPresets.querySelectorAll(".preset-chip").forEach(b => {
+        const pref = b.dataset.prefix || "";
+        b.classList.toggle("active", Boolean(pref) && val.startsWith(pref));
+      });
+    }
+
+    istruzioniInput.addEventListener("input", () => { syncInputState(); syncPresetActive(); });
+    origineInput.addEventListener("input", syncInputState);
+
+    function syncDashboardBadges() {
+      const list = loadHistory();
+      const pill = document.getElementById("saved-count-pill");
+      pill.textContent = list.length === 1 ? "1 salvato" : `${list.length} salvati`;
+      pill.className = "tile-pill" + (list.length > 0 ? " has-items" : "");
+
+      document.querySelectorAll(".template-tile").forEach(tile => {
+        const hasRes = Boolean(currentRecord && currentRecord.template === tile.dataset.template);
+        tile.classList.toggle("has-result", hasRes);
+      });
+    }
+
+    function setupWriterForTemplate(tplKey) {
+      const cfg = TEMPLATE_CONFIG[tplKey] || TEMPLATE_CONFIG.libero;
+      const switchedTemplate = activeTemplate !== tplKey;
+      activeTemplate = tplKey;
+
+      document.getElementById("writer-modal-title").textContent = cfg.label;
+      document.getElementById("writer-desc").textContent = cfg.desc;
+      document.getElementById("label-istruzioni").textContent = cfg.istruzioniLabel;
+      istruzioniInput.placeholder = cfg.istruzioniPlaceholder;
+      document.getElementById("label-origine").textContent = cfg.origineLabel;
+      origineInput.placeholder = cfg.originePlaceholder;
+      selectTono.value = cfg.defaultTono;
+
+      if (switchedTemplate) {
+        istruzioniInput.value = "";
+        origineInput.value = "";
+      }
+      setOrigineOpen(cfg.autoOpenOrigine || origineInput.value.trim().length > 0, cfg.autoOpenOrigine);
+
+      quickPresets.innerHTML = "";
+      cfg.presets.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-chip";
+        btn.textContent = p.label;
+        btn.dataset.prefix = p.text;
+        btn.addEventListener("click", () => {
+          let current = istruzioniInput.value;
+          for (const oldPref of ALL_PRESET_PREFIXES) {
+            if (current.startsWith(oldPref)) { current = current.slice(oldPref.length); break; }
+          }
+          istruzioniInput.value = p.text + current.trimStart();
+          istruzioniInput.focus();
+          syncInputState();
+          syncPresetActive();
+        });
+        quickPresets.appendChild(btn);
+      });
+
+      supporterBox.classList.remove("open");
+      setStatus("status-writer", "");
+      syncProUI();
+      syncInputState();
+      syncPresetActive();
+
+      if (currentRecord && currentRecord.template === tplKey) {
+        renderCurrentResult();
+        showWriterView("result");
+      } else {
+        showWriterView("input");
+      }
+      openModal("writer-modal");
+    }
+
+    document.querySelectorAll(".template-tile").forEach(tile => {
+      tile.addEventListener("click", () => setupWriterForTemplate(tile.dataset.template));
+    });
+
+    function syncSaveFavBtn() {
+      if (currentRecordSaved) {
+        btnSaveFav.className = "act-btn fav saved";
+        btnSaveFav.textContent = "✅ Salvato";
+        btnSaveFav.disabled = true;
+      } else {
+        btnSaveFav.className = "act-btn fav";
+        btnSaveFav.textContent = "⭐ Salva";
+        btnSaveFav.disabled = false;
+      }
+    }
+
+    function renderCurrentResult() {
+      if (!currentRecord) return;
+      document.getElementById("result-meta-label").textContent =
+        (currentRecord.modelloUsato ? "⚙️ " + currentRecord.modelloUsato + " • " : "") + "Tono: " + (currentRecord.tono || "professionale");
+      document.getElementById("result-subject").textContent = currentRecord.titolo_oggetto || "Testo generato";
+      document.getElementById("result-body").textContent = currentRecord.testo || "";
+      syncSaveFavBtn();
+    }
+
+    // --- GENERAZIONE /SCRITTURA ---
+    btnGenerate.addEventListener("click", async () => {
+      const istruzioni = istruzioniInput.value.trim();
+      const testoOrigine = origineInput.value.trim();
+      if (!istruzioni && !testoOrigine) return;
+
+      if (!window.CreaBuildQuota) {
+        setStatus("status-writer", "⚠️ Sistema token non caricato. Ricarica la pagina.", true);
+        return;
+      }
+      const status = window.CreaBuildQuota.getStatus();
+      if (status.remaining <= 0) {
+        setStatus("status-writer", `⚠️ Hai esaurito i ${status.limit} token IA di oggi.`, true);
+        return;
+      }
+
+      btnGenerate.disabled = true;
+      btnGenerate.textContent = "⏳ Scrittura in corso...";
+      setStatus("status-writer", "⏳ Preparo il tuo testo...");
+
+      try {
+        const res = await fetch(window.CreaBuildQuota.API_BASE + "/scrittura", {
+          method: "POST",
+          headers: window.CreaBuildQuota.getAuthHeaders(),
+          body: JSON.stringify({
+            template: activeTemplate,
+            istruzioni,
+            testoOrigine,
+            tono: selectTono.value,
+            lunghezza: selectLunghezza.value,
+            usePro
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (window.CreaBuildQuota && data._quota) window.CreaBuildQuota.applyServerQuota(data._quota);
+        if (data._proQuota && typeof data._proQuota.remaining === "number") {
+          proRemaining = data._proQuota.remaining;
+          if (typeof data._proQuota.limit === "number") proLimit = data._proQuota.limit;
+          syncProUI();
+        }
+
+        if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
+          setStatus("status-writer", data.errore || "⏳ Servizio IA saturo. Token NON scalato, riprova tra poco!", true);
+          return;
+        }
+        if (!res.ok) {
+          setStatus("status-writer", "⚠️ " + (data.errore || "Errore durante la generazione. Riprova."), true);
+          return;
+        }
+
+        currentRecord = {
+          id: "txt_" + Date.now(),
+          template: activeTemplate,
+          tono: selectTono.value,
+          titolo_oggetto: data.titolo_oggetto || "Testo generato",
+          testo: data.testo || "",
+          modelloUsato: data.modelloUsato || "",
+          dataOra: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+        };
+        currentRecordSaved = false;
+        setStatus("status-writer", "");
+        renderCurrentResult();
+        showWriterView("result");
+        syncDashboardBadges();
+      } catch {
+        setStatus("status-writer", "⚠️ Errore di connessione al server. Riprova.", true);
+      } finally {
+        btnGenerate.textContent = "✍️ Genera testo (1 token)";
+        syncInputState();
+      }
+    });
+
+    // --- PULIZIA NUOVO TESTO CON CONFERMA ---
+    function clearCurrentResultAndReset() {
+      currentRecord = null;
+      currentRecordSaved = false;
+      istruzioniInput.value = "";
+      origineInput.value = "";
+      const cfg = TEMPLATE_CONFIG[activeTemplate] || TEMPLATE_CONFIG.libero;
+      setOrigineOpen(cfg.autoOpenOrigine, cfg.autoOpenOrigine);
+      syncInputState();
+      syncPresetActive();
+      showWriterView("input");
+      syncDashboardBadges();
+    }
+
+    document.getElementById("btn-new-text").addEventListener("click", () => {
+      if (currentRecordSaved || localStorage.getItem(SKIP_CLEAR_WARN_KEY) === "1") {
+        clearCurrentResultAndReset();
+      } else {
+        document.getElementById("chk-skip-clear-warn").checked = false;
+        openModal("confirm-clear-modal");
+      }
+    });
+
+    document.getElementById("btn-confirm-clear").addEventListener("click", () => {
+      if (document.getElementById("chk-skip-clear-warn").checked) {
+        try { localStorage.setItem(SKIP_CLEAR_WARN_KEY, "1"); } catch {}
+      }
+      closeModal("confirm-clear-modal");
+      clearCurrentResultAndReset();
+    });
+
+    // --- AZIONI SUL RISULTATO ---
+    btnSaveFav.addEventListener("click", () => {
+      if (!currentRecord || currentRecordSaved) return;
+      const list = loadHistory();
+      if (!isUserRegistered()) {
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify([currentRecord, ...list])); } catch {}
+        return;
+      }
+      list.unshift({ ...currentRecord, id: currentRecord.id || ("txt_" + Date.now()) });
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY_ITEMS))); } catch {}
+      currentRecordSaved = true;
+      syncSaveFavBtn();
+      syncDashboardBadges();
+      showToast("⭐ Testo salvato in Cloud!");
+    });
+
+    document.getElementById("btn-copy-subject").addEventListener("click", () => {
+      if (!currentRecord) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(currentRecord.titolo_oggetto || "");
+      showToast("✅ Oggetto copiato!");
+    });
+    document.getElementById("btn-copy-body").addEventListener("click", () => {
+      if (!currentRecord) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(currentRecord.testo || "");
+      showToast("✅ Testo copiato!");
+    });
+    document.getElementById("btn-copy-all").addEventListener("click", () => {
+      if (!currentRecord) return;
+      const all = (currentRecord.titolo_oggetto || "") + "\n\n" + (currentRecord.testo || "");
+      if (navigator.clipboard) navigator.clipboard.writeText(all);
+      showToast("✅ Tutto copiato!");
+    });
+    document.getElementById("btn-wa-result").addEventListener("click", () => {
+      if (!currentRecord) return;
+      shareWhatsApp(currentRecord.titolo_oggetto, currentRecord.testo);
+    });
+
+    // --- MODALE 2: TESTI SALVATI ---
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function showSavedView(view) {
+      const isList = view === "list";
+      document.getElementById("saved-list-view").style.display = isList ? "flex" : "none";
+      document.getElementById("saved-detail-view").style.display = isList ? "none" : "flex";
+      document.getElementById("saved-detail-footer").style.display = isList ? "none" : "flex";
+      if (isList) openedSavedIndex = -1;
+    }
+
+    function renderSavedModal() {
+      const list = loadHistory();
+      const body = document.getElementById("saved-list");
+      const btnClearAll = document.getElementById("btn-clear-all-saved");
+      btnClearAll.style.display = list.length > 1 ? "inline-flex" : "none";
+      body.innerHTML = "";
+
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-state">${
+          isUserRegistered()
+            ? "Nessun testo salvato.<br />Genera un testo e tocca <strong>⭐ Salva</strong> per tenerlo in Cloud."
+            : "Accedi o registrati gratis per salvare i tuoi testi nel Cloud."
+        }</div>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const cfg = TEMPLATE_CONFIG[item.template] || TEMPLATE_CONFIG.libero;
+        const card = document.createElement("div");
+        card.className = "saved-item";
+        card.innerHTML = `
+          <div>
+            <div class="saved-item-title">${escapeHtml(cfg.label)} — ${escapeHtml(item.titolo_oggetto || "Testo salvato")}</div>
+            <div class="saved-item-sub">${escapeHtml([item.dataOra, item.tono ? "Tono: " + item.tono : ""].filter(Boolean).join(" • "))}</div>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="act-btn btn-open-item" style="background:var(--primary); color:#fff; border-color:var(--primary);">👁️ Apri</button>
+            <button type="button" class="act-btn btn-copy-item">📋 Copia</button>
+            <button type="button" class="act-btn wa btn-wa-item">💬 WhatsApp</button>
+            <button type="button" class="act-btn danger btn-del-item">🗑️</button>
+          </div>
+        `;
+
+        card.querySelector(".btn-open-item").addEventListener("click", () => {
+          openedSavedIndex = idx;
+          document.getElementById("saved-detail-subject").textContent = item.titolo_oggetto || "Testo salvato";
+          document.getElementById("saved-detail-body").textContent = item.testo || "";
+          showSavedView("detail");
+        });
+        card.querySelector(".btn-copy-item").addEventListener("click", () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(item.testo || "");
+          showToast("✅ Testo copiato!");
+        });
+        card.querySelector(".btn-wa-item").addEventListener("click", () => shareWhatsApp(item.titolo_oggetto, item.testo));
+        card.querySelector(".btn-del-item").addEventListener("click", () => deleteSavedAt(idx));
+
+        body.appendChild(card);
+      });
+    }
+
+    function deleteSavedAt(idx) {
+      const list = loadHistory();
+      if (idx < 0 || idx >= list.length) return;
+      if (!window.confirm(`Eliminare "${list[idx].titolo_oggetto || "questo testo"}"?`)) return;
+      list.splice(idx, 1);
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch {}
+      syncDashboardBadges();
+      renderSavedModal();
+      showSavedView("list");
+      showToast("🗑️ Testo eliminato");
+    }
+
+    document.getElementById("btn-open-saved").addEventListener("click", () => {
+      renderSavedModal();
+      showSavedView("list");
+      openModal("saved-modal");
+    });
+
+    document.getElementById("btn-saved-back").addEventListener("click", () => showSavedView("list"));
+
+    document.getElementById("btn-saved-copy").addEventListener("click", () => {
+      const list = loadHistory();
+      const it = list[openedSavedIndex];
+      if (!it) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(it.testo || "");
+      showToast("✅ Testo copiato!");
+    });
+    document.getElementById("btn-saved-wa").addEventListener("click", () => {
+      const list = loadHistory();
+      const it = list[openedSavedIndex];
+      if (it) shareWhatsApp(it.titolo_oggetto, it.testo);
+    });
+    document.getElementById("btn-saved-delete").addEventListener("click", () => deleteSavedAt(openedSavedIndex));
+
+    document.getElementById("btn-clear-all-saved").addEventListener("click", () => {
+      if (!window.confirm("Eliminare tutti i testi salvati (anche dal Cloud)?")) return;
+      try { localStorage.setItem(HISTORY_KEY, "[]"); } catch {}
+      syncDashboardBadges();
+      renderSavedModal();
+      showToast("🗑️ Tutti i testi eliminati");
+    });
+
+    // --- INIT ---
+    syncDashboardBadges();
+    syncProUI();
+    window.addEventListener("ciavia:cloud-synced", syncDashboardBadges);
+
+    if (window.CreaBuildQuota && window.CreaBuildQuota.syncWithServer) {
+      window.CreaBuildQuota.syncWithServer().then(data => {
+        if (data && data.proQuota && typeof data.proQuota.remaining === "number") {
+          proRemaining = data.proQuota.remaining;
+          if (typeof data.proQuota.limit === "number") proLimit = data.proQuota.limit;
+        }
+        syncProUI();
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
