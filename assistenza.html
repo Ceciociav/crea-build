@@ -2,10 +2,10 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Guida & Assistenza — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Ciav" />
@@ -17,16 +17,17 @@
   </script>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --border: #e5e9f2;
-      --text: #182032;
-      --muted: #5f6c84;
+      --bg: #f1f5f9;
+      --bg-end: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.95);
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
       --surface-subtle: #f8fafc;
       --surface-hover: #f1f5f9;
-      --primary: #3b5bfd;
-      --primary-hover: #2c48e5;
-      --primary-soft: #eef2ff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
       --green-bg: #dcfce7;
       --green-text: #15803d;
       --amber-bg: #fef3c7;
@@ -34,87 +35,63 @@
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --danger-border: #fecaca;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 20px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
     }
 
     body.dark-theme {
       --bg: #0f172a;
-      --card: #1e293b;
+      --bg-end: #090e1a;
+      --card: rgba(30, 41, 59, 0.92);
       --border: #334155;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --surface-subtle: #0f172a;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --surface-subtle: rgba(15, 23, 42, 0.72);
       --surface-hover: #273549;
-      --primary: #4f6bff;
-      --primary-hover: #3b5bfd;
-      --primary-soft: rgba(79, 107, 255, 0.16);
       --green-bg: rgba(21, 128, 61, 0.22);
       --green-text: #4ade80;
       --amber-bg: rgba(180, 83, 9, 0.22);
       --amber-text: #fbbf24;
-      --danger-soft: rgba(185, 28, 28, 0.22);
+      --danger-soft: rgba(185, 28, 28, 0.24);
       --danger-text: #f87171;
       --danger-border: rgba(248, 113, 113, 0.35);
-      --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 16px 36px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg), var(--bg-end));
+      color: var(--text);
+      padding: 16px 14px;
+      line-height: 1.5;
     }
 
+    /* SPAZIO DI SICUREZZA PER DOCK MOBILE DI quota.js */
     .container {
       max-width: 820px;
       margin: 0 auto;
+      padding-bottom: 108px !important;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* TESTATA */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand-inline { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .brand-logo { height: 54px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
-    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-    .top-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-left: auto; }
-    .datetime-ghost { font-size: 11.5px; font-weight: 600; color: var(--muted); opacity: 0.55; white-space: nowrap; }
-    .utility-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    /* TESTATA PULITA STILE CONTROTESI */
+    .top-bar { display: flex; flex-direction: column; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 32px; height: 32px; object-fit: contain; display: block; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .top-controls { display: flex; flex-direction: column; gap: 8px; }
+    .utility-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .quota-pill {
-      font-size: 12.5px; font-weight: 700; color: var(--muted);
-      background: var(--card); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 999px; white-space: nowrap;
-    }
-    .tool-action { position: relative; display: inline-flex; align-items: center; justify-content: center; }
-    .tool-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 42px; height: 42px; padding: 0; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      text-decoration: none; font-size: 17px; cursor: pointer;
-    }
-
-    .notice {
-      background: var(--primary-soft); border: 1px solid var(--border); color: var(--text);
-      border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; display: none;
-    }
-    .notice.ok { background: var(--green-bg); color: var(--green-text); border-color: transparent; }
-    .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
-    .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
-
-    /* SWITCHER A 2 TAB (GUIDA / ASSISTENZA) */
+    /* SWITCHER A 2 TAB */
     .mode-switcher {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,280 +105,350 @@
     .mode-tab {
       border: none;
       background: transparent;
-      border-radius: 11px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 10px 12px;
       text-align: center;
       cursor: pointer;
       color: var(--muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      transition: all 0.16s ease;
+      touch-action: manipulation;
+      transition: 0.15s;
     }
     .mode-tab:hover { background: var(--surface-hover); color: var(--text); }
-    .mode-tab.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(59, 91, 253, 0.28);
-    }
+    .mode-tab.active { background: var(--primary); color: #ffffff; }
 
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
     .tab-panel.active { display: flex; }
 
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow);
-    }
-    h2 { margin: 0 0 10px 0; font-size: 16.5px; font-weight: 800; }
-
-    /* GRIGLIA SCHEDE PULITE */
-    .action-tiles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
-    .action-tile {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px; border-radius: 18px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); text-decoration: none; text-align: left;
-      font-family: inherit; cursor: pointer; box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .action-tile:hover {
-      transform: translateY(-1px); border-color: var(--primary); background: var(--surface-hover);
-    }
-    .action-tile-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .action-tile-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--surface-subtle); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 20px; flex-shrink: 0;
-    }
-    .action-tile-title { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
-    .action-tile-arrow { font-size: 16px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
+    h2 { margin: 0; font-size: 16px; font-weight: 800; }
 
-    /* MODALI */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      padding: max(20px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
-      z-index: 9999;
+    .notice {
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 620px; max-height: 85dvh; overflow-y: auto;
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px 20px; box-shadow: 0 22px 48px rgba(2, 6, 23, 0.45);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
-    }
-    .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+    .notice.ok { background: var(--green-bg); color: var(--green-text); border-color: transparent; }
+    .notice.warn { background: var(--amber-bg); color: var(--amber-text); border-color: transparent; }
+    .notice.error { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
 
-    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    /* LIVELLI 3-10-30 */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
     .tier-box {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
-      background: var(--surface-subtle); display: flex; flex-direction: column; gap: 4px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .tier-box.highlight { border-color: var(--primary); background: var(--primary-soft); }
     .tier-title { font-weight: 800; font-size: 13.5px; }
-    .tier-count { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+    .tier-count { font-size: 15px; font-weight: 900; color: var(--primary); }
     .tier-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-    .rules-box {
-      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-subtle);
-      padding: 13px 15px; font-size: 13px; color: var(--muted); line-height: 1.55;
-      display: flex; flex-direction: column; gap: 6px;
+    /* ELENCO REGOLE & NOVITÀ */
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
     }
-    .rules-box strong { color: var(--text); }
+    .clean-list strong { color: var(--text); }
 
+    /* FAQ A FISARMONICA */
     .faq-list { display: flex; flex-direction: column; gap: 8px; }
-    details {
-      border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-subtle); padding: 12px 14px;
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      padding: 12px 14px;
     }
-    summary {
-      font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    details.faq-item > summary {
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 18px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
-    details[open] summary::after { content: "−"; }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item > summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] > summary::after { content: "−"; }
     .faq-body {
-      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; line-height: 1.55;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
     }
     .faq-body strong { color: var(--text); }
 
-    /* MODULO ASSISTENZA */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    /* COLLEGAMENTI RAPIDI IN FONDO ALLA GUIDA */
+    .quick-links-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-soft:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* FORM ASSISTENZA */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
     .field label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
     }
     .field input, .field textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      font-size: 14px; font-family: inherit; background: var(--surface-subtle); color: var(--text); outline: none;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
     }
-    .field textarea { min-height: 100px; resize: vertical; }
-    .field input:focus, .field textarea:focus {
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 91, 253, 0.12);
-    }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .field input:focus, .field textarea:focus { border-color: var(--primary); }
 
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     .btn-primary {
-      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-    .btn-secondary {
-      background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-mini {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 11px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
 
     /* TICKET APERTO */
     .active-ticket-banner {
-      display: none; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; background: var(--card);
-      border: 1px solid var(--border); border-left: 4px solid var(--primary);
-      border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
     }
-    .active-ticket-banner.visible { display: flex; }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--green-bg); color: var(--green-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
     }
-    .active-ticket-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
-    .active-ticket-subject { font-size: 14px; font-weight: 800; }
-    .active-ticket-sub { font-size: 12.5px; color: var(--muted); }
     .btn-resolve-ticket {
-      background: var(--green-bg); color: var(--green-text); border: none;
-      padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
     }
 
-    @media (max-width: 680px) {
-      body { padding: 14px 12px 28px; }
-      .datetime-ghost { display: none; }
-      .action-tiles-grid, .tier-grid, .form-grid { grid-template-columns: 1fr; }
-      .modal-card { padding: 16px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .tier-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="dark-theme">
+<body>
   <div class="container">
+    <!-- TESTATA PULITA STILE CONTROTESI -->
     <header class="top-bar">
-      <div class="brand-inline">
-        <img class="brand-logo" src="Assets/doctor_logo.webp" alt="Logo Ciav" />
+      <div class="brand-left">
+        <img src="Assets/app_icon.ico" alt="Ciav" class="brand-logo" />
         <div class="brand-text">
           <h1>🛟 Guida & Assistenza</h1>
         </div>
       </div>
 
       <div class="top-controls">
-        <div class="datetime-ghost" id="live-datetime" aria-live="polite"></div>
-        <div class="utility-toolbar" aria-label="Azioni rapide">
-          <div class="quota-pill" data-quota-badge title="Token rimasti">⚡ Token...</div>
-          <div class="tool-action">
-            <button class="tool-btn" id="btn-theme" type="button" aria-label="Cambia tema">
-              <span id="theme-icon">☀️</span>
-            </button>
-          </div>
-          <div class="tool-action">
-            <a class="tool-btn" href="login.html" aria-label="Profilo">
-              <span>👤</span>
-              <span data-profile-label style="display: none;">Accedi</span>
-            </a>
-          </div>
-          <div class="tool-action">
-            <a class="tool-btn" href="index.html" aria-label="Home">
-              <span>🏠</span>
-            </a>
-          </div>
+        <div class="utility-toolbar" id="utility-toolbar" aria-label="Azioni rapide">
+          <a href="index.html" class="tool-btn" aria-label="Home"><span>🏠</span></a>
+          <a href="login.html" class="tool-btn" aria-label="Profilo">
+            <span>👤</span>
+            <span data-profile-label>Accedi</span>
+          </a>
+          <span data-quota-badge style="display:none;">⚡ Token...</span>
         </div>
       </div>
     </header>
 
-    <div class="notice" id="notice-box"></div>
+    <div id="notice-box" class="notice hidden"></div>
 
-    <!-- BARRA A 2 TAB -->
+    <!-- SWITCHER 2 TAB -->
     <div class="mode-switcher" role="tablist" aria-label="Sezioni">
       <button class="mode-tab active" id="tab-guida" type="button" role="tab" aria-selected="true">📖 Guida</button>
       <button class="mode-tab" id="tab-assistenza" type="button" role="tab" aria-selected="false">✉️ Assistenza</button>
     </div>
 
-    <!-- TAB 1: GUIDA -->
+    <!-- TAB 1: GUIDA DIRETTA E LEGGIBILE -->
     <section class="tab-panel active" id="panel-guida">
-      <div class="action-tiles-grid">
-        <button class="action-tile" type="button" data-open-modal="modal-livelli">
-          <div class="action-tile-left">
-            <span class="action-tile-icon" aria-hidden="true">📋</span>
-            <span class="action-tile-title">Livelli & Regole (3-10-30)</span>
+      <div class="card">
+        <h2>⚡ Token giornalieri (3 – 10 – 30)</h2>
+        <div class="tier-grid">
+          <div class="tier-box">
+            <div class="tier-title">👤 Ospite</div>
+            <div class="tier-count">3 / giorno</div>
+            <div class="tier-desc">Accesso immediato senza registrazione.</div>
           </div>
-          <span class="action-tile-arrow">↗</span>
-        </button>
+          <div class="tier-box">
+            <div class="tier-title">✅ Registrato</div>
+            <div class="tier-count">10 / giorno</div>
+            <div class="tier-desc">Account gratuito con salvataggio Cloud.</div>
+          </div>
+          <div class="tier-box highlight">
+            <div class="tier-title">⭐ Supporter</div>
+            <div class="tier-count">30 + 10 Pro</div>
+            <div class="tier-desc">30 token/giorno + 10 utilizzi Pro.</div>
+          </div>
+        </div>
+        <ul class="clean-list">
+          <li><strong>1 token:</strong> ogni ricerca o generazione (Viaggi & Città, Concorsi/Quiz, Build/Upgrade/Giochi, Scrittura, Dieta, Sport).</li>
+          <li><strong>0 token:</strong> consultazione archivi salvati (Diario Viaggi, Agenda Concorsi, Build salvate, Garage, Taccuino Sport), riprova errori Quiz e sincronizzazione Cloud.</li>
+          <li><strong>Anti-spreco:</strong> in caso di errore temporaneo o saturazione del servizio il token non viene scalato.</li>
+        </ul>
+      </div>
 
-        <button class="action-tile" type="button" data-open-modal="modal-faq">
-          <div class="action-tile-left">
-            <span class="action-tile-icon" aria-hidden="true">❓</span>
-            <span class="action-tile-title">Domande Frequenti (FAQ)</span>
-          </div>
-          <span class="action-tile-arrow">↗</span>
-        </button>
+      <div class="card">
+        <h2>🧩 Come sono organizzate le aree</h2>
+        <ul class="clean-list">
+          <li><strong>✈️ Viaggi & Città:</strong> riunisce biglietti e date, alloggi (hotel, B&B, ostelli), eventi/locali, meteo weekend (0 token) e Diario salvato per città.</li>
+          <li><strong>🏛️ Concorsi & Quiz:</strong> ricerca bandi, simulatore quiz a livelli (con bonus token e ⭐ Stelle) e riprova errori a 0 token.</li>
+          <li><strong>⚖️ Controtesi & ✍️ Scrittura:</strong> dibattito critico, analisi documenti e redazione rapida di email, sintesi, annunci e testi liberi.</li>
+          <li><strong>🎮 PC & Giochi:</strong> configuratore build guidata, wizard manuale 9 step, upgrade PC, wishlist e catalogo giochi.</li>
+          <li><strong>🧭 Ogni Giorno:</strong> include <em>Garage & Ricambi</em> (con lista spesa e scadenze), <em>Alimentazione</em> (menù settimanale con valutazione e svuota-frigo) e <em>Sport & Taccuino</em>.</li>
+        </ul>
+      </div>
 
-        <a class="action-tile" href="privacy.html">
-          <div class="action-tile-left">
-            <span class="action-tile-icon" aria-hidden="true">🔒</span>
-            <span class="action-tile-title">Privacy & Termini</span>
-          </div>
-          <span class="action-tile-arrow">→</span>
-        </a>
+      <div class="card">
+        <h2>❓ Domande frequenti</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Come funziona il salvataggio nel Cloud?</summary>
+            <div class="faq-body">
+              Con un account <strong>Registrato</strong> o <strong>Supporter</strong> i tuoi dati salvati nei moduli vengono sincronizzati nel Cloud a <strong>0 token</strong>.
+            </div>
+          </details>
 
-        <a class="action-tile" href="login.html">
-          <div class="action-tile-left">
-            <span class="action-tile-icon" aria-hidden="true">👤</span>
-            <span class="action-tile-title">Profilo & Account</span>
-          </div>
-          <span class="action-tile-arrow">→</span>
-        </a>
+          <details class="faq-item">
+            <summary>Come ottengo token bonus e ⭐ Stelle?</summary>
+            <div class="faq-body">
+              Completando i livelli nel <strong>Simulatore Quiz Concorsi</strong> ottieni fino a <strong>+2 token bonus al giorno</strong> e una <strong>⭐ Stella profilo</strong> al termine del 5° livello (oppure ogni 3 vittorie in <strong>Controtesi</strong>).
+            </div>
+          </details>
 
-        <a class="action-tile" id="tab-link-tester" href="tester.html" style="display:none;">
-          <div class="action-tile-left">
-            <span class="action-tile-icon" aria-hidden="true">🧪</span>
-            <span class="action-tile-title">Area Beta Tester</span>
-          </div>
-          <span class="action-tile-arrow">→</span>
-        </a>
+          <details class="faq-item">
+            <summary>Perché la sessione scade dopo 1 ora?</summary>
+            <div class="faq-body">
+              Per proteggere il tuo account su dispositivi condivisi la sessione si disconnette dopo <strong>1 ora di inattività</strong>. Al nuovo accesso ritrovi subito i tuoi dati nel Cloud.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Come personalizzo Home, tema o archivi?</summary>
+            <div class="faq-body">
+              Usa il tasto <strong>🎛️ Personalizza Home</strong> per scegliere le card sulla schermata iniziale e il <strong>☰ Menu → ⚙️ Impostazioni</strong> per tema, tutorial e pulizia dati.
+            </div>
+          </details>
+        </div>
+
+        <div class="quick-links-row">
+          <a class="btn-soft" href="login.html">👤 Profilo</a>
+          <a class="btn-soft" href="impostazioni.html">⚙️ Impostazioni</a>
+          <a class="btn-soft" href="privacy.html">🔒 Privacy & Termini</a>
+          <a class="btn-soft hidden" id="tab-link-tester" href="tester.html">🧪 Area Beta Tester</a>
+        </div>
       </div>
     </section>
 
     <!-- TAB 2: ASSISTENZA -->
     <section class="tab-panel" id="panel-assistenza">
-      <div class="active-ticket-banner" id="active-ticket-banner" aria-live="polite">
-        <div class="active-ticket-info">
+      <div class="active-ticket-banner hidden" id="active-ticket-banner" aria-live="polite">
+        <div style="display:flex; flex-direction:column; gap:4px; flex:1; min-width:200px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="status-pill" id="active-ticket-badge">● Segnalazione aperta</span>
-            <span class="active-ticket-subject" id="active-ticket-subject"></span>
+            <span class="status-pill">● Segnalazione aperta</span>
+            <strong id="active-ticket-subject" style="font-size:14px;"></strong>
           </div>
-          <div class="active-ticket-sub" id="active-ticket-sub">In attesa di risposta. Se hai risolto, chiudila qui.</div>
+          <div style="font-size:12.5px; color:var(--muted);">In attesa di risposta. Se hai risolto, puoi chiuderla qui.</div>
         </div>
         <button class="btn-resolve-ticket" id="btn-resolve-ticket" type="button">✅ Risolto</button>
       </div>
 
       <div class="card">
         <h2>✉️ Invia una segnalazione</h2>
-        <form id="support-form">
+        <form id="support-form" style="display:flex; flex-direction:column; gap:12px;">
           <div class="form-grid">
             <div class="field">
               <label for="support-email">Email</label>
@@ -420,340 +467,171 @@
               <textarea id="support-message" required minlength="10" placeholder="Descrivi brevemente il problema o la richiesta..."></textarea>
             </div>
           </div>
-          <div class="btn-row">
-            <button class="btn-primary" id="btn-send-support" type="submit">📨 Invia segnalazione</button>
-          </div>
+          <button class="btn-primary" id="btn-send-support" type="submit">📨 Invia segnalazione</button>
         </form>
       </div>
     </section>
   </div>
 
-  <!-- MODALE 1: LIVELLI & REGOLE -->
-  <div class="modal-backdrop" id="modal-livelli" role="dialog" aria-modal="true" aria-labelledby="title-modal-livelli">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="title-modal-livelli">📋 Livelli & Regole (3-10-30)</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕</button>
-      </div>
-
-      <div class="tier-grid">
-        <div class="tier-box">
-          <div class="tier-title">👤 Ospite</div>
-          <div class="tier-count">3 token / giorno</div>
-          <div class="tier-desc">Accesso immediato senza registrazione. Dati temporanei.</div>
-        </div>
-        <div class="tier-box">
-          <div class="tier-title">✅ Registrato</div>
-          <div class="tier-count">10 token / giorno</div>
-          <div class="tier-desc">Account gratuito con sincronizzazione Cloud su tutti i dispositivi.</div>
-        </div>
-        <div class="tier-box highlight">
-          <div class="tier-title">⭐ Supporter</div>
-          <div class="tier-count">30 + 10 Pro</div>
-          <div class="tier-desc">30 token/giorno standard + 10 utilizzi giornalieri Pro.</div>
-        </div>
-      </div>
-
-      <div class="rules-box">
-        <div><strong>⚡ Quando si usa 1 token:</strong> ogni ricerca o generazione (Viaggi, Concorsi/Quiz, Build, Giochi, Testi, Eventi, Dieta, Sport).</div>
-        <div><strong>🏆 Bonus Quiz Concorsi:</strong> completando i livelli nel Simulatore Quiz ottieni fino a <strong>+2 token bonus al giorno</strong> e <strong>⭐ Stelle Account</strong> al termine del 5° livello.</div>
-        <div><strong>🛡️ Anti-spreco:</strong> in caso di errore temporaneo del server il token <strong>non viene scalato</strong>.</div>
-        <div><strong>🆓 Sempre a 0 token:</strong> Diario Viaggi, Agenda Concorsi, riprova errori Quiz, Garage, Build manuali, Cloud Sync e personalizzazione Home.</div>
-      </div>
-
-      <div class="btn-row" style="justify-content:flex-end; margin-top:0;">
-        <a class="btn-secondary" href="login.html">👤 Profilo</a>
-        <button class="btn-primary" type="button" data-close-modal>Ho capito</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE 2: FAQ AGGIORNATE -->
-  <div class="modal-backdrop" id="modal-faq" role="dialog" aria-modal="true" aria-labelledby="title-modal-faq">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="title-modal-faq">❓ Domande Frequenti (FAQ)</h3>
-        <button class="btn-mini" type="button" data-close-modal>✕</button>
-      </div>
-
-      <div class="faq-list">
-        <details>
-          <summary>Come funziona il salvataggio nel Cloud?</summary>
-          <div class="faq-body">
-            Con un account <strong>Registrato</strong> o <strong>Supporter</strong> tutti i tuoi archivi (Diario Viaggi, Agenda Concorsi & Quiz, Build, Garage, Eventi, Dieta, Sport e Testi) si sincronizzano in automatico nel Cloud a <strong>0 token</strong>.
-          </div>
-        </details>
-
-        <details>
-          <summary>Come funziona il Diario Viaggi?</summary>
-          <div class="faq-body">
-            Ogni report o luogo salvato viene ordinato in automatico per <strong>Città</strong> e diviso in due sottocartelle: <strong>🚆 Trasporti</strong> (tratte, mezzi urbani, auto, traghetti) e <strong>🧭 Cosa fare</strong> (luoghi, cucina, locali).
-          </div>
-        </details>
-
-        <details>
-          <summary>Come funzionano i Quiz Concorsi, i Token Bonus e le Stelle?</summary>
-          <div class="faq-body">
-            Completando i quiz richiesti per ogni livello (da Liv. 1 a Liv. 5) ricevi <strong>+1 token bonus</strong> (max 2 al giorno). Sblocchi una <strong>⭐ Stella Account</strong> sia al termine del 5° livello sia ogni <strong>3 vittorie</strong> in <strong>Controtesi</strong>, e puoi controllare il totale nella scheda <strong>Profilo</strong>. Puoi sempre riprovare gli errori dall'Agenda a <strong>0 token</strong>.
-          </div>
-        </details>
-
-        <details>
-          <summary>Come personalizzo le schede in Home?</summary>
-          <div class="faq-body">
-            Apri il <strong>☰ Menu</strong> in alto a sinistra e tocca <strong>🎛️ Personalizza Home</strong> per scegliere quali macro-card visualizzare e in quale ordine.
-          </div>
-        </details>
-
-        <details>
-          <summary>Come si attiva il piano Supporter?</summary>
-          <div class="faq-body">
-            Con una donazione libera tramite PayPal.Me (dal tasto <strong>☕ Caffè</strong> in Home o dal <strong>☰ Menu</strong>). Dopo la donazione invii la conferma in 2 click per attivare <strong>30 token/giorno + 10 Pro</strong>.
-          </div>
-        </details>
-
-        <details>
-          <summary>Perché la sessione si disconnette dopo 1 ora?</summary>
-          <div class="faq-body">
-            Per proteggere i tuoi dati su dispositivi condivisi la sessione scade dopo <strong>1 ora di inattività</strong>. Al nuovo accesso tutti i tuoi dati vengono ricaricati subito dal Cloud.
-          </div>
-        </details>
-
-        <details>
-          <summary>Dove gestisco cache, tutorial e dati salvati?</summary>
-          <div class="faq-body">
-            Apri il <strong>☰ Menu → ⚙️ Impostazioni</strong> per gestire tema, icona Home, tutorial, sincronizzazione Cloud e pulizia dei singoli archivi.
-          </div>
-        </details>
-      </div>
-    </div>
-  </div>
-
   <script src="quota.js"></script>
+  <script src="tutorial.js"></script>
   <script>
-    const THEME_KEY = "creabuild_theme_mode";
-    const ACTIVE_TICKET_KEY = "ciavia_active_ticket_v1";
+    (function () {
+      const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
+      const THEME_KEY = "creabuild_theme_mode";
+      const ACTIVE_TICKET_KEY = "ciavia_active_ticket_v1";
 
-    const datetimeEl = document.getElementById("live-datetime");
-    const noticeBox = document.getElementById("notice-box");
-    const themeBtn = document.getElementById("btn-theme");
-    const themeIcon = document.getElementById("theme-icon");
+      const $ = (id) => document.getElementById(id);
 
-    function safeParse(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
-    }
+      function escapeHtml(s) {
+        const map = {
+          "&": "\u0026amp;",
+          "<": "\u0026lt;",
+          ">": "\u0026gt;",
+          '"': "\u0026quot;",
+          "'": "\u0026#39;"
+        };
+        return String(s ?? "").replace(/[&<>"']/g, ch => map[ch]);
+      }
 
-    function showNotice(text, type = "") {
-      noticeBox.className = "notice" + (type ? " " + type : "");
-      noticeBox.textContent = text;
-      noticeBox.style.display = "block";
-    }
+      function syncTheme() {
+        document.body.classList.toggle("dark-theme", localStorage.getItem(THEME_KEY) !== "light");
+      }
+      syncTheme();
 
-    function applyTheme(mode) {
-      const isDark = mode !== "light";
-      document.body.classList.toggle("dark-theme", isDark);
-      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-    }
+      function safeParse(key) {
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; }
+        catch { return null; }
+      }
 
-    function openModalById(id) {
-      const modal = document.getElementById(id);
-      if (!modal) return;
-      document.body.style.overflow = "hidden";
-      modal.classList.add("open");
-    }
+      function showNotice(text, type = "") {
+        const el = $("notice-box");
+        el.className = "notice" + (type ? " " + type : "");
+        el.textContent = text;
+        el.classList.remove("hidden");
+      }
 
-    function closeAllModals() {
-      document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-      document.body.style.overflow = "";
-    }
+      // SWITCHER 2 TAB
+      const tabs = [
+        { btn: $("tab-guida"), panel: $("panel-guida") },
+        { btn: $("tab-assistenza"), panel: $("panel-assistenza") }
+      ];
 
-    document.querySelectorAll("[data-open-modal]").forEach(btn => {
-      btn.addEventListener("click", () => openModalById(btn.getAttribute("data-open-modal")));
-    });
-    document.querySelectorAll("[data-close-modal]").forEach(btn => btn.addEventListener("click", closeAllModals));
-    document.querySelectorAll(".modal-backdrop").forEach(b => {
-      b.addEventListener("click", (e) => { if (e.target === b) closeAllModals(); });
-    });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllModals(); });
+      function activateTab(idx) {
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.btn.classList.toggle("active", active);
+          t.btn.setAttribute("aria-selected", String(active));
+          t.panel.classList.toggle("active", active);
+        });
+      }
+      tabs.forEach((t, i) => t.btn.onclick = () => activateTab(i));
 
-    // SWITCHER 2 TAB
-    const tabs = [
-      { btn: document.getElementById("tab-guida"), panel: document.getElementById("panel-guida") },
-      { btn: document.getElementById("tab-assistenza"), panel: document.getElementById("panel-assistenza") }
-    ];
+      const cachedUser = safeParse("creabuild_user_v1");
+      if (cachedUser && cachedUser.is_tester === true) {
+        $("tab-link-tester")?.classList.remove("hidden");
+      }
 
-    function activateTab(index) {
-      tabs.forEach((t, i) => {
-        const isActive = i === index;
-        t.btn.classList.toggle("active", isActive);
-        t.btn.setAttribute("aria-selected", String(isActive));
-        t.panel.classList.toggle("active", isActive);
+      function prefillUser() {
+        const u = safeParse("creabuild_user_v1");
+        if (!u) return;
+        if ($("support-email") && !$("support-email").value && u.email) $("support-email").value = u.email;
+        if ($("support-nick") && !$("support-nick").value && (u.nickname || u.username)) {
+          $("support-nick").value = u.nickname || u.username;
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "assistenza") {
+        activateTab(1);
+        const subj = $("support-subject");
+        const obj = params.get("oggetto");
+        if (subj && !subj.value) {
+          if (obj === "supporter") subj.value = "Attivazione piano Supporter";
+          else if (obj === "password") subj.value = "Ripristino password";
+        }
+      }
+
+      function renderTicketBanner() {
+        const t = safeParse(ACTIVE_TICKET_KEY);
+        const banner = $("active-ticket-banner");
+        if (!t || t.stato === "chiusa") { banner.classList.add("hidden"); return; }
+        $("active-ticket-subject").textContent = (t.oggetto || "Segnalazione") + (t.id ? ` (#${t.id})` : "");
+        $("btn-resolve-ticket").disabled = false;
+        $("btn-resolve-ticket").textContent = "✅ Risolto";
+        banner.classList.remove("hidden");
+      }
+
+      $("support-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!navigator.onLine) { showNotice("Connessione assente: riprova quando sei online.", "warn"); return; }
+        const btn = $("btn-send-support");
+        btn.disabled = true;
+        btn.textContent = "⏳ Invio in corso...";
+
+        const payload = {
+          email: $("support-email").value.trim(),
+          nickname: $("support-nick").value.trim(),
+          oggetto: $("support-subject").value.trim(),
+          messaggio: $("support-message").value.trim()
+        };
+
+        try {
+          const headers = (window.CreaBuildQuota && typeof window.CreaBuildQuota.getAuthHeaders === "function")
+            ? window.CreaBuildQuota.getAuthHeaders()
+            : { "Content-Type": "application/json" };
+          const res = await fetch(`${API_BASE}/support`, { method: "POST", headers, body: JSON.stringify(payload) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) { showNotice(data.errore || "Errore durante l'invio.", "error"); return; }
+
+          try {
+            localStorage.setItem(ACTIVE_TICKET_KEY, JSON.stringify({
+              id: data.ticket?.id ?? null, email: payload.email, oggetto: payload.oggetto, stato: data.ticket?.stato || "aperta"
+            }));
+          } catch {}
+          renderTicketBanner();
+          showNotice(data.messaggio || "✅ Segnalazione inviata!", "ok");
+          $("support-form").reset();
+          prefillUser();
+        } catch {
+          showNotice("Impossibile inviare la segnalazione al momento.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "📨 Invia segnalazione";
+        }
       });
-    }
-    tabs.forEach((t, i) => t.btn.addEventListener("click", () => activateTab(i)));
 
-    // TESTER LINK
-    const tabLinkTester = document.getElementById("tab-link-tester");
-    const cachedUser = safeParse("creabuild_user_v1");
-    if (cachedUser && cachedUser.is_tester === true && tabLinkTester) {
-      tabLinkTester.style.display = "";
-    }
-
-    // PRECOMPILAZIONE & PARAMETRI URL
-    function prefillUserSupport() {
-      const user = safeParse("creabuild_user_v1");
-      if (!user) return;
-      const emailEl = document.getElementById("support-email");
-      const nickEl = document.getElementById("support-nick");
-      if (emailEl && !emailEl.value && user.email) emailEl.value = user.email;
-      if (nickEl && !nickEl.value && (user.nickname || user.username)) {
-        nickEl.value = user.nickname || user.username;
-      }
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("tab") === "assistenza") {
-      activateTab(1);
-      const subjEl = document.getElementById("support-subject");
-      const obj = urlParams.get("oggetto");
-      if (subjEl && !subjEl.value) {
-        if (obj === "supporter") subjEl.value = "Attivazione piano Supporter";
-        else if (obj === "password") subjEl.value = "Ripristino password";
-      }
-    }
-
-    // TICKET & SEGNALAZIONI
-    const activeTicketBanner = document.getElementById("active-ticket-banner");
-    const activeTicketSubject = document.getElementById("active-ticket-subject");
-    const btnResolveTicket = document.getElementById("btn-resolve-ticket");
-
-    function renderActiveTicketBanner() {
-      const ticket = safeParse(ACTIVE_TICKET_KEY);
-      if (!activeTicketBanner) return;
-      if (!ticket || ticket.stato === "chiusa") {
-        activeTicketBanner.classList.remove("visible");
-        return;
-      }
-      const idLabel = ticket.id ? ` (#${ticket.id})` : "";
-      activeTicketSubject.textContent = (ticket.oggetto || "Segnalazione") + idLabel;
-      if (btnResolveTicket) {
-        btnResolveTicket.disabled = false;
-        btnResolveTicket.textContent = "✅ Risolto";
-      }
-      activeTicketBanner.classList.add("visible");
-    }
-
-    function saveActiveTicket(ticket) {
-      try { localStorage.setItem(ACTIVE_TICKET_KEY, JSON.stringify(ticket)); } catch {}
-      renderActiveTicketBanner();
-    }
-
-    const supportForm = document.getElementById("support-form");
-    const btnSendSupport = document.getElementById("btn-send-support");
-
-    supportForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!navigator.onLine) {
-        showNotice("Connessione assente: collegati a Internet per inviare una segnalazione.", "warn");
-        return;
-      }
-      if (!window.CreaBuildQuota || !window.CreaBuildQuota.API_BASE) {
-        showNotice("Servizio temporaneamente non raggiungibile.", "error");
-        return;
-      }
-
-      const payload = {
-        email: document.getElementById("support-email").value.trim(),
-        nickname: document.getElementById("support-nick").value.trim(),
-        oggetto: document.getElementById("support-subject").value.trim(),
-        messaggio: document.getElementById("support-message").value.trim()
+      $("btn-resolve-ticket").onclick = async () => {
+        const t = safeParse(ACTIVE_TICKET_KEY);
+        if (!t || t.stato === "chiusa") return;
+        if (!window.confirm("Confermi di chiudere questa segnalazione come risolta?")) return;
+        if (!navigator.onLine) { showNotice("Connessione assente.", "warn"); return; }
+        const btn = $("btn-resolve-ticket");
+        btn.disabled = true;
+        btn.textContent = "⏳...";
+        try {
+          if (t.id) {
+            const res = await fetch(`${API_BASE}/support/resolve`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ticketId: t.id, email: t.email })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { showNotice(data.errore || "Errore nella chiusura.", "error"); btn.disabled = false; btn.textContent = "✅ Risolto"; return; }
+          }
+          try { localStorage.removeItem(ACTIVE_TICKET_KEY); } catch {}
+          renderTicketBanner();
+          showNotice("✅ Segnalazione chiusa.", "ok");
+        } catch {
+          showNotice("Errore di rete.", "error");
+          btn.disabled = false;
+          btn.textContent = "✅ Risolto";
+        }
       };
 
-      btnSendSupport.disabled = true;
-      btnSendSupport.textContent = "⏳ Invio...";
-      try {
-        const res = await fetch(window.CreaBuildQuota.API_BASE + "/support", {
-          method: "POST",
-          headers: window.CreaBuildQuota.getAuthHeaders(),
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          showNotice(data.errore || "Errore durante l'invio.", "error");
-        } else {
-          saveActiveTicket({
-            id: data.ticket?.id ?? null,
-            email: payload.email,
-            oggetto: payload.oggetto,
-            stato: data.ticket?.stato || "aperta"
-          });
-          showNotice(data.messaggio || "✅ Segnalazione inviata!", "ok");
-          supportForm.reset();
-          prefillUserSupport();
-        }
-      } catch {
-        showNotice("Impossibile inviare la segnalazione in questo momento.", "error");
-      } finally {
-        btnSendSupport.disabled = false;
-        btnSendSupport.textContent = "📨 Invia segnalazione";
-      }
-    });
-
-    btnResolveTicket?.addEventListener("click", async () => {
-      const ticket = safeParse(ACTIVE_TICKET_KEY);
-      if (!ticket || ticket.stato === "chiusa") return;
-      if (!window.confirm("Confermi di voler chiudere questa segnalazione come risolta?")) return;
-      if (!navigator.onLine) {
-        showNotice("Connessione assente.", "warn");
-        return;
-      }
-
-      btnResolveTicket.disabled = true;
-      btnResolveTicket.textContent = "⏳...";
-      try {
-        if (ticket.id && window.CreaBuildQuota?.API_BASE) {
-          const res = await fetch(window.CreaBuildQuota.API_BASE + "/support/resolve", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ticketId: ticket.id, email: ticket.email })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            showNotice(data.errore || "Impossibile chiudere la segnalazione.", "error");
-            btnResolveTicket.disabled = false;
-            btnResolveTicket.textContent = "✅ Risolto";
-            return;
-          }
-        }
-        try { localStorage.removeItem(ACTIVE_TICKET_KEY); } catch {}
-        renderActiveTicketBanner();
-        showNotice("✅ Segnalazione chiusa.", "ok");
-      } catch {
-        showNotice("Errore di rete.", "error");
-        btnResolveTicket.disabled = false;
-        btnResolveTicket.textContent = "✅ Risolto";
-      }
-    });
-
-    function updateDateTime() {
-      if (!datetimeEl) return;
-      datetimeEl.textContent = new Date().toLocaleString("it-IT", {
-        weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      });
-    }
-
-    themeBtn?.addEventListener("click", () => applyTheme(document.body.classList.contains("dark-theme") ? "light" : "dark"));
-    updateDateTime();
-    setInterval(updateDateTime, 30000);
-    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
-    prefillUserSupport();
-    renderActiveTicketBanner();
+      prefillUser();
+      renderTicketBanner();
+    })();
   </script>
-  <script src="tutorial.js"></script>
 </body>
 </html>
