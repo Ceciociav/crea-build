@@ -397,7 +397,6 @@
     };
   }
 
-
   function checkCurrentPageModuleGuard() {
     if (!serverConfigSynced || !serverQuotaSynced) return;
     const modId = PAGE_TO_MODULE[page];
@@ -473,7 +472,6 @@
       if (themeTip) themeTip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
     }
 
-    // Logo ad arco con micro-scritta del brand subito sotto
     document.querySelectorAll(".brand-logo").forEach(img => {
       let wrap = img.previousElementSibling;
       if (!wrap || !wrap.classList.contains("ciavia-arc-logo")) {
@@ -488,7 +486,6 @@
       `;
     });
 
-    // Nasconde il titolo grande "Ciav" quando è già sotto il logo, lasciando solo eventuale titolo pagina specifica
     const brandH1 = document.querySelector(".brand-text h1, .brand-inline h1");
     if (brandH1) {
       const txt = brandH1.textContent.trim();
@@ -509,7 +506,6 @@
       }
     }
 
-    // Aggiorna icone della barra superiore
     const menuIconEl = document.getElementById("ciavia-nav-icon-menu");
     if (menuIconEl) menuIconEl.textContent = u.iconMenu || "☰";
     const homeIconEl = document.getElementById("ciavia-nav-icon-home");
@@ -740,73 +736,6 @@
     return headers;
   }
 
-  function syncSupporterButtons(q) {
-    const isSupporter = q.role === "supporter" || q.role === "developer";
-    const isGuest = q.role === "ospite";
-    const hideOnThisPage = skipWelcomePages.includes(page);
-
-    document.querySelectorAll("[data-quota-badge]").forEach(badge => {
-      const anchor = (badge.parentElement && badge.parentElement.classList.contains("cb-quota-stack"))
-        ? badge.parentElement
-        : badge;
-      const container = anchor.parentElement;
-      let btn = container ? container.querySelector(".cb-supporter-pill") : null;
-
-      if (isSupporter || hideOnThisPage) {
-        if (btn) btn.remove();
-        return;
-      }
-
-      if (!btn && container) {
-        btn = document.createElement("a");
-        btn.className = "cb-supporter-pill";
-        btn.href = "login.html#supporter-box";
-        anchor.insertAdjacentElement("afterend", btn);
-      }
-
-      if (btn) {
-        if (!btn.dataset.supFlowBound) {
-          btn.dataset.supFlowBound = "1";
-          btn.addEventListener("click", (e) => {
-            const st = getCachedQuota();
-            if (st.role === "registrato" && window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
-              e.preventDefault();
-              window.CreaBuildQuota.openSupporterFlow();
-            }
-          });
-        }
-
-        if (isGuest) {
-          btn.href = "login.html";
-          btn.title = "Registrati gratis per avere 10 Token al giorno";
-          if (q.remaining <= 0) {
-            btn.textContent = "🚀 Registrati (10 gratis)";
-            btn.classList.add("is-empty");
-          } else if (q.remaining === 1) {
-            btn.textContent = "⚡ Ultimo token • 10 gratis";
-            btn.classList.add("is-empty");
-          } else {
-            btn.textContent = "☕ Supporter";
-            btn.classList.remove("is-empty");
-          }
-        } else {
-          btn.href = "login.html#supporter-box";
-          btn.title = "Supporta il progetto e sblocca 30 Token al giorno";
-          if (q.remaining <= 0) {
-            btn.textContent = "⭐ Sblocca 30 Token";
-            btn.classList.add("is-empty");
-          } else if (q.remaining <= 2) {
-            btn.textContent = `⚡ Ultimi ${q.remaining} token • Passa a 30`;
-            btn.classList.add("is-empty");
-          } else {
-            btn.textContent = "☕ Supporter";
-            btn.classList.remove("is-empty");
-          }
-        }
-      }
-    });
-  }
-
   function updateUI() {
     const user = getUser();
     const q = getCachedQuota();
@@ -851,7 +780,6 @@
       if (!user) loginPill.classList.remove("is-armed");
     }
 
-    syncSupporterButtons(q);
     applyUiTheme();
     renderGlobalAppBanner();
     renderMaintenanceOverlay();
@@ -1054,36 +982,9 @@
   }
 })();
 
-// Stili globali pulsante Supporter, Banner Globale + Mobile Responsive
+// Stili globali Banner Globale + Mobile Responsive
 const mobileStyle = document.createElement("style");
 mobileStyle.textContent = `
-  .cb-supporter-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    margin-left: 8px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #ffffff !important;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none !important;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .cb-supporter-pill:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.08);
-  }
-  .cb-supporter-pill.is-empty {
-    background: linear-gradient(135deg, #ef4444, #f59e0b);
-    box-shadow: 0 2px 12px rgba(239, 68, 68, 0.45);
-  }
-
-  /* BANNER GLOBALE IN-APP */
   .ciavia-global-banner {
     display: flex;
     align-items: center;
@@ -1180,7 +1081,6 @@ mobileStyle.textContent = `
     h1 { font-size: 23px !important; }
     .google-search-input { min-width: 0 !important; max-width: 100% !important; }
     table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .cb-supporter-pill { margin-left: 0; margin-top: 6px; }
   }
 `;
 document.head.appendChild(mobileStyle);
@@ -1244,7 +1144,7 @@ document.head.appendChild(mobileStyle);
   document.head.appendChild(style);
 })();
 
-// Condivisione rapida su WhatsApp per Riepilogo Build, Ricambi e moduli futuri
+// Condivisione rapida su WhatsApp per Riepilogo Build, Ricambi e moduli
 (function injectWhatsAppShare() {
   function openWhatsApp(text) {
     const clean = String(text || "").trim();
@@ -1643,7 +1543,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   };
 })();
 
-// Sincronizzazione Cloud automatica (0 token, stato gestito nel Menu unico)
+// Sincronizzazione Cloud automatica (0 token)
 (function injectCloudSync() {
   if (window.__ciaviaCloudSyncInstalled) return;
   window.__ciaviaCloudSyncInstalled = true;
@@ -1674,7 +1574,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let cloudReady = false;
   let isApplyingRemote = false;
   let pushTimer = null;
-  let currentCloudState = "hidden";
   const origSetItem = Storage.prototype.setItem;
   const origRemoveItem = Storage.prototype.removeItem;
 
@@ -1790,26 +1689,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }
   window.__ciaviaStatusToast = showCloudStatusToast;
 
-  function setCloudState(state) {
-    currentCloudState = getAuthToken() ? state : "hidden";
-    window.__ciaviaCloudState = {
-      state: currentCloudState,
-      label: currentCloudState === "syncing"
-        ? "Cloud: salvataggio in corso..."
-        : (currentCloudState === "offline"
-          ? "Cloud: modalità locale (offline)"
-          : (currentCloudState === "synced" ? "Cloud: dati sincronizzati" : "Cloud: solo utenti registrati")),
-      toastMsg: currentCloudState === "syncing"
-        ? "☁️ Salvataggio nel Cloud in corso..."
-        : (currentCloudState === "offline"
-          ? "☁️ Modalità Locale: server non raggiungibile"
-          : (currentCloudState === "synced"
-            ? "☁️ Dati sincronizzati nel Cloud"
-            : "🔒 Accedi per sincronizzare i dati nel Cloud"))
-    };
-  }
-  setCloudState(getAuthToken() ? "synced" : "hidden");
-
   function readLocalBundle() {
     const out = {};
     for (const k of CLOUD_KEYS) {
@@ -1824,9 +1703,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   async function pushToCloud() {
     const token = getAuthToken();
     if (!token || !cloudReady) return;
-    setCloudState("syncing");
     try {
-      const res = await fetch(API_BASE + "/cloud/data", {
+      await fetch(API_BASE + "/cloud/data", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1834,15 +1712,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         },
         body: JSON.stringify({ data: readLocalBundle() })
       });
-      setCloudState(res.ok ? "synced" : "offline");
-    } catch {
-      setCloudState("offline");
-    }
+    } catch {}
   }
 
   function schedulePush() {
     if (!cloudReady || isApplyingRemote || !getAuthToken()) return;
-    setCloudState("syncing");
     clearTimeout(pushTimer);
     pushTimer = setTimeout(pushToCloud, 1500);
   }
@@ -1851,19 +1725,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const token = getAuthToken();
     if (!token) {
       clearLocalCloudCache();
-      setCloudState("hidden");
       return;
     }
-    setCloudState("syncing");
     try {
       const res = await fetch(API_BASE + "/cloud/data", {
         method: "GET",
         headers: { "Authorization": "Bearer " + token }
       });
-      if (!res.ok) {
-        setCloudState("offline");
-        return;
-      }
+      if (!res.ok) return;
       const json = await res.json().catch(() => ({}));
       const remote = (json && json.data && typeof json.data === "object") ? json.data : {};
       const remoteKeys = Object.keys(remote).filter(k => CLOUD_KEYS.includes(k));
@@ -1881,7 +1750,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           isApplyingRemote = false;
         }
         cloudReady = true;
-        setCloudState("synced");
         if (window.CiavIATheme && typeof window.CiavIATheme.getCurrentPresetId === "function") {
           try { window.CiavIATheme.setPreset(window.CiavIATheme.getCurrentPresetId()); } catch {}
         }
@@ -1893,13 +1761,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         cloudReady = true;
         if (Object.keys(readLocalBundle()).length > 0) {
           pushToCloud();
-        } else {
-          setCloudState("synced");
         }
       }
-    } catch {
-      setCloudState("offline");
-    }
+    } catch {}
   }
 
   function showGuestSaveModal() {
@@ -2006,7 +1870,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   Storage.prototype.setItem = function (key, value) {
     if (this === window.localStorage && CLOUD_KEYS.includes(key)) {
       if (!getAuthToken()) {
-        // Consenti sempre la personalizzazione locale della Home e del Tema anche agli ospiti
         if (key === "ciavia_home_layout_v2" || key === "ciavia_home_layout_v3" || key === "ciavia_user_theme_override_v1") {
           origSetItem.call(this, key, value);
           return;
@@ -2106,7 +1969,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 })();
 
-// --- BARRA NAVIGAZIONE UNIFICATA (SOLO ICONE + DOPPIO TAP PROFILO + STILE UNIFORME) ---
+// --- BARRA NAVIGAZIONE UNIFICATA (MENU SNELLO + HOME + PROFILO) ---
 (function injectCleanNavBar() {
   if (window.__ciaviaCleanNavInstalled) return;
   window.__ciaviaCleanNavInstalled = true;
@@ -2121,7 +1984,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       .ciavia-moved-to-menu {
         display: none !important;
       }
-      /* LOGO CON MICRO-SCRITTA SOTTO */
       .ciavia-arc-logo {
         display: inline-flex;
         flex-direction: column;
@@ -2139,13 +2001,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         line-height: 1;
         opacity: 0.85;
       }
-      /* NASCONDE DESCRIZIONI SUPERFLUE */
       .brand-tagline,
       .tile-body p,
       .picker-desc {
         display: none !important;
       }
-      /* TESTATA BANNER ORIZZONTALE MINIMAL */
       .top-bar {
         background: linear-gradient(135deg, var(--cv-ban-start, #1e3a8a), var(--cv-ban-end, #0f172a)) !important;
         border: 1px solid var(--cv-ban-border, #3b82f6) !important;
@@ -2169,7 +2029,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         align-items: stretch !important;
         margin-left: 0 !important;
       }
-      /* GRIGLIA A 3 COLONNE: MENU SX / HOME CENTRO / PROFILO DX */
       .utility-toolbar {
         width: 100% !important;
         display: grid !important;
@@ -2197,7 +2056,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         max-width: 100%;
         min-width: 0;
       }
-      /* TASTI SOLO ICONA CON ESPANSIONE AL CLICK */
       .tool-btn.ciavia-nav-pill {
         width: var(--cv-nav-h, 42px) !important;
         min-width: var(--cv-nav-h, 42px) !important;
@@ -2233,7 +2091,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         color: #ffffff !important;
         box-shadow: 0 0 var(--cv-nav-glow, 10px) rgba(59, 130, 246, 0.38) !important;
       }
-      /* PROFILO: SOLO ICONA A RIPOSO, RIVELA NICKNAME AL 1° CLICK */
       .tool-btn.ciavia-login-pill [data-profile-label] {
         display: inline-block !important;
         max-width: 0 !important;
@@ -2256,7 +2113,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         max-width: 96px !important;
         opacity: 1 !important;
       }
-      /* CLASSE UNIVERSALE PER TASTI A DOPPIO TAP IN TUTTA LA SUITE */
       .ciavia-arm-btn {
         display: inline-flex;
         align-items: center;
@@ -2301,7 +2157,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         display: inline-flex;
         align-items: center;
       }
-      /* VELO SCURO OPACO SUL RESTO DELLA PAGINA QUANDO IL MENU È APERTO */
       .ciavia-menu-backdrop {
         position: fixed;
         inset: 0;
@@ -2318,8 +2173,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         position: absolute;
         top: calc(100% + 10px);
         left: 0;
-        min-width: 256px;
-        max-width: min(92vw, 310px);
+        min-width: 236px;
+        max-width: min(92vw, 300px);
         background: #0f172a;
         color: #f1f5f9;
         border: 1px solid #475569;
@@ -2374,55 +2229,19 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         font-weight: 800;
         border-bottom: 1px solid rgba(148, 163, 184, 0.25);
         border-radius: 11px 11px 4px 4px;
-        margin-bottom: 2px;
-      }
-      .ciavia-acc-section {
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        border-radius: 12px;
-        background: rgba(30, 41, 59, 0.96);
-        overflow: hidden;
-      }
-      body:not(.dark-theme) .ciavia-acc-section {
-        background: #f8fafc;
-        border-color: #cbd5e1;
-      }
-      .ciavia-acc-trigger {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 10px 12px;
-        border: none;
-        background: transparent;
-        color: inherit;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .ciavia-acc-trigger:hover {
-        background: rgba(148, 163, 184, 0.14);
-      }
-      .ciavia-acc-body {
-        display: none;
-        padding: 4px 10px 10px;
-        gap: 6px;
-        flex-direction: column;
-      }
-      .ciavia-acc-body.open {
-        display: flex;
+        margin-bottom: 4px;
       }
       .ciavia-mode-pair {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 6px;
+        margin-bottom: 6px;
       }
       .ciavia-theme-choice {
         padding: 8px 10px;
         border-radius: 10px;
         border: 1px solid rgba(148, 163, 184, 0.28);
-        background: #0f172a;
+        background: #1e293b;
         color: #f1f5f9;
         font-family: inherit;
         font-size: 12px;
@@ -2435,7 +2254,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         text-align: left;
       }
       body:not(.dark-theme) .ciavia-theme-choice {
-        background: #ffffff;
+        background: #f8fafc;
         color: #0f172a;
         border-color: #cbd5e1;
       }
@@ -2448,31 +2267,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         display: flex;
         flex-direction: column;
         gap: 5px;
-      }
-      .ciavia-menu-item.is-quota {
-        justify-content: flex-start;
-        background: rgba(59, 130, 246, 0.18);
-        color: #60a5fa;
-        font-weight: 700;
-      }
-      body:not(.dark-theme) .ciavia-menu-item.is-quota {
-        background: #eef2ff;
-        color: #2563eb;
-      }
-      .ciavia-menu-item.is-cloud {
-        justify-content: flex-start;
-        font-size: 12.5px;
-        opacity: 0.85;
-        border-top: 1px solid rgba(148, 163, 184, 0.24);
-        border-radius: 0 0 10px 10px;
-        margin-top: 2px;
-      }
-      .ciavia-menu-item.is-install {
-        justify-content: flex-start;
-        color: #60a5fa;
-      }
-      body:not(.dark-theme) .ciavia-menu-item.is-install {
-        color: #2563eb;
       }
       @media (max-width: 680px) {
         .top-bar {
@@ -2489,7 +2283,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     document.head.appendChild(st);
   }
 
-  // Helper universale per tasti a doppio tap (1° tap rivela etichetta, 2° tap esegue)
   const globalArmTimers = new WeakMap();
   function bindGlobalArmButton(btn, onConfirm) {
     if (!btn || btn.dataset.ciaviaArmBound === "1") return;
@@ -2567,9 +2360,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const customizeBtn = toolbar.querySelector("#btn-customize-home");
     const testerWrap = toolbar.querySelector("#tester-action-wrap");
     const installWrap = toolbar.querySelector("#install-action-wrap");
-    const installBtn = toolbar.querySelector("#btn-install-app");
 
-    // 1. Tasto Home centrale (SOLO ICONA)
     if (!homeLink) {
       homeLink = document.createElement("a");
       homeLink.href = "index.html";
@@ -2583,7 +2374,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     homeLink.classList.add("ciavia-nav-pill");
     if (isHomePage) homeLink.classList.add("is-active-home");
 
-    // 2. Tasto Profilo / Login a destra (SOLO ICONA; SE LOGGATO AL 1° CLICK MOSTRA NICKNAME)
     if (loginLink) {
       loginLink.classList.add("ciavia-nav-pill", "ciavia-login-pill");
       const firstSpan = loginLink.querySelector("span");
@@ -2608,7 +2398,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       let loginArmTimer = null;
       loginLink.addEventListener("click", (e) => {
         const u = window.CreaBuildQuota ? window.CreaBuildQuota.getUser() : null;
-        if (!u) return; // Ospite: apre subito login.html
+        if (!u) return;
 
         if (!loginLink.classList.contains("is-armed")) {
           e.preventDefault();
@@ -2624,7 +2414,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       });
     }
 
-    // 3. Nascondi tasti secondari dalla barra principale
     const hideNode = (el) => {
       if (!el) return;
       const target = el.closest(".tool-action") || el;
@@ -2635,7 +2424,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     if (testerWrap) testerWrap.classList.add("ciavia-moved-to-menu");
     if (installWrap) installWrap.classList.add("ciavia-moved-to-menu");
 
-    // 4. Il contatore token vive nel dock in basso a destra: rimuovi ingombri extra nella testata
     if (quotaBadge) {
       const quotaStack = quotaBadge.closest(".cb-quota-stack");
       const supPill = toolbar.querySelector(".cb-supporter-pill");
@@ -2643,7 +2431,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       if (supPill) supPill.classList.add("ciavia-moved-to-menu");
     }
 
-    // 5. Colonna SINISTRA: ☰ Menu unico (SOLO ICONA)
     const leftSlot = document.createElement("div");
     leftSlot.className = "ciavia-nav-left";
 
@@ -2671,7 +2458,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     dropdown.setAttribute("role", "menu");
 
     let menuView = "main"; // "main" | "appearance"
-    let openAccordion = null; // null | "mode" | "style"
 
     function renderAppearanceView() {
       dropdown.innerHTML = "";
@@ -2683,25 +2469,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       backBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         menuView = "main";
-        openAccordion = null;
         buildMenuItems();
       });
       dropdown.appendChild(backBtn);
 
       const isDark = document.body.classList.contains("dark-theme");
-
-      // Sezione 1: Modalità grafica (apribile/chiudibile al click)
-      const modeSec = document.createElement("div");
-      modeSec.className = "ciavia-acc-section";
-
-      const modeTrigger = document.createElement("button");
-      modeTrigger.type = "button";
-      modeTrigger.className = "ciavia-acc-trigger";
-      modeTrigger.innerHTML = `<span>🌓 Modalità grafica</span><span>${openAccordion === "mode" ? "▾" : "▸"}</span>`;
-
-      const modeBody = document.createElement("div");
-      modeBody.className = "ciavia-acc-body" + (openAccordion === "mode" ? " open" : "");
-
       const modePair = document.createElement("div");
       modePair.className = "ciavia-mode-pair";
 
@@ -2736,32 +2508,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       });
 
       modePair.append(darkBtn, lightBtn);
-      modeBody.appendChild(modePair);
-
-      modeTrigger.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openAccordion = openAccordion === "mode" ? null : "mode";
-        renderAppearanceView();
-      });
-
-      modeSec.append(modeTrigger, modeBody);
-      dropdown.appendChild(modeSec);
-
-      // Sezione 2: Stile (apribile/chiudibile al click)
-      const styleSec = document.createElement("div");
-      styleSec.className = "ciavia-acc-section";
-
-      const styleTrigger = document.createElement("button");
-      styleTrigger.type = "button";
-      styleTrigger.className = "ciavia-acc-trigger";
-      styleTrigger.innerHTML = `<span>🎨 Stile</span><span>${openAccordion === "style" ? "▾" : "▸"}</span>`;
-
-      const styleBody = document.createElement("div");
-      styleBody.className = "ciavia-acc-body" + (openAccordion === "style" ? " open" : "");
+      dropdown.appendChild(modePair);
 
       const presetList = document.createElement("div");
       presetList.className = "ciavia-preset-list";
-
       const api = window.CiavIATheme;
       const presets = (api && typeof api.getPresets === "function") ? api.getPresets() : [];
       const activePresetId = (api && typeof api.getCurrentPresetId === "function") ? api.getCurrentPresetId() : "default";
@@ -2773,24 +2523,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         pBtn.textContent = `${p.icon} ${p.label}`;
         pBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          if (api && typeof api.setPreset === "function") {
-            api.setPreset(p.id);
-          }
+          if (api && typeof api.setPreset === "function") api.setPreset(p.id);
           renderAppearanceView();
         });
         presetList.appendChild(pBtn);
       });
 
-      styleBody.appendChild(presetList);
-
-      styleTrigger.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openAccordion = openAccordion === "style" ? null : "style";
-        renderAppearanceView();
-      });
-
-      styleSec.append(styleTrigger, styleBody);
-      dropdown.appendChild(styleSec);
+      dropdown.appendChild(presetList);
     }
 
     function buildMenuItems() {
@@ -2800,29 +2539,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
 
       dropdown.innerHTML = "";
-      const curCfg = window.CreaBuildQuota ? window.CreaBuildQuota.getAppConfig() : null;
-      const hideIa = curCfg && curCfg.ui_theme && curCfg.ui_theme.hideIaLabel;
-
-      if (window.CreaBuildQuota) {
-        const q = window.CreaBuildQuota.getStatus();
-        const roleLabel = q.role === "developer"
-          ? "⚡ Piano Sviluppatore"
-          : (q.role === "supporter"
-            ? "⭐ Piano Supporter"
-            : (q.role === "registrato" ? "👤 Utente Registrato" : "👋 Ospite"));
-        const tokenWord = hideIa ? "token" : "token IA";
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "ciavia-menu-item is-quota";
-        item.innerHTML = `<span class="ciavia-menu-item-left"><span>⚡</span><span>Token oggi: ${q.remaining}/${q.limit}</span></span>`;
-        item.addEventListener("click", () => {
-          closeMenu();
-          if (window.__ciaviaStatusToast) {
-            window.__ciaviaStatusToast(`${roleLabel} • ${q.remaining} su ${q.limit} ${tokenWord} rimasti oggi`);
-          }
-        });
-        dropdown.appendChild(item);
-      }
 
       if (customizeBtn) {
         const item = document.createElement("button");
@@ -2843,7 +2559,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       appearanceItem.addEventListener("click", (e) => {
         e.stopPropagation();
         menuView = "appearance";
-        openAccordion = null;
         renderAppearanceView();
       });
       dropdown.appendChild(appearanceItem);
@@ -2857,6 +2572,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         testerItem.innerHTML = `<span class="ciavia-menu-item-left"><span>🧪</span><span>Area Beta Tester</span></span>`;
         dropdown.appendChild(testerItem);
       }
+
       if (pageFile !== "impostazioni.html") {
         const settingsLink = document.createElement("a");
         settingsLink.href = "impostazioni.html";
@@ -2872,92 +2588,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         helpLink.innerHTML = `<span class="ciavia-menu-item-left"><span>🛟</span><span>Guida & Assistenza</span></span>`;
         dropdown.appendChild(helpLink);
       }
-
-      const isAppInstalled =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.matchMedia("(display-mode: fullscreen)").matches ||
-        window.navigator.standalone === true;
-
-      if (!isAppInstalled) {
-        const installNoticeItem = document.createElement("button");
-        installNoticeItem.type = "button";
-        installNoticeItem.className = "ciavia-menu-item is-install";
-        installNoticeItem.innerHTML = `<span class="ciavia-menu-item-left"><span>📲</span><span>Aggiungi icona ad Home</span></span>`;
-        installNoticeItem.addEventListener("click", () => {
-          closeMenu();
-          if (typeof window.__ciaviaOpenInstallNotice === "function") {
-            window.__ciaviaOpenInstallNotice();
-          } else if (installBtn) {
-            installBtn.click();
-          } else {
-            let m = document.getElementById("ciavia-global-install-modal");
-            if (!m) {
-              m = document.createElement("div");
-              m.id = "ciavia-global-install-modal";
-              m.className = "ciavia-sup-backdrop";
-              m.innerHTML = `
-                <div class="ciavia-sup-box" role="dialog" aria-modal="true">
-                  <div class="ciavia-sup-head">
-                    <h3>📲 Aggiungi alla schermata Home</h3>
-                    <button type="button" class="ciavia-sup-close" id="ciavia-ginst-close">✕ Chiudi</button>
-                  </div>
-                  <p class="ciavia-sup-info">Salva l'icona sul tuo dispositivo per aprirla a schermo intero come un'app:</p>
-                  <div class="ciavia-sup-card">
-                    <div><strong>🍎 iPhone / iPad (Safari):</strong> tocca <strong>Condividi</strong> (quadrato con freccia in su) → <strong>Aggiungi alla schermata Home</strong>.</div>
-                    <div style="margin-top:8px;"><strong>🤖 Android (Chrome):</strong> tocca i <strong>3 puntini ⋮</strong> in alto → <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</div>
-                    <div style="margin-top:8px;"><strong>💻 PC (Chrome / Edge):</strong> clicca l'icona <strong>Installa</strong> nella barra dell'indirizzo in alto a destra.</div>
-                  </div>
-                  <button type="button" class="ciavia-sup-btn-primary" id="ciavia-ginst-ok">Ho capito</button>
-                </div>
-              `;
-              const closeM = () => m.classList.remove("open");
-              m.addEventListener("click", (e) => { if (e.target === m) closeM(); });
-              m.querySelector("#ciavia-ginst-close").addEventListener("click", closeM);
-              m.querySelector("#ciavia-ginst-ok").addEventListener("click", closeM);
-              document.body.appendChild(m);
-            }
-            m.classList.add("open");
-          }
-        });
-        dropdown.appendChild(installNoticeItem);
-      }
-
-      const supportItem = document.createElement("button");
-      supportItem.type = "button";
-      supportItem.className = "ciavia-menu-item";
-      supportItem.style.color = "#fbbf24";
-      supportItem.innerHTML = `<span class="ciavia-menu-item-left"><span>☕</span><span>Sostieni il progetto</span></span>`;
-      supportItem.addEventListener("click", () => {
-        closeMenu();
-        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.openSupporterFlow === "function") {
-          window.CreaBuildQuota.openSupporterFlow();
-        }
-      });
-      dropdown.appendChild(supportItem);
-
-      const cloudInfo = window.__ciaviaCloudState || {
-        label: "Cloud: solo utenti registrati",
-        toastMsg: "🔒 Accedi per sincronizzare i dati nel Cloud"
-      };
-      const cloudItem = document.createElement("button");
-      cloudItem.type = "button";
-      cloudItem.className = "ciavia-menu-item is-cloud";
-      cloudItem.innerHTML = `<span class="ciavia-menu-item-left"><span>☁️</span><span>${cloudInfo.label}</span></span>`;
-      cloudItem.addEventListener("click", () => {
-        closeMenu();
-        if (window.__ciaviaStatusToast) {
-          window.__ciaviaStatusToast(cloudInfo.toastMsg);
-        }
-        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.syncCloudNow === "function") {
-          window.CreaBuildQuota.syncCloudNow();
-        }
-      });
-      dropdown.appendChild(cloudItem);
     }
 
     function openMenu() {
       menuView = "main";
-      openAccordion = null;
       buildMenuItems();
       menuBackdrop.classList.add("open");
       dropdown.classList.add("open");
@@ -2969,7 +2603,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       dropdown.classList.remove("open");
       menuBtn.setAttribute("aria-expanded", "false");
       menuView = "main";
-      openAccordion = null;
     }
 
     menuBtn.addEventListener("click", (e) => {
@@ -2988,13 +2621,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     menuWrap.append(menuBtn, dropdown);
     leftSlot.appendChild(menuWrap);
 
-    // 6. Colonna CENTRALE: Home
     const centerSlot = document.createElement("div");
     centerSlot.className = "ciavia-nav-center";
     const homeWrap = homeLink.closest(".tool-action") || homeLink;
     centerSlot.appendChild(homeWrap);
 
-    // 7. Colonna DESTRA: Profilo / Login
     const rightSlot = document.createElement("div");
     rightSlot.className = "ciavia-nav-right";
     if (loginLink) {
@@ -3390,6 +3021,11 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     const feedbackLabel = user.is_tester
       ? "🧪 Apri Area Tester e lascia un feedback"
       : "🧪 Lascia un feedback in Assistenza";
+    const safeNick = String(user.nickname || "amico")
+      .replace(/&/g, "\x26amp;")
+      .replace(/</g, "\x26lt;")
+      .replace(/>/g, "\x26gt;")
+      .replace(/"/g, "\x26quot;");
 
     const backdrop = document.createElement("div");
     backdrop.id = "ciavia-gift-modal";
@@ -3402,7 +3038,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         </div>
 
         <p class="ciavia-sup-info">
-          Ciao <strong>${(user.nickname || "amico").replace(/</g, "<")}</strong>! Lo sviluppatore ti ha regalato la modalità <strong>⭐ Supporter</strong>.
+          Ciao <strong>${safeNick}</strong>! Lo sviluppatore ti ha regalato la modalità <strong>⭐ Supporter</strong>.
         </p>
 
         <div class="ciavia-sup-card">
@@ -3561,13 +3197,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     setTimeout(checkUserExtras, 1600);
   });
 })();
+
 // --- AUTOCOMPLETAMENTO CITTÀ GLOBALE (ITALIA + EUROPA + MONDO, 0 TOKEN) ---
 (function injectGlobalCityAutocomplete() {
   if (window.__ciaviaCityAcInstalled) return;
   window.__ciaviaCityAcInstalled = true;
 
   const LOCAL_CITIES = [
-    // Capoluoghi e principali città italiane
     "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino",
     "Bari", "Barletta", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi",
     "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo",
@@ -3578,7 +3214,6 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo",
     "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taormina", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Tropea",
     "Udine", "Varese", "Venezia", "Verbania", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Villa San Giovanni", "Viterbo",
-    // Principali città Europa & Mondo
     "Amsterdam", "Atene", "Barcellona", "Berlino", "Bruxelles", "Budapest", "Copenaghen", "Dublino", "Dubrovnik",
     "Edimburgo", "Francoforte", "Ginevra", "Istanbul", "Lisbona", "Londra", "Madrid", "Malta", "Marsiglia", "Monaco di Baviera",
     "Nizza", "Oslo", "Parigi", "Praga", "Reykjavik", "Siviglia", "Sofia", "Spalato", "Stoccolma", "Valencia", "Varsavia", "Vienna", "Zurigo",
@@ -3813,7 +3448,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
   window.addEventListener("resize", closeMenu);
 })();
-// --- WIDGET FLOTTANTE GLOBALE: TOKEN + CAFFÈ (TUTTI) + TESTER RAPIDO (SOLO TESTER) ---
+
+// --- WIDGET FLOTTANTE GLOBALE: TOKEN + CAFFÈ + TESTER RAPIDO ---
 (function initCiavFloatingDock() {
   if (document.getElementById("ciav-float-dock")) return;
   if (/admin|benvenuto|login/i.test(location.pathname)) return;
