@@ -31,8 +31,6 @@
       --amber-text: #b45309;
       --purple-soft: #f3e8ff;
       --purple-text: #7e22ce;
-      --rose-soft: #ffe4e6;
-      --rose-text: #be123c;
       --danger-soft: #fee2e2;
       --danger-text: #b91c1c;
       --wa-bg: #25d366;
@@ -61,8 +59,6 @@
       --amber-text: #fbbf24;
       --purple-soft: rgba(168, 85, 247, 0.2);
       --purple-text: #d8b4fe;
-      --rose-soft: rgba(244, 63, 94, 0.2);
-      --rose-text: #fda4af;
       --danger-soft: rgba(185, 28, 28, 0.25);
       --danger-text: #f87171;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
@@ -176,7 +172,6 @@
     .tone-diary { background: var(--amber-soft); }
     .tone-info { background: var(--primary-soft); }
     .tone-bet { background: var(--purple-soft); }
-    .tone-other { background: var(--green-soft); }
     .diary-text strong { font-size: 16.5px; font-weight: 800; line-height: 1.2; }
 
     .reveal-pill {
@@ -254,7 +249,7 @@
     .hub-pill-trigger .sub-tag { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .hub-pill-trigger .edit-hint { font-size: 12px; opacity: 0.72; }
 
-    /* GRIGLIA 2 PRINCIPALI TASTI */
+    /* GRIGLIA 2 PRINCIPALI TASTI (SEMPRE UNO ACCANTO ALL'ALTRO) */
     .main-actions-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,11 +304,6 @@
     }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--primary); }
 
-    .btn-danger-solid {
-      padding: 9px 14px; border-radius: 10px; border: none;
-      background: #dc2626; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -335,7 +325,6 @@
       padding: 3px 9px; border-radius: 999px; background: var(--surface-hover); color: var(--muted); white-space: nowrap;
     }
     .badge.ok { background: var(--green-soft); color: var(--green-text); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber-text); }
     .badge.sky { background: var(--sky-soft); color: var(--sky-text); }
     .badge.purple { background: var(--purple-soft); color: var(--purple-text); }
 
@@ -498,7 +487,6 @@
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
     }
-    .modal-box.compact { max-width: 450px; }
     .modal-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
     .modal-header h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
     .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; }
@@ -526,7 +514,9 @@
     @media (max-width: 680px) {
       body { padding: 14px 12px 32px; }
       .datetime-ghost, .tool-tooltip { display: none; }
-      .main-actions-grid { grid-template-columns: 1fr; }
+      .main-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .square-tile { min-height: 112px; padding: 14px; border-radius: 16px; gap: 10px; }
+      .square-body h2 { font-size: 14.5px; }
       .form-grid, .summary-strip { grid-template-columns: 1fr; }
       .pick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -622,7 +612,7 @@
       </div>
     </section>
 
-    <!-- I 2 TASTI PRINCIPALI -->
+    <!-- I 2 TASTI PRINCIPALI (UNO ACCANTO ALL'ALTRO) -->
     <section class="main-actions-grid" id="sport-main-actions" aria-label="Funzioni Sport">
       <button type="button" class="square-tile" id="btn-open-info-doc">
         <div class="square-head">
@@ -646,7 +636,7 @@
     </section>
   </div>
 
-  <!-- MODALE 1: DOCUMENTO SQUADRA ALLA DATA (INFO, DIRETTA TV, CLASSIFICHE, NOVITÀ, FORMA, YOUTUBE) -->
+  <!-- MODALE 1: DOCUMENTO SQUADRA ALLA DATA -->
   <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -661,7 +651,7 @@
               <span class="badge sky" id="doc-date-preview"></span>
             </div>
             <div class="option-meta">
-              Genera un documento datato con prossimo evento & TV, ultimi risultati, classifica completa (campionato ed eventuali coppe europee/internazionali), ultime novità, stato di forma incrociato e link YouTube (Sky Sport / DAZN).
+              Genera un documento datato con prossimo evento & TV, ultimi risultati, classifica completa (campionato ed eventuali coppe europee/internazionali), ultime novità, chicche/interviste, stato di forma incrociato e link YouTube (Sky Sport / DAZN).
             </div>
           </div>
 
@@ -698,7 +688,6 @@
           <button type="button" class="chip-btn" data-bet-sub="ai3">⚡ 3 Schedine Token</button>
         </div>
 
-        <!-- SOTTOSEZIONE A: STATISTICHE PRINCIPALI -->
         <div id="bet-sub-stats" style="display:flex; flex-direction:column; gap:10px;">
           <div class="option-card">
             <strong id="stats-target-title">Statistiche principali</strong>
@@ -709,7 +698,6 @@
           <div id="result-stats" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
-        <!-- SOTTOSEZIONE B: COMPILAZIONE SCHEDINA A MANO A SOLI CLICK -->
         <div id="bet-sub-manual" style="display:none; flex-direction:column; gap:10px;">
           <div class="form-grid">
             <div class="field">
@@ -762,7 +750,6 @@
           <div class="disclaimer-note">🔒 I valori di budget e vincita sperata restano nel tuo archivio personale/cloud. Quote e stime sono indicative.</div>
         </div>
 
-        <!-- SOTTOSEZIONE C: ALMENO 3 SCHEDINE PRONTE (1 TOKEN) -->
         <div id="bet-sub-ai3" style="display:none; flex-direction:column; gap:10px;">
           <div class="form-grid">
             <div class="field">
@@ -798,7 +785,7 @@
     </div>
   </div>
 
-  <!-- MODALE 3: TACCUINO (CARTELLE SQUADRE / PRONOSTICI + SOTTOCARTELLE + CARD COMPATTE) -->
+  <!-- MODALE 3: TACCUINO -->
   <div class="modal-backdrop" id="taccuino-modal" role="dialog" aria-modal="true" aria-labelledby="taccuino-modal-title">
     <div class="modal-box">
       <div class="modal-header">
@@ -806,12 +793,10 @@
         <button type="button" class="btn-secondary" data-close-modal="taccuino-modal">✕</button>
       </div>
 
-      <!-- LIVELLO 1: CARTELLE PRINCIPALI (SQUADRE + PRONOSTICI + ALTRO) -->
       <div class="modal-body" id="tac-folders-view">
         <div id="tac-folders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- LIVELLO 2: SOTTOCARTELLE DENTRO LA CARTELLA -->
       <div class="modal-body" id="tac-subfolders-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <button type="button" class="btn-secondary" id="btn-tac-to-folders">← Cartelle</button>
@@ -820,7 +805,6 @@
         <div id="tac-subfolders-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- LIVELLO 3: ELENCO CARD COMPATTE NELLA SOTTOCARTELLA -->
       <div class="modal-body" id="tac-items-view" style="display:none;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <button type="button" class="btn-secondary" id="btn-tac-to-subfolders">← Sottocartelle</button>
@@ -967,7 +951,7 @@
       if (window.CiavIAShare && typeof window.CiavIAShare.openWhatsApp === "function") {
         window.CiavIAShare.openWhatsApp(txt);
       } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank", "noopener,noreferrer");
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
       }
     }
 
@@ -1047,7 +1031,14 @@
       selSquadra.value = chosenTeam;
       return chosenTeam;
     }
-
+    const OUTCOME_OPTIONS = [
+      { code: "1", mult: 1.95 },
+      { code: "X", mult: 3.20 },
+      { code: "2", mult: 2.85 },
+      { code: "1X", mult: 1.32 },
+      { code: "Gol/Over", mult: 1.75 }
+    ];
+    const manualPicks = new Map();
     function syncHubUi() {
       const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
       const lg = sp.leagues[currentSelection.league] || Object.values(sp.leagues)[0];
@@ -1059,7 +1050,7 @@
         document.getElementById("sport-hub-active-box").classList.remove("hidden");
         document.getElementById("active-sport-icon").textContent = sp.icon;
         document.getElementById("active-entity-label").textContent = teamName;
-        document.getElementById("active-league-label").textContent = lg ? `• ${lg.label}` : "";
+        document.getElementById("active-league-label").textContent = lg ? "• " + lg.label : "";
       } else {
         hubCard.classList.remove("compact-divider");
         document.getElementById("sport-hub-picker-box").classList.remove("hidden");
@@ -1142,9 +1133,9 @@
 
     function buildTrustedYoutubeLinks(team, leagueLabel) {
       const qBase = `${team || ""} ${leagueLabel || ""}`.trim();
-      const skyUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`Sky Sport ${qBase} highlights`)}`;
-      const daznUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`DAZN ${qBase} highlights`)}`;
-      const newsUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${qBase} interviste notizie`)}`;
+      const skyUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`Sky Sport ${qBase} highlights`);
+      const daznUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`DAZN ${qBase} highlights`);
+      const newsUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${qBase} interviste notizie`);
       return { skyUrl, daznUrl, newsUrl };
     }
 
@@ -1205,6 +1196,13 @@
       const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
       const formObj = doc.stato_forma || {};
 
+      const nextLines = [
+        `<strong>Match / Evento:</strong> ${escapeHtml(nextMatch.evento || nextMatch.avversario || "Prossimo impegno in programma")}`,
+        nextMatch.data_ora ? `<strong>Quando:</strong> ${escapeHtml(nextMatch.data_ora)}` : "",
+        nextMatch.competizione ? `<strong>Competizione:</strong> ${escapeHtml(nextMatch.competizione)}` : "",
+        (nextMatch.tv || doc.diretta_tv) ? `<strong>TV / Streaming:</strong> ${escapeHtml(nextMatch.tv || doc.diretta_tv)}` : ""
+      ].filter(Boolean).join("<br />");
+
       return `
         <div class="doc-hero">
           <div class="doc-hero-top">
@@ -1219,12 +1217,7 @@
 
         <div class="doc-section">
           <div class="doc-section-title"><span>📺 Prossimo Evento & Diretta TV</span></div>
-          <div class="doc-text">
-            <strong>Match / Evento:</strong> ${escapeHtml(nextMatch.evento || nextMatch.avversario || "Prossimo impegno in programma")}
-            ${nextMatch.data_ora ? `\n<strong>Quando:</strong> ${escapeHtml(nextMatch.data_ora)}` : ""}
-            ${nextMatch.competizione ? `\n<strong>Competizione:</strong> ${escapeHtml(nextMatch.competizione)}` : ""}
-            ${nextMatch.tv || doc.diretta_tv ? `\n<strong>TV / Streaming:</strong> ${escapeHtml(nextMatch.tv || doc.diretta_tv)}` : ""}
-          </div>
+          <div class="doc-text">${nextLines}</div>
         </div>
 
         <div class="doc-section">
@@ -1242,7 +1235,7 @@
         <div class="doc-section">
           <div class="doc-section-title"><span>🏆 Classifica Campionato</span></div>
           ${leagueStandings.length ? renderStandingsTableHtml(leagueStandings, team) : `<div class="option-meta">Classifica non disponibile al momento.</div>`}
-          ${doc.nota_coppe || euroStandings.length ? `<div class="option-meta" style="margin-top:6px;"><strong>🌍 Coppe Europee / Internazionali:</strong> ${escapeHtml(doc.nota_coppe || "Dettaglio coppa in base al calendario stagionale.")}</div>` : ""}
+          ${(doc.nota_coppe || euroStandings.length) ? `<div class="option-meta" style="margin-top:6px;"><strong>🌍 Coppe Europee / Internazionali:</strong> ${escapeHtml(doc.nota_coppe || "Dettaglio coppa in base al calendario stagionale.")}</div>` : ""}
           ${euroStandings.length ? renderStandingsTableHtml(euroStandings, team) : ""}
         </div>
 
@@ -1282,20 +1275,32 @@
       const extras = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
       const formObj = doc.stato_forma || {};
 
-      return [
+      const parts = [
         `📄 *Documento ${team}* (${league})`,
         `Data: ${generatedAt}`,
-        formObj.etichetta ? `Stato di forma: *${formObj.etichetta}*` : "",
-        nextMatch.evento || nextMatch.avversario ? `\n📺 *Prossimo evento:* ${nextMatch.evento || nextMatch.avversario}${nextMatch.data_ora ? ` (${nextMatch.data_ora})` : ""}` : "",
-        nextMatch.tv || doc.diretta_tv ? `TV / Streaming: ${nextMatch.tv || doc.diretta_tv}` : "",
-        formObj.analisi ? `\n📈 *Analisi forma:* ${formObj.analisi}` : "",
-        lastResults.length ? `\n⏮️ *Ultimi risultati:*\n` + lastResults.map(r => `• ${r.match || r.gara || ""} — ${r.risultato || ""}`).join("\n") : "",
-        newsList.length ? `\n📰 *Novità:*\n` + newsList.map(n => `• ${typeof n === "string" ? n : (n.titolo || n.testo || "")}`).join("\n") : "",
-        extras.length ? `\n🎙️ *Chicche & Interviste:*\n` + extras.map(x => `• ${typeof x === "string" ? x : (x.testo || x.titolo || "")}`).join("\n") : "",
-        `\n▶️ Sky Sport: ${yt.skyUrl}`,
-        `▶️ DAZN: ${yt.daznUrl}`,
-        `_Creato con Ciav_`
-      ].filter(Boolean).join("\n");
+        formObj.etichetta ? `Stato di forma: *${formObj.etichetta}*` : ""
+      ];
+
+      if (nextMatch.evento || nextMatch.avversario) {
+        parts.push("", `📺 *Prossimo evento:* ${nextMatch.evento || nextMatch.avversario}${nextMatch.data_ora ? ` (${nextMatch.data_ora})` : ""}`);
+      }
+      if (nextMatch.tv || doc.diretta_tv) {
+        parts.push(`TV / Streaming: ${nextMatch.tv || doc.diretta_tv}`);
+      }
+      if (formObj.analisi) {
+        parts.push("", `📈 *Analisi forma:* ${formObj.analisi}`);
+      }
+      if (lastResults.length) {
+        parts.push("", "⏮️ *Ultimi risultati:*", ...lastResults.map(r => `• ${r.match || r.gara || ""} — ${r.risultato || ""}`));
+      }
+      if (newsList.length) {
+        parts.push("", "📰 *Novità:*", ...newsList.map(n => `• ${typeof n === "string" ? n : (n.titolo || n.testo || "")}`));
+      }
+      if (extras.length) {
+        parts.push("", "🎙️ *Chicche & Interviste:*", ...extras.map(x => `• ${typeof x === "string" ? x : (x.testo || x.titolo || "")}`));
+      }
+      parts.push("", `▶️ Sky Sport: ${yt.skyUrl}`, `▶️ DAZN: ${yt.daznUrl}`, "_Creato con Ciav_");
+      return parts.filter(Boolean).join("\n");
     }
 
     document.getElementById("btn-open-info-doc").addEventListener("click", () => {
@@ -1436,14 +1441,7 @@
       }
     });
 
-    const OUTCOME_OPTIONS = [
-      { code: "1", mult: 1.95 },
-      { code: "X", mult: 3.20 },
-      { code: "2", mult: 2.85 },
-      { code: "1X", mult: 1.32 },
-      { code: "Gol/Over", mult: 1.75 }
-    ];
-    const manualPicks = new Map();
+    
 
     function getTurnoMatches() {
       const sp = SPORTS_CATALOG[currentSelection.sport] || SPORTS_CATALOG.calcio;
@@ -1533,9 +1531,10 @@
       return [
         `🎯 *Schedina Manuale — ${currentSelection.team}*`,
         ...picks.map(p => `• ${p.match} → *${p.code}*`),
-        `\n💶 Importo: ${stake} € • Obiettivo: ${goal} €`,
+        "",
+        `💶 Importo: ${stake} € • Obiettivo: ${goal} €`,
         `📊 Potenziale indicativo: ${payout} €`,
-        `_Creato con Ciav_`
+        "_Creato con Ciav_"
       ].join("\n");
     }
 
@@ -1616,6 +1615,18 @@
           }
         }
 
+        function formatSlipForShare(sl, idx) {
+          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
+          const lines = [
+            `🎯 *${sl.titolo || `Schedina ${idx + 1}`}*`,
+            `Investimento: ${sl.importo || `${stake} €`} • Obiettivo: ${targetWin} €`,
+            ...evs.map(ev => `• ${ev.match || ev.gara || ""} → *${ev.pronostico || ev.esito || ""}*`)
+          ];
+          if (sl.spiegazione) lines.push("", sl.spiegazione);
+          lines.push("", "_Creato con Ciav_");
+          return lines.join("\n");
+        }
+
         resEl.innerHTML = slips.map((sl, i) => {
           const title = sl.titolo || `Schedina ${i + 1}`;
           const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
@@ -1635,17 +1646,6 @@
             </div>
           `;
         }).join("");
-
-        function formatSlipForShare(sl, idx) {
-          const evs = Array.isArray(sl.eventi) ? sl.eventi : [];
-          return [
-            `🎯 *${sl.titolo || `Schedina ${idx + 1}`}*`,
-            `Investimento: ${sl.importo || stake + " €"} • Obiettivo: ${targetWin} €`,
-            ...evs.map(ev => `• ${ev.match || ev.gara || ""} → *${ev.pronostico || ev.esito || ""}*`),
-            sl.spiegazione ? `\n${sl.spiegazione}` : "",
-            `_Creato con Ciav_`
-          ].filter(Boolean).join("\n");
-        }
 
         resEl.querySelectorAll("[data-copy-slip]").forEach(b => {
           const idx = Number(b.dataset.copySlip);
