@@ -145,7 +145,6 @@
   };
 
   const MODULE_PARENT = {
-    eventi: "ogni_giorno",
     sport: "ogni_giorno",
     dieta: "ogni_giorno",
     ricambi: "ogni_giorno",
@@ -162,7 +161,6 @@
     "giochi.html": "giochi",
     "ia.html": "ia",
     "scrittura.html": "scrittura",
-    "eventi.html": "eventi",
     "sport.html": "sport",
     "dieta.html": "dieta",
     "ricambi.html": "ricambi"

@@ -772,9 +772,9 @@
       <!-- BLOCCO RICHIUDIBILE 1: PAGINE DI OGNI GIORNO -->
       <details class="folder-box" id="folderSubOgniGiorno" open>
         <summary class="folder-summary">
-          <span>🧭 Pagine in "Ogni Giorno" (Eventi, Sport, Dieta, Ricambi — gestibili singolarmente)</span>
-          <span class="pill">4 PAGINE</span>
-        </summary>
+       <span>🧭 Pagine in "Ogni Giorno" (Sport, Dieta, Ricambi — gestibili singolarmente)</span>
+       <span class="pill">3 PAGINE</span>
+     </summary>
         <div id="subOgniGiornoGrid" class="folder-body"></div>
       </details>
 
@@ -1247,16 +1247,15 @@
     const THEME_STORAGE = "creabuild_theme_mode";
 
     const SUITE_MODULES = [
-      { id: "viaggi", icon: "✈️", name: "Viaggi", desc: "Itinerari, mete e pianificazione" },
+      { id: "viaggi", icon: "✈️", name: "Viaggi & Città", desc: "Biglietti, alloggi, eventi e locali" },
       { id: "concorsi", icon: "📚", name: "Concorsi Pubblici", desc: "Bandi inPA, quiz e agenda studio" },
       { id: "pc_giochi", icon: "🎮", name: "PC & Giochi", desc: "Build PC, upgrade e catalogo giochi" },
       { id: "testi", icon: "✍️", name: "Testi", desc: "Chat IA generica e Scrittura assistita" },
-      { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Eventi, Sport, Dieta e Ricambi" }
+      { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Sport, Dieta e Ricambi" }
     ];
 
     // Sotto-sezioni di "Ogni Giorno" (ereditano ogni_giorno finché non impostate singolarmente)
     const SUBMODULES_OGNI_GIORNO = [
-      { id: "eventi", parentId: "ogni_giorno", icon: "🎭", name: "Eventi & Locali", desc: "Pagina in Ogni Giorno" },
       { id: "sport", parentId: "ogni_giorno", icon: "⚽", name: "Sport & Guida TV", desc: "Pagina in Ogni Giorno" },
       { id: "dieta", parentId: "ogni_giorno", icon: "🥗", name: "Alimentazione & Dieta", desc: "Pagina in Ogni Giorno" },
       { id: "ricambi", parentId: "ogni_giorno", icon: "🏍️", name: "Ricambi Auto & Moto", desc: "Pagina in Ogni Giorno" }
