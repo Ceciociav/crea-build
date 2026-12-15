@@ -753,6 +753,7 @@
       <button type="button" class="tab-btn" data-tab="tabSegnalazioni">📩 Segnalazioni <span id="tabBadgeSegnalazioni" class="tab-badge hidden">0</span></button>
       <button type="button" class="tab-btn" data-tab="tabTester">🧪 Report Tester <span id="tabBadgeTester" class="tab-badge hidden">0</span></button>
       <button type="button" class="tab-btn" data-tab="tabModelli">🤖 Modelli IA</button>
+      <button type="button" class="tab-btn" data-tab="tabControtesi">⚖️ Controtesi</button>
       <button type="button" class="tab-btn" data-tab="tabEmergenze">🚨 Emergenze <span id="tabBadgeEmergenze" class="tab-badge err hidden">!</span></button>
     </nav>
 
@@ -1091,7 +1092,24 @@
       </div>
       <div id="modelsConfigContainer" class="table-wrap"></div>
     </section>
+    <!-- TAB DEDICATA: CONTROTESI -->
+    <section id="tabControtesi" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>⚖️ Controtesi — Modelli & Monitoraggio</h2>
+          <div class="meta-txt">Scegli i profili modello per Sfida/Libera, Pro e Analisi Documenti e verifica lo stato in tempo reale.</div>
+        </div>
+        <button type="button" id="ctRefreshBtn">🔄 Aggiorna stato</button>
+      </div>
 
+      <div class="kpi-grid" id="ctKpiGrid"></div>
+
+      <div class="section-title">Configurazione Modelli Controtesi</div>
+      <div id="ctModelsWrap" class="table-wrap"></div>
+
+      <div class="section-title">Ultime chiamate registrate (modello effettivo e latenza)</div>
+      <div id="ctLogsWrap" class="table-wrap"></div>
+    </section>
     <!-- TAB 8: EMERGENZE -->
     <section id="tabEmergenze" class="tab-panel">
       <div class="panel-head">
@@ -1244,7 +1262,7 @@
 
     // Pagine di "Testi" & altre sezioni singole (ereditano il parentId finché non impostate singolarmente)
     const SUBMODULES_FUTURE = [
-      { id: "ia", parentId: "testi", icon: "💬", name: "Chat & Domande", desc: "Pagina in Testi" },
+      { id: "ia", parentId: "testi", icon: "⚖️", name: "Controtesi", desc: "Pagina in Testi" },
       { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Pagina in Testi" },
       { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Pagina in PC & Giochi" },
       { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Pagina in PC & Giochi" }
@@ -1463,6 +1481,7 @@
       supporter_requests: [],
       models_config: {},
       models_profili: {},
+      controtesi_status: null,
       app_modules: { viaggi: "attivo", concorsi: "anteprima", pc_giochi: "anteprima", testi: "anteprima", ogni_giorno: "anteprima" },
       app_banner: { active: false, text: "", link: "", link_label: "", type: "info", target: "tutti", ack_required: false },
       ui_theme: {},
@@ -2514,9 +2533,10 @@
       concorsi: { name: "Concorsi inPA (Ricerca bandi)", web: true },
       concorsi_quiz: { name: "Concorsi (Generazione Quiz)", web: false },
       scrittura_pro: { name: "Scrittura Pro (Supporter/Dev)", web: false },
-      ia_pro: { name: "Chat IA Pro (Supporter/Dev)", web: false },
+      ia_pro: { name: "Controtesi Pro (Supporter/Dev)", web: false },
+      controtesi_doc: { name: "Controtesi Documenti (PDF/Testo)", web: false },
       scrittura: { name: "Scrittura Base", web: false },
-      ia: { name: "Chat IA Standard", web: false },
+      ia: { name: "Controtesi Standard", web: false },
       viaggi: { name: "Viaggi & Esplora", web: true },
       eventi: { name: "Eventi & Locali", web: true },
       dieta: { name: "Alimentazione & Dieta", web: false },
@@ -2593,6 +2613,110 @@
         };
       });
     }
+    function renderControtesiTab() {
+      const st = state.controtesi_status || {};
+      const cfg = state.models_config || st.config || {};
+      const logs = st.recentLogs || [];
+      const topModel = Object.entries(st.modelCounts || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
+
+      if ($("ctKpiGrid")) {
+        $("ctKpiGrid").innerHTML = `
+          <div class="kpi">
+            <div class="label">Chiamate Oggi</div>
+            <div class="val">${Number(st.todayCount || 0)}</div>
+            <div class="sub">Documenti recenti: ${Number(st.docCount || 0)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Sfide Attive</div>
+            <div class="val">${Number(st.activeChallenges || 0)}</div>
+            <div class="sub">Concluse in sessione: ${Number(st.finishedChallenges || 0)}</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Latenza Media</div>
+            <div class="val">${st.avgMs ? `${(st.avgMs / 1000).toFixed(1)}s` : "-"}</div>
+            <div class="sub">Più usato: ${escapeText(topModel)}</div>
+          </div>
+        `;
+      }
+
+      const ctKeys = [
+        { key: "ia", name: "Controtesi Standard (Sfida & Libera)", note: "1 token = 4 round Sfida • Testo", allowGemma: true },
+        { key: "ia_pro", name: "Controtesi Pro (Supporter / Dev)", note: "Profilo avanzato • Testo", allowGemma: true },
+        { key: "controtesi_doc", name: "Controtesi Documenti (PDF / Testo)", note: "Analisi critica allegati (1 token)", allowGemma: false }
+      ];
+
+      if ($("ctModelsWrap")) {
+        $("ctModelsWrap").innerHTML = `
+          <table>
+            <thead><tr><th>Modalità Controtesi</th><th>Profilo Attivo</th></tr></thead>
+            <tbody>
+              ${ctKeys.map(item => {
+                const cur = cfg[item.key] || "standard";
+                const btns = PROFILE_BUTTONS.map(p => {
+                  const isAct = cur === p.id;
+                  const dis = !state.canWrite || (p.id === "risparmio" && !item.allowGemma);
+                  const ttl = (p.id === "risparmio" && !item.allowGemma)
+                    ? "Non disponibile per analisi PDF"
+                    : p.title;
+                  return `<button type="button" class="${isAct ? "primary active-mode" : ""}" title="${escapeText(ttl)}" data-ct-mod="${item.key}" data-ct-prof="${p.id}" ${dis ? "disabled" : ""}>${p.label}</button>`;
+                }).join("");
+                return `
+                  <tr>
+                    <td><strong>${escapeText(item.name)}</strong><br><span class="meta-txt">${escapeText(item.note)}</span></td>
+                    <td><div class="row-actions">${btns}</div></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+
+        $("ctModelsWrap").querySelectorAll("[data-ct-mod]").forEach(btn => {
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              const res = await adminFetch("/admin/models-config", {
+                method: "POST",
+                body: { modulo: btn.dataset.ctMod, profilo: btn.dataset.ctProf }
+              });
+              state.models_config = res.config || { ...state.models_config, [btn.dataset.ctMod]: btn.dataset.ctProf };
+              renderModelsConfig();
+              renderControtesiTab();
+            } catch (e) {
+              alert(e.message);
+              renderControtesiTab();
+            }
+          };
+        });
+      }
+
+      if ($("ctLogsWrap")) {
+        $("ctLogsWrap").innerHTML = logs.length
+          ? `
+            <table>
+              <thead><tr><th>Data</th><th>Tipo</th><th>Modello Effettivo</th><th>Latenza</th></tr></thead>
+              <tbody>
+                ${logs.map(l => `
+                  <tr>
+                    <td style="white-space:nowrap;">${escapeText(formatDateIT(l.created_at || l.data_giorno))}</td>
+                    <td><span class="pill ${l.modulo === "controtesi_doc" ? "warn" : "ok"}">${l.modulo === "controtesi_doc" ? "DOCUMENTO" : "DIALOGO"}</span></td>
+                    <td style="font-family:var(--mono);font-weight:700;">${escapeText(l.modello || "-")}</td>
+                    <td style="font-family:var(--mono);">${l.durata_ms ? `${(Number(l.durata_ms) / 1000).toFixed(2)}s` : "-"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `
+          : `<div style="padding:14px;" class="meta-txt">Nessuna chiamata Controtesi registrata finora.</div>`;
+      }
+    }
+
+    $("ctRefreshBtn")?.addEventListener("click", async () => {
+      try {
+        state.controtesi_status = await adminFetch("/admin/controtesi-status");
+        renderControtesiTab();
+      } catch (e) { alert(e.message); }
+    });
     function buildArcLogoSvg(u) {
       const sz = Number(u.logoSize || 44);
       const glow = Number(u.logoGlow || 0);
@@ -2861,12 +2985,13 @@
         setBanner("", "ok");
       }
 
-      const [ov, sup, supReq, modCfg, appCfg] = await Promise.all([
+      const [ov, sup, supReq, modCfg, appCfg, ctStatus] = await Promise.all([
         adminFetch("/admin/overview"),
         adminFetch("/admin/support"),
         adminFetch("/admin/supporter-requests").catch(() => ({ requests: [] })),
         adminFetch("/admin/models-config").catch(() => ({ config: {}, profili: {} })),
-        adminFetch("/admin/app-config").catch(() => ({ modules: state.app_modules, banner: state.app_banner }))
+        adminFetch("/admin/app-config").catch(() => ({ modules: state.app_modules, banner: state.app_banner })),
+        adminFetch("/admin/controtesi-status").catch(() => null)
       ]);
 
       state.utenti = ov.utenti || [];
@@ -2889,6 +3014,8 @@
       renderTickets();
       renderTesterReports();
       renderModelsConfig();
+      state.controtesi_status = ctStatus;
+      renderControtesiTab();
     }
 
     // Emergenze
