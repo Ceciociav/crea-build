@@ -794,6 +794,10 @@
           <div class="profile-label">Token Oggi</div>
           <div class="profile-value" id="profile-quota-value">-</div>
         </div>
+        <div class="profile-row">
+          <div class="profile-label">Stelle</div>
+          <div class="profile-value" id="profile-stars-value">⭐ 0</div>
+        </div>
         <div class="profile-row is-editable" id="box-edit-region" data-edit-field="regione">
           <div class="profile-label">Città / Regione</div>
           <div class="profile-value" id="profile-region-value">Non indicata</div>
@@ -943,6 +947,12 @@
           : (user.ruolo === "supporter" ? "⭐ Supporter (30 + 10 Pro)" : "👤 Registrato (10/giorno)");
       document.getElementById("profile-quota-value").textContent =
         quota.remaining + " rimasti su " + quota.limit;
+        let starsCount = 0;
+      try {
+        const prog = JSON.parse(localStorage.getItem("ciavia_concorsi_progress_v1") || "{}");
+        starsCount = Math.max(0, Number(prog.stars || 0));
+      } catch {}
+      document.getElementById("profile-stars-value").textContent = "⭐ " + starsCount;
       document.getElementById("profile-region-value").textContent = user.regione || "Non indicata";
       document.getElementById("profile-lastlogin-value").textContent = user.ultimo_accesso
         ? new Date(user.ultimo_accesso).toLocaleString("it-IT", {
