@@ -760,27 +760,27 @@
     <section id="tabModuli" class="tab-panel active">
       <div class="panel-head">
         <div>
-          <h2>🧩 Controllo Visibilità dei 5 Macro-Moduli</h2>
-          <div class="meta-txt">Scegli per ciascun modulo se è <strong>Attivo</strong> (tutti), in <strong>Anteprima</strong> (solo chi ha lo sblocco) o <strong>Nascosto</strong>.</div>
+          <h2>🧩 Controllo Visibilità Macro-Moduli e Pagine Singole</h2>
+          <div class="meta-txt">Le pagine interne ereditano la macroarea finché non le imposti singolarmente (<strong>Attivo</strong>, <strong>Anteprima</strong> o <strong>Nascosto</strong>).</div>
         </div>
         <div id="modulesSaveMsg" class="meta-txt"></div>
       </div>
       <div id="modulesGrid" class="modules-grid"></div>
 
-      <!-- BLOCCO RICHIUDIBILE 1: SOTTO-SEZIONI OGNI GIORNO -->
-      <details class="folder-box" id="folderSubOgniGiorno">
+      <!-- BLOCCO RICHIUDIBILE 1: PAGINE DI OGNI GIORNO -->
+      <details class="folder-box" id="folderSubOgniGiorno" open>
         <summary class="folder-summary">
-          <span>🧭 Sotto-sezioni Ogni Giorno (Eventi, Sport, Dieta, Ricambi)</span>
-          <span class="pill">4 SEZIONI</span>
+          <span>🧭 Pagine in "Ogni Giorno" (Eventi, Sport, Dieta, Ricambi — gestibili singolarmente)</span>
+          <span class="pill">4 PAGINE</span>
         </summary>
         <div id="subOgniGiornoGrid" class="folder-body"></div>
       </details>
 
-      <!-- BLOCCO RICHIUDIBILE 2: PREDISPOSTO PER ALTRE SOTTO-SEZIONI FUTURE -->
-      <details class="folder-box" id="folderSubFuture">
+      <!-- BLOCCO RICHIUDIBILE 2: PAGINE DI TESTI & ALTRE SEZIONI -->
+      <details class="folder-box" id="folderSubFuture" open>
         <summary class="folder-summary">
-          <span>🧩 Altre Sotto-sezioni (Predisposto per espansioni future)</span>
-          <span class="pill warn">PREDISPOSTO</span>
+          <span>✍️ Pagine in "Testi" & Altre Sezioni (gestibili singolarmente)</span>
+          <span class="pill warn">SINGOLE</span>
         </summary>
         <div id="subFutureGrid" class="folder-body"></div>
       </details>
@@ -1234,20 +1234,20 @@
       { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Eventi, Sport, Dieta e Ricambi" }
     ];
 
-    // Sotto-sezioni di "Ogni Giorno" (ereditano lo stato di ogni_giorno se non impostate a parte)
+    // Sotto-sezioni di "Ogni Giorno" (ereditano ogni_giorno finché non impostate singolarmente)
     const SUBMODULES_OGNI_GIORNO = [
-      { id: "eventi", parentId: "ogni_giorno", icon: "🎭", name: "Eventi & Locali", desc: "Sotto-sezione di Ogni Giorno" },
-      { id: "sport", parentId: "ogni_giorno", icon: "⚽", name: "Sport & Guida TV", desc: "Sotto-sezione di Ogni Giorno" },
-      { id: "dieta", parentId: "ogni_giorno", icon: "🥗", name: "Alimentazione & Dieta", desc: "Sotto-sezione di Ogni Giorno" },
-      { id: "ricambi", parentId: "ogni_giorno", icon: "🏍️", name: "Ricambi Auto & Moto", desc: "Sotto-sezione di Ogni Giorno" }
+      { id: "eventi", parentId: "ogni_giorno", icon: "🎭", name: "Eventi & Locali", desc: "Pagina in Ogni Giorno" },
+      { id: "sport", parentId: "ogni_giorno", icon: "⚽", name: "Sport & Guida TV", desc: "Pagina in Ogni Giorno" },
+      { id: "dieta", parentId: "ogni_giorno", icon: "🥗", name: "Alimentazione & Dieta", desc: "Pagina in Ogni Giorno" },
+      { id: "ricambi", parentId: "ogni_giorno", icon: "🏍️", name: "Ricambi Auto & Moto", desc: "Pagina in Ogni Giorno" }
     ];
 
-    // Blocco predisposto per aggiungere altre sotto-sezioni future in un punto unico
+    // Pagine di "Testi" & altre sezioni singole (ereditano il parentId finché non impostate singolarmente)
     const SUBMODULES_FUTURE = [
-      { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Predisposto • Sotto-sezione PC & Giochi" },
-      { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Predisposto • Sotto-sezione PC & Giochi" },
-      { id: "ia", parentId: "testi", icon: "💬", name: "Chat & Domande", desc: "Predisposto • Sotto-sezione Testi" },
-      { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Predisposto • Sotto-sezione Testi" }
+      { id: "ia", parentId: "testi", icon: "💬", name: "Chat & Domande", desc: "Pagina in Testi" },
+      { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Pagina in Testi" },
+      { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Pagina in PC & Giochi" },
+      { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Pagina in PC & Giochi" }
     ];
 
     const ALL_SELECTABLE_MODULES = [...SUITE_MODULES, ...SUBMODULES_OGNI_GIORNO, ...SUBMODULES_FUTURE];
@@ -1688,12 +1688,23 @@
       setTabBadge("tabBadgeTester", openTester);
     }
 
-    // TAB 1: MODULI & VISIBILITÀ + SOTTO-SEZIONI RICHIUDIBILI
+    // TAB 1: MODULI & VISIBILITÀ (EREDITARIETÀ + GESTIONE SINGOLA)
     function resolveModuleState(modItem) {
       const mods = state.app_modules || {};
       if (mods[modItem.id]) return mods[modItem.id];
       if (modItem.parentId && mods[modItem.parentId]) return mods[modItem.parentId];
       return "anteprima";
+    }
+
+    function isModuleOverridden(modItem) {
+      const mods = state.app_modules || {};
+      return Boolean(modItem.parentId && mods[modItem.id]);
+    }
+
+    function getParentName(modItem) {
+      if (!modItem.parentId) return "";
+      const found = SUITE_MODULES.find(x => x.id === modItem.parentId);
+      return found ? found.name : modItem.parentId;
     }
 
     function buildModuleCardsHtml(items) {
@@ -1706,12 +1717,19 @@
       return `<div class="modules-grid">` + items.map(m => {
         const cur = resolveModuleState(m);
         const b = stateBadge[cur] || stateBadge.anteprima;
+        const hasParent = Boolean(m.parentId);
+        const overridden = isModuleOverridden(m);
+        const parentName = getParentName(m);
+        const modeTag = hasParent
+          ? (overridden ? `Singolo (sovrascrive ${parentName})` : `Eredita da ${parentName}`)
+          : escapeText(m.desc);
+
         return `
           <div class="mod-card">
             <div class="mod-card-top">
               <div>
                 <div class="mod-card-title">${m.icon} ${escapeText(m.name)}</div>
-                <div class="mod-card-sub">${escapeText(m.desc)}</div>
+                <div class="mod-card-sub">${escapeText(modeTag)}</div>
               </div>
               <span class="pill ${b.cls}">${b.label}</span>
             </div>
@@ -1719,10 +1737,27 @@
               <button type="button" class="${cur === "attivo" ? "primary active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="attivo" ${!state.canWrite ? "disabled" : ""}>✅ Attivo</button>
               <button type="button" class="${cur === "anteprima" ? "warn-btn active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="anteprima" ${!state.canWrite ? "disabled" : ""}>👁️ Anteprima</button>
               <button type="button" class="${cur === "nascosto" ? "danger active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="nascosto" ${!state.canWrite ? "disabled" : ""}>🙈 Nascosto</button>
+              ${(hasParent && overridden) ? `<button type="button" data-inherit-mod="${m.id}" ${!state.canWrite ? "disabled" : ""}>↩ Eredita</button>` : ""}
             </div>
           </div>
         `;
       }).join("") + `</div>`;
+    }
+
+    async function persistModulesMap(nextMods) {
+      $("modulesSaveMsg").textContent = "Salvataggio...";
+      try {
+        const res = await adminFetch("/admin/app-config", {
+          method: "POST",
+          body: { modules: nextMods }
+        });
+        state.app_modules = res.modules || nextMods;
+        $("modulesSaveMsg").textContent = res.dbWarning ? `⚠️ Salvato in memoria (${res.dbWarning})` : "✅ Salvato su Supabase";
+        renderModulesTab();
+        renderKpisAndBadges();
+      } catch (e) {
+        $("modulesSaveMsg").textContent = `❌ ${e.message}`;
+      }
     }
 
     function bindModuleButtons(containerEl) {
@@ -1731,50 +1766,23 @@
         btn.onclick = async () => {
           const modId = btn.dataset.setMod;
           const nextState = btn.dataset.modState;
-          const nextMods = { ...state.app_modules, [modId]: nextState };
-          $("modulesSaveMsg").textContent = "Salvataggio...";
-          try {
-            const res = await adminFetch("/admin/app-config", {
-              method: "POST",
-              body: { modules: nextMods }
-            });
-            state.app_modules = res.modules || nextMods;
-            $("modulesSaveMsg").textContent = res.dbWarning ? `⚠️ Salvato in memoria (${res.dbWarning})` : "✅ Salvato su Supabase";
-            renderModulesTab();
-            renderKpisAndBadges();
-          } catch (e) {
-            $("modulesSaveMsg").textContent = `❌ ${e.message}`;
-          }
+          const nextMods = { ...(state.app_modules || {}), [modId]: nextState };
+          await persistModulesMap(nextMods);
+        };
+      });
+
+      containerEl.querySelectorAll("[data-inherit-mod]").forEach(btn => {
+        btn.onclick = async () => {
+          const modId = btn.dataset.inheritMod;
+          const nextMods = { ...(state.app_modules || {}) };
+          delete nextMods[modId];
+          await persistModulesMap(nextMods);
         };
       });
     }
 
     function renderModulesTab() {
-      $("modulesGrid").innerHTML = SUITE_MODULES.map(m => {
-        const cur = resolveModuleState(m);
-        const stateBadge = {
-          attivo: { label: "ATTIVO", cls: "ok" },
-          anteprima: { label: "ANTEPRIMA", cls: "warn" },
-          nascosto: { label: "NASCOSTO", cls: "err" }
-        };
-        const b = stateBadge[cur] || stateBadge.anteprima;
-        return `
-          <div class="mod-card">
-            <div class="mod-card-top">
-              <div>
-                <div class="mod-card-title">${m.icon} ${escapeText(m.name)}</div>
-                <div class="mod-card-sub">${escapeText(m.desc)}</div>
-              </div>
-              <span class="pill ${b.cls}">${b.label}</span>
-            </div>
-            <div class="row-actions">
-              <button type="button" class="${cur === "attivo" ? "primary active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="attivo" ${!state.canWrite ? "disabled" : ""}>✅ Attivo</button>
-              <button type="button" class="${cur === "anteprima" ? "warn-btn active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="anteprima" ${!state.canWrite ? "disabled" : ""}>👁️ Anteprima</button>
-              <button type="button" class="${cur === "nascosto" ? "danger active-mode" : ""}" data-set-mod="${m.id}" data-mod-state="nascosto" ${!state.canWrite ? "disabled" : ""}>🙈 Nascosto</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      $("modulesGrid").innerHTML = buildModuleCardsHtml(SUITE_MODULES);
 
       if ($("subOgniGiornoGrid")) {
         $("subOgniGiornoGrid").innerHTML = buildModuleCardsHtml(SUBMODULES_OGNI_GIORNO);
@@ -1783,7 +1791,7 @@
       if ($("subFutureGrid")) {
         $("subFutureGrid").innerHTML =
           buildModuleCardsHtml(SUBMODULES_FUTURE) +
-          `<div class="meta-txt">Struttura pronta: per aggiungere altre sotto-sezioni in futuro basta aggiungerle in <code>SUBMODULES_FUTURE</code>.</div>`;
+          `<div class="meta-txt">Ogni voce può essere impostata singolarmente oppure riallineata alla macroarea con "↩ Eredita".</div>`;
       }
 
       bindModuleButtons($("modulesGrid"));
