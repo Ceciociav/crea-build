@@ -710,8 +710,8 @@
         icon: "🎮",
         tone: "tone-pc",
         items: [
-          { icon: "🛠️", title: "Crea Build PC", href: "build.html" },
-          { icon: "🎮", title: "Cerca Giochi", href: "giochi.html" }
+          { accessId: "build", icon: "🛠️", title: "Crea Build PC", href: "build.html" },
+          { accessId: "giochi", icon: "🎮", title: "Cerca Giochi", href: "giochi.html" }
         ]
       },
       {
@@ -721,8 +721,8 @@
         icon: "✍️",
         tone: "tone-testi",
         items: [
-          { icon: "💬", title: "Chat & Domande", href: "ia.html" },
-          { icon: "✍️", title: "Scrittura Testi", href: "scrittura.html" }
+          { accessId: "ia", icon: "💬", title: "Chat & Domande", href: "ia.html" },
+          { accessId: "scrittura", icon: "✍️", title: "Scrittura Testi", href: "scrittura.html" }
         ]
       },
       {
@@ -732,10 +732,10 @@
         icon: "🧭",
         tone: "tone-giorno",
         items: [
-          { icon: "🎭", title: "Eventi & Locali", href: "eventi.html" },
-          { icon: "⚽", title: "Sport & Guida TV", href: "sport.html" },
-          { icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
-          { icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
+          { accessId: "eventi", icon: "🎭", title: "Eventi & Locali", href: "eventi.html" },
+          { accessId: "sport", icon: "⚽", title: "Sport & Guida TV", href: "sport.html" },
+          { accessId: "dieta", icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
+          { accessId: "ricambi", icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
         ]
       }
     ];
@@ -763,6 +763,19 @@
         unlocked: accessId === "viaggi",
         isPreview: false
       };
+    }
+
+    function getVisibleSubitems(mod) {
+      if (!Array.isArray(mod.items) || !mod.items.length) return [];
+      return mod.items.filter(sub => getAccess(sub.accessId).visible);
+    }
+
+    function isMacroVisible(mod) {
+      if (!getAccess(mod.accessId).visible) return false;
+      if (Array.isArray(mod.items) && mod.items.length) {
+        return getVisibleSubitems(mod).length > 0;
+      }
+      return true;
     }
 
     function loadHomeLayout() {
@@ -830,15 +843,27 @@
     function openMacroPicker(mod) {
       document.getElementById("macro-picker-title").textContent = `${mod.icon} ${mod.title}`;
       const listEl = document.getElementById("macro-picker-list");
-      listEl.innerHTML = (mod.items || []).map(it => `
-        <a class="picker-item" href="${it.href}">
-          <div class="picker-item-left">
-            <span class="picker-icon" aria-hidden="true">${it.icon}</span>
-            <div class="picker-title">${it.title}</div>
-          </div>
-          <span style="font-size:18px; color:var(--muted);">›</span>
-        </a>
-      `).join("");
+      const visibleSubs = getVisibleSubitems(mod);
+      listEl.innerHTML = visibleSubs.map(it => {
+        const subAcc = getAccess(it.accessId);
+        const tag = !subAcc.unlocked
+          ? `<span style="font-size:11.5px;font-weight:800;color:var(--amber-text);">⏳</span>`
+          : (subAcc.isPreview
+            ? `<span style="font-size:11.5px;font-weight:800;color:var(--amber-text);">🧪</span>`
+            : `<span style="font-size:18px; color:var(--muted);">›</span>`);
+        return `
+          <a class="picker-item" href="${it.href}" data-sub-locked="${subAcc.unlocked ? "0" : "1"}">
+            <div class="picker-item-left">
+              <span class="picker-icon" aria-hidden="true">${it.icon}</span>
+              <div class="picker-title">${it.title}</div>
+            </div>
+            ${tag}
+          </a>
+        `;
+      }).join("");
+      listEl.querySelectorAll('[data-sub-locked="1"]').forEach(a => {
+        a.addEventListener("click", (e) => e.preventDefault());
+      });
       pickerModal.classList.add("open");
     }
 
@@ -866,7 +891,7 @@
       const visibleCards = layout.order
         .filter(id => layout.selected.includes(id))
         .map(id => MACRO_MAP.get(id))
-        .filter(item => item && getAccess(item.accessId).visible);
+        .filter(item => item && isMacroVisible(item));
 
       launcherGrid.innerHTML = "";
 
@@ -881,8 +906,11 @@
 
       visibleCards.forEach(item => {
         const acc = getAccess(item.accessId);
-        const card = document.createElement(item.href && acc.unlocked ? "a" : "button");
-        card.className = "app-tile" + (acc.unlocked ? "" : " is-locked");
+        const hasSubs = Array.isArray(item.items) && item.items.length > 0;
+        const canOpen = acc.unlocked || (hasSubs && getVisibleSubitems(item).some(s => getAccess(s.accessId).unlocked));
+
+        const card = document.createElement(item.href && canOpen ? "a" : "button");
+        card.className = "app-tile" + (canOpen ? "" : " is-locked");
         if (card.tagName === "A") {
           card.href = item.href;
         } else {
@@ -892,7 +920,7 @@
         }
 
         let badgeHtml = "";
-        if (!acc.unlocked) {
+        if (!canOpen) {
           badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>⏳</span><span class="badge-expand-text">In arrivo</span></span>`;
         } else if (acc.isPreview) {
           badgeHtml = `<span class="tile-meta alert-warn" role="button" tabindex="0"><span>🧪</span><span class="badge-expand-text">Anteprima</span></span>`;
@@ -923,12 +951,12 @@
         }
 
         card.addEventListener("click", (e) => {
-          if (!acc.unlocked) {
+          if (!canOpen) {
             e.preventDefault();
             if (badgeEl) revealBadgeTemporarily(badgeEl);
             return;
           }
-          if (item.items && item.items.length) {
+          if (hasSubs) {
             e.preventDefault();
             openMacroPicker(item);
           }
@@ -954,7 +982,7 @@
       const layout = loadHomeLayout();
       const orderedItems = layout.order
         .map(id => MACRO_MAP.get(id))
-        .filter(item => item && getAccess(item.accessId).visible);
+        .filter(item => item && isMacroVisible(item));
 
       macroListEl.innerHTML = "";
       orderedItems.forEach((item, idx) => {
@@ -1031,12 +1059,12 @@
     customizeModal?.addEventListener("click", (e) => { if (e.target === customizeModal) customizeModal.classList.remove("open"); });
 
     document.getElementById("btn-preset-essential")?.addEventListener("click", () => {
-      const valid = MACRO_ITEMS.filter(m => m.id === "viaggi" && getAccess(m.accessId).visible).map(m => m.id);
+      const valid = MACRO_ITEMS.filter(m => m.id === "viaggi" && isMacroVisible(m)).map(m => m.id);
       applyHomeLayout(valid);
     });
 
     document.getElementById("btn-preset-all")?.addEventListener("click", () => {
-      const valid = MACRO_ITEMS.filter(m => getAccess(m.accessId).visible).map(m => m.id);
+      const valid = MACRO_ITEMS.filter(m => isMacroVisible(m)).map(m => m.id);
       applyHomeLayout(valid);
     });
 

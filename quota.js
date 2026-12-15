@@ -144,17 +144,28 @@
     }
   };
 
+  const MODULE_PARENT = {
+    eventi: "ogni_giorno",
+    sport: "ogni_giorno",
+    dieta: "ogni_giorno",
+    ricambi: "ogni_giorno",
+    ia: "testi",
+    scrittura: "testi",
+    build: "pc_giochi",
+    giochi: "pc_giochi"
+  };
+
   const PAGE_TO_MODULE = {
     "viaggi.html": "viaggi",
     "concorsi.html": "concorsi",
-    "build.html": "pc_giochi",
-    "giochi.html": "pc_giochi",
-    "ia.html": "testi",
-    "scrittura.html": "testi",
-    "eventi.html": "ogni_giorno",
-    "sport.html": "ogni_giorno",
-    "dieta.html": "ogni_giorno",
-    "ricambi.html": "ogni_giorno"
+    "build.html": "build",
+    "giochi.html": "giochi",
+    "ia.html": "ia",
+    "scrittura.html": "scrittura",
+    "eventi.html": "eventi",
+    "sport.html": "sport",
+    "dieta.html": "dieta",
+    "ricambi.html": "ricambi"
   };
 
   const page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -349,7 +360,17 @@
   }
 
   function getModuleAccess(moduleId) {
-    const state = (currentAppConfig.modules && currentAppConfig.modules[moduleId]) || "anteprima";
+    const key = String(moduleId || "").toLowerCase();
+    const parentId = MODULE_PARENT[key] || null;
+    const mods = currentAppConfig.modules || {};
+    const parentState = parentId ? (mods[parentId] || "anteprima") : null;
+    const rawSelfState = mods[key];
+
+    let effectiveState = rawSelfState || parentState || "anteprima";
+    if (parentState === "nascosto" && !rawSelfState) {
+      effectiveState = "nascosto";
+    }
+
     const user = getUser();
     let userPreviews = [];
     if (getToken()) {
@@ -362,15 +383,22 @@
         } catch {}
       }
     }
-    const hasUserPreview = userPreviews.includes(String(moduleId || "").toLowerCase());
-    const unlocked = state === "attivo" || (state === "anteprima" && hasUserPreview);
+
+    const hasPreviewForSelf = userPreviews.includes(key);
+    const hasPreviewForParent = parentId ? userPreviews.includes(parentId) : false;
+    const hasUserPreview = rawSelfState ? hasPreviewForSelf : (hasPreviewForSelf || hasPreviewForParent);
+
+    const visible = effectiveState !== "nascosto";
+    const unlocked = visible && (effectiveState === "attivo" || (effectiveState === "anteprima" && hasUserPreview));
+
     return {
-      state,
-      visible: state !== "nascosto",
+      state: effectiveState,
+      visible,
       unlocked,
-      isPreview: state === "anteprima" && hasUserPreview
+      isPreview: visible && effectiveState === "anteprima" && hasUserPreview
     };
   }
+
 
   function checkCurrentPageModuleGuard() {
     if (!serverConfigSynced || !serverQuotaSynced) return;
@@ -3523,7 +3551,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       }
       const u = JSON.parse(localStorage.getItem("creabuild_user_v1") || "null");
       syncPreviewModulesFromUser(u);
-      if (u && u.admin_message && String(msg.text || "").trim()) {
+      if (u && u.admin_message && String(u.admin_message.text || "").trim()) {
         showAdminMessageModal(u);
       }
     } catch {}
