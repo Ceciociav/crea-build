@@ -3,39 +3,33 @@
 
   const PREFS_KEY = "ciavia_tutorial_prefs_v1";
 
-  /* =========================================================
-     REGISTRO TUTORIAL PER PAGINA
-     Per aggiungere un nuovo tutorial in futuro, aggiungi una
-     chiave col nome file (es. "concorsi.html") seguendo lo
-     stesso schema di "index.html".
-     ========================================================= */
   const TUTORIALS = {
     "index.html": {
-      title: "Guida rapida a CiavIA",
+      title: "Guida rapida a Ciav",
       scenes: [
         {
           icon: "🏠",
           badge: "1 di 4 • La tua Suite",
-          heading: "Tutti gli strumenti CiavIA in un unico posto",
-          text: "Ogni scheda apre un modulo dedicato (IA, Eventi, Ricambi, Scrittura, Build PC, Giochi, Viaggi, Dieta, Sport, Concorsi) con schermate pulite e finestre dedicate per ogni funzione.",
+          heading: "Tutti gli strumenti Ciav in un unico posto",
+          text: "Esplora Viaggi & Città, Concorsi & Quiz, Controtesi, Scrittura, PC & Giochi e Ogni Giorno (Garage, Alimentazione, Sport) con schermate pulite e archivi dedicati.",
           visual: `
             <div class="ct-mini-grid">
-              <div class="ct-mini-tile ct-anim-pop">🤖<span>IA</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🏍️<span>Ricambi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">✈️<span>Viaggi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">🏛️<span>Concorsi</span></div>
+              <div class="ct-mini-tile ct-anim-pop">✈️<span>Viaggi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🏛️<span>Concorsi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">⚖️<span>Debate</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">🧭<span>Ogni Giorno</span></div>
             </div>
           `
         },
         {
           icon: "⚡",
           badge: "2 di 4 • Token & Cloud",
-          heading: "Ricerche IA e salvataggi a 0 token",
-          text: "Hai 3 token/giorno da Ospite, 10 gratis registrandoti (con salvataggi sincronizzati in Cloud tra telefono e PC) e 30 da Supporter. Tutto ciò che salvi si riapre sempre a 0 token.",
+          heading: "Ricerche e salvataggi a 0 token",
+          text: "Hai 3 token/giorno da Ospite, 10 gratis registrandoti (con sincronizzazione in Cloud tra telefono e PC) e 30 da Supporter. Consultare i tuoi salvataggi è sempre a 0 token.",
           visual: `
             <div class="ct-mini-bar" style="flex-wrap:wrap; justify-content:center;">
               <span class="ct-pill-demo">👤 Ospite: 3</span>
-              <span class="ct-pill-demo ct-pulse">✅ Gratis: 10 + ☁️</span>
+              <span class="ct-pill-demo ct-pulse">✅ Gratis: 10 + Cloud</span>
               <span class="ct-pill-demo">⭐ Supporter: 30</span>
             </div>
           `
@@ -44,47 +38,29 @@
           icon: "☰",
           badge: "3 di 4 • Barra Unificata",
           heading: "Menu a sinistra, Home al centro, Profilo a destra",
-          text: "A sinistra trovi ☰ Menu (con Token, Personalizza Home e Tema chiaro/scuro). Al centro 🏠 Home e lo stato ☁️ Cloud. A destra 👤 Profilo per accedere o gestire l'account.",
+          text: "A sinistra trovi ☰ Menu per tema, Impostazioni e Guida. Al centro 🏠 Home e a destra 👤 Profilo. In basso a destra trovi il widget rapido per token e supporto.",
           visual: `
             <div class="ct-mini-nav">
               <span class="ct-btn-demo ct-pulse" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">☰ Menu</span>
-              <div style="display:flex; flex-direction:column; align-items:center; gap:3px;">
-                <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">🏠 Home</span>
-                <span style="font-size:11px; opacity:0.85;">☁️</span>
-              </div>
+              <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">🏠 Home</span>
               <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">👤 Profilo</span>
             </div>
           `
         },
         {
           icon: "🛟",
-          badge: "4 di 4 • Sempre aggiornata",
-          heading: "Nuovi moduli e Assistenza dedicata",
-          text: "Quando esce una nuova scheda ti avvisiamo senza stravolgere la tua Home personalizzata. Per dubbi, FAQ o segnalazioni apri la scheda Assistenza & Guida.",
+          badge: "4 di 4 • Sempre a portata",
+          heading: "Personalizza la Home e gestisci l'app",
+          text: "Puoi scegliere quali schede mostrare in Home e gestire tema, tutorial, cache e archivi salvati in Impostazioni, oppure scrivere in Guida & Assistenza per qualsiasi dubbio.",
           visual: `
             <div class="ct-mini-toast ct-anim-slide">
-              <span>🎉 Nuovi moduli in arrivo</span>
-              <span class="ct-mini-cta">+ Aggiungi</span>
+              <span>⚙️ Impostazioni & Guida pronte</span>
+              <span class="ct-mini-cta">0 token</span>
             </div>
           `
         }
       ]
     }
-
-    /* --- MODELLO PER FUTURE PAGINE ---
-    "concorsi.html": {
-      title: "Guida rapida — Concorsi",
-      scenes: [
-        {
-          icon: "🏛️",
-          badge: "1 di 2 • Cerca & Agenda",
-          heading: "Titolo slide",
-          text: "Descrizione breve...",
-          visual: `<div class="ct-mini-bar"><span class="ct-pill-demo">🔍 Cerca</span></div>`
-        }
-      ]
-    }
-    */
   };
 
   function getCurrentPage() {
@@ -284,7 +260,7 @@
       .ct-mini-nav {
         width: 100%;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: 6px;
       }

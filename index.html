@@ -690,7 +690,7 @@
       {
         id: "viaggi",
         accessId: "viaggi",
-        title: "Viaggi & Trasporti",
+        title: "Viaggi & Città",
         icon: "✈️",
         tone: "tone-viaggi",
         href: "viaggi.html"
@@ -732,7 +732,6 @@
         icon: "🧭",
         tone: "tone-giorno",
         items: [
-          { accessId: "eventi", icon: "🎭", title: "Eventi & Locali", href: "eventi.html" },
           { accessId: "sport", icon: "⚽", title: "Sport & Guida TV", href: "sport.html" },
           { accessId: "dieta", icon: "🥗", title: "Alimentazione & Dieta", href: "dieta.html" },
           { accessId: "ricambi", icon: "🏍️", title: "Ricambi Auto & Moto", href: "ricambi.html" }
@@ -829,10 +828,9 @@
         }
       }
       if (itemId === "ogni_giorno") {
-        const e = safeJsonParse("ciavia_saved_events_v1");
         const g = safeJsonParse("ciavia_garage_v1");
         const s = safeJsonParse("ciavia_sport_archive_v1");
-        const tot = (Array.isArray(e) ? e.length : 0) + (Array.isArray(g) ? g.length : 0) + (Array.isArray(s) ? s.length : 0);
+        const tot = (Array.isArray(g) ? g.length : 0) + (Array.isArray(s) ? s.length : 0);
         if (tot > 0) {
           return { short: String(tot), full: tot === 1 ? "salvato" : "salvati", cls: "" };
         }

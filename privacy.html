@@ -2,71 +2,75 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Privacy, Cookie & Termini d'Uso — Ciav</title>
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="Assets/app_icon.png" />
+  <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Ciav" />
   <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --border: #e5e9f2;
-      --text: #182032;
-      --muted: #5f6c84;
+      --bg: #f1f5f9;
+      --bg-end: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.95);
       --surface-subtle: #f8fafc;
       --surface-hover: #f1f5f9;
-      --primary: #3b5bfd;
-      --primary-soft: #eef2ff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
       --green-bg: #dcfce7;
       --green-text: #15803d;
       --amber-bg: #fef3c7;
       --amber-text: #b45309;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
     }
 
     body.dark-theme {
       --bg: #0f172a;
-      --card: #1e293b;
+      --bg-end: #090e1a;
+      --card: rgba(30, 41, 59, 0.92);
+      --surface-subtle: rgba(15, 23, 42, 0.72);
+      --surface-hover: #273549;
       --border: #334155;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --surface-subtle: #0f172a;
-      --surface-hover: #273549;
-      --primary: #4f6bff;
-      --primary-soft: rgba(79, 107, 255, 0.16);
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
       --green-bg: rgba(21, 128, 61, 0.22);
       --green-text: #4ade80;
       --amber-bg: rgba(180, 83, 9, 0.22);
       --amber-text: #fbbf24;
-      --shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 24px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg), var(--bg-end));
+      color: var(--text);
+      padding: 20px 14px 40px;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 840px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 30px;
+      border-radius: var(--radius);
+      padding: 24px 26px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .top-header {
@@ -81,7 +85,7 @@
       display: inline-block;
       background: var(--green-bg);
       color: var(--green-text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -102,7 +106,7 @@
 
     h1 {
       margin: 8px 0 4px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -110,15 +114,15 @@
 
     h2 {
       margin: 0 0 8px 0;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
     }
 
     p, li {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.58;
     }
 
     p { margin: 0 0 8px 0; }
@@ -141,11 +145,20 @@
     }
     a:hover { text-decoration: underline; }
 
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
     .box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 15px 17px;
     }
 
     .box.warn {
@@ -161,14 +174,14 @@
     .section-divider {
       border: none;
       border-top: 1px solid var(--border);
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .doc-meta-note {
       font-size: 12px;
       color: var(--muted);
       text-align: center;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .footer-actions {
@@ -177,7 +190,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
     .btn-back {
@@ -202,14 +215,14 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 12px 10px 28px; }
-      .container { padding: 20px 18px; border-radius: 14px; }
-      h1 { font-size: 20px; }
+      body { padding: 12px 10px 32px; }
+      .container { padding: 18px 16px; border-radius: 18px; }
+      h1 { font-size: 19.5px; }
       h2 { font-size: 15.5px; }
     }
   </style>
 </head>
-<body class="dark-theme">
+<body>
   <main class="container">
     <div class="top-header">
       <div>
@@ -246,16 +259,16 @@
           <strong>Account Registrato (facoltativo):</strong> email, nickname/username, regione (facoltativa), password (conservata esclusivamente in forma cifrata tramite autenticazione sicura), stato del piano (Registrato / Supporter / Beta Tester), data di ultimo accesso e contatori dei token giornalieri. Base giuridica: esecuzione del servizio richiesto dall'utente (Art. 6.1.b GDPR).
         </li>
         <li>
-          <strong>Archivi personali sincronizzati nel Cloud (solo utenti registrati):</strong> i contenuti che scegli volontariamente di salvare — <em>Diario Viaggi (ordinato per Città e categorie Trasporti / Cosa fare), Garage & Libretto veicoli, Le Mie Build PC, Eventi & Locali, Testi salvati in Scrittura, Preferiti e Taccuino Sport, Agenda Alimentazione & Dieta</em> — vengono salvati nel tuo spazio Cloud per renderli disponibili su tutti i tuoi dispositivi.
+          <strong>Archivi personali sincronizzati nel Cloud (solo utenti registrati):</strong> i contenuti che scegli volontariamente di salvare — <em>Diario Viaggi & Città (biglietti, alloggi, eventi/locali e note salvate per città), Garage & Ricambi, Build PC salvate, Testi salvati in Scrittura, Taccuino Sport, Agenda Alimentazione & Menù</em> — vengono salvati nel tuo spazio Cloud per renderli disponibili su tutti i tuoi dispositivi.
         </li>
         <li>
-          <strong>Concorsi Pubblici e Simulatore Quiz in Cloud (solo utenti registrati):</strong> i bandi e i quiz salvati in Agenda, l'avanzamento lungo i 5 livelli, le Stelle Account sbloccate, lo storico dei tentativi e il ripasso degli errori vengono salvati in locale e sincronizzati nel tuo spazio Cloud per offrirti continuità tra i dispositivi.
+          <strong>Concorsi Pubblici e Simulatore Quiz in Cloud (solo utenti registrati):</strong> i bandi e i quiz salvati in Agenda, l'avanzamento lungo i livelli, le Stelle Account sbloccate, lo storico dei tentativi e il ripasso degli errori vengono salvati in locale e sincronizzati nel tuo spazio Cloud per offrirti continuità tra i dispositivi.
         </li>
         <li>
           <strong>Richiesta attivazione piano Supporter (facoltativa):</strong> se dopo una donazione libera su PayPal.Me invii la conferma dall'app, raccogliamo l'importo indicato e l'eventuale riferimento PayPal (facoltativo) al solo scopo di verificare manualmente il movimento e attivare il piano Supporter sul tuo account.
         </li>
         <li>
-          <strong>Dati facoltativi del modulo Alimentazione & Dieta:</strong> se scegli di compilare il profilo (sesso, età, altezza, peso, livello di attività, preferenze/intolleranze) o di caricare una foto del frigorifero nello <em>Svuota-Frigo</em>, tali dati vengono usati unicamente per generare i suggerimenti richiesti. <strong>Le foto caricate vengono elaborate al volo e non vengono archiviate sui nostri server.</strong> Inserendo tali dati acconsenti al loro trattamento per la sola finalità richiesta (Art. 6.1.a / Art. 9.2.a GDPR).
+          <strong>Dati facoltativi del modulo Alimentazione:</strong> se scegli di compilare il profilo (sesso, età, altezza, peso, livello di attività, obiettivi, numero pasti e preferenze/intolleranze) o di caricare una foto del frigorifero nello <em>Svuota-Frigo</em>, tali dati vengono usati unicamente per generare i suggerimenti richiesti. <strong>Le foto caricate vengono elaborate al volo e non vengono archiviate sui nostri server.</strong> Inserendo tali dati acconsenti al loro trattamento per la sola finalità richiesta (Art. 6.1.a / Art. 9.2.a GDPR).
         </li>
         <li>
           <strong>Segnalazioni Assistenza e Area Beta Tester:</strong> email, nickname, oggetto, testo del messaggio e valutazioni inviati volontariamente per ricevere supporto o contribuire al miglioramento della suite.
@@ -284,7 +297,7 @@
         <li><strong>Open-Meteo Geocoding API:</strong> autocompletamento dei nomi di città e comuni nei campi di ricerca (riceve unicamente i caratteri digitati nel campo città e nessun dato personale dell'utente).</li>
         <li><strong>API dati sportivi (es. football-data.org):</strong> recupero di calendari e classifiche pubbliche senza invio di alcun dato personale dell'utente.</li>
         <li><strong>PayPal (facoltativo):</strong> solo se decidi spontaneamente di cliccare sul link esterno di supporto. Ciav non raccoglie, non vede e non memorizza mai carte di credito o dati bancari.</li>
-        <li><strong>Link esterni:</strong> alcuni moduli offrono collegamenti rapidi a siti esterni (es. inPA, Google Maps, Booking, Trenitalia, Italo, Amazon, Auto-Doc, WhatsApp, social). Cliccandoli accedi a servizi di terze parti regolati dalle rispettive informative privacy.</li>
+        <li><strong>Link esterni:</strong> alcuni moduli offrono collegamenti rapidi a siti esterni (es. inPA, Google Maps, Booking, Trenitalia, Italo, Amazon, Auto-Doc, Steam/store videogiochi, WhatsApp). Cliccandoli accedi a servizi di terze parti regolati dalle rispettive informative privacy.</li>
       </ul>
       <p style="margin-top:8px;">
         Alcuni fornitori tecnologici possono trattare dati su server situati anche al di fuori dello Spazio Economico Europeo nel rispetto delle garanzie previste dal GDPR (es. Clausole Contrattuali Standard o EU-US Data Privacy Framework).
@@ -302,7 +315,7 @@
           Utilizziamo esclusivamente l'<strong>archiviazione tecnica locale del browser</strong> (<code>localStorage</code> e <code>sessionStorage</code>) per funzioni strettamente necessarie: mantenere la sessione di accesso, ricordare il tema chiaro/scuro, gestire la personalizzazione della Home, memorizzare le bozze locali e la copia cache degli archivi Cloud (che viene rimossa automaticamente dal browser al momento del logout).
         </li>
         <li>
-          Puoi pulire la cache locale o svuotare i singoli archivi in qualsiasi momento dalla pagina <a href="impostazioni.html">Impostazioni → Dati & Archivi Cloud</a> oppure dalle impostazioni del tuo browser.
+          Puoi pulire la cache locale o svuotare i singoli archivi in qualsiasi momento dalla pagina <a href="impostazioni.html">Impostazioni</a> oppure dalle impostazioni del tuo browser.
         </li>
       </ul>
     </div>
@@ -336,11 +349,11 @@
     <div class="box warn">
       <h2>7. Trasparenza sull'Intelligenza Artificiale e Avvertenze</h2>
       <ul>
-        <li><strong>Interazione con IA:</strong> i moduli contrassegnati con consumo token utilizzano sistemi di Intelligenza Artificiale generativa. I testi, i piani, gli orari, i prezzi, le compatibilità hardware/ricambi e i suggerimenti generati hanno finalità puramente informativa e possono contenere errori, omissioni o dati non aggiornati.</li>
-        <li><strong>Verifica sempre le fonti ufficiali:</strong> prima di effettuare acquisti (ricambi, componenti PC, biglietti), spostamenti o seguire programmi TV/eventi, verifica sempre codici, misure, compatibilità e dettagli sui siti o cataloghi ufficiali.</li>
+        <li><strong>Interazione con IA:</strong> i moduli contrassegnati con consumo token utilizzano sistemi di Intelligenza Artificiale generativa. I testi, i piani, gli itinerari, le stime di prezzo, le compatibilità hardware/ricambi e i suggerimenti generati hanno finalità puramente informativa e possono contenere errori, omissioni o dati non aggiornati.</li>
+        <li><strong>Verifica sempre le fonti ufficiali:</strong> prima di effettuare acquisti (ricambi, componenti PC, videogiochi, biglietti o alloggi) o spostamenti, verifica sempre codici, misure, compatibilità, disponibilità e tariffe sui siti o cataloghi ufficiali.</li>
         <li><strong>Concorsi Pubblici e Simulatore Quiz:</strong> le informazioni su bandi, scadenze, sedi o graduatorie sono puramente orientative e vanno sempre verificate sui canali ufficiali (come il portale inPA o l'ente competente); i quiz generati dall'IA hanno finalità di studio e allenamento e non sostituiscono banche dati o prove ufficiali.</li>
-        <li><strong>Token bonus e Stelle Account:</strong> i token bonus assegnati al completamento di ciascuno dei 5 livelli del Simulatore Quiz (+1 token per livello completato — rispettivamente dopo 2, 3, 3, 5 e 10 quiz — entro un tetto massimo di 2 token bonus al giorno) e le Stelle Account sbloccate al completamento del 5° livello o ogni 3 vittorie in Controtesi sono crediti e riconoscimenti interni gratuiti dell'applicazione, privi di valore economico esterno e non convertibili in denaro, soggetti a limiti tecnici e controlli anti-abuso.</li>
-        <li><strong>Nessun valore medico o nutrizionale clinico:</strong> il modulo <em>Alimentazione & Dieta</em> ha esclusivo scopo organizzativo ed educativo e <strong>non sostituisce in alcun modo</strong> il parere, la diagnosi o la prescrizione di un medico o di un nutrizionista abilitato.</li>
+        <li><strong>Token bonus, Stelle Account e Sport:</strong> eventuali token bonus assegnati nei percorsi di quiz o Stelle Account sbloccate (ad esempio al completamento dei livelli quiz o ogni 3 vittorie in Controtesi) sono crediti e riconoscimenti interni gratuiti dell'applicazione, privi di valore economico esterno e non convertibili in denaro. Le analisi, classifiche e proposte di pronostico in <em>Sport & Taccuino</em> hanno scopo puramente informativo e ricreativo e non costituiscono consulenza o invito al gioco/scommessa.</li>
+        <li><strong>Nessun valore medico o nutrizionale clinico:</strong> il modulo <em>Alimentazione</em> ha esclusivo scopo organizzativo ed educativo e <strong>non sostituisce in alcun modo</strong> il parere, la diagnosi o la prescrizione di un medico o di un nutrizionista abilitato.</li>
       </ul>
     </div>
 
@@ -357,7 +370,7 @@
     </div>
 
     <div class="doc-meta-note">
-      Documento redatto e aggiornato il <strong>15 Dicembre 2026</strong> — Versione 2.1
+      Documento redatto e aggiornato il <strong>15 Dicembre 2026</strong> — Versione 2.2
     </div>
 
     <div class="footer-actions">
@@ -369,8 +382,8 @@
   </main>
 
   <script>
-    if (localStorage.getItem("creabuild_theme_mode") === "light") {
-      document.body.classList.remove("dark-theme");
+    if (localStorage.getItem("creabuild_theme_mode") !== "light") {
+      document.body.classList.add("dark-theme");
     }
   </script>
 </body>
