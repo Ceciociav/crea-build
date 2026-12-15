@@ -932,15 +932,15 @@
       function buildDocHtml(doc) {
         const yt = buildYtLinks(doc.team, doc.league);
         const nm = doc.prossima_partita || {};
-        const last = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati : [];
-        const cls = Array.isArray(doc.classifica_campionato) ? doc.classifica_campionato : [];
-        const cop = Array.isArray(doc.classifica_coppe) ? doc.classifica_coppe : [];
-        const news = Array.isArray(doc.ultime_novita) ? doc.ultime_novita : [];
-        const ext = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste : [];
+        const last = Array.isArray(doc.ultimi_risultati) ? doc.ultimi_risultati.filter(r => r && (r.match || r.gara || r.risultato)) : [];
+        const cls = Array.isArray(doc.classifica_campionato) ? doc.classifica_campionato.filter(r => r && (r.squadra || r.team)) : [];
+        const cop = Array.isArray(doc.classifica_coppe) ? doc.classifica_coppe.filter(r => r && (r.squadra || r.team)) : [];
+        const news = Array.isArray(doc.ultime_novita) ? doc.ultime_novita.map(n => typeof n === "string" ? n.trim() : String(n?.titolo || n?.testo || "").trim()).filter(Boolean) : [];
+        const ext = Array.isArray(doc.chicche_e_interviste) ? doc.chicche_e_interviste.map(x => typeof x === "string" ? x.trim() : String(x?.testo || x?.titolo || "").trim()).filter(Boolean) : [];
         const fm = doc.stato_forma || {};
 
         const nextLines = [
-          `<strong>Match:</strong> ${escapeHtml(nm.evento || nm.avversario || "Prossimo impegno")}`,
+          `<strong>Match:</strong> ${escapeHtml(nm.evento || nm.avversario || "Da verificare")}`,
           nm.data_ora ? `<strong>Quando:</strong> ${escapeHtml(nm.data_ora)}` : "",
           nm.competizione ? `<strong>Competizione:</strong> ${escapeHtml(nm.competizione)}` : "",
           (nm.tv || doc.diretta_tv) ? `<strong>TV / Streaming:</strong> ${escapeHtml(nm.tv || doc.diretta_tv)}` : ""
@@ -962,10 +962,10 @@
             <div class="doc-text">${nextLines}</div>
           </div>
 
-          <div class="item-card">
+          ${fm.analisi ? `<div class="item-card">
             <strong style="font-size:13.5px;">📈 Stato di Forma</strong>
-            <p class="doc-text">${escapeHtml(fm.analisi || "Analisi incrociata di risultati e classifica.")}</p>
-          </div>
+            <p class="doc-text">${escapeHtml(fm.analisi)}</p>
+          </div>` : ""}
 
           ${last.length ? `<div class="item-card">
             <strong style="font-size:13.5px;">⏮️ Ultimi Risultati</strong>
@@ -981,12 +981,12 @@
 
           ${news.length ? `<div class="item-card">
             <strong style="font-size:13.5px;">📰 Ultime Novità</strong>
-            ${news.map(n => `<div class="item-meta">• ${escapeHtml(typeof n === "string" ? n : (n.titolo || n.testo || ""))}</div>`).join("")}
+            ${news.map(n => `<div class="item-meta">• ${escapeHtml(n)}</div>`).join("")}
           </div>` : ""}
 
           ${ext.length ? `<div class="item-card">
             <strong style="font-size:13.5px;">🎙️ Chicche & Interviste</strong>
-            ${ext.map(x => `<div class="item-meta">• ${escapeHtml(typeof x === "string" ? x : (x.testo || x.titolo || ""))}</div>`).join("")}
+            ${ext.map(x => `<div class="item-meta">• ${escapeHtml(x)}</div>`).join("")}
           </div>` : ""}
 
           <div class="item-card">
