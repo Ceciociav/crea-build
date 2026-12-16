@@ -282,6 +282,13 @@
         <div class="storage-item">
           <div class="storage-info">
             <span class="storage-name">Avviso icona in Home</span>
+            <div class="storage-item">
+          <div class="storage-info">
+            <span class="storage-name">Layout Home</span>
+            <span class="storage-meta">Ordine card e vista scelta</span>
+          </div>
+          <button type="button" class="btn-mini" id="btn-reset-home-layout">🔄 Ripristina</button>
+        </div>
             <span class="storage-meta" id="stat-install-notice">Attivo</span>
           </div>
           <button type="button" class="btn-mini" id="btn-reset-install-notice">🔄 Riattiva</button>
@@ -481,6 +488,12 @@
         try { localStorage.removeItem(KEYS.installNotice); } catch {}
         syncTutUI();
         showNotice("🔄 Avviso icona Home riattivato.", "ok");
+      };
+
+      $("btn-reset-home-layout").onclick = () => {
+        if (!window.confirm("Ripristinare la disposizione predefinita della Home?")) return;
+        try { localStorage.removeItem("ciavia_home_layout_v3"); } catch {}
+        showNotice("🔄 Layout Home ripristinato.", "ok");
       };
 
       $("btn-reset-tutorials").onclick = () => {

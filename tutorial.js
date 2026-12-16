@@ -35,13 +35,13 @@
           `
         },
         {
-          icon: "☰",
-          badge: "3 di 4 • Barra Unificata",
-          heading: "Menu a sinistra, Home al centro, Profilo a destra",
-          text: "A sinistra trovi ☰ Menu per tema, Impostazioni e Guida. Al centro 🏠 Home e a destra 👤 Profilo. In basso a destra trovi il widget rapido per token e supporto.",
+          icon: "✋",
+          badge: "3 di 4 • Home su misura",
+          heading: "Tieni premuto per riordinare o passa a Singoli Strumenti",
+          text: "Tieni premuto ~0,5s su una card per attivare la modalità modifica e trascinarla dove vuoi, oppure usa 🎛️ per scegliere tra Macro-Aree e Singoli Strumenti.",
           visual: `
             <div class="ct-mini-nav">
-              <span class="ct-btn-demo ct-pulse" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">☰ Menu</span>
+              <span class="ct-btn-demo ct-pulse" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">🎛️ Vista</span>
               <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">🏠 Home</span>
               <span class="ct-btn-demo" style="width:auto; padding:0 10px; font-size:12px; font-weight:700;">👤 Profilo</span>
             </div>
@@ -50,8 +50,8 @@
         {
           icon: "🛟",
           badge: "4 di 4 • Sempre a portata",
-          heading: "Personalizza la Home e gestisci l'app",
-          text: "Puoi scegliere quali schede mostrare in Home e gestire tema, tutorial, cache e archivi salvati in Impostazioni, oppure scrivere in Guida & Assistenza per qualsiasi dubbio.",
+          heading: "Impostazioni, archivi e assistenza",
+          text: "Dalla pagina Impostazioni o dal Profilo puoi gestire tema, tutorial, cache e archivi salvati, oppure scrivere in Guida & Assistenza per qualsiasi dubbio.",
           visual: `
             <div class="ct-mini-toast ct-anim-slide">
               <span>⚙️ Impostazioni & Guida pronte</span>
