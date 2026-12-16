@@ -883,8 +883,13 @@
 
     function formatTimeIT(val) {
       if (!val) return "Data non registrata";
-      const d = new Date(val);
-      if (Number.isNaN(d.getTime())) return String(val);
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        const [y, m, d] = s.split("-");
+        return `${d}/${m}/${y.slice(2)}`;
+      }
+      const d = new Date(s);
+      if (Number.isNaN(d.getTime())) return s;
       return d.toLocaleString("it-IT", {
         day: "2-digit", month: "2-digit", year: "2-digit",
         hour: "2-digit", minute: "2-digit"
