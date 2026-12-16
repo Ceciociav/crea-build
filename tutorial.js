@@ -8,16 +8,16 @@
       title: "Guida rapida a Ciav",
       scenes: [
         {
-          icon: "🏠",
-          badge: "1 di 4 • La tua Suite",
-          heading: "Tutti gli strumenti Ciav in un unico posto",
-          text: "Esplora Viaggi & Città, Concorsi & Quiz, Controtesi, Scrittura, PC & Giochi e Ogni Giorno (Garage, Alimentazione, Sport) con schermate pulite e archivi dedicati.",
+          icon: "✨",
+          badge: "1 di 4 • Cos'è Ciav",
+          heading: "Niente prompt difficili: ti guidiamo noi",
+          text: "Con le normali chat AI devi sapere cosa scrivere per avere una buona risposta. Qui invece scegli cosa ti serve — una ricerca, un viaggio, una dieta o un documento — e Ciav ti guida passo dopo passo fino a un risultato chiaro e preciso.",
           visual: `
             <div class="ct-mini-grid">
               <div class="ct-mini-tile ct-anim-pop">✈️<span>Viaggi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🏛️<span>Concorsi</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">⚖️<span>Debate</span></div>
-              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">🧭<span>Ogni Giorno</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.08s">🥗<span>Dieta</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.16s">🏛️<span>Concorsi</span></div>
+              <div class="ct-mini-tile ct-anim-pop" style="animation-delay:.24s">🔍<span>Ricerche</span></div>
             </div>
           `
         },
