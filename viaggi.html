@@ -1562,7 +1562,6 @@
       }
 
       function openSerataMoodPicker(ctx = {}) {
-        $("btnFreeSerataFromChoice").onclick = () => openSerataMoodPicker({ citta: state.activeCity });
         const city = String(ctx.citta || state.activeCity || "").trim();
         if (!city) { showToast("⚠️ Scegli prima una città"); return; }
 
@@ -1594,6 +1593,11 @@
         $("serata-doc-view").classList.add("hidden");
         $("serata-mood-view").classList.remove("hidden");
         setStage("serata");
+      }
+
+      const freeSerataBtn = $("btnFreeSerataFromChoice");
+      if (freeSerataBtn) {
+        freeSerataBtn.onclick = () => openSerataMoodPicker({ citta: state.activeCity });
       }
 
       document.querySelectorAll("#serataMoodGrid .mood-card").forEach(card => {
