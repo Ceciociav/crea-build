@@ -543,6 +543,39 @@
     }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
 
+    /* SWITCH VISTA MACRO / SINGOLI */
+    .view-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .view-mode-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .view-mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .view-mode-desc {
+      margin: -6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     .quick-presets-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -564,15 +597,6 @@
     .quick-preset-btn:hover {
       border-color: var(--primary);
       background: var(--surface-hover);
-    }
-
-    .custom-section-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-top: 4px;
     }
 
     .custom-list {
@@ -733,7 +757,7 @@
       <button type="button" class="config-pulse-btn" id="btn-empty-config" aria-label="Configura la tua Suite">🎛️</button>
       <h2>Configura la tua Suite</h2>
       <p>
-        Scegli una configurazione rapida, le macro-aree o i singoli strumenti da mostrare nella tua Home.
+        Scegli se mostrare le Macro-Aree raggruppate oppure le singole pagine dirette nella tua Home.
       </p>
       <button type="button" class="btn-pill primary" id="btn-empty-config-cta">🎛️ Configura Home</button>
     </section>
@@ -742,7 +766,7 @@
     <main class="launcher-grid" id="launcher-grid" aria-label="Aree della Suite"></main>
   </div>
 
-  <!-- MODALE CONFIGURATORE HOME (MACRO-AREE + SINGOLI STRUMENTI) -->
+  <!-- MODALE CONFIGURATORE HOME (SWITCH MACRO-AREE / SINGOLI STRUMENTI) -->
   <div class="modal-backdrop" id="customize-modal" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
     <div class="modal-box">
       <div class="modal-head">
@@ -750,9 +774,15 @@
         <button class="btn-pill" id="btn-close-customize" type="button">✕ Chiudi</button>
       </div>
 
+      <div class="view-mode-switch" role="tablist" aria-label="Stile della Home">
+        <button type="button" class="view-mode-btn" id="btn-mode-macro" role="tab" aria-selected="true">🗂️ Macro-Aree</button>
+        <button type="button" class="view-mode-btn" id="btn-mode-singoli" role="tab" aria-selected="false">📄 Singoli Strumenti</button>
+      </div>
+      <p class="view-mode-desc" id="view-mode-desc"></p>
+
       <div class="quick-presets-row">
         <button class="quick-preset-btn" id="btn-preset-essential" type="button">✈️ Essenziale / Viaggi</button>
-        <button class="quick-preset-btn" id="btn-preset-all" type="button">🧩 Tutte le Macro</button>
+        <button class="quick-preset-btn" id="btn-preset-all" type="button">🧩 Tutte</button>
       </div>
 
       <div class="custom-list" id="customize-macro-list"></div>
@@ -852,17 +882,18 @@
       }
     ];
 
-    // Catalogo unificato: sia Macro-Aree sia Singoli Strumenti posizionabili in Home
-    const ALL_TILES = [];
+    // Tutte le singole pagine dirette della suite (senza cartelle)
+    const SINGLE_ITEMS = [];
     MACRO_ITEMS.forEach(m => {
-      ALL_TILES.push({ ...m, isSub: false });
-      if (Array.isArray(m.items)) {
-        m.items.forEach(sub => {
-          ALL_TILES.push({ ...sub, isSub: true, parentTitle: m.title });
-        });
+      if (Array.isArray(m.items) && m.items.length) {
+        m.items.forEach(sub => SINGLE_ITEMS.push({ ...sub, parentMacroId: m.id }));
+      } else {
+        SINGLE_ITEMS.push({ ...m, parentMacroId: m.id });
       }
     });
-    const TILE_MAP = new Map(ALL_TILES.map(item => [item.id, item]));
+
+    const MACRO_MAP = new Map(MACRO_ITEMS.map(item => [item.id, item]));
+    const SINGLE_MAP = new Map(SINGLE_ITEMS.map(item => [item.id, item]));
 
     const launcherGrid = document.getElementById("launcher-grid");
     const editModeBar = document.getElementById("edit-mode-bar");
@@ -871,6 +902,10 @@
     const customizeModal = document.getElementById("customize-modal");
     const macroListEl = document.getElementById("customize-macro-list");
     const pickerModal = document.getElementById("macro-picker-modal");
+    const btnModeMacro = document.getElementById("btn-mode-macro");
+    const btnModeSingoli = document.getElementById("btn-mode-singoli");
+    const viewModeDescEl = document.getElementById("view-mode-desc");
+    const btnPresetAll = document.getElementById("btn-preset-all");
 
     let isEditMode = false;
     let suppressNextClick = false;
@@ -904,28 +939,93 @@
       return true;
     }
 
-    function loadHomeLayout() {
-      const validIds = ALL_TILES.map(t => t.id);
-      const saved = safeJsonParse(HOME_LAYOUT_KEY);
-      if (!saved || !Array.isArray(saved.selected)) {
-        return { order: [...validIds], selected: [] };
-      }
-      const order = Array.isArray(saved.order)
-        ? saved.order.filter(id => validIds.includes(id))
+    function getCatalogForMode(mode) {
+      return mode === "singoli" ? SINGLE_ITEMS : MACRO_ITEMS;
+    }
+
+    function getMapForMode(mode) {
+      return mode === "singoli" ? SINGLE_MAP : MACRO_MAP;
+    }
+
+    function normalizeBucket(rawBucket, validIds) {
+      const order = Array.isArray(rawBucket?.order)
+        ? rawBucket.order.filter(id => validIds.includes(id))
         : [...validIds];
       validIds.forEach(id => { if (!order.includes(id)) order.push(id); });
-      const selected = saved.selected.filter(id => validIds.includes(id));
+      const selected = Array.isArray(rawBucket?.selected)
+        ? rawBucket.selected.filter(id => validIds.includes(id))
+        : [];
       return { order, selected };
+    }
+
+    function loadHomeLayout() {
+      const macroIds = MACRO_ITEMS.map(m => m.id);
+      const singleIds = SINGLE_ITEMS.map(s => s.id);
+      const saved = safeJsonParse(HOME_LAYOUT_KEY);
+
+      // Migrazione automatica dal vecchio formato piatto { order, selected }
+      if (saved && Array.isArray(saved.selected) && !saved.macro && !saved.singoli) {
+        return {
+          viewMode: "macro",
+          macro: normalizeBucket(saved, macroIds),
+          singoli: normalizeBucket(null, singleIds)
+        };
+      }
+
+      const viewMode = saved?.viewMode === "singoli" ? "singoli" : "macro";
+      return {
+        viewMode,
+        macro: normalizeBucket(saved?.macro, macroIds),
+        singoli: normalizeBucket(saved?.singoli, singleIds)
+      };
     }
 
     function saveHomeLayout(layout) {
       try { localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(layout)); } catch {}
     }
 
-    function applyHomeLayout(nextSelected) {
+    function setViewMode(nextMode) {
+      const mode = nextMode === "singoli" ? "singoli" : "macro";
       const cur = loadHomeLayout();
-      const validIds = ALL_TILES.map(t => t.id);
-      cur.selected = nextSelected.filter(id => validIds.includes(id));
+      if (cur.viewMode === mode) return;
+
+      // Se la nuova vista non ha ancora nulla di selezionato, converte le scelte dell'altra vista
+      if (mode === "singoli" && !cur.singoli.selected.length && cur.macro.selected.length) {
+        const expanded = [];
+        cur.macro.selected.forEach(mId => {
+          const m = MACRO_MAP.get(mId);
+          if (!m) return;
+          if (Array.isArray(m.items) && m.items.length) {
+            m.items.forEach(sub => { if (!expanded.includes(sub.id)) expanded.push(sub.id); });
+          } else if (!expanded.includes(m.id)) {
+            expanded.push(m.id);
+          }
+        });
+        cur.singoli.selected = expanded;
+      } else if (mode === "macro" && !cur.macro.selected.length && cur.singoli.selected.length) {
+        const grouped = [];
+        cur.singoli.selected.forEach(sId => {
+          const s = SINGLE_MAP.get(sId);
+          if (s && s.parentMacroId && !grouped.includes(s.parentMacroId)) {
+            grouped.push(s.parentMacroId);
+          }
+        });
+        cur.macro.selected = grouped;
+      }
+
+      cur.viewMode = mode;
+      saveHomeLayout(cur);
+      renderHomeCards();
+      if (customizeModal.classList.contains("open")) {
+        renderCustomizeModal();
+      }
+    }
+
+    function applyHomeSelection(nextSelected) {
+      const cur = loadHomeLayout();
+      const mode = cur.viewMode;
+      const validIds = getCatalogForMode(mode).map(t => t.id);
+      cur[mode].selected = nextSelected.filter(id => validIds.includes(id));
       saveHomeLayout(cur);
       renderHomeCards();
       if (customizeModal.classList.contains("open")) {
@@ -1041,7 +1141,7 @@
     });
 
     // --- MOTORE LONG-PRESS + DRAG & DROP TOUCH (iOS / ANDROID / DESKTOP) ---
-    function attachTileInteractions(card, item) {
+    function attachTileInteractions(card) {
       let pressTimer = null;
       let startX = 0;
       let startY = 0;
@@ -1141,11 +1241,11 @@
           if (dragging) {
             card.classList.remove("is-dragging");
             dragging = false;
-            // Salva il nuovo ordine della griglia
             const domIds = [...launcherGrid.querySelectorAll(".app-tile")].map(el => el.dataset.tileId);
             const cur = loadHomeLayout();
-            const rest = cur.order.filter(id => !domIds.includes(id));
-            cur.order = [...domIds, ...rest];
+            const bucket = cur[cur.viewMode];
+            const rest = bucket.order.filter(id => !domIds.includes(id));
+            bucket.order = [...domIds, ...rest];
             saveHomeLayout(cur);
           }
         };
@@ -1158,9 +1258,13 @@
 
     function renderHomeCards() {
       const layout = loadHomeLayout();
-      const visibleCards = layout.order
-        .filter(id => layout.selected.includes(id))
-        .map(id => TILE_MAP.get(id))
+      const mode = layout.viewMode;
+      const bucket = layout[mode];
+      const map = getMapForMode(mode);
+
+      const visibleCards = bucket.order
+        .filter(id => bucket.selected.includes(id))
+        .map(id => map.get(id))
         .filter(item => item && isTileVisible(item));
 
       launcherGrid.innerHTML = "";
@@ -1177,7 +1281,7 @@
 
       visibleCards.forEach(item => {
         const acc = getAccess(item.accessId);
-        const hasSubs = Array.isArray(item.items) && item.items.length > 0;
+        const hasSubs = mode === "macro" && Array.isArray(item.items) && item.items.length > 0;
         const canOpen = acc.unlocked || (hasSubs && getVisibleSubitems(item).some(s => getAccess(s.accessId).unlocked));
 
         const card = document.createElement(item.href && canOpen ? "a" : "button");
@@ -1251,17 +1355,18 @@
           }
         });
 
-        attachTileInteractions(card, item);
+        attachTileInteractions(card);
         launcherGrid.appendChild(card);
       });
     }
 
     function toggleTileSelection(id, checked) {
       const cur = loadHomeLayout();
+      const bucket = cur[cur.viewMode];
       if (checked) {
-        if (!cur.selected.includes(id)) cur.selected.push(id);
+        if (!bucket.selected.includes(id)) bucket.selected.push(id);
       } else {
-        cur.selected = cur.selected.filter(x => x !== id);
+        bucket.selected = bucket.selected.filter(x => x !== id);
       }
       saveHomeLayout(cur);
       renderHomeCards();
@@ -1272,92 +1377,95 @@
 
     function renderCustomizeModal() {
       const layout = loadHomeLayout();
-      const orderedItems = layout.order
-        .map(id => TILE_MAP.get(id))
+      const mode = layout.viewMode;
+      const bucket = layout[mode];
+      const map = getMapForMode(mode);
+
+      btnModeMacro.classList.toggle("active", mode === "macro");
+      btnModeMacro.setAttribute("aria-selected", String(mode === "macro"));
+      btnModeSingoli.classList.toggle("active", mode === "singoli");
+      btnModeSingoli.setAttribute("aria-selected", String(mode === "singoli"));
+
+      viewModeDescEl.textContent = mode === "macro"
+        ? "Mostra le 5 macro-aree raggruppate per una Home essenziale."
+        : "Mostra direttamente tutte le singole pagine senza cartelle intermedie.";
+      btnPresetAll.textContent = mode === "macro" ? "🧩 Tutte le Macro" : "🧩 Tutte le Pagine";
+
+      const orderedItems = bucket.order
+        .map(id => map.get(id))
         .filter(item => item && isTileVisible(item));
 
-      const macros = orderedItems.filter(it => !it.isSub);
-      const subs = orderedItems.filter(it => it.isSub);
-
       macroListEl.innerHTML = "";
+      orderedItems.forEach((item, idx) => {
+        const isSelected = bucket.selected.includes(item.id);
+        const acc = getAccess(item.accessId);
+        const row = document.createElement("div");
+        row.className = "custom-row" + (isSelected ? "" : " is-hidden");
 
-      const buildGroup = (title, items) => {
-        if (!items.length) return;
-        const heading = document.createElement("div");
-        heading.className = "custom-section-label";
-        heading.textContent = title;
-        macroListEl.appendChild(heading);
+        const label = document.createElement("label");
+        label.className = "custom-row-label";
 
-        items.forEach((item) => {
-          const isSelected = layout.selected.includes(item.id);
-          const acc = getAccess(item.accessId);
-          const row = document.createElement("div");
-          row.className = "custom-row" + (isSelected ? "" : " is-hidden");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = isSelected;
+        cb.addEventListener("change", () => toggleTileSelection(item.id, cb.checked));
 
-          const label = document.createElement("label");
-          label.className = "custom-row-label";
+        const statusTag = !acc.unlocked
+          ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
+          : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
 
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.checked = isSelected;
-          cb.addEventListener("change", () => toggleTileSelection(item.id, cb.checked));
+        const txt = document.createElement("span");
+        txt.innerHTML = `${item.icon} ${item.title}${statusTag}`;
+        label.append(cb, txt);
 
-          const statusTag = !acc.unlocked
-            ? ` <small style="color:var(--amber-text);font-weight:700;">⏳</small>`
-            : (acc.isPreview ? ` <small style="color:var(--amber-text);font-weight:700;">🧪</small>` : "");
+        const moveBox = document.createElement("div");
+        moveBox.className = "custom-move-btns";
 
-          const txt = document.createElement("span");
-          txt.innerHTML = `${item.icon} ${item.title}${statusTag}`;
-          label.append(cb, txt);
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn-move";
+        upBtn.textContent = "⬆️";
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => {
+          const cur = loadHomeLayout();
+          const bkt = cur[cur.viewMode];
+          const a = bkt.order.indexOf(orderedItems[idx].id);
+          const b = bkt.order.indexOf(orderedItems[idx - 1].id);
+          if (a >= 0 && b >= 0) [bkt.order[a], bkt.order[b]] = [bkt.order[b], bkt.order[a]];
+          saveHomeLayout(cur);
+          renderHomeCards();
+          renderCustomizeModal();
+        };
 
-          const globalIdx = orderedItems.indexOf(item);
-          const moveBox = document.createElement("div");
-          moveBox.className = "custom-move-btns";
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn-move";
+        downBtn.textContent = "⬇️";
+        downBtn.disabled = idx === orderedItems.length - 1;
+        downBtn.onclick = () => {
+          const cur = loadHomeLayout();
+          const bkt = cur[cur.viewMode];
+          const a = bkt.order.indexOf(orderedItems[idx].id);
+          const b = bkt.order.indexOf(orderedItems[idx + 1].id);
+          if (a >= 0 && b >= 0) [bkt.order[a], bkt.order[b]] = [bkt.order[b], bkt.order[a]];
+          saveHomeLayout(cur);
+          renderHomeCards();
+          renderCustomizeModal();
+        };
 
-          const upBtn = document.createElement("button");
-          upBtn.type = "button";
-          upBtn.className = "btn-move";
-          upBtn.textContent = "⬆️";
-          upBtn.disabled = globalIdx === 0;
-          upBtn.onclick = () => {
-            const cur = loadHomeLayout();
-            const a = cur.order.indexOf(orderedItems[globalIdx].id);
-            const b = cur.order.indexOf(orderedItems[globalIdx - 1].id);
-            if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
-            saveHomeLayout(cur);
-            renderHomeCards();
-            renderCustomizeModal();
-          };
-
-          const downBtn = document.createElement("button");
-          downBtn.type = "button";
-          downBtn.className = "btn-move";
-          downBtn.textContent = "⬇️";
-          downBtn.disabled = globalIdx === orderedItems.length - 1;
-          downBtn.onclick = () => {
-            const cur = loadHomeLayout();
-            const a = cur.order.indexOf(orderedItems[globalIdx].id);
-            const b = cur.order.indexOf(orderedItems[globalIdx + 1].id);
-            if (a >= 0 && b >= 0) [cur.order[a], cur.order[b]] = [cur.order[b], cur.order[a]];
-            saveHomeLayout(cur);
-            renderHomeCards();
-            renderCustomizeModal();
-          };
-
-          moveBox.append(upBtn, downBtn);
-          row.append(label, moveBox);
-          macroListEl.appendChild(row);
-        });
-      };
-
-      buildGroup("Macro-Aree", macros);
-      buildGroup("Singoli Strumenti", subs);
+        moveBox.append(upBtn, downBtn);
+        row.append(label, moveBox);
+        macroListEl.appendChild(row);
+      });
     }
 
     function openCustomizeModal() {
       renderCustomizeModal();
       customizeModal.classList.add("open");
     }
+
+    btnModeMacro?.addEventListener("click", () => setViewMode("macro"));
+    btnModeSingoli?.addEventListener("click", () => setViewMode("singoli"));
 
     document.getElementById("btn-customize-home")?.addEventListener("click", openCustomizeModal);
     document.getElementById("btn-edit-add")?.addEventListener("click", openCustomizeModal);
@@ -1369,13 +1477,17 @@
     customizeModal?.addEventListener("click", (e) => { if (e.target === customizeModal) customizeModal.classList.remove("open"); });
 
     document.getElementById("btn-preset-essential")?.addEventListener("click", () => {
-      const valid = MACRO_ITEMS.filter(m => m.id === "viaggi" && isTileVisible(m)).map(m => m.id);
-      applyHomeLayout(valid);
+      const cur = loadHomeLayout();
+      const catalog = getCatalogForMode(cur.viewMode);
+      const valid = catalog.filter(m => m.id === "viaggi" && isTileVisible(m)).map(m => m.id);
+      applyHomeSelection(valid);
     });
 
     document.getElementById("btn-preset-all")?.addEventListener("click", () => {
-      const valid = MACRO_ITEMS.filter(m => isTileVisible(m)).map(m => m.id);
-      applyHomeLayout(valid);
+      const cur = loadHomeLayout();
+      const catalog = getCatalogForMode(cur.viewMode);
+      const valid = catalog.filter(m => isTileVisible(m)).map(m => m.id);
+      applyHomeSelection(valid);
     });
 
     document.getElementById("btn-close-picker")?.addEventListener("click", () => pickerModal.classList.remove("open"));
