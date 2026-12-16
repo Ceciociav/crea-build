@@ -84,12 +84,18 @@
       cursor: pointer;
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: blur(0px);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ciav-splash.fade-out {
       opacity: 0;
-      transform: scale(1.03);
+      transform: scale(1.06);
+      filter: blur(12px);
       pointer-events: none;
     }
 
@@ -190,6 +196,21 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0px);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Finché lo splash è attivo, la card resta morbida sullo sfondo pronta a emergere */
+    body.splash-active .wrapper {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+      filter: blur(8px);
     }
 
     .hero-panel {
@@ -481,17 +502,21 @@
       .splash-title,
       .splash-tagline,
       .ciav-arc-path,
-      .ciav-arc-dot {
+      .ciav-arc-dot,
+      .ciav-splash,
+      .wrapper {
         animation: none !important;
+        transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
         stroke-dashoffset: 0 !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- SPLASH SCREEN INIZIALE (svanisce in 1,7s o al tocco) -->
+  <!-- SPLASH SCREEN INIZIALE (svanisce in 2,7s o al tocco) -->
   <div id="ciav-splash" class="ciav-splash" role="presentation" aria-hidden="true">
     <div class="splash-logo-box" id="splash-arc-logo">
       <svg width="58" height="58" viewBox="0 0 100 100" fill="none">
@@ -682,15 +707,18 @@
         return;
       }
 
+      document.body.classList.add("splash-active");
+
       let closed = false;
       const closeSplash = () => {
         if (closed) return;
         closed = true;
         splashEl.classList.add("fade-out");
-        setTimeout(() => splashEl.classList.add("hidden"), 460);
+        setTimeout(() => document.body.classList.remove("splash-active"), 90);
+        setTimeout(() => splashEl.classList.add("hidden"), 780);
       };
 
-      const timer = setTimeout(closeSplash, 1700);
+      const timer = setTimeout(closeSplash, 2700);
       splashEl.addEventListener("click", () => {
         clearTimeout(timer);
         closeSplash();
