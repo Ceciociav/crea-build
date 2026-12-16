@@ -480,6 +480,63 @@
     }
     .radar-link-row:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
+    /* SCHEDE MINIMIZZATE ESPANDIBILI NEL DIARIO */
+    .item-card.diary-acc {
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+    }
+    .diary-acc-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .diary-acc-head:hover { background: var(--primary-soft); }
+    .diary-acc-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .diary-acc-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .diary-acc-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .diary-acc-chevron {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .diary-acc-body {
+      padding: 10px 13px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .folder-card {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -771,7 +828,7 @@
     </section>
   </div>
 
-  <!-- MODALE 1: DIARIO VIAGGI UNIFICATO (CITTÀ -> BIGLIETTI / DORMIRE / EVENTI) -->
+  <!-- MODALE 1: DIARIO VIAGGI UNIFICATO (CITTÀ -> VOCI ESPANDIBILI) -->
   <div id="diaryModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="diaryTitle">
     <div class="ct-modal modal-box">
       <div class="ct-modal-head">
@@ -836,7 +893,8 @@
         lastEvents: { items: [], advice: "", label: "" },
 
         diaryView: "cities", // "cities" | "list"
-        diaryCity: null
+        diaryCity: null,
+        openDiaryIds: new Set()
       };
 
       // --- TEMA ---
@@ -1563,7 +1621,7 @@
       };
 
       // =====================================================
-      // MODALE DIARIO VIAGGI (CITTÀ -> SCHEDE COMPLETE)
+      // MODALE DIARIO VIAGGI (CITTÀ -> VOCI MINIMIZZATE ESPANDIBILI)
       // =====================================================
       function renderDiaryModal() {
         const body = $("diaryBody");
@@ -1591,6 +1649,7 @@
             el.onclick = () => {
               state.diaryCity = el.getAttribute("data-open-city");
               state.diaryView = "list";
+              state.openDiaryIds.clear();
               renderDiaryModal();
             };
           });
@@ -1608,6 +1667,7 @@
             <strong style="font-size:14.5px;">📁 ${escapeHtml(state.diaryCity)}</strong>
           </div>
           ${list.map(it => {
+            const isOpen = state.openDiaryIds.has(it.id);
             const cleanPhone = String(it.phone || "").replace(/[^\d+]/g, "");
             const hasPhone = cleanPhone.length >= 6;
             const locLine = [it.location, it.address].filter(Boolean).join(" — ");
@@ -1616,46 +1676,71 @@
             const hasStructuredMeta = Boolean(it.dateTime || locLine || hasPhone);
 
             return `
-              <div class="item-card">
-                <div class="item-top">
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <span class="badge ${badgeClass}">${catIcon(it.category)} ${escapeHtml(badgeText)}</span>
-                    ${it.price ? `<span class="badge ok">${escapeHtml(it.price)}</span>` : ""}
+              <div class="item-card diary-acc ${isOpen ? "open" : ""}">
+                <button type="button" class="diary-acc-head" data-toggle-diary="${escapeHtml(it.id)}" aria-expanded="${isOpen ? "true" : "false"}">
+                  <div class="diary-acc-main">
+                    <strong class="diary-acc-title">${catIcon(it.category)} ${escapeHtml(it.title)}</strong>
+                    <div class="diary-acc-sub">
+                      <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+                      ${it.price ? `<span class="badge ok">${escapeHtml(it.price)}</span>` : ""}
+                      ${it.dateTime ? `<span>🕒 ${escapeHtml(it.dateTime)}</span>` : ""}
+                    </div>
                   </div>
-                  ${it.savedAt ? `<span class="item-meta" style="font-size:11px;">${escapeHtml(it.savedAt)}</span>` : ""}
-                </div>
+                  <span class="diary-acc-chevron">${isOpen ? "▴" : "▾"}</span>
+                </button>
 
-                <strong style="font-size:14.5px;">${escapeHtml(it.title)}</strong>
+                <div class="diary-acc-body ${isOpen ? "" : "hidden"}">
+                  ${hasStructuredMeta ? `
+                    <div class="item-meta">
+                      ${it.dateTime ? `🕒 <strong>${escapeHtml(it.dateTime)}</strong><br />` : ""}
+                      ${locLine ? `📍 ${escapeHtml(locLine)}<br />` : ""}
+                      ${hasPhone ? `📞 <strong>${escapeHtml(it.phone)}</strong>` : ""}
+                    </div>
+                  ` : (it.meta ? `<div class="item-meta">${escapeHtml(it.meta)}</div>` : "")}
 
-                ${hasStructuredMeta ? `
-                  <div class="item-meta">
-                    ${it.dateTime ? `🕒 <strong>${escapeHtml(it.dateTime)}</strong><br />` : ""}
-                    ${locLine ? `📍 ${escapeHtml(locLine)}<br />` : ""}
-                    ${hasPhone ? `📞 <strong>${escapeHtml(it.phone)}</strong>` : ""}
+                  ${it.description ? `<div class="item-meta" style="color:var(--text); white-space:pre-line;">${escapeHtml(it.description)}</div>` : ""}
+
+                  <div class="btn-row">
+                    ${it.bookingUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>` : ""}
+                    ${it.officialUrl ? `<a class="btn-soft ${it.bookingUrl ? "" : "primary"}" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
+                    ${it.igUrl ? `<a class="btn-soft" href="${escapeHtml(it.igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
+                    ${it.fbUrl ? `<a class="btn-soft" href="${escapeHtml(it.fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
+                    ${it.ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(it.ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
+                    ${it.mapsUrl ? `<a class="btn-soft" href="${escapeHtml(it.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>` : ""}
+                    ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
+                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft" data-ics-d="${escapeHtml(it.id)}" title="Aggiungi al calendario">📅</button>` : ""}
+                    <button type="button" class="btn-soft" data-copy-d="${escapeHtml(it.id)}" title="Copia">📋</button>
+                    <button type="button" class="btn-soft wa" data-wa-d="${escapeHtml(it.id)}" title="WhatsApp">💬</button>
+                    <button type="button" class="btn-soft danger" data-del-d="${escapeHtml(it.id)}" title="Elimina">🗑️</button>
                   </div>
-                ` : (it.meta ? `<div class="item-meta">${escapeHtml(it.meta)}</div>` : "")}
-
-                ${it.description ? `<div class="item-meta" style="color:var(--text); white-space:pre-line;">${escapeHtml(it.description)}</div>` : ""}
-
-                <div class="btn-row">
-                  ${it.bookingUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>` : ""}
-                  ${it.officialUrl ? `<a class="btn-soft ${it.bookingUrl ? "" : "primary"}" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
-                  ${it.igUrl ? `<a class="btn-soft" href="${escapeHtml(it.igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
-                  ${it.fbUrl ? `<a class="btn-soft" href="${escapeHtml(it.fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
-                  ${it.ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(it.ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
-                  ${it.mapsUrl ? `<a class="btn-soft" href="${escapeHtml(it.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>` : ""}
-                  ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
-                  ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft" data-ics-d="${escapeHtml(it.id)}" title="Aggiungi al calendario">📅</button>` : ""}
-                  <button type="button" class="btn-soft" data-copy-d="${escapeHtml(it.id)}" title="Copia">📋</button>
-                  <button type="button" class="btn-soft wa" data-wa-d="${escapeHtml(it.id)}" title="WhatsApp">💬</button>
-                  <button type="button" class="btn-soft danger" data-del-d="${escapeHtml(it.id)}" title="Elimina">🗑️</button>
                 </div>
               </div>
             `;
           }).join("")}
         `;
 
-        $("diaryBackBtn").onclick = () => { state.diaryView = "cities"; renderDiaryModal(); };
+        $("diaryBackBtn").onclick = () => {
+          state.diaryView = "cities";
+          state.openDiaryIds.clear();
+          renderDiaryModal();
+        };
+        body.querySelectorAll("[data-toggle-diary]").forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.toggleDiary;
+            const card = btn.closest(".diary-acc");
+            const panel = card ? card.querySelector(".diary-acc-body") : null;
+            const chev = btn.querySelector(".diary-acc-chevron");
+            const willOpen = !state.openDiaryIds.has(id);
+
+            if (willOpen) state.openDiaryIds.add(id);
+            else state.openDiaryIds.delete(id);
+
+            if (card) card.classList.toggle("open", willOpen);
+            if (panel) panel.classList.toggle("hidden", !willOpen);
+            btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            if (chev) chev.textContent = willOpen ? "▴" : "▾";
+          };
+        });
         body.querySelectorAll("[data-ics-d]").forEach(b => b.onclick = () => {
           const it = getSavedItems().find(x => x.id === b.dataset.icsD);
           if (it) {
@@ -1678,6 +1763,7 @@
           if (it) openWhatsApp(it.shareText || it.title);
         });
         body.querySelectorAll("[data-del-d]").forEach(b => b.onclick = () => {
+          state.openDiaryIds.delete(b.dataset.delD);
           const next = getSavedItems().filter(x => x.id !== b.dataset.delD);
           persistSavedItems(next);
           renderDiaryModal();
@@ -1721,7 +1807,12 @@
       }
 
       // --- MODALI OPEN/CLOSE ---
-      $("btnDiary").onclick = () => { state.diaryView = "cities"; renderDiaryModal(); $("diaryModal").classList.add("open"); };
+      $("btnDiary").onclick = () => {
+        state.diaryView = "cities";
+        state.openDiaryIds.clear();
+        renderDiaryModal();
+        $("diaryModal").classList.add("open");
+      };
       $("btnCloseDiary").onclick = () => $("diaryModal").classList.remove("open");
       $("diaryModal").addEventListener("click", e => { if (e.target === $("diaryModal")) $("diaryModal").classList.remove("open"); });
 
