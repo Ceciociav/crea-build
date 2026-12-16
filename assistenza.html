@@ -133,6 +133,20 @@
       gap: 12px;
     }
     h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    h3.sub-title {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .intro-lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .intro-lead strong { color: var(--text); }
 
     .notice {
       border-radius: 14px;
@@ -356,28 +370,45 @@
     <!-- TAB 1: GUIDA DIRETTA E LEGGIBILE -->
     <section class="tab-panel active" id="panel-guida">
       <div class="card">
-        <h2>⚡ Token giornalieri (3 – 10 – 30)</h2>
+        <h2>✨ Cos'è Ciav</h2>
+        <p class="intro-lead">
+          <strong>Ciav</strong> è una suite guidata e senza pubblicità pensata per aiutarti a ottenere risultati chiari e completi senza dover inventare domande complesse come nelle normali chat. Scegli l'ambito che ti serve — un viaggio, una dieta, una ricerca, un quiz o un documento — e vieni accompagnato passo dopo passo fino alla soluzione.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Cosa sono i token, come si consumano e come si ottengono</h2>
+        <p class="intro-lead">
+          I <strong>token</strong> sono i gettoni giornalieri che alimentano le ricerche e le generazioni intelligenti. Si ricaricano automaticamente ogni giorno, così non resti mai bloccato.
+        </p>
+
+        <h3 class="sub-title">Come si consumano</h3>
+        <ul class="clean-list">
+          <li><strong>1 token:</strong> ogni nuova ricerca o generazione (Viaggi & Città, Concorsi/Quiz, Build/Upgrade/Giochi, Scrittura, Dieta, Sport).</li>
+          <li><strong>0 token:</strong> consultazione degli archivi salvati (Diario Viaggi, Agenda Concorsi, Build salvate, Garage, Taccuino Sport), riprova errori Quiz, meteo weekend e sincronizzazione Cloud.</li>
+          <li><strong>Anti-spreco:</strong> in caso di errore temporaneo o saturazione del servizio il token non viene scalato.</li>
+        </ul>
+
+        <h3 class="sub-title">Come si ottengono</h3>
         <div class="tier-grid">
           <div class="tier-box">
             <div class="tier-title">👤 Ospite</div>
             <div class="tier-count">3 / giorno</div>
-            <div class="tier-desc">Accesso immediato senza registrazione.</div>
+            <div class="tier-desc">Ricarica giornaliera gratuita immediata, senza registrazione.</div>
           </div>
           <div class="tier-box">
             <div class="tier-title">✅ Registrato</div>
             <div class="tier-count">10 / giorno</div>
-            <div class="tier-desc">Account gratuito con salvataggio Cloud.</div>
+            <div class="tier-desc">Ricarica giornaliera gratuita con account e salvataggio Cloud.</div>
           </div>
           <div class="tier-box highlight">
             <div class="tier-title">⭐ Supporter</div>
             <div class="tier-count">30 + 10 Pro</div>
-            <div class="tier-desc">30 token/giorno + 10 utilizzi Pro.</div>
+            <div class="tier-desc">30 token/giorno + 10 utilizzi Pro con supporto libero.</div>
           </div>
         </div>
         <ul class="clean-list">
-          <li><strong>1 token:</strong> ogni ricerca o generazione (Viaggi & Città, Concorsi/Quiz, Build/Upgrade/Giochi, Scrittura, Dieta, Sport).</li>
-          <li><strong>0 token:</strong> consultazione archivi salvati (Diario Viaggi, Agenda Concorsi, Build salvate, Garage, Taccuino Sport), riprova errori Quiz e sincronizzazione Cloud.</li>
-          <li><strong>Anti-spreco:</strong> in caso di errore temporaneo o saturazione del servizio il token non viene scalato.</li>
+          <li><strong>Token bonus extra:</strong> puoi guadagnare fino a <strong>+2 token bonus al giorno</strong> (e ⭐ Stelle profilo) completando i livelli nel <strong>Simulatore Quiz Concorsi</strong>.</li>
         </ul>
       </div>
 
