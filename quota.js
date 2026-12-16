@@ -558,7 +558,8 @@
         --bg: ${bgStart};
         --card: ${cardRgba};
         --border: ${cardBorder};
-        background: linear-gradient(160deg, ${bgStart}, ${bgEnd}) fixed !important;
+        background: linear-gradient(160deg, ${bgStart}, ${bgEnd}) !important;
+        min-height: 100dvh;
       }
       body.dark-theme .card,
       body.dark-theme .app-tile,
@@ -3465,7 +3466,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       position: fixed;
       right: 14px;
       bottom: max(16px, env(safe-area-inset-bottom));
-      z-index: 20050;
+      z-index: 9000;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -3789,4 +3790,84 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.__ciaviaSyncTesterBtn = syncDock;
   syncDock();
   setTimeout(syncDock, 1200);
+})();
+// --- FIX GLOBALE FLUIDITÀ SAFARI iOS & MODALI ---
+(function injectSafariScrollAndModalFix() {
+  if (window.__ciaviaSafariFixInstalled) return;
+  window.__ciaviaSafariFixInstalled = true;
+
+  if (!document.getElementById("ciavia-safari-fix-style")) {
+    const st = document.createElement("style");
+    st.id = "ciavia-safari-fix-style";
+    st.textContent = `
+      html, body {
+        -webkit-overflow-scrolling: touch;
+      }
+      body.ciavia-modal-open {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+      }
+      body.ciavia-modal-open #ciav-float-dock {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      .ct-modal-bg,
+      .ciavia-sup-backdrop,
+      #ciav-quick-tester-backdrop {
+        padding-top: max(14px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+        overscroll-behavior: contain;
+      }
+      .ct-modal,
+      .ciavia-sup-box,
+      #ciav-quick-tester-box {
+        max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+      }
+      .ct-modal-head,
+      .ciavia-sup-head,
+      .cqt-head {
+        position: sticky;
+        top: -18px;
+        z-index: 10;
+        background: var(--card, #1e293b);
+        padding-top: 6px;
+        margin-top: -6px;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  const MODAL_OPEN_SELECTOR = [
+    ".ct-modal-bg.open",
+    ".ciavia-sup-backdrop.open",
+    "#ciav-quick-tester-backdrop.open",
+    ".modal-backdrop.open",
+    ".modal.open"
+  ].join(", ");
+
+  function syncBodyModalLock() {
+    if (!document.body) return;
+    const hasOpenModal = Boolean(document.querySelector(MODAL_OPEN_SELECTOR));
+    document.body.classList.toggle("ciavia-modal-open", hasOpenModal);
+  }
+
+  const startObserver = () => {
+    if (!document.body) return;
+    syncBodyModalLock();
+    const obs = new MutationObserver(syncBodyModalLock);
+    obs.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+      childList: true
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startObserver);
+  } else {
+    startObserver();
+  }
 })();

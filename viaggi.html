@@ -72,12 +72,13 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(160deg, var(--bg), var(--bg-end));
       color: var(--text);
       padding: 16px 14px;
       line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* SPAZIO DI SICUREZZA PER DOCK MOBILE DI quota.js */
@@ -380,7 +381,8 @@
       border-color: transparent;
       color: #fff;
     }
-    .btn-soft.night:hover { filter: brightness(1.08); }
+    .btn-soft.night:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-soft:disabled { opacity: 0.48; cursor: not-allowed; }
     .btn-soft.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #fff; }
     .btn-soft.wa:hover { background: var(--wa-hover); }
     .btn-soft.call { background: var(--teal-bg); border-color: transparent; color: var(--teal-text); }
@@ -407,7 +409,6 @@
     .badge.purple { background: var(--purple-bg); color: var(--purple-text); border-color: transparent; }
     .badge.teal { background: var(--teal-bg); color: var(--teal-text); border-color: transparent; }
     .badge.sky { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
-    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: transparent; }
 
     .status-line {
       padding: 10px 12px;
@@ -567,8 +568,37 @@
       border-radius: 14px;
     }
 
-    /* DOCUMENTO CREA SERATA */
-    .serata-modal { max-width: 660px; }
+    /* CREA SERATA: PICKER TIPO SERATA & DOCUMENTO */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mood-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: 0.15s;
+    }
+    .mood-card:hover { border-color: #8b5cf6; }
+    .mood-card.active {
+      border-color: #8b5cf6;
+      background: rgba(139, 92, 246, 0.16);
+      box-shadow: 0 0 0 1px #8b5cf6;
+    }
+    .mood-ico { font-size: 26px; line-height: 1; }
+    .mood-lbl { font-size: 13.5px; font-weight: 800; }
+
     .serata-hero {
       border-radius: 16px;
       padding: 18px 16px;
@@ -616,9 +646,17 @@
       color: #fff;
     }
 
+    .serata-section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
     .serata-section-title {
-      margin: 6px 0 0;
-      font-size: 12.5px;
+      margin: 0;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -738,7 +776,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
-      .form-grid, .serata-grid-2 { grid-template-columns: 1fr; }
+      .form-grid, .serata-grid-2, .mood-grid { grid-template-columns: 1fr; }
     }
 
     /* STAMPA / SALVA PDF PULITA DEL DOCUMENTO SERATA */
@@ -748,19 +786,11 @@
         color: #0f172a !important;
         padding: 0 !important;
       }
-      .container, .toast, #diaryModal, #weatherModal, #infoModal, .no-print {
+      .top-bar, .ct-top-strip, #ctActiveBar, .toast, #diaryModal, #weatherModal, #infoModal, .no-print {
         display: none !important;
       }
-      #serataModal {
-        position: static !important;
-        display: block !important;
-        background: transparent !important;
-        padding: 0 !important;
-      }
-      #serataModal .ct-modal {
-        max-width: 100% !important;
-        max-height: none !important;
-        overflow: visible !important;
+      .container { padding-bottom: 0 !important; }
+      #ctStage {
         border: none !important;
         box-shadow: none !important;
         background: #fff !important;
@@ -784,7 +814,7 @@
 <body>
   <div class="container">
     <!-- TESTATA PULITA STILE CONTROTESI -->
-    <header class="top-bar">
+    <header class="top-bar no-print">
       <div class="brand-left">
         <img src="Assets/app_icon.ico" alt="Ciav" class="brand-logo" />
         <div class="brand-text">
@@ -805,7 +835,7 @@
     </header>
 
     <!-- STRIP SUPERIORE COMPATTA -->
-    <div class="ct-top-strip">
+    <div class="ct-top-strip no-print">
       <div class="ct-strip-left">
         <button type="button" id="btnCityPill" class="ct-pill-btn" title="Cambia città">📍 Scegli città</button>
         <button type="button" id="btnWeatherPill" class="ct-pill-btn weather hidden" title="Meteo weekend e link rapidi (0 token)">🌦️ Meteo</button>
@@ -820,8 +850,8 @@
       </div>
     </div>
 
-    <!-- BARRA ATTIVA RAPIDA (COMPARE QUANDO SEI DENTRO UNO DEI 3 MODULI) -->
-    <div id="ctActiveBar" class="ct-active-bar hidden">
+    <!-- BARRA ATTIVA RAPIDA (SWITCH TRA I 3 MODULI) -->
+    <div id="ctActiveBar" class="ct-active-bar hidden no-print">
       <button type="button" class="tab-pill" data-switch-tab="tickets">✈️ Biglietti</button>
       <button type="button" class="tab-pill" data-switch-tab="stay">🏨 Dormire</button>
       <button type="button" class="tab-pill" data-switch-tab="events">🎭 Eventi</button>
@@ -863,7 +893,7 @@
         </div>
 
         <div class="btn-row" style="justify-content:center;">
-          <button type="button" id="btnFreeSerataFromChoice" class="btn-soft night">🌙 Crea Serata completa (1 ⚡)</button>
+          <button type="button" id="btnFreeSerataFromChoice" class="btn-soft night">🌙 Crea Serata</button>
           <button type="button" id="btnOpenWeatherFromChoice" class="ct-icon-btn">🌦️ Meteo & Link (0 ⚡)</button>
         </div>
       </div>
@@ -983,6 +1013,50 @@
           <div id="result-events" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </div>
+
+      <!-- 6. VISTA DEDICATA CREA SERATA (SCELTA TIPO SERATA + DOCUMENTO MODIFICABILE) -->
+      <div id="viewSerata" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="item-top no-print" style="align-items:center;">
+          <button type="button" class="ct-icon-btn" id="btnBackFromSerata">← Indietro</button>
+          <strong id="serataHeaderLabel" style="font-size:14px;">🌙 Crea Serata</strong>
+        </div>
+
+        <div id="serata-mood-view" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="serataContextBanner" class="advice-box hidden"></div>
+
+          <div class="mood-grid" id="serataMoodGrid">
+            <button type="button" class="mood-card active" data-mood="mix">
+              <span class="mood-ico">✨</span>
+              <span class="mood-lbl">Mix</span>
+            </button>
+            <button type="button" class="mood-card" data-mood="coppia">
+              <span class="mood-ico">💑</span>
+              <span class="mood-lbl">Coppia</span>
+            </button>
+            <button type="button" class="mood-card" data-mood="amici">
+              <span class="mood-ico">🍻</span>
+              <span class="mood-lbl">Amici</span>
+            </button>
+            <button type="button" class="mood-card" data-mood="concerti">
+              <span class="mood-ico">🎸</span>
+              <span class="mood-lbl">Concerti / Live</span>
+            </button>
+            <button type="button" class="mood-card" data-mood="teatro">
+              <span class="mood-ico">🎭</span>
+              <span class="mood-lbl">Teatro / Cinema</span>
+            </button>
+            <button type="button" class="mood-card" data-mood="trasgressiva">
+              <span class="mood-ico">🔥</span>
+              <span class="mood-lbl">Trasgressiva</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnConfirmCreateSerata">🌙 Crea Serata (1 ⚡)</button>
+          <div id="status-serata" class="status-line hidden"></div>
+        </div>
+
+        <div id="serata-doc-view" class="hidden" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
     </section>
   </div>
 
@@ -1009,18 +1083,7 @@
     </div>
   </div>
 
-  <!-- MODALE 3: DOCUMENTO CREA SERATA -->
-  <div id="serataModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="serataModalTitle">
-    <div class="ct-modal serata-modal modal-box">
-      <div class="ct-modal-head no-print">
-        <h2 id="serataModalTitle">🌙 Piano Serata</h2>
-        <button type="button" id="btnCloseSerata" class="ct-icon-btn">✕</button>
-      </div>
-      <div id="serataBody" style="display:flex; flex-direction:column; gap:12px;"></div>
-    </div>
-  </div>
-
-  <!-- MODALE 4: INFO -->
+  <!-- MODALE 3: INFO -->
   <div id="infoModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="ct-modal modal-box">
       <div class="ct-modal-head">
@@ -1032,7 +1095,7 @@
         <li><strong>✈️ Biglietti & Date:</strong> confronta aereo, treno e bus sulla tratta scelta (1 token).</li>
         <li><strong>🏨 Dormire:</strong> zone migliori, hotel, B&B e ostelli con link diretto a Booking e Maps (1 token).</li>
         <li><strong>🎭 Eventi & Locali:</strong> concerti, birrerie, underground, teatro, cinema e sagre con export calendario <code>.ics</code> (1 token).</li>
-        <li><strong>🌙 Crea Serata:</strong> con 1 click crea il piano completo (aperitivo, cena, evento, dopo-serata, trasporti, hotel in zona e budget) salvabile o stampabile in PDF (1 token).</li>
+        <li><strong>🌙 Crea Serata:</strong> scegli il tipo di serata, scambia le tappe al volo e salva o stampa in PDF.</li>
         <li><strong>🌦️ Meteo & Link (0 token):</strong> previsioni weekend e portali ufficiali sempre gratis.</li>
       </ul>
       <p class="muted">Tutto ciò che salvi con ⭐ finisce in <strong>🎒 Diario Viaggi</strong>, diviso per città e sincronizzato in Cloud.</p>
@@ -1054,14 +1117,21 @@
 
       const state = {
         activeCity: "",
-        stage: "city-pick", // "city-pick" | "choice" | "tickets" | "stay" | "events"
+        stage: "city-pick", // "city-pick" | "choice" | "tickets" | "stay" | "events" | "serata"
+        prevStageBeforeSerata: "choice",
         eventCat: "tutti",
         weatherDays: [],
 
         lastTickets: null,
         lastStay: null,
         lastEvents: { items: [], advice: "", label: "" },
-        lastSerata: null,
+
+        serataMood: "mix",
+        serataSeedCtx: null,
+        serataPlan: null,
+        serataCity: "",
+        serataDiaryId: null,
+        serataSeenNames: new Set(),
 
         diaryView: "cities", // "cities" | "list"
         diaryCity: null,
@@ -1121,7 +1191,7 @@
         if (!text) return;
         try {
           await navigator.clipboard.writeText(text);
-          showToast("📋 Copiato negli appunti!");
+          showToast("📋 Copiato");
         } catch { showToast("⚠️ Copia non riuscita"); }
       }
 
@@ -1162,9 +1232,9 @@
         const data = await res.json().catch(() => ({}));
         syncQuota(data);
         if (res.status === 429 || data.codice === "GEMINI_QUOTA_EXCEEDED") {
-          throw new Error(data.errore || "⏳ Servizio momentaneamente saturo. Token non scalato.");
+          throw new Error(data.errore || "⏳ Limite raggiunto. Token non scalato.");
         }
-        if (!res.ok) throw new Error(data.errore || data.error || "Errore durante la richiesta.");
+        if (!res.ok) throw new Error(data.errore || data.error || "Errore richiesta.");
         return data;
       }
 
@@ -1235,12 +1305,13 @@
         const list = getSavedItems();
         const cityFolder = String(entry.cityFolder || state.activeCity || "Generale").trim();
         if (isItemInDiary(cityFolder, entry.title)) {
-          showToast("ℹ️ Già salvato nel Diario");
+          showToast("ℹ️ Già nel Diario");
           if (btnEl) { btnEl.classList.add("saved"); btnEl.textContent = "✅"; btnEl.disabled = true; }
           return false;
         }
+        const newId = "vg_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
         list.unshift({
-          id: "vg_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+          id: newId,
           cityFolder,
           category: entry.category || "Eventi & Locali",
           subCategory: entry.subCategory || "",
@@ -1266,6 +1337,29 @@
         persistSavedItems(list);
         if (btnEl) { btnEl.classList.add("saved"); btnEl.textContent = "✅"; btnEl.disabled = true; }
         showToast(`🎒 Salvato in ${cityFolder}`);
+        return newId;
+      }
+
+      function updateDiarySerata(diaryId, entry) {
+        if (!diaryId || !entry) return false;
+        if (window.CreaBuildQuota && typeof window.CreaBuildQuota.requireAccountForSave === "function") {
+          if (!window.CreaBuildQuota.requireAccountForSave()) return false;
+        }
+        const list = getSavedItems();
+        const idx = list.findIndex(x => x.id === diaryId);
+        if (idx === -1) return saveToDiary(entry);
+        list[idx] = {
+          ...list[idx],
+          title: entry.title || list[idx].title,
+          meta: entry.meta || list[idx].meta,
+          price: entry.price || list[idx].price,
+          description: entry.description || list[idx].description,
+          shareText: entry.shareText || list[idx].shareText,
+          serataData: entry.serataData || list[idx].serataData,
+          savedAt: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+        };
+        persistSavedItems(list);
+        showToast("💾 Diario aggiornato");
         return true;
       }
 
@@ -1343,13 +1437,14 @@
       // --- NAVIGAZIONE STAGE ---
       function setStage(stage) {
         state.stage = stage;
-        ["viewCityPick", "viewChoice", "viewTickets", "viewStay", "viewEvents"].forEach(id => $(id).classList.add("hidden"));
+        ["viewCityPick", "viewChoice", "viewTickets", "viewStay", "viewEvents", "viewSerata"].forEach(id => $(id).classList.add("hidden"));
 
         if (stage === "city-pick") $("viewCityPick").classList.remove("hidden");
         else if (stage === "choice") $("viewChoice").classList.remove("hidden");
         else if (stage === "tickets") $("viewTickets").classList.remove("hidden");
         else if (stage === "stay") $("viewStay").classList.remove("hidden");
         else if (stage === "events") $("viewEvents").classList.remove("hidden");
+        else if (stage === "serata") $("viewSerata").classList.remove("hidden");
 
         const inModule = ["tickets", "stay", "events"].includes(stage);
         $("ctActiveBar").classList.toggle("hidden", !inModule);
@@ -1358,6 +1453,7 @@
         document.querySelectorAll("[data-switch-tab]").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.switchTab === stage);
         });
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
       function applyCity(city) {
@@ -1378,12 +1474,13 @@
         $("stay-city-label").textContent = clean;
         $("stay-booking-link").href = `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(clean)}`;
         $("stay-maps-link").href = `https://www.google.com/maps/search/${encodeURIComponent("hotel b&b ostelli " + clean)}`;
-        $("btnFreeSerataFromChoice").textContent = `🌙 Crea Serata a ${clean} (1 ⚡)`;
+        $("btnFreeSerataFromChoice").textContent = `🌙 Crea Serata • ${clean}`;
 
         if (changed) {
           state.lastTickets = null;
           state.lastStay = null;
           state.lastEvents = { items: [], advice: "", label: "" };
+          state.serataPlan = null;
           toggleSubView("tickets", "input");
           toggleSubView("stay", "input");
           toggleSubView("events", "input");
@@ -1440,99 +1537,157 @@
       });
 
       // =====================================================
-      // CREA SERATA (DOCUMENTO STILOSO + STAMPA/PDF + DIARIO)
+      // CREA SERATA (SCELTA TIPO + ALTERNATIVA 0⚡ + ANTI-RIPETIZIONE)
       // =====================================================
+      function collectSerataNames(plan) {
+        const names = [];
+        (plan?.tappe || []).forEach(t => {
+          if (t?.nome) names.push(t.nome);
+          if (t?.alternativa?.nome) names.push(t.alternativa.nome);
+        });
+        (plan?.alloggi_zona || []).forEach(a => {
+          if (a?.nome) names.push(a.nome);
+        });
+        return names;
+      }
+
+      function rememberSerataNames(plan) {
+        collectSerataNames(plan).forEach(n => state.serataSeenNames.add(String(n).trim().toLowerCase()));
+      }
+
+      function openSerataMoodPicker(ctx = {}) {
+        const city = String(ctx.citta || state.activeCity || "").trim();
+        if (!city) { showToast("⚠️ Scegli prima una città"); return; }
+
+        $("diaryModal").classList.remove("open");
+        if (state.stage !== "serata") {
+          state.prevStageBeforeSerata = state.stage || "choice";
+        }
+        state.serataCity = city;
+        state.serataSeedCtx = ctx;
+        state.serataDiaryId = ctx.diaryId || null;
+        state.serataMood = "mix";
+        state.serataSeenNames = new Set();
+        if (ctx.titolo) state.serataSeenNames.add(String(ctx.titolo).trim().toLowerCase());
+
+        document.querySelectorAll("#serataMoodGrid .mood-card").forEach(c => {
+          c.classList.toggle("active", c.dataset.mood === "mix");
+        });
+
+        const banner = $("serataContextBanner");
+        if (ctx.titolo) {
+          banner.textContent = "✨ " + ctx.titolo + (ctx.luogo ? " • " + ctx.luogo : "");
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+
+        $("serataHeaderLabel").textContent = `🌙 ${city}`;
+        setStatus("status-serata", "");
+        $("serata-doc-view").classList.add("hidden");
+        $("serata-mood-view").classList.remove("hidden");
+        setStage("serata");
+      }
+
+      document.querySelectorAll("#serataMoodGrid .mood-card").forEach(card => {
+        card.onclick = () => {
+          state.serataMood = card.dataset.mood || "mix";
+          document.querySelectorAll("#serataMoodGrid .mood-card").forEach(c => c.classList.toggle("active", c === card));
+        };
+      });
+
+      $("btnBackFromSerata").onclick = () => {
+        if (!$("serata-doc-view").classList.contains("hidden") && !state.serataDiaryId) {
+          $("serata-doc-view").classList.add("hidden");
+          $("serata-mood-view").classList.remove("hidden");
+          return;
+        }
+        setStage(state.prevStageBeforeSerata || "choice");
+      };
+
       function buildSerataShareText(data, city) {
         const lines = [
-          `🌙 *${data.titolo_serata || "Piano Serata"}*`,
-          data.sottotitolo ? `📍 ${data.sottotitolo}` : `📍 ${city}`,
-          data.budget_stimato ? `💶 Budget stimato: ${data.budget_stimato}` : "",
+          `🌙 *${data.titolo_serata || "Serata"}*`,
+          `📍 ${data.sottotitolo || city}`,
+          data.budget_stimato ? `💶 ${data.budget_stimato}` : "",
           data.riepilogo ? `\n${data.riepilogo}` : ""
         ];
-
-        const tappe = Array.isArray(data.tappe) ? data.tappe : [];
-        if (tappe.length) {
-          lines.push("\n🗓️ *TIMELINE SERATA*");
-          tappe.forEach(t => {
-            lines.push(`• ${t.orario ? t.orario + " — " : ""}${t.fase ? t.fase + ": " : ""}*${t.nome || ""}*${t.prezzo ? ` (${t.prezzo})` : ""}${t.descrizione ? `\n  ${t.descrizione}` : ""}`);
-          });
-        }
-
+        (data.tappe || []).forEach(t => {
+          lines.push(`\n• ${t.orario ? t.orario + " — " : ""}${t.fase ? t.fase + ": " : ""}*${t.nome || ""}*${t.prezzo ? ` (${t.prezzo})` : ""}${t.descrizione ? `\n  ${t.descrizione}` : ""}`);
+        });
         const ca = data.come_arrivarci || {};
         if (ca.mezzi || ca.parcheggio) {
-          lines.push("\n🚇 *COME ARRIVARCI*");
-          if (ca.mezzi) lines.push(`• Mezzi: ${ca.mezzi}`);
-          if (ca.parcheggio) lines.push(`• Parcheggio: ${ca.parcheggio}`);
-          if (ca.note) lines.push(`• Note: ${ca.note}`);
+          lines.push("\n🚇 *Arrivo*");
+          if (ca.mezzi) lines.push(`• ${ca.mezzi}`);
+          if (ca.parcheggio) lines.push(`• ${ca.parcheggio}`);
         }
-
-        const alloggi = Array.isArray(data.alloggi_zona) ? data.alloggi_zona : [];
-        if (alloggi.length) {
-          lines.push("\n🏨 *DORMIRE IN ZONA*");
-          alloggi.forEach(a => {
-            lines.push(`• ${a.nome}${a.tipo ? ` (${a.tipo})` : ""}${a.fascia_prezzo ? ` • ${a.fascia_prezzo}` : ""}${a.distanza ? ` — ${a.distanza}` : ""}`);
-          });
-        }
-
-        const portare = Array.isArray(data.cosa_portare) ? data.cosa_portare : [];
-        if (portare.length) {
-          lines.push("\n🎒 *COSA PORTARE*");
-          portare.forEach(p => lines.push(`• ${p}`));
-        }
-
+        (data.alloggi_zona || []).forEach(a => {
+          lines.push(`\n🏨 ${a.nome}${a.fascia_prezzo ? ` (${a.fascia_prezzo})` : ""}${a.distanza ? ` — ${a.distanza}` : ""}`);
+        });
         return lines.filter(Boolean).join("\n");
       }
 
-      function renderSerataDocument(data, city, alreadySaved = false) {
-        const cleanCity = String(city || state.activeCity || "Città").trim();
+      function buildSerataDiaryEntry(data, city) {
+        const title = data.titolo_serata || `Serata a ${city}`;
+        return {
+          cityFolder: city,
+          category: "Serata",
+          subCategory: "Serata",
+          title,
+          meta: data.sottotitolo || city,
+          price: data.budget_stimato || "",
+          description: data.riepilogo || "",
+          shareText: buildSerataShareText(data, city),
+          serataData: data
+        };
+      }
+
+      function renderSerataDocument() {
+        const data = state.serataPlan;
+        const cleanCity = state.serataCity || state.activeCity || "Città";
+        if (!data) return;
+
         const title = data.titolo_serata || `Serata a ${cleanCity}`;
         const shareText = buildSerataShareText(data, cleanCity);
-        const isSaved = alreadySaved || isItemInDiary(cleanCity, title);
+        const isSaved = Boolean(state.serataDiaryId) || isItemInDiary(cleanCity, title);
         const tappe = Array.isArray(data.tappe) ? data.tappe : [];
         const alloggi = Array.isArray(data.alloggi_zona) ? data.alloggi_zona : [];
         const ca = data.come_arrivarci || {};
         const portare = Array.isArray(data.cosa_portare) ? data.cosa_portare : [];
         const extra = Array.isArray(data.consigli_extra) ? data.consigli_extra : [];
 
-        state.lastSerata = {
-          cityFolder: cleanCity,
-          category: "Serata",
-          subCategory: "Piano Serata",
-          title,
-          meta: data.sottotitolo || cleanCity,
-          price: data.budget_stimato || "",
-          description: data.riepilogo || "",
-          shareText,
-          serataData: data
-        };
-
-        $("serataModalTitle").textContent = `🌙 Serata • ${cleanCity}`;
-        $("serataBody").innerHTML = `
-          <div class="btn-row no-print" style="justify-content:flex-end;">
-            <button type="button" id="btnSaveSerataDoc" class="btn-soft ${isSaved ? "saved" : "primary"}" ${isSaved ? "disabled" : ""}>${isSaved ? "✅ Salvata" : "⭐ Salva nel Diario"}</button>
-            <button type="button" id="btnCopySerataDoc" class="btn-soft">📋 Copia</button>
-            <button type="button" id="btnWaSerataDoc" class="btn-soft wa">💬 WhatsApp</button>
-            <button type="button" id="btnPrintSerataDoc" class="btn-soft">📄 Stampa / PDF</button>
+        $("serataHeaderLabel").textContent = `🌙 ${cleanCity}`;
+        $("serata-doc-view").innerHTML = `
+          <div class="btn-row no-print">
+            ${state.serataDiaryId
+              ? `<button type="button" id="btnUpdateSerataDiary" class="btn-soft primary">💾 Salva modifiche</button>`
+              : `<button type="button" id="btnSaveSerataDoc" class="btn-soft ${isSaved ? "saved" : "primary"}" ${isSaved ? "disabled" : ""}>${isSaved ? "✅" : "⭐"}</button>`}
+            <button type="button" id="btnRerollAllSerata" class="btn-soft night">✨ Rifai serata (1 ⚡)</button>
+            <button type="button" id="btnCopySerataDoc" class="btn-soft">📋</button>
+            <button type="button" id="btnWaSerataDoc" class="btn-soft wa">💬</button>
+            <button type="button" id="btnPrintSerataDoc" class="btn-soft">📄 PDF</button>
           </div>
 
+          <div id="status-serata-doc" class="status-line hidden no-print"></div>
+
           <div class="serata-hero">
-            <span class="serata-hero-kicker">✨ Guida Serata Ciav • ${escapeHtml(cleanCity)}</span>
+            <span class="serata-hero-kicker">🌙 ${escapeHtml(cleanCity)}</span>
             <h3>${escapeHtml(title)}</h3>
             ${data.sottotitolo ? `<p style="font-weight:700; color:#c4b5fd;">${escapeHtml(data.sottotitolo)}</p>` : ""}
             ${data.riepilogo ? `<p>${escapeHtml(data.riepilogo)}</p>` : ""}
             <div class="serata-hero-meta">
               ${data.budget_stimato ? `<span class="serata-pill">💶 ${escapeHtml(data.budget_stimato)}</span>` : ""}
               <span class="serata-pill">🗓️ ${tappe.length} tappe</span>
-              ${alloggi.length ? `<span class="serata-pill">🏨 ${alloggi.length} alloggi vicini</span>` : ""}
             </div>
           </div>
 
           ${tappe.length ? `
-            <div class="serata-section-title">🗓️ Programma della serata</div>
+            <div class="serata-section-title">🗓️ Tappe</div>
             <div class="serata-timeline">
-              ${tappe.map(t => {
+              ${tappe.map((t, idx) => {
                 const mapsQ = t.query_maps || `${t.nome || ""} ${cleanCity}`;
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQ)}`;
+                const hasAlt = Boolean(t.alternativa && String(t.alternativa.nome || "").trim());
                 return `
                   <div class="serata-step">
                     <div class="serata-step-head">
@@ -1546,7 +1701,9 @@
                     ${t.zona ? `<div class="item-meta" style="color:var(--primary); font-weight:700;">📍 ${escapeHtml(t.zona)}</div>` : ""}
                     ${t.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(t.descrizione)}</div>` : ""}
                     <div class="btn-row no-print">
-                      <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Apri su Maps</a>
+                      <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                      ${hasAlt ? `<button type="button" class="btn-soft" data-swap-alt="${idx}">🔄 Alternativa</button>` : ""}
+                      <button type="button" class="btn-soft" data-regen-step="${idx}">✨ Nuova (1 ⚡)</button>
                     </div>
                   </div>
                 `;
@@ -1555,16 +1712,19 @@
           ` : ""}
 
           ${(ca.mezzi || ca.parcheggio || ca.note) ? `
-            <div class="serata-section-title">🚇 Come arrivarci & Parcheggio</div>
+            <div class="serata-section-title">🚇 Arrivo</div>
             <div class="item-card">
-              ${ca.mezzi ? `<div class="item-meta" style="color:var(--text);"><strong>🚆 Mezzi:</strong> ${escapeHtml(ca.mezzi)}</div>` : ""}
-              ${ca.parcheggio ? `<div class="item-meta" style="color:var(--text);"><strong>🅿️ Parcheggio:</strong> ${escapeHtml(ca.parcheggio)}</div>` : ""}
-              ${ca.note ? `<div class="item-meta"><strong>ℹ️ Note:</strong> ${escapeHtml(ca.note)}</div>` : ""}
+              ${ca.mezzi ? `<div class="item-meta" style="color:var(--text);"><strong>🚆</strong> ${escapeHtml(ca.mezzi)}</div>` : ""}
+              ${ca.parcheggio ? `<div class="item-meta" style="color:var(--text);"><strong>🅿️</strong> ${escapeHtml(ca.parcheggio)}</div>` : ""}
+              ${ca.note ? `<div class="item-meta"><strong>ℹ️</strong> ${escapeHtml(ca.note)}</div>` : ""}
             </div>
           ` : ""}
 
           ${alloggi.length ? `
-            <div class="serata-section-title">🏨 Hotel & B&B in zona</div>
+            <div class="serata-section-row">
+              <div class="serata-section-title">🏨 Alloggi in zona</div>
+              <button type="button" id="btnRegenHotels" class="btn-soft no-print">✨ Nuovi alloggi (1 ⚡)</button>
+            </div>
             <div class="serata-grid-2">
               ${alloggi.map(a => {
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.query_maps || (a.nome + " " + cleanCity))}`;
@@ -1594,13 +1754,13 @@
             <div class="serata-grid-2">
               ${portare.length ? `
                 <div class="item-card">
-                  <strong style="font-size:13.5px;">🎒 Cosa portare</strong>
+                  <strong style="font-size:13.5px;">🎒 Da portare</strong>
                   <ul class="info-list">${portare.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
                 </div>
               ` : ""}
               ${extra.length ? `
                 <div class="item-card">
-                  <strong style="font-size:13.5px;">💡 Consigli pratici</strong>
+                  <strong style="font-size:13.5px;">💡 Note</strong>
                   <ul class="info-list">${extra.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
                 </div>
               ` : ""}
@@ -1611,48 +1771,186 @@
         const saveBtn = $("btnSaveSerataDoc");
         if (saveBtn) {
           saveBtn.onclick = () => {
-            if (saveToDiary(state.lastSerata, saveBtn)) {
-              saveBtn.textContent = "✅ Salvata";
+            const savedId = saveToDiary(buildSerataDiaryEntry(data, cleanCity), saveBtn);
+            if (savedId) {
+              state.serataDiaryId = savedId;
+              renderSerataDocument();
             }
           };
         }
+        const updBtn = $("btnUpdateSerataDiary");
+        if (updBtn) {
+          updBtn.onclick = () => updateDiarySerata(state.serataDiaryId, buildSerataDiaryEntry(data, cleanCity));
+        }
+
         $("btnCopySerataDoc").onclick = () => copyText(shareText.replace(/\*/g, ""));
         $("btnWaSerataDoc").onclick = () => openWhatsApp(shareText);
         $("btnPrintSerataDoc").onclick = () => window.print();
+
+        // Scambio istantaneo 0 token con alternativa già pronta
+        $("serata-doc-view").querySelectorAll("[data-swap-alt]").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.swapAlt);
+            const step = state.serataPlan?.tappe?.[idx];
+            if (!step || !step.alternativa) return;
+            const prevAlt = {
+              nome: step.nome,
+              zona: step.zona,
+              prezzo: step.prezzo,
+              descrizione: step.descrizione,
+              query_maps: step.query_maps
+            };
+            const nextMain = step.alternativa;
+            state.serataPlan.tappe[idx] = {
+              ...step,
+              nome: nextMain.nome,
+              zona: nextMain.zona || step.zona,
+              prezzo: nextMain.prezzo || step.prezzo,
+              descrizione: nextMain.descrizione || step.descrizione,
+              query_maps: nextMain.query_maps || (nextMain.nome + " " + cleanCity),
+              alternativa: prevAlt
+            };
+            rememberSerataNames(state.serataPlan);
+            renderSerataDocument();
+            showToast("🔄 Alternativa applicata");
+          };
+        });
+
+        // Rigenera singola tappa (1 token, anti-ripetizione)
+        $("serata-doc-view").querySelectorAll("[data-regen-step]").forEach(btn => {
+          btn.onclick = async () => {
+            const idx = Number(btn.dataset.regenStep);
+            const step = state.serataPlan?.tappe?.[idx];
+            if (!step) return;
+            rememberSerataNames(state.serataPlan);
+            setStatus("status-serata-doc", "⏳ Cerco nuova proposta...");
+            btn.disabled = true;
+            try {
+              const res = await callApi("/viaggi", {
+                mode: "crea_serata",
+                citta: cleanCity,
+                tipo_serata: state.serataMood,
+                sezione_target: step.fase || "Tappa",
+                titolo: state.serataSeedCtx?.titolo || "",
+                escludi: [...state.serataSeenNames]
+              });
+              if (res.tappa_singola && res.tappa_singola.nome) {
+                state.serataPlan.tappe[idx] = {
+                  ...step,
+                  ...res.tappa_singola,
+                  orario: res.tappa_singola.orario || step.orario,
+                  fase: step.fase || res.tappa_singola.fase
+                };
+                rememberSerataNames(state.serataPlan);
+                renderSerataDocument();
+              } else {
+                setStatus("status-serata-doc", "");
+              }
+            } catch (err) {
+              setStatus("status-serata-doc", "⚠️ " + err.message, true);
+              btn.disabled = false;
+            }
+          };
+        });
+
+        // Rigenera alloggi in zona (1 token, anti-ripetizione)
+        const regenHotelsBtn = $("btnRegenHotels");
+        if (regenHotelsBtn) {
+          regenHotelsBtn.onclick = async () => {
+            rememberSerataNames(state.serataPlan);
+            setStatus("status-serata-doc", "⏳ Cerco nuovi alloggi...");
+            regenHotelsBtn.disabled = true;
+            try {
+              const res = await callApi("/viaggi", {
+                mode: "crea_serata",
+                citta: cleanCity,
+                tipo_serata: state.serataMood,
+                sezione_target: "alloggi",
+                titolo: state.serataSeedCtx?.titolo || "",
+                escludi: [...state.serataSeenNames]
+              });
+              if (Array.isArray(res.alloggi_zona) && res.alloggi_zona.length) {
+                state.serataPlan.alloggi_zona = res.alloggi_zona;
+                rememberSerataNames(state.serataPlan);
+                renderSerataDocument();
+              } else {
+                setStatus("status-serata-doc", "");
+              }
+            } catch (err) {
+              setStatus("status-serata-doc", "⚠️ " + err.message, true);
+              regenHotelsBtn.disabled = false;
+            }
+          };
+        }
+
+        // Rifai tutta la serata (1 token, anti-ripetizione)
+        $("btnRerollAllSerata").onclick = async () => {
+          rememberSerataNames(state.serataPlan);
+          setStatus("status-serata-doc", "⏳ Creo nuova serata...");
+          $("btnRerollAllSerata").disabled = true;
+          try {
+            const ctx = state.serataSeedCtx || {};
+            const res = await callApi("/viaggi", {
+              mode: "crea_serata",
+              citta: cleanCity,
+              tipo_serata: state.serataMood,
+              sezione_target: "tutta",
+              titolo: ctx.titolo || "",
+              luogo: ctx.luogo || "",
+              indirizzo: ctx.indirizzo || "",
+              categoria: ctx.categoria || "",
+              data_orario: ctx.data_orario || "",
+              descrizione: ctx.descrizione || "",
+              escludi: [...state.serataSeenNames]
+            });
+            if (!Array.isArray(res.tappe) || !res.tappe.length) throw new Error("Nessuna nuova serata trovata");
+            state.serataPlan = res;
+            rememberSerataNames(res);
+            renderSerataDocument();
+          } catch (err) {
+            setStatus("status-serata-doc", "⚠️ " + err.message, true);
+            $("btnRerollAllSerata").disabled = false;
+          }
+        };
       }
 
-      async function generateSerataPlan(ctx = {}) {
-        const city = String(ctx.citta || state.activeCity || "").trim();
-        if (!city) { showToast("⚠️ Scegli prima una città"); return; }
-
-        $("diaryModal").classList.remove("open");
-        $("serataModalTitle").textContent = `🌙 Piano Serata • ${city}`;
-        $("serataBody").innerHTML = `
-          <div class="status-line">✨ Sto creando la tua serata a ${escapeHtml(city)}${ctx.titolo ? " attorno a " + escapeHtml(ctx.titolo) : ""}...<br /><span style="font-weight:600; font-size:12px;">Pre-serata, evento, dopo-serata, trasporti e hotel in zona.</span></div>
-        `;
-        $("serataModal").classList.add("open");
+      $("btnConfirmCreateSerata").onclick = async () => {
+        const city = state.serataCity || state.activeCity;
+        if (!city) return;
+        const btn = $("btnConfirmCreateSerata");
+        btn.disabled = true;
+        setStatus("status-serata", "⏳...");
 
         try {
+          const ctx = state.serataSeedCtx || {};
           const res = await callApi("/viaggi", {
             mode: "crea_serata",
             citta: city,
+            tipo_serata: state.serataMood,
+            sezione_target: "tutta",
             titolo: ctx.titolo || "",
             luogo: ctx.luogo || "",
             indirizzo: ctx.indirizzo || "",
             categoria: ctx.categoria || "",
             data_orario: ctx.data_orario || "",
-            descrizione: ctx.descrizione || ""
+            descrizione: ctx.descrizione || "",
+            escludi: [...state.serataSeenNames]
           });
           if (!Array.isArray(res.tappe) || !res.tappe.length) {
-            throw new Error("Non sono riuscito a comporre la serata, riprova.");
+            throw new Error("Serata non disponibile, riprova.");
           }
-          renderSerataDocument(res, city, false);
+          state.serataPlan = res;
+          rememberSerataNames(res);
+          setStatus("status-serata", "");
+          $("serata-mood-view").classList.add("hidden");
+          $("serata-doc-view").classList.remove("hidden");
+          renderSerataDocument();
         } catch (err) {
-          $("serataBody").innerHTML = `<div class="status-line error">⚠️ ${escapeHtml(err.message)}</div>`;
+          setStatus("status-serata", "⚠️ " + err.message, true);
+        } finally {
+          btn.disabled = false;
         }
-      }
-
-      $("btnFreeSerataFromChoice").onclick = () => generateSerataPlan({ citta: state.activeCity });
+      };
 
       // =====================================================
       // MODULO 1: BIGLIETTI & DATE (/viaggi mode=viaggio)
@@ -1672,7 +1970,7 @@
 
         const btn = $("btn-submit-viaggio");
         btn.disabled = true;
-        setStatus("status-viaggio", "⏳ Confronto tratte e prezzi...");
+        setStatus("status-viaggio", "⏳...");
 
         try {
           const res = await callApi("/viaggi", { mode: "viaggio", partenza, destinazione, data, mezzo });
@@ -1683,7 +1981,7 @@
 
           const shareText = [
             `✈️ *${titolo}*`,
-            data ? `📅 Data: ${data}` : "",
+            data ? `📅 ${data}` : "",
             riepilogo ? `\n${riepilogo}` : "",
             ...opzioni.map(o => `\n• ${o.mezzo} (${o.tempo_medio || "n.d."}) • ${o.fascia_prezzo || "n.d."}\n  ${o.dettagli || ""}${safeUrl(o.sito_ufficiale) ? `\n  ${o.sito_ufficiale}` : ""}`)
           ].filter(Boolean).join("\n");
@@ -1764,11 +2062,11 @@
         if (!state.activeCity) return;
         const btn = $("btn-submit-stay");
         btn.disabled = true;
-        setStatus("status-stay", `⏳ Cerco Hotel, B&B e Ostelli a ${state.activeCity}...`);
+        setStatus("status-stay", "⏳...");
 
         try {
           const res = await callApi("/viaggi", { mode: "esplora", citta: state.activeCity, categoria: "alloggi" });
-          const titolo = res.titolo || `Dove dormire a ${state.activeCity}`;
+          const titolo = res.titolo || `Alloggi • ${state.activeCity}`;
           const riepilogo = res.riepilogo || "";
           const elementi = Array.isArray(res.elementi) ? res.elementi : [];
           const consigli = Array.isArray(res.consigli_pratici) ? res.consigli_pratici : [];
@@ -1883,7 +2181,7 @@
 
         const container = $("result-events");
         if (!items.length) {
-          container.innerHTML = `<div class="empty-state">Nessun evento o locale trovato.</div>`;
+          container.innerHTML = `<div class="empty-state">Nessun risultato.</div>`;
           return;
         }
 
@@ -1914,14 +2212,14 @@
               </div>
               ${it.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(it.descrizione)}</div>` : ""}
               <div class="btn-row">
-                <button type="button" class="btn-soft night" data-serata-ev="${idx}" title="Crea piano serata attorno a questo evento (1 token)">🌙 Serata</button>
+                <button type="button" class="btn-soft night" data-serata-ev="${idx}">🌙 Serata</button>
                 ${officialUrl ? `<a class="btn-soft primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
                 ${igUrl ? `<a class="btn-soft" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
                 ${fbUrl ? `<a class="btn-soft" href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
                 ${ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
                 <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
                 ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
-                <button type="button" class="btn-soft" data-ics-ev="${idx}" title="Aggiungi al calendario">📅</button>
+                <button type="button" class="btn-soft" data-ics-ev="${idx}" title="Calendario">📅</button>
                 <button type="button" class="btn-soft wa" data-wa-ev="${idx}" title="WhatsApp">💬</button>
                 <button type="button" class="btn-soft ${already ? "saved" : ""}" data-save-ev="${idx}" ${already ? "disabled" : ""}>${already ? "✅" : "⭐"}</button>
               </div>
@@ -1944,7 +2242,7 @@
         container.querySelectorAll("[data-serata-ev]").forEach(b => b.onclick = () => {
           const it = items[Number(b.dataset.serataEv)];
           if (!it) return;
-          generateSerataPlan({
+          openSerataMoodPicker({
             citta: state.activeCity,
             titolo: it.titolo || "",
             luogo: it.luogo || "",
@@ -1991,7 +2289,7 @@
         if (!state.activeCity) return;
         const btn = $("btn-submit-events");
         btn.disabled = true;
-        setStatus("status-events", `⏳ Cerco eventi e locali a ${state.activeCity}...`);
+        setStatus("status-events", "⏳...");
 
         try {
           const periodSel = $("ev-period");
@@ -2030,7 +2328,7 @@
         const all = getSavedItems();
 
         if (!all.length) {
-          body.innerHTML = `<div class="empty-state">Nessun elemento salvato. Usa ⭐ su biglietti, alloggi, eventi o serate per salvarli qui.</div>`;
+          body.innerHTML = `<div class="empty-state">Nessun elemento salvato. Usa ⭐ per salvarli qui.</div>`;
           return;
         }
 
@@ -2106,8 +2404,8 @@
                   ${it.description ? `<div class="item-meta" style="color:var(--text); white-space:pre-line;">${escapeHtml(it.description)}</div>` : ""}
 
                   <div class="btn-row">
-                    ${isSavedSerata ? `<button type="button" class="btn-soft night" data-open-serata-d="${escapeHtml(it.id)}">🌙 Apri Serata</button>` : ""}
-                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft night" data-build-serata-d="${escapeHtml(it.id)}" title="Crea piano serata (1 token)">🌙 Crea Serata</button>` : ""}
+                    ${isSavedSerata ? `<button type="button" class="btn-soft night" data-open-serata-d="${escapeHtml(it.id)}">🌙 Apri / Modifica</button>` : ""}
+                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft night" data-build-serata-d="${escapeHtml(it.id)}">🌙 Serata</button>` : ""}
                     ${it.bookingUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>` : ""}
                     ${it.officialUrl ? `<a class="btn-soft ${it.bookingUrl ? "" : "primary"}" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
                     ${it.igUrl ? `<a class="btn-soft" href="${escapeHtml(it.igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
@@ -2115,7 +2413,7 @@
                     ${it.ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(it.ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
                     ${it.mapsUrl ? `<a class="btn-soft" href="${escapeHtml(it.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>` : ""}
                     ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
-                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft" data-ics-d="${escapeHtml(it.id)}" title="Aggiungi al calendario">📅</button>` : ""}
+                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft" data-ics-d="${escapeHtml(it.id)}" title="Calendario">📅</button>` : ""}
                     <button type="button" class="btn-soft" data-copy-d="${escapeHtml(it.id)}" title="Copia">📋</button>
                     <button type="button" class="btn-soft wa" data-wa-d="${escapeHtml(it.id)}" title="WhatsApp">💬</button>
                     <button type="button" class="btn-soft danger" data-del-d="${escapeHtml(it.id)}" title="Elimina">🗑️</button>
@@ -2152,14 +2450,24 @@
           const it = getSavedItems().find(x => x.id === b.dataset.openSerataD);
           if (it && it.serataData) {
             $("diaryModal").classList.remove("open");
-            renderSerataDocument(it.serataData, it.cityFolder, true);
-            $("serataModal").classList.add("open");
+            if (state.stage !== "serata") state.prevStageBeforeSerata = state.stage || "choice";
+            state.serataCity = it.cityFolder;
+            state.serataDiaryId = it.id;
+            state.serataPlan = JSON.parse(JSON.stringify(it.serataData));
+            state.serataSeedCtx = { titolo: it.title };
+            state.serataSeenNames = new Set();
+            rememberSerataNames(state.serataPlan);
+            $("serataContextBanner").classList.add("hidden");
+            $("serata-mood-view").classList.add("hidden");
+            $("serata-doc-view").classList.remove("hidden");
+            setStage("serata");
+            renderSerataDocument();
           }
         });
         body.querySelectorAll("[data-build-serata-d]").forEach(b => b.onclick = () => {
           const it = getSavedItems().find(x => x.id === b.dataset.buildSerataD);
           if (it) {
-            generateSerataPlan({
+            openSerataMoodPicker({
               citta: it.cityFolder,
               titolo: it.title,
               luogo: it.location,
@@ -2193,10 +2501,11 @@
         });
         body.querySelectorAll("[data-del-d]").forEach(b => b.onclick = () => {
           state.openDiaryIds.delete(b.dataset.delD);
+          if (state.serataDiaryId === b.dataset.delD) state.serataDiaryId = null;
           const next = getSavedItems().filter(x => x.id !== b.dataset.delD);
           persistSavedItems(next);
           renderDiaryModal();
-          showToast("🗑️ Rimosso dal Diario");
+          showToast("🗑️ Rimosso");
         });
       }
 
@@ -2206,7 +2515,7 @@
       function openWeatherModal() {
         const city = state.activeCity || "Italia";
         const enc = encodeURIComponent(city);
-        $("weatherTitle").textContent = `🌦️ ${city} • Meteo & Link`;
+        $("weatherTitle").textContent = `🌦️ ${city}`;
 
         $("weatherBox").innerHTML = state.weatherDays.length
           ? `<div class="weather-strip">${state.weatherDays.map(d => `
@@ -2219,14 +2528,14 @@
           : "";
 
         const links = [
-          { label: "🏨 Booking — Hotel & B&B", url: `https://www.booking.com/searchresults.it.html?ss=${enc}` },
-          { label: "🗺️ Google Maps — Esplora zona", url: `https://www.google.com/maps/search/${enc}` },
-          { label: "🍺 Birrerie & Locali su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("birrerie pub locali " + city)}` },
-          { label: "🎸 Circoli & Live Club su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("circolo arci live club musica dal vivo " + city)}` },
-          { label: "🎧 Serate, Live & DJ Set", url: `https://www.google.com/search?q=${encodeURIComponent("serate musica dal vivo dj set club " + city)}` },
-          { label: "🎫 TicketOne — Concerti & Spettacoli", url: `https://www.ticketone.it/search/?searchterm=${enc}` },
-          { label: "🎟️ Vivaticket — Teatro & Eventi", url: `https://www.vivaticket.com/it/search?q=${enc}` },
-          { label: "✨ Eventi questo weekend (Google)", url: `https://www.google.com/search?q=${encodeURIComponent("eventi questo weekend " + city)}` }
+          { label: "🏨 Booking", url: `https://www.booking.com/searchresults.it.html?ss=${enc}` },
+          { label: "🗺️ Maps", url: `https://www.google.com/maps/search/${enc}` },
+          { label: "🍺 Birrerie & Locali", url: `https://www.google.com/maps/search/${encodeURIComponent("birrerie pub locali " + city)}` },
+          { label: "🎸 Circoli & Live Club", url: `https://www.google.com/maps/search/${encodeURIComponent("circolo arci live club musica dal vivo " + city)}` },
+          { label: "🎧 Serate & DJ Set", url: `https://www.google.com/search?q=${encodeURIComponent("serate musica dal vivo dj set club " + city)}` },
+          { label: "🎫 TicketOne", url: `https://www.ticketone.it/search/?searchterm=${enc}` },
+          { label: "🎟️ Vivaticket", url: `https://www.vivaticket.com/it/search?q=${enc}` },
+          { label: "✨ Weekend", url: `https://www.google.com/search?q=${encodeURIComponent("eventi questo weekend " + city)}` }
         ];
         $("quickLinksList").innerHTML = links.map(l =>
           `<a class="radar-link-row" href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(l.label)}</span><span>↗</span></a>`
@@ -2249,9 +2558,6 @@
       $("btnOpenWeatherFromChoice").onclick = openWeatherModal;
       $("btnCloseWeather").onclick = () => $("weatherModal").classList.remove("open");
       $("weatherModal").addEventListener("click", e => { if (e.target === $("weatherModal")) $("weatherModal").classList.remove("open"); });
-
-      $("btnCloseSerata").onclick = () => $("serataModal").classList.remove("open");
-      $("serataModal").addEventListener("click", e => { if (e.target === $("serataModal")) $("serataModal").classList.remove("open"); });
 
       $("btnInfo").onclick = () => $("infoModal").classList.add("open");
       $("btnCloseInfo").onclick = () => $("infoModal").classList.remove("open");
