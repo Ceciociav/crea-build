@@ -375,6 +375,12 @@
     .btn-soft:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
     .btn-soft.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-soft.primary:hover { background: var(--primary-hover); }
+    .btn-soft.night {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-soft.night:hover { filter: brightness(1.08); }
     .btn-soft.wa { background: var(--wa-bg); border-color: var(--wa-bg); color: #fff; }
     .btn-soft.wa:hover { background: var(--wa-hover); }
     .btn-soft.call { background: var(--teal-bg); border-color: transparent; color: var(--teal-text); }
@@ -401,6 +407,7 @@
     .badge.purple { background: var(--purple-bg); color: var(--purple-text); border-color: transparent; }
     .badge.teal { background: var(--teal-bg); color: var(--teal-text); border-color: transparent; }
     .badge.sky { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: transparent; }
 
     .status-line {
       padding: 10px 12px;
@@ -560,6 +567,117 @@
       border-radius: 14px;
     }
 
+    /* DOCUMENTO CREA SERATA */
+    .serata-modal { max-width: 660px; }
+    .serata-hero {
+      border-radius: 16px;
+      padding: 18px 16px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81 55%, #4c1d95);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .serata-hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+    }
+    .serata-hero h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .serata-hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .serata-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .serata-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .serata-section-title {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .serata-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(99, 102, 241, 0.45);
+      margin-left: 6px;
+    }
+    .serata-step {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .serata-step::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #6366f1;
+      border: 2px solid var(--card);
+    }
+    .serata-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .serata-time {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #818cf8;
+    }
+    body:not(.dark-theme) .serata-time { color: #4f46e5; }
+
+    .serata-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
     /* MODALI STILE CONTROTESI */
     .ct-modal-bg {
       position: fixed;
@@ -620,7 +738,46 @@
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .serata-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* STAMPA / SALVA PDF PULITA DEL DOCUMENTO SERATA */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      .container, .toast, #diaryModal, #weatherModal, #infoModal, .no-print {
+        display: none !important;
+      }
+      #serataModal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #serataModal .ct-modal {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #0f172a !important;
+        padding: 8px !important;
+      }
+      .serata-step, .item-card {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .item-meta, .serata-section-title { color: #334155 !important; }
+      .serata-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
@@ -701,12 +858,13 @@
           <button type="button" id="pickEventsBtn" class="ct-choice-card wide">
             <span class="ct-choice-icon">🎭</span>
             <span class="ct-choice-title">Eventi, Locali & Serate</span>
-            <span class="ct-choice-sub">Concerti, birrerie, cucina, sagre • 1 ⚡</span>
+            <span class="ct-choice-sub">Concerti, birrerie, underground, sagre • 1 ⚡</span>
           </button>
         </div>
 
-        <div style="text-align:center;">
-          <button type="button" id="btnOpenWeatherFromChoice" class="ct-icon-btn">🌦️ Meteo & Link rapidi (0 ⚡)</button>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" id="btnFreeSerataFromChoice" class="btn-soft night">🌙 Crea Serata completa (1 ⚡)</button>
+          <button type="button" id="btnOpenWeatherFromChoice" class="ct-icon-btn">🌦️ Meteo & Link (0 ⚡)</button>
         </div>
       </div>
 
@@ -828,7 +986,7 @@
     </section>
   </div>
 
-  <!-- MODALE 1: DIARIO VIAGGI UNIFICATO (CITTÀ -> VOCI ESPANDIBILI) -->
+  <!-- MODALE 1: DIARIO VIAGGI UNIFICATO (CITTÀ -> VOCI MINIMIZZATE ESPANDIBILI) -->
   <div id="diaryModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="diaryTitle">
     <div class="ct-modal modal-box">
       <div class="ct-modal-head">
@@ -851,7 +1009,18 @@
     </div>
   </div>
 
-  <!-- MODALE 3: INFO -->
+  <!-- MODALE 3: DOCUMENTO CREA SERATA -->
+  <div id="serataModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="serataModalTitle">
+    <div class="ct-modal serata-modal modal-box">
+      <div class="ct-modal-head no-print">
+        <h2 id="serataModalTitle">🌙 Piano Serata</h2>
+        <button type="button" id="btnCloseSerata" class="ct-icon-btn">✕</button>
+      </div>
+      <div id="serataBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODALE 4: INFO -->
   <div id="infoModal" class="ct-modal-bg" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="ct-modal modal-box">
       <div class="ct-modal-head">
@@ -863,6 +1032,7 @@
         <li><strong>✈️ Biglietti & Date:</strong> confronta aereo, treno e bus sulla tratta scelta (1 token).</li>
         <li><strong>🏨 Dormire:</strong> zone migliori, hotel, B&B e ostelli con link diretto a Booking e Maps (1 token).</li>
         <li><strong>🎭 Eventi & Locali:</strong> concerti, birrerie, underground, teatro, cinema e sagre con export calendario <code>.ics</code> (1 token).</li>
+        <li><strong>🌙 Crea Serata:</strong> con 1 click crea il piano completo (aperitivo, cena, evento, dopo-serata, trasporti, hotel in zona e budget) salvabile o stampabile in PDF (1 token).</li>
         <li><strong>🌦️ Meteo & Link (0 token):</strong> previsioni weekend e portali ufficiali sempre gratis.</li>
       </ul>
       <p class="muted">Tutto ciò che salvi con ⭐ finisce in <strong>🎒 Diario Viaggi</strong>, diviso per città e sincronizzato in Cloud.</p>
@@ -891,6 +1061,7 @@
         lastTickets: null,
         lastStay: null,
         lastEvents: { items: [], advice: "", label: "" },
+        lastSerata: null,
 
         diaryView: "cities", // "cities" | "list"
         diaryCity: null,
@@ -1089,6 +1260,7 @@
           igUrl: entry.igUrl || "",
           fbUrl: entry.fbUrl || "",
           ytUrl: entry.ytUrl || "",
+          serataData: entry.serataData || null,
           savedAt: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         });
         persistSavedItems(list);
@@ -1206,6 +1378,7 @@
         $("stay-city-label").textContent = clean;
         $("stay-booking-link").href = `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(clean)}`;
         $("stay-maps-link").href = `https://www.google.com/maps/search/${encodeURIComponent("hotel b&b ostelli " + clean)}`;
+        $("btnFreeSerataFromChoice").textContent = `🌙 Crea Serata a ${clean} (1 ⚡)`;
 
         if (changed) {
           state.lastTickets = null;
@@ -1265,6 +1438,221 @@
           else if (t === "events") $("pickEventsBtn").click();
         };
       });
+
+      // =====================================================
+      // CREA SERATA (DOCUMENTO STILOSO + STAMPA/PDF + DIARIO)
+      // =====================================================
+      function buildSerataShareText(data, city) {
+        const lines = [
+          `🌙 *${data.titolo_serata || "Piano Serata"}*`,
+          data.sottotitolo ? `📍 ${data.sottotitolo}` : `📍 ${city}`,
+          data.budget_stimato ? `💶 Budget stimato: ${data.budget_stimato}` : "",
+          data.riepilogo ? `\n${data.riepilogo}` : ""
+        ];
+
+        const tappe = Array.isArray(data.tappe) ? data.tappe : [];
+        if (tappe.length) {
+          lines.push("\n🗓️ *TIMELINE SERATA*");
+          tappe.forEach(t => {
+            lines.push(`• ${t.orario ? t.orario + " — " : ""}${t.fase ? t.fase + ": " : ""}*${t.nome || ""}*${t.prezzo ? ` (${t.prezzo})` : ""}${t.descrizione ? `\n  ${t.descrizione}` : ""}`);
+          });
+        }
+
+        const ca = data.come_arrivarci || {};
+        if (ca.mezzi || ca.parcheggio) {
+          lines.push("\n🚇 *COME ARRIVARCI*");
+          if (ca.mezzi) lines.push(`• Mezzi: ${ca.mezzi}`);
+          if (ca.parcheggio) lines.push(`• Parcheggio: ${ca.parcheggio}`);
+          if (ca.note) lines.push(`• Note: ${ca.note}`);
+        }
+
+        const alloggi = Array.isArray(data.alloggi_zona) ? data.alloggi_zona : [];
+        if (alloggi.length) {
+          lines.push("\n🏨 *DORMIRE IN ZONA*");
+          alloggi.forEach(a => {
+            lines.push(`• ${a.nome}${a.tipo ? ` (${a.tipo})` : ""}${a.fascia_prezzo ? ` • ${a.fascia_prezzo}` : ""}${a.distanza ? ` — ${a.distanza}` : ""}`);
+          });
+        }
+
+        const portare = Array.isArray(data.cosa_portare) ? data.cosa_portare : [];
+        if (portare.length) {
+          lines.push("\n🎒 *COSA PORTARE*");
+          portare.forEach(p => lines.push(`• ${p}`));
+        }
+
+        return lines.filter(Boolean).join("\n");
+      }
+
+      function renderSerataDocument(data, city, alreadySaved = false) {
+        const cleanCity = String(city || state.activeCity || "Città").trim();
+        const title = data.titolo_serata || `Serata a ${cleanCity}`;
+        const shareText = buildSerataShareText(data, cleanCity);
+        const isSaved = alreadySaved || isItemInDiary(cleanCity, title);
+        const tappe = Array.isArray(data.tappe) ? data.tappe : [];
+        const alloggi = Array.isArray(data.alloggi_zona) ? data.alloggi_zona : [];
+        const ca = data.come_arrivarci || {};
+        const portare = Array.isArray(data.cosa_portare) ? data.cosa_portare : [];
+        const extra = Array.isArray(data.consigli_extra) ? data.consigli_extra : [];
+
+        state.lastSerata = {
+          cityFolder: cleanCity,
+          category: "Serata",
+          subCategory: "Piano Serata",
+          title,
+          meta: data.sottotitolo || cleanCity,
+          price: data.budget_stimato || "",
+          description: data.riepilogo || "",
+          shareText,
+          serataData: data
+        };
+
+        $("serataModalTitle").textContent = `🌙 Serata • ${cleanCity}`;
+        $("serataBody").innerHTML = `
+          <div class="btn-row no-print" style="justify-content:flex-end;">
+            <button type="button" id="btnSaveSerataDoc" class="btn-soft ${isSaved ? "saved" : "primary"}" ${isSaved ? "disabled" : ""}>${isSaved ? "✅ Salvata" : "⭐ Salva nel Diario"}</button>
+            <button type="button" id="btnCopySerataDoc" class="btn-soft">📋 Copia</button>
+            <button type="button" id="btnWaSerataDoc" class="btn-soft wa">💬 WhatsApp</button>
+            <button type="button" id="btnPrintSerataDoc" class="btn-soft">📄 Stampa / PDF</button>
+          </div>
+
+          <div class="serata-hero">
+            <span class="serata-hero-kicker">✨ Guida Serata Ciav • ${escapeHtml(cleanCity)}</span>
+            <h3>${escapeHtml(title)}</h3>
+            ${data.sottotitolo ? `<p style="font-weight:700; color:#c4b5fd;">${escapeHtml(data.sottotitolo)}</p>` : ""}
+            ${data.riepilogo ? `<p>${escapeHtml(data.riepilogo)}</p>` : ""}
+            <div class="serata-hero-meta">
+              ${data.budget_stimato ? `<span class="serata-pill">💶 ${escapeHtml(data.budget_stimato)}</span>` : ""}
+              <span class="serata-pill">🗓️ ${tappe.length} tappe</span>
+              ${alloggi.length ? `<span class="serata-pill">🏨 ${alloggi.length} alloggi vicini</span>` : ""}
+            </div>
+          </div>
+
+          ${tappe.length ? `
+            <div class="serata-section-title">🗓️ Programma della serata</div>
+            <div class="serata-timeline">
+              ${tappe.map(t => {
+                const mapsQ = t.query_maps || `${t.nome || ""} ${cleanCity}`;
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQ)}`;
+                return `
+                  <div class="serata-step">
+                    <div class="serata-step-head">
+                      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        ${t.orario ? `<span class="serata-time">🕒 ${escapeHtml(t.orario)}</span>` : ""}
+                        ${t.fase ? `<span class="badge purple">${escapeHtml(t.fase)}</span>` : ""}
+                      </div>
+                      ${t.prezzo ? `<span class="badge ok">${escapeHtml(t.prezzo)}</span>` : ""}
+                    </div>
+                    <strong style="font-size:14.5px;">${escapeHtml(t.nome || "Tappa")}</strong>
+                    ${t.zona ? `<div class="item-meta" style="color:var(--primary); font-weight:700;">📍 ${escapeHtml(t.zona)}</div>` : ""}
+                    ${t.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(t.descrizione)}</div>` : ""}
+                    <div class="btn-row no-print">
+                      <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Apri su Maps</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          ${(ca.mezzi || ca.parcheggio || ca.note) ? `
+            <div class="serata-section-title">🚇 Come arrivarci & Parcheggio</div>
+            <div class="item-card">
+              ${ca.mezzi ? `<div class="item-meta" style="color:var(--text);"><strong>🚆 Mezzi:</strong> ${escapeHtml(ca.mezzi)}</div>` : ""}
+              ${ca.parcheggio ? `<div class="item-meta" style="color:var(--text);"><strong>🅿️ Parcheggio:</strong> ${escapeHtml(ca.parcheggio)}</div>` : ""}
+              ${ca.note ? `<div class="item-meta"><strong>ℹ️ Note:</strong> ${escapeHtml(ca.note)}</div>` : ""}
+            </div>
+          ` : ""}
+
+          ${alloggi.length ? `
+            <div class="serata-section-title">🏨 Hotel & B&B in zona</div>
+            <div class="serata-grid-2">
+              ${alloggi.map(a => {
+                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.query_maps || (a.nome + " " + cleanCity))}`;
+                const bookingUrl = `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(a.nome + " " + cleanCity)}`;
+                return `
+                  <div class="item-card">
+                    <div class="item-top">
+                      <strong style="font-size:13.5px;">${escapeHtml(a.nome)}</strong>
+                      ${a.tipo ? `<span class="badge sky">${escapeHtml(a.tipo)}</span>` : ""}
+                    </div>
+                    <div class="item-meta">
+                      ${a.distanza ? `🚶 <strong>${escapeHtml(a.distanza)}</strong>` : ""}
+                      ${a.fascia_prezzo ? `${a.distanza ? " • " : ""}💶 <strong>${escapeHtml(a.fascia_prezzo)}</strong>` : ""}
+                    </div>
+                    ${a.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(a.descrizione)}</div>` : ""}
+                    <div class="btn-row no-print">
+                      <a class="btn-soft primary" href="${escapeHtml(bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>
+                      <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          ${(portare.length || extra.length) ? `
+            <div class="serata-grid-2">
+              ${portare.length ? `
+                <div class="item-card">
+                  <strong style="font-size:13.5px;">🎒 Cosa portare</strong>
+                  <ul class="info-list">${portare.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                </div>
+              ` : ""}
+              ${extra.length ? `
+                <div class="item-card">
+                  <strong style="font-size:13.5px;">💡 Consigli pratici</strong>
+                  <ul class="info-list">${extra.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+        `;
+
+        const saveBtn = $("btnSaveSerataDoc");
+        if (saveBtn) {
+          saveBtn.onclick = () => {
+            if (saveToDiary(state.lastSerata, saveBtn)) {
+              saveBtn.textContent = "✅ Salvata";
+            }
+          };
+        }
+        $("btnCopySerataDoc").onclick = () => copyText(shareText.replace(/\*/g, ""));
+        $("btnWaSerataDoc").onclick = () => openWhatsApp(shareText);
+        $("btnPrintSerataDoc").onclick = () => window.print();
+      }
+
+      async function generateSerataPlan(ctx = {}) {
+        const city = String(ctx.citta || state.activeCity || "").trim();
+        if (!city) { showToast("⚠️ Scegli prima una città"); return; }
+
+        $("diaryModal").classList.remove("open");
+        $("serataModalTitle").textContent = `🌙 Piano Serata • ${city}`;
+        $("serataBody").innerHTML = `
+          <div class="status-line">✨ Sto creando la tua serata a ${escapeHtml(city)}${ctx.titolo ? " attorno a " + escapeHtml(ctx.titolo) : ""}...<br /><span style="font-weight:600; font-size:12px;">Pre-serata, evento, dopo-serata, trasporti e hotel in zona.</span></div>
+        `;
+        $("serataModal").classList.add("open");
+
+        try {
+          const res = await callApi("/viaggi", {
+            mode: "crea_serata",
+            citta: city,
+            titolo: ctx.titolo || "",
+            luogo: ctx.luogo || "",
+            indirizzo: ctx.indirizzo || "",
+            categoria: ctx.categoria || "",
+            data_orario: ctx.data_orario || "",
+            descrizione: ctx.descrizione || ""
+          });
+          if (!Array.isArray(res.tappe) || !res.tappe.length) {
+            throw new Error("Non sono riuscito a comporre la serata, riprova.");
+          }
+          renderSerataDocument(res, city, false);
+        } catch (err) {
+          $("serataBody").innerHTML = `<div class="status-line error">⚠️ ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      $("btnFreeSerataFromChoice").onclick = () => generateSerataPlan({ citta: state.activeCity });
 
       // =====================================================
       // MODULO 1: BIGLIETTI & DATE (/viaggi mode=viaggio)
@@ -1526,6 +1914,7 @@
               </div>
               ${it.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(it.descrizione)}</div>` : ""}
               <div class="btn-row">
+                <button type="button" class="btn-soft night" data-serata-ev="${idx}" title="Crea piano serata attorno a questo evento (1 token)">🌙 Serata</button>
                 ${officialUrl ? `<a class="btn-soft primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
                 ${igUrl ? `<a class="btn-soft" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
                 ${fbUrl ? `<a class="btn-soft" href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
@@ -1552,6 +1941,19 @@
           ].filter(Boolean).join("\n");
         };
 
+        container.querySelectorAll("[data-serata-ev]").forEach(b => b.onclick = () => {
+          const it = items[Number(b.dataset.serataEv)];
+          if (!it) return;
+          generateSerataPlan({
+            citta: state.activeCity,
+            titolo: it.titolo || "",
+            luogo: it.luogo || "",
+            indirizzo: it.indirizzo || "",
+            categoria: it.categoria || "",
+            data_orario: it.data_orario || "",
+            descrizione: it.descrizione || ""
+          });
+        });
         container.querySelectorAll("[data-ics-ev]").forEach(b => b.onclick = () => downloadIcs(items[Number(b.dataset.icsEv)]));
         container.querySelectorAll("[data-wa-ev]").forEach(b => b.onclick = () => openWhatsApp(buildEvText(items[Number(b.dataset.waEv)])));
         container.querySelectorAll("[data-save-ev]").forEach(b => {
@@ -1628,7 +2030,7 @@
         const all = getSavedItems();
 
         if (!all.length) {
-          body.innerHTML = `<div class="empty-state">Nessun elemento salvato. Usa ⭐ su biglietti, alloggi o eventi per salvarli qui.</div>`;
+          body.innerHTML = `<div class="empty-state">Nessun elemento salvato. Usa ⭐ su biglietti, alloggi, eventi o serate per salvarli qui.</div>`;
           return;
         }
 
@@ -1659,7 +2061,7 @@
         const list = all.filter(x => String(x.cityFolder || "Generale").trim() === state.diaryCity);
         if (!list.length) { state.diaryView = "cities"; renderDiaryModal(); return; }
 
-        const catIcon = (c) => c === "Biglietti" ? "✈️" : c === "Dormire" ? "🏨" : "🎭";
+        const catIcon = (c) => c === "Biglietti" ? "✈️" : c === "Dormire" ? "🏨" : c === "Serata" ? "🌙" : "🎭";
 
         body.innerHTML = `
           <div class="item-top" style="align-items:center;">
@@ -1672,8 +2074,11 @@
             const hasPhone = cleanPhone.length >= 6;
             const locLine = [it.location, it.address].filter(Boolean).join(" — ");
             const badgeText = it.subCategory || it.category || "Salvato";
-            const badgeClass = it.category === "Eventi & Locali" ? (it.isLocale ? "teal" : "purple") : "sky";
+            const badgeClass = it.category === "Serata"
+              ? "purple"
+              : (it.category === "Eventi & Locali" ? (it.isLocale ? "teal" : "purple") : "sky");
             const hasStructuredMeta = Boolean(it.dateTime || locLine || hasPhone);
+            const isSavedSerata = it.category === "Serata" && it.serataData;
 
             return `
               <div class="item-card diary-acc ${isOpen ? "open" : ""}">
@@ -1701,6 +2106,8 @@
                   ${it.description ? `<div class="item-meta" style="color:var(--text); white-space:pre-line;">${escapeHtml(it.description)}</div>` : ""}
 
                   <div class="btn-row">
+                    ${isSavedSerata ? `<button type="button" class="btn-soft night" data-open-serata-d="${escapeHtml(it.id)}">🌙 Apri Serata</button>` : ""}
+                    ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft night" data-build-serata-d="${escapeHtml(it.id)}" title="Crea piano serata (1 token)">🌙 Crea Serata</button>` : ""}
                     ${it.bookingUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>` : ""}
                     ${it.officialUrl ? `<a class="btn-soft ${it.bookingUrl ? "" : "primary"}" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
                     ${it.igUrl ? `<a class="btn-soft" href="${escapeHtml(it.igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
@@ -1740,6 +2147,28 @@
             btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
             if (chev) chev.textContent = willOpen ? "▴" : "▾";
           };
+        });
+        body.querySelectorAll("[data-open-serata-d]").forEach(b => b.onclick = () => {
+          const it = getSavedItems().find(x => x.id === b.dataset.openSerataD);
+          if (it && it.serataData) {
+            $("diaryModal").classList.remove("open");
+            renderSerataDocument(it.serataData, it.cityFolder, true);
+            $("serataModal").classList.add("open");
+          }
+        });
+        body.querySelectorAll("[data-build-serata-d]").forEach(b => b.onclick = () => {
+          const it = getSavedItems().find(x => x.id === b.dataset.buildSerataD);
+          if (it) {
+            generateSerataPlan({
+              citta: it.cityFolder,
+              titolo: it.title,
+              luogo: it.location,
+              indirizzo: it.address,
+              categoria: it.subCategory || "",
+              data_orario: it.dateTime,
+              descrizione: it.description
+            });
+          }
         });
         body.querySelectorAll("[data-ics-d]").forEach(b => b.onclick = () => {
           const it = getSavedItems().find(x => x.id === b.dataset.icsD);
@@ -1820,6 +2249,9 @@
       $("btnOpenWeatherFromChoice").onclick = openWeatherModal;
       $("btnCloseWeather").onclick = () => $("weatherModal").classList.remove("open");
       $("weatherModal").addEventListener("click", e => { if (e.target === $("weatherModal")) $("weatherModal").classList.remove("open"); });
+
+      $("btnCloseSerata").onclick = () => $("serataModal").classList.remove("open");
+      $("serataModal").addEventListener("click", e => { if (e.target === $("serataModal")) $("serataModal").classList.remove("open"); });
 
       $("btnInfo").onclick = () => $("infoModal").classList.add("open");
       $("btnCloseInfo").onclick = () => $("infoModal").classList.remove("open");
