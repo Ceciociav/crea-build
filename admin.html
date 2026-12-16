@@ -1250,7 +1250,7 @@
       { id: "viaggi", icon: "✈️", name: "Viaggi & Città", desc: "Biglietti, alloggi, eventi e locali" },
       { id: "concorsi", icon: "📚", name: "Concorsi Pubblici", desc: "Bandi inPA, quiz e agenda studio" },
       { id: "pc_giochi", icon: "🎮", name: "PC & Giochi", desc: "Build PC, upgrade e catalogo giochi" },
-      { id: "testi", icon: "✍️", name: "Testi", desc: "Chat IA generica e Scrittura assistita" },
+      { id: "testi", icon: "✍️", name: "Testi & Lingue", desc: "Controtesi, Scrittura e Lingue" },
       { id: "ogni_giorno", icon: "🧭", name: "Ogni Giorno", desc: "Sport, Dieta e Ricambi" }
     ];
 
@@ -1265,6 +1265,7 @@
     const SUBMODULES_FUTURE = [
       { id: "ia", parentId: "testi", icon: "⚖️", name: "Controtesi", desc: "Pagina in Testi" },
       { id: "scrittura", parentId: "testi", icon: "✍️", name: "Scrittura Testi", desc: "Pagina in Testi" },
+      { id: "lingue", parentId: "testi", icon: "🌍", name: "Lingue & Traduzioni", desc: "Pagina in Testi" },
       { id: "build", parentId: "pc_giochi", icon: "🛠️", name: "Crea Build PC", desc: "Pagina in PC & Giochi" },
       { id: "giochi", parentId: "pc_giochi", icon: "🎮", name: "Cerca Giochi", desc: "Pagina in PC & Giochi" }
     ];
@@ -2544,7 +2545,8 @@
       sport: { name: "Sport (Extra AI)", web: true },
       ricambi: { name: "Ricambi Auto/Moto", web: false },
       build: { name: "PC Build & Upgrade", web: false },
-      cerca: { name: "Catalogo Giochi & Prezzi", web: true }
+      cerca: { name: "Catalogo Giochi & Prezzi", web: true },
+      lingue: { name: "Lingue & Traduzioni", web: false }
     };
 
     const PROFILE_BUTTONS = [

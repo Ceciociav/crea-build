@@ -150,6 +150,7 @@
     ricambi: "ogni_giorno",
     ia: "testi",
     scrittura: "testi",
+    lingue: "testi",
     build: "pc_giochi",
     giochi: "pc_giochi"
   };
@@ -161,6 +162,7 @@
     "giochi.html": "giochi",
     "ia.html": "ia",
     "scrittura.html": "scrittura",
+    "lingue.html": "lingue",
     "sport.html": "sport",
     "dieta.html": "dieta",
     "ricambi.html": "ricambi"
@@ -1299,7 +1301,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   if (window.__ciaviaAiLoaderInstalled) return;
   window.__ciaviaAiLoaderInstalled = true;
 
-  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta", "/sport", "/concorsi"];
+  const AI_PATHS = ["/viaggi", "/eventi", "/ricambi", "/build", "/cerca", "/prezzo", "/scrittura", "/ia", "/dieta", "/sport", "/concorsi", "/lingue"];
 
   const MESSAGES_BY_PATH = {
     "/concorsi": [
@@ -1353,6 +1355,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "/ia": [
       "Elaborazione risposta in corso...",
       "Metto in ordine i punti principali..."
+    ],
+    "/lingue": [
+      "Traduco e verifico il contesto...",
+      "Preparo pronuncia e frasi utili..."
     ]
   };
 
@@ -1567,7 +1573,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     "ciavia_giochi_searches_v1",
     "ciavia_home_layout_v2",
     "ciavia_home_layout_v3",
-    "ciavia_user_theme_override_v1"
+    "ciavia_user_theme_override_v1",
+    "ciavia_scrittura_history_v1",
+    "ciavia_lingue_saved_v1"
   ];
   const TOKEN_KEY = "creabuild_auth_token_v1";
   const API_BASE = (window.CreaBuildQuota && window.CreaBuildQuota.API_BASE) || "https://crea-build-server.onrender.com";
