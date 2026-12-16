@@ -27,6 +27,8 @@
       --hero-grad: linear-gradient(135deg, rgba(30, 58, 138, 0.36), rgba(15, 23, 42, 0.96));
       --hero-border: rgba(59, 130, 246, 0.35);
       --shadow: 0 14px 38px rgba(2, 6, 23, 0.55);
+      --logo-glow-color: rgba(6, 182, 212, 0.28);
+      --logo-glow-strong: rgba(6, 182, 212, 0.5);
     }
 
     body:not(.dark-theme).light-mode {
@@ -45,6 +47,8 @@
       --hero-grad: linear-gradient(145deg, rgba(59, 91, 253, 0.18) 0%, rgba(14, 165, 233, 0.10) 55%, rgba(255, 255, 255, 0.98) 100%);
       --hero-border: rgba(59, 91, 253, 0.24);
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --logo-glow-color: rgba(59, 91, 253, 0.2);
+      --logo-glow-strong: rgba(59, 91, 253, 0.38);
     }
 
     * { box-sizing: border-box; }
@@ -55,11 +59,124 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* --- SPLASH SCREEN MODERNO --- */
+    .ciav-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.16), transparent 60%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ciav-splash.fade-out {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .ciav-splash.hidden {
+      display: none;
+    }
+
+    .splash-logo-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px var(--logo-glow-color);
+      animation: splashBoxIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    body.light-mode .splash-logo-box {
+      background: #0f172a;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      opacity: 0;
+      animation: splashTextUp 0.5s ease 0.28s forwards;
+    }
+
+    .splash-tagline {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+      max-width: 290px;
+      line-height: 1.4;
+      opacity: 0;
+      animation: splashTextUp 0.55s ease 0.48s forwards;
+    }
+
+    /* Animazioni SVG arco + pallino */
+    .ciav-arc-path {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: ciavDrawArc 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .ciav-arc-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.35);
+      animation: ciavPopDot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s forwards;
+    }
+
+    @keyframes splashBoxIn {
+      from { opacity: 0; transform: scale(0.86); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes splashTextUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ciavDrawArc {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ciavPopDot {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes ciavLogoBreathe {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 18px var(--logo-glow-color);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 0 30px var(--logo-glow-strong);
+      }
     }
 
     .wrapper {
@@ -164,7 +281,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 0 22px var(--logo-glow-color);
+      animation: ciavLogoBreathe 3.8s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
+    body.light-mode .arc-logo-box {
+      background: #0f172a;
     }
 
     h1 {
@@ -351,9 +474,41 @@
       color: var(--muted);
       padding-top: 2px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .arc-logo-box,
+      .splash-logo-box,
+      .splash-title,
+      .splash-tagline,
+      .ciav-arc-path,
+      .ciav-arc-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- SPLASH SCREEN INIZIALE (svanisce in 1,7s o al tocco) -->
+  <div id="ciav-splash" class="ciav-splash" role="presentation" aria-hidden="true">
+    <div class="splash-logo-box" id="splash-arc-logo">
+      <svg width="58" height="58" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="splashArcGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path class="ciav-arc-path" d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#splashArcGrad)" stroke-width="13" stroke-linecap="round" />
+        <circle class="ciav-arc-dot" cx="52" cy="50" r="10.5" fill="#06b6d4" />
+      </svg>
+    </div>
+    <h2 class="splash-title" id="splash-title">Ciav</h2>
+    <p class="splash-tagline">Quello che ti serve, senza pubblicità.</p>
+  </div>
+
   <main class="wrapper">
     <section class="hero-panel">
       <div class="top-utility">
@@ -445,13 +600,16 @@
       appConfig: "ciavia_app_config_cache_v1"
     };
 
-    if (localStorage.getItem("creabuild_user_v1") && new URLSearchParams(window.location.search).get("from") !== "assistenza") {
+    const params = new URLSearchParams(window.location.search);
+
+    if (localStorage.getItem("creabuild_user_v1") && params.get("from") !== "assistenza") {
       window.location.replace("index.html");
     }
 
     let selectedMode = null;
     let deferredPrompt = null;
 
+    const splashEl = document.getElementById("ciav-splash");
     const themeBtn = document.getElementById("btn-theme");
     const themeIcon = document.getElementById("theme-icon");
     const btnShowModes = document.getElementById("btn-show-modes");
@@ -465,7 +623,24 @@
     const installHelpText = document.getElementById("install-help-text");
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+    }
+
+    function buildLogoSvg(size, gradId, start, end, dot, animated) {
+      const pathCls = animated ? ' class="ciav-arc-path"' : "";
+      const dotCls = animated ? ' class="ciav-arc-dot"' : "";
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="${gradId}" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="${start}" />
+              <stop offset="100%" stop-color="${end}" />
+            </linearGradient>
+          </defs>
+          <path${pathCls} d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#${gradId})" stroke-width="13" stroke-linecap="round" />
+          <circle${dotCls} cx="52" cy="50" r="10.5" fill="${dot}" />
+        </svg>
+      `;
     }
 
     function applyCachedBrand() {
@@ -475,32 +650,51 @@
         if (!u) return;
         const name = u.brandName || "Ciav";
         document.getElementById("welcome-title").textContent = name;
+        const splashTitle = document.getElementById("splash-title");
+        if (splashTitle) splashTitle.textContent = name;
         document.title = `Benvenuto — ${name}`;
         if (u.hideIaLabel !== false) {
           const tag = document.getElementById("welcome-tagline");
           if (tag) tag.textContent = tag.textContent.replace(/\s*\bIA\b\s*/g, " ").replace(/\s{2,}/g, " ").trim();
         }
+
+        const dot = u.logoDotColor || "#06b6d4";
+        const start = u.logoColorStart || "#ffffff";
+        const end = u.logoColorEnd || "#2563eb";
+        document.documentElement.style.setProperty("--logo-glow-color", `${dot}44`);
+        document.documentElement.style.setProperty("--logo-glow-strong", `${dot}80`);
+
         const logoBox = document.getElementById("welcome-arc-logo");
         if (logoBox) {
-          const glow = Number(u.logoGlow || 14);
-          const dot = u.logoDotColor || "#06b6d4";
-          const start = u.logoColorStart || "#ffffff";
-          const end = u.logoColorEnd || "#2563eb";
-          logoBox.style.boxShadow = glow ? `0 0 ${glow + 8}px ${dot}44` : "none";
-          logoBox.innerHTML = `
-            <svg width="50" height="50" viewBox="0 0 100 100" fill="none">
-              <defs>
-                <linearGradient id="welArcGradDyn" x1="15%" y1="15%" x2="85%" y2="85%">
-                  <stop offset="0%" stop-color="${start}" />
-                  <stop offset="100%" stop-color="${end}" />
-                </linearGradient>
-              </defs>
-              <path d="M 73 27 A 34 34 0 1 0 73 73" stroke="url(#welArcGradDyn)" stroke-width="13" stroke-linecap="round" />
-              <circle cx="52" cy="50" r="10.5" fill="${dot}" />
-            </svg>
-          `;
+          logoBox.innerHTML = buildLogoSvg(50, "welArcGradDyn", start, end, dot, false);
+        }
+        const splashLogo = document.getElementById("splash-arc-logo");
+        if (splashLogo) {
+          splashLogo.innerHTML = buildLogoSvg(58, "splashArcGradDyn", start, end, dot, true);
         }
       } catch {}
+    }
+
+    function setupSplash() {
+      if (!splashEl) return;
+      if (params.get("from") === "assistenza") {
+        splashEl.classList.add("hidden");
+        return;
+      }
+
+      let closed = false;
+      const closeSplash = () => {
+        if (closed) return;
+        closed = true;
+        splashEl.classList.add("fade-out");
+        setTimeout(() => splashEl.classList.add("hidden"), 460);
+      };
+
+      const timer = setTimeout(closeSplash, 1700);
+      splashEl.addEventListener("click", () => {
+        clearTimeout(timer);
+        closeSplash();
+      }, { once: true });
     }
 
     function isStandaloneMode() {
@@ -631,8 +825,6 @@
       }
     });
 
-    const params = new URLSearchParams(window.location.search);
-
     if (params.get("expired") === "1" || sessionStorage.getItem("ciavia_session_expired") === "1") {
       try { sessionStorage.removeItem("ciavia_session_expired"); } catch {}
       const expEl = document.getElementById("expired-notice");
@@ -647,8 +839,9 @@
       openModes();
     }
 
-    applyCachedBrand();
     applyTheme(localStorage.getItem(KEYS.theme) || "dark");
+    applyCachedBrand();
+    setupSplash();
   </script>
 </body>
 </html>
