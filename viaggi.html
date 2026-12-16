@@ -8,6 +8,7 @@
   <link rel="icon" href="Assets/app_icon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="Assets/app_icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Ciav" />
   <meta name="theme-color" content="#0f172a" />
   <style>
@@ -377,8 +378,13 @@
     .btn-soft.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-soft.primary:hover { background: var(--primary-hover); }
     .btn-soft.night {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      border-color: transparent;
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-soft.night:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
     }
     .btn-soft.night:hover:not(:disabled) { filter: brightness(1.08); }
@@ -1556,6 +1562,7 @@
       }
 
       function openSerataMoodPicker(ctx = {}) {
+        $("btnFreeSerataFromChoice").onclick = () => openSerataMoodPicker({ citta: state.activeCity });
         const city = String(ctx.citta || state.activeCity || "").trim();
         if (!city) { showToast("⚠️ Scegli prima una città"); return; }
 
