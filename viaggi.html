@@ -1416,6 +1416,12 @@
           const ytUrl = safeYouTubeUrl(it.youtube || it.link_youtube || it.video_youtube);
           const cleanPhone = String(it.telefono || "").replace(/[^\d+]/g, "");
           const hasPhone = cleanPhone.length >= 6;
+          const igHandle = String(it.instagram || "").replace(/^@+/, "").trim();
+          const igUrl = igHandle ? `https://www.instagram.com/${encodeURIComponent(igHandle)}/` : "";
+          const fbRaw = String(it.facebook || "").trim();
+          const fbUrl = fbRaw
+            ? (safeUrl(fbRaw) || `https://www.facebook.com/search/top/?q=${encodeURIComponent(fbRaw + " " + state.activeCity)}`)
+            : "";
           const already = isItemInDiary(state.activeCity, it.titolo);
 
           return `
@@ -1435,6 +1441,8 @@
               ${it.descrizione ? `<div class="item-meta" style="color:var(--text);">${escapeHtml(it.descrizione)}</div>` : ""}
               <div class="btn-row">
                 ${officialUrl ? `<a class="btn-soft primary" href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
+                ${igUrl ? `<a class="btn-soft" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
+                ${fbUrl ? `<a class="btn-soft" href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
                 ${ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
                 <a class="btn-soft" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>
                 ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
@@ -1611,6 +1619,8 @@
           : "";
 
         const links = [
+          { label: "🎸 Circoli & Live Club su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("circolo arci live club musica dal vivo " + city)}` },
+          { label: "🎧 Serate Club & Underground (RA / DICE)", url: `https://www.google.com/search?q=${encodeURIComponent(`site:ra.co OR site:dice.fm "${city}"`)}` },
           { label: "🏨 Booking — Hotel & B&B", url: `https://www.booking.com/searchresults.it.html?ss=${enc}` },
           { label: "🗺️ Google Maps — Esplora zona", url: `https://www.google.com/maps/search/${enc}` },
           { label: "🍺 Birrerie & Locali su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("birrerie pub locali " + city)}` },
