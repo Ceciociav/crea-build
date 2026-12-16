@@ -860,12 +860,13 @@
       {
         id: "testi",
         accessId: "testi",
-        title: "Testi",
+        title: "Testi & Lingue",
         icon: "✍️",
         tone: "tone-testi",
         items: [
           { id: "ia", accessId: "ia", icon: "⚖️", title: "Controtesi", tone: "tone-testi", href: "ia.html" },
-          { id: "scrittura", accessId: "scrittura", icon: "✍️", title: "Scrittura Testi", tone: "tone-testi", href: "scrittura.html" }
+          { id: "scrittura", accessId: "scrittura", icon: "✍️", title: "Scrittura Testi", tone: "tone-testi", href: "scrittura.html" },
+          { id: "lingue", accessId: "lingue", icon: "🌍", title: "Lingue & Traduzioni", tone: "tone-testi", href: "lingue.html" }
         ]
       },
       {
@@ -1089,6 +1090,12 @@
         const g = safeJsonParse("ciavia_garage_v1");
         if (Array.isArray(g) && g.length) {
           return { short: String(g.length), full: g.length === 1 ? "mezzo" : "mezzi", cls: "" };
+        }
+      }
+      if (itemId === "lingue") {
+        const l = safeJsonParse("ciavia_lingue_saved_v1");
+        if (Array.isArray(l) && l.length) {
+          return { short: String(l.length), full: l.length === 1 ? "salvato" : "salvati", cls: "" };
         }
       }
       return null;

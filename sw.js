@@ -1,4 +1,4 @@
-const CACHE_NAME = "ciavia-shell-v10";
+const CACHE_NAME = "ciavia-shell-v11";
 
 const CORE_ASSETS = [
   "./",
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   "./build.html",
   "./giochi.html",
   "./scrittura.html",
+  "./lingue.html",
   "./viaggi.html",
   "./dieta.html",
   "./sport.html",
