@@ -1013,12 +1013,24 @@
         list.unshift({
           id: "vg_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
           cityFolder,
-          category: entry.category || "Eventi & Locali", // "Biglietti" | "Dormire" | "Eventi & Locali"
+          category: entry.category || "Eventi & Locali",
+          subCategory: entry.subCategory || "",
+          isLocale: Boolean(entry.isLocale),
           title: entry.title || "Elemento salvato",
           meta: entry.meta || "",
+          price: entry.price || "",
+          dateTime: entry.dateTime || "",
+          location: entry.location || "",
+          address: entry.address || "",
+          phone: entry.phone || "",
+          description: entry.description || "",
           shareText: entry.shareText || "",
           mapsUrl: entry.mapsUrl || "",
+          bookingUrl: entry.bookingUrl || "",
           officialUrl: entry.officialUrl || "",
+          igUrl: entry.igUrl || "",
+          fbUrl: entry.fbUrl || "",
+          ytUrl: entry.ytUrl || "",
           savedAt: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
         });
         persistSavedItems(list);
@@ -1266,7 +1278,9 @@
                 cityFolder: destinazione,
                 category: "Biglietti",
                 title: label,
-                meta: `${partenza} → ${destinazione} • ${o.tempo_medio || ""} • ${o.fascia_prezzo || ""}`,
+                meta: `${partenza} → ${destinazione}${data ? " • " + data : ""} • ⏱️ ${o.tempo_medio || "n.d."}`,
+                price: o.fascia_prezzo || "",
+                description: o.dettagli || "",
                 officialUrl: safeUrl(o.sito_ufficiale),
                 shareText: `✈️ ${label} (${partenza} → ${destinazione})\n⏱️ ${o.tempo_medio || ""} • 💶 ${o.fascia_prezzo || ""}\n${o.dettagli || ""}`
               }, b);
@@ -1278,6 +1292,7 @@
             category: "Biglietti",
             title: `✈️ ${titolo}`,
             meta: `${opzioni.length} opzioni${data ? " • " + data : ""}`,
+            description: riepilogo || opzioni.map(o => `• ${o.mezzo}: ${o.tempo_medio || "n.d."} (${o.fascia_prezzo || "n.d."})`).join("\n"),
             shareText
           };
           const saveAllBtn = $("btn-save-viaggio");
@@ -1350,12 +1365,17 @@
             b.onclick = () => {
               const el = elementi[Number(b.dataset.saveS)];
               if (!el) return;
+              const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + state.activeCity))}`;
+              const bookingUrl = `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(el.nome + " " + state.activeCity)}`;
               saveToDiary({
                 cityFolder: state.activeCity,
                 category: "Dormire",
                 title: el.nome || "Alloggio",
-                meta: [el.zona_tipo, el.fascia_prezzo].filter(Boolean).join(" • "),
-                mapsUrl: `https://www.google.com/maps/search/${encodeURIComponent(el.query_maps || (el.nome + " " + state.activeCity))}`,
+                meta: el.zona_tipo || "",
+                price: el.fascia_prezzo || "",
+                description: el.descrizione || "",
+                mapsUrl,
+                bookingUrl,
                 officialUrl: safeUrl(el.sito_ufficiale),
                 shareText: `🏨 ${el.nome} (${state.activeCity})\n${el.zona_tipo || ""} ${el.fascia_prezzo || ""}\n${el.descrizione || ""}`
               }, b);
@@ -1367,6 +1387,9 @@
             category: "Dormire",
             title: `🏨 ${titolo}`,
             meta: `${elementi.length} strutture`,
+            description: riepilogo || elementi.map(el => `• ${el.nome}${el.fascia_prezzo ? " (" + el.fascia_prezzo + ")" : ""}`).join("\n"),
+            bookingUrl: `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(state.activeCity)}`,
+            mapsUrl: `https://www.google.com/maps/search/${encodeURIComponent("hotel b&b ostelli " + state.activeCity)}`,
             shareText
           };
           const saveAllBtn = $("btn-save-stay");
@@ -1395,6 +1418,16 @@
         };
       });
 
+      function buildSocialUrls(it, city) {
+        const igHandle = String(it.instagram || "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@+/, "").split(/[/?#]/)[0].trim();
+        const igUrl = igHandle ? `https://www.instagram.com/${encodeURIComponent(igHandle)}/` : "";
+        const fbRaw = String(it.facebook || "").trim();
+        const fbUrl = fbRaw
+          ? (safeUrl(fbRaw) || `https://www.facebook.com/search/top/?q=${encodeURIComponent(fbRaw + " " + (city || ""))}`)
+          : "";
+        return { igUrl, fbUrl };
+      }
+
       function renderEventsResults() {
         const { items, advice, label } = state.lastEvents;
         $("events-res-title").textContent = label || `🎭 ${state.activeCity}`;
@@ -1414,14 +1447,9 @@
           const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(placeQ);
           const officialUrl = safeUrl(it.sito || it.sito_ufficiale || it.url || it.link);
           const ytUrl = safeYouTubeUrl(it.youtube || it.link_youtube || it.video_youtube);
+          const { igUrl, fbUrl } = buildSocialUrls(it, state.activeCity);
           const cleanPhone = String(it.telefono || "").replace(/[^\d+]/g, "");
           const hasPhone = cleanPhone.length >= 6;
-          const igHandle = String(it.instagram || "").replace(/^@+/, "").trim();
-          const igUrl = igHandle ? `https://www.instagram.com/${encodeURIComponent(igHandle)}/` : "";
-          const fbRaw = String(it.facebook || "").trim();
-          const fbUrl = fbRaw
-            ? (safeUrl(fbRaw) || `https://www.facebook.com/search/top/?q=${encodeURIComponent(fbRaw + " " + state.activeCity)}`)
-            : "";
           const already = isItemInDiary(state.activeCity, it.titolo);
 
           return `
@@ -1460,6 +1488,7 @@
             `*${it.titolo || "Evento"}* (${state.activeCity})`,
             it.data_orario ? `🕒 ${it.data_orario}` : "",
             it.luogo ? `📍 ${it.luogo}${it.indirizzo ? " — " + it.indirizzo : ""}` : "",
+            it.prezzo ? `💶 ${it.prezzo}` : "",
             it.descrizione || "",
             `🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQ)}`
           ].filter(Boolean).join("\n");
@@ -1471,14 +1500,27 @@
           b.onclick = () => {
             const it = items[Number(b.dataset.saveEv)];
             if (!it) return;
+            const isLocale = String(it.tipo || "").toLowerCase() === "locale";
             const placeQ = [it.luogo || it.titolo, it.indirizzo, state.activeCity].filter(Boolean).join(" ");
+            const { igUrl, fbUrl } = buildSocialUrls(it, state.activeCity);
             saveToDiary({
               cityFolder: state.activeCity,
               category: "Eventi & Locali",
+              subCategory: it.categoria || (isLocale ? "Locale" : "Evento"),
+              isLocale,
               title: it.titolo || "Evento",
               meta: [it.data_orario, it.luogo].filter(Boolean).join(" • "),
+              price: it.prezzo || "",
+              dateTime: it.data_orario || "",
+              location: it.luogo || "",
+              address: it.indirizzo || "",
+              phone: it.telefono || "",
+              description: it.descrizione || "",
               mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(placeQ),
-              officialUrl: safeUrl(it.sito || it.sito_ufficiale || it.url),
+              officialUrl: safeUrl(it.sito || it.sito_ufficiale || it.url || it.link),
+              igUrl,
+              fbUrl,
+              ytUrl: safeYouTubeUrl(it.youtube || it.link_youtube || it.video_youtube),
               shareText: buildEvText(it)
             }, b);
           };
@@ -1521,7 +1563,7 @@
       };
 
       // =====================================================
-      // MODALE DIARIO VIAGGI (CITTÀ -> ELEMENTI)
+      // MODALE DIARIO VIAGGI (CITTÀ -> SCHEDE COMPLETE)
       // =====================================================
       function renderDiaryModal() {
         const body = $("diaryBody");
@@ -1565,25 +1607,68 @@
             <button type="button" class="ct-icon-btn" id="diaryBackBtn">← Città</button>
             <strong style="font-size:14.5px;">📁 ${escapeHtml(state.diaryCity)}</strong>
           </div>
-          ${list.map(it => `
-            <div class="item-card">
-              <div class="item-top">
-                <strong>${catIcon(it.category)} ${escapeHtml(it.title)}</strong>
-                <span class="badge">${escapeHtml(it.category || "Salvato")}</span>
+          ${list.map(it => {
+            const cleanPhone = String(it.phone || "").replace(/[^\d+]/g, "");
+            const hasPhone = cleanPhone.length >= 6;
+            const locLine = [it.location, it.address].filter(Boolean).join(" — ");
+            const badgeText = it.subCategory || it.category || "Salvato";
+            const badgeClass = it.category === "Eventi & Locali" ? (it.isLocale ? "teal" : "purple") : "sky";
+            const hasStructuredMeta = Boolean(it.dateTime || locLine || hasPhone);
+
+            return `
+              <div class="item-card">
+                <div class="item-top">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge ${badgeClass}">${catIcon(it.category)} ${escapeHtml(badgeText)}</span>
+                    ${it.price ? `<span class="badge ok">${escapeHtml(it.price)}</span>` : ""}
+                  </div>
+                  ${it.savedAt ? `<span class="item-meta" style="font-size:11px;">${escapeHtml(it.savedAt)}</span>` : ""}
+                </div>
+
+                <strong style="font-size:14.5px;">${escapeHtml(it.title)}</strong>
+
+                ${hasStructuredMeta ? `
+                  <div class="item-meta">
+                    ${it.dateTime ? `🕒 <strong>${escapeHtml(it.dateTime)}</strong><br />` : ""}
+                    ${locLine ? `📍 ${escapeHtml(locLine)}<br />` : ""}
+                    ${hasPhone ? `📞 <strong>${escapeHtml(it.phone)}</strong>` : ""}
+                  </div>
+                ` : (it.meta ? `<div class="item-meta">${escapeHtml(it.meta)}</div>` : "")}
+
+                ${it.description ? `<div class="item-meta" style="color:var(--text); white-space:pre-line;">${escapeHtml(it.description)}</div>` : ""}
+
+                <div class="btn-row">
+                  ${it.bookingUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.bookingUrl)}" target="_blank" rel="noopener noreferrer">🏨 Booking</a>` : ""}
+                  ${it.officialUrl ? `<a class="btn-soft ${it.bookingUrl ? "" : "primary"}" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐 Pagina</a>` : ""}
+                  ${it.igUrl ? `<a class="btn-soft" href="${escapeHtml(it.igUrl)}" target="_blank" rel="noopener noreferrer">📸 IG</a>` : ""}
+                  ${it.fbUrl ? `<a class="btn-soft" href="${escapeHtml(it.fbUrl)}" target="_blank" rel="noopener noreferrer">📘 FB</a>` : ""}
+                  ${it.ytUrl ? `<a class="btn-soft yt" href="${escapeHtml(it.ytUrl)}" target="_blank" rel="noopener noreferrer">▶️ YT</a>` : ""}
+                  ${it.mapsUrl ? `<a class="btn-soft" href="${escapeHtml(it.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps</a>` : ""}
+                  ${hasPhone ? `<a class="btn-soft call" href="tel:${encodeURIComponent(cleanPhone)}">📞</a>` : ""}
+                  ${it.category === "Eventi & Locali" ? `<button type="button" class="btn-soft" data-ics-d="${escapeHtml(it.id)}" title="Aggiungi al calendario">📅</button>` : ""}
+                  <button type="button" class="btn-soft" data-copy-d="${escapeHtml(it.id)}" title="Copia">📋</button>
+                  <button type="button" class="btn-soft wa" data-wa-d="${escapeHtml(it.id)}" title="WhatsApp">💬</button>
+                  <button type="button" class="btn-soft danger" data-del-d="${escapeHtml(it.id)}" title="Elimina">🗑️</button>
+                </div>
               </div>
-              ${it.meta ? `<div class="item-meta">${escapeHtml(it.meta)}</div>` : ""}
-              <div class="btn-row">
-                ${it.officialUrl ? `<a class="btn-soft primary" href="${escapeHtml(it.officialUrl)}" target="_blank" rel="noopener noreferrer">🌐</a>` : ""}
-                ${it.mapsUrl ? `<a class="btn-soft" href="${escapeHtml(it.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍</a>` : ""}
-                <button type="button" class="btn-soft" data-copy-d="${escapeHtml(it.id)}">📋</button>
-                <button type="button" class="btn-soft wa" data-wa-d="${escapeHtml(it.id)}">💬</button>
-                <button type="button" class="btn-soft danger" data-del-d="${escapeHtml(it.id)}">🗑️</button>
-              </div>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
         `;
 
         $("diaryBackBtn").onclick = () => { state.diaryView = "cities"; renderDiaryModal(); };
+        body.querySelectorAll("[data-ics-d]").forEach(b => b.onclick = () => {
+          const it = getSavedItems().find(x => x.id === b.dataset.icsD);
+          if (it) {
+            downloadIcs({
+              titolo: it.title,
+              luogo: it.location,
+              indirizzo: it.address,
+              citta: it.cityFolder,
+              data_orario: it.dateTime,
+              descrizione: it.description
+            });
+          }
+        });
         body.querySelectorAll("[data-copy-d]").forEach(b => b.onclick = () => {
           const it = getSavedItems().find(x => x.id === b.dataset.copyD);
           if (it) copyText((it.shareText || it.title).replace(/\*/g, ""));
@@ -1619,11 +1704,11 @@
           : "";
 
         const links = [
-          { label: "🎸 Circoli & Live Club su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("circolo arci live club musica dal vivo " + city)}` },
-          { label: "🎧 Serate, Live & DJ Set", url: `https://www.google.com/search?q=${encodeURIComponent("serate musica dal vivo dj set club " + city)}` },
           { label: "🏨 Booking — Hotel & B&B", url: `https://www.booking.com/searchresults.it.html?ss=${enc}` },
           { label: "🗺️ Google Maps — Esplora zona", url: `https://www.google.com/maps/search/${enc}` },
           { label: "🍺 Birrerie & Locali su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("birrerie pub locali " + city)}` },
+          { label: "🎸 Circoli & Live Club su Maps", url: `https://www.google.com/maps/search/${encodeURIComponent("circolo arci live club musica dal vivo " + city)}` },
+          { label: "🎧 Serate, Live & DJ Set", url: `https://www.google.com/search?q=${encodeURIComponent("serate musica dal vivo dj set club " + city)}` },
           { label: "🎫 TicketOne — Concerti & Spettacoli", url: `https://www.ticketone.it/search/?searchterm=${enc}` },
           { label: "🎟️ Vivaticket — Teatro & Eventi", url: `https://www.vivaticket.com/it/search?q=${enc}` },
           { label: "✨ Eventi questo weekend (Google)", url: `https://www.google.com/search?q=${encodeURIComponent("eventi questo weekend " + city)}` }
