@@ -17,20 +17,39 @@
     previewModules: "ciavia_preview_modules_v1"
   };
 
-  // Preset sicuri lato utente: alterano solo palette cromatica, senza toccare layout o dimensioni
+  // Preset sicuri lato utente: doppia palette coordinata (Scuro + Chiaro con 2 stili testata)
   const USER_SAFE_THEMES = {
     default: {
       id: "default",
       label: "Predefinito (Admin)",
       icon: "🎛️",
-      override: null
+      dot: "#3b82f6",
+      dark: null,
+      light: {
+        accent: "#2563eb",
+        accentHover: "#1d4ed8",
+        accentSoft: "#eff6ff",
+        bgStart: "#f1f5f9",
+        bgEnd: "#e2e8f0",
+        cardBg: "rgba(255, 255, 255, 0.96)",
+        cardBorder: "#dbe3ee",
+        surfaceSubtle: "#f8fafc",
+        surfaceHover: "#f1f5f9",
+        text: "#0f172a",
+        muted: "#64748b",
+        bannerContrast: { start: "#1e3a8a", end: "#0f172a", border: "#3b82f6" },
+        bannerSoft: { start: "#eff6ff", end: "#dbeafe", border: "#bfdbfe" }
+      }
     },
     notte_blu: {
       id: "notte_blu",
-      label: "Notte Blu",
-      icon: "🌌",
-      override: {
+      label: "Blu",
+      icon: "🌊",
+      dot: "#2563eb",
+      dark: {
         accentColor: "#3b82f6",
+        primaryHover: "#2563eb",
+        primarySoft: "rgba(59, 130, 246, 0.18)",
         navAccentColor: "#3b82f6",
         bannerGradStart: "#1e3a8a",
         bannerGradEnd: "#0f172a",
@@ -38,15 +57,35 @@
         bgColorDark: "#0f172a",
         bgGradEndDark: "#090e1a",
         cardBgDark: "#1e293b",
-        cardBorderColor: "#334155"
+        cardBorderColor: "#334155",
+        surfaceSubtle: "rgba(15, 23, 42, 0.72)",
+        surfaceHover: "#273549"
+      },
+      light: {
+        accent: "#1d4ed8",
+        accentHover: "#1e40af",
+        accentSoft: "#dbeafe",
+        bgStart: "#eff6ff",
+        bgEnd: "#dbeafe",
+        cardBg: "rgba(255, 255, 255, 0.96)",
+        cardBorder: "#bfdbfe",
+        surfaceSubtle: "#f5f9ff",
+        surfaceHover: "#e0ecff",
+        text: "#0f172a",
+        muted: "#475569",
+        bannerContrast: { start: "#1e40af", end: "#172554", border: "#3b82f6" },
+        bannerSoft: { start: "#ffffff", end: "#dbeafe", border: "#93c5fd" }
       }
     },
     smeraldo: {
       id: "smeraldo",
       label: "Smeraldo",
       icon: "🌿",
-      override: {
+      dot: "#10b981",
+      dark: {
         accentColor: "#10b981",
+        primaryHover: "#059669",
+        primarySoft: "rgba(16, 185, 129, 0.18)",
         navAccentColor: "#10b981",
         bannerGradStart: "#064e3b",
         bannerGradEnd: "#090d16",
@@ -54,15 +93,35 @@
         bgColorDark: "#071312",
         bgGradEndDark: "#040a0a",
         cardBgDark: "#102422",
-        cardBorderColor: "#1e4640"
+        cardBorderColor: "#1e4640",
+        surfaceSubtle: "rgba(7, 19, 18, 0.78)",
+        surfaceHover: "#16332f"
+      },
+      light: {
+        accent: "#059669",
+        accentHover: "#047857",
+        accentSoft: "#d1fae5",
+        bgStart: "#ecfdf5",
+        bgEnd: "#d1fae5",
+        cardBg: "rgba(255, 255, 255, 0.96)",
+        cardBorder: "#a7f3d0",
+        surfaceSubtle: "#f2fdf8",
+        surfaceHover: "#dcfce7",
+        text: "#064e3b",
+        muted: "#3f6a5c",
+        bannerContrast: { start: "#065f46", end: "#022c22", border: "#10b981" },
+        bannerSoft: { start: "#ffffff", end: "#d1fae5", border: "#6ee7b7" }
       }
     },
     ambra: {
       id: "ambra",
-      label: "Ambra Notte",
+      label: "Ambra",
       icon: "🔥",
-      override: {
+      dot: "#f59e0b",
+      dark: {
         accentColor: "#f59e0b",
+        primaryHover: "#d97706",
+        primarySoft: "rgba(245, 158, 11, 0.18)",
         navAccentColor: "#f59e0b",
         bannerGradStart: "#78350f",
         bannerGradEnd: "#111318",
@@ -70,19 +129,60 @@
         bgColorDark: "#120f0a",
         bgGradEndDark: "#090806",
         cardBgDark: "#241d12",
-        cardBorderColor: "#4a381d"
+        cardBorderColor: "#4a381d",
+        surfaceSubtle: "rgba(18, 15, 10, 0.78)",
+        surfaceHover: "#332818"
+      },
+      light: {
+        accent: "#d97706",
+        accentHover: "#b45309",
+        accentSoft: "#fef3c7",
+        bgStart: "#fffbeb",
+        bgEnd: "#fef3c7",
+        cardBg: "rgba(255, 255, 255, 0.97)",
+        cardBorder: "#fde68a",
+        surfaceSubtle: "#fffdf5",
+        surfaceHover: "#fef3c7",
+        text: "#451a03",
+        muted: "#785334",
+        bannerContrast: { start: "#92400e", end: "#451a03", border: "#f59e0b" },
+        bannerSoft: { start: "#ffffff", end: "#fef3c7", border: "#fcd34d" }
       }
     },
     chiaro_pulito: {
       id: "chiaro_pulito",
-      label: "Chiaro Pulito",
-      icon: "☀️",
-      override: {
-        accentColor: "#2563eb",
-        navAccentColor: "#2563eb",
-        bannerGradStart: "#1e3a8a",
-        bannerGradEnd: "#1e293b",
-        bannerBorderColor: "#3b82f6"
+      label: "Pulito",
+      icon: "☁️",
+      dot: "#64748b",
+      dark: {
+        accentColor: "#60a5fa",
+        primaryHover: "#3b82f6",
+        primarySoft: "rgba(96, 165, 250, 0.16)",
+        navAccentColor: "#60a5fa",
+        bannerGradStart: "#1e293b",
+        bannerGradEnd: "#0f172a",
+        bannerBorderColor: "#475569",
+        bgColorDark: "#0f172a",
+        bgGradEndDark: "#0b1120",
+        cardBgDark: "#1e293b",
+        cardBorderColor: "#334155",
+        surfaceSubtle: "rgba(15, 23, 42, 0.75)",
+        surfaceHover: "#283548"
+      },
+      light: {
+        accent: "#2563eb",
+        accentHover: "#1d4ed8",
+        accentSoft: "#eef2ff",
+        bgStart: "#f8fafc",
+        bgEnd: "#f1f5f9",
+        cardBg: "#ffffff",
+        cardBorder: "#e2e8f0",
+        surfaceSubtle: "#f8fafc",
+        surfaceHover: "#f1f5f9",
+        text: "#0f172a",
+        muted: "#64748b",
+        bannerContrast: { start: "#1e293b", end: "#0f172a", border: "#3b82f6" },
+        bannerSoft: { start: "#ffffff", end: "#f8fafc", border: "#cbd5e1" }
       }
     }
   };
@@ -223,27 +323,68 @@
   let serverConfigSynced = false;
   let serverQuotaSynced = false;
 
-  function getUserThemePresetId() {
+  function readUserThemePrefs() {
     try {
-      const id = String(localStorage.getItem(KEYS.userThemeOverride) || "default").trim();
-      return USER_SAFE_THEMES[id] ? id : "default";
+      const raw = localStorage.getItem(KEYS.userThemeOverride);
+      if (!raw) return { preset: "default", lightBanner: "contrast" };
+      if (raw.trim().startsWith("{")) {
+        const parsed = JSON.parse(raw);
+        const preset = USER_SAFE_THEMES[parsed?.preset] ? parsed.preset : "default";
+        const lightBanner = parsed?.lightBanner === "soft" ? "soft" : "contrast";
+        return { preset, lightBanner };
+      }
+      const cleanId = String(raw).trim();
+      return {
+        preset: USER_SAFE_THEMES[cleanId] ? cleanId : "default",
+        lightBanner: "contrast"
+      };
     } catch {
-      return "default";
+      return { preset: "default", lightBanner: "contrast" };
     }
   }
 
-  function setUserThemePreset(presetId) {
-    const cleanId = USER_SAFE_THEMES[presetId] ? presetId : "default";
+  function saveUserThemePrefs(prefs) {
+    const preset = USER_SAFE_THEMES[prefs?.preset] ? prefs.preset : "default";
+    const lightBanner = prefs?.lightBanner === "soft" ? "soft" : "contrast";
     try {
-      if (cleanId === "default") {
+      if (preset === "default" && lightBanner === "contrast") {
         localStorage.removeItem(KEYS.userThemeOverride);
       } else {
-        localStorage.setItem(KEYS.userThemeOverride, cleanId);
+        localStorage.setItem(KEYS.userThemeOverride, JSON.stringify({ preset, lightBanner }));
       }
     } catch {}
+    return { preset, lightBanner };
+  }
+
+  function getUserThemePresetId() {
+    return readUserThemePrefs().preset;
+  }
+
+  function getLightBannerStyle() {
+    return readUserThemePrefs().lightBanner;
+  }
+
+  function getThemeMode() {
+    const saved = localStorage.getItem(KEYS.theme);
+    if (saved) return saved === "light" ? "light" : "dark";
+    const adminDef = currentAppConfig.ui_theme?.defaultTheme;
+    return adminDef === "light" ? "light" : "dark";
+  }
+
+  function setUserThemePreset(presetId) {
+    const cur = readUserThemePrefs();
+    const saved = saveUserThemePrefs({ ...cur, preset: presetId });
     applyUiTheme();
-    window.dispatchEvent(new CustomEvent("ciavia:user-theme-changed", { detail: { presetId: cleanId } }));
-    return cleanId;
+    window.dispatchEvent(new CustomEvent("ciavia:user-theme-changed", { detail: { presetId: saved.preset, lightBanner: saved.lightBanner } }));
+    return saved.preset;
+  }
+
+  function setLightBannerStyle(style) {
+    const cur = readUserThemePrefs();
+    const saved = saveUserThemePrefs({ ...cur, lightBanner: style === "soft" ? "soft" : "contrast" });
+    applyUiTheme();
+    window.dispatchEvent(new CustomEvent("ciavia:user-theme-changed", { detail: { presetId: saved.preset, lightBanner: saved.lightBanner } }));
+    return saved.lightBanner;
   }
 
   function setThemeMode(mode) {
@@ -256,11 +397,19 @@
   }
 
   window.CiavIATheme = {
-    getPresets: () => Object.values(USER_SAFE_THEMES).map(p => ({ id: p.id, label: p.label, icon: p.icon })),
+    getPresets: () => Object.values(USER_SAFE_THEMES).map(p => ({ id: p.id, label: p.label, icon: p.icon, dot: p.dot })),
     getCurrentPresetId: getUserThemePresetId,
+    getLightBannerStyle,
+    getMode: getThemeMode,
     setPreset: setUserThemePreset,
+    setLightBannerStyle,
     setMode: setThemeMode,
-    resetToDefault: () => setUserThemePreset("default")
+    refresh: () => applyUiTheme(),
+    resetToDefault: () => {
+      saveUserThemePrefs({ preset: "default", lightBanner: "contrast" });
+      applyUiTheme();
+      window.dispatchEvent(new CustomEvent("ciavia:user-theme-changed", { detail: { presetId: "default", lightBanner: "contrast" } }));
+    }
   };
 
   function getGuestId() {
@@ -417,12 +566,12 @@
       .trim();
   }
 
-  function buildArcLogoSvg(u) {
+  function buildArcLogoSvg(u, softLightColors = null) {
     const sz = Number(u.logoSize || 42);
-    const glow = Number(u.logoGlow || 0);
-    const start = u.logoColorStart || "#ffffff";
-    const end = u.logoColorEnd || "#2563eb";
-    const dot = u.logoDotColor || "#06b6d4";
+    const glow = softLightColors ? 0 : Number(u.logoGlow || 0);
+    const start = softLightColors ? softLightColors.start : (u.logoColorStart || "#ffffff");
+    const end = softLightColors ? softLightColors.end : (u.logoColorEnd || "#2563eb");
+    const dot = softLightColors ? softLightColors.dot : (u.logoDotColor || "#06b6d4");
     return `
       <svg width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="none" aria-hidden="true"
            style="display:block;flex-shrink:0;filter:${glow ? `drop-shadow(0 0 ${glow}px ${dot})` : "none"};">
@@ -440,11 +589,34 @@
 
   function applyUiTheme() {
     const adminBase = currentAppConfig.ui_theme || DEFAULT_APP_CONFIG.ui_theme;
-    const presetId = getUserThemePresetId();
-    const userOverride = (presetId !== "default" && USER_SAFE_THEMES[presetId]?.override)
-      ? USER_SAFE_THEMES[presetId].override
-      : {};
-    const u = { ...adminBase, ...userOverride };
+    const prefs = readUserThemePrefs();
+    const themeDef = USER_SAFE_THEMES[prefs.preset] || USER_SAFE_THEMES.default;
+    const darkOverride = (prefs.preset !== "default" && themeDef.dark) ? themeDef.dark : {};
+    const u = { ...adminBase, ...darkOverride };
+    const l = themeDef.light || USER_SAFE_THEMES.default.light;
+
+    let isDark = true;
+    if (document.body) {
+      let savedTheme = localStorage.getItem(KEYS.theme);
+      if (!savedTheme) {
+        savedTheme = u.defaultTheme === "light" ? "light" : "dark";
+        localStorage.setItem(KEYS.theme, savedTheme);
+      }
+      isDark = savedTheme !== "light";
+      document.body.classList.toggle("dark-theme", isDark);
+      const themeIcon = document.getElementById("theme-icon");
+      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+      const themeTip = document.getElementById("tip-theme");
+      if (themeTip) themeTip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+    }
+
+    const isSoftLightBanner = !isDark && prefs.lightBanner === "soft";
+    if (document.body) {
+      document.body.classList.toggle("ciavia-light-banner-soft", isSoftLightBanner);
+    }
+
+    const lightAccent = (prefs.preset === "default" && adminBase.accentColor) ? adminBase.accentColor : l.accent;
+    const lightBannerObj = isSoftLightBanner ? l.bannerSoft : l.bannerContrast;
 
     const root = document.documentElement;
     const brandName = (u.brandName || "Ciav").trim();
@@ -452,27 +624,22 @@
     root.style.setProperty("--cv-nav-h", `${Number(u.navBtnHeight || 42)}px`);
     root.style.setProperty("--cv-nav-r", `${Number(u.navBtnRadius ?? 999)}px`);
     root.style.setProperty("--cv-nav-fs", `${Number(u.navFontSize || 13)}px`);
-    root.style.setProperty("--cv-nav-accent", u.navAccentColor || "#3b82f6");
-    root.style.setProperty("--cv-nav-glow", `${Number(u.navGlow ?? 10)}px`);
-    root.style.setProperty("--cv-ban-start", u.bannerGradStart || "#1e3a8a");
-    root.style.setProperty("--cv-ban-end", u.bannerGradEnd || "#0f172a");
-    root.style.setProperty("--cv-ban-border", u.bannerBorderColor || "#3b82f6");
+    root.style.setProperty("--cv-nav-accent", isDark ? (u.navAccentColor || "#3b82f6") : lightAccent);
+    root.style.setProperty("--cv-nav-glow", `${isSoftLightBanner ? 0 : Number(u.navGlow ?? 10)}px`);
+    root.style.setProperty("--cv-ban-start", isDark ? (u.bannerGradStart || "#1e3a8a") : lightBannerObj.start);
+    root.style.setProperty("--cv-ban-end", isDark ? (u.bannerGradEnd || "#0f172a") : lightBannerObj.end);
+    root.style.setProperty("--cv-ban-border", isDark ? (u.bannerBorderColor || "#3b82f6") : lightBannerObj.border);
     root.style.setProperty("--cv-ban-r", `${Number(u.bannerRadius ?? 20)}px`);
-    root.style.setProperty("--cv-ban-glow", `${Number(u.bannerGlow ?? 12)}px`);
+    root.style.setProperty("--cv-ban-glow", `${isSoftLightBanner ? 0 : Number(u.bannerGlow ?? 12)}px`);
 
-    if (document.body) {
-      let savedTheme = localStorage.getItem(KEYS.theme);
-      if (!savedTheme) {
-        savedTheme = u.defaultTheme === "light" ? "light" : "dark";
-        localStorage.setItem(KEYS.theme, savedTheme);
-      }
-      const isDark = savedTheme !== "light";
-      document.body.classList.toggle("dark-theme", isDark);
-      const themeIcon = document.getElementById("theme-icon");
-      if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
-      const themeTip = document.getElementById("tip-theme");
-      if (themeTip) themeTip.textContent = isDark ? "Modalità Chiara" : "Modalità Scura";
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? (u.bgColorDark || "#0f172a") : lightBannerObj.start);
     }
+
+    const softLogoColors = isSoftLightBanner
+      ? { start: lightAccent, end: l.accentHover || lightAccent, dot: l.text || "#0f172a" }
+      : null;
 
     document.querySelectorAll(".brand-logo").forEach(img => {
       let wrap = img.previousElementSibling;
@@ -483,7 +650,7 @@
         img.style.display = "none";
       }
       wrap.innerHTML = `
-        ${buildArcLogoSvg(u)}
+        ${buildArcLogoSvg(u, softLogoColors)}
         <span class="ciavia-brand-micro">${brandName}</span>
       `;
     });
@@ -553,11 +720,68 @@
         font-family: ${fontStack} !important;
       }
       body:not(.dark-theme) {
-        --primary: ${accent};
+        --primary: ${lightAccent};
+        --primary-hover: ${l.accentHover};
+        --primary-soft: ${l.accentSoft};
+        --bg: ${l.bgStart};
+        --bg-end: ${l.bgEnd};
+        --card: ${l.cardBg};
+        --border: ${l.cardBorder};
+        --surface-subtle: ${l.surfaceSubtle};
+        --surface-hover: ${l.surfaceHover};
+        --text: ${l.text};
+        --muted: ${l.muted};
+        background: linear-gradient(160deg, ${l.bgStart}, ${l.bgEnd}) !important;
+        color: ${l.text};
+        min-height: 100dvh;
+      }
+      body:not(.dark-theme) .card,
+      body:not(.dark-theme) .app-tile,
+      body:not(.dark-theme) .empty-suite,
+      body:not(.dark-theme) .modal-box,
+      body:not(.dark-theme) .mode-switcher,
+      body:not(.dark-theme) .status-strip,
+      body:not(.dark-theme) .ct-active-bar {
+        background: ${l.cardBg} !important;
+        border-color: ${l.cardBorder} !important;
+        border-radius: ${cardRadius}px !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .top-bar {
+        color: ${l.text} !important;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .top-bar .brand-text h1,
+      body:not(.dark-theme).ciavia-light-banner-soft .top-bar .brand-inline h1 {
+        color: ${l.text} !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .top-bar .ciavia-brand-micro {
+        color: ${l.muted} !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .top-bar .datetime-ghost {
+        color: ${l.muted} !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .tool-btn.ciavia-nav-pill {
+        background: rgba(255, 255, 255, 0.88) !important;
+        color: ${l.text} !important;
+        border-color: ${l.cardBorder} !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07) !important;
+      }
+      body:not(.dark-theme).ciavia-light-banner-soft .tool-btn.ciavia-nav-pill:hover,
+      body:not(.dark-theme).ciavia-light-banner-soft .tool-btn.ciavia-nav-pill.is-active-home,
+      body:not(.dark-theme).ciavia-light-banner-soft .tool-btn.ciavia-login-pill.is-armed {
+        background: ${l.accentSoft} !important;
+        border-color: ${lightAccent} !important;
+        color: ${lightAccent} !important;
+        box-shadow: none !important;
       }
       body.dark-theme {
         --primary: ${accent};
+        ${u.primaryHover ? `--primary-hover: ${u.primaryHover};` : ""}
+        ${u.primarySoft ? `--primary-soft: ${u.primarySoft};` : ""}
+        ${u.surfaceSubtle ? `--surface-subtle: ${u.surfaceSubtle};` : ""}
+        ${u.surfaceHover ? `--surface-hover: ${u.surfaceHover};` : ""}
         --bg: ${bgStart};
+        --bg-end: ${bgEnd};
         --card: ${cardRgba};
         --border: ${cardBorder};
         background: linear-gradient(160deg, ${bgStart}, ${bgEnd}) !important;
@@ -2246,6 +2470,14 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         gap: 6px;
         margin-bottom: 6px;
       }
+      .ciavia-menu-sec-lbl {
+        font-size: 10.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.65;
+        padding: 4px 4px 2px;
+      }
       .ciavia-theme-choice {
         padding: 8px 10px;
         border-radius: 10px;
@@ -2267,15 +2499,27 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         color: #0f172a;
         border-color: #cbd5e1;
       }
-      .ciavia-theme-choice.active {
-        background: var(--primary, #4f6bff);
-        border-color: var(--primary, #4f6bff);
-        color: #ffffff;
+      .ciavia-theme-choice.active,
+      body:not(.dark-theme) .ciavia-theme-choice.active {
+        background: var(--primary, #4f6bff) !important;
+        border-color: var(--primary, #4f6bff) !important;
+        color: #ffffff !important;
       }
       .ciavia-preset-list {
         display: flex;
         flex-direction: column;
         gap: 5px;
+      }
+      .ciavia-preset-list .ciavia-theme-choice {
+        justify-content: flex-start;
+      }
+      .ciavia-color-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        border: 1.5px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
       }
       @media (max-width: 680px) {
         .top-bar {
@@ -2470,6 +2714,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
     function renderAppearanceView() {
       dropdown.innerHTML = "";
+      const api = window.CiavIATheme;
 
       const backBtn = document.createElement("button");
       backBtn.type = "button";
@@ -2483,6 +2728,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       dropdown.appendChild(backBtn);
 
       const isDark = document.body.classList.contains("dark-theme");
+
+      const lblMode = document.createElement("div");
+      lblMode.className = "ciavia-menu-sec-lbl";
+      lblMode.textContent = "Modalità";
+      dropdown.appendChild(lblMode);
+
       const modePair = document.createElement("div");
       modePair.className = "ciavia-mode-pair";
 
@@ -2492,9 +2743,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       darkBtn.textContent = "🌙 Scuro";
       darkBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (window.CiavIATheme && typeof window.CiavIATheme.setMode === "function") {
-          window.CiavIATheme.setMode("dark");
-        } else {
+        if (api && typeof api.setMode === "function") api.setMode("dark");
+        else {
           document.body.classList.add("dark-theme");
           localStorage.setItem("creabuild_theme_mode", "dark");
         }
@@ -2507,9 +2757,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       lightBtn.textContent = "☀️ Chiaro";
       lightBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (window.CiavIATheme && typeof window.CiavIATheme.setMode === "function") {
-          window.CiavIATheme.setMode("light");
-        } else {
+        if (api && typeof api.setMode === "function") api.setMode("light");
+        else {
           document.body.classList.remove("dark-theme");
           localStorage.setItem("creabuild_theme_mode", "light");
         }
@@ -2519,9 +2768,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       modePair.append(darkBtn, lightBtn);
       dropdown.appendChild(modePair);
 
+      const lblCol = document.createElement("div");
+      lblCol.className = "ciavia-menu-sec-lbl";
+      lblCol.textContent = "Colore";
+      dropdown.appendChild(lblCol);
+
       const presetList = document.createElement("div");
       presetList.className = "ciavia-preset-list";
-      const api = window.CiavIATheme;
       const presets = (api && typeof api.getPresets === "function") ? api.getPresets() : [];
       const activePresetId = (api && typeof api.getCurrentPresetId === "function") ? api.getCurrentPresetId() : "default";
 
@@ -2529,7 +2782,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const pBtn = document.createElement("button");
         pBtn.type = "button";
         pBtn.className = "ciavia-theme-choice" + (p.id === activePresetId ? " active" : "");
-        pBtn.textContent = `${p.icon} ${p.label}`;
+        pBtn.innerHTML = `<span class="ciavia-color-dot" style="background:${p.dot || "#3b82f6"};"></span><span>${p.icon} ${p.label}</span>`;
         pBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           if (api && typeof api.setPreset === "function") api.setPreset(p.id);
@@ -2537,8 +2790,42 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         });
         presetList.appendChild(pBtn);
       });
-
       dropdown.appendChild(presetList);
+
+      if (!isDark && api && typeof api.getLightBannerStyle === "function") {
+        const lblBan = document.createElement("div");
+        lblBan.className = "ciavia-menu-sec-lbl";
+        lblBan.textContent = "Testata (solo Chiaro)";
+        dropdown.appendChild(lblBan);
+
+        const curBan = api.getLightBannerStyle();
+        const banPair = document.createElement("div");
+        banPair.className = "ciavia-mode-pair";
+        banPair.style.marginBottom = "0";
+
+        const contrastBtn = document.createElement("button");
+        contrastBtn.type = "button";
+        contrastBtn.className = "ciavia-theme-choice" + (curBan === "contrast" ? " active" : "");
+        contrastBtn.textContent = "🎭 Contrasto";
+        contrastBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          api.setLightBannerStyle("contrast");
+          renderAppearanceView();
+        });
+
+        const softBtn = document.createElement("button");
+        softBtn.type = "button";
+        softBtn.className = "ciavia-theme-choice" + (curBan === "soft" ? " active" : "");
+        softBtn.textContent = "☀️ Chiara";
+        softBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          api.setLightBannerStyle("soft");
+          renderAppearanceView();
+        });
+
+        banPair.append(contrastBtn, softBtn);
+        dropdown.appendChild(banPair);
+      }
     }
 
     function buildMenuItems() {
